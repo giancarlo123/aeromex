@@ -1,0 +1,22 @@
+<div class="am-footer am-theme-ligth animate__animated animate__fadeInUp" [ngClass]="theme">
+    <button (click)="onBack()" *ngIf="showBack" class="am-button am-button-ligth" [ngClass]="{
+        'am-button-ligth': theme === 'am-theme-ligth', 
+        'am-button-dark': theme === 'am-theme-blue'
+    }">
+        {{ textOnBack }}
+    </button>
+    <button (click)="onContinue()" *ngIf="showContinue" class="am-button am-button-red" [disabled]="isDisbaleContinue">
+        {{ textContinue }}
+    </button>
+    <button (click)="onAddToCar()" *ngIf="showAddToCar" class="am-button am-button-red">
+        ADD TO CAR
+    </button>
+    <div class="am-price" *ngIf="showTotal">
+        <p>
+            total $392 USD
+        </p>
+        <p>
+            Review cart
+        </p>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+{
+  "style": {
+    "background-image": "url(\"../../../assets/images/planes/E70.png\")",
+    "background-size": "210%",
+    "background-position": "-885px 0px",
+    "height": "2880px"
+  },
+  "name": "Embraer EMB-170",
+  "seatBlocks": [
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A",
+            "B"
+          ],
+          "rowStart": 1,
+          "rowEnd": 20,
+          "style": {
+            "padding-top": "580px",
+            "padding-right": "88px"
+          },
+          "seatStyle": {
+            "width": "62px",
+            "height": "62px",
+            "font-size": "20px"
+          },
+          "rowStyle": {
+            "padding-bottom": "12px"
+          }
+        },
+        {
+          "columns": [
+            "C",
+            "D"
+          ],
+          "rowStart": 1,
+          "rowEnd": 20,
+          "style": {
+            "padding-top": "580px"
+          },
+          "seatStyle": {
+            "width": "62px",
+            "height": "62px",
+            "font-size": "20px"
+          },
+          "rowStyle": {
+            "padding-bottom": "12px"
+          },
+          "showSectionInfo": "true"
+        }
+      ],
+      "sectionStyle": {
+        "margin-left": "75px"
+      },
+      "style": {
+        "left": "-165px",
+        "top": "30px"
+      }
+    }
+  ]
+}

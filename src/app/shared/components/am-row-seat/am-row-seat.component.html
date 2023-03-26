@@ -1,0 +1,7 @@
+<div class="am-row-block" *ngIf="seatDiv" [style]="styles">
+    <div *ngFor="let block of rowsOfBlock" class="am-block">
+        <div *ngFor="let seats of block" class="am-section">
+            <app-am-seat-circle [name]="seat" *ngFor="let seat of seats"></app-am-seat-circle>
+        </div>
+    </div>
+</div>

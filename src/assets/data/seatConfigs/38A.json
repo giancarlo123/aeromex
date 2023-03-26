@@ -1,0 +1,146 @@
+{
+  "style": {
+    "background-image": "url(\"../../../assets/images/planes/38A.png\")",
+    "height": "2581px"
+  },
+  "name": "Boeing 737-800W",
+  "seatBlocks": [
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rowStart": 1,
+          "rowEnd": 14,
+          "rowSkip": [13],
+          "style": {
+            "padding-top": "410px",
+            "padding-right": "32px"
+          },
+          "seatStyle": {
+            "width": "41px",
+            "height": "41px"
+          },
+          "rowStyle": {
+            "padding-bottom": "4px"
+          }
+        },
+        {
+          "columns": [
+            "D",
+            "E",
+            "F"
+          ],
+          "rowStart": 1,
+          "rowEnd": 14,
+          "rowSkip": [13],
+          "style": {
+            "padding-top": "410px"
+          },
+          "seatStyle": {
+            "width": "41px",
+            "height": "41px"
+          },
+          "rowStyle": {
+            "padding-bottom": "4px"
+          },
+          "showSectionInfo": "true"
+        }
+      ],
+      "sectionStyle": {
+        "margin-left": "20px"
+      }
+    },
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rowStart": 15,
+          "rowEnd": 15,
+          "style": {
+            "padding-top": "40px",
+            "padding-right": "32px"
+          },
+          "seatStyle": {
+            "width": "41px",
+            "height": "41px"
+          },
+          "rowStyle": {
+            "padding-bottom": "4px"
+          }
+        },
+        {
+          "columns": [
+            "D",
+            "E",
+            "F"
+          ],
+          "rowStart": 15,
+          "rowEnd": 15,
+          "style": {
+            "padding-top": "40px"
+          },
+          "seatStyle": {
+            "width": "41px",
+            "height": "41px"
+          },
+          "rowStyle": {
+            "padding-bottom": "4px"
+          },
+          "showSectionInfo": "true"
+        }
+      ]
+    },
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rowStart": 16,
+          "rowEnd": 32,
+          "style": {
+            "padding-top": "28px",
+            "padding-right": "32px"
+          },
+          "seatStyle": {
+            "width": "41px",
+            "height": "41px"
+          },
+          "rowStyle": {
+            "padding-bottom": "4px"
+          }
+        },
+        {
+          "columns": [
+            "D",
+            "E",
+            "F"
+          ],
+          "rowStart": 16,
+          "rowEnd": 32,
+          "style": {
+            "padding-top": "28px"
+          },
+          "seatStyle": {
+            "width": "41px",
+            "height": "41px"
+          },
+          "rowStyle": {
+            "padding-bottom": "4px"
+          },
+          "showSectionInfo": "true"
+        }
+      ]
+    }
+  ]
+}

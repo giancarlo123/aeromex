@@ -1,0 +1,112 @@
+{
+  "style": {
+    "background-image": "url(\"../../../assets/images/planes/E75.png\")",
+    "background-size": "180%",
+    "background-position": "-690px 0px",
+    "height": "3090px"
+  },
+  "name": "Embraer EMB-170",
+  "seatBlocks": [
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A",
+            "B"
+          ],
+          "rowStart": 2,
+          "rowEnd": 12,
+          "style": {
+            "padding-top": "634px",
+            "padding-right": "84px"
+          },
+          "seatStyle": {
+            "width": "62px",
+            "height": "62px",
+            "font-size": "20px"
+          },
+          "rowStyle": {
+            "padding-bottom": "12px"
+          }
+        },
+        {
+          "columns": [
+            "C",
+            "D"
+          ],
+          "rowStart": 1,
+          "rowEnd": 12,
+          "style": {
+            "padding-top": "555px"
+          },
+          "seatStyle": {
+            "width": "62px",
+            "height": "62px",
+            "font-size": "20px"
+          },
+          "rowStyle": {
+            "padding-bottom": "12px"
+          },
+          "showSectionInfo": "true"
+        }
+      ],
+      "sectionStyle": {
+        "margin-left": "75px"
+      },
+      "style": {
+        "left": "-177px"
+      }
+    },
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A",
+            "B"
+          ],
+          "rowStart": 14,
+          "rowEnd": 23,
+          "rowSkip": [13],
+          "style": {
+            "padding-top": "70px",
+            "padding-right": "84px"
+          },
+          "seatStyle": {
+            "width": "62px",
+            "height": "62px",
+            "font-size": "20px"
+          },
+          "rowStyle": {
+            "padding-bottom": "12px"
+          }
+        },
+        {
+          "columns": [
+            "C",
+            "D"
+          ],
+          "rowStart": 14,
+          "rowEnd": 23,
+          "style": {
+            "padding-top": "70px"
+          },
+          "seatStyle": {
+            "width": "62px",
+            "height": "62px",
+            "font-size": "20px"
+          },
+          "rowStyle": {
+            "padding-bottom": "12px"
+          },
+          "showSectionInfo": "true"
+        }
+      ],
+      "sectionStyle": {
+        "margin-left": "75px"
+      },
+      "style": {
+        "left": "-177px"
+      }
+    }
+  ]
+}

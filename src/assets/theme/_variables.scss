@@ -1,0 +1,282 @@
+// Variables
+//
+// This section defines the mixins
+//
+// Styleguide 0.1
+
+// Colors
+//
+// $am-blue - Aeromexico brand blue (Also the default text color)
+// $black - Actually `$am-blue`. Just in case someone thinks the text is black
+// $black-true - True black, used only for shadows.
+// $blue-dark - No description
+// $blue-medium - No description
+// $blue-light - No description
+// $blue-xlight - Only used as a background color
+// $green -
+// $grey-border - Grey color used for all borders
+// $grey-medium - No description
+// $grey-text - Default body copy color
+// $grey-dark - No description
+// $grey-light -  No description
+// $grey-xlight - Only used as a background color
+// $red - No description
+// $teal - No description
+// $white - No description
+// $yellow - No description
+// $orange - No description
+//
+// $advisory-bar-blue - Only used for the traveler
+//   advisory bar on the homepage
+// $yellow-error - Only used for error background color.
+//
+// Markup:
+// <div style="background: {$modifiers};" class="styleguide-color">
+//   {$modifiers}
+// </div>
+//
+// Styleguide 0.1.1
+$am-blue: #0B2343;
+$black: $am-blue;
+$black-true: #000;
+$blue-dark: #002B5C;
+$blue-medium: #004990;
+$blue-light: #007cc2;
+$blue-xlight: #ebf5fa;
+// $blue-xlight: #E6F5FC;
+$blue-xlight-hover: #DEEEF7;
+$blue-coupon: #DFEFF8;
+$blue-flex: #355DA1;
+$blue-light-accesability: #007CC2;
+$green: #48A83E;
+$grey-border: #E5E5E5;
+$grey-dark: #666;
+$grey-xdark: #1D1F22;
+$grey-light: #E5E5E5;
+$grey-medium: #666;
+$grey-dark: #999;
+$grey-medium-before: #CCC;
+$grey-medium-before-ac: #767676; // for accesibility
+$grey-with-background: #D6D6D6;
+$grey-text: #666;
+$grey-text-light: #999;
+$grey-xlight: #FAFAFA;
+$orange: #F97722;
+$pink: #FF7694;
+$pink-dark: #C55577;
+$purple: #5F3FB1;
+$red: #E91B2F;
+$teal: #1B8198;
+$white: #FFF;
+$yellow: #FBAF28;
+
+$advisory-bar-blue: #0D5296;
+$yellow-error: #FECB2F;
+$pax-colors: $blue-dark, $blue-light, $purple, $yellow,
+$green, $orange, $blue-medium, $teal, $blue-dark;
+
+$black-fade: rgba($black, 0.5);
+$black-xfade: rgba($black, 0.25);
+$black-xxfade: rgba($black, 0.05);
+$black-true-fade: rgba($black-true, 0.7);
+$black-border-fade: rgba($black, 0.1);
+$transparent: rgba(0, 0, 0, 0.001); // hack for select elements on IE
+$white-fade: rgba($white, 0.5);
+$white-xfade: rgba($white, 0.25);
+$white-xxfade: rgba($white, 0.05);
+$white-border-fade: rgba($white, 0.1);
+$grey-dropshadow: rgba(153, 153, 153, 0.25);
+
+$blue-dark-fade: rgba($blue-dark, 0);
+$blue-light-fade: rgba($blue-light, 0);
+$blue-medium-fade: rgba($blue-medium, 0);
+$purple-fade: rgba($purple, 0);
+$green-fade: rgba($green, 0);
+$orange-fade: rgba($orange, 0);
+$red-fade: rgba($red, 0);
+$red-xxfade: rgba($red, 0.1);
+$teal-fade: rgba($teal, 0);
+$yellow-fade: rgba($yellow, 0);
+
+$fo-economica-color: $blue-light-accesability;
+$fo-economica-class-bkgd-color: rgba($blue-light-accesability, 0.05);
+
+$fo-clasica-color: $blue-medium;
+$fo-clasica-bkgd-color: rgba($blue-light, 0.04);
+$fo-clasica-class-bkgd-color: rgba($blue-light, 0.05);
+
+$fo-amplus-color: $blue-medium;
+$fo-amplus-bkgd-color: rgba($blue-light, 0.07);
+$fo-amplus-class-bkgd-color: rgba($blue-light, 0.08);
+
+$fo-flexible-color: $blue-medium;
+$fo-flexible-class-bkgd-color: rgba($blue-light, 0.09);
+$fo-flexible-bkgd-color: rgba($blue-light, 0.1);
+
+$fo-confort-color: $purple;
+$fo-confort-bkgd-color: rgba($purple, 0.1);
+$fo-confort-class-bkgd-color: rgba($purple, 0.07);
+
+$fo-premier-color: $purple;
+$fo-premier-bkgd-color: rgba($purple, 0.15);
+$fo-premier-class-bkgd-color: rgba($purple, 0.07);
+
+$seatmap-main-color: $am-blue;
+$seatmap-am-plus-color: $blue-light-accesability;
+$seatmap-exit-row-color: $teal;
+$seatmap-preferred-color: $green;
+$seatmap-premier-color: $purple;
+
+// Grid
+//
+// $bp-small - Small breakpoint size
+// $bp-medium - Medium-low breakpoint size
+// $bp-medium-high - Medium-high breakpoint size
+// $bp-large - Large breakpoint size
+// $bp-xlarge - Xlarge breakpoint size
+// $gutter-small - Small gutter size
+// $gutter-medium -  Medium-low gutter size
+// $gutter-medium-high - Medium-high gutter size
+// $gutter-large - Large gutter size
+//
+// Markup:
+// <div style="background-color: #CCCCCC; width: {$modifiers}; height: 40px;">
+//   {$modifiers}
+// </div>
+//
+//
+// Styleguide 0.1.2
+$bp-small: 320px !default;
+$bp-medium: 680px !default;
+$bp-medium-high: 960px !default;
+$bp-large: 1200px !default;
+$bp-xlarge: 1440px !default;
+$bp-homepage-max: 2000px !default;
+
+$margin-small: 20px !default;
+$margin-medium: 62px !default;
+$margin-medium-high: 62px !default;
+$margin-large: 80px !default;
+
+$gutter-small: 14px !default;
+$gutter-medium: 16px !default;
+$gutter-medium-high: 24px !default;
+$gutter-large: 32px !default;
+
+/* Assumes
+ * 'small': 6-col
+ * 'medium': 12-col
+ * 'medium-high': 12-col
+ * 'large': 12-col
+ */
+$col-3-small: calc(50% - 7px);
+$col-3-medium: calc(#{percentage(1/4)} - 12px);
+$col-4-medium: calc(#{percentage(1/3)} - 10.6666px);
+$col-6-medium: calc(50% - 8px);
+$col-8-medium: calc(#{percentage(2/3)} - 5.3333px);
+$col-2-medium-high: calc(#{percentage(1/6)} - 20px);
+$col-3-medium-high: calc(#{percentage(1/4)} - 18px);
+$col-4-medium-high: calc(#{percentage(1/3)} - 16px);
+$col-5-medium-high: calc(#{percentage(5/12)} - 14px);
+$col-6-medium-high: calc(#{percentage(1/2)} - 12px);
+$col-8-medium-high: calc(#{percentage(2/3)} - 8px);
+$col-10-medium-high: calc(#{percentage(5/6)} - 4px);
+$col-2-large: calc(#{percentage(1/6)} - 26.6666px);
+$col-3-large: calc(#{percentage(1/4)} - 24px);
+$col-4-large: calc(#{percentage(1/3)} - 21.3333px);
+$col-5-large: calc(#{percentage(5/12)} - 13.3333px);
+$col-6-large: calc(#{percentage(1/2)} - 10.6666px);
+$col-8-large: calc(#{percentage(2/3)} - 10.6666px);
+$col-10-large: calc(#{percentage(5/6)} - 5.3333px);
+
+$content-max-width: 1280px;
+$content-wrapper: 1440px; // $content-max-width + ($margin-large * 2)
+
+$confirmation-content-max-width: 740px;
+$confirmation-content-wrapper: 864px; // $confirmation-content-max-width + ($margin-medium * 2)
+
+$module-grid-max-width: 800px;
+$module-grid-wrapper: 924px;
+
+$height-header: 60px;
+$height-header-booking-small: 50px;
+$height-header-booking-large: 45px;
+
+// NOTE: Map breakpoint to seatmapMobileBreakpoint in
+// /scripts/components/global/seatmap.jsx
+$seatmap-mobile-breakpoint: 640px;
+$seatmap-modal-breakpoint: 1200px;
+
+// Maximum width for HomepageBooker
+$homepage-booker-max-width: 750px;
+
+// Maximum height for HomepageBooker en 1280x600
+$homepage-booker-max-height: 625px;
+$homepage-booker-max-width: 1366px;
+
+// Max width for BookerSelect section and BookerSelect-popup
+$booker-select-max-width: 340px;
+
+// Max width for Booking Flow Seatmap and components
+$seatmap-max-width: 1460px; // header actual max-width (1400) + (2 * 30) padding
+
+// Width of fare class toggle section on flight results list
+$fare-class-toggle-width: 256px;
+
+// Easing
+//
+// Styleguide 0.1.3
+$ease-cubic: cubic-bezier(0, 1, 0.5, 1);
+$ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+$ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+
+// Z-Index Scale (private vars)
+// see https://medium.com/@fat/
+//   mediums-css-is-actually-pretty-fucking-good-b8e2a6c78b06
+// --------------------------------------------------
+//
+// Styleguide 0.1.4
+$zIndex-0:     0;
+$zIndex-1:   100;
+$zIndex-2:   200;
+$zIndex-3:   300;
+$zIndex-4:   400;
+$zIndex-5:   500;
+$zIndex-6:   600;
+$zIndex-7:   700;
+$zIndex-8:   800;
+$zIndex-9:   900;
+$zIndex-10: 1000;
+
+// Z-Index Applications
+// --------------------------------------------------
+$zIndex--visHidden:     $zIndex-0;
+$zIndex--booker:        $zIndex-1;
+$zIndex--autocomplete:  $zIndex-1;
+$zIndex--adjacentEl:    $zIndex-1;
+$zIndex--stickyEl:      $zIndex-1;
+$zIndex--advisory:      $zIndex-2;
+$zIndex--tooltip:       $zIndex-2;
+$zIndex--fareCompTable: $zIndex-2;
+$zIndex--popup:         $zIndex-4;
+$zIndex--bookMenu:      $zIndex-4;
+$zIndex--datePicker:    $zIndex-5;
+$zIndex--loading:       $zIndex-5;
+$zIndex--header:        $zIndex-8;
+$zIndex--skipLink:      $zIndex-9;
+$zIndex--modal:         $zIndex-9;
+$zIndex--errorPage:     $zIndex-10;
+
+// Transitions
+//
+// Styleguide 0.1.5
+$transitionBackgroundColor: background-color 0.1s $ease-cubic;
+$transitionBorderColor: border-color 0.1s $ease-cubic;
+$transitionLinkColor: color 0.1s $ease-cubic;
+$transitionColor: color 0.1s $ease-cubic;
+
+// CMS Components
+
+$content-component-max-width: 1280px;
+$content-component-medium-width: 800px;
+$content-component-small-width: 520px;

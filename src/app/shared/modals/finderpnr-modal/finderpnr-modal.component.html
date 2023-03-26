@@ -1,0 +1,72 @@
+<div class="modal-content am-modal-content modal-xl text-white bg-am-medium-blue">
+    <div class="d-flex bg-am-medium-blue align-baseline justify-content-center bg-am-medium-blue">
+        <div class="fs-52px margin-title">
+            {{ 'findYouPNR' | translate}}
+        </div>
+        <div class="am-close-div bg-am-medium-blue">
+            <button type="button" class=" text-am-white am-modal-close" (click)="modal.dismiss()">
+                <!-- <i class="fas fa-times fa-2x"></i> -->
+                <img src="../../../../assets/images/close.svg" alt="close">
+            </button>
+        </div>
+    </div>
+    <div class="bg-am-medium-blue d-flex flex-column am-padding-body p-3 bg-am-medium-blue">
+        <div class="am-text-helper d-flex flex-row flex-wrap justify-content-center my-3">
+            <div class="text-center">
+                <p class="fs-22px my-2">
+                    {{ 'codeConfirmartion' | translate }}
+                </p>
+                <p class="fs-18px opacity-50 my-1">
+                    {{ 'pnrCompose' | translate }}
+                </p>
+                <p class="fs-18px opacity-50 my-1">
+                    {{ 'example' | translate }}: ILUVAM
+                </p>
+
+            </div>
+            <div class="text-center ">
+                <p class="fs-22px my-2">
+                    {{ 'ticketNumber' | translate }}
+                </p>
+                <p class="fs-18px opacity-50 my-1">
+                    Son los trece (13) dígitos de tu reservación.
+                </p>
+                <p class="fs-18px opacity-50 my-1">
+                    {{ 'example' | translate }}: 1234567890123
+                </p>
+            </div>
+        </div>
+        <div class="d-flex flex-row justify-content-center my-3">
+            <div class="zone-helper d-flex flex-row flex-wrap flex-grow-1 justify-content-around fs-22px text-center">
+                <div class="helper d-flex flex-column align-items-center justify-content-center">
+                    <div>
+                        <img src="../../../../assets/images/app.png">
+                    </div>
+                    <!--<div>
+                        App
+                    </div>
+                    -->
+                </div>
+
+                <div class="helper d-flex flex-column align-items-center justify-content-center">
+                    <div>
+                        <img src="../../../../assets/images/correo.png">
+                    </div>
+                    <!--<div>
+                        Correo de confirmación
+                    </div>-->
+                </div>
+                <div class="helper d-flex flex-column align-items-center justify-content-center">
+                    <div>
+                        <img src="../../../../assets/images/reservacion.png">
+                    </div>
+                    <!--<div>
+                        Tu reservación
+                    </div>-->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

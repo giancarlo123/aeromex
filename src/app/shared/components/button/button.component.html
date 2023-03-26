@@ -1,0 +1,12 @@
+<button
+  class="text-am-white rounded-pill fs-20px"
+  [style.width]="width"
+  [style.height]="height"
+  (click)="onClick()"
+  [disabled]="disabled"
+  [ngClass]="{
+    'bg-red border-0': theme === 'primary',
+    'bg-am-medium-blue border-am': theme === 'dark',
+    'bg-transparent border-am': theme === 'transparent'
+  }"
+>{{ text | translate }}</button>

@@ -1,0 +1,73 @@
+<nav class="fs-20px">
+    <div class="dropdown">
+        <a class="btn btn-light dropdown-toggle" href="#" role="button" id="tripsSelect" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <div class="d-flex">
+                <div class="nav-counter"> 1 of 3 </div>
+                <div class="nav-trip"> MEX -> CUN</div>
+            </div>            
+        </a>
+      
+        <div class="dropdown-menu" aria-labelledby="tripsSelect">
+          <a class="dropdown-item" href="#">Action</a>
+          <a class="dropdown-item" href="#">Another action</a>
+          <a class="dropdown-item" href="#">Something else here</a>
+        </div>
+      </div>
+    <div class="nav-notice"> Touch a seat to select it </div>
+    <div class="nav-subtotal">
+        <span class="my-1 text-am-blue-light fs-16px ">Sub Total</span>
+        <span>
+            <b>$160</b> <span class="fs-16px">  USD</span>
+        </span>
+    </div>
+    <div class="nav-exit"> 
+        <button (click)="onExit()">
+            SAVE AND EXIT
+        </button>
+    </div>
+</nav>
+<section>
+    <div id="airplane" #airplane>
+        <div class="am-map">
+            <div class="am-seats d-flex flex-column" *ngIf="seatMap && seatMap.seatBlocks">
+                <app-am-row-seat [seatDiv]='row'  *ngFor="let row of seatMap.seatBlocks" ></app-am-row-seat>                
+            </div>
+            
+            <!-- <img class="am-plane" src="../../../assets/images/planes/38A.png" alt="plane38A"> -->
+            
+        </div>
+        <div class="am-class-boxes" id="rateBox">
+            <div *ngIf="seatMap" class="text-am-dark-gray fs-18px am-name-airplane">
+                {{ seatMap.name }}
+            </div>
+            
+            <app-booking-class-boxes [id]="'premier'" [amClass]="'premier'">
+
+            </app-booking-class-boxes>
+            <app-booking-class-boxes [id]="'amplus'" [amClass]="'amplus'">
+
+            </app-booking-class-boxes>
+            <app-booking-class-boxes [id]="'preferred'" [amClass]="'preferred'">
+
+            </app-booking-class-boxes>
+            <app-booking-class-boxes [id]="'exitrow'" [amClass]="'exitrow'">
+
+            </app-booking-class-boxes>
+            <app-booking-class-boxes [id]="'default'" [amClass]="'default'">
+
+            </app-booking-class-boxes>
+        </div>
+    </div>
+</section>
+<footer class="fs-26px">
+    <div class="footer-passengers">
+        Passangers 1 of 8
+    </div>
+    <div class="footer-current-passengers">
+        Home Simpson
+    </div>
+    <div class="footer-button">
+        <!-- <button>NEXT PASSANGER</button> -->
+        <app-button text="NEXT PASSANGER" [width]="'250px'" height="85px" ></app-button>
+    </div>
+</footer>

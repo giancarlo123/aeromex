@@ -1,0 +1,104 @@
+{
+  "style": {
+    "background-image": "url(\"../../../assets/mages/planes/ERJ.png\")",
+    "background-size": "180%",
+    "height": "3380px"
+  },
+  "name": "Embraer ERJ-145",
+  "seatBlocks": [
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A"
+          ],
+          "rowStart": 1,
+          "rowEnd": 11,
+          "style": {
+            "padding-top": "658px",
+            "padding-right": "70px"
+          },
+          "seatStyle": {
+            "width": "82px",
+            "height": "82px",
+            "font-size": "20px"
+          },
+          "rowStyle": {
+            "padding-bottom": "15px"
+          }
+        },
+        {
+          "columns": [
+            "B",
+            "C"
+          ],
+          "rowStart": 3,
+          "rowEnd": 11,
+          "style": {
+            "padding-top": "866px"
+          },
+          "seatStyle": {
+            "width": "82px",
+            "height": "82px",
+            "font-size": "20px"
+          },
+          "rowStyle": {
+            "padding-bottom": "15px"
+          },
+          "showSectionInfo": "true"
+        }
+      ],
+      "sectionStyle": {
+        "margin-left": "40px"
+      }
+    },
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A"
+          ],
+          "rowStart": 12,
+          "rowEnd": 19,
+          "rowSkip": [13],
+          "style": {
+            "padding-top": "50px",
+            "padding-right": "70px"
+          },
+          "seatStyle": {
+            "width": "82px",
+            "height": "82px",
+            "font-size": "20px"
+          },
+          "rowStyle": {
+            "padding-bottom": "15px"
+          }
+        },
+        {
+          "columns": [
+            "B",
+            "C"
+          ],
+          "rowStart": 12,
+          "rowEnd": 19,
+          "rowSkip": [13],
+          "style": {
+            "padding-top": "50px"
+          },
+          "seatStyle": {
+            "width": "82px",
+            "height": "82px",
+            "font-size": "20px"
+          },
+          "rowStyle": {
+            "padding-bottom": "15px"
+          },
+          "showSectionInfo": "true"
+        }
+      ],
+      "sectionStyle": {
+        "margin-left": "40px"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+import { LoyaltyProgramsModel } from '../models';
+@Injectable({
+  providedIn: 'root'
+})
+export class LocalDataService {
+  url: string = "../../assets/data/resources/"
+  constructor(private http: HttpClient) { }
+
+  getLoyaltyPrograms( ): Observable<Array<LoyaltyProgramsModel>> {
+    return this.http.get<LoyaltyProgramsModel[]>('../../assets/data/resources/loyaltyPrograms.json', {}).pipe( 
+      map (( res ) => res.map(( data)=> new LoyaltyProgramsModel(data))
+      ));
+  }
+}

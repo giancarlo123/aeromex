@@ -1,0 +1,274 @@
+{
+  "style": {
+    "background-image": "url(\"../../../assets/images/planes/772.png\")",
+    "height": "3591px"
+  },
+  "name": "Boeing 777-200ER",
+  "seatBlocks": [
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A",
+            "B"
+          ],
+          "rowStart": 1,
+          "rowEnd": 4,
+          "style": {
+            "padding-top": "400px"
+          },
+          "seatStyle": {
+            "width": "57px",
+            "height": "57px"
+          },
+          "rowStyle": {
+            "padding-bottom": "34px"
+          }
+        },
+        {
+          "columns": [
+            "C",
+            "D",
+            "E"
+          ],
+          "rowStart": 1,
+          "rowEnd": 4,
+          "style": {
+            "padding-top": "373px",
+            "padding-left": "35px",
+            "padding-right": "35px"
+          },
+          "seatStyle": {
+            "width": "57px",
+            "height": "57px"
+          },
+          "rowStyle": {
+            "padding-bottom": "34px"
+          }
+        },
+        {
+          "columns": [
+            "F",
+            "G"
+          ],
+          "rowStart": 1,
+          "rowEnd": 4,
+          "style": {
+            "padding-top": "400px"
+          },
+          "seatStyle": {
+            "width": "57px",
+            "height": "57px"
+          },
+          "rowStyle": {
+            "padding-bottom": "34px"
+          },
+          "showSectionInfo": "true"
+        }
+      ]
+    },
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A",
+            "B"
+          ],
+          "rowStart": 5,
+          "rowEnd": 7,
+          "style": {
+            "padding-top": "210px"
+          },
+          "seatStyle": {
+            "width": "57px",
+            "height": "57px"
+          },
+          "rowStyle": {
+            "padding-bottom": "34px"
+          }
+        },
+        {
+          "columns": [
+            "C",
+            "D",
+            "E"
+          ],
+          "rowStart": 5,
+          "rowEnd": 7,
+          "style": {
+            "padding-top": "180px",
+            "padding-left": "35px",
+            "padding-right": "35px"
+          },
+          "seatStyle": {
+            "width": "57px",
+            "height": "57px"
+          },
+          "rowStyle": {
+            "padding-bottom": "34px"
+          }
+        },
+        {
+          "columns": [
+            "F",
+            "G"
+          ],
+          "rowStart": 5,
+          "rowEnd": 7,
+          "style": {
+            "padding-top": "210px"
+          },
+          "seatStyle": {
+            "width": "57px",
+            "height": "57px"
+          },
+          "rowStyle": {
+            "padding-bottom": "34px"
+          },
+          "showSectionInfo": "true"
+        }
+      ]
+    },
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rowStart": 8,
+          "rowEnd": 20,
+          "rowSkip": [13],
+          "style": {
+            "padding-top": "80px"
+          },
+          "seatStyle": {
+            "width": "41px",
+            "height": "41px"
+          },
+          "rowStyle": {
+            "padding-bottom": "4px"
+          }
+        },
+        {
+          "columns": [
+            "D",
+            "E",
+            "F"
+          ],
+          "rowStart": 8,
+          "rowEnd": 21,
+          "rowSkip": [13],
+          "style": {
+            "padding-top": "52px",
+            "padding-left": "42px",
+            "padding-right": "42px"
+          },
+          "seatStyle": {
+            "width": "41px",
+            "height": "41px"
+          },
+          "rowStyle": {
+            "padding-bottom": "4px"
+          }
+        },
+        {
+          "columns": [
+            "G",
+            "H",
+            "J"
+          ],
+          "rowStart": 8,
+          "rowEnd": 20,
+          "rowSkip": [13],
+          "style": {
+            "padding-top": "80px"
+          },
+          "seatStyle": {
+            "width": "41px",
+            "height": "41px"
+          },
+          "rowStyle": {
+            "padding-bottom": "4px"
+          },
+          "showSectionInfo": "true"
+        }
+      ],
+      "seatSections": [
+        {
+          "section": 2,
+          "style": {
+            "padding-top": "38px"
+          }
+        }
+      ]
+    },
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rowStart": 21,
+          "rowEnd": 33,
+          "rowSkip": [22],
+          "style": {
+            "padding-top": "274px"
+          },
+          "seatStyle": {
+            "width": "41px",
+            "height": "41px"
+          },
+          "rowStyle": {
+            "padding-bottom": "4px"
+          }
+        },
+        {
+          "columns": [
+            "D",
+            "E",
+            "F"
+          ],
+          "rowStart": 23,
+          "rowEnd": 34,
+          "style": {
+            "padding-top": "334px",
+            "padding-left": "42px",
+            "padding-right": "42px"
+          },
+          "seatStyle": {
+            "width": "41px",
+            "height": "41px"
+          },
+          "rowStyle": {
+            "padding-bottom": "4px"
+          }
+        },
+        {
+          "columns": [
+            "G",
+            "H",
+            "J"
+          ],
+          "rowStart": 21,
+          "rowEnd": 33,
+          "rowSkip": [22],
+          "style": {
+            "padding-top": "274px"
+          },
+          "seatStyle": {
+            "width": "41px",
+            "height": "41px"
+          },
+          "rowStyle": {
+            "padding-bottom": "4px"
+          },
+          "showSectionInfo": "true"
+        }
+      ]
+    }
+  ]
+}

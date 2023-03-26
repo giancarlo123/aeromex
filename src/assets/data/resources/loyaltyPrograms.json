@@ -1,0 +1,202 @@
+[
+  {
+    "id": "AM",
+    "name": "Aeromexico Club Premier",
+    "pattern": "^[0-9]{5,12}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.5_12_msg",
+    "max": "12",
+    "allowAlpha": false
+  },
+  {
+    "id": "DL",
+    "name": "Delta Air Lines Skymiles",
+    "pattern": "^[0-9]{10,10}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.10_msg",
+    "max": "10",
+    "allowAlpha": false
+  },
+  {
+    "id": "SU",
+    "name": "Aeroflot Bonus",
+    "pattern": "^[0-9]{4,10}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.4_10_msg",
+    "max": "10",
+    "allowAlpha": false
+  },
+  {
+    "id": "AR",
+    "name": "Aerolíneas Argentinas Aerolineas Plus",
+    "pattern": "^[0-9]{7,8}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.7_8_msg",
+    "max": "8",
+    "allowAlpha": false
+  },
+  {
+    "id": "UX",
+    "name": "Air Europa SUMA",
+    "pattern": "^[0-9]{10,10}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.10_msg",
+    "max": "10",
+    "allowAlpha": false
+  },
+  {
+    "id": "AF",
+    "name": "Air France Flying Blue",
+    "pattern": "^[0-9]{10,13}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.13_msg",
+    "max": "13",
+    "allowAlpha": false
+  },
+  {
+    "id": "AZ",
+    "name": "Alitalia Millemiglia",
+    "pattern": "^[0-9]{10,10}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.10_msg",
+    "max": "10",
+    "allowAlpha": false
+  },
+  {
+    "id": "AV",
+    "name": "Avianca Lifemiles",
+    "pattern": "^[0-9]{5,13}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.13_msg",
+    "max": "13",
+    "allowAlpha": true
+  },
+  {
+    "id": "AB",
+    "name": "Avianca Brasil Amigo",
+    "pattern": "^[0-9]{5,13}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.13_msg",
+    "max": "13",
+    "allowAlpha": true
+  },
+  {
+    "id": "ME",
+    "name": "MEA Cedar Miles",
+    "pattern": "^[0-9]{12,12}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.12_msg",
+    "max": "12",
+    "allowAlpha": false
+  },
+  {
+    "id": "CI",
+    "name": "China Airlines Dynasty",
+    "pattern": "^[a-zA-Z]{2}[0-9]{7}$",
+    "patternError": "addFrequentFlyer.invalidNumber.2d_9c_msg",
+    "max": "9",
+    "allowAlpha": true
+  },
+  {
+    "id": "MU",
+    "name": "China Eastern Miles",
+    "pattern": "^[0-9]{12,12}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.12_msg",
+    "max": "12",
+    "allowAlpha": false
+  },
+  {
+    "id": "CZ",
+    "name": "China Southern Sky Pearl club",
+    "pattern": "^[0-9]{11,19}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.11_19_msg",
+    "max": "19",
+    "allowAlpha": false
+  },
+  {
+    "id": "V3",
+    "name": "Copa Airlines ConnectMiles ",
+    "pattern": "^[0-9]{9,9}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.9_msg",
+    "max": "9",
+    "allowAlpha": false
+  },
+  {
+    "id": "OK",
+    "name": "Czech Airlines Ok Plus",
+    "pattern": "^[0-9]{8,8}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.8_msg",
+    "max": "8",
+    "allowAlpha": false
+  },
+  {
+    "id": "GA",
+    "name": "Garuda Airlines GarudaMiles ",
+    "pattern": "^[0-9]{9,9}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.9_msg",
+    "max": "9",
+    "allowAlpha": false
+  },
+  {
+    "id": "GO",
+    "name": "GOL Smiles",
+    "pattern": "^[0-9]{5,13}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.13_msg",
+    "max": "13",
+    "allowAlpha": true
+  },
+  {
+    "id": "KL",
+    "name": "KLM Flying Blue",
+    "pattern": "^[0-9]{13,13}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.13_msg",
+    "max": "13",
+    "allowAlpha": false
+  },
+  {
+    "id": "KQ",
+    "name": "Kenya Airways Flying Blue",
+    "pattern": "^[0-9]{10,10}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.10_msg",
+    "max": "10",
+    "allowAlpha": false
+  },
+  {
+    "id": "KE",
+    "name": "Korean Air SkyPass",
+    "pattern": "^[0-9]{9,10}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.9_10_msg",
+    "max": "10",
+    "allowAlpha": false
+  },
+  {
+    "id": "SV",
+    "name": "Saudi Airlines Alfursan",
+    "pattern": "^[0-9]{5,13}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.13_msg",
+    "max": "13",
+    "allowAlpha": true
+  },
+  {
+    "id": "RO",
+    "name": "Tarom Flying Blue",
+    "pattern": "^[0-9]{10,10}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.10_msg",
+    "max": "10",
+    "allowAlpha": false
+  },
+  {
+    "id": "VN",
+    "name": "Vietnam Airlines Golden Lotus Plus",
+    "pattern": "^[0-9]{8,10}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.8_10_msg",
+    "max": "10",
+    "allowAlpha": false
+  },
+  {
+    "id": "WS",
+    "name": "West Jet WestJet Rewards",
+    "pattern": "^[0-9]{5,13}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.13_msg",
+    "max": "13",
+    "allowAlpha": true
+  },
+  {
+    "id": "MF",
+    "name": "Xiamen Airlines Egret Club",
+    "pattern": "^[0-9]{10,10}?$",
+    "patternError": "addFrequentFlyer.invalidNumber.10_msg",
+    "max": "10",
+    "allowAlpha": false
+  }
+]

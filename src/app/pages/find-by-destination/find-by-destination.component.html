@@ -1,0 +1,103 @@
+<app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
+<section class="d-flex flex-column justify-content-center text-am-white" >
+    <div class="m-5">
+        <!-- Input código de reservación appAmInactive -->
+        <form class="am-form" novalidate [formGroup]="destinationFromGroup">
+            <div class="form-group">
+                <label class="text-left fs-28px opacity-75" for="searchInput">Enter the destination city, airport or flight number</label>
+                <div class="input-group input-group-size mb-3">
+                    <input
+                        appAmKeyboard
+                        [currentFormGroup]="destinationFromGroup"
+                        type="text"
+                        id="pnr"
+                        class="form-control input-height border-input"
+                        formControlName="pnr"
+                        name="pnr"
+                        autocomplete="off"
+                        [ngClass]="{'text-am-white': isSelectAirport}"
+                        >
+                    <div class="input-group-append"  style="border: unset">
+                        <button
+                            class="btn bg-am-ultra-light-blue search-button"
+                            type="button"
+                            id="button-addon2"
+                        >
+                            <i class="fas fa-search fa-2x"></i>
+                        </button>
+                    </div>
+                    
+                    <button
+                        class="am-button-clear am-destination-position animate__animated animate__fadeIn"
+                        [hidden]="pnrValue.length == 0"
+                        (click)="onClearTag()"
+                    >
+                        <i class="fa fa-times" aria-hidden="true"></i>
+                    </button>
+                    <div class="fs-36px text-am-blue-dark am-decription" *ngIf="isSelectAirport && selectedAirport">
+                        {{ selectedAirport.es_MX }} <span style="font-weight: 800;">{{selectedAirport.code}}</span>
+                    </div>
+                </div>
+                
+              
+            </div>
+            <div class="am-results my-3" *ngIf="airportsFinder.length > 0 && isSelectAirport === false">
+                <button type="button"
+                class="am-airport text-nowrap animate__animated animate__zoomIn" 
+                *ngFor="let airport of airportsFinder | slice:0:3 " 
+                (click)="onSelectAirport( airport )">
+                    <b>{{ airport.es_MX + '   '   }}</b> <span>&nbsp; {{ airport.code  }}</span>
+                </button>
+            </div>
+            <div class="form-row am-namesInputs" *ngIf="isSelectAirport === true">
+                <div class="form-group mr-3">
+                    <label class="fs-28px opacity-75" for="name">Name</label>
+                    <div class="">
+                        <input
+                            appAmKeyboard
+                            [currentFormGroup]="destinationFromGroup"
+                            formControlName="firstName"
+                            type="text" 
+                            class="form-control input-height am-width-input am-upper-case" 
+                            id="firstName"
+                            name="firstName"
+                            autocomplete="off"
+                        >
+
+                        <button
+                            class="am-button-clear am-right-clear animate__animated animate__fadeIn"
+                            *ngIf="firstNameValue.length > 0" 
+                            (click)="firstNameValue=''"
+                        >
+                            <i class="fa fa-times" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+                 <div class="form-group ml-3">
+                    <label class="fs-28px opacity-75" for="lastName">Last Name</label>
+                    <div class="">
+
+                        <input
+                        appAmKeyboard
+                        [currentFormGroup]="destinationFromGroup"
+                        formControlName="lastName"
+                        type="text"
+                        class="form-control input-height am-width-input am-upper-case"
+                        id="lastName"
+                        name="lastname"
+                        autocomplete="off"
+                        >
+                        <button
+                            class="am-button-clear am-right-clear animate__animated animate__fadeIn"
+                            *ngIf="lastNameValue.length > 0"
+                            (click)="lastNameValue=''"
+                            >
+                                <i class="fa fa-times" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+      </div>
+</section>
+<app-am-footer [showBack]="true" [showContinue]="true" (continue)="onLookupPNR()" (back)="onBack()"></app-am-footer>

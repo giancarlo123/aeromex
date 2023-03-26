@@ -1,0 +1,20 @@
+<div class="d-flex flex-row justify-content-around" (click)="open()">
+  <div class="flag flag-property" [ngClass]="{
+          'flag-mexico': globals.languageSelected.id === 'es-MX',
+          'flag-usa': globals.languageSelected.id === 'en-US',
+          'flag-france': globals.languageSelected.id === 'fr-FR',
+          'flag-holland': globals.languageSelected.id === 'nl-NL',
+          'flag-portuguese': globals.languageSelected.id === 'pt-BR',
+          'flag-japanese': globals.languageSelected.id === 'ja-JP',
+          'flag-chinese': globals.languageSelected.id === 'zh-CN',
+          'flag-korean': globals.languageSelected.id === 'ko-KR'
+          }">
+
+  </div>
+  <div class="d-flex flex-row fs-20px text-center fw-regular align-items-center ml-3">
+    <span>{{ globals.languageSelected.text }}</span>
+  </div>
+  <div class="d-flex flex-row align-items-center ml-4 mr-2">
+    <i class="fas fa-caret-down fa-1x"></i>
+  </div>
+</div>

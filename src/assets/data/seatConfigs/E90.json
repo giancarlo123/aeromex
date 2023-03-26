@@ -1,0 +1,165 @@
+{
+  "style": {
+    "background-image": "url(\"../../../assets/images/planes/E90.png\")",
+    "background-position": "-700px 0px",
+    "background-size": "180%",
+    "height": "3674px"
+  },
+  "name": "Embraer EMB-190",
+  "seatBlocks": [
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A"
+          ],
+          "rowStart": 2,
+          "rowEnd": 4,
+          "style": {
+            "padding-top": "680px",
+            "padding-right": "75px"
+          },
+          "seatStyle": {
+            "width": "90px",
+            "height": "90px",
+            "font-size": "20px"
+          },
+          "rowStyle": {
+            "padding-bottom": "26px"
+          }
+        },
+        {
+          "columns": [
+            "C",
+            "D"
+          ],
+          "rowStart": 1,
+          "rowEnd": 4,
+          "style": {
+            "padding-top": "562px"
+          },
+          "seatStyle": {
+            "width": "90px",
+            "height": "90px",
+            "font-size": "20px"
+          },
+          "rowStyle": {
+            "padding-bottom": "26px"
+          },
+          "showSectionInfo": "true"
+        }
+      ],
+      "sectionStyle": {
+        "margin-left": "60px"
+      },
+      "style": {
+        "left": "-170px",
+        "top": "0px"
+      }
+    },
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A",
+            "B"
+          ],
+          "rowStart": 5,
+          "rowEnd": 11,
+          "style": {
+            "padding-top": "12px",
+            "padding-right": "88px"
+          },
+          "seatStyle": {
+            "width": "62px",
+            "height": "62px",
+            "font-size": "20px"
+          },
+          "rowStyle": {
+            "padding-bottom": "11px"
+          }
+        },
+        {
+          "columns": [
+            "C",
+            "D"
+          ],
+          "rowStart": 5,
+          "rowEnd": 11,
+          "style": {
+            "padding-top": "12px"
+          },
+          "seatStyle": {
+            "width": "62px",
+            "height": "62px",
+            "font-size": "20px"
+          },
+          "rowStyle": {
+            "padding-bottom": "11px"
+          },
+          "showSectionInfo": "true"
+        }
+      ],
+      "sectionStyle": {
+        "margin-left": "35px"
+      },
+      "style": {
+        "left": "-170px",
+        "top": "25px"
+      }
+    },
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A",
+            "B"
+          ],
+          "rowStart": 12,
+          "rowEnd": 28,
+          "rowSkip": [13],
+          "style": {
+            "padding-top": "80px",
+            "padding-right": "88px"
+          },
+          "seatStyle": {
+            "width": "62px",
+            "height": "62px",
+            "font-size": "20px"
+          },
+          "rowStyle": {
+            "padding-bottom": "11px"
+          }
+        },
+        {
+          "columns": [
+            "C",
+            "D"
+          ],
+          "rowStart": 12,
+          "rowEnd": 28,
+          "rowSkip": [13],
+          "style": {
+            "padding-top": "80px"
+          },
+          "seatStyle": {
+            "width": "62px",
+            "height": "62px",
+            "font-size": "20px"
+          },
+          "rowStyle": {
+            "padding-bottom": "11px"
+          },
+          "showSectionInfo": "true"
+        }
+      ],
+      "sectionStyle": {
+        "margin-left": "35px"
+      },
+      "style": {
+        "left": "-170px",
+        "top": "45px"
+      }
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "style": {
+    "background-image": "url(\"../../../assets/images/planes/737.png\")",
+    "background-position": "-490px 0px",
+    "height": "2202px"
+  },
+  "name": "Boeing 737-700",
+  "seatBlocks": [
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A",
+            "B"
+          ],
+          "rowStart": 1,
+          "rowEnd": 3,
+          "style": {
+            "padding-top": "425px",
+            "padding-right": "41px"
+          },
+          "seatStyle": {
+            "width": "57px",
+            "height": "57px"
+          },
+          "rowStyle": {
+            "padding-bottom": "10px"
+          }
+        },
+        {
+          "columns": [
+            "E",
+            "F"
+          ],
+          "rowStart": 1,
+          "rowEnd": 3,
+          "style": {
+            "padding-top": "425px"
+          },
+          "seatStyle": {
+            "width": "57px",
+            "height": "57px"
+          },
+          "rowStyle": {
+            "padding-bottom": "10px"
+          },
+          "showSectionInfo": "true"
+        }
+      ],
+      "sectionStyle": {
+        "margin-left": "95px",
+        "margin-top": "-60px"
+      },
+      "style": {
+        "left": "-235px"
+      }
+    },
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rowStart": 6,
+          "rowEnd": 11,
+          "style": {
+            "padding-top": "20px",
+            "padding-right": "32px"
+          },
+          "seatStyle": {
+            "width": "41px",
+            "height": "41px"
+          },
+          "rowStyle": {
+            "padding-bottom": "4px"
+          }
+        },
+        {
+          "columns": [
+            "D",
+            "E",
+            "F"
+          ],
+          "rowStart": 6,
+          "rowEnd": 11,
+          "style": {
+            "padding-top": "20px"
+          },
+          "seatStyle": {
+            "width": "41px",
+            "height": "41px"
+          },
+          "rowStyle": {
+            "padding-bottom": "4px"
+          },
+          "showSectionInfo": "true"
+        }
+      ],
+      "sectionStyle": {
+        "margin-left": "75px",
+        "margin-top": "15px"
+      },
+      "style": {
+        "left": "-235px"
+      }
+    },
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A",
+            "B"
+          ],
+          "rowStart": 12,
+          "rowEnd": 12,
+          "style": {
+            "padding-right": "32px"
+          },
+          "seatStyle": {
+            "width": "41px",
+            "height": "41px"
+          },
+          "rowStyle": {
+            "padding-bottom": "4px"
+          }
+        },
+        {
+          "columns": [
+            "C",
+            "D"
+          ],
+          "rowStart": 12,
+          "rowEnd": 12,
+          "seatStyle": {
+            "width": "41px",
+            "height": "41px"
+          },
+          "rowStyle": {
+            "padding-bottom": "4px"
+          },
+          "showSectionInfo": "true"
+        }
+      ],
+      "sectionStyle": {
+        "margin-left": "123px"
+      },
+      "style": {
+        "left": "-230px"
+      }
+    },
+    {
+      "seatDivs": [
+        {
+          "columns": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rowStart": 14,
+          "rowEnd": 25,
+          "style": {
+            "padding-right": "32px"
+          },
+          "seatStyle": {
+            "width": "41px",
+            "height": "41px"
+          },
+          "rowStyle": {
+            "padding-bottom": "4px"
+          }
+        },
+        {
+          "columns": [
+            "D",
+            "E",
+            "F"
+          ],
+          "rowStart": 14,
+          "rowEnd": 25,
+          "seatStyle": {
+            "width": "41px",
+            "height": "41px"
+          },
+          "rowStyle": {
+            "padding-bottom": "4px"
+          },
+          "showSectionInfo": "true"
+        }
+      ],
+      "style": {
+        "left": "-230px"
+      }
+    }
+  ]
+}

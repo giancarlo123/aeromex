@@ -1,0 +1,42 @@
+<div class="am-container text-am-blue-dark animate__animated animate__fadeInUp animate__slow" appAmInactive>
+    <p class="am-title fs-52px ">Frequent flyer program </p>
+    <p class="am-description fs-22px my-5">Choose the passengers you want to enter Frequent flyer program</p>
+    <div>
+        <div class="am-head-row fs-15px text-am-dark-gray">
+            <div>Passangers</div>
+            <div>Frecuent flyer progam</div>
+            <div>Modify</div>
+        </div>
+        <div class="am-body scroll">
+            <div class="am-body-row" *ngFor="let item of passengers">
+                <div class="am-column fs-24px">{{ item.displayName }}</div>
+                <div class="am-column">
+                    <div class="item.frequentFlyerNumber">
+                        <div>
+                            {{ item.frequentFlyerProgram | loyaltyPrograms}}
+                        </div>
+                        <div>
+                            {{ item.frequentFlyerNumber }}
+                        </div>
+                    </div>
+                    <div *ngIf="!item.frequentFlyerNumber" class="fs-18px text-am-medium-gray opacity-50">
+                        No frequent flyer mumber
+                    </div>
+                </div>
+                <div class="am-column">
+                    <button class="am-add-button" (click)="onAdd(item)">
+                        ADD
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+<app-am-footer 
+    [showBack]="true" 
+    [showContinue]="true"
+    theme="am-theme-blue"
+    (back)="onBack()" 
+    (continue)="onSave()"
+></app-am-footer>

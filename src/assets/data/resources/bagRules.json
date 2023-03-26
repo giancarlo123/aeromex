@@ -1,0 +1,2293 @@
+{
+  "MEXICO": {
+    "languages": [
+      "es_MX"
+    ],
+    "MAIN": {
+      "en_US": {
+        "checkedIn": {
+          "number": "1 (Basic & Classic: 0)**",
+          "note": "Basic fare does not include checked baggage",
+          "weight": "25 kg (55 lbs) max. Fee for overweight bags: 700 MXN (25.1-32.0 kg) and 1300 MXN (32.1-45 kg).",
+          "dimensions": "Maximum linear surface of each piece (Length+Width+Height): 158 cm (62\")"
+        },
+        "carryon": {
+          "number": "2 (Basic not included)",
+          "weight": "10 kg (22 lbs) max for both",
+          "dimensions": "Maximum linear dimensions of 115 cm (45\"). (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "2 bassinet or stroller",
+          "weight": "23 kg (50 lb) max. Fee for overweight bags: $900 MXN (24-32 kg)",
+          "dimensions": "Maximum linear dimensions of 115 cm (45\")"
+        }
+      },
+      "kr_KR": {
+        "checkedIn": {
+          "number": "1 (기본 & 클래식: 0)**",
+          "note": "기본 요금에는 수하물이 포함되어 있지 않습니다",
+          "weight": "최대 25 kg (55 lbs) 과중량 백 수수료: 700 MXN (25.1-32.0 kg) 및 1300 MXN (32.1-45 kg).",
+          "dimensions": "개별 피스의 최대 선형 표면(길이+너비+높이): 158 cm(62\")"
+        },
+        "carryon": {
+          "number": "2 (기본은 포함되어 있지 않음)",
+          "weight": "최대 10 kg(22 lbs)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수. (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "최대 3 kg(6.6 lbs)",
+          "dimensions": "해당 없음"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "해당 없음",
+          "dimensions": "해당 없음"
+        },
+        "infant": {
+          "number": "2 요람 또는 유모차",
+          "weight": "최대 23 kg (50lb). 초과 중량 요금 : $900 MXN (24-32 kg)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수"
+        }
+      },
+      "zh_CN": {
+        "checkedIn": {
+          "number": "1 (基本价位&标准价位：0)**",
+          "note": "基本價格不包括托運行李",
+          "weight": "以25公斤 (55 磅) 为限. 超重行李费：700 MXN (25.1-32.0 kg) 和 1300 MXN (32.1-45 kg)。",
+          "dimensions": "每件行李的三边之和不得超过 (长+宽+高)：158厘米/62英寸"
+        },
+        "carryon": {
+          "number": "2（不包含基本价位）",
+          "weight": "两件仅限10公斤（22磅）",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）。 (56x36x23 厘米 / 22x14x9英寸)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "以3公斤 (6.6 磅) 为限",
+          "dimensions": "不适用"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "不适用",
+          "dimensions": "不适用"
+        },
+        "infant": {
+          "number": "2 一辆折叠式婴儿车或摇篮",
+          "weight": "以23公斤 (55 磅) 为限. 超重行李费：900 MXN (24-32 kg)",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）"
+        }
+      },
+      "fr_FR": {
+        "checkedIn": {
+          "number": "1 (Basique & Classique: 0)**",
+          "note": "Le tarif de base ne comprend pas un bagage en soute",
+          "weight": "Maximum 25 kg (55 lb). Tarif pour excédent de bagages: 700 MXN (25.1-32.0 kg) et 1300 MXN (32.1-45 kg).",
+          "dimensions": "Surface linéaire maximale de chaque bagage (longueur+largeur+hauteur) : 158 cm/62°"
+        },
+        "carryon": {
+          "number": "2 (Basique non inclus)",
+          "weight": "Maximum 10 kg (22 lb) pour les deux",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°).  (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Maximum 3 kg  (6.6 lb)",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "2 poussette ou couffin",
+          "weight": "Maximum 23 kg (50 lb). Tarif pour excédent de bagages: $900 MXN (24-32 kg)",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°)"
+        }
+      },
+      "du_NL": {
+        "checkedIn": {
+          "number": "1 (Grundtarif & klassischer Tarif)**",
+          "note": "Der Grundpreis beinhaltet kein aufgegebenes Gepäck",
+          "weight": "25 kg (55 lbs) max. Tarief overbagage: 700 MXN (25.1-32.0 kg) en 1300 MXN (32.1-45 kg).",
+          "dimensions": "Maximale som van lengte, breedte en diepte van elk stuk (lengte + breedte + diepte): 158 cm/62o"
+        },
+        "carryon": {
+          "number": "2 (Grundtarif nicht einschliesslich)",
+          "weight": "Maximum 10 kg (22 lb) voor beide",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o). (56x36x23 cm / 22ox14ox9o)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max.",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "2 Kinderwagen, reiswieg of wieg",
+          "weight": "23 kg (50 lb) max. Tarief overbagage: $900 MXN (24-32 kg)",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o)"
+        }
+      },
+      "ja_JP": {
+        "checkedIn": {
+          "number": "1（基本料金＆クラシック料金：０）**",
+          "note": "基本料金にはチェック袋は含まれていません",
+          "weight": "最大25 kg (55 ポンド). 超過料金: 700 MXN (25.1-32.0 kg) と 1300 MXN (32.1-45 kg).",
+          "dimensions": "各最大直線寸法 (縦+横+高さ):158cm/62°"
+        },
+        "carryon": {
+          "number": "2 (基本料金には含まれていません)",
+          "weight": "両方で最大10 kg（22ポンド）",
+          "dimensions": "最大直線寸法115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "最大3kg (6.6 ポンド)",
+          "dimensions": "適用されません"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "適用されません",
+          "dimensions": "適用されません"
+        },
+        "infant": {
+          "number": "2 一つのベビーカー、バシネット",
+          "weight": "最大23kg (50 ポンド). 超過料金: 900 MXN (24-32 kg)",
+          "dimensions": "最大直線寸法115cm (45°)"
+        }
+      },
+      "pt_PT": {
+        "checkedIn": {
+          "number": "1 (Básica & Clássica: 0)**",
+          "note": "Taxa básica não inclui uma mala despachada",
+          "weight": "Máx. 25 kg (55 libras). Taxa de excesso de bagagem: MXN 700 (25.1-32.0 kg) e MXN 1300 (32-45 kg).",
+          "dimensions": "Superfície linear máxima de cada item de bagagem (comprimento + largura + altura): 158cm/62°"
+        },
+        "carryon": {
+          "number": "2 (Básica não incluído)",
+          "weight": "Máx. 10 kg (22 libras)  para ambas",
+          "dimensions": "Superfície linear de no máx. 115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Máx. 3 kg (6.6 libras)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "2 carrinho de bebê ou berço ou moisés",
+          "weight": "Máx. 23 kg (50 libras). Taxa de excesso de bagagem: MXN 900 (24-32 kg)",
+          "dimensions": "Superfície linear de no máx. 115cm (45°)"
+        }
+      },
+      "es_MX": {
+        "checkedIn": {
+          "number": "1 (Básica & Clásica: 0)**",
+          "note": "Tarifa básica no incluye maleta documentada",
+          "weight": "Max 25 kg (55 lb). Cargo por sobrepeso: 700 MXN (25.1-32.0 kg) Y 1300 MXN (32.1-45 kg).",
+          "dimensions": "Superficie lineal máxima de cada pieza (largo+ancho+alto): 158 cm/62\""
+        },
+        "carryon": {
+          "number": "2 (Básica no incluido)",
+          "weight": "Max 10 kg (22 lb) entre ambas",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\"). (56x36x23 cm / 22\"x14\"x9\")"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Max 3 kg (6.6 lb)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "2 carriola o bambineto o moisés",
+          "weight": "Max 23 kg (50 lb). Cargo por sobrepeso: $900 MXN (24-32 kg)",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\")"
+        }
+      }
+    },
+    "PREMIER": {
+      "en_US": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "Basic fare does not include checked baggage",
+          "weight": "32 kg (66 lbs) max. Fee for overweight bags: 1300 MXN (32.1-45 kg).",
+          "dimensions": "Maximum linear surface of each piece (Length+Width+Height): 158 cm (62\")"
+        },
+        "carryon": {
+          "number": "2 (Basic not included)",
+          "weight": "18 kg (39 lb) max for both",
+          "dimensions": "Maximum linear dimensions of 115 cm(45\"). (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "2 bassinet or stroller",
+          "weight": "Max 23 kg (50 lbs). Fee for overweight bags: $900 (24-32 kg)",
+          "dimensions": "Maximum linear dimensions of 115 cm (45\")"
+        }
+      },
+      "kr_KR": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "기본 요금에는 수하물이 포함되어 있지 않습니다",
+          "weight": "최대 32 kg (66 lbs) 과중량 백 수수료: 1300 MXN (32.1-45 kg).",
+          "dimensions": "개별 피스의 최대 선형 표면(길이+너비+높이): 158 cm(62\")"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "최대 18 kg (39 lbs)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수. (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "최대 3 kg(6.6 lbs)",
+          "dimensions": "해당 없음"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "해당 없음",
+          "dimensions": "해당 없음"
+        },
+        "infant": {
+          "number": "2 요람 또는 유모차",
+          "weight": "최대 23kg (50 lb). 초과 중량 요금 : $ 900 (24-32 kg)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수"
+        }
+      },
+      "zh_CN": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "基本價格不包括托運行李",
+          "weight": "以32公斤 (66 磅) 为限. 超重行李费：每公斤99比索。",
+          "dimensions": "每件行李的三边之和不得超过 (长+宽+高)：1300 MXN (32.1-45 kg)。"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "两件仅限18公斤（39磅）",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）。 (56x36x23 厘米 / 22x14x9英寸)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "以3公斤 (6.6 磅) 为限",
+          "dimensions": "不适用"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "不适用",
+          "dimensions": "不适用"
+        },
+        "infant": {
+          "number": "2 一辆折叠式婴儿车或摇篮",
+          "weight": "以23公斤 (50 磅) 为限. 超重行李费：900 MXN (24-32 kg)",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）"
+        }
+      },
+      "fr_FR": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "Le tarif de base ne comprend pas un bagage en soute",
+          "weight": "Maximum 32 kg (66 lb). Tarif pour excédent de bagages : 1300 MXN (32.1-45 kg).",
+          "dimensions": "Surface linéaire maximale de chaque bagage (longueur+largeur+hauteur) : 158 cm/62°"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Maximum 18 kg (39 lb) pour les deux",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°).  (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Maximum 3 kg (6.6 lb)",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "2 poussette ou couffin",
+          "weight": "Maximum 23 kg (50 lb). Tarif pour excédent de bagages: $900 MXN (24-32 kg)",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°)"
+        }
+      },
+      "du_NL": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "Der Grundpreis beinhaltet kein aufgegebenes Gepäck",
+          "weight": "32 kg (66 lbs) max. Tarief overbagage: 1300 MXN (32.1-45 kg).",
+          "dimensions": "Maximale som van lengte, breedte en diepte van elk stuk (lengte + breedte + diepte): 158 cm/62o"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "18 kg (39 lbs) voor beide",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o). (56x36x23 cm / 22ox14ox9o)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max.",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "2 Kinderwagen, reiswieg of wieg",
+          "weight": "23 kg (50 lb) max. Tarief overbagage: $900 MXN (24-32 kg)",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o)"
+        }
+      },
+      "ja_JP": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "基本料金にはチェック袋は含まれていません",
+          "weight": "最大32 kg (66 ポンド). 超過料金: 1300 MXN (32.1-45 kg).",
+          "dimensions": "各最大直線寸法 (縦+横+高さ):158cm/62°"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "両方で最大18 kg（39ポンド)",
+          "dimensions": "最大直線寸法115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "最大3kg (6.6 ポンド)",
+          "dimensions": "適用されません"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "適用されません",
+          "dimensions": "適用されません"
+        },
+        "infant": {
+          "number": "2 一つのベビーカー、バシネット",
+          "weight": "最大23 kg (50 ポンド). 超過料金: 900 MXN (24-32 kg)",
+          "dimensions": "最大直線寸法115cm (45°)"
+        }
+      },
+      "pt_PT": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "Taxa básica não inclui uma mala despachada",
+          "weight": "Máx. 32 kg (66 libras). Taxa de excesso de bagagem: MXN 1300 (32.1-45 kg).",
+          "dimensions": "Superfície linear máxima de cada item de bagagem (comprimento + largura + altura): 158cm/62°"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Máx. 18 kg (39 libras) para ambas",
+          "dimensions": "Superfície linear de no máx. 115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Máx. 3 kg (6.6 libras)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "2 carrinho de bebê ou berço ou moisés",
+          "weight": "Máx. 23 kg (50 libras). Taxa de excesso de bagagem: MXN 900 (24-32 kg)",
+          "dimensions": "Superfície linear de no máx. 115cm (45°)"
+        }
+      },
+      "es_MX": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "Tarifa básica no incluye maleta documentada",
+          "weight": "Max 32 kg (70 lb). Cargo por sobrepeso: 1300 MXN (32.1-45 kg).",
+          "dimensions": "Superficie lineal máxima de cada pieza (largo+ancho+alto): 158 cm/62\""
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Max 18 kg (39 lb) entre ambas",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\"). (56x36x23 cm / 22\"x14\"x9\")"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Max 3 kg (6.6 lb)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "2 carriola o bambineto o moisés",
+          "weight": "Max 23 kg (50 lb). Cargo por sobrepeso: $900 MXN (24-32 kg)",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\")"
+        }
+      }
+    }
+  },
+  "USA": {
+    "languages": [
+      "en_US"
+    ],
+    "MAIN": {
+      "en_US": {
+        "checkedIn": {
+          "number": "0",
+          "note": "Basic fare does not include checked baggage",
+          "weight": "23 kg (50 lbs) max. Fee for overweight bags: 1800 MXN (23.1-31.9 kg) and 3600 MXN (32.1-45 kg).",
+          "dimensions": "Maximum linear surface of each piece (Length+Width+Height): 158 cm (62\")"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "10 kg (22 lbs) max",
+          "dimensions": "Maximum linear dimensions of 115 cm (45\"). (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 + bassinet or stroller",
+          "weight": "20 kg (44 lb) max",
+          "dimensions": "Maximum linear dimensions of 115 cm (45\")"
+        }
+      },
+      "kr_KR": {
+        "checkedIn": {
+          "number": "0",
+          "note": "기본 요금에는 수하물이 포함되어 있지 않습니다",
+          "weight": "최대 23 kg(50 lbs) 과중량 백 수수료: 1800 MXN (23.1-31.9 kg) 및 3600 MXN (32.1-45 kg).",
+          "dimensions": "개별 피스의 최대 선형 표면(길이+너비+높이): 158 cm(62\")"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "최대 10 kg(22 lbs)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수. (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "최대 3 kg(6.6 lbs)",
+          "dimensions": "해당 없음"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "해당 없음",
+          "dimensions": "해당 없음"
+        },
+        "infant": {
+          "number": "1 + 요람 또는 유모차",
+          "weight": "최대 20 kg(44 lbs)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수"
+        }
+      },
+      "zh_CN": {
+        "checkedIn": {
+          "number": "0",
+          "note": "基本價格不包括托運行李",
+          "weight": "以23公斤 (50 磅) 为限. 超重行李费：1800 MXN (23.1-31.9 kg) 和 3600 MXN (32.1-45 kg)。",
+          "dimensions": "每件行李的三边之和不得超过 (长+宽+高)：158厘米/62英寸"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "以10公斤 (22 磅) 为限",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）。 (56x36x23 厘米 / 22x14x9英寸)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "以3公斤 (6.6 磅) 为限",
+          "dimensions": "不适用"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "不适用",
+          "dimensions": "不适用"
+        },
+        "infant": {
+          "number": "1 + 一辆折叠式婴儿车或摇篮",
+          "weight": "以20公斤 (44 磅) 为限",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）"
+        }
+      },
+      "fr_FR": {
+        "checkedIn": {
+          "number": "0",
+          "note": "Le tarif de base ne comprend pas un bagage en soute",
+          "weight": "Maximum 23 kg (50 lb). Tarif pour excédent de bagages: 1800 MXN (23.1-31.9 kg) et 3600 MXN (32.1-45 kg).",
+          "dimensions": "Surface linéaire maximale de chaque bagage (longueur+largeur+hauteur): 158 cm/62°"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Maximum 10 kg  (22 lb)",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°).  (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Maximum 3 kg  (6.6 lb)",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 + Une poussette ou un couffin",
+          "weight": "Maximum 20 kg  (44 lb)",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°)"
+        }
+      },
+      "du_NL": {
+        "checkedIn": {
+          "number": "0",
+          "note": "Der Grundpreis beinhaltet kein aufgegebenes Gepäck",
+          "weight": "23 kg (50 lbs) max. Tarief overbagage: 1800 MXN (23.1-31.9 kg) en 3600 MXN (32.1-45 kg).",
+          "dimensions": "Maximale som van lengte, breedte en diepte van elk stuk (lengte + breedte + diepte): 158 cm/62o"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "10 kg (22 lbs) max.",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o). (56x36x23 cm / 22ox14ox9o)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max.",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 + Kinderwagen, reiswieg of wieg",
+          "weight": "20 kg (44 lb) max.",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o)"
+        }
+      },
+      "ja_JP": {
+        "checkedIn": {
+          "number": "0",
+          "note": "基本料金にはチェック袋は含まれていません",
+          "weight": "最大23kg (50 ポンド). 超過料金: 1800 MXN (23.1-31.9 kg) と 3600 MXN (32.1-45 kg).",
+          "dimensions": "各最大直線寸法 (縦+横+高さ):158cm/62°"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "最大10kg (22 ポンド)",
+          "dimensions": "最大直線寸法115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "最大3kg (6.6 ポンド)",
+          "dimensions": "適用されません"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "適用されません",
+          "dimensions": "適用されません"
+        },
+        "infant": {
+          "number": "1 + 一つのベビーカー、バシネット",
+          "weight": "最大20kg (44 ポンド)",
+          "dimensions": "最大直線寸法115cm (45°)"
+        }
+      },
+      "pt_PT": {
+        "checkedIn": {
+          "number": "0",
+          "note": "Taxa básica não inclui uma mala despachada",
+          "weight": "Máx. 23 kg (50 libras). Taxa de excesso de bagagem: MXN 1800 (23.1-31.9 kg) e MXN 3600 (32-45 kg).",
+          "dimensions": "Superfície linear máxima de cada item de bagagem (comprimento + largura + altura): 158cm/62°"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Máx. 10 kg (22 libras)",
+          "dimensions": "Superfície linear de no máx. 115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Máx. 3 kg (6.6 libras)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "1 + Um carrinho de bebê ou berço ou moisés",
+          "weight": "Máx. 20 kg (44 libras)",
+          "dimensions": "Superfície linear de no máx. 115cm (45°)"
+        }
+      },
+      "es_MX": {
+        "checkedIn": {
+          "number": "0",
+          "note": "Tarifa básica no incluye maleta documentada",
+          "weight": "Max 23 kg (50 lb). Cargo por sobrepeso: 1800 MXN (23.1-31.9 kg) Y 3600 MXN (32.1-45 kg).",
+          "dimensions": "Superficie lineal máxima de cada pieza (largo+ancho+alto): 158 cm/62\""
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Max 10 kg (22 lb)",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\"). (56x36x23 cm / 22\"x14\"x9\")"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Max 3 kg (6.6 lb)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "1 + Una carriola o bambineto o moisés",
+          "weight": "Max 20 kg (44 lb)",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\")"
+        }
+      }
+    },
+    "PREMIER": {
+      "en_US": {
+        "checkedIn": {
+          "number": "2",
+          "note": "Basic fare does not include checked baggage",
+          "weight": "32 kg (70 lbs) max. Fee for overweight bags: 3600 MXN (32.1-45 kg).",
+          "dimensions": "Maximum linear surface of each piece (Length+Width+Height): 158 cm (62\")"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "18 kg (39 lbs) max",
+          "dimensions": "Maximum linear dimensions of 115 cm(45\"). (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 + bassinet or stroller",
+          "weight": "20 kg (44 lb) max",
+          "dimensions": "Maximum linear dimensions of 115 cm(45\")"
+        }
+      },
+      "kr_KR": {
+        "checkedIn": {
+          "number": "2",
+          "note": "기본 요금에는 수하물이 포함되어 있지 않습니다",
+          "weight": "최대 32 kg(70 lbs) 과중량 백 수수료: 3600 MXN (32.1-45 kg).",
+          "dimensions": "개별 피스의 최대 선형 표면(길이+너비+높이): 158 cm(62\")"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "최대 18 kg(39 lbs)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수. (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "최대 3 kg(6.6 lbs)",
+          "dimensions": "해당 없음"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "해당 없음",
+          "dimensions": "해당 없음"
+        },
+        "infant": {
+          "number": "1 + 요람 또는 유모차",
+          "weight": "최대 20 kg(44 lbs)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수"
+        }
+      },
+      "zh_CN": {
+        "checkedIn": {
+          "number": "2",
+          "note": "基本價格不包括托運行李",
+          "weight": "以32公斤 (70 磅) 为限. 超重行李费：3600 MXN (32.1-45 kg)。",
+          "dimensions": "每件行李的三边之和不得超过 (长+宽+高)：158厘米/62英寸"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "以18公斤 (39 磅) 为限",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）。 (56x36x23 厘米 / 22x14x9英寸)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "以3公斤 (6.6 磅) 为限",
+          "dimensions": "不适用"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "不适用",
+          "dimensions": "不适用"
+        },
+        "infant": {
+          "number": "1 + 一辆折叠式婴儿车或摇篮",
+          "weight": "以20公斤 (44 磅) 为限",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）"
+        }
+      },
+      "fr_FR": {
+        "checkedIn": {
+          "number": "2",
+          "note": "Le tarif de base ne comprend pas un bagage en soute",
+          "weight": "Maximum 32 kg (70 lb). Tarif pour excédent de bagages: 3600 MXN (32.1-45 kg).",
+          "dimensions": "Surface linéaire maximale de chaque bagage (longueur+largeur+hauteur) : 158 cm/62°"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "Maximum 18 kg  (39 lb)",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°).  (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Maximum 3 kg  (6.6 lb)",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 + Une poussette ou un couffin",
+          "weight": "Maximum 20 kg  (44 lb)",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°)"
+        }
+      },
+      "du_NL": {
+        "checkedIn": {
+          "number": "2",
+          "note": "Der Grundpreis beinhaltet kein aufgegebenes Gepäck",
+          "weight": "32 kg (70 lbs) max. Tarief overbagage: 3600 MXN (32.1-45 kg).",
+          "dimensions": "Maximale som van lengte, breedte en diepte van elk stuk (lengte + breedte + diepte): 158 cm/62o"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "18 kg (39 lbs) max.",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o). (56x36x23 cm / 22ox14ox9o)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max.",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 + Kinderwagen, reiswieg of wieg",
+          "weight": "20 kg (44 lbs) max.",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o)"
+        }
+      },
+      "ja_JP": {
+        "checkedIn": {
+          "number": "2",
+          "note": "基本料金にはチェック袋は含まれていません",
+          "weight": "最大32kg (70 ポンド). 超過料金: 3600 MXN (32.1-45 kg).",
+          "dimensions": "各最大直線寸法 (縦+横+高さ):158cm/62°"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "最大18kg (39 ポンド)",
+          "dimensions": "最大直線寸法115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "最大3kg (6.6 ポンド)",
+          "dimensions": "適用されません"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "適用されません",
+          "dimensions": "適用されません"
+        },
+        "infant": {
+          "number": "1 + 一つのベビーカー、バシネット",
+          "weight": "最大20kg (44 ポンド)",
+          "dimensions": "最大直線寸法115cm (45°)"
+        }
+      },
+      "pt_PT": {
+        "checkedIn": {
+          "number": "2",
+          "note": "Taxa básica não inclui uma mala despachada",
+          "weight": "Máx. 32 kg (70 libras). Taxa de excesso de bagagem: MXN 3600 (32.1-45 kg).",
+          "dimensions": "Superfície linear máxima de cada item de bagagem (comprimento + largura + altura): 158cm/62°"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "Máx. 18 kg (39 libras)",
+          "dimensions": "Superfície linear de no máx. 115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Máx. 3 kg (6.6 libras)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "1 + Um carrinho de bebê ou berço ou moisés",
+          "weight": "Máx. 20 kg (44 libras)",
+          "dimensions": "Superfície linear de no máx. 115cm (45°)"
+        }
+      },
+      "es_MX": {
+        "checkedIn": {
+          "number": "2",
+          "note": "Tarifa básica no incluye maleta documentada",
+          "weight": "Max 32 kg (70 lb). Cargo por sobrepeso: 3600 MXN (32.1-45 kg).",
+          "dimensions": "Superficie lineal máxima de cada pieza (largo+ancho+alto): 158 cm/62\""
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "Max 18 kg (39 lb)",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\"). (56x36x23 cm / 22\"x14\"x9\")"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Max 3 kg (6.6 lb)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "1 + Una carriola o bambineto o moisés",
+          "weight": "Max 20 kg (44 lb)",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\")"
+        }
+      }
+    }
+  },
+  "CARIBBEANCENTRALSOUTHAMERICA": {
+    "languages": [
+      "es_MX",
+      "pt_PT",
+      "fr_FR"
+    ],
+    "MAIN": {
+      "en_US": {
+        "checkedIn": {
+          "number": "1 (Basic & Classic: 0)**",
+          "note": "Basic fare does not include checked baggage",
+          "weight": "23 kg (50 lbs) max. Fee for overweight bags: 1800 MXN (23.1-31.9 kg) and 3600 MXN (32.1-45 kg).",
+          "dimensions": "Maximum linear surface of each piece (Length+Width+Height): 158 cm (62\")"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "10 kg (22 lbs) maximum for both",
+          "dimensions": "Maximum linear dimensions of 115 cm (45\"). (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 piece (23 kg) + 2 pieces (bassinet or stroller)",
+          "weight": "Max 23 kg (50 lbs). Fee for overweight bags: 900 MXN (24-32 kg)",
+          "dimensions": "Maximum linear dimensions of 115 cm (45\")"
+        }
+      },
+      "kr_KR": {
+        "checkedIn": {
+          "number": "1 (기본 & 클래식: 0)**",
+          "note": "기본 요금에는 수하물이 포함되어 있지 않습니다",
+          "weight": "최대 23 kg(50 lbs) 과중량 백 수수료: 1800 MXN (23.1-31.9 kg) 및 3600 MXN (32.1-45 kg).",
+          "dimensions": "개별 피스의 최대 선형 표면(길이+너비+높이): 158 cm(62\")"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "최대 10 kg(22 lbs)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수. (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "최대 3 kg(6.6 lbs)",
+          "dimensions": "해당 없음"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "해당 없음",
+          "dimensions": "해당 없음"
+        },
+        "infant": {
+          "number": "1 조각 23kg +2 조각 (요람 또는 유모차)",
+          "weight": "최대 23 kg (50 lb). 초과 중량 요금 : 900 MXN (24-32 kg)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수"
+        }
+      },
+      "zh_CN": {
+        "checkedIn": {
+          "number": "1 (基本价位&标准价位：0)**",
+          "note": "基本價格不包括托運行李",
+          "weight": "以23公斤 (50 磅) 为限. 超重行李费：1800 MXN (23.1-31.9 kg) 和 3600 MXN (32.1-45 kg)。",
+          "dimensions": "每件行李的三边之和不得超过 (长+宽+高)：158厘米/62英寸"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "两件仅限10公斤（22磅）",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）。 (56x36x23 厘米 / 22x14x9英寸)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "以3公斤 (6.6 磅) 为限",
+          "dimensions": "不适用"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "不适用",
+          "dimensions": "不适用"
+        },
+        "infant": {
+          "number": "1 部分 23kg + 2 部分( 一辆折叠式婴儿车或摇篮)",
+          "weight": "以23公斤 (55 磅) 为限. 超重行李费：900 MXN (24-32 kg)",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）"
+        }
+      },
+      "fr_FR": {
+        "checkedIn": {
+          "number": "1(Basique & Classique: 0)**",
+          "note": "Le tarif de base ne comprend pas un bagage en soute",
+          "weight": "Maximum 23 kg (50 lb). Tarif pour excédent de bagages: 1800 MXN (23.1-31.9 kg) et 3600 MXN (32.1-45 kg).",
+          "dimensions": "Surface linéaire maximale de chaque bagage (longueur+largeur+hauteur) : 158 cm/62°"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Maximum 10 kg (22 lb) pour les deux",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°).  (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Maximum 3 kg  (6.6 lb)",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "23 kg pièce + 2 pièce (poussette ou un couffin)",
+          "weight": "Maximum 23 kg (50 lb). Tarif pour excédent de bagages: 900 MXN (24-32 kg)",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°)"
+        }
+      },
+      "du_NL": {
+        "checkedIn": {
+          "number": "1 (Grundtarif & klassischer Tarif)**",
+          "note": "Der Grundpreis beinhaltet kein aufgegebenes Gepäck",
+          "weight": "23 kg (50 lbs) max. Tarief overbagage: 1800 MXN (23.1-31.9 kg) en 3600 MXN (32.1-45 kg).",
+          "dimensions": "Maximale som van lengte, breedte en diepte van elk stuk (lengte + breedte + diepte): 158 cm/62o"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Maximum 10 kg (22 lb) voor beide",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o). (56x36x23 cm / 22ox14ox9o)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max.",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "23 kg part + 2 part (Kinderwagen, reiswieg of wieg)",
+          "weight": "23 kg (50 lb) max. Tarief overbagage: 900 MXN (24-32 kg)",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o)"
+        }
+      },
+      "ja_JP": {
+        "checkedIn": {
+          "number": "1 （基本料金＆クラシック料金：０）**",
+          "note": "基本料金にはチェック袋は含まれていません",
+          "weight": "最大23kg (50 ポンド). 超過料金: 1800 MXN (23.1-31.9 kg) と 3600 MXN (32.1-45 kg).",
+          "dimensions": "各最大直線寸法 (縦+横+高さ):158cm/62°"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "両方で最大10 kg（22ポンド）",
+          "dimensions": "最大直線寸法115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "最大3kg (6.6 ポンド)",
+          "dimensions": "適用されません"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "適用されません",
+          "dimensions": "適用されません"
+        },
+        "infant": {
+          "number": "1個 23kg + 2個 (一つのベビーカー、バシネット)",
+          "weight": "最大23kg (50 ポンド). 超過料金: 900 MXN (24-32 kg)",
+          "dimensions": "最大直線寸法115cm (45°)"
+        }
+      },
+      "pt_PT": {
+        "checkedIn": {
+          "number": "1(Básica & Clássica: 0)**",
+          "note": "Taxa básica não inclui uma mala despachada",
+          "weight": "Máx. 23 kg (50 libras). Taxa de excesso de bagagem: MXN 1800 MXN (23.1-31.9 kg) e 3600 MXN (32.1-45 kg).",
+          "dimensions": "Superfície linear máxima de cada item de bagagem (comprimento + largura + altura): 158cm/62°"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Máx. 10 kg (22 libras) para ambas",
+          "dimensions": "Superfície linear de no máx. 115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Máx. 3 kg (6.6 libras)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "23 kg peça + 2 peça (carrinho de bebê ou berço ou moisés)",
+          "weight": "Máx. 23 kg (50 libras). Taxa de excesso de bagagem: MXN 900 (24-32 kg)",
+          "dimensions": "Superfície linear de no máx. 115cm (45°)"
+        }
+      },
+      "es_MX": {
+        "checkedIn": {
+          "number": "1(Básica & Clásica: 0)**",
+          "note": "Tarifa básica no incluye maleta documentada",
+          "weight": "Max 23 kg (50 lb). Cargo por sobrepeso: 1800 MXN (23.1-31.9 kg) Y 3600 MXN (32.1-45 kg).",
+          "dimensions": "Superficie lineal máxima de cada pieza (largo+ancho+alto): 158 cm/62\""
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Max 10 kg (22 lb) entre ambas",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\"). (56x36x23 cm / 22\"x14\"x9\")"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Max 3 kg (6.6 lb)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "1 pza 23 kg + Dos (carriola o bambineto o moisés)",
+          "weight": "Max 23 kg (50 lb). Cargo por sobrepeso: 900 MXN (24-32kg)",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\")"
+        }
+      }
+    },
+    "PREMIER": {
+      "en_US": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "Basic fare does not include checked baggage",
+          "weight": "32 kg (70 lbs) max. Fee for overweight bags: 1300 MXN (32.1-45 kg).",
+          "dimensions": "Maximum linear surface of each piece (Length+Width+Height): 158 cm (62\")"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "18 kg (39 lbs) max for both",
+          "dimensions": "Maximum linear dimensions of 115 cm(45\"). (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 piece (23 kg) + 2 pieces (bassinet or stroller)",
+          "weight": "Max 23 kg (50 lbs). Fee for overweight bags: 900 MXN (24-32 kg)",
+          "dimensions": "Maximum linear dimensions of 115 cm (45\")"
+        }
+      },
+      "kr_KR": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "기본 요금에는 수하물이 포함되어 있지 않습니다",
+          "weight": "최대 32 kg(70 lbs) 과중량 백 수수료: 1300 MXN (32.1-45 kg).",
+          "dimensions": "개별 피스의 최대 선형 표면(길이+너비+높이): 158 cm(62\")"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "최대 18 kg(39 lbs)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수. (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "최대 3 kg(6.6 lbs)",
+          "dimensions": "해당 없음"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "해당 없음",
+          "dimensions": "해당 없음"
+        },
+        "infant": {
+          "number": "1 조각 23kg + 2 조각 (요람 또는 유모차)",
+          "weight": "최대 23 kg (50 lb). 초과 중량 요금 : 900 MXN (24-32 kg)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수"
+        }
+      },
+      "zh_CN": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "基本價格不包括托運行李",
+          "weight": "以32公斤 (70 磅) 为限. 超重行李费：1300 MXN (32.1-45 kg)。",
+          "dimensions": "每件行李的三边之和不得超过 (长+宽+高)：158厘米/62英寸"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "两件仅限18公斤（39磅）",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）。(56x36x23 厘米 / 22x14x9英寸)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "以3公斤 (6.6 磅) 为限",
+          "dimensions": "不适用"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "不适用",
+          "dimensions": "不适用"
+        },
+        "infant": {
+          "number": "1 部分 23kg + 2 部分( 一辆折叠式婴儿车或摇篮)",
+          "weight": "以23公斤 (55 磅) 为限. 超重行李费：900 MXN (24-32 kg)",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）"
+        }
+      },
+      "fr_FR": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "Le tarif de base ne comprend pas un bagage en soute",
+          "weight": "Maximum 32 kg (70 lb). Tarif pour excédent de bagages: 1300 MXN (32.1-45 kg).",
+          "dimensions": "Surface linéaire maximale de chaque bagage (longueur+largeur+hauteur) : 158 cm/62°"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Maximum 18 kg (39 lb) pour les deux",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°).  (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Maximum 3 kg  (6.6 lb)",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "23 kg pièce + 2 pièce (poussette ou un couffin)",
+          "weight": "Maximum 23 kg (50 lb). Tarif pour excédent de bagages: 900 MXN (24-32 kg)",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°)"
+        }
+      },
+      "du_NL": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "Der Grundpreis beinhaltet kein aufgegebenes Gepäck",
+          "weight": "32 kg (70 lbs) max. Tarief overbagage: 1300 MXN (32.1-45 kg).",
+          "dimensions": "Maximale som van lengte, breedte en diepte van elk stuk (lengte + breedte + diepte): 158 cm/62o"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Maximum 18 kg (39 lb) voor beide",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o). (56x36x23 cm / 22ox14ox9o)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max.",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "23 kg part + 2 part (Kinderwagen, reiswieg of wieg)",
+          "weight": "23 kg (50 lb) max. Tarief overbagage: 900 MXN (24-32 kg)",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o)"
+        }
+      },
+      "ja_JP": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "基本料金にはチェック袋は含まれていません",
+          "weight": "最大32kg (70 ポンド). 超過料金: 1300 MXN (32.1-45 kg).",
+          "dimensions": "各最大直線寸法 (縦+横+高さ):158cm/62°"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "両方で最大18 kg（39ポンド）",
+          "dimensions": "最大直線寸法115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "最大3kg (6.6 ポンド)",
+          "dimensions": "適用されません"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "適用されません",
+          "dimensions": "適用されません"
+        },
+        "infant": {
+          "number": "1個 23kg + 2個 (一つのベビーカー、バシネット)",
+          "weight": "最大23kg (50 ポンド). 超過料金: 900 MXN (24-32 kg)",
+          "dimensions": "最大直線寸法115cm (45°)"
+        }
+      },
+      "pt_PT": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "Taxa básica não inclui uma mala despachada",
+          "weight": "Máx. 32 kg (70 libras). Taxa de excesso de bagagem: MXN 1300 (32.1-45 kg).",
+          "dimensions": "Superfície linear máxima de cada item de bagagem (comprimento + largura + altura): 158cm/62°"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Máx. 18 kg (39 libras)  para ambas",
+          "dimensions": "Superfície linear de no máx. 115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Máx. 3 kg (6.6 libras)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "23 kg peça + 2 peça (carrinho de bebê ou berço ou moisés)",
+          "weight": "Máx. 23 kg (50 libras). Taxa de excesso de bagagem: MXN 900 (24-32 kg)",
+          "dimensions": "Superfície linear de no máx. 115cm (45°)"
+        }
+      },
+      "es_MX": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "Tarifa básica no incluye maleta documentada",
+          "weight": "Max 32 kg (70 lb). Cargo por sobrepeso: 1300 MXN (32.1-45 kg).",
+          "dimensions": "Superficie lineal máxima de cada pieza (largo+ancho+alto): 158 cm/62\""
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Max 18 kg (39 lb) entre ambas",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\"). (56x36x23 cm / 22\"x14\"x9\")"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Max 3 kg (6.6 lb)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "1 pza 23 kg + Dos (carriola o bambineto o moisés)",
+          "weight": "Max 23 kg (50 lb). Cargo por sobrepeso: 900 MXN (24-32kg)",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\")"
+        }
+      }
+    }
+  },
+  "EUROPE": {
+    "languages": [
+      "fr_FR",
+      "du_NL",
+      "pt_PT"
+    ],
+    "MAIN": {
+      "en_US": {
+        "checkedIn": {
+          "number": "1 (Basic: 0)",
+          "note": "Basic fare does not include checked baggage",
+          "weight": "23 kg (50 lbs) max. Fee for overweight bags: 1800 MXN (23.1-31.9 kg) and 3600 MXN (32.1-45 kg).",
+          "dimensions": "Maximum linear surface of each piece (Length+Width+Height): 158 cm (62\")"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "10 kg (22 lbs) max",
+          "dimensions": "Maximum linear dimensions of 115 cm (45\"). (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 + bassinet or stroller",
+          "weight": "20 kg (44 lb) max",
+          "dimensions": "Maximum linear dimensions of 115 cm (45\")"
+        }
+      },
+      "kr_KR": {
+        "checkedIn": {
+          "number": "1 (기본: 0)",
+          "note": "기본 요금에는 수하물이 포함되어 있지 않습니다",
+          "weight": "최대 23 kg(50 lbs) 과중량 백 수수료: 1800 MXN (23.1-31.9 kg) 및 3600 MXN (32.1-45 kg).",
+          "dimensions": "개별 피스의 최대 선형 표면(길이+너비+높이): 158 cm(62\")"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "최대 10 kg(22 lbs)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수. (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "최대 3 kg(6.6 lbs)",
+          "dimensions": "해당 없음"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "해당 없음",
+          "dimensions": "해당 없음"
+        },
+        "infant": {
+          "number": "1 + 요람 또는 유모차",
+          "weight": "최대 20 kg(44 lbs)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수"
+        }
+      },
+      "zh_CN": {
+        "checkedIn": {
+          "number": "1 (基本价位: 0)",
+          "note": "基本價格不包括托運行李",
+          "weight": "以23公斤 (50 磅) 为限. 超重行李费：1800 MXN (23.1-31.9 kg) 和 3600 MXN (32.1-45 kg)。",
+          "dimensions": "每件行李的三边之和不得超过 (长+宽+高)：158厘米/62英寸"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "以10公斤 (22 磅) 为限",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）。 (56x36x23 厘米 / 22x14x9英寸)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "以3公斤 (6.6 磅) 为限",
+          "dimensions": "不适用"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "不适用",
+          "dimensions": "不适用"
+        },
+        "infant": {
+          "number": "1 + 一辆折叠式婴儿车或摇篮",
+          "weight": "以20公斤 (44 磅) 为限",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）"
+        }
+      },
+      "fr_FR": {
+        "checkedIn": {
+          "number": "1 (Basique: 0)",
+          "note": "Le tarif de base ne comprend pas un bagage en soute",
+          "weight": "Maximum 23 kg (50 lb). Tarif pour excédent de bagages: 1800 MXN (23.1-31.9 kg) et 3600 MXN (32.1-45 kg).",
+          "dimensions": "Surface linéaire maximale de chaque bagage (longueur+largeur+hauteur) : 158 cm/62°"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Maximum 10 kg  (22 lb)",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°).  (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Maximum 3 kg  (6.6 lb)",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 + Une poussette ou un couffin",
+          "weight": "Maximum 20 kg  (44 lb)",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°)"
+        }
+      },
+      "du_NL": {
+        "checkedIn": {
+          "number": "1 (Grundtarif: 0)",
+          "note": "Der Grundpreis beinhaltet kein aufgegebenes Gepäck",
+          "weight": "23 kg (50 lbs) max. Tarief overbagage: 1800 MXN (23.1-31.9 kg) en 3600 MXN (32.1-45 kg).",
+          "dimensions": "Maximale som van lengte, breedte en diepte van elk stuk (lengte + breedte + diepte): 158 cm/62o"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "10 kg (22 lbs) max.",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o). (56x36x23 cm / 22ox14ox9o)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max.",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 + Kinderwagen, reiswieg of wieg",
+          "weight": "20 kg (44 lb) max.",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o)"
+        }
+      },
+      "ja_JP": {
+        "checkedIn": {
+          "number": "1 (基本料金: 0)",
+          "note": "基本料金にはチェック袋は含まれていません",
+          "weight": "最大23kg (50 ポンド). 超過料金: 1800 MXN (23.1-31.9 kg) と 3600 MXN (32.1-45 kg).",
+          "dimensions": "各最大直線寸法 (縦+横+高さ):158cm/62°"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "最大10kg (22 ポンド)",
+          "dimensions": "最大直線寸法115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "最大3kg (6.6 ポンド)",
+          "dimensions": "適用されません"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "適用されません",
+          "dimensions": "適用されません"
+        },
+        "infant": {
+          "number": "1 + 一つのベビーカー、バシネット",
+          "weight": "最大20kg (44 ポンド)",
+          "dimensions": "最大直線寸法115cm (45°)"
+        }
+      },
+      "pt_PT": {
+        "checkedIn": {
+          "number": "1 (Básica: 0)",
+          "note": "Taxa básica não inclui uma mala despachada",
+          "weight": "Máx. 23 kg (50 libras). Taxa de excesso de bagagem: MXN 1800 (23.1-31.9 kg) e MXN 3600 (32-45 kg).",
+          "dimensions": "Superfície linear máxima de cada item de bagagem (comprimento + largura + altura): 158cm/62°"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Máx. 10 kg (22 libras)",
+          "dimensions": "Superfície linear de no máx. 115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Máx. 3 kg (6.6 libras)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "1 + Um carrinho de bebê ou berço ou moisés",
+          "weight": "Máx. 20 kg (44 libras)",
+          "dimensions": "Superfície linear de no máx. 115cm (45°)"
+        }
+      },
+      "es_MX": {
+        "checkedIn": {
+          "number": "1 (Básica: 0)",
+          "note": "Tarifa básica no incluye maleta documentada",
+          "weight": "Max 23 kg (50 lb). Cargo por sobrepeso: 1800 MXN (23.1-31.9 kg) Y 3600 MXN (32.1-45 kg).",
+          "dimensions": "Superficie lineal máxima de cada pieza (largo+ancho+alto): 158 cm/62\""
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Max 10 kg (22 lb)",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\"). (56x36x23 cm / 22\"x14\"x9\")"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Max 3 kg (6.6 lb)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "1 + Una carriola o bambineto o moisés",
+          "weight": "Max 20 kg (44 lb)",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\")"
+        }
+      }
+    },
+    "PREMIER": {
+      "en_US": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "Basic fare does not include checked baggage",
+          "weight": "32 kg (70 lbs) max. Fee for overweight bags: 3600 MXN (32.1-45 kg).",
+          "dimensions": "Maximum linear surface of each piece (Length+Width+Height): 158 cm (62\")"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "18 kg (39 lbs) max",
+          "dimensions": "Maximum linear dimensions of 115 cm(45\"). (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 + bassinet or stroller",
+          "weight": "20 kg (44 lb) max",
+          "dimensions": "Maximum linear dimensions of 115 cm(45\")"
+        }
+      },
+      "kr_KR": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "기본 요금에는 수하물이 포함되어 있지 않습니다",
+          "weight": "최대 32 kg(70 lbs) 과중량 백 수수료: 3600 MXN (32.1-45 kg).",
+          "dimensions": "개별 피스의 최대 선형 표면(길이+너비+높이): 158 cm(62\")"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "최대 18 kg(39 lbs)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수. (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "최대 3 kg(6.6 lbs)",
+          "dimensions": "해당 없음"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "해당 없음",
+          "dimensions": "해당 없음"
+        },
+        "infant": {
+          "number": "1 + 요람 또는 유모차",
+          "weight": "최대 20 kg(44 lbs)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수"
+        }
+      },
+      "zh_CN": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "基本價格不包括托運行李",
+          "weight": "以32公斤 (70 磅) 为限. 超重行李费：3600 MXN (32.1-45 kg)。",
+          "dimensions": "每件行李的三边之和不得超过 (长+宽+高)：158厘米/62英寸"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "以18公斤 (39 磅) 为限",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）。 (56x36x23 厘米 / 22x14x9英寸)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "以3公斤 (6.6 磅) 为限",
+          "dimensions": "不适用"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "不适用",
+          "dimensions": "不适用"
+        },
+        "infant": {
+          "number": "1 + 一辆折叠式婴儿车或摇篮",
+          "weight": "以20公斤 (44 磅) 为限",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）"
+        }
+      },
+      "fr_FR": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "Le tarif de base ne comprend pas un bagage en soute",
+          "weight": "Maximum 32 kg (70 lb). Tarif pour excédent de bagages: 3600 MXN (32.1-45 kg).",
+          "dimensions": "Surface linéaire maximale de chaque bagage (longueur+largeur+hauteur) : 158 cm/62°"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "Maximum 18 kg  (39 lb)",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°).  (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Maximum 3 kg  (6.6 lb)",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 + Une poussette ou un couffin",
+          "weight": "Maximum 20 kg  (44 lb)",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°)"
+        }
+      },
+      "du_NL": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "Der Grundpreis beinhaltet kein aufgegebenes Gepäck",
+          "weight": "32 kg (70 lbs) max. Tarief overbagage: 3600 MXN (32.1-45 kg).",
+          "dimensions": "Maximale som van lengte, breedte en diepte van elk stuk (lengte + breedte + diepte): 158 cm/62o"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "18 kg (39 lbs) max.",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o). (56x36x23 cm / 22ox14ox9o)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max.",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 + Kinderwagen, reiswieg of wieg",
+          "weight": "20 kg (44 lbs) max.",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o)"
+        }
+      },
+      "ja_JP": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "基本料金にはチェック袋は含まれていません",
+          "weight": "最大32kg (70 ポンド). 超過料金: 3600 MXN (32.1-45 kg).",
+          "dimensions": "各最大直線寸法 (縦+横+高さ):158cm/62°"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "最大18kg (39 ポンド)",
+          "dimensions": "最大直線寸法115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "最大3kg (6.6 ポンド)",
+          "dimensions": "適用されません"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "適用されません",
+          "dimensions": "適用されません"
+        },
+        "infant": {
+          "number": "1 + 一つのベビーカー、バシネット",
+          "weight": "最大20kg (44 ポンド)",
+          "dimensions": "最大直線寸法115cm (45°)"
+        }
+      },
+      "pt_PT": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "Taxa básica não inclui uma mala despachada",
+          "weight": "Máx. 32 kg (70 libras). Taxa de excesso de bagagem: MXN 3600 (32.1-45 kg).",
+          "dimensions": "Superfície linear máxima de cada item de bagagem (comprimento + largura + altura): 158cm/62°"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "Máx. 18 kg (39 libras)",
+          "dimensions": "Superfície linear de no máx. 115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Máx. 3 kg (6.6 libras)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "1 + Um carrinho de bebê ou berço ou moisés",
+          "weight": "Máx. 20 kg (44 libras)",
+          "dimensions": "Superfície linear de no máx. 115cm (45°)"
+        }
+      },
+      "es_MX": {
+        "checkedIn": {
+          "number": "2 (Basic: 0)",
+          "note": "Tarifa básica no incluye maleta documentada",
+          "weight": "Max 32 kg (70 lb). Cargo por sobrepeso: 3600 MXN (32.1-45 kg).",
+          "dimensions": "Superficie lineal máxima de cada pieza (largo+ancho+alto): 158 cm/62\""
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "Max 18 kg (39 lb)",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\"). (56x36x23 cm / 22\"x14\"x9\")"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Max 3 kg (6.6 lb)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "1 + Una carriola o bambineto o moisés",
+          "weight": "Max 20 kg (44 lb)",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\")"
+        }
+      }
+    }
+  },
+  "ASIA": {
+    "languages": [
+      "ja_JP",
+      "zh_CN",
+      "kr_KR"
+    ],
+    "MAIN": {
+      "en_US": {
+        "checkedIn": {
+          "number": "2",
+          "note": "Basic fare does not include checked baggage",
+          "weight": "23 kg (50 lbs) max. Fee for overweight bags: 1800 MXN (23.1-31.9 kg) and 3600 MXN (32.1-45 kg).",
+          "dimensions": "Maximum linear surface of each piece (Length+Width+Height): 158 cm (62\")"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "10 kg (22 lbs) max",
+          "dimensions": "Maximum linear dimensions of 115 cm (45\"). (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 + bassinet or stroller",
+          "weight": "20 kg (44 lb) max",
+          "dimensions": "Maximum linear dimensions of 115 cm (45\")"
+        }
+      },
+      "kr_KR": {
+        "checkedIn": {
+          "number": "2",
+          "note": "기본 요금에는 수하물이 포함되어 있지 않습니다",
+          "weight": "최대 23 kg(50 lbs) 과중량 백 수수료: 1800 MXN (23.1-31.9 kg) 및 3600 MXN (32.1-45 kg).",
+          "dimensions": "개별 피스의 최대 선형 표면(길이+너비+높이): 158 cm(62\")"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "최대 10 kg(22 lbs)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수. (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "최대 3 kg(6.6 lbs)",
+          "dimensions": "해당 없음"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "해당 없음",
+          "dimensions": "해당 없음"
+        },
+        "infant": {
+          "number": "1 + 요람 또는 유모차",
+          "weight": "최대 20 kg(44 lbs)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수"
+        }
+      },
+      "zh_CN": {
+        "checkedIn": {
+          "number": "2",
+          "note": "基本價格不包括托運行李",
+          "weight": "以23公斤 (50 磅) 为限. 超重行李费：1800 MXN (23.1-31.9 kg) 和 3600 MXN (32.1-45 kg)。",
+          "dimensions": "每件行李的三边之和不得超过 (长+宽+高)：158厘米/62英寸"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "以10公斤 (22 磅) 为限",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）。 (56x36x23 厘米 / 22x14x9英寸)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "以3公斤 (6.6 磅) 为限",
+          "dimensions": "不适用"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "不适用",
+          "dimensions": "不适用"
+        },
+        "infant": {
+          "number": "1 + 一辆折叠式婴儿车或摇篮",
+          "weight": "以20公斤 (44 磅) 为限",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）"
+        }
+      },
+      "fr_FR": {
+        "checkedIn": {
+          "number": "2",
+          "note": "Le tarif de base ne comprend pas un bagage en soute",
+          "weight": "Maximum 23 kg (50 lb). Tarif pour excédent de bagages: 1800 MXN (23.1-31.9 kg) et 3600 MXN (32.1-45 kg).",
+          "dimensions": "Surface linéaire maximale de chaque bagage (longueur+largeur+hauteur) : 158 cm/62°"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Maximum 10 kg  (22 lb)",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°).  (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Maximum 3 kg  (6.6 lb)",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 + Une poussette ou un couffin",
+          "weight": "Maximum 20 kg  (44 lb)",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°)"
+        }
+      },
+      "du_NL": {
+        "checkedIn": {
+          "number": "2",
+          "note": "Der Grundpreis beinhaltet kein aufgegebenes Gepäck",
+          "weight": "23 kg (50 lbs) max. Tarief overbagage: 1800 MXN (23.1-31.9 kg) en 3600 MXN (32.1-45 kg).",
+          "dimensions": "Maximale som van lengte, breedte en diepte van elk stuk (lengte + breedte + diepte): 158 cm/62o"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "10 kg (22 lbs) max.",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o). (56x36x23 cm / 22ox14ox9o)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max.",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 + Kinderwagen, reiswieg of wieg",
+          "weight": "20 kg (44 lb) max.",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o)"
+        }
+      },
+      "ja_JP": {
+        "checkedIn": {
+          "number": "2",
+          "note": "基本料金にはチェック袋は含まれていません",
+          "weight": "最大23kg (50 ポンド). 超過料金: 1800 MXN (23.1-31.9 kg) と 3600 MXN (32.1-45 kg).",
+          "dimensions": "各最大直線寸法 (縦+横+高さ):158cm/62°"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "最大10kg (22 ポンド)",
+          "dimensions": "最大直線寸法115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "最大3kg (6.6 ポンド)",
+          "dimensions": "適用されません"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "適用されません",
+          "dimensions": "適用されません"
+        },
+        "infant": {
+          "number": "1 + 一つのベビーカー、バシネット",
+          "weight": "最大20kg (44 ポンド)",
+          "dimensions": "最大直線寸法115cm (45°)"
+        }
+      },
+      "pt_PT": {
+        "checkedIn": {
+          "number": "2",
+          "note": "Taxa básica não inclui uma mala despachada",
+          "weight": "Máx. 23 kg (50 libras). Taxa de excesso de bagagem: MXN 1800 (23.1-31.9 kg) e MXN 3600 (32-45 kg).",
+          "dimensions": "Superfície linear máxima de cada item de bagagem (comprimento + largura + altura): 158cm/62°"
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Máx. 10 kg (22 libras)",
+          "dimensions": "Superfície linear de no máx. 115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Máx. 3 kg (6.6 libras)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "1 + Um carrinho de bebê ou berço ou moisés",
+          "weight": "Máx. 20 kg (44 libras)",
+          "dimensions": "Superfície linear de no máx. 115cm (45°)"
+        }
+      },
+      "es_MX": {
+        "checkedIn": {
+          "number": "2",
+          "note": "Tarifa básica no incluye maleta documentada",
+          "weight": "Max 23 kg (50 lb). Cargo por sobrepeso: 1800 MXN (23.1-31.9 kg) Y 3600 MXN (32.1-45 kg).",
+          "dimensions": "Superficie lineal máxima de cada pieza (largo+ancho+alto): 158 cm/62\""
+        },
+        "carryon": {
+          "number": "2",
+          "weight": "Max 10 kg (22 lb)",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\"). (56x36x23 cm / 22\"x14\"x9\")"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Max 3 kg (6.6 lb)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "1 + Una carriola o bambineto o moisés",
+          "weight": "Max 20 kg (44 lb)",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\")"
+        }
+      }
+    },
+    "PREMIER": {
+      "en_US": {
+        "checkedIn": {
+          "number": "2",
+          "note": "Basic fare does not include checked baggage",
+          "weight": "32 kg (70 lbs) max. Fee for overweight bags: 3600 MXN (32.1-45 kg).",
+          "dimensions": "Maximum linear surface of each piece (Length+Width+Height): 158 cm (62\")"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "18 kg (39 lbs) max",
+          "dimensions": "Maximum linear dimensions of 115 cm(45\"). (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 + bassinet or stroller",
+          "weight": "20 kg (44 lb) max",
+          "dimensions": "Maximum linear dimensions of 115 cm(45\")"
+        }
+      },
+      "kr_KR": {
+        "checkedIn": {
+          "number": "2",
+          "note": "기본 요금에는 수하물이 포함되어 있지 않습니다",
+          "weight": "최대 32 kg(70 lbs) 과중량 백 수수료: 3600 MXN (32.1-45 kg).",
+          "dimensions": "개별 피스의 최대 선형 표면(길이+너비+높이): 158 cm(62\")"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "최대 18 kg(39 lbs)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수. (56x36x23 cms / 22\"x14\"x9\" L+W+H)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "최대 3 kg(6.6 lbs)",
+          "dimensions": "해당 없음"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "해당 없음",
+          "dimensions": "해당 없음"
+        },
+        "infant": {
+          "number": "1 + 요람 또는 유모차",
+          "weight": "최대 20 kg(44 lbs)",
+          "dimensions": "115 cm(45\")의 최대 선형 치수"
+        }
+      },
+      "zh_CN": {
+        "checkedIn": {
+          "number": "2",
+          "note": "基本價格不包括托運行李",
+          "weight": "以32公斤 (70 磅) 为限. 超重行李费：3600 MXN (32.1-45 kg)。",
+          "dimensions": "每件行李的三边之和不得超过 (长+宽+高)：158厘米/62英寸"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "以18公斤 (39 磅) 为限",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）。 (56x36x23 厘米 / 22x14x9英寸)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "以3公斤 (6.6 磅) 为限",
+          "dimensions": "不适用"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "不适用",
+          "dimensions": "不适用"
+        },
+        "infant": {
+          "number": "1 + 一辆折叠式婴儿车或摇篮",
+          "weight": "以20公斤 (44 磅) 为限",
+          "dimensions": "行李的三边之和不得超过 115 厘米（45 英寸）"
+        }
+      },
+      "fr_FR": {
+        "checkedIn": {
+          "number": "2",
+          "note": "Le tarif de base ne comprend pas un bagage en soute",
+          "weight": "Maximum 32 kg (70 lb). Tarif pour excédent de bagages: 3600 MXN (32.1-45 kg).",
+          "dimensions": "Surface linéaire maximale de chaque bagage (longueur+largeur+hauteur) : 158 cm/62°"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "Maximum 18 kg  (39 lb)",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°).  (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Maximum 3 kg  (6.6 lb)",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 + Une poussette ou un couffin",
+          "weight": "Maximum 20 kg  (44 lb)",
+          "dimensions": "Surface linéaire du maximum 115 cm (45°)"
+        }
+      },
+      "du_NL": {
+        "checkedIn": {
+          "number": "2",
+          "note": "Der Grundpreis beinhaltet kein aufgegebenes Gepäck",
+          "weight": "32 kg (70 lbs) max. Tarief overbagage: 3600 MXN (32.1-45 kg).",
+          "dimensions": "Maximale som van lengte, breedte en diepte van elk stuk (lengte + breedte + diepte): 158 cm/62o"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "18 kg (39 lbs) max.",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o). (56x36x23 cm / 22ox14ox9o)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "3 kg (6.6 lbs) max.",
+          "dimensions": "N/A"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "N/A",
+          "dimensions": "N/A"
+        },
+        "infant": {
+          "number": "1 + Kinderwagen, reiswieg of wieg",
+          "weight": "20 kg (44 lbs) max.",
+          "dimensions": "Maximale som van lengte, breedte en diepte 115 cm (45o)"
+        }
+      },
+      "ja_JP": {
+        "checkedIn": {
+          "number": "2",
+          "note": "基本料金にはチェック袋は含まれていません",
+          "weight": "最大32kg (70 ポンド). 超過料金: 3600 MXN (32.1-45 kg).",
+          "dimensions": "各最大直線寸法 (縦+横+高さ):158cm/62°"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "最大18kg (39 ポンド)",
+          "dimensions": "最大直線寸法115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "最大3kg (6.6 ポンド)",
+          "dimensions": "適用されません"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "適用されません",
+          "dimensions": "適用されません"
+        },
+        "infant": {
+          "number": "1 + 一つのベビーカー、バシネット",
+          "weight": "最大20kg (44 ポンド)",
+          "dimensions": "最大直線寸法115cm (45°)"
+        }
+      },
+      "pt_PT": {
+        "checkedIn": {
+          "number": "2",
+          "note": "Taxa básica não inclui uma mala despachada",
+          "weight": "Máx. 32 kg (70 libras). Taxa de excesso de bagagem: MXN 3600 (32.1-45 kg).",
+          "dimensions": "Superfície linear máxima de cada item de bagagem (comprimento + largura + altura): 158cm/62°"
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "Máx. 18 kg (39 libras)",
+          "dimensions": "Superfície linear de no máx. 115cm (45°). (56x36x23 cm / 22°x14°x9°)"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Máx. 3 kg (6.6 libras)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "1 + Um carrinho de bebê ou berço ou moisés",
+          "weight": "Máx. 20 kg (44 libras)",
+          "dimensions": "Superfície linear de no máx. 115cm (45°)"
+        }
+      },
+      "es_MX": {
+        "checkedIn": {
+          "number": "2",
+          "note": "Tarifa básica no incluye maleta documentada",
+          "weight": "Max 32 kg (70 lb). Cargo por sobrepeso: 3600 MXN (32.1-45 kg).",
+          "dimensions": "Superficie lineal máxima de cada pieza (largo+ancho+alto): 158 cm/62\""
+        },
+        "carryon": {
+          "number": "1",
+          "weight": "Max 18 kg (39 lb)",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\"). (56x36x23 cm / 22\"x14\"x9\")"
+        },
+        "personal": {
+          "number": "1",
+          "weight": "Max 3 kg (6.6 lb)",
+          "dimensions": "n/a"
+        },
+        "additional": {
+          "number": "1",
+          "weight": "n/a",
+          "dimensions": "n/a"
+        },
+        "infant": {
+          "number": "1 + Una carriola o bambineto o moisés",
+          "weight": "Max 20 kg (44 lb)",
+          "dimensions": "Superficie lineal de máx. 115 cm (45\")"
+        }
+      }
+    }
+  }
+}

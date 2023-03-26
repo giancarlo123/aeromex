@@ -1,0 +1,16 @@
+<div class="modal-content am-modal-content modal-xl text-white bg-am-medium-blue" style="background: transparent !important;">
+  <div class="d-flex bg-am-medium-blue align-baseline justify-content-center p-4 bg-am-medium-blue">
+    <div class="margin-title fs-52px">
+      {{ 'chooseLanguage' | translate}}
+    </div>
+    <div class="am-close-div bg-am-medium-blue">
+      <button type="button" class=" text-am-white am-modal-close" (click)="modal.dismiss()">
+        <!-- <i class="fas fa-times fa-2x"></i> -->
+        <img src="../../../../assets/images/close.svg" alt="close" >
+      </button>
+    </div>
+  </div>
+  <div class="bg-am-medium-blue p-4">
+    <app-choose-language (select)="onSelected($event)"></app-choose-language>
+  </div>
+</div>

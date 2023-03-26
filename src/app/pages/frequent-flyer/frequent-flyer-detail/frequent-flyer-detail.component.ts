@@ -1,0 +1,79 @@
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { BookedTravelerInt } from 'src/app/interfaces';
+import { LoyaltyPrograms, LoyaltyProgramsModel } from 'src/app/models';
+import { GlobalsService } from 'src/app/services/globals.service';
+import { AmKeyboardService } from 'src/app/shared/components/am-keyboard/am-keyboard.service';
+
+@Component({
+  selector: 'app-frequent-flyer-detail',
+  templateUrl: './frequent-flyer-detail.component.html',
+  styleUrls: ['./frequent-flyer-detail.component.sass']
+})
+export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
+  data: BookedTravelerInt | null ;
+  formGroup: FormGroup;
+  loyaltyProgram: LoyaltyProgramsModel;
+  constructor(
+    private router: Router,
+    private globals: GlobalsService,
+    private fb: FormBuilder,
+    private keyboardServ: AmKeyboardService
+  ) { 
+    this.data = globals.passengerSelected;
+    this.buildForm();
+  }
+  ngOnDestroy(): void {
+    this.keyboardServ.destroy()
+;  }
+
+  ngOnInit(): void {
+
+    this.getLoyaltyProgram();
+  }
+  onBack(){
+    this.router.navigate(['/frequent-flyer'])
+  }
+  buildForm() {
+    this.formGroup =  this.fb.group({
+      program: [null, [Validators.required]],
+      frequentFlyer: [null, [Validators.required]],
+      corporarteNumber: [null, []]
+    })
+  }
+  getLoyaltyProgram() {
+    const program = this.formGroup.get('program');
+    const numberFlayer = this.formGroup.get('frequentFlyer');
+    const corporarteNum = this.formGroup.get('corporarteNumber');
+    program?.valueChanges.subscribe((value) => {
+      if (value){
+        const loyaltyProgram = LoyaltyPrograms.findByName(value);
+        
+        numberFlayer?.setValidators([
+          Validators.required,
+          Validators.pattern(loyaltyProgram.pattern),
+          Validators.maxLength(Number(loyaltyProgram.max))
+        ])
+        // corporarteNum?.setValidators([])
+        this.loyaltyProgram = loyaltyProgram;
+      }
+      else {
+        numberFlayer?.clearValidators();
+        // corporarteNum?.clearValidators();
+      }
+    })
+  }
+
+  onSave() {
+    if ( this.formGroup.valid && this.data) {
+      this.data.frequentFlyerProgram = this.loyaltyProgram.id;
+      this.data.frequentFlyerNumber = this.formGroup.get('frequentFlyer')?.value;
+      this.data.corporateFrequentFlyerNumber = this.formGroup.get('corporarteNumber')?.value;
+      setTimeout(() => {
+        this.router.navigate(['/frequent-flyer']);
+      }, 300);
+    }
+  }
+
+}

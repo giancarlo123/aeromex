@@ -1,0 +1,20 @@
+<button class="am-key text-center"
+        [ngClass]="getClass(key)"
+        [disabled]="key.disabled"
+        (click) ="onPressKey(key)"
+        >
+    <span *ngIf="!(key.key === 's' || key.key === '\r' || key.key === '\tr' || key.key === 'aux1' || key.key === 'aux2' )">{{ key.description | translate }}</span>
+    <span *ngIf="key.key === '\tr'"><i class="fas fa-backspace"></i></span>
+    <span *ngIf="key.key === '\r'"><i class="fas fa-level-down-alt fa-rotate-90"></i></span>
+</button>
+<!--[ngClass]="{
+'am-width-medium-half': key === '' || key === '\n',
+'am-space': key === 'space',
+'am-width-double': key === '\r' || key === '\tr',
+'am-aux1': key === 'aux1',
+'am-aux2': key === 'aux2'
+}"
+
+        [disabled]="key === '%@+'"
+
+-->

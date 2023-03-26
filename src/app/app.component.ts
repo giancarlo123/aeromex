@@ -1,10 +1,76 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { TranslateService } from "@ngx-translate/core";
+import { ImagesCmsService } from './services/images-cms.service';
+import { ErrorInt } from './interfaces';
+import { Destinations } from './models/destinations.model';
+import { LocalDataService } from './services/local-data.service';
+import { Airports, LoyaltyPrograms } from './models';
+import { AirportsService } from './services/airports.service';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+  styleUrls: ['./app.component.sass']
 })
-export class AppComponent {
-  title = 'am-kiosk';
+export class AppComponent implements OnInit{
+  title = 'kioskos';
+  constructor(
+      translate: TranslateService,
+      private imageService: ImagesCmsService,
+      private localServ: LocalDataService,
+      private airportServ: AirportsService
+  ) {
+    translate.use('es-MX');
+    this.loadAirports();
+    this.loadDestinations();
+    this.loadLoyaltyPrograms();
+    
+  }
+
+  loadLoyaltyPrograms() {
+    let response: any;
+    
+    this.localServ.getLoyaltyPrograms().subscribe(
+      res => {
+        response = res;
+      },
+      (error: ErrorInt) => {
+
+      },
+      () => {
+        LoyaltyPrograms.setloyaltyProgram(response);
+      }
+    );
+  }
+
+  loadDestinations() {
+    let response: any;
+    
+    this.imageService.getDestinations().subscribe(
+      res => {
+        response = res;
+      },
+      (error: ErrorInt) => {
+
+      },
+      () => {
+        Destinations.setDestinations(response);
+      }
+    );
+  }
+
+  loadAirports() {
+    let response: any;
+    
+    this.airportServ.loadAirports().subscribe(res => {
+      response = res;
+    },
+    (error: ErrorInt) => {
+
+    },
+    () => {
+      Airports.setAirports(response);
+    });
+  }
+  ngOnInit(): void { }
 }

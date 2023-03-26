@@ -1,0 +1,81 @@
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { AirplaneStyle, ErrorInt, SeatAirplanes, SeatmapCollectionInt } from 'src/app/interfaces';
+import { GlobalsService } from 'src/app/services/globals.service';
+import { MessagesService } from 'src/app/services/messages.service';
+import { SeatsService } from 'src/app/services/seats.service';
+
+@Component({
+  selector: 'app-select-seat',
+  templateUrl: './select-seat.component.html',
+  styleUrls: ['./select-seat.component.sass']
+})
+export class SelectSeatComponent implements OnInit {
+  airplaneMap: null| SeatmapCollectionInt = null;
+  seatMap: null | SeatAirplanes;
+  mapDiv: null | HTMLElement ;
+  constructor(
+    private router: Router,
+    private seatsServ: SeatsService,
+    private global: GlobalsService,
+    private messages: MessagesService
+    ) { 
+
+      const cartId = this.global.getPNRLookup()._collection[0].carts._collection[0]._meta.cartId;
+      this.setSiteMap(cartId);
+    }
+
+  ngOnInit(): void {
+  }
+  onExit() {
+    this.router.navigate(['/review-seats'])
+  }
+
+  setSiteMap(cartId: string) {
+    let resp: SeatmapCollectionInt;
+    return this.seatsServ.getSeatMap(cartId).subscribe(
+      (rest ) =>{ resp = rest as SeatmapCollectionInt },
+      (error: ErrorInt) => this.messages.errorMessage(`Code: ${ error.error.code }`, error.error.msg),
+      () => {
+        let airplane = resp._collection[0].segment.aircraftType;
+        this.airplaneMap = resp;
+        this.setAirplane(airplane);
+        // ._collection[0].segment.aircraftType
+      }
+    );
+  }
+
+  setAirplane(numberAirplane: string) {
+    let resp: SeatAirplanes;
+    if  (numberAirplane){
+      this.seatsServ.getSeatByAirplane( numberAirplane ).subscribe(
+        (res) => { 
+          resp = (res as SeatAirplanes)
+        },
+        (err: ErrorInt) => {},
+        () => {
+          this.seatMap = resp;
+          this.loadMapAirplane(resp.style);
+        }
+      );
+    }
+    else {
+      this.messages.warnMessage('Error', 'No se pudo cargar el mapa').then(() => {
+        this.router.navigate(['/review-seats']);
+      });
+    }
+  }
+
+  loadMapAirplane( styleMap: AirplaneStyle ) {
+    this.mapDiv = document.querySelector('#airplane');
+    let styles = 'background: no-repeat;';
+    Object.entries(styleMap).forEach(entrie => {
+      const [ key, value] = entrie;
+      if(value !== '') {
+        styles+= `${key}: ${value};`
+      }
+
+    });
+    this.mapDiv?.setAttribute('style', styles);
+  }
+}
