@@ -1,8 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NavbarComponent } from './components/navbar/navbar.component';
-import { MatButtonModule } from '@angular/material/button';
-import { MatKeyboardModule } from 'angular-onscreen-material-keyboard';
 import { ButtonComponent } from './components/button/button.component';
 import { AmStatusbarComponent } from './components/am-statusbar/am-statusbar.component';
 import { ChooseLanguageComponent } from './components/choose-language/choose-language.component';
@@ -63,8 +61,6 @@ import { LoyaltyProgramsPipe } from '../pipes/loyalty-programs.pipe';
     AmStatusbarComponent,
     ChooseLanguageComponent,
     ClockComponent,
-    MatButtonModule,
-    MatKeyboardModule,
     ChooseLanguageComponent,
     ButtonLanguagesComponent,
     FinderpnrModalComponent,
