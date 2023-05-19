@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { ImportantInfoRoutingModule } from './important-info-routing.module';
 import { ImportantInfoComponent } from './important-info.component';
-import { SharedModule } from 'src/app/shared/shared.module';
+import { SharedModule } from '@shared/shared.module';
 import { PrivacityPolicityComponent } from './privacity-policity/privacity-policity.component';
 
 

@@ -1,26 +1,26 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { BookedTravelerInt } from 'src/app/interfaces';
-import { LoyaltyPrograms, LoyaltyProgramsModel } from 'src/app/models';
-import { GlobalsService } from 'src/app/services/globals.service';
-import { AmKeyboardService } from 'src/app/shared/components/am-keyboard/am-keyboard.service';
+import { BookedTravelerInt } from '@interfaces/';
+import { LoyaltyPrograms, LoyaltyProgramsModel } from '@models/index';
+import { GlobalsService } from '@services/globals.service';
+import { AmKeyboardService } from '@components/am-keyboard/am-keyboard.service';
 
 @Component({
   selector: 'app-frequent-flyer-detail',
   templateUrl: './frequent-flyer-detail.component.html',
-  styleUrls: ['./frequent-flyer-detail.component.sass']
+  styleUrls: ['./frequent-flyer-detail.component.scss']
 })
 export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
   data: BookedTravelerInt | null ;
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   loyaltyProgram: LoyaltyProgramsModel;
   constructor(
     private router: Router,
     private globals: GlobalsService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private keyboardServ: AmKeyboardService
-  ) { 
+  ) {
     this.data = globals.passengerSelected;
     this.buildForm();
   }
@@ -45,11 +45,11 @@ export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
   getLoyaltyProgram() {
     const program = this.formGroup.get('program');
     const numberFlayer = this.formGroup.get('frequentFlyer');
-    const corporarteNum = this.formGroup.get('corporarteNumber');
+    // const corporarteNum = this.formGroup.get('corporarteNumber');
     program?.valueChanges.subscribe((value) => {
       if (value){
         const loyaltyProgram = LoyaltyPrograms.findByName(value);
-        
+
         numberFlayer?.setValidators([
           Validators.required,
           Validators.pattern(loyaltyProgram.pattern),

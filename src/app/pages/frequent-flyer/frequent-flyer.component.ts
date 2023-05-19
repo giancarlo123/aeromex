@@ -1,19 +1,19 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { BookedTravelerInt } from 'src/app/interfaces';
-import { GlobalsService } from 'src/app/services/globals.service';
+import { BookedTravelerInt } from '@interfaces/';
+import { GlobalsService } from '@services/globals.service';
 
 @Component({
   selector: 'app-frequent-flyer',
   templateUrl: './frequent-flyer.component.html',
-  styleUrls: ['./frequent-flyer.component.sass']
+  styleUrls: ['./frequent-flyer.component.scss']
 })
 export class FrequentFlyerComponent implements OnInit {
   passengers: Array<BookedTravelerInt> = [];
-  constructor( 
+  constructor(
     private router: Router,
     private globals: GlobalsService
-    ) { 
+    ) {
       let sessiojnPassengers = this.globals.getPassengers();
       sessiojnPassengers.forEach( passenger => {
         if( passenger.isSelectedToCheckin ){
@@ -41,8 +41,8 @@ export class FrequentFlyerComponent implements OnInit {
     main.classList.add('animate__fadeOutDown');
     setTimeout(() => {
       this.router.navigate(['/choose-passagers'])
-      
+
     }, 1300);
-    
+
   }
 }

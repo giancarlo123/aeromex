@@ -1,19 +1,19 @@
 import { Component, OnInit } from '@angular/core';
-import {GlobalsService} from '../../../services/globals.service';
-import { LanguagesModalComponent } from '../../modals/languages-modal/languages-modal.component';
+import {GlobalsService} from '@services/globals.service';
+import { LanguagesModalComponent } from '@modals/languages-modal/languages-modal.component';
 import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
 import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-button-languages',
   templateUrl: './button-languages.component.html',
-  styleUrls: ['./button-languages.component.sass']
+  styleUrls: ['./button-languages.component.scss']
 })
 export class ButtonLanguagesComponent implements OnInit {
 
   constructor(
     private modalService: NgbModal,
-    private router: Router,
+    // private router: Router,
     public globals: GlobalsService
   ) { }
 
@@ -28,7 +28,7 @@ export class ButtonLanguagesComponent implements OnInit {
         backdrop : 'static',
         keyboard : false
       });
-    // modalRef.componentInstance.msg_validauser = '';
+    modalRef.componentInstance.msg_validauser = '';
   }
 
 }

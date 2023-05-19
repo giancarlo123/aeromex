@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {ValueClockModel} from '../models';
+import { ValueClockModel } from '@models/index';
 import {Observable, Subject, timer} from 'rxjs';
 import {map, shareReplay} from 'rxjs/operators';
 
@@ -17,7 +17,7 @@ export class ClockService {
 
 
   constructor() {
-    this.clock = timer(0, 1500).pipe(map(t => new Date()), shareReplay(1));
+    this.clock = timer(0, 1500).pipe(map(() => new Date()), shareReplay(1));
 
   }
   getInfoReloj(): Observable<ValueClockModel>{

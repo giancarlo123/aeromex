@@ -1,4 +1,4 @@
-import { KeyintInt } from '../interfaces/'
+import { KeyintInt } from '@interfaces/'
 export class KeyModel implements KeyintInt {
     private _key: string;
     private _description: string;

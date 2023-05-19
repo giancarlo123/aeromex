@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { LoyaltyPrograms } from '../models';
+import { LoyaltyPrograms } from '@models/index';
 
 @Pipe({
   name: 'loyaltyPrograms'

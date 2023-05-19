@@ -1,14 +1,14 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
-import {ChangeLangService} from "../../services/change-lang.service";
+import {ChangeLangService} from "@services/change-lang.service";
 import {TranslateService} from "@ngx-translate/core";
-import {Observable, Subscription} from "rxjs";
-import { GlobalsService } from 'src/app/services/globals.service';
+import {Subscription} from "rxjs";
+import { GlobalsService } from '@services/globals.service';
 
 @Component({
   selector: 'app-languages',
   templateUrl: './languages.component.html',
-  styleUrls: ['./languages.component.sass']
+  styleUrls: ['./languages.component.scss']
 })
 export class LanguagesComponent implements OnInit, OnDestroy {
   changeLangSub: Subscription;
@@ -30,6 +30,7 @@ export class LanguagesComponent implements OnInit, OnDestroy {
     })
   }
   onSelect(languge: object): void {
+    console.info(languge)
     this.router.navigate(['pnr-lookup']);
 
   }

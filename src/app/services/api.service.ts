@@ -1,10 +1,9 @@
 import { Injectable } from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
 import {Observable} from 'rxjs';
-import {environment} from '../../environments/environment';
-import { KioskProfileInt, PNRLookupInt } from '../interfaces';
+import {environment} from '@env/environment';
+import { KioskProfileInt, PNRLookupInt } from '@interfaces/';
 import { map } from 'rxjs/operators';
-import { KioskProfileModel } from '../models/kiosk-profile.model';
 @Injectable({
   providedIn: 'root'
 })
@@ -12,7 +11,7 @@ export class ApiService {
   url = `${ environment.urlApi }`;
   kioskProfile: KioskProfileInt;
   constructor(private http: HttpClient) { }
-  
+
   lookupPNR( recordLocator: string): Observable<PNRLookupInt> {
     const timeOfRequest =  new Date().getTime().toString();
     const params = new HttpParams ({fromObject: {
@@ -30,7 +29,7 @@ export class ApiService {
       volunteerOffer: 'false',
       recordLocator
     }});
-    
+
     return this.http.get(`${ this.url }/pnr`, { params }).pipe( map (( res ) => res as PNRLookupInt ));
   }
 
@@ -58,7 +57,7 @@ export class ApiService {
     };
 
     const params = new HttpParams ({fromObject: p});
-    
+
     return this.http.get(`${ this.url }/pnr`, { params }).pipe( map (( res ) => res as PNRLookupInt ));
   }
 
@@ -81,9 +80,9 @@ export class ApiService {
     };
 
     const params = new HttpParams ({fromObject: p});
-    
+
     return this.http.get<KioskProfileInt>(`${ this.url }/kiosk-profile`, { params }).pipe(
-      map (( res: KioskProfileInt ) => res as KioskProfileInt 
+      map (( res: KioskProfileInt ) => res as KioskProfileInt
     ));
   }
 }

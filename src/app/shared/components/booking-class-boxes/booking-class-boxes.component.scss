@@ -1,0 +1,45 @@
+.main-box {
+  border: solid 1px #ccc;
+  border-radius: 7px;
+  color: #fff;
+  margin: 20px 10px;
+  width: 440px;
+}
+.header {
+  align-items: center;
+  border-radius: 7px 7px 0 0;
+  display: flex;
+  flex-direction: row;
+  height: 75px;
+  padding: 12px 0;
+  width: 100%
+}
+.header-class {
+  display: flex;
+  height: 100%;
+  width: 80px;
+}
+.header-title {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 150px;
+}
+.header-images {
+  align-items: center;
+  display: flex;
+  height: 100%;
+  width: 160px;
+}
+.header-picker {
+  align-items: center;
+  display: flex;
+  height: 100%;
+}
+.button-picker {
+  background: transparent;
+  border: none;
+  color: #fff;
+  outline: none;
+}

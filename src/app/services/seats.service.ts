@@ -1,9 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { environment } from 'src/environments/environment';
-import { CartPNRUpdateInt, SeatAirplanes } from '../interfaces';
+import { environment } from '@env/environment';
+import { CartPNRUpdateInt, SeatAirplanes } from '@interfaces/';
 @Injectable({
   providedIn: 'root'
 })
@@ -29,7 +28,7 @@ export class SeatsService {
     };
 
     const params = new HttpParams ({fromObject: p});
-    
+
     return this.http.get(`${ this.url }/seatmaps`, { params })/* .pipe( map (( res ) => res as PNRLookupInt ) )*/;
   }
   getCarts(cartId: string, body: CartPNRUpdateInt) {
@@ -48,7 +47,7 @@ export class SeatsService {
     };
 
     const params = new HttpParams ({fromObject: p});
-    
+
     return this.http.put(`${ this.url }/carts/${ cartId }`, body, { params })
   }
   getSeatByAirplane(plane: string) {

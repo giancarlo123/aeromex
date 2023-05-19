@@ -1,4 +1,4 @@
-import { ValueInt, KioskProfileInt } from "../interfaces";
+import { ValueInt, KioskProfileInt } from "@interfaces/";
 
 export class KioskProfileModel implements KioskProfileInt {
     id: string;
@@ -9,7 +9,7 @@ export class KioskProfileModel implements KioskProfileInt {
             this.id = profile.id;
             this._collection = profile._collection;
         }
-        else { 
+        else {
             this.id = '';
             this._collection = [];
         }

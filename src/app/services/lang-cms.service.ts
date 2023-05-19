@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { environment } from  '../../environments/environment'
+import { environment } from  '@env/environment'
 import {map} from "rxjs/operators";
-import { ResponseCMSInt, TranslationsInt } from "../interfaces";
+import { ResponseCMSInt, TranslationsInt } from "@interfaces/";
 import {Observable} from "rxjs";
 
 @Injectable({
@@ -24,7 +24,6 @@ export class LangCmsService {
               const translation = item.translation;
 
               let { code, copy } = translation;
-              // @ts-ignore
               arr[code] = copy;
           });
           return JSON.parse( JSON.stringify( arr ));

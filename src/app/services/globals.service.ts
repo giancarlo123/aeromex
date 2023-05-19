@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {BookedSegmentInt, BookedTravelerInt, LanguagesInt, LoyaltyProgramsInt, PNRLookupInt} from '../interfaces';
+import {BookedSegmentInt, BookedTravelerInt, LanguagesInt, PNRLookupInt} from '@interfaces/';
 
 @Injectable({
   providedIn: 'root'
@@ -57,11 +57,10 @@ export class GlobalsService {
 
   getPNRLookup(): PNRLookupInt {
     if ( this.pnrLookUp ){
-      return this.pnrLookUp;  
+      return this.pnrLookUp;
     }
     const sessionPNR = sessionStorage.getItem('pnrLookUp') || '';
-    const pnrLookUp = sessionPNR ? JSON.parse(sessionPNR) : {};
-    return pnrLookUp    
+    return sessionPNR ? JSON.parse(sessionPNR) : {};
   }
 
   setSelectedTrip( segment: BookedSegmentInt ): void {
@@ -91,7 +90,7 @@ export class GlobalsService {
     if (this.passengersTrip.length > 0) {
       return this.passengersTrip;
     }
-    
+
     const sessionPassengerTrip = sessionStorage.getItem('passengers') || '';
     const sessionTrip = sessionPassengerTrip ? JSON.parse(sessionPassengerTrip) : {};
     this.passengersTrip =  sessionTrip;
@@ -101,6 +100,7 @@ export class GlobalsService {
     this.passengerSelected = passenger;
   }
   getPassengerSelected(passenger: BookedTravelerInt) {
+    console.info(passenger)
     return this.passengerSelected
   }
 

@@ -1,20 +1,20 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import { FormGroup, FormControl, FormBuilder, Validators, AbstractControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, UntypedFormBuilder, Validators } from '@angular/forms';
 import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
-import { FinderpnrModalComponent } from  '../../shared/modals/finderpnr-modal/finderpnr-modal.component';
-import {ApiService} from "../../services/api.service";
+import { FinderpnrModalComponent } from  '@modals/finderpnr-modal/finderpnr-modal.component';
+import {ApiService} from "@services/api.service";
 import { Router } from '@angular/router';
-import { MessagesService } from 'src/app/services/messages.service';
-import { PNRLookupInt, ErrorInt, BookedSegmentInt } from 'src/app/interfaces';
-import { GlobalsService } from 'src/app/services/globals.service';
+import { MessagesService } from '@services/messages.service';
+import { PNRLookupInt, ErrorInt, BookedSegmentInt } from '@interfaces/';
+import { GlobalsService } from '@services/globals.service';
 import {Subscription} from "rxjs";
-import PNRValdation from '../../utils/validations/pnr.validation';
-import { AmKeyboardService } from 'src/app/shared/components/am-keyboard/am-keyboard.service';
+import PNRValdation from '@utils/validations/pnr.validation';
+import { AmKeyboardService } from '@components/am-keyboard/am-keyboard.service';
 
 @Component({
   selector: 'app-code-reservation',
   templateUrl: './code-reservation.component.html',
-  styleUrls: ['./code-reservation.component.sass']
+  styleUrls: ['./code-reservation.component.scss']
 })
 export class CodeReservationComponent implements OnInit, OnDestroy {
   loading = false;
@@ -22,8 +22,8 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
   lookup: PNRLookupInt;
   isFocusInput = false;
   suscribeMember: Subscription;
-  pnrForm: FormGroup = new  FormGroup({
-    pnr: new FormControl('', [
+  pnrForm: UntypedFormGroup = new  UntypedFormGroup({
+    pnr: new UntypedFormControl('', [
         Validators.required,
         PNRValdation.PNRmatch()
     ])
@@ -34,7 +34,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
       private global: GlobalsService,
       private message: MessagesService,
       private router: Router,
-      private formBuilder: FormBuilder,
+      private formBuilder: UntypedFormBuilder,
       private keyboardServ: AmKeyboardService
   ) { }
 
@@ -60,7 +60,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
       let response: any;
       this.suscribeMember = this.apiService.lookupPNR(pnr).subscribe(
         res => {
-          response = res;          
+          response = res;
         },
         (error: ErrorInt) => {
           this.loading = false;
@@ -70,7 +70,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
               pnrField.focus();
             }
           });
-          
+
         },
         () => {
           this.loading = false;
@@ -114,7 +114,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
   }
 
   onBack(){
-    
+
     if ( this.isFocusInput === true) {
       this.isFocusInput = false;
       this.onPNRClear()
@@ -144,7 +144,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
     }
     return validate;
   }
-  
+
   formIsInvalid(): boolean {
     return this.pnrForm.invalid;
   }

@@ -1,16 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { TranslateService } from "@ngx-translate/core";
-import { ImagesCmsService } from './services/images-cms.service';
-import { ErrorInt } from './interfaces';
-import { Destinations } from './models/destinations.model';
-import { LocalDataService } from './services/local-data.service';
-import { Airports, LoyaltyPrograms } from './models';
-import { AirportsService } from './services/airports.service';
+import { ImagesCmsService } from '@services/images-cms.service';
+import { ErrorInt } from '@interfaces/';
+import { Destinations } from '@models/destinations.model';
+import { LocalDataService } from '@services/local-data.service';
+import { Airports, LoyaltyPrograms } from '@models/index';
+import { AirportsService } from '@services/airports.service';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.sass']
+  styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements OnInit{
   title = 'kioskos';
@@ -24,18 +24,18 @@ export class AppComponent implements OnInit{
     this.loadAirports();
     this.loadDestinations();
     this.loadLoyaltyPrograms();
-    
+
   }
 
   loadLoyaltyPrograms() {
     let response: any;
-    
+
     this.localServ.getLoyaltyPrograms().subscribe(
       res => {
         response = res;
       },
       (error: ErrorInt) => {
-
+        console.warn(error);
       },
       () => {
         LoyaltyPrograms.setloyaltyProgram(response);
@@ -45,13 +45,13 @@ export class AppComponent implements OnInit{
 
   loadDestinations() {
     let response: any;
-    
+
     this.imageService.getDestinations().subscribe(
       res => {
         response = res;
       },
       (error: ErrorInt) => {
-
+        console.warn(error);
       },
       () => {
         Destinations.setDestinations(response);
@@ -61,12 +61,12 @@ export class AppComponent implements OnInit{
 
   loadAirports() {
     let response: any;
-    
+
     this.airportServ.loadAirports().subscribe(res => {
       response = res;
     },
     (error: ErrorInt) => {
-
+      console.warn(error);
     },
     () => {
       Airports.setAirports(response);

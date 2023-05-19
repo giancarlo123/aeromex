@@ -1,18 +1,17 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { DestinationModel, Destinations } from 'src/app/models/destinations.model';
-import { AirportsService } from 'src/app/services/airports.service';
-import { GlobalsService } from 'src/app/services/globals.service';
-import { ImagesCmsService } from 'src/app/services/images-cms.service';
-import { MessagesService } from 'src/app/services/messages.service';
-import { environment } from 'src/environments/environment.prod';
+import { DestinationModel, Destinations } from '@models/destinations.model';
+import { AirportsService } from '@services/airports.service';
+import { GlobalsService } from '@services/globals.service';
+import { MessagesService } from '@services/messages.service';
+import { environment } from '@env/environment';
 import { AirportsInt, BookedSegmentInt, ErrorInt, PNRLookupInt } from '../../interfaces'
 
 @Component({
   selector: 'app-flight-info',
   templateUrl: './flight-info.component.html',
-  styleUrls: ['./flight-info.component.sass']
+  styleUrls: ['./flight-info.component.scss']
 })
 export class FlightInfoComponent implements OnInit {
   showFooter = false;
@@ -29,11 +28,10 @@ export class FlightInfoComponent implements OnInit {
     private airportsService: AirportsService,
     private global: GlobalsService,
     private messages: MessagesService,
-    private imageServ: ImagesCmsService,
     ) {
       // obtenemos el trip seleccionado
       this.selectedTrip = global.getSelectedTrip();
-      // obtenemos lenguaje 
+      // obtenemos lenguaje
       this.language = traslateService.currentLang;
       //obtenemos los aeropuertos
       let airportsResponse: Array<AirportsInt>;
@@ -45,7 +43,7 @@ export class FlightInfoComponent implements OnInit {
           this.messages.errorMessage(`Code: ${ error.error.code }`, error.error.msg);
         },
         () => {
-          this.airportsList = airportsResponse as Array<AirportsInt>;        
+          this.airportsList = airportsResponse as Array<AirportsInt>;
           let arrival = this.airportsList.find((airport: AirportsInt) => {
             return airport.code === this.selectedTrip.segment.arrivalAirport;
           });
@@ -58,7 +56,7 @@ export class FlightInfoComponent implements OnInit {
       this.status = this.selectedTrip.segment.flightStatus.replace('_', ' ')
       this.flight = `${ this.selectedTrip.segment.operatingCarrier } ${ this.selectedTrip.segment.marketingFlightCode}`
       this.selectedTrip.segment.estimatedArrivalTime;
-      
+
       // this.selectedTrip.segment.stops.length > 0
       setTimeout(() => {
         this.showFooter = true;
@@ -67,7 +65,7 @@ export class FlightInfoComponent implements OnInit {
 
   ngOnInit(): void {
     this.getPassengers(this.global.getPNRLookup());
-    
+
   }
   onContinue(): void {
     this.router.navigate(['choose-passagers']);
@@ -76,7 +74,7 @@ export class FlightInfoComponent implements OnInit {
     this.router.navigate(['pnr-lookup']);
   }
   getAirports() {
-    
+
   }
 
   getDateAbording() {
@@ -86,7 +84,7 @@ export class FlightInfoComponent implements OnInit {
     let arrayDAbording: Array<string> = [];
     if (boardingTime)
      dateAbording = boardingTime?.substr(0, 5);
-    if (boardingTime)  
+    if (boardingTime)
       arrayDAbording = dateAbording?.split(':');
       abording.setHours(parseInt(arrayDAbording[0]));
       abording.setMinutes(parseInt(arrayDAbording[1]));

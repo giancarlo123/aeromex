@@ -1,25 +1,24 @@
 import { Directive, HostListener, ElementRef, Input, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
-import { AmKeyboardComponent } from './am-keyboard.component';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { AmKeyboardService } from './am-keyboard.service';
 
 @Directive({
   selector: '[appAmKeyboard]'
 })
 export class AmKeyboardDirective implements OnInit {
-  @Input() currentFormGroup: FormGroup;
+  @Input() currentFormGroup: UntypedFormGroup;
   @Input() showNav?: boolean = false;
   @Input() nameList?: string = '';
-  private control: FormControl;
+  private control: UntypedFormControl;
 
   constructor(
       private  el: ElementRef,
       private keyboardServ: AmKeyboardService
   ) {
-  
+
   }
   ngOnInit() {
-    const inputReference = this.el.nativeElement  as HTMLElement;
+    // const inputReference = this.el.nativeElement  as HTMLElement;
   }
 
   @HostListener('focus') onFocus() {
@@ -28,11 +27,11 @@ export class AmKeyboardDirective implements OnInit {
     const type = inputReference.getAttribute('type') || 'text'; // obtenemos el tipo de texto
     inputReference.classList.add('input-onfocus')
     if (this.currentFormGroup)
-      this.control = (this.currentFormGroup.get(inputReference.id) as FormControl) || new FormControl();
+      this.control = (this.currentFormGroup.get(inputReference.id) as UntypedFormControl) || new UntypedFormControl();
 
     if(this.control)
       this.keyboardServ.show(type, inputReference, this.control, this.showNav, this.nameList);
-    
+
   }
-  
+
 }

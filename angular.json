@@ -26,14 +26,28 @@
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+            "allowedCommonJsDependencies": [
+              "sweetalert2"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "./node_modules"
+              ]
+            },
             "assets": [
               "src/favicon.ico",
               "src/assets"
             ],
             "styles": [
-              "src/styles.scss"
+              "src/styles.scss",
+              "node_modules/bootstrap/dist/css/bootstrap.css",
+              "src/assets/fonts/fontawesome/css/all.css"
             ],
-            "scripts": []
+            "scripts": [
+              "node_modules/@popperjs/core/dist/umd/popper.js",
+              "node_modules/bootstrap/dist/js/bootstrap.js",
+              "src/assets/fonts/fontawesome/js/all.js"
+            ]
           },
           "configurations": {
             "production": {
@@ -107,5 +121,7 @@
       }
     }
   },
-  "defaultProject": "am-kiosk"
+  "cli": {
+    "analytics": "ffc83e37-7980-4132-b34a-93b6e99495a2"
+  }
 }
