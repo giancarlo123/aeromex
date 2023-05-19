@@ -1,5 +1,5 @@
 import {Component, Input, OnChanges, OnInit, SimpleChanges} from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { KeyModel } from  '../../../../models/'
 @Component({
   selector: 'app-am-key',
@@ -10,9 +10,9 @@ export class AmKeyComponent implements OnInit/* , OnChanges */ {
   @Input() key: KeyModel;
   @Input() type: string = 'number';
   @Input() reference: HTMLElement;
-  @Input() currentFormCtr: FormControl;
+  @Input() currentFormCtr: UntypedFormControl;
   eventKeypress: KeyboardEvent;
-  currentCtrl: FormControl;
+  currentCtrl: UntypedFormControl;
   constructor() { }
   
   ngOnInit(): void {

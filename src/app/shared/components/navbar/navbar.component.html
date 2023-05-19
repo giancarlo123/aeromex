@@ -2,7 +2,7 @@
 <header class="header bg-am-medium-blue text-am-white border-am-bottom">
   <nav>
     <div class="divs-am-row">
-      <div class="border-am-right pr-4" [routerLink]="['/']">
+      <div class="border-am-right pr-4" routerLink="/">
         <img src="../../../../assets/images/Logo_AMlogo.svg" alt="aeromexico" *ngIf="!showShortIcon">
         <img src="../../../../assets/images/shortIcon.svg" alt="aeromexico" *ngIf="showShortIcon">
       </div>
@@ -12,7 +12,7 @@
     </div>
     <div class="d-flex align-items-center">
       <div *ngIf="showStartOver" class="mx-2">
-        <button class="d-flex flex-row fs-20px text-center fw-regular align-items-center ml-3 button-startover" (click)="onStarOver()" [routerLink]="['/']" *ngIf="showStartOver">
+        <button class="d-flex flex-row fs-20px text-center fw-regular align-items-center ml-3 button-startover" (click)="onStarOver()" *ngIf="showStartOver">
           <span class="mx-2"> <i class="fas fa-undo fa-rotate-90"></i></span><span>Start over</span>
         </button>
       </div>

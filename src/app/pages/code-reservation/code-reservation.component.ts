@@ -1,5 +1,5 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import { FormGroup, FormControl, FormBuilder, Validators, AbstractControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, UntypedFormBuilder, Validators, AbstractControl } from '@angular/forms';
 import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
 import { FinderpnrModalComponent } from  '../../shared/modals/finderpnr-modal/finderpnr-modal.component';
 import {ApiService} from "../../services/api.service";
@@ -22,8 +22,8 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
   lookup: PNRLookupInt;
   isFocusInput = false;
   suscribeMember: Subscription;
-  pnrForm: FormGroup = new  FormGroup({
-    pnr: new FormControl('', [
+  pnrForm: UntypedFormGroup = new  UntypedFormGroup({
+    pnr: new UntypedFormControl('', [
         Validators.required,
         PNRValdation.PNRmatch()
     ])
@@ -34,7 +34,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
       private global: GlobalsService,
       private message: MessagesService,
       private router: Router,
-      private formBuilder: FormBuilder,
+      private formBuilder: UntypedFormBuilder,
       private keyboardServ: AmKeyboardService
   ) { }
 

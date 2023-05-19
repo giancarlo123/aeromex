@@ -1,5 +1,5 @@
 import { ApplicationRef, ComponentFactoryResolver, Injectable, Injector, ComponentRef, EmbeddedViewRef } from '@angular/core';
-import { AbstractControl, FormControl } from '@angular/forms';
+import { AbstractControl, UntypedFormControl } from '@angular/forms';
 import { AmKeyboardComponent } from './am-keyboard.component';
 
 @Injectable({
@@ -25,7 +25,7 @@ export class AmKeyboardService {
     }
   }
 
-  show(type: string, inputReference: HTMLElement, currentControl: FormControl, showNavigateBar: boolean = false, nameList: string = ''): void {
+  show(type: string, inputReference: HTMLElement, currentControl: UntypedFormControl, showNavigateBar: boolean = false, nameList: string = ''): void {
     if (this.keyboardRef){
       this.keyboardRef.instance.type = type;
       this.keyboardRef.instance.inputReference = inputReference;

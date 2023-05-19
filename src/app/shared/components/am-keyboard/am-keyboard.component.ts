@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, OnDestroy, ɵChangeDetectorStatus } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
-import { AbstractControl, FormControl } from '@angular/forms';
+import { AbstractControl, UntypedFormControl } from '@angular/forms';
 import { LoyaltyPrograms, LoyaltyProgramsModel } from 'src/app/models';
 import {KeyModel} from "../../../models/keyModel.model";
 
@@ -12,7 +12,7 @@ import {KeyModel} from "../../../models/keyModel.model";
 export class AmKeyboardComponent implements OnInit, OnDestroy{
   type: string;
   inputReference: HTMLElement;
-  currentFormCtr: FormControl;
+  currentFormCtr: UntypedFormControl;
   showNavigateBar: boolean = false;
   nameList: string;
 

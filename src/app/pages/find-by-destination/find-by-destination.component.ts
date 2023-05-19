@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AirportModel, Airports } from 'src/app/models';
 import { ErrorInt } from 'src/app/interfaces';
@@ -15,14 +15,14 @@ import { AmKeyboardService } from 'src/app/shared/components/am-keyboard/am-keyb
   styleUrls: ['./find-by-destination.component.sass']
 })
 export class FindByDestinationComponent implements OnInit {
-  destinationFromGroup:  FormGroup = new  FormGroup({
-    pnr: new FormControl(null, [
+  destinationFromGroup:  UntypedFormGroup = new  UntypedFormGroup({
+    pnr: new UntypedFormControl(null, [
         Validators.required
     ]),
-    firstName: new FormControl(null, [
+    firstName: new UntypedFormControl(null, [
         Validators.required
     ]),
-    lastName: new FormControl(null, [
+    lastName: new UntypedFormControl(null, [
         Validators.required
     ])
   });

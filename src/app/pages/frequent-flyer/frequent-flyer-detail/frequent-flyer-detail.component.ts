@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { BookedTravelerInt } from 'src/app/interfaces';
 import { LoyaltyPrograms, LoyaltyProgramsModel } from 'src/app/models';
@@ -13,12 +13,12 @@ import { AmKeyboardService } from 'src/app/shared/components/am-keyboard/am-keyb
 })
 export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
   data: BookedTravelerInt | null ;
-  formGroup: FormGroup;
+  formGroup: UntypedFormGroup;
   loyaltyProgram: LoyaltyProgramsModel;
   constructor(
     private router: Router,
     private globals: GlobalsService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private keyboardServ: AmKeyboardService
   ) { 
     this.data = globals.passengerSelected;

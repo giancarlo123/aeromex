@@ -1,5 +1,5 @@
 import { Component, ElementRef, OnChanges, OnInit, ViewChild } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormArray, UntypedFormBuilder, FormControl, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { BookedTravelerInt } from 'src/app/interfaces';
@@ -15,14 +15,14 @@ import { UpgradePremierModalComponent } from 'src/app/shared/modals/upgrade-prem
 })
 export class ChoosePassagersComponent implements OnInit {
   passengers: Array<BookedTravelerInt> = [];
-  formPassengers: FormGroup;
+  formPassengers: UntypedFormGroup;
   @ViewChild('selectAll') checkAll: ElementRef;
   constructor(
     private modalService: NgbModal,
     private router: Router,
     private global: GlobalsService,
     private messages: MessagesService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) { 
     this.passengers = global.getPassengers();
     this.validateCheck();
@@ -72,7 +72,7 @@ export class ChoosePassagersComponent implements OnInit {
 
   fbContructor() {
     this.formPassengers = this.fb.group({
-      passengers: new FormArray([])
+      passengers: new UntypedFormArray([])
     })
   }
 

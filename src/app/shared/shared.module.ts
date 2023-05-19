@@ -1,14 +1,14 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NavbarComponent } from './components/navbar/navbar.component';
-import { MatButtonModule } from '@angular/material/button';
-import { MatKeyboardModule } from 'angular-onscreen-material-keyboard';
+//import { MatButtonModule } from '@angular/material/button';
+//import { MatKeyboardModule } from 'angular-onscreen-material-keyboard';
 import { ButtonComponent } from './components/button/button.component';
 import { AmStatusbarComponent } from './components/am-statusbar/am-statusbar.component';
 import { ChooseLanguageComponent } from './components/choose-language/choose-language.component';
 import { ClockComponent } from './components/clock/clock.component';
 import { ButtonLanguagesComponent } from './components/button-languages/button-languages.component';
-import { RouterModule } from '@angular/router';
+//import { RouterModule } from '@angular/router';
 import { LanguagesModalComponent } from './modals/languages-modal/languages-modal.component';
 import { FinderpnrModalComponent } from './modals/finderpnr-modal/finderpnr-modal.component'
 import {TranslateModule} from "@ngx-translate/core";
@@ -63,8 +63,8 @@ import { LoyaltyProgramsPipe } from '../pipes/loyalty-programs.pipe';
     AmStatusbarComponent,
     ChooseLanguageComponent,
     ClockComponent,
-    MatButtonModule,
-    MatKeyboardModule,
+    //MatButtonModule,
+    //MatKeyboardModule,
     ChooseLanguageComponent,
     ButtonLanguagesComponent,
     FinderpnrModalComponent,
@@ -92,7 +92,7 @@ import { LoyaltyProgramsPipe } from '../pipes/loyalty-programs.pipe';
   imports: [
     TranslateModule,
     CommonModule,
-    RouterModule,
+    //RouterModule,
     FormsModule,
     ReactiveFormsModule
   ]
