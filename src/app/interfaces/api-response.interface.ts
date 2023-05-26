@@ -1,3 +1,5 @@
+import {GROUP_CODE} from "@app/enums";
+
 export interface Meta {
     class: string;
 }
@@ -72,7 +74,19 @@ export interface BenefitRedeemedCollection {
 
 export interface Ancillaries {
     _meta: Meta;
-    _collection: any[];
+    _collection: Ancillary[];
+}
+export interface Ancillary {
+  commercialName: string;
+  emdConsummedAtIssuance: string;
+  groupCode: GROUP_CODE;
+  legCode: string;
+  quantity: number;
+  redeemed: boolean;
+  redeemedCP: boolean
+  rficSubcode: string
+  type: string;
+  used: boolean
 }
 
 export interface SegmentChoices {
@@ -200,7 +214,9 @@ export interface BookedTravelerInt {
     nameRefNumber: string;
     digitalSignatureStatus?: any;
     passengerType: string;
+    carryOnChecked: boolean;
     checkedBags: number;
+    checkedBags20KG: number;
     checkinNumber?: any;
     selectee: boolean;
     overBookingInfo?: any;
