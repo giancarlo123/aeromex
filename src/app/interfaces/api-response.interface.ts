@@ -86,7 +86,8 @@ export interface Ancillary {
   redeemedCP: boolean
   rficSubcode: string
   type: string;
-  used: boolean
+  used: boolean;
+  selected?: boolean
 }
 
 export interface SegmentChoices {

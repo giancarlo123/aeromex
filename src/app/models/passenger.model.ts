@@ -1,14 +1,15 @@
-import {BookedTravelerInt, FreeBaggageAllowance, FreeBaggageAllowancePerLegsArray} from "@interfaces/*";
+import {
+  Ancillaries,
+  Ancillary,
+  BookedTravelerInt,
+  FreeBaggageAllowance,
+  FreeBaggageAllowancePerLegsArray
+} from "@interfaces/*";
+import {GROUP_CODE} from "@app/enums";
 
 export class Passengers {
-  get nameRefNumber(): string {
-    return this._nameRefNumber;
-  }
-
-  set nameRefNumber(value: string) {
-    this._nameRefNumber = value;
-  }
   private _allTicketNumbers: string[] = [];
+  private _ancillaries: Ancillaries;
   private _benefit:any [] = [];
   private _bookingClasses: any;
   private _carryOnChecked: number;
@@ -48,9 +49,18 @@ export class Passengers {
   private _timaticInfo: any;
   private _travelDocument: any;
   private _visaInfo: any;
+  private _freeCheckedBagAllowance: number = 0;
+  private _freeCarryOnBagAllowance:number = 0;
+  private _paidBags = 0;
+  private _reedemBags = 0;
+  private _paidBagsAndUsed = 0;
+  private _reedemBagsAndUSed = 0;
+  private _bagStack:Array<Ancillary> = [];
+  private codeBags20 = []
 
   constructor(passenger: BookedTravelerInt) {
     this.allTicketNumbers = passenger.allTicketNumbers;
+    this._ancillaries = passenger. ancillaries;
     this.bookingClasses = passenger.bookingClasses;
     this.checkedBags = passenger.checkedBags;
     this.checkedBags20KG = passenger.checkedBags20KG;
@@ -87,6 +97,10 @@ export class Passengers {
     this.timaticInfo = passenger.timaticInfo;
     this.travelDocument = passenger.travelDocument;
     this.visaInfo = passenger.visaInfo;
+    const includeBags = this.getBagsInclude(passenger.freeBaggageAllowancePerLegsArray, passenger.freeBaggageAllowance);
+    this.freeCarryOnBagAllowance = includeBags.carryOn;
+    this.freeCheckedBagAllowance = includeBags.bagChecked;
+    this.getStackBags(includeBags.bagChecked, passenger.ancillaries )
   }
 
 
@@ -401,6 +415,39 @@ export class Passengers {
   set visaInfo(value: any) {
     this._visaInfo = value;
   }
+  get freeCheckedBagAllowance(): number {
+    return this._freeCheckedBagAllowance;
+  }
+
+  set freeCheckedBagAllowance(value: number) {
+    this._freeCheckedBagAllowance = value;
+  }
+
+  get freeCarryOnBagAllowance(): number {
+    return this._freeCarryOnBagAllowance;
+  }
+
+  set freeCarryOnBagAllowance(value: number) {
+    this._freeCarryOnBagAllowance = value;
+  }
+  get nameRefNumber(): string {
+    return this._nameRefNumber;
+  }
+  set nameRefNumber(value: string) {
+    this._nameRefNumber = value;
+  }
+
+  get bagsStack(): Array<Ancillary> {
+    return this._bagStack;
+  }
+  set bagStack(value: Array<Ancillary>) {
+    this._bagStack = value;
+  }
+
+  get paidBags(): number {
+    //return this._ancillaries._collection.filter((ancillary) => ancillary.type === )
+    return 2
+  }
 
   private getBagsInclude (freeBaggagePerLegsArray: Array<FreeBaggageAllowancePerLegsArray>, freeBaggage: FreeBaggageAllowance): {bagChecked: number,carryOn:number} {
     let bagChecked = 0;
@@ -420,5 +467,33 @@ export class Passengers {
       bagChecked,
       carryOn
     }
+  }
+
+  private getStackBags(freeCheckedBagAllowance, ancillaries) {
+    for (let i = 0; i < freeCheckedBagAllowance; i++) {
+      this.bagsStack.push({
+        commercialName: '',
+        emdConsummedAtIssuance: '',
+        legCode: '',
+        quantity: 1,
+        redeemed: false,
+        used: i < this.checkedBags,
+        redeemedCP: false,
+        groupCode: GROUP_CODE.BAGS,
+        selected: false,
+        type: '',
+        rficSubcode: ''
+      })
+    }
+
+    for (const acillary of ancillaries) {
+      this.bagStack.push(
+        {
+          ...acillary,
+          selected: false,
+        }
+      )
+    }
+
   }
 }

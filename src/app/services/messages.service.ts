@@ -19,9 +19,9 @@ export class MessagesService {
       header: 'am-alert-header',
       popup: 'am-alert-popup'
     }
-  } 
-  constructor() { 
   }
+
+  constructor() {}
 
   successMessage(title: string, text: string, callback: any = () => {} ) {
     Swal.fire({
@@ -29,7 +29,7 @@ export class MessagesService {
       text,
       imageUrl: '../../assets/images/alert/warning.svg',
       imageWidth: 92,
-      ...this.opts      
+      ...this.opts
     }).then( () => {
       callback()
     })
@@ -59,7 +59,7 @@ export class MessagesService {
       imageWidth: 92,
       ...this.opts
     }).then( () => {
-      
+
     })
     .catch( error => {
 
