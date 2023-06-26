@@ -3,7 +3,7 @@
   "textBaggege": "Una maleta adicional en todos tus viajes",
   "textBaggege2": "Con tu tarjeta Sántander Aeroméxico recibe este y más beneficios.",
   "textBaggege3": "Solicita en aeromexico.com/santander",
-  "getBordeginPass": "Get you boarding pass",
+  "getBordeginPass": "Obtenga su pase de abordar",
   "chooseLanguage": "Selecciona tu idioma",
   "findReservation": "Busquemos tu reservación",
   "whereFindReservationCode": "¿Dónde encuentro mi código?",
@@ -20,5 +20,8 @@
   "ticketCompose": "Son los trece (13) dígitos de tu reservación.",
   "example": "Example",
   "ticketNumber": "Número de boleto",
-  "space": "Espacio"
+  "space": "Espacio",
+  "home": {
+    "getBordeginPass": "Obtenga su pase de abordar"
+  }
 }

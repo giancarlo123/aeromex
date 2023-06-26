@@ -1,4 +1,4 @@
-import {GROUP_CODE} from "@app/enums";
+import {CHECKIN_STATUS, FARES_FAMILY, FLIGHT_STATUS, GROUP_CODE, MARKET_FLIGHT, REGION_KEY} from "@app/enums";
 
 export interface Meta {
     class: string;
@@ -72,11 +72,11 @@ export interface BenefitRedeemedCollection {
     _collection: any[];
 }
 
-export interface Ancillaries {
+export interface AncillariesInt {
     _meta: Meta;
-    _collection: Ancillary[];
+    _collection: AncillaryInt[];
 }
-export interface Ancillary {
+export interface AncillaryInt {
   commercialName: string;
   emdConsummedAtIssuance: string;
   groupCode: GROUP_CODE;
@@ -88,6 +88,21 @@ export interface Ancillary {
   type: string;
   used: boolean;
   selected?: boolean
+  currency?: CurrencyValueInt;
+}
+
+export interface CurrencyValueInt {
+  currencyCode: string,
+  base: number,
+  taxDetails: {
+    MXA: number
+  },
+  totalTax: number,
+  taxDetailsRefundable: any,
+  totalTaxRefundable: number,
+  subTotal: number,
+  total: number,
+  totalCPPoints: number
 }
 
 export interface SegmentChoices {
@@ -204,7 +219,7 @@ export interface BookedTravelerInt {
     allTicketNumbers: string[];
     ticketNumbers: TicketNumber[];
     benefitRedeemedCollection: BenefitRedeemedCollection;
-    ancillaries: Ancillaries;
+    ancillaries: AncillariesInt;
     segmentChoices: SegmentChoices;
     bookingClasses: BookingClasses;
     itineraryBookingClasses: ItineraryBookingClasses;
@@ -331,11 +346,11 @@ export interface Capacity {
     authorized: number;
 }
 
-export interface Segment {
+export interface SegmentInt {
     _meta: Meta;
     segmentCode: string;
     fareBasisCode: string;
-    fareFamily: string;
+    fareFamily: FARES_FAMILY;
     fareAndCabinName: string;
     departureAirport: string;
     departureDateTime: Date;
@@ -367,8 +382,8 @@ export interface Segment {
     capacity: Array<Capacity>;
     bookingClass: string;
     cabin: string;
-    flightStatus: string;
-    checkinStatus: string;
+    flightStatus: FLIGHT_STATUS;
+    checkinStatus: CHECKIN_STATUS;
     estimatedDepartureTime: Date;
     scheduledDepartureTime: Date;
     estimatedArrivalTime: Date;
@@ -382,7 +397,7 @@ export interface Segment {
 export interface BookedSegmentInt {
     _meta: Meta;
     checkinIneligibleReasons: any[];
-    segment: Segment;
+    segment: SegmentInt;
 }
 
 export interface Segments {
@@ -424,8 +439,8 @@ export interface BookedLegInt {
     paxOnUpgradeList: number;
     standByListPaxLimit: number;
     checkInRestrictedByStandbyConstraint: boolean;
-    regionKey: string;
-    marketFlight: string;
+    regionKey: REGION_KEY;
+    marketFlight: MARKET_FLIGHT;
     seatSelectionType: string;
     firstBagPolicyType?: any;
     itineraryPartType: string;
@@ -478,5 +493,19 @@ export interface PNRLookupInt {
 export interface CartPNRUpdateInt {
     cartId: string;
     travelerInfo: TravelerInfo;
+}
+
+export interface PremiereUpgradeInt {
+  available?: any;
+  currency?: any;
+  upgradeCostPerPax?: any;
+  availableSeats?: any;
+}
+export interface CabinUpgradeAncillary {
+  currency: {
+    total: number
+  };
+  seatsRemaining: number;
+
 }
 

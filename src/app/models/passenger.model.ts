@@ -1,15 +1,15 @@
 import {
-  Ancillaries,
-  Ancillary,
+  AncillariesInt,
+  AncillaryInt,
   BookedTravelerInt,
   FreeBaggageAllowance,
   FreeBaggageAllowancePerLegsArray
 } from "@interfaces/*";
 import {GROUP_CODE} from "@app/enums";
 
-export class Passengers {
+export class Passenger {
   private _allTicketNumbers: string[] = [];
-  private _ancillaries: Ancillaries;
+  private _ancillaries: AncillariesInt;
   private _benefit:any [] = [];
   private _bookingClasses: any;
   private _carryOnChecked: number;
@@ -55,7 +55,7 @@ export class Passengers {
   private _reedemBags = 0;
   private _paidBagsAndUsed = 0;
   private _reedemBagsAndUSed = 0;
-  private _bagStack:Array<Ancillary> = [];
+  private _bagStack:Array<AncillaryInt> = [];
   private codeBags20 = []
 
   constructor(passenger: BookedTravelerInt) {
@@ -437,10 +437,10 @@ export class Passengers {
     this._nameRefNumber = value;
   }
 
-  get bagsStack(): Array<Ancillary> {
+  get bagsStack(): Array<AncillaryInt> {
     return this._bagStack;
   }
-  set bagStack(value: Array<Ancillary>) {
+  set bagStack(value: Array<AncillaryInt>) {
     this._bagStack = value;
   }
 
