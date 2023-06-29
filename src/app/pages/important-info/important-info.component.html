@@ -1,46 +1,60 @@
 <section class="bg-white py-5 text-am-blue-dark animate__animated animate__fadeInDown" appAmInactive>
     <div class="d-flex flex-column my-3">
-        <div class="my-4 fs-52px"><p>Important information</p></div>
+        <div class="my-4 fs-52px">
+            <p>
+                {{ "importantInfo.importantNotice" | translate }}
+            </p>
+        </div>
         <div class="d-flex">
             <div class="d-flex flex-column am-border-information m-2 am-boxes">
-                <div class="fs-24px my-2 py-4 padding-prohibited">
-                    Prohibited objects
+                <div class="fs-24px py-4 padding-prohibited">
+                    {{ "importantInfo.prohibitedItems" | translate }}
                 </div>
-                <div class="row py-4 padding-prohibited">
-                    <div class="col-6 d-flex flex-row flex-nowrap my-2" *ngFor="let item of important">
-                        <div class=" mr-2"><img [src]="'../../../assets/images/information/'+ item.image +'.svg'" alt=""></div>
-                        <div class="fs-18px ml-2">{{ item.description }}</div>
+                <div class="row py-4 pt-0 padding-prohibited">
+                    <div class="col-6 d-flex flex-row flex-nowrap my-2 align-items-center gap-4" *ngFor="let item of important">
+                        <div class=" mr-2">
+                            <img alt="" [src]="'../../../assets/images/information/'+ item.image +'.svg'" />
+                        </div>
+                        <div class="fs-18px ml-2">
+                            {{ item.description | translate }}
+                        </div>
                     </div>
                 </div>
-                <div class="fs-28px mt-5 am-line-height am-padding-text border-am-top w-100">
-                    <p class="fs-18px">
-                        If you have any questions, comments or concerns about an object in your luggage, please reach out to a member of the team.
+                <div class="fs-28px border-am-top w-100" style="align-items: center; display: flex; height: inherit;">
+                    <p class="fs-18px m-0 px-4">
+                        {{ "importantInfo.concerns" | translate }}
                     </p>
                 </div>
             </div>
             <div class="d-flex flex-column am-border-information m-2 p-4 am-boxes">
-                <div class="fs-24px my-2 padding-privacy">Privacy Policy</div>
-                <div class="my-4 ">
-                    <p class="fs-18px text-am-dark-gray am-line-height-policy padding-privacy">Aerovías de México S.A. DE C.V. (“Aeroméxico”), with address at Avenida Paseo de la Refroma No. 243, 25th Floor, Colonia Cuahtémoc, Cuahtémoc City Hall, C.P. 06500, in Mexico City, CDMX, will process your personal data to provide you with the information you request and provide you with the air transport services that you contract with us, as well as for administrative, statistical, advertising, marketing and commercial prospecting purposes. You can see our comprehensive privacy notice for clients on our official site www.aeromexico.com or click on read comprehensive privacy notice.</p>
+                <div class="fs-24px padding-privacy">
+                    {{ "privacyPolicy" | translate }}
                 </div>
-                <div class="my-5 d-flex align-items-center justify-content-center">
-                    <button class="am-button-read" (click)="onViewPrivacy()">READ OUR PRIVACY POLICY</button>
+                <div class="my-4 ">
+                    <p class="fs-18px text-am-dark-gray am-line-height-policy padding-privacy">
+                        {{ "importantInfo.messageLegal" | translate }}
+                    </p>
+                </div>
+                <div class="d-flex align-items-center justify-content-center">
+                    <button class="am-button-read" (click)="onViewPrivacy()">
+                        {{ "importantInfo.readFullPrivacy" | translate }}
+                    </button>
                 </div>
             </div>
         </div>
         <div class="fs-28px my-4 am-line-height">
-            <p >
-                By continuing you are accepting that you have read and understood the information above and know what the documentation is required to enter your destination.
+            <p>
+                {{ "importantInfo.agree" | translate }}
             </p>
         </div>
     </div>
     
 </section>
 <app-am-footer 
-    [showBack]="true"
-    [showContinue] ="true" 
-    [theme]="'am-theme-blue'"
-    [textContinue] = "'Sí, estoy deacuerdo'"
     (back)="onBack()"
     (continue)="onContinue()"
+    [showBack]="true"
+    [showContinue] ="true" 
+    [textContinue] = "'SÍ, ESTOY DE ACUERDO'"
+    [theme]="'am-theme-blue'"
     ></app-am-footer>
