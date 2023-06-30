@@ -33,7 +33,9 @@ export enum FLIGHT_STATUS {
   DELAYED = "DELAYED",
   ON_AIR = "ON_AIR",
   CANCELLED = "CANCELLED",
-  CLOSED = "CLOSED"
+  CLOSED = "CLOSED",
+  FINAL = "FINAL",
+  UNKNOWN = "UNKNOWN"
 }
 
 export enum MARKET_FLIGHT {

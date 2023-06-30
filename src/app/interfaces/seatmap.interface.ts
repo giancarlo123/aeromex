@@ -1,4 +1,4 @@
-import { Segment } from "./api-response.interface";
+import { SegmentInt } from "./api-response.interface";
 
 export interface SeatmapCollectionInt {
     _links: LinktInt;
@@ -10,7 +10,7 @@ export interface SeatmapCollectionInt {
 }
 export interface SeatmapInt {
     _links: LinktInt;
-    segment: Segment;
+    segment: SegmentInt;
     distribution?: any;
     seatSummary: SeatSummaryInt;
     sections: {

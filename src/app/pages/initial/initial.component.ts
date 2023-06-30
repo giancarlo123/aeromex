@@ -19,8 +19,8 @@ import { GlobalsService } from '@services/globals.service';
 })
 export class InitialComponent implements OnInit, OnDestroy {
   changeLangSub: Subscription;
-  image = '/cms/sites/default/files/CheckedBaggage_totem-v2_0.png';
-  imgageSantander = '/cms/sites/default/files/Santander_Platino.png';
+  image = `${environment.cmsUrl}/sites/default/files/CheckedBaggage_totem-v2_0.png`;
+  imgageSantander = `${environment.cmsUrl}/sites/default/files/Santander_Platino.png`;
   title = '';
   subtitle = '';
   subtitle2 = '';
