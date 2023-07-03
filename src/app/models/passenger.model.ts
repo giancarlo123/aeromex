@@ -1,24 +1,16 @@
 import {
   AncillariesInt,
   AncillaryInt,
-  BagBenefit,
-  BagBenefitItem,
-  Benefit,
-  BookedSegmentChoiceCollection,
   BookedTravelerInt,
   FreeBaggageAllowance,
-  FreeBaggageAllowancePerLegsArray,
-  SeatBenefit,
-  SeatPassanger,
-  SegmentChoices,
-  TierBenefit
+  FreeBaggageAllowancePerLegsArray
 } from "@interfaces/*";
-import { GROUP_CODE } from "@app/enums";
+import {GROUP_CODE} from "@app/enums";
 
 export class Passenger {
   private _allTicketNumbers: string[] = [];
   private _ancillaries: AncillariesInt;
-  private _benefit: any[] = [];
+  private _benefit:any [] = [];
   private _bookingClasses: any;
   private _carryOnChecked: number;
   private _checkedBags: number = 0;
@@ -58,25 +50,21 @@ export class Passenger {
   private _travelDocument: any;
   private _visaInfo: any;
   private _freeCheckedBagAllowance: number = 0;
-  private _freeCarryOnBagAllowance: number = 0;
+  private _freeCarryOnBagAllowance:number = 0;
   private _paidBags = 0;
   private _reedemBags = 0;
   private _paidBagsAndUsed = 0;
   private _reedemBagsAndUSed = 0;
-  private _bagStack: Array<AncillaryInt> = [];
+  private _bagStack:Array<AncillaryInt> = [];
   private codeBags20 = []
-  ///
-  private _bagsBenefit: Array<BagBenefitItem> = [];
-  private _seatBenefit: SeatBenefit;
-  private _seats: Array<SeatPassanger> = [];
 
   constructor(passenger: BookedTravelerInt) {
     this.allTicketNumbers = passenger.allTicketNumbers;
-    this._ancillaries = passenger.ancillaries;
+    this._ancillaries = passenger. ancillaries;
     this.bookingClasses = passenger.bookingClasses;
     this.checkedBags = passenger.checkedBags;
     this.checkedBags20KG = passenger.checkedBags20KG;
-    this.carryOnChecked = passenger.carryOnChecked ? 1 : 0;
+    this.carryOnChecked = passenger.carryOnChecked? 1 : 0;
     this.paxType = passenger.paxType;
     this.frequentFlyerNumber = passenger.frequentFlyerNumber ?? passenger.corporateFrequentFlyerNumber;
     this.frequentFlyerProgram = passenger.frequentFlyerProgram ?? passenger.corporateFrequentFlyerProgram;
@@ -112,11 +100,7 @@ export class Passenger {
     const includeBags = this.getBagsInclude(passenger.freeBaggageAllowancePerLegsArray, passenger.freeBaggageAllowance);
     this.freeCarryOnBagAllowance = includeBags.carryOn;
     this.freeCheckedBagAllowance = includeBags.bagChecked;
-    this.getStackBags(includeBags.bagChecked, passenger.ancillaries)
-    //
-    this.getStackBagsBenifit(passenger.benefit);
-    this.getSeatBenifit(passenger.benefit);
-
+    this.getStackBags(includeBags.bagChecked, passenger.ancillaries )
   }
 
 
@@ -465,11 +449,11 @@ export class Passenger {
     return 2
   }
 
-  private getBagsInclude(freeBaggagePerLegsArray: Array<FreeBaggageAllowancePerLegsArray>, freeBaggage: FreeBaggageAllowance): { bagChecked: number, carryOn: number } {
+  private getBagsInclude (freeBaggagePerLegsArray: Array<FreeBaggageAllowancePerLegsArray>, freeBaggage: FreeBaggageAllowance): {bagChecked: number,carryOn:number} {
     let bagChecked = 0;
     let carryOn = 0;
     if (freeBaggagePerLegsArray && freeBaggagePerLegsArray.length > 0) {
-      if (freeBaggagePerLegsArray[0].freeBaggageAllowance) {
+      if(freeBaggagePerLegsArray[0].freeBaggageAllowance) {
         const freeBaggageAllowance = freeBaggagePerLegsArray[0].freeBaggageAllowance;
         bagChecked = freeBaggageAllowance.checked;
         carryOn = freeBaggageAllowance.carryOn;
@@ -511,87 +495,5 @@ export class Passenger {
       )
     }
 
-
   }
-
-  private getStackBagsBenifit(benefit: Benefit) {
-    const benefitData: TierBenefit = benefit ? benefit._collection[0] : undefined//passengerInfo.benefit._collection[0];
-    if (benefitData) {
-      this._bagsBenefit = [];
-      if (benefitData.bagBenefit && benefitData.bagBenefit.freeBagAllowance.checked > 0) {
-        this._bagsBenefit.push({
-          title: benefitData.bagBenefit.description,
-          desc: 'freeBagBenefit_' + benefitData.bagBenefit.freeBagAllowance.checked,
-          code: benefitData.bagBenefit.reason,
-          count: benefitData.bagBenefit.freeBagAllowance.checked,
-        });
-      }
-
-      if (benefitData.bagBenefitCobrand && benefitData.bagBenefitCobrand.freeBagAllowanceByCardList) {
-
-        for (var i = 0; i < benefitData.bagBenefitCobrand.freeBagAllowanceByCardList.length; i++) {
-          var benefitCobrand = benefitData.bagBenefitCobrand.freeBagAllowanceByCardList[i];
-          if (!benefitCobrand.checked) continue;
-          this._bagsBenefit.push({
-            title: benefitCobrand.description,
-            desc: 'freeBagBenefit_' + benefitCobrand.checked,
-            code: benefitCobrand.cobrandCode,
-            count: benefitCobrand.checked,
-          });
-        }
-      }
-    } else {
-      this._bagsBenefit = null;
-    }
-  }
-
-  private getSeatBenifit(benefit: Benefit) {
-    const benefitData: TierBenefit = benefit ? benefit._collection[0] : undefined//passengerInfo.benefit._collection[0];
-    if (benefitData) {
-      this._seatBenefit = benefitData.seatBenefits;
-    } else {
-      this._seatBenefit = null;
-    }
-  }
-
-  private getSeatPassanger(segmentChoices: BookedSegmentChoiceCollection) {
-    segmentChoices?._collection.map(x => {
-      const seat_ = x.seat;
-      let seat: SeatPassanger;
-
-      seat.seat = seat_.code.charAt(0) == "0" ? seat_.code.substring(1, seat_.code.length) : seat_.code;
-      ///seat.type pendiente
-      seat.currency = x.seatCost.currencyCode;
-      seat.paidSeat = x.paidSeat;
-      if (seat_) {
-        /*if (seat_.currency != null && seat_.currency.total != null && seat_.currency.total > 0) {
-          seat.paymentDue = true;
-          seat.segmentCode = x.segmentCode;
-          seat.cost = seat_.currency.total;
-        } else {
-          seat.paymentDue = false;
-        }
-
-        //is this a pre-paid seat?
-        if (x._meta && x._meta.class === "PaidSegmentChoice") {
-          passenger.prePaidSeat = true;
-        }
-        //KS22-308
-        if (seat.paidSeat) {
-          passenger.apiSeatsPaids.push(seat);
-        }*/
-      }
-      else {
-        seat.seat = "not assigned";
-        seat.paymentDue = false;
-      }
-      this._seats.push(seat);
-
-    });
-  }
-
 }
-
-
-
-

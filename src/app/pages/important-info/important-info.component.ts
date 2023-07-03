@@ -10,44 +10,44 @@ import { ProhibitedObjectsInt } from '@interfaces/';
 export class ImportantInfoComponent implements OnInit {
   important: Array<ProhibitedObjectsInt> = [
     {
-      description: "importantInfo.bagNotContaint.flammable",
       image: 'flammable',
+      description: 'Liquids and solids flammable'
     },
     {
-      description: "importantInfo.bagNotContaint.magnetizedMaterials",
       image: 'magnetized',
+      description: 'Magnetized materials'
     },
     {
-      description: "importantInfo.bagNotContaint.radioactiveMaterials",
       image: 'radioctive',
+      description: 'Radioactive materials'
     },
     {
-      description: "importantInfo.bagNotContaint.infectiousSubstances",
       image: 'toxic',
+      description: 'Substances infectious'
     },
     {
-      description: "importantInfo.bagNotContaint.organicPeroxides",
       image: 'peroxid',
+      description: 'Organic peroxides'
     },
     {
-      description: "importantInfo.bagNotContaint.toxicSubstances",
       image: 'substances',
+      description: 'Toxic substances'
     },
     {
-      description: "importantInfo.bagNotContaint.corrosiveChemicals",
       image: 'corrosive',
+      description: 'Corrosive chemicals'
     },
     {
-      description: "importantInfo.bagNotContaint.explosives",
       image: 'bomb',
+      description: 'Explosives'
     },
     {
-      description: "importantInfo.bagNotContaint.damagedBatteries",
       image: 'batteries',
+      description: 'Damaged lithium batteries'
     },
     {
-      description: "importantInfo.bagNotContaint.gases",
       image: 'gases',
+      description: 'Gases'
     }
   ];
   constructor(
