@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import {LanguagesComponent} from './languages.component';
+import {LanguagesComponent} from '../../pages/languages/languages.component';
 
 const routes: Routes = [
   {

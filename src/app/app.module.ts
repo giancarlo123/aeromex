@@ -12,13 +12,15 @@ import { SharedModule } from '@shared/shared.module';
 //import { MatKeyboardModule } from 'angular-onscreen-material-keyboard';
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
 import { TranslateHttpLoader } from "@ngx-translate/http-loader";
+// import { IdleComponent } from './pages/idle/idle.component';
 export function createTranslateLoader(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
 
 @NgModule({
     declarations: [
-        AppComponent
+        AppComponent,
+        // IdleComponent
     ],
     imports: [
         BrowserModule,

@@ -7,8 +7,8 @@ import { GlobalsService } from 'src/app/services/globals.service';
 
 @Component({
   selector: 'app-languages',
-  templateUrl: './languages.component.html',
-  styleUrls: ['./languages.component.sass']
+  templateUrl: '../../pages/languages/languages.component.html',
+  styleUrls: ['../../pages/languages/languages.component.sass']
 })
 export class LanguagesComponent implements OnInit, OnDestroy {
   changeLangSub: Subscription;
