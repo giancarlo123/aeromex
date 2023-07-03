@@ -1,13 +1,12 @@
-import { ChangeDetectorRef, OnDestroy, ɵChangeDetectorStatus } from '@angular/core';
+import { OnDestroy } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
-import { AbstractControl, UntypedFormControl } from '@angular/forms';
-import { LoyaltyPrograms, LoyaltyProgramsModel } from 'src/app/models';
-import {KeyModel} from "../../../models/keyModel.model";
+import { UntypedFormControl } from '@angular/forms';
+import { LoyaltyPrograms, LoyaltyProgramsModel, KeyModel } from '@models/index';
 
 @Component({
   selector: 'app-am-keyboard',
   templateUrl: './am-keyboard.component.html',
-  styleUrls: ['./am-keyboard.component.sass']
+  styleUrls: ['./am-keyboard.component.scss']
 })
 export class AmKeyboardComponent implements OnInit, OnDestroy{
   type: string;
@@ -31,7 +30,7 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
   ];
   keyBoard: Array<Array<KeyModel>> | Array<any> = [];
   constructor() {
-    
+
   }
   ngOnDestroy(): void {}
 
@@ -101,7 +100,7 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
       case 'loyaltyPrograms':
         list = LoyaltyPrograms.getloyaltyProgram();
         break;
-    
+
       default:
         break;
     }
@@ -111,9 +110,9 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
     switch (this.nameList) {
       case 'loyaltyPrograms':
         this.currentFormCtr.setValue((item as LoyaltyProgramsModel).name);
-        
+
         break;
-    
+
       default:
         break;
     }

@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { ProhibitedObjectsInt } from 'src/app/interfaces';
+import { ProhibitedObjectsInt } from '@interfaces/';
 
 @Component({
   selector: 'app-important-info',
   templateUrl: './important-info.component.html',
-  styleUrls: ['./important-info.component.sass']
+  styleUrls: ['./important-info.component.scss']
 })
 export class ImportantInfoComponent implements OnInit {
   important: Array<ProhibitedObjectsInt> = [

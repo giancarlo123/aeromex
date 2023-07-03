@@ -26,14 +26,28 @@
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+            "allowedCommonJsDependencies": [
+              "sweetalert2"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "./node_modules"
+              ]
+            },
             "assets": [
               "src/favicon.ico",
               "src/assets"
             ],
             "styles": [
-              "src/styles.scss"
+              "src/styles.scss",
+              "node_modules/bootstrap/dist/css/bootstrap.css",
+              "src/assets/fonts/fontawesome/css/all.css"
             ],
-            "scripts": []
+            "scripts": [
+              "node_modules/@popperjs/core/dist/umd/popper.js",
+              "node_modules/bootstrap/dist/js/bootstrap.js",
+              "src/assets/fonts/fontawesome/js/all.js"
+            ]
           },
           "configurations": {
             "production": {
@@ -70,6 +84,13 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "am-kiosk:build",
+            "publicHost": "0.0.0.0",
+            "allowedHosts": ["0.0.0.0"],
+            "host": "0.0.0.0",
+            "proxyConfig": "proxy.conf.json"
+          },
           "configurations": {
             "production": {
               "browserTarget": "am-kiosk:build:production"
@@ -106,5 +127,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "ffc83e37-7980-4132-b34a-93b6e99495a2"
   }
 }

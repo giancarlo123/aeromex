@@ -1,15 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import {Observable} from 'rxjs';
-import {ValueClockModel} from '../../../models';
-import {ClockService} from '../../../services/clock-service.service';
+import {ValueClockModel} from '@models/index';
+import {ClockService} from '@services/clock-service.service';
 
 @Component({
   selector: 'app-clock',
   templateUrl: './clock.component.html',
-  styleUrls: ['./clock.component.sass']
+  styleUrls: ['./clock.component.scss']
 })
 export class ClockComponent implements OnInit {
-  // @ts-ignore
   datos$: Observable<ValueClockModel>;
   hora: number;
   minutos: string;

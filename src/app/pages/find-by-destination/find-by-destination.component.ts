@@ -1,18 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AirportModel, Airports } from 'src/app/models';
-import { ErrorInt } from 'src/app/interfaces';
-import { AirportsService } from 'src/app/services/airports.service';
-import { ApiService } from 'src/app/services/api.service';
-import { GlobalsService } from 'src/app/services/globals.service';
-import { MessagesService } from 'src/app/services/messages.service';
-import { AmKeyboardService } from 'src/app/shared/components/am-keyboard/am-keyboard.service';
+import { AirportModel, Airports } from '@models/index';
+import { ErrorInt } from '@interfaces/';
+import { AirportsService } from '@services/airports.service';
+import { ApiService } from '@services/api.service';
+import { GlobalsService } from '@services/globals.service';
+import { MessagesService } from '@services/messages.service';
+import { AmKeyboardService } from '@components/am-keyboard/am-keyboard.service';
 
 @Component({
   selector: 'app-find-by-destination',
   templateUrl: './find-by-destination.component.html',
-  styleUrls: ['./find-by-destination.component.sass']
+  styleUrls: ['./find-by-destination.component.scss']
 })
 export class FindByDestinationComponent implements OnInit {
   destinationFromGroup:  UntypedFormGroup = new  UntypedFormGroup({
@@ -47,25 +47,25 @@ export class FindByDestinationComponent implements OnInit {
     const toArray = this.pnrValue.split(' ');
     const to: string = toArray ? this.pnrValue.split(' ')[toArray.length -1]: '';
     console.log(to);
-    
+
     const from = 'MEX'
     let response: any;
     this.apiService.lookupPNRByDestination( from, to, this.firstNameValue.toUpperCase(), this.lastNameValue.toUpperCase() ).subscribe(
       data => {
         response = data;
     },
-    
+
     ( error: ErrorInt ) => {
       this.messages.errorMessage(error.error.code, error.error.msg)
-    }, 
+    },
     () => {
       console.log(response);
-      
+
     });
   }
 
   onChangeAirport(value: string) {
-    
+
     if ( value){
       let tag =  value.toLocaleUpperCase();
       this.airportsFinder = this.filterAirport(tag);
@@ -96,7 +96,7 @@ export class FindByDestinationComponent implements OnInit {
       if (pnrCmp)
         pnrCmp.focus();
     }, 1000);
-    
+
   }
   onBack() {
     this.router.navigate(['/pnr-lookup']);

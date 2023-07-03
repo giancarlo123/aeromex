@@ -1,5 +1,12 @@
-import { ApplicationRef, ComponentFactoryResolver, Injectable, Injector, ComponentRef, EmbeddedViewRef } from '@angular/core';
-import { AbstractControl, UntypedFormControl } from '@angular/forms';
+import {
+  ApplicationRef,
+  Injectable,
+  Injector,
+  ComponentRef,
+  EmbeddedViewRef,
+  ComponentFactoryResolver
+} from '@angular/core';
+import { UntypedFormControl } from '@angular/forms';
 import { AmKeyboardComponent } from './am-keyboard.component';
 
 @Injectable({
@@ -10,7 +17,7 @@ export class AmKeyboardService {
   private divRoot: HTMLElement;
   constructor(
       private componentFactoryResolver: ComponentFactoryResolver,
-      private injector: Injector, 
+      private injector: Injector,
       private appRef: ApplicationRef,
   ) { }
 
@@ -33,7 +40,7 @@ export class AmKeyboardService {
       this.keyboardRef.instance.showNavigateBar = showNavigateBar;
       this.keyboardRef.instance.nameList = nameList;
     }
-    else { 
+    else {
       const componentFactory = this.componentFactoryResolver.resolveComponentFactory(AmKeyboardComponent); // El componete sera remplazadop por un DynamicComponet
       this.keyboardRef = componentFactory.create(this.injector);
       this.keyboardRef.instance.type = type;

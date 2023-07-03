@@ -1,26 +1,26 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ActivatedRoute, Params, Router} from '@angular/router';
-import {ImagesCmsService} from '../../services/images-cms.service';
+import {ImagesCmsService} from '@services/images-cms.service';
 import {TranslateService} from "@ngx-translate/core";
-import {environment} from "../../../environments/environment";
-import {ChangeLangService} from "../../services/change-lang.service";
+import {environment} from "@env/environment";
+import {ChangeLangService} from "@services/change-lang.service";
 import {Subscription} from "rxjs";
-import {LangCmsService} from "../../services/lang-cms.service";
-import { AmKeyboardService } from 'src/app/shared/components/am-keyboard/am-keyboard.service';
-import { ErrorInt, KioskProfileInt } from 'src/app/interfaces';
-import { KioskProfileModel } from 'src/app/models/kiosk-profile.model';
-import { ApiService } from 'src/app/services/api.service';
-import { GlobalsService } from 'src/app/services/globals.service';
+import {LangCmsService} from "@services/lang-cms.service";
+import { AmKeyboardService } from '@shared/components/am-keyboard/am-keyboard.service';
+import { ErrorInt, KioskProfileInt } from '@interfaces/';
+import { KioskProfileModel } from '@models/kiosk-profile.model';
+import { ApiService } from '@services/api.service';
+import { GlobalsService } from '@services/globals.service';
 
 @Component({
   selector: 'app-initial',
   templateUrl: './initial.component.html',
-  styleUrls: ['./initial.component.sass']
+  styleUrls: ['./initial.component.scss']
 })
 export class InitialComponent implements OnInit, OnDestroy {
   changeLangSub: Subscription;
-  image = 'https://kiosk-qa-stage-aeromexico.pantheonsite.io/sites/default/files/CheckedBaggage_totem-v2_0.png';
-  imgageSantander = 'https://kiosk-qa-stage-aeromexico.pantheonsite.io/sites/default/files/Santander_Platino.png';
+  image = `${environment.cmsUrl}/sites/default/files/CheckedBaggage_totem-v2_0.png`;
+  imgageSantander = `${environment.cmsUrl}/sites/default/files/Santander_Platino.png`;
   title = '';
   subtitle = '';
   subtitle2 = '';
@@ -45,7 +45,6 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    const x = this.activeRoute.snapshot;
     this.global.clearAll()
     this.keyboardServ.destroy();
     this.cmsSuscribe = this.imagesServ.connectCms().subscribe( res => {
@@ -79,12 +78,14 @@ export class InitialComponent implements OnInit, OnDestroy {
     let kioskProfile: KioskProfileInt;
     this.apiServ.getKioskProfile(id).subscribe(
       res => kioskProfile = res,
-      (error: ErrorInt) => {},
+      (error: ErrorInt) => {
+        console.warn(error)
+      },
       () => {
         const profile = new KioskProfileModel(kioskProfile);
         console.log('[profile]: ', profile);
         this.apiServ.kioskProfile = profile;
-        
+
       }
     )
   }
@@ -100,8 +101,14 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   async getSomthing() {
+    const choose = "test";
     const response = await  new Promise((resolve, reject) => {
-      resolve('to egg')
+      if (choose) {
+        resolve('to egg')
+      }
+      else {
+        reject();
+      }
     })
     console.log("[response]", response);
     return response;

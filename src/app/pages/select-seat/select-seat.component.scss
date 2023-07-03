@@ -1,0 +1,92 @@
+@import '../../../assets/theme/variables.scss';
+nav {
+  align-items: center;
+  background: #fff;
+  color: $blue-dark;
+  display: flex;
+  height: 80px;
+  justify-content: flex-start;
+  width: 100%;
+}
+.nav-counter {
+  text-align: center;
+  border-right: 1px solid $grey-xlight;
+  width: 95px;
+}
+.nav-trip {
+  text-align: center;
+  //padding: 0 5px
+  width: 300px;
+}
+.nav-notice {
+  color: $grey-dark;
+  text-align: center;
+  width: 420px;
+}
+.nav-subtotal {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+  //padding: 0 5px
+  width: 220px;
+}
+.nav-exit button {
+  background: #fff;
+  border: solid 0.5px $grey-border;
+  border-radius: 24px;
+  color: $blue-light;
+  height: 54px;
+  padding: 10px;
+  width: 210px;
+}
+section {
+  background: #fff;
+  height: calc(100% - 188px);
+  overflow-y: scroll;
+  width: 100%;
+}
+footer {
+  align-items: center;
+  background: #fff;
+  color: $blue-dark;
+  display: flex;
+  height: 110px;
+  justify-content: flex-start;
+  width: 100%;
+}
+.footer-passengers {
+  padding-left: 20px;
+  width: 290px;
+}
+.footer-current-passengers {
+  padding-left: 10px;
+  width: 700px;
+}
+.footer-button {
+  padding-left: 10px;
+  width: 200px;
+}
+.am-map {
+  height: 100%;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  width: 100%;
+}
+.am-class-boxes {
+  position: absolute;
+  top: 170px;
+  right: 120px;
+}
+.am-plane {
+  position: relative;
+  right: 660px;
+}
+.am-seats {
+  position: relative;
+  top: 412px;
+  left: 115px;
+  z-index: 10;
+}
+.am-name-airplane {
+  padding-left: 12px;
+}

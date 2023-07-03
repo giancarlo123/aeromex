@@ -1,10 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { BookedTravelerInt } from 'src/app/interfaces';
+import { BookedTravelerInt } from '@interfaces/';
 
 @Component({
   selector: 'app-am-select-passenger',
   templateUrl: './am-select-passenger.component.html',
-  styleUrls: ['./am-select-passenger.component.sass']
+  styleUrls: ['./am-select-passenger.component.scss']
 })
 export class AmSelectPassengerComponent implements OnInit {
   @Input() passenger: BookedTravelerInt;

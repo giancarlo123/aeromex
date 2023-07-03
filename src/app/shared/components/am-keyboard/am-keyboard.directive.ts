@@ -1,6 +1,5 @@
 import { Directive, HostListener, ElementRef, Input, OnInit } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
-import { AmKeyboardComponent } from './am-keyboard.component';
 import { AmKeyboardService } from './am-keyboard.service';
 
 @Directive({
@@ -16,10 +15,10 @@ export class AmKeyboardDirective implements OnInit {
       private  el: ElementRef,
       private keyboardServ: AmKeyboardService
   ) {
-  
+
   }
   ngOnInit() {
-    const inputReference = this.el.nativeElement  as HTMLElement;
+    // const inputReference = this.el.nativeElement  as HTMLElement;
   }
 
   @HostListener('focus') onFocus() {
@@ -32,7 +31,7 @@ export class AmKeyboardDirective implements OnInit {
 
     if(this.control)
       this.keyboardServ.show(type, inputReference, this.control, this.showNav, this.nameList);
-    
+
   }
-  
+
 }

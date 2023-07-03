@@ -4,13 +4,16 @@
 
 export const environment = {
   production: false,
-  cmsUrl: 'https://kiosk-qa-stage-aeromexico.pantheonsite.io',
+  cmsUrl: 'https://live-content-stage.pantheonsite.io',
   urlApi: 'https://cert-am-kiosk.amlab7.com/checkIn',
   languages: [
-      'es-MX',
-      'en-US',
-      'fr-FR',
-      'pt-BR'
+    'es-MX',
+    'en-US',
+    'fr-FR',
+    'pt-BR',
+    'ja-JP',
+    'ko-KR',
+    'zh-CN'
   ]
 };
 /*

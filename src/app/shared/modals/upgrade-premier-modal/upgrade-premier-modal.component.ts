@@ -4,7 +4,7 @@ import { NgbActiveModal, ModalDismissReasons, NgbModal, NgbModalOptions } from '
 @Component({
   selector: 'app-upgrade-premier-modal',
   templateUrl: './upgrade-premier-modal.component.html',
-  styleUrls: ['./upgrade-premier-modal.component.sass']
+  styleUrls: ['./upgrade-premier-modal.component.scss']
 })
 export class UpgradePremierModalComponent implements OnInit {
   ngbModalOptions: NgbModalOptions = {

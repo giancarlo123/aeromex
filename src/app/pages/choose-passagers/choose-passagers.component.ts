@@ -2,16 +2,15 @@ import { Component, ElementRef, OnChanges, OnInit, ViewChild } from '@angular/co
 import { UntypedFormArray, UntypedFormBuilder, FormControl, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { BookedTravelerInt } from 'src/app/interfaces';
-import { GlobalsService } from 'src/app/services/globals.service';
-import { MessagesService } from 'src/app/services/messages.service';
-import { AmBarFrecuentComponent } from 'src/app/shared/components/am-bar-frecuent/am-bar-frecuent.component';
+import { BookedTravelerInt } from '@interfaces/';
+import { GlobalsService } from '@services/globals.service';
+import { MessagesService } from '@services/messages.service';
 import { UpgradePremierModalComponent } from 'src/app/shared/modals/upgrade-premier-modal/upgrade-premier-modal.component';
 
 @Component({
   selector: 'app-choose-passagers',
   templateUrl: './choose-passagers.component.html',
-  styleUrls: ['./choose-passagers.component.sass']
+  styleUrls: ['./choose-passagers.component.scss']
 })
 export class ChoosePassagersComponent implements OnInit {
   passengers: Array<BookedTravelerInt> = [];
@@ -38,16 +37,15 @@ export class ChoosePassagersComponent implements OnInit {
           size: 'xl',
           backdrop : 'static',
           keyboard : false
-        });  
-      
+        });
+
   }
 
   onSelectedAll() {
 
     if ( this.passengers.length > 0){
-      this.passengers.forEach( (passenger: BookedTravelerInt , index: number) => {
+      this.passengers.forEach( (passenger: BookedTravelerInt) => {
         passenger.isSelectedToCheckin = !passenger.isSelectedToCheckin;
-        // this.passengersArray.controls[index].setValue(passenger.isSelected); // se comenta por uso de ReactiveForms
       });
     }
 
@@ -67,7 +65,7 @@ export class ChoosePassagersComponent implements OnInit {
     else {
       this.messages.errorMessage('Cuidado', 'Debe seleccionar una pasajero');
     }
-    
+
   }
 
   fbContructor() {
@@ -81,11 +79,11 @@ export class ChoosePassagersComponent implements OnInit {
     setTimeout(() => {
       const selected =  this.passengers.some((element: BookedTravelerInt) => {
         return element.isSelectedToCheckin === false;
-      });  
+      });
       this.setCheckedAll(selected)
     }, 20);
-    
-    
+
+
   }
 
   /* get passengersArray() : FormArray {

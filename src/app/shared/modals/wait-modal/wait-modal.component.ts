@@ -2,15 +2,15 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbActiveModal, ModalDismissReasons, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { Subscription, timer } from 'rxjs';
-import { GlobalsService } from 'src/app/services/globals.service';
+import { GlobalsService } from '@services/globals.service';
 
 @Component({
   selector: 'app-wait-modal',
   templateUrl: './wait-modal.component.html',
-  styleUrls: ['./wait-modal.component.sass']
+  styleUrls: ['./wait-modal.component.scss']
 })
 export class WaitModalComponent implements OnInit, OnDestroy{
-  
+
   timer = 15;
   source = timer(1000, 1000);
   suscribeMember: Subscription;
@@ -24,7 +24,7 @@ export class WaitModalComponent implements OnInit, OnDestroy{
     public modal: NgbActiveModal,
     private global: GlobalsService,
     private router: Router
-  ) { 
+  ) {
     this.suscribeMember = this.source.subscribe( ()=>{
       this.timer--;
       if (this.timer === 0){

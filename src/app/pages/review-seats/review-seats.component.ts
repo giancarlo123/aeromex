@@ -4,11 +4,11 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-review-seats',
   templateUrl: './review-seats.component.html',
-  styleUrls: ['./review-seats.component.sass']
+  styleUrls: ['./review-seats.component.scss']
 })
 export class ReviewSeatsComponent implements OnInit {
   passegers = []
-  
+
   constructor(
     private router: Router
   ) { }

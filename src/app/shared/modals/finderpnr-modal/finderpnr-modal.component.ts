@@ -3,7 +3,7 @@ import { NgbActiveModal, ModalDismissReasons, NgbModal, NgbModalOptions } from '
 @Component({
   selector: 'app-finderpnr-modal',
   templateUrl: './finderpnr-modal.component.html',
-  styleUrls: ['./finderpnr-modal.component.sass']
+  styleUrls: ['./finderpnr-modal.component.scss']
 })
 export class FinderpnrModalComponent implements OnInit {
   ngbModalOptions: NgbModalOptions = {

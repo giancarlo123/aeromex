@@ -1,3 +1,5 @@
+import {CHECKIN_STATUS, FARES_FAMILY, FLIGHT_STATUS, GROUP_CODE, MARKET_FLIGHT, REGION_KEY} from "@app/enums";
+
 export interface Meta {
     class: string;
 }
@@ -70,9 +72,163 @@ export interface BenefitRedeemedCollection {
     _collection: any[];
 }
 
-export interface Ancillaries {
+export interface AncillariesInt {
     _meta: Meta;
-    _collection: any[];
+    _collection: AncillaryInt[];
+}
+export interface AncillaryInt {
+  commercialName: string;
+  emdConsummedAtIssuance: string;
+  groupCode: GROUP_CODE;
+  legCode: string;
+  quantity: number;
+  redeemed: boolean;
+  redeemedCP: boolean
+  rficSubcode: string
+  type: string;
+  used: boolean;
+  selected?: boolean
+  currency?: CurrencyValueInt;
+}
+/**
+ * Region Benefit
+ */
+
+export interface BagBenefitItem{
+  title: string;
+  desc: string;
+  code: string;
+  count: number;
+}
+
+export interface Benefit {
+  _meta: Meta;
+  _collection: TierBenefit[];
+}
+
+export interface TierBenefit {
+  bagBenefit: BagBenefit;
+  bagBenefitCobrand: BagBenefitCobrand;
+  code: string;
+  legCodeBenefits: any;
+  seatBenefits: SeatBenefit;
+}
+
+export interface BagBenefit {
+  _meta: Meta;
+  freeBagAllowance: FreeBagAllowance;
+  legCode: string;
+  description: string;
+  reason: string;
+}
+
+export interface FreeBagAllowance{
+  personal: number;
+  carryOn: number;
+  carryOnWeightKG: any;
+  carryOnWeightLB: any;
+  checked: number;
+  checkedWeightCollection: any[];
+  carryOnWeightCollection: any[];
+  allowSaleBags: boolean;
+}
+
+export interface BagBenefitCobrand {
+  _meta: Meta;
+  reason: string;
+  legCode: string;
+  description: string;
+  freeBagAllowanceByCardList: FreeBagAllowanceByCardList[];
+}
+
+export interface FreeBagAllowanceByCardList {
+  cobrandCode: string;
+  description: string;
+  personal: number;
+  carryOn: number;
+  checked: number;
+  checkedWeightCollection: any[];
+}
+
+export interface SeatBenefit{
+  feeRequired: FeeSeat;
+  feeDiscounted: FeeSeat;
+  reason: string;
+}
+
+export interface FeeSeat {
+  seatSelection: boolean
+  amPlusUgrade: boolean
+  preferredUpgrade: boolean
+}
+/**
+ * endRegion Benefit
+ */
+
+export interface SeatPassanger {
+  seat: string;
+  type: string;
+  currency: string;
+  paymentDue: boolean;
+  segmentCode: string;
+  cost: string;
+  paidSeat: any;
+}
+
+export interface BookedSegmentChoiceCollection{
+  _meta: Meta;
+  _collection: PaidSegmentChoice[];
+}
+
+export interface PaidSegmentChoice{
+  paidSeat: boolean;
+  seatCost: SeatCost;
+  changeSeatAllowed: boolean;
+  isGenericSeat: boolean;
+  _meta: Meta;
+  seat: SeatChoice;
+  fareType: any;
+  status: any;
+  segmentCode: string;
+}
+
+export interface SeatChoice{
+  subjectToSeatSelectionFee: boolean;
+  _meta: Meta;
+  code: string;
+  seatCharacteristics: any[];
+  seatFacilities: any;
+}
+
+export interface SeatCost{
+  _meta: Meta;
+  currencyCode: string;
+  base: number;
+  taxDetails: TaxDetails;
+  totalTax: number;
+  taxDetailsRefundable: any;
+  totalTaxRefundable: number;
+  subTotal: number;
+  total: number;
+  totalCPPoints: number;
+}
+
+export interface TaxDetails {
+  MXA: number
+}
+
+export interface CurrencyValueInt {
+  currencyCode: string,
+  base: number,
+  taxDetails: {
+    MXA: number
+  },
+  totalTax: number,
+  taxDetailsRefundable: any,
+  totalTaxRefundable: number,
+  subTotal: number,
+  total: number,
+  totalCPPoints: number
 }
 
 export interface SegmentChoices {
@@ -189,7 +345,7 @@ export interface BookedTravelerInt {
     allTicketNumbers: string[];
     ticketNumbers: TicketNumber[];
     benefitRedeemedCollection: BenefitRedeemedCollection;
-    ancillaries: Ancillaries;
+    ancillaries: AncillariesInt;
     segmentChoices: SegmentChoices;
     bookingClasses: BookingClasses;
     itineraryBookingClasses: ItineraryBookingClasses;
@@ -200,7 +356,9 @@ export interface BookedTravelerInt {
     nameRefNumber: string;
     digitalSignatureStatus?: any;
     passengerType: string;
+    carryOnChecked: boolean;
     checkedBags: number;
+    checkedBags20KG: number;
     checkinNumber?: any;
     selectee: boolean;
     overBookingInfo?: any;
@@ -251,7 +409,7 @@ export interface BookedTravelerInt {
     declinedEmergencyContact: boolean;
     emergencyContact?: any;
     onwardTravelDate?: any;
-    benefit?: any;
+    benefit?: Benefit;
     isOverBookingEligible: boolean;
     isSkyPriority: boolean;
     requiresUpdateProfile: boolean;
@@ -314,11 +472,11 @@ export interface Capacity {
     authorized: number;
 }
 
-export interface Segment {
+export interface SegmentInt {
     _meta: Meta;
     segmentCode: string;
     fareBasisCode: string;
-    fareFamily: string;
+    fareFamily: FARES_FAMILY;
     fareAndCabinName: string;
     departureAirport: string;
     departureDateTime: Date;
@@ -350,8 +508,8 @@ export interface Segment {
     capacity: Array<Capacity>;
     bookingClass: string;
     cabin: string;
-    flightStatus: string;
-    checkinStatus: string;
+    flightStatus: FLIGHT_STATUS;
+    checkinStatus: CHECKIN_STATUS;
     estimatedDepartureTime: Date;
     scheduledDepartureTime: Date;
     estimatedArrivalTime: Date;
@@ -365,7 +523,7 @@ export interface Segment {
 export interface BookedSegmentInt {
     _meta: Meta;
     checkinIneligibleReasons: any[];
-    segment: Segment;
+    segment: SegmentInt;
 }
 
 export interface Segments {
@@ -407,8 +565,8 @@ export interface BookedLegInt {
     paxOnUpgradeList: number;
     standByListPaxLimit: number;
     checkInRestrictedByStandbyConstraint: boolean;
-    regionKey: string;
-    marketFlight: string;
+    regionKey: REGION_KEY;
+    marketFlight: MARKET_FLIGHT;
     seatSelectionType: string;
     firstBagPolicyType?: any;
     itineraryPartType: string;
@@ -461,5 +619,19 @@ export interface PNRLookupInt {
 export interface CartPNRUpdateInt {
     cartId: string;
     travelerInfo: TravelerInfo;
+}
+
+export interface PremiereUpgradeInt {
+  available?: any;
+  currency?: any;
+  upgradeCostPerPax?: any;
+  availableSeats?: any;
+}
+export interface CabinUpgradeAncillary {
+  currency: {
+    total: number
+  };
+  seatsRemaining: number;
+
 }
 

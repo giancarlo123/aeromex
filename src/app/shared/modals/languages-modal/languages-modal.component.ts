@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbActiveModal, ModalDismissReasons, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import {LanguagesInt} from '../../../interfaces';
+import {LanguagesInt} from '@interfaces/';
 
 @Component({
   selector: 'app-languages-modal',
   templateUrl: './languages-modal.component.html',
-  styleUrls: ['./languages-modal.component.sass']
+  styleUrls: ['./languages-modal.component.scss']
 })
 export class LanguagesModalComponent implements OnInit {
   ngbModalOptions: NgbModalOptions = {
@@ -28,6 +28,7 @@ export class LanguagesModalComponent implements OnInit {
     });
   }
   onSelected(select: LanguagesInt): void {
+    console.info(select)
     this.modal.close()
     // this.modalService.dismissAll();
   }

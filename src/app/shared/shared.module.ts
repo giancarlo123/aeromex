@@ -1,33 +1,32 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NavbarComponent } from './components/navbar/navbar.component';
+import { NavbarComponent } from '@components/navbar/navbar.component';
 //import { MatButtonModule } from '@angular/material/button';
 //import { MatKeyboardModule } from 'angular-onscreen-material-keyboard';
-import { ButtonComponent } from './components/button/button.component';
-import { AmStatusbarComponent } from './components/am-statusbar/am-statusbar.component';
-import { ChooseLanguageComponent } from './components/choose-language/choose-language.component';
-import { ClockComponent } from './components/clock/clock.component';
-import { ButtonLanguagesComponent } from './components/button-languages/button-languages.component';
-//import { RouterModule } from '@angular/router';
-import { LanguagesModalComponent } from './modals/languages-modal/languages-modal.component';
-import { FinderpnrModalComponent } from './modals/finderpnr-modal/finderpnr-modal.component'
+import { ButtonComponent } from '@components/button/button.component';
+import { AmStatusbarComponent } from '@components/am-statusbar/am-statusbar.component';
+import { ChooseLanguageComponent } from '@components/choose-language/choose-language.component';
+import { ClockComponent } from '@components/clock/clock.component';
+import { ButtonLanguagesComponent } from '@components/button-languages/button-languages.component';
+import { LanguagesModalComponent } from '@modals/languages-modal/languages-modal.component';
+import { FinderpnrModalComponent } from '@modals/finderpnr-modal/finderpnr-modal.component'
 import {TranslateModule} from "@ngx-translate/core";
-import { AmFooterComponent } from './components/am-footer/am-footer.component';
-import {AmKeyboardComponent} from "./components/am-keyboard/am-keyboard.component";
+import { AmFooterComponent } from '@components/am-footer/am-footer.component';
+import {AmKeyboardComponent} from "@components/am-keyboard/am-keyboard.component";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms"
-import {AmKeyComponent} from "./components/am-keyboard/am-key/am-key.component";
-import { UpgradePremierModalComponent } from './modals/upgrade-premier-modal/upgrade-premier-modal.component';
-import { AmBarFrecuentComponent } from './components/am-bar-frecuent/am-bar-frecuent.component';
-import { AmLoadingComponent } from './components/am-loading/am-loading.component';
-import { AmKeyboardDirective } from './components/am-keyboard/am-keyboard.directive';
-import { AmInactiveDirective } from '../directives/am-inactive.directive';
-import { BookingClassBoxesComponent } from './components/booking-class-boxes/booking-class-boxes.component';
-import { AmSeatCircleComponent } from './components/am-seat-circle/am-seat-circle.component';
-import { AmRowSeatComponent } from './components/am-row-seat/am-row-seat.component';
-import { AmColumnSeatComponent } from './components/am-column-seat/am-column-seat.component';
-import { WaitModalComponent } from './modals/wait-modal/wait-modal.component';
-import { AmSelectPassengerComponent } from './components/am-select-passenger/am-select-passenger.component'
-import { LoyaltyProgramsPipe } from '../pipes/loyalty-programs.pipe';
+import {AmKeyComponent} from "@components/am-keyboard/am-key/am-key.component";
+import { UpgradePremierModalComponent } from '@modals/upgrade-premier-modal/upgrade-premier-modal.component';
+import { AmBarFrecuentComponent } from '@components/am-bar-frecuent/am-bar-frecuent.component';
+import { AmLoadingComponent } from '@components/am-loading/am-loading.component';
+import { AmKeyboardDirective } from '@components/am-keyboard/am-keyboard.directive';
+import { AmInactiveDirective } from '@directives/am-inactive.directive';
+import { BookingClassBoxesComponent } from '@components/booking-class-boxes/booking-class-boxes.component';
+import { AmSeatCircleComponent } from '@components/am-seat-circle/am-seat-circle.component';
+import { AmRowSeatComponent } from '@components/am-row-seat/am-row-seat.component';
+import { AmColumnSeatComponent } from '@components/am-column-seat/am-column-seat.component';
+import { WaitModalComponent } from '@modals/wait-modal/wait-modal.component';
+import { AmSelectPassengerComponent } from '@components/am-select-passenger/am-select-passenger.component'
+import { LoyaltyProgramsPipe } from '@pipes/loyalty-programs.pipe';
 
 
 

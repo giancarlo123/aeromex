@@ -1,4 +1,4 @@
-import { AirportsInt } from "../interfaces";
+import { AirportsInt } from "@interfaces/";
 
 export class Airports {
     static destinations: AirportModel[] = [];
@@ -6,11 +6,10 @@ export class Airports {
         if(this.getAirports().length === 0){
             return new AirportModel();
         }
-        const found: AirportModel =  this.getAirports().find(
+      return this.getAirports().find(
             (res: AirportModel) =>  {
                 return res.code === d
             })!;
-        return found;
 
 
     }

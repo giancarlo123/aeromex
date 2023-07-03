@@ -20,5 +20,8 @@
   "codeConfirmartion": "Confirmation code",
   "example": "Example",
   "ticketNumber": "Ticket number",
-  "space": "Space"
+  "space": "Space",
+  "home": {
+    "getBordeginPass": "Get you boarding pass"
+  }
 }

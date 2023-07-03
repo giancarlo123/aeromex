@@ -1,0 +1,9 @@
+{
+    "/cms/*": {
+      "target": "https://live-content-stage.pantheonsite.io",
+      "secure": false,
+      "pathRewrite": {
+        "^/cms": ""
+      }
+    }
+  }

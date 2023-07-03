@@ -1,14 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { AirplaneStyle, ErrorInt, SeatAirplanes, SeatmapCollectionInt } from 'src/app/interfaces';
-import { GlobalsService } from 'src/app/services/globals.service';
-import { MessagesService } from 'src/app/services/messages.service';
-import { SeatsService } from 'src/app/services/seats.service';
+import { AirplaneStyle, ErrorInt, SeatAirplanes, SeatmapCollectionInt } from '@interfaces/';
+import { GlobalsService } from '@services/globals.service';
+import { MessagesService } from '@services/messages.service';
+import { SeatsService } from '@services/seats.service';
 
 @Component({
   selector: 'app-select-seat',
   templateUrl: './select-seat.component.html',
-  styleUrls: ['./select-seat.component.sass']
+  styleUrls: ['./select-seat.component.scss']
 })
 export class SelectSeatComponent implements OnInit {
   airplaneMap: null| SeatmapCollectionInt = null;
@@ -19,7 +19,7 @@ export class SelectSeatComponent implements OnInit {
     private seatsServ: SeatsService,
     private global: GlobalsService,
     private messages: MessagesService
-    ) { 
+    ) {
 
       const cartId = this.global.getPNRLookup()._collection[0].carts._collection[0]._meta.cartId;
       this.setSiteMap(cartId);
@@ -49,10 +49,12 @@ export class SelectSeatComponent implements OnInit {
     let resp: SeatAirplanes;
     if  (numberAirplane){
       this.seatsServ.getSeatByAirplane( numberAirplane ).subscribe(
-        (res) => { 
+        (res) => {
           resp = (res as SeatAirplanes)
         },
-        (err: ErrorInt) => {},
+        (err: ErrorInt) => {
+          console.warn(err)
+        },
         () => {
           this.seatMap = resp;
           this.loadMapAirplane(resp.style);

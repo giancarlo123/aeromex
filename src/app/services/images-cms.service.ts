@@ -1,10 +1,9 @@
 import { Injectable } from '@angular/core';
-import {HttpClient, HttpHeaders} from '@angular/common/http';
+import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
-import {environment} from '../../environments/environment';
-import { DestinationsInt } from '../interfaces';
+import {environment} from '@env/environment';
 import { map } from 'rxjs/operators';
-import { DestinationModel, Destinations } from '../models/destinations.model';
+import { DestinationModel } from '@models/destinations.model';
 
 @Injectable({
   providedIn: 'root'
@@ -25,9 +24,9 @@ export class ImagesCmsService {
 
   getDestinations(): Observable<Array<DestinationModel>>{
     return this.httpClient.get<DestinationModel[]>(`${ this.urlCms }/api/v1/destination-info?language=es&status=1`)
-    .pipe( 
+    .pipe(
       map (
-        ( destinations => 
+        ( destinations =>
             destinations.map(
               destination => new DestinationModel(destination)
             )
@@ -37,7 +36,6 @@ export class ImagesCmsService {
   }
 
   loadCMSImage(arrival: DestinationModel): Observable<string> {
-    const image = arrival.secondaryImage.slice(5);
     return this.httpClient.get(`${ arrival.secondaryImage }`, {
       responseType: "blob"
     }).pipe(

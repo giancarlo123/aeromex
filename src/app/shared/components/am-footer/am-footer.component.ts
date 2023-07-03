@@ -3,7 +3,7 @@ import {Component, Input, OnInit, EventEmitter, Output} from '@angular/core';
 @Component({
   selector: 'app-am-footer',
   templateUrl: './am-footer.component.html',
-  styleUrls: ['./am-footer.component.sass']
+  styleUrls: ['./am-footer.component.scss']
 })
 export class AmFooterComponent implements OnInit {
   @Input() showBack = false;

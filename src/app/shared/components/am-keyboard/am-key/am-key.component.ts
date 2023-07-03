@@ -1,10 +1,10 @@
 import {Component, Input, OnChanges, OnInit, SimpleChanges} from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
-import { KeyModel } from  '../../../../models/'
+import { KeyModel } from  '@models/keyModel.model'
 @Component({
   selector: 'app-am-key',
   templateUrl: './am-key.component.html',
-  styleUrls: ['./am-key.component.sass']
+  styleUrls: ['./am-key.component.scss']
 })
 export class AmKeyComponent implements OnInit/* , OnChanges */ {
   @Input() key: KeyModel;
@@ -14,10 +14,8 @@ export class AmKeyComponent implements OnInit/* , OnChanges */ {
   eventKeypress: KeyboardEvent;
   currentCtrl: UntypedFormControl;
   constructor() { }
-  
+
   ngOnInit(): void {
-    const key = this.key;
-    var inputValue = (<HTMLInputElement>this.reference);
     this.currentCtrl = this.currentFormCtr;
     /* this.eventKeypress = new KeyboardEvent('keyup',{
       'code': key.code.toString(),
@@ -25,7 +23,7 @@ export class AmKeyComponent implements OnInit/* , OnChanges */ {
     });
     this.reference.onkeyup = (event) => {
       event.preventDefault();
-      this.addKey(event.key, inputValue);      
+      this.addKey(event.key, inputValue);
     }; */
   }
 
@@ -74,9 +72,9 @@ export class AmKeyComponent implements OnInit/* , OnChanges */ {
     return cssClass;
   }
   /**
-   *  
-   * @param key 
-   * @param inputRef 
+   *
+   * @param key
+   * @param inputRef
    */
   validateKey(key: string, inputRef: HTMLInputElement) {
     if ( key ) {
@@ -107,9 +105,9 @@ export class AmKeyComponent implements OnInit/* , OnChanges */ {
       const value = inputValue.value + key
       this.currentCtrl.setValue(value);
     }
-    
+
   }
-  
+
 }
 
 

@@ -1,4 +1,4 @@
-import { BannerImageInt, LoyaltyProgramsInt } from "../interfaces";
+import { LoyaltyProgramsInt } from "@interfaces/";
 
 export class LoyaltyPrograms {
     static loyaltyProgram: LoyaltyProgramsModel[] = [];
@@ -6,11 +6,10 @@ export class LoyaltyPrograms {
         if(this.getloyaltyProgram().length === 0){
             return new LoyaltyProgramsModel();
         }
-        const found: LoyaltyProgramsModel =  this.getloyaltyProgram().find(
+      return  this.getloyaltyProgram().find(
             (res: LoyaltyProgramsModel) =>  {
                 return res.id === id
             })!;
-        return found;
 
 
     }
@@ -51,7 +50,7 @@ export class LoyaltyProgramsModel implements LoyaltyProgramsInt {
             this.id = layaltyProgram.id;
             this.name = layaltyProgram.name;
             this.pattern = layaltyProgram.pattern;
-            this.regex = new RegExp(layaltyProgram.pattern); 
+            this.regex = new RegExp(layaltyProgram.pattern);
             this.patternError = layaltyProgram.patternError;
             this.max = layaltyProgram.max;
             this.allowAlpha = layaltyProgram.allowAlpha;

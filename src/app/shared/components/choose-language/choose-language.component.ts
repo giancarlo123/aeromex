@@ -1,12 +1,12 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {GlobalsService} from '../../../services/globals.service';
+import {GlobalsService} from '@services/globals.service';
 import {TranslateService} from "@ngx-translate/core";
-import {LanguagesInt} from "../../../interfaces";
+import {LanguagesInt} from "@interfaces/";
 
 @Component({
   selector: 'app-choose-language',
   templateUrl: './choose-language.component.html',
-  styleUrls: ['./choose-language.component.sass']
+  styleUrls: ['./choose-language.component.scss']
 })
 export class ChooseLanguageComponent implements OnInit {
   languages: Array<any> = [];

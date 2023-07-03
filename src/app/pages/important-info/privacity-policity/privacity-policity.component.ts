@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-privacity-policity',
   templateUrl: './privacity-policity.component.html',
-  styleUrls: ['./privacity-policity.component.sass']
+  styleUrls: ['./privacity-policity.component.scss']
 })
 export class PrivacityPolicityComponent implements OnInit {
 

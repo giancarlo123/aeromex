@@ -1,4 +1,4 @@
-import { BannerImageInt, DestinationsInt } from "../interfaces";
+import { BannerImageInt, DestinationsInt } from "@interfaces/";
 
 export class Destinations {
     static destinations: DestinationModel[] = [];
@@ -6,11 +6,10 @@ export class Destinations {
         if(this.getDestinations().length === 0){
             return new DestinationModel();
         }
-        const found: DestinationModel =  this.getDestinations().find(
+        return  this.getDestinations().find(
             (res: DestinationModel) =>  {
                 return res.destinationAirports === d
             })!;
-        return found;
 
 
     }
