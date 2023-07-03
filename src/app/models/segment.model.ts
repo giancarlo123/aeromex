@@ -1,4 +1,5 @@
 import {
+  BookedLegInt,
   BookedTravelerCollectionInt,
   CabinUpgradeAncillary,
   PremiereUpgradeInt,
@@ -221,9 +222,9 @@ export class Segment {
   removePassengerFromSegmentUpgrade (passengerToRemove) {
     var upgradingPassengers = [];
     passengerToRemove.upgradeSelected = false;
-    //for (var index = 0; index < this.upgradingPassengers.length; index++) {
-    for (const passenger of this.upgradingPassengers) {
-      // var passenger = this.upgradingPassengers[index];
+    for (var index = 0; index < this.upgradingPassengers.length; index++) {
+      var passenger = this.upgradingPassengers[index];
+
       if (passenger.id != passengerToRemove.id) {
         upgradingPassengers.push(passenger);
       }
@@ -246,9 +247,8 @@ export class Segment {
     if (passengers.length > this.premiereUpgrade.availableSeats) {
       return;
     }
-    //for (var index = 0; index < passengers.length; index++) {
-    for(let passenger of passengers){
-      // var passenger = passengers[index];
+    for (var index = 0; index < passengers.length; index++) {
+      var passenger = passengers[index];
       this.upgradingPassengers.push(passenger);
       passenger.upgradeSelected = true;
     }
@@ -274,9 +274,8 @@ export class Segment {
     if (passengerToFind == null) {
       return false;
     }
-    //for (var index = 0; index < this.upgradingPassengers.length; index++) {
-    for(let passenger of this.upgradingPassengers) {
-      // var passenger = this.upgradingPassengers[index];
+    for (var index = 0; index < this.upgradingPassengers.length; index++) {
+      var passenger = this.upgradingPassengers[index];
       if (passenger.id == passengerToFind.id) {
         return true;
       }
@@ -339,9 +338,8 @@ export class Segment {
     if (cart == null || cart.upsellOffers == null || cart.upsellOffers._collection == null) {
       return null;
     }
-    // for (var index = 0; index < cart.upsellOffers._collection.length; index++) {
-    for(let offer of cart.upsellOffers._collection){
-      // var offer = cart.upsellOffers._collection[index];
+    for (var index = 0; index < cart.upsellOffers._collection.length; index++) {
+      var offer = cart.upsellOffers._collection[index];
       if (segmentCode == offer.segmentCode) {
         return offer;
       }
