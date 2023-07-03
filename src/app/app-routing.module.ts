@@ -47,6 +47,14 @@ const routes: Routes = [
     loadChildren: () => import('./pages/select-seat/select-seat.module').then(m => m.SelectSeatModule)
   },
   {
+    path: 'search-by-passport',
+    loadChildren: () => import('./pages/search-by-passport/search-by-passport.module').then(m => m.LanguagesModule)
+  },
+  {
+    path: 'use-boarding-pass',
+    loadChildren: () => import('./pages/use-boarding-pass/use-boarding-pass.module').then(m => m.LanguagesModule)
+  },
+  {
     path: '**',
     redirectTo: ''
   }
