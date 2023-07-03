@@ -4,7 +4,7 @@ import { RouterModule, Routes } from '@angular/router';
 const routes: Routes = [
   {
     path: '',
-    loadChildren: () => import('./pages/idle/idle.component').then(m => m.IdleComponent)
+    loadChildren: () => import('./pages/idle/idle.module').then(m => m.IdleModule)
   },{
     path: 'home',
     loadChildren: () => import('./pages/initial/initial.module').then(m => m.InitialModule)

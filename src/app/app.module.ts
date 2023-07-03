@@ -12,7 +12,6 @@ import { SharedModule } from '@shared/shared.module';
 //import { MatKeyboardModule } from 'angular-onscreen-material-keyboard';
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
 import { TranslateHttpLoader } from "@ngx-translate/http-loader";
-// import { IdleComponent } from './pages/idle/idle.component';
 export function createTranslateLoader(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
@@ -20,7 +19,6 @@ export function createTranslateLoader(http: HttpClient) {
 @NgModule({
     declarations: [
         AppComponent,
-        // IdleComponent
     ],
     imports: [
         BrowserModule,
