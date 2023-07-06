@@ -6,11 +6,11 @@ import {Observable, Subscription} from "rxjs";
 import { GlobalsService } from 'src/app/services/globals.service';
 
 @Component({
-  selector: 'app-languages',
-  templateUrl: '../../pages/languages/languages.component.html',
-  styleUrls: ['../../pages/languages/languages.component.sass']
+  selector: 'app-use-boarding-pass',
+  templateUrl: './use-boarding-pass.component.html',
+  styleUrls: ['./use-boarding-pass.component.sass']
 })
-export class LanguagesComponent implements OnInit, OnDestroy {
+export class UseboardingpassComponent implements OnInit, OnDestroy {
   changeLangSub: Subscription;
   constructor(
       private changeLangServ: ChangeLangService,

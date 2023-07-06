@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import {LanguagesComponent} from '../../pages/languages/languages.component';
+import {SearchbypassportComponent} from './search-by-passport.component';
 
 const routes: Routes = [
   {
     path: '',
-    component: LanguagesComponent
+    component: SearchbypassportComponent
   }
 ];
 
@@ -13,4 +13,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class LanguagesRoutingModule { }
+export class SearchbypassportRoutingModule { }
