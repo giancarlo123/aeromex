@@ -6,18 +6,6 @@ export class Seat {
   private _type: string;
   private _currency: any;
 
-  /*constructor(seatId: string, seatInfo: any) {
-    this._code = seatId;
-    this._subjectToSeatSelectionFee = seatInfo.choice.subjectToSeatSelectionFee;
-
-    // Set data that varies between paid and unpaid seats
-    if (seatInfo.choice.currency != null) {
-      this._type = seatInfo.choice.type;
-      this._currency = seatInfo.choice.currency;
-    }
-
-  }*/
-
   constructor(value: {segmentCode?: string, segmentChoice?:any, seatInfo?:any }) {
     const {segmentCode, segmentChoice, seatInfo } = value;
 
@@ -75,13 +63,13 @@ export class Seat {
 
   private createSeat(seatId, seatInfo) {
     this._meta = seatInfo.choice._meta;
-    this.code = seatId;
-    this.subjectToSeatSelectionFee = seatInfo.choice.subjectToSeatSelectionFee;
+    this._code = seatId;
+    this._subjectToSeatSelectionFee = seatInfo.choice.subjectToSeatSelectionFee;
 
     // Set data that varies between paid and unpaid seats
     if (seatInfo.choice.currency != null) {
-      this.type = seatInfo.choice.type;
-      this.currency = seatInfo.choice.currency;
+      this._type = seatInfo.choice.type;
+      this._currency = seatInfo.choice.currency;
     }
   }
 

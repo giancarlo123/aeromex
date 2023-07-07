@@ -5,10 +5,17 @@ export class SegmentChoice {
   private _seat: Seat;
   private _seatSelectionFee: string;
 
-  constructor(segmentCode, seat, seatSelectionFee) {
-    this._segmentCode = segmentCode;
-    this._seat = seat;
-    this._seatSelectionFee = seatSelectionFee;
+
+  constructor(value:{segmentCode?:string, seat?:any, seatSelectionFee?:any,segmentChoice:any}){
+    const {segmentCode, seat, seatSelectionFee,segmentChoice } = value;
+
+    if (segmentChoice) {
+      this.segmentChoiceFromApi(segmentChoice);
+    }
+    else {
+      this.createSegmentChoise(segmentCode, seat,seatSelectionFee)
+    }
+
   }
 
   get segmentCode(): string {
@@ -46,13 +53,15 @@ export class SegmentChoice {
     return 0;
   }
 
-  segmentChoiceFromApi(segmentChoice) {
-    var seat = {}//Seat.buildFromApi(segmentChoice.seat, segmentChoice.seatSelectionFee);
-    if (seat == null) {
-      // segment choice without a seat is invalid, thus don't allow
-      return null;
-    }
-    return new SegmentChoice(segmentChoice.segmentCode, seat, segmentChoice.seatSelectionFee);
+  createSegmentChoise(segmentCode, seat, seatSelectionFee) {
+    this._segmentCode = segmentCode;
+    this._seat = seat;
+    this._seatSelectionFee = seatSelectionFee;
+  }
+
+  segmentChoiseFromApi(segmentChoice){
+    const seat = new Seat({segmentChoice});
+    this.createSegmentChoise(segmentChoice.segmentCode, seat, segmentChoice.seatSelectionFee)
   }
 
 }
