@@ -13,7 +13,7 @@ export class SegmentChoice {
       this.segmentChoiceFromApi(segmentChoice);
     }
     else {
-      this.createSegmentChoise(segmentCode, seat,seatSelectionFee)
+      this.createSegmentChoice(segmentCode, seat,seatSelectionFee)
     }
 
   }
@@ -53,15 +53,15 @@ export class SegmentChoice {
     return 0;
   }
 
-  createSegmentChoise(segmentCode, seat, seatSelectionFee) {
+  createSegmentChoice(segmentCode, seat, seatSelectionFee) {
     this._segmentCode = segmentCode;
     this._seat = seat;
     this._seatSelectionFee = seatSelectionFee;
   }
 
-  segmentChoiseFromApi(segmentChoice){
+  segmentChoiceFromApi(segmentChoice){
     const seat = new Seat({segmentChoice});
-    this.createSegmentChoise(segmentChoice.segmentCode, seat, segmentChoice.seatSelectionFee)
+    this.createSegmentChoice(segmentChoice.segmentCode, seat, segmentChoice.seatSelectionFee)
   }
 
 }
