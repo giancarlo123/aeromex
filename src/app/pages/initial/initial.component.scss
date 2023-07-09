@@ -5,17 +5,18 @@
 .am-message-info-init {
   justify-content: space-between;
   width: 88.282%;
-  margin: 85px auto;
+  height: 245px;
+  margin: 80px auto;
   background: rgba(255, 255, 255, 0.1);
-  padding: 65px;
-  border-radius: 9px;
+  padding: 62px;
+  border-radius: 8px;
 }
 .am-image-warp {
   width: 329px;
   height: 329px;
   border-radius: 50%;
   overflow: hidden;
-  padding: 200px;
+  // padding: 200px;
 }
 .am-image {
   width: 100%;
@@ -32,7 +33,7 @@
   right: 100px;
 }
 p.checkin-title {
-  margin: 52px 0 0 0;
+  margin: 0 0 0 0;
 }
 .am-image-card {
   height: 96.67px;
@@ -41,6 +42,23 @@ p.checkin-title {
   width: 94%;
 }
 
- .d-flex .flex-row {
-   padding-left: 120px !important;
- }
+ .am-message-info {
+  justify-content: space-between;
+  width: 88.282%;
+  height: 430px;
+  // margin: 80px auto;
+  // padding: 62px;
+  margin-left: 80px;
+  margin-right: 80px;
+  padding-left: 62px;
+  padding-right: 62px;
+  border-style:none;
+}
+
+.image-size{
+  margin-right: -10px;
+}
+
+.text-formart{
+  line-height: 2.5625rem;
+}
