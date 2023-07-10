@@ -1,5 +1,5 @@
 <div class="modal-content am-modal-content modal-xl text-white bg-am-medium-blue" style="background: transparent !important;">
-  <div class="d-flex bg-am-medium-blue align-baseline justify-content-center p-4 bg-am-medium-blue">
+  <div class="d-flex  justify-content-center p-4 bg-am-medium-blue">
     <div class="margin-title fs-52px">
       {{ 'chooseLanguage' | translate}}
     </div>
@@ -10,7 +10,7 @@
       </button>
     </div>
   </div>
-  <div class="bg-am-medium-blue p-4">
+  <div class="bg-am-medium-blue p-4 lenguages-list">
     <app-choose-language (select)="onSelected($event)"></app-choose-language>
   </div>
 </div>
