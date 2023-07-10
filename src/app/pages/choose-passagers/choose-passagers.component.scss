@@ -35,4 +35,27 @@
   margin-bottom: 5px;
 }
 
+.fs-100{
+  font-size: 48px;
+}
 
+.am-message-info-init {
+  justify-content: space-between;
+  width: 544px;
+  height: 136px;
+  margin: 10px auto;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 62px;
+  border-radius: 3px;
+}
+
+.image {
+  width: 40px;
+  height: 40px;
+  // object-fit: cover;
+}
+
+.image-div{
+  margin-left: -50px;
+  margin-top: -14px;
+}
