@@ -42,8 +42,8 @@ export class SegmentChoice {
     this._seatSelectionFee = seatSelectionFee;
   }
 
-  clearSeats() {
-    this._seat.clearSeats();
+  clearSeat() {
+    this._seat.clearSeat();
   }
 
   getSeatBalance() {

@@ -1,6 +1,5 @@
 
 export class Seat {
-  private _meta;
   private _code: string;
   private _subjectToSeatSelectionFee: boolean;
   private _type: string;
@@ -49,7 +48,7 @@ export class Seat {
     this._currency = currency;
   }
 
-  clearSeats() {
+  clearSeat() {
     this._code = null;
     this._currency = null;
   };
@@ -62,7 +61,6 @@ export class Seat {
   };
 
   private createSeat(seatId, seatInfo) {
-    this._meta = seatInfo.choice._meta;
     this._code = seatId;
     this._subjectToSeatSelectionFee = seatInfo.choice.subjectToSeatSelectionFee;
 
@@ -89,8 +87,7 @@ export class Seat {
     if ((!seatInfo.choice.type) && seatSelectionFee) {
       seatInfo.choice.type = "seatSelectionFee";
     }
-    this.createSeat(seat.legCode, seatInfo)
-    // return new Seat(seat.code, seatInfo);
+    this.createSeat(seat.legCode, seatInfo);
   };
 
 }
