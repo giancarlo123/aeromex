@@ -47,6 +47,10 @@ const routes: Routes = [
     loadChildren: () => import('./pages/select-seat/select-seat.module').then(m => m.SelectSeatModule)
   },
   {
+    path: 'review-bags',
+    loadChildren: () => import('./pages/bags/bags.module').then(m => m.BagsModule)
+  },
+  {
     path: '**',
     redirectTo: ''
   }

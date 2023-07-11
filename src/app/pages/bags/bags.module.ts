@@ -1,0 +1,27 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+import { BagsRoutingModule } from './bags-routing.module';
+import { LuggageWeighingComponent } from './luggage-weighing/luggage-weighing.component';
+import { LuggageRulesComponent } from './luggage-rules/luggage-rules.component';
+import { SharedModule } from '@app/shared/shared.module';
+import { BagTagPrintingConfirmComponent } from './bag-tag-printing-confirm/bag-tag-printing-confirm.component';
+import { PrintBagTagComponent } from './print-bag-tag/print-bag-tag.component';
+import { TranslateModule } from '@ngx-translate/core';
+
+
+@NgModule({
+  declarations: [
+    LuggageWeighingComponent,
+    LuggageRulesComponent,
+    BagTagPrintingConfirmComponent,
+    PrintBagTagComponent
+  ],
+  imports: [
+    CommonModule,
+    BagsRoutingModule,
+    SharedModule,
+    TranslateModule
+  ]
+})
+export class BagsModule { }
