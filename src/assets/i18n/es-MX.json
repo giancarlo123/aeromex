@@ -3,7 +3,7 @@
   "textBaggege": "Una maleta adicional en todos tus viajes",
   "textBaggege2": "Con tu tarjeta Sántander Aeroméxico recibe este y más beneficios.",
   "textBaggege3": "Solicita en aeromexico.com/santander",
-  "getBordeginPass": "Get you boarding pass",
+  "getBordeginPass": "Obtenga su pase de abordar",
   "chooseLanguage": "Selecciona tu idioma",
   "findReservation": "Busquemos tu reservación",
   "whereFindReservationCode": "¿Dónde encuentro mi código?",
@@ -21,11 +21,8 @@
   "example": "Example",
   "ticketNumber": "Número de boleto",
   "space": "Espacio",
-
   "close": "Cerrar",
-
   "privacyPolicy": "Política de privacidad",
-
   "importantInfo": {
     "agree": "Al continuar esta aceptando que leyó y entendió lo arriba mencionado.",
     "bagHeader": "Tu equipaje no debe contener",
@@ -171,5 +168,9 @@
   "luggageWeighing": {
     "overweight": "Tu equipaje documentado está <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> sobre el límite",
     "extraCost": "Es necesario cubrir el costo de un equipaje documentado: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>"
+  },
+  
+  "home": {
+    "getBordeginPass": "Obtenga su pase de abordar"
   }
 }
