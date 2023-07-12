@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnChanges, OnInit, SimpleChanges} from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { KeyModel } from  '@models/keyModel.model'
 @Component({
