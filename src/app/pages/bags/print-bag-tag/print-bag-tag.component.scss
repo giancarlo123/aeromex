@@ -1,0 +1,45 @@
+.PrintBagTag-title {
+    color: #FFF;
+    height: 86px;
+    margin-top: 59px;
+}
+
+.PrintBagTag-imgPrinter {
+    display: flex;
+    justify-content: center;
+    margin-top: 59px;
+}
+
+.PrintBagTag-contentPrinter {
+    height: 380px;
+    padding: 0;
+    position: relative;
+    width: 350px;
+}
+
+.PrintBagTag-onlyImage {
+    height: 380px;
+    width: 350px;
+}
+
+.PrintBagTag-checked {
+    bottom: 30px;
+    height: 70px;
+    position: absolute;
+    right: 10px;
+    width: 70px;
+}
+
+.PrintBagTag-descriptionBag {
+    align-self: center;
+    color: #FFF;
+    display: flex;
+    margin-top: 20px;
+}
+
+.PrintBagTag-textDescription {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
