@@ -4,7 +4,7 @@ import {ValueClockModel} from '@models/index';
 import {ClockService} from '@services/clock-service.service';
 
 @Component({
-  selector: 'app-clock',
+  selector: 'am-clock',
   templateUrl: './clock.component.html',
   styleUrls: ['./clock.component.scss']
 })

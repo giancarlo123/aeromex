@@ -21,7 +21,9 @@
   "example": "Exemple",
   "ticketNumber": "Numéro de billet",
   "space": "Espace",
-
+  "menuPassengerSelection": {
+    "title": "Que voulez-vous faire?"
+  },
   "close": "Fermer",
 
   "privacyPolicy": "Politique de confidentialité",

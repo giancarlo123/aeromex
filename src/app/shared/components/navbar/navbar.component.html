@@ -1,27 +1,41 @@
 
-<header class="header bg-am-medium-blue text-am-white border-am-bottom">
+<header class="AMNavbar_header bg-am-medium-blue text-am-white d-flex flex-column">
   <nav>
     <div class="divs-am-row">
-      <div class="border-am-right pr-4" routerLink="/">
-        <img src="../../../../assets/images/Logo_AMlogo.svg" alt="aeromexico" *ngIf="!showShortIcon">
-        <img src="../../../../assets/images/shortIcon.svg" alt="aeromexico" *ngIf="showShortIcon">
+      <div class="border-am-right pe-4" routerLink="/">
+        <img [src]="logoURL" alt="aeromexico">
       </div>
-      <div class="mx-4">
-        <app-clock></app-clock>
+      <div class="mx-2">
+        <am-clock></am-clock>
       </div>
     </div>
     <div class="d-flex align-items-center">
       <div *ngIf="showStartOver" class="mx-2">
-        <button class="d-flex flex-row fs-20px text-center fw-regular align-items-center ml-3 button-startover" (click)="onStarOver()" *ngIf="showStartOver">
+        <button class="AMNavbar_button-startover d-flex flex-row fs-20px text-center fw-regular align-items-center ml-3" (click)="onStarOver()" *ngIf="showStartOver">
           <span class="mx-2"> <i class="fas fa-undo fa-rotate-90"></i></span><span>Start over</span>
         </button>
       </div>
-      <div class="divs-am-row" *ngIf="showLanguagesButton">
+      <div class="divs-am-row mx-3" *ngIf="showLanguagesButton">
 
         <app-button-languages ></app-button-languages>
       </div>
+
+      <div class="position-relative" *ngIf="showSkyPriority">
+        <div class="AMNavbar_sky_priority bg-red text-am-white">
+          <span>
+            SKY<br>
+            PRIORITY™
+          </span>
+        </div>
+
+      </div>
     </div>
   </nav>
-
+  <ngb-progressbar
+                   type="info"
+                   [value]="status"
+                   [max]="100"
+                   height="100px"></ngb-progressbar>
 </header>
-<div class="space bg-am-brand-blue"></div>
+<div class="AMNavbar_space"></div>
+

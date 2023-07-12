@@ -20,6 +20,9 @@
   "ticketCompose": "São os treze (13) dígitos da sua reserva.",
   "example": "Exemplo",
   "ticketNumber": "Número do bilhete",
+  "menuPassengerSelection": {
+    "title": "O que pretende fazer?"
+  },
   "space": "Espaço",
 
   "close": "Fechar",

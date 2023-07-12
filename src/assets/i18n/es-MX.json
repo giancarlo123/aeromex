@@ -172,5 +172,13 @@
   
   "home": {
     "getBordeginPass": "Obtenga su pase de abordar"
+  },
+  "menuPassengerSelection": {
+    "title": "¿Qué deseas hacer?",
+    "printBoardingPass": "Imprimir pases de abordar",
+    "seatSelect": "Seleccionar asientos",
+    "bagSelect": "Documenta o pesa equipaje",
+    "flyTitle": "Vuelo",
+    "boarding": "Abordaje"
   }
 }
