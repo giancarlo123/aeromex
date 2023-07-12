@@ -50,6 +50,7 @@ export class ImportantInfoComponent implements OnInit {
       image: 'gases',
     }
   ];
+
   constructor(
     private router: Router
   ) { }
@@ -60,9 +61,11 @@ export class ImportantInfoComponent implements OnInit {
   onBack() {
     this.router.navigate(['/choose-passagers']);
   }
+
   onContinue() {
     this.router.navigate(['/review-seats']);
   }
+
   onViewPrivacy() {
     this.router.navigate(['/information/privacy-policy'])
   }

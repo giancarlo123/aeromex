@@ -1,0 +1,39 @@
+.BagTagPrintingConfirm-title {
+    color: #FFF;
+    margin-top: 77px;
+}
+
+.BagTagPrintingConfirm-imageBag {
+    display: flex;
+    justify-content: center;
+    margin-top: 77px;
+}
+
+.BagTagPrintingConfirm-iconBag {
+    padding: 0;
+}
+
+.BagTagPrintingConfirm-iconBag, .BagTagPrintingConfirm-onlyImage {
+    height: 350px;
+    width: 350px;
+}
+
+.BagTagPrintingConfirm-descriptionBag {
+    align-self: center;
+    color: #FFF;
+    display: flex;
+    margin-top: 75px;
+}
+
+.BagTagPrintingConfirm-textDescription {
+    align-items: center;
+    display: flex;
+    gap: 15px;
+}
+
+.BagTagPrintingConfirm-lineSeparator {
+    background-color: #FFF;
+    height: 80%;
+    opacity: 0.6;
+    width: 1px;
+}

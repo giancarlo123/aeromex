@@ -22,5 +22,4 @@ export class ReviewSeatsComponent implements OnInit {
   onSelect(){
     this.router.navigate(['/seat-map']);
   }
-
 }

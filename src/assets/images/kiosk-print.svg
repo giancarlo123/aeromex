@@ -1,0 +1,36 @@
+<svg width="350" height="380" viewBox="0 0 350 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="175" cy="175" r="175" fill="#007CC2"/>
+<rect x="109" y="46" width="131" height="152" rx="10" stroke="white" stroke-width="3"/>
+<rect x="124" y="61" width="101" height="71" rx="10" stroke="white" stroke-width="3"/>
+<rect x="124" y="149" width="20" height="20" rx="10" stroke="white" stroke-width="3"/>
+<rect x="196" y="153" width="33" height="12" rx="6" stroke="white" stroke-width="3"/>
+<path d="M124 198H225V214C225 219.523 220.523 224 215 224H134C128.477 224 124 219.523 124 214V198Z" stroke="white" stroke-width="3"/>
+<path d="M153 198H196V186C196 180.477 191.523 176 186 176H163C157.477 176 153 180.477 153 186V198Z" stroke="white" stroke-width="3"/>
+<rect x="109" y="287" width="131" height="17" rx="8.5" stroke="white" stroke-width="3"/>
+<rect x="133" y="224" width="83" height="63" stroke="white" stroke-width="3"/>
+<line x1="148.5" y1="212.5" x2="201.5" y2="212.5" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<mask id="mask0_1339_40150" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="147" y="214" width="56" height="59">
+<rect x="147" y="214" width="56" height="59" fill="#C4C4C4"/>
+</mask>
+<g mask="url(#mask0_1339_40150)">
+<path d="M160 206V266H192V206" stroke="white" stroke-width="3" stroke-linejoin="round"/>
+<rect x="161" y="214" width="30" height="51" fill="#007CC2"/>
+<line x1="166" y1="236.5" x2="186" y2="236.5" stroke="white"/>
+<line x1="182.5" y1="220" x2="182.5" y2="233" stroke="white"/>
+<line x1="185.5" y1="220" x2="185.5" y2="233" stroke="white"/>
+<line x1="166" y1="239.5" x2="186" y2="239.5" stroke="white"/>
+<line x1="179.5" y1="220" x2="179.5" y2="233" stroke="white"/>
+<line x1="166" y1="242.5" x2="186" y2="242.5" stroke="white"/>
+<line x1="176.5" y1="220" x2="176.5" y2="233" stroke="white"/>
+<line x1="170.5" y1="220" x2="170.5" y2="233" stroke="white"/>
+<line x1="167.5" y1="220" x2="167.5" y2="233" stroke="white"/>
+<line x1="166" y1="245.5" x2="186" y2="245.5" stroke="white"/>
+<line x1="173.5" y1="220" x2="173.5" y2="233" stroke="white"/>
+<rect x="166" y="250" width="18" height="3" fill="white"/>
+<rect x="166" y="255" width="8" height="3" fill="white"/>
+</g>
+<circle cx="156" cy="98" r="4" fill="white"/>
+<circle cx="175" cy="98" r="4" fill="white"/>
+<circle cx="194" cy="98" r="4" fill="white"/>
+<rect x="152" y="94" width="46" height="8" rx="4" fill="white"/>
+</svg>
