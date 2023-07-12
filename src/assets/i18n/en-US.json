@@ -168,5 +168,8 @@
   
   "home": {
     "getBordeginPass": "Get you boarding pass"
+  },
+  "menuPassengerSelection": {
+    "title": "What do you want to do?"
   }
 }

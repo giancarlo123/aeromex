@@ -5,16 +5,15 @@ export class Seat {
   private _type: string;
   private _currency: any;
 
-  constructor(seatId, seatInfo) {
-    this._code = seatId;
-    this._subjectToSeatSelectionFee = seatInfo.choice.subjectToSeatSelectionFee;
+  constructor(value: {segmentCode?: string, segmentChoice?:any, seatInfo?:any }) {
+    const {segmentCode, segmentChoice, seatInfo } = value;
 
-    // Set data that varies between paid and unpaid seats
-    if (seatInfo.choice.currency != null) {
-      this._type = seatInfo.choice.type;
-      this._currency = seatInfo.choice.currency;
+    if (segmentChoice) {
+      this.seatFromApi(segmentChoice.seat, segmentChoice.seatSelectionFee)
     }
-
+    else {
+      this.createSeat(segmentCode, seatInfo)
+    }
   }
 
   get code(): string {
@@ -49,7 +48,7 @@ export class Seat {
     this._currency = currency;
   }
 
-  clearSeats() {
+  clearSeat() {
     this._code = null;
     this._currency = null;
   };
@@ -60,6 +59,17 @@ export class Seat {
     }
     return 0;
   };
+
+  private createSeat(seatId, seatInfo) {
+    this._code = seatId;
+    this._subjectToSeatSelectionFee = seatInfo.choice.subjectToSeatSelectionFee;
+
+    // Set data that varies between paid and unpaid seats
+    if (seatInfo.choice.currency != null) {
+      this._type = seatInfo.choice.type;
+      this._currency = seatInfo.choice.currency;
+    }
+  }
 
   seatFromApi(seat, seatSelectionFee) {
     var seatInfo = {
@@ -77,8 +87,7 @@ export class Seat {
     if ((!seatInfo.choice.type) && seatSelectionFee) {
       seatInfo.choice.type = "seatSelectionFee";
     }
-
-    return new Seat(seat.code, seatInfo);
+    this.createSeat(seat.legCode, seatInfo);
   };
 
 }

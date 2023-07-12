@@ -21,7 +21,9 @@
   "example": "Exemplo",
   "ticketNumber": "Número do bilhete",
   "space": "Espaço",
-
+  "menuPassengerSelection": {
+    "title": "您想做什么？"
+  },
   "close": "关闭",
 
   "privacyPolicy": "隐私政策",

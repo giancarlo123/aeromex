@@ -8,6 +8,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 })
 export class ScanDocumentsComponent implements OnInit {
   flag: string;
+  fileVideo: string;
   constructor(
     private router: Router,
     private activeRoute: ActivatedRoute
@@ -16,6 +17,7 @@ export class ScanDocumentsComponent implements OnInit {
    }
 
   ngOnInit(): void {
+    this.fileVideo = this.flag === 'passport'? 'AmKioskoPasaporteEmbross_': 'AmKioskoBoletoEmbross';
   }
   onClose() {
     this.router.navigate(['pnr-lookup']);

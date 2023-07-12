@@ -63,6 +63,9 @@
 .fs-36px {
   font-size: 36px;
 }
+.fs-38px {
+  font-size: 38px;
+}
 .fs-42px {
   font-size: 42px;
 }
@@ -105,7 +108,7 @@
 .fw-regular {
   font-weight: 400;
 }
-.medium {
+.fw-medium {
   font-weight: 500;
 }
 
@@ -471,6 +474,10 @@ input:-ms-input-placeholder {
   outline-offset: 1px;
 }
 
+.am-bg-progressbar {
+  background-color: #fff !important;
+}
+
 body {
   box-sizing: content-box;
   font-family: "Neue Haas Unica Pro", sans-serif !important;
@@ -480,3 +487,10 @@ body {
   width: 100vw;
   height: 100vh;
 }
+
+ngb-progressbar {
+  .bg-info {
+    background-color: #fff !important;
+  }
+}
+

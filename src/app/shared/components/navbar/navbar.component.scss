@@ -1,32 +1,47 @@
-.header {
+.AMNavbar_header {
   position: absolute;
   top: 0;
   left: 0;
   z-index: 1;
-  width: 100vw;
+  width: 100%;
   height: 101px;
   display: flex;
   flex-direction: row;
 }
 
-.header nav {
+.AMNavbar_header nav {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   width: 100%;
-  height: 100%;
+  height: 90%;
   align-items: center;
   padding: 50px;
 }
-.space {
-  height: 101px;
-}
+
 .divs-am-row {
   display: flex;
   flex-direction: row;
 }
-.button-startover {
+
+.AMNavbar_button-startover {
   background: transparent;
   color: #fff;
   border: unset;
+}
+
+.AMNavbar_sky_priority {
+  align-items: end;
+  border: 0.5px #000 solid;
+  display: flex;
+  font-size: 9px;
+  font-weight: bolder;
+  height: 50px;
+  margin-right: -50px;
+  padding: 0 0 0 10px;
+  width: 100px;
+}
+
+.AMNavbar_space {
+  height: 101px;
 }

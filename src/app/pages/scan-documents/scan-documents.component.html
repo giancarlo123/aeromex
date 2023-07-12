@@ -1,20 +1,8 @@
-<app-navbar [showStartOver]="true"></app-navbar>
+<app-navbar [showStartOver]="true" [showLanguagesButton]="true"></app-navbar>
 <!-- div pricipal de la sección appAmInactive -->
-<div class="d-flex flex-column justify-content-center align-items-center text-am-white am-content" >
-    <div *ngIf="flag!=='passport'">
-        <div>
-            <button class="btn am-button-close-bordingpass" (click)="onClose()">
-                <img src="../../../assets/images/close.svg" alt="close" srcset="../../../assets/images/close.svg">
-            </button>
-            <video src="../../../assets/media/ScanBoardingPass_Full.mp4" autoplay loop></video>
-        </div>
-    </div>
-    <div *ngIf="flag==='passport'">
-        <div>
-            <button class="btn am-button-close" (click)="onClose()">
-                <img src="../../../assets/images/close.svg" alt="close" srcset="../../../assets/images/close.svg">
-            </button>
-        </div>
-        <video src="../../../assets/media/ScanPassport_Full.mp4" autoplay loop style="width: 800px"></video>
-    </div>
+<div class="d-flex flex-column justify-content-center align-items-center text-am-white am-content position-relative" >
+  <button class="btn am-button-close" (click)="onClose()">
+    <img src="../../../assets/images/close.svg" alt="close" srcset="../../../assets/images/close.svg">
+  </button>
+  <am-show-video [fileName]="fileVideo"></am-show-video>
 </div>
