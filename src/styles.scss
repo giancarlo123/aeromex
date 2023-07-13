@@ -470,8 +470,8 @@ input:-ms-input-placeholder {
 }
 .input-onfocus {
   box-shadow: 2px 5px 15px 2px rgba(0, 0, 0, 0.49);
-  outline: 1px solid $red;
   outline-offset: 1px;
+  outline: none;
 }
 
 .am-bg-progressbar {
@@ -486,6 +486,7 @@ body {
   padding: 0;
   width: 100vw;
   height: 100vh;
+  overflow: hidden;
 }
 
 ngb-progressbar {

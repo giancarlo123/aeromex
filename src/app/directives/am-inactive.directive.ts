@@ -1,10 +1,11 @@
-import { Directive, HostListener, ElementRef, OnDestroy } from '@angular/core';
+import {Directive, ElementRef, HostListener, Input, OnDestroy} from '@angular/core';
 import {MessagesService} from "../services/messages.service";
 import {Router} from "@angular/router";
-import { Subscription, timer } from 'rxjs';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { WaitModalComponent } from '../shared/modals/wait-modal/wait-modal.component';
-import { ErrorInt } from '../interfaces';
+import {Subscription} from 'rxjs';
+import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
+import {WaitModalComponent} from '../shared/modals/wait-modal/wait-modal.component';
+import {ErrorInt} from '../interfaces';
+import {TimerEnum} from "@enums/timer.enum";
 
 @Directive({
   selector: '[appAmInactive]'
@@ -14,13 +15,15 @@ export class AmInactiveDirective implements OnDestroy {
   idInterval;
   timer = 15;
   subscribeReference: Subscription;
+  @Input() appAmInactive?: TimerEnum | string = TimerEnum.CH ||0
   constructor(
       private el: ElementRef,
       private  messages: MessagesService,
       private modalService: NgbModal,
       private  router: Router
   ) {
-    this.idInterval = setInterval(() => this.timerIncrement(), 30000); // 1 minute
+    const seconds = this.appAmInactive || 0;
+    this.idInterval = setInterval(() => this.timerIncrement(), Number(seconds) * 1000); // 1 minute
   }
   @HostListener('mousemove') onMouseMove(){
     this.seconds = 0;
@@ -32,7 +35,7 @@ export class AmInactiveDirective implements OnDestroy {
   timerIncrement() {
     this.seconds = this.seconds + 1;
     if (this.seconds === 2) { // 1 minutes
-      
+
       const modalRef = this.modalService.open( WaitModalComponent,
         {
           centered: true,
@@ -42,14 +45,14 @@ export class AmInactiveDirective implements OnDestroy {
         });
         this.subscribeReference = modalRef.closed.subscribe(resp => {
           console.log(resp);
-          
+
         },
         (error: ErrorInt) =>{
-          
+
         }, ()=> {
           this.seconds = 0;
         })
-    } 
+    }
   }
 
   ngOnDestroy(): void {
