@@ -108,9 +108,9 @@ import { ConfirmPremierDislaimerComponent } from './modals/confirm-premier-disla
         ReactiveFormsModule,
         AmShowVideoComponent,
         AmBagsTableComponent,
-        NgbModule,
         AmScrollComponent,
         AmBagsPassengerComponent,
+        NgbModule
     ],
   imports: [
     TranslateModule,
