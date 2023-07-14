@@ -168,5 +168,29 @@
     "10.b": "Este é o procedimento relativo a notificação via Internet:  (i) Acesse nosso website: www.aeromexico.com. Se houver qualquer alteração ou atualização neste aviso de privacidade, você receberá uma notificação para que fique ciente; (ii) clique no link do aviso de privacidade; (iii) você terá acesso à versão atual com a data da atualização mais recente.",
     "11": "11. Processamento indevido dos dados pessoais.",
     "11.msg": "Se você acreditar que o direito à proteção de seus dados pessoais tenha sido prejudicado por qualquer ação ou omissão da nossa parte, ou entender que tenha ocorrido qualquer violação das disposições da Lei Federal de Proteção de Dados Pessoais em Posse de Terceiros, dos respectivos regulamentos e de outras leis aplicáveis, você pode apresentar sua queixa ou denúncia junto ao Instituto Nacional de Transparência, Acesso à Informação e Proteção de Dados Pessoais (INAI). Para mais informações, sugerimos que você visite o site oficial do INAI www.inai.org.mx."
+  },
+
+  "bagTagPrintingConfirm": {
+    "checkingBags": "Documentando {{count}} mala(s)"
+  },
+
+  "luggageRules": {
+    "baggagePolicy": "Política de babagem",
+    "mexTo": "Do México até",
+    "mexico" : "México",
+    "usa" : "EUA/Canadá",
+    "europe" : "Europa",
+    "asia" : "Ásia",
+    "caribbeanCentralSouthAmerica" : "Caribe, Central, do Sul",
+    "coachCabin" : "CLASSE ECONÔMICA",
+    "premierCabin" : "CLASSE PRIMEIRA",
+    "pieces" : "Itens de bagagem",
+    "weight" : "Peso",
+    "dimensions" : "Dimensões",
+    "checkedBaggage" : "Bagagem despachada",
+    "carryOnBaggage" : "Bagagem de mão",
+    "personalItems" : "Objetos pessoais",
+    "additionalItems" : "Objetos adicionais",
+    "infants" : "Viajando com crianças"
   }
 }
