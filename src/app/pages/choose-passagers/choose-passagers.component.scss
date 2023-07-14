@@ -32,6 +32,14 @@
   // justify-content: flex-start;
   margin-left: -110px;
 }
+
+.am-checkbox-icon {
+  align-items: center;
+  display: flex;
+  height: 84px;
+  // justify-content: flex-start;
+  margin-left: -110px;
+}
 .am-child img {
   margin-bottom: 5px;
 }
@@ -48,13 +56,13 @@
   background: rgba(255, 255, 255, 0.1);
   padding: 30px;
   border-radius: 3px;
-  line-height: 1.5625rem;
+  line-height: 1.0625rem;
   border: 1px solid white;
 }
 
 .am-image {
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
   // object-fit: cover;
 }
 
@@ -67,10 +75,10 @@
   align-items: center;
   display: flex;
   flex-direction: row;
-  font-size: 48px;
+  font-size: 45px;
   justify-content: center;
   margin-top: 19px;
-  line-height: 1.9625rem;
+  line-height: 1.0rem;
 }
 
 .animate__animated_1{
@@ -88,7 +96,12 @@
 .am-information-club{
   display: flex;
   flex-direction: row;
-  font-size: 48px;
-  margin-top: 19px;
-  line-height: 1.9625rem;
+  font-size: 20px;
+  // margin-top: 19px;
+  line-height: 2.5625rem;
+}
+
+.am-text{
+  font-size: 15px;
+  justify-content: center;
 }
