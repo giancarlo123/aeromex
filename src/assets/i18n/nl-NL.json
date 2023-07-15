@@ -23,5 +23,29 @@
   "space": "Ruimte",
   "menuPassengerSelection": {
     "title": "Wat wilt u doen"
+  },
+
+  "bagTagPrintingConfirm": {
+    "checkingBags": "{{count}} Gepäckstücke werden eingecheckt"
+  },
+
+  "luggageRules": {
+    "baggagePolicy": "Bagage-informatie",
+    "mexTo": "Van Mexico naar",
+    "mexico" : "Mexico",
+    "usa" : "V.S./Canada",
+    "europe" : "Europa",
+    "asia" : "Azië",
+    "caribbeanCentralSouthAmerica" : "De Caraïben, Midden-Zuid-Amerika",
+    "coachCabin" : "TOERISTENKLASSE",
+    "premierCabin" : "PREMIER CABIN",
+    "pieces" : "Stuks",
+    "weight" : "Gewicht",
+    "dimensions" : "Afmetingen",
+    "checkedBaggage" : "Ingecheckte bagage",
+    "carryOnBaggage" : "Handbagage",
+    "personalItems" : "Persoonlijke bagage",
+    "additionalItems" : "Extra bagage",
+    "infants" : "Reizen met een klein kind"
   }
 }

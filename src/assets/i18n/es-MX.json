@@ -165,6 +165,30 @@
     "11.msg": "Si usted considera que su derecho a la protección de los datos personales ha sido lesionado por alguna conducta u omisión de nuestra parte, o presume alguna violación a las disposiciones previstas en la Ley Federal de Protección de Datos Personales en Posesión de los Particulares, su Reglamento y demás ordenamientos aplicables, podrá interponer su inconformidad o denuncia ante el Instituto Nacional de Transparencia, Acceso a la Información y Protección de Datos Personales (INAI). Para mayor información, le sugerimos visitar su página oficial de Internet www.inai.org.mx."
   },
 
+  "bagTagPrintingConfirm": {
+    "checkingBags": "Documentando {{count}} Maleta(s)"
+  },
+
+  "luggageRules": {
+    "baggagePolicy": "Política de Equipaje",
+    "mexTo": "De México a",
+    "mexico" : "México",
+    "usa" : "E.U.A/Canadá",
+    "europe" : "Europa",
+    "asia" : "Asia",
+    "caribbeanCentralSouthAmerica" : "El Caribe, Centroamérica, Sudamérica",
+    "coachCabin" : "CABINA TURISTA",
+    "premierCabin" : "CABINA PREMIER",
+    "pieces" : "Piezas",
+    "weight" : "Peso",
+    "dimensions" : "Dimensiones",
+    "checkedBaggage" : "Equipaje Documentado",
+    "carryOnBaggage" : "Equipaje de Mano",
+    "personalItems" : "Objetos Personales",
+    "additionalItems" : "Objetos Adicionales",
+    "infants" : "Viajando con Infante"
+  },
+
   "luggageWeighing": {
     "overweight": "Tu equipaje documentado está <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> sobre el límite",
     "extraCost": "Es necesario cubrir el costo de un equipaje documentado: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>"

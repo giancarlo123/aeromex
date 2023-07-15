@@ -167,5 +167,29 @@
     "10.b": "La procédure concernant l'avis par Internet s'effectue comme suit: (I) Rendez-vous sur notre site Internet www.aeromexico.com. Si le présent avis devait faire l'objet de changements ou de mises à jour, vous recevrez un notification à caractère informatif ; (ii) cliquez sur le lien concernant l'avis de confidentialité ; (iii) vous y trouverez la version actuelle avec la date de la mise à jour la plus récente.",
     "11": "11. Traitement inapproprié des données personnelles.",
     "11.msg": "Si vous pensez que votre droit à la protection de vos données personnelles ont été enfreints par un comportement ou une omission de notre part, ou que vous estimiez qu'il y a eu violation des dispositions de la Federal Law on Protection of Personal Data in the Possession of Private Parties, de ses règlements ainsi que d'autres statuts en vigueur, vous pouvez déposer une plainte ou une accusation auprès de l'Institut national en matière de transparence, d'accès à l'information et de protection des données personnelles (INAI). Pour de plus amples informations, nous vous suggérons de vous rendre sur le site Internet officiel : www.inai.org.mx."
+  },
+
+  "bagTagPrintingConfirm": {
+    "checkingBags": "Enregistrement {{count}} valise(s)"
+  },
+
+  "luggageRules": {
+    "baggagePolicy": "Politique en matière de bagages",
+    "mexTo": "Depuis le Mexique vers",
+    "mexico" : "Mexique",
+    "usa" : "USA/Canada",
+    "europe" : "Europe",
+    "asia" : "Asie",
+    "caribbeanCentralSouthAmerica" : "Les Caraïbes, Amérique centrale et du Sud",
+    "coachCabin" : "CABINE TOURISTE",
+    "premierCabin" : "CABINE EN CLASSE PREMIER",
+    "pieces" : "Nombre de bagages",
+    "weight" : "Poids",
+    "dimensions" : "Dimensions",
+    "checkedBaggage" : "Bagage enregistré",
+    "carryOnBaggage" : "Bagage en cabine",
+    "personalItems" : "Objets personnels",
+    "additionalItems" : "Objets additionnels",
+    "infants" : "Voyage avec un bébé"
   }
 }
