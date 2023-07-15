@@ -22,8 +22,9 @@ export class ChoosePassagersComponent implements OnInit {
     private global: GlobalsService,
     private messages: MessagesService,
     private fb: UntypedFormBuilder
-  ) { 
+  ) {
     this.passengers = global.getPassengers();
+    console.log(this.passengers , ' Passengersss')
     this.validateCheck();
   }
 

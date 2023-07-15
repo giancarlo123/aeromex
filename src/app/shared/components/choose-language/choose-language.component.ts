@@ -2,6 +2,7 @@ import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {GlobalsService} from '@services/globals.service';
 import {TranslateService} from "@ngx-translate/core";
 import {LanguagesInt} from "@interfaces/";
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-choose-language',
@@ -13,7 +14,8 @@ export class ChooseLanguageComponent implements OnInit {
   @Input() showClose = true;
   @Output() select: EventEmitter<any>;
   constructor(private  globals: GlobalsService,
-              private translate: TranslateService
+              private translate: TranslateService,
+              private router: Router
   ) {
     this.languages =  globals.languages;
     this.select = new EventEmitter<any>();
@@ -26,5 +28,16 @@ export class ChooseLanguageComponent implements OnInit {
     this.translate.use(language.id);
     this.select.emit(language);
   }
+
+  openModal(): void {
+    /*const modalRef = this.modalService.open( UpgradePremierModalComponent,
+    {
+    centered: true,
+    size: 'xl',
+    backdrop : 'static',
+    keyboard : false
+    });*/
+    this.router.navigate(['information'])
+    }
 
 }
