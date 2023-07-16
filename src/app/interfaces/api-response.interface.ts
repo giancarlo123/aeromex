@@ -96,52 +96,159 @@ export interface AncillaryInt {
  * Region Benefit
 
  */
-
-
-
-
 export interface BagBenefitItem{
-
   title: string;
-
   desc: string;
-
   code: string;
-
   count: number;
-
 }
-
-
-
 
 export interface Benefit {
-
   _meta: Meta;
-
   _collection: TierBenefit[];
-
 }
-
-
-
 
 export interface TierBenefit {
-
   bagBenefit: BagBenefit;
-
   bagBenefitCobrand: BagBenefitCobrand;
-
   code: string;
-
   legCodeBenefits: any;
-
   seatBenefits: SeatBenefit;
+}
+
+export interface BagBenefit {
+  _meta: Meta;
+  freeBagAllowance: FreeBagAllowance;
+  legCode: string;
+  description: string;
+  reason: string;
+}
+
+export interface FreeBagAllowance{
+
+  personal: number;
+  carryOn: number;
+  carryOnWeightKG: any;
+  carryOnWeightLB: any;
+  checked: number;
+  checkedWeightCollection: any[];
+  carryOnWeightCollection: any[];
+  allowSaleBags: boolean;
+}
+
+export interface BagBenefitCobrand {
+
+  _meta: Meta;
+  reason: string;
+  legCode: string;
+  description: string;
+  freeBagAllowanceByCardList: FreeBagAllowanceByCardList[];
+}
+
+export interface FreeBagAllowanceByCardList {
+
+  cobrandCode: string;
+  description: string;
+  personal: number;
+  carryOn: number;
+  checked: number;
+  checkedWeightCollection: any[];
+}
+
+export interface SeatBenefit{
+
+  feeRequired: FeeSeat;
+  feeDiscounted: FeeSeat;
+  reason: string;
+}
+
+export interface SeatPassanger {
+
+  seat: string;
+  type: string;
+  currency: string;
+  paymentDue: boolean;
+  segmentCode: string;
+  cost: string;
+  paidSeat: any;
+}
+
+export interface BookedSegmentChoiceCollection{
+
+  _meta: Meta;
+  _collection: PaidSegmentChoice[];
+}
+
+export interface PaidSegmentChoice{
+
+  paidSeat: boolean;
+  seatCost: SeatCost;
+  changeSeatAllowed: boolean;
+  isGenericSeat: boolean;
+  _meta: Meta;
+  seat: SeatChoice;
+  fareType: any;
+  status: any;
+  segmentCode: string;
+}
+
+export interface SeatChoice{
+
+  subjectToSeatSelectionFee: boolean;
+  _meta: Meta;
+  code: string;
+  seatCharacteristics: any[];
+  seatFacilities: any;
+}
+
+export interface SeatCost{
+  _meta: Meta;
+  currencyCode: string;
+  base: number;
+  taxDetails: TaxDetails;
+  totalTax: number;
+  taxDetailsRefundable: any;
+  totalTaxRefundable: number;
+  subTotal: number;
+  total: number;
+  totalCPPoints: number;
+}
+
+export interface TaxDetails {
+  MXA: number
+}
+export interface FeeSeat {
+  seatSelection: boolean
+  amPlusUgrade: boolean
+  preferredUpgrade: boolean
 
 }
 
+/**
 
+ * endRegion Benefit
 
+ */
+
+export interface BagBenefitItem{
+  title: string;
+  desc: string;
+  code: string;
+  count: number;
+}
+
+export interface Benefit {
+  _meta: Meta;
+  _collection: TierBenefit[];
+}
+
+export interface TierBenefit {
+  bagBenefit: BagBenefit;
+  bagBenefitCobrand: BagBenefitCobrand;
+  code: string;
+  legCodeBenefits: any;
+  seatBenefits: SeatBenefit;
+}
 
 export interface BagBenefit {
 
@@ -156,9 +263,6 @@ export interface BagBenefit {
   reason: string;
 
 }
-
-
-
 
 export interface FreeBagAllowance{
 
@@ -180,9 +284,6 @@ export interface FreeBagAllowance{
 
 }
 
-
-
-
 export interface BagBenefitCobrand {
 
   _meta: Meta;
@@ -196,9 +297,6 @@ export interface BagBenefitCobrand {
   freeBagAllowanceByCardList: FreeBagAllowanceByCardList[];
 
 }
-
-
-
 
 export interface FreeBagAllowanceByCardList {
 
@@ -216,9 +314,6 @@ export interface FreeBagAllowanceByCardList {
 
 }
 
-
-
-
 export interface SeatBenefit{
 
   feeRequired: FeeSeat;
@@ -228,9 +323,6 @@ export interface SeatBenefit{
   reason: string;
 
 }
-
-
-
 
 export interface FeeSeat {
 
@@ -266,9 +358,6 @@ export interface SeatPassanger {
 
 }
 
-
-
-
 export interface BookedSegmentChoiceCollection{
 
   _meta: Meta;
@@ -276,9 +365,6 @@ export interface BookedSegmentChoiceCollection{
   _collection: PaidSegmentChoice[];
 
 }
-
-
-
 
 export interface PaidSegmentChoice{
 
@@ -302,9 +388,6 @@ export interface PaidSegmentChoice{
 
 }
 
-
-
-
 export interface SeatChoice{
 
   subjectToSeatSelectionFee: boolean;
@@ -318,9 +401,6 @@ export interface SeatChoice{
   seatFacilities: any;
 
 }
-
-
-
 
 export interface SeatCost{
 
@@ -345,9 +425,6 @@ export interface SeatCost{
   totalCPPoints: number;
 
 }
-
-
-
 
 export interface TaxDetails {
 
@@ -750,10 +827,7 @@ export interface PNRLookupInt {
     _warnings: Warnings;
     _meta: Meta;
     _collection: Array<PNRCollectionInt>;
-}
-
-
-export interface CartPNRUpdateInt {
+}export interface CartPNRUpdateInt {
     cartId: string;
     travelerInfo: TravelerInfo;
 }
