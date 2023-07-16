@@ -45,6 +45,13 @@ const routes: Routes = [
   {
     path: 'seat-map',
     loadChildren: () => import('./pages/select-seat/select-seat.module').then(m => m.SelectSeatModule)
+  },{
+    path: 'menuPassengerSelection',
+    loadChildren: () => import('./pages/menu-passenger-selection/menu-passenger-selection.module').then(m => m.MenuPassengerSelectionModule)
+  },
+  {
+    path: 'review-bags',
+    loadChildren: () => import('./pages/bags/bags.module').then(m => m.BagsModule)
   },
   {
     path: '**',

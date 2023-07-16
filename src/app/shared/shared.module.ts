@@ -27,6 +27,8 @@ import { AmColumnSeatComponent } from '@components/am-column-seat/am-column-seat
 import { WaitModalComponent } from '@modals/wait-modal/wait-modal.component';
 import { AmSelectPassengerComponent } from '@components/am-select-passenger/am-select-passenger.component'
 import { LoyaltyProgramsPipe } from '@pipes/loyalty-programs.pipe';
+import { AmShowVideoComponent } from './components/am-show-video/am-show-video.component';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 
 
@@ -54,46 +56,50 @@ import { LoyaltyProgramsPipe } from '@pipes/loyalty-programs.pipe';
     AmColumnSeatComponent,
     WaitModalComponent,
     AmSelectPassengerComponent,
-    LoyaltyProgramsPipe
-  ],
-  exports: [
-    NavbarComponent,
-    ButtonComponent,
-    AmStatusbarComponent,
-    ChooseLanguageComponent,
-    ClockComponent,
-    //MatButtonModule,
-    //MatKeyboardModule,
-    ChooseLanguageComponent,
-    ButtonLanguagesComponent,
-    FinderpnrModalComponent,
-    TranslateModule,
-    AmKeyboardComponent,
-    AmKeyComponent,
-    AmFooterComponent,
-    FormsModule,
-    ReactiveFormsModule,
-    AmBarFrecuentComponent,
-    AmLoadingComponent,
-    UpgradePremierModalComponent,
-    BookingClassBoxesComponent,
-    AmSeatCircleComponent,
-    AmRowSeatComponent,
-    AmColumnSeatComponent,
-    AmSelectPassengerComponent,
-    WaitModalComponent,
-    AmKeyboardDirective,
-    AmInactiveDirective,
     LoyaltyProgramsPipe,
-    FormsModule,
-    ReactiveFormsModule
+    AmShowVideoComponent
   ],
+    exports: [
+        NavbarComponent,
+        ButtonComponent,
+        AmStatusbarComponent,
+        ChooseLanguageComponent,
+        ClockComponent,
+        //MatButtonModule,
+        //MatKeyboardModule,
+        ChooseLanguageComponent,
+        ButtonLanguagesComponent,
+        FinderpnrModalComponent,
+        TranslateModule,
+        AmKeyboardComponent,
+        AmKeyComponent,
+        AmFooterComponent,
+        FormsModule,
+        ReactiveFormsModule,
+        AmBarFrecuentComponent,
+        AmLoadingComponent,
+        UpgradePremierModalComponent,
+        BookingClassBoxesComponent,
+        AmSeatCircleComponent,
+        AmRowSeatComponent,
+        AmColumnSeatComponent,
+        AmSelectPassengerComponent,
+        WaitModalComponent,
+        AmKeyboardDirective,
+        AmInactiveDirective,
+        LoyaltyProgramsPipe,
+        FormsModule,
+        ReactiveFormsModule,
+        AmShowVideoComponent,
+        NgbModule
+    ],
   imports: [
     TranslateModule,
     CommonModule,
     //RouterModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    NgbModule
   ]
 })
 export class SharedModule { }

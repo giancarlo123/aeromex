@@ -1,7 +1,7 @@
 import {FlightSummary} from "@models/flight-summary.model";
 import {Passenger} from "@models/passenger.model";
 import {BookedLegInt, BookedTravelerCollectionInt} from "@interfaces/*";
-import {Segment} from "@models/segment.model";
+import {Segment} from "@models/cart/segment.model";
 
 export class Reservation {
   private _pnr: string;

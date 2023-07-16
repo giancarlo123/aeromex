@@ -21,7 +21,8 @@
 }
 .search-button {
   padding: 6px 39px;
-  border: unset;
+  // border: unset;
+  height: 85px;
   border-radius: 0 4px 4px 0 !important;
 }
 .border-input {
@@ -75,4 +76,10 @@
 }
 .input-group-append {
   margin-left: -4px !important;
+}
+
+.margin-code[_ngcontent-pag-c129] {
+
+  margin-top: 193px;
+
 }

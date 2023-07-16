@@ -1,0 +1,25 @@
+<div class="d-flex flex-column justify-content-center align-items-center text-am-white am-content" >
+  <div>
+    <video autoplay
+           loop
+           width="800px"
+           [src]="this.srcComponent + '.webm'">
+      <source [src]="this.srcComponent + '.mp4'" type="video/mp4">
+      <source [src]="this.srcComponent + '.webm'" type="video/webm">
+    </video>
+  </div>
+</div>
+
+<!--<div *ngIf="flag!=='passport'">
+    <div>
+
+      <video src="../../../assets/video/AmKioskoBoletoEmbross.webm" autoplay loop type="video/webm">
+        <source src="../../../assets/video/AmKioskoBoletoEmbross.mp4" type="video/mp4">
+        <source src="../../../assets/video/AmKioskoBoletoEmbross.webm"  type="video/webm">
+      </video>
+    </div>
+  </div>-->
+
+<!--<button class="btn am-button-close-bordingpass" (click)="onClose()">
+    <img src="../../../assets/images/close.svg" alt="close" srcset="../../../assets/images/close.svg">
+  </button>-->

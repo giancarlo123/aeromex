@@ -1,0 +1,60 @@
+.LuggageWeighing-header {
+    color: #FFF;
+    margin-top: 46px;
+}
+
+.LuggageWeighing-contentWeight {
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+}
+
+.LuggageWeighing-weightBag {
+    height: 350px;
+    padding: 0;
+    position: relative;
+    width: 350px;
+}
+
+.LuggageWeighing-weightCircle {
+    align-items: center;
+    background-color: #FFF;
+    border-radius: 50%;
+    color: #004990;
+    display: flex;
+    flex-direction: column;
+    height: 350px;
+    justify-content: center;
+    width: 350px;
+
+    &--active {
+        background-color: #FECB2F;
+    }
+}
+
+.LuggageWeighing-redBag {
+    bottom: 0;
+    position: absolute;
+    right: -60px;
+}
+
+.LuggageWeighing-descriptionBag {
+    align-self: center;
+    color: #FFF;
+    display: flex;
+    margin-top: 36px;
+}
+
+.LuggageWeighing-textDescription {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+:host ::ng-deep .LuggageWeighing-tagYellow {
+    background-color: #FECB2F;
+    border-radius: 5px;
+    color: #004990;
+    padding: 4px 5px;
+}

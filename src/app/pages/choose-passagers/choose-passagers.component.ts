@@ -1,6 +1,6 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnChanges, OnInit, ViewChild } from '@angular/core';
 import { UntypedFormArray, UntypedFormBuilder, FormControl, UntypedFormGroup } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { BookedTravelerInt } from '@interfaces/';
 import { GlobalsService } from '@services/globals.service';
@@ -24,6 +24,7 @@ export class ChoosePassagersComponent implements OnInit {
     private fb: UntypedFormBuilder
   ) {
     this.passengers = global.getPassengers();
+    console.log(this.passengers , ' Passengersss')
     this.validateCheck();
   }
 
@@ -31,13 +32,14 @@ export class ChoosePassagersComponent implements OnInit {
 
   openModal(): void {
 
-    const modalRef = this.modalService.open( UpgradePremierModalComponent,
+    /*const modalRef = this.modalService.open( UpgradePremierModalComponent,
         {
           centered: true,
           size: 'xl',
           backdrop : 'static',
           keyboard : false
-        });
+        });*/
+    this.router.navigate(['/information']);
 
   }
 

@@ -47,4 +47,27 @@
   opacity: 0.5;
 }
 
+.AmFooter-footerAdapter {
+  display: flex;
+  justify-content: space-evenly;
+}
 
+.AmFooter-changeSize {
+  width: 416px;
+}
+
+.AmFooter-positionRight {
+  margin-right: 70px;
+}
+
+.AmFooter-stepBags {
+  align-items: center;
+  color: #0B2343;
+  display: flex;
+  font-weight: 500;
+  height: 65px;
+  justify-content: center;
+  line-height: 34px;
+  text-align: center;
+  width: 224px;
+}

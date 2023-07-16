@@ -1,65 +1,364 @@
-<section class="am-section animate__animated animate__fadeInDown" appAmInactive>
+<section appAmInactive class="am-section animate__animated animate__fadeInDown">
     <div class="am-header bg-light text-am-blue-dark d-flex">
         <div class="am-title fs-52px">
-            Privacy Policy
+            {{ "privacyPolicy" | translate }}
         </div>
         <div>
-            <button class="am-close" (click)="onClose()"><span class="mx-2">Close</span> <i class="fas fa-times"></i></button>
+            <button class="am-close" (click)="onClose()">
+                <span class="mx-2">
+                    {{ "close" | translate }}
+                </span>
+                <i class="fas fa-times"></i>
+            </button>
         </div>
     </div>
     <div class="bg-light text-am-blue-dark am-content">
         <div class="am-text scroll">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            v
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati ut aperiam atque accusamus temporibus id dolores? Voluptatem laudantium quaerat et porro pariatur consequuntur inventore illum maxime, quisquam, sint nostrum voluptate.
+            <label style="color: grey; margin-bottom: 30px">
+				{{ "privacy.date" | translate }}
+			</label>
+			<label>
+				{{ "privacy.federal" | translate }}
+			</label>
+			<label class="fs-26px am-dark-blue">
+				{{ "privacy.one" | translate }}
+			</label>
+			<label>
+				{{ "privacy.oneMsg" | translate }}
+			</label>
+			<label class="fs-26px am-dark-blue">
+				{{ "privacy.two" | translate }}
+			</label>
+			<label>
+				{{ "privacy.twoMsgA" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.twoListA" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.twoListB" | translate }}
+			</label>
+			<label>
+				{{ "privacy.twoMsgB" | translate }}
+			</label>
+			<label class="fs-26px am-dark-blue">
+				{{ "privacy.3" | translate }}
+			</label>
+			<label>
+				{{ "privacy.3Msg" | translate }}
+			</label>
+			<label>
+				{{ "privacy.3.1" | translate }}
+			</label>
+			<label>
+				{{ "privacy.3.1Msg" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.3.1ListA" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.3.1ListB" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.3.1ListC" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.3.1ListD" | translate }}
+			</label>
+			<label>
+				{{ "privacy.3.1MsgB" | translate }}
+			</label>
+			<label>
+				{{ "privacy.3.2" | translate }}
+			</label>
+			<label>
+				{{ "privacy.3.2Msg" | translate }}
+			</label>
+			<label>
+				{{ "privacy.3.3" | translate }}
+			</label>
+			<label>
+				{{ "privacy.3.3Msg" | translate }}
+			</label>
+			<label class="fs-26px am-dark-blue">
+				{{ "privacy.4" | translate }}
+			</label>
+			<label>
+				{{ "privacy.4.msg" | translate }}
+			</label>
+			<label>
+				{{ "privacy.4.a" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.1" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.2" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.3" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.4" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.5" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.6" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.7" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.8" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.9" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.10" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.11" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.12" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.13" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.14" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.15" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.16" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.17" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.18" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.a.19" | translate }}
+			</label>
+			<label>
+				{{ "privacy.4.msgB" | translate }}
+			</label>
+			<label>
+				{{ "privacy.4.b" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.b.1" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.b.2" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.b.3" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.b.4" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.4.b.5" | translate }}
+			</label>
+			<label>
+				{{ "privacy.4.1" | translate }}
+			</label>
+			<label>
+				{{ "privacy.4.1.msg" | translate }}
+			</label>
+			<label class="fs-26px am-dark-blue">
+				{{ "privacy.5" | translate }}
+			</label>
+			<label>
+				{{ "privacy.5.msg" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.5.a.1" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.5.a.2" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.5.a.3" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.5.a.4" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.5.a.5" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.5.a.6" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.5.a.7" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.5.a.8" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.5.a.9" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.5.a.10" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.5.a.11" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.5.a.12" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.5.a.13" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.5.a.14" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.5.a.15" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.5.a.16" | translate }}
+			</label>
+			<label>
+				{{ "privacy.5.msg.B" | translate }}
+			</label>
+			<label class="fs-26px am-dark-blue">
+				{{ "privacy.6" | translate }}
+			</label>
+			<label>
+				{{ "privacy.6.msg.a" | translate }}
+			</label>
+			<label>
+				{{ "privacy.6.msg.b" | translate }}
+			</label>
+			<label class="fs-26px am-dark-blue">
+				{{ "privacy.7" | translate }}
+			</label>
+			<label>
+				{{ "privacy.7.msg.a" | translate }}
+			</label>
+			<label>
+				{{ "privacy.7.msg.b" | translate }}
+			</label>
+			<label class="fs-26px am-dark-blue">
+				{{ "privacy.8" | translate }}
+			</label>
+			<label>
+				{{ "privacy.8.msg" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.8.a.1" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.8.a.2" | translate }}
+			</label>
+			<label class="fs-26px am-dark-blue">
+				{{ "privacy.9" | translate }}
+			</label>
+			<label>
+				{{ "privacy.9.msg" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.9.a.1" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.9.a.2" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.9.a.3" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.9.a.4" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.9.a.5" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.9.a.6" | translate }}
+			</label>
+			<label>
+				{{ "privacy.9.b" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.9.b.1" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.9.b.2" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.9.b.3" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.9.b.4" | translate }}
+			</label>
+			<label>
+				{{ "privacy.9.c" | translate }}
+			</label>
+			<label>
+				{{ "privacy.9.d" | translate }}
+			</label>
+			<label>
+				{{ "privacy.9.e" | translate }}
+			</label>
+			<label>
+				{{ "privacy.9.f" | translate }}
+			</label>
+			<label>
+				{{ "privacy.9.g" | translate }}
+			</label>
+			<label>
+				{{ "privacy.9.h" | translate }}
+			</label>
+			<label>
+				{{ "privacy.9.i" | translate }}
+			</label>
+			<label>
+				{{ "privacy.9.j" | translate }}
+			</label><!-- | amp -->
+			<label>
+				{{ "privacy.9.k" | translate }}
+			</label>
+			<label>
+				{{ "privacy.9.l" | translate }}
+			</label>
+			<label>
+				{{ "privacy.9.m" | translate }}
+			</label>
+			<label>
+				{{ "privacy.9.n" | translate }}
+			</label>
+			<label class="fs-26px am-dark-blue" style="display: block">
+				{{ "privacy.10" | translate }}
+			</label>
+			<label>
+				{{ "privacy.10.msg" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.10.a.1" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.10.a.2" | translate }}
+			</label>
+			<label class="privacy-policy-list">
+				{{ "privacy.10.a.3" | translate }}
+			</label>
+			<label>
+				{{ "privacy.10.b" | translate }}
+			</label>
+			<label class="fs-26px am-dark-blue">
+				{{ "privacy.11" | translate }}
+			</label>
+			<label>
+				{{ "privacy.11.msg" | translate }}
+			</label>
         </div>
     </div>
 </section>
