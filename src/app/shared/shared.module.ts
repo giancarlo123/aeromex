@@ -29,6 +29,8 @@ import { AmSelectPassengerComponent } from '@components/am-select-passenger/am-s
 import { LoyaltyProgramsPipe } from '@pipes/loyalty-programs.pipe';
 import { AmShowVideoComponent } from './components/am-show-video/am-show-video.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { AmCounterComponent } from './components/am-counter/am-counter.component';
+import { AmBagsBannerComponent } from '@components/am-bags-banner/am-bags-banner.component';
 
 
 
@@ -57,7 +59,9 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     WaitModalComponent,
     AmSelectPassengerComponent,
     LoyaltyProgramsPipe,
-    AmShowVideoComponent
+    AmShowVideoComponent,
+    AmCounterComponent,
+    AmBagsBannerComponent
   ],
     exports: [
         NavbarComponent,
@@ -84,6 +88,8 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
         AmRowSeatComponent,
         AmColumnSeatComponent,
         AmSelectPassengerComponent,
+        AmCounterComponent,
+        AmBagsBannerComponent,
         WaitModalComponent,
         AmKeyboardDirective,
         AmInactiveDirective,
