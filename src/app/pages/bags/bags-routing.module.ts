@@ -4,6 +4,7 @@ import { BagTagPrintingConfirmComponent } from './bag-tag-printing-confirm/bag-t
 import { LuggageWeighingComponent } from './luggage-weighing/luggage-weighing.component';
 import { LuggageRulesComponent } from './luggage-rules/luggage-rules.component';
 import { PrintBagTagComponent } from './print-bag-tag/print-bag-tag.component';
+import { PremierComponent } from './premier/premier.component';
 
 const routes: Routes = [
   {
@@ -21,6 +22,11 @@ const routes: Routes = [
   {
     path: 'luggage-rules',
     component: LuggageRulesComponent
+  }
+  ,
+  {
+    path: 'premier',
+    component: PremierComponent
   }
 ];
 

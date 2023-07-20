@@ -1,0 +1,82 @@
+<app-navbar
+  [showLanguagesButton]="false"
+  [showShortIcon]="true"
+  [showStartOver]="true"
+></app-navbar>
+<section class="am-section">
+  <div class="container p-4 mt-4">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="bag-table">
+          <div class="table-content">
+            <div class="table-header">
+              <div class="th">PASAJEROS</div>
+              <div class="th">maleta de 20kg</div>
+              <div class="th">maleta de 25kg</div>
+              <div class="th">precio</div>
+            </div>
+            <div class="table-body">
+              <div *ngFor="let item of [1, 2, 3]" class="tr">
+                <div class="td">
+                  <p class="mb-0">Angelica Romero</p>
+                  <p class="mb-1">Aeroméxico Rewards: 123456789011</p>
+                </div>
+                <div class="td">col - {{ item }}</div>
+                <div class="td">col - {{ item }}</div>
+                <div class="td">col - {{ item }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="table-footer">
+            <div class="tf">
+              Total de maletas
+            </div>
+            <div *ngFor="let item of [1, 2, 3]" class="tf">
+              col - {{ item }}
+            </div>
+          </div>
+        </div>
+
+        <!-- <table class="am-table">
+            <thead>
+              <th>
+                Col 1
+              </th>
+              <th>Col 2</th>
+              <th><div class="th-hover"></div>Col 3</th>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Col 1</td>
+                <td>Col 2</td>
+                <td>Col 3</td>
+              </tr>
+              <tr>
+                <td>Col 1</td>
+                <td>Col 2</td>
+                <td>Col 3</td>
+              </tr>
+              <tr>
+                <td>Col 1</td>
+                <td>Col 2</td>
+                <td>Col 3</td>
+              </tr>
+            </tbody>
+            <tfoot>
+                <td>Col 1</td>
+                <td>Col 2</td>
+                <td>Col 3</td>
+            </tfoot>
+          </table> -->
+      </div>
+    </div>
+  </div>
+</section>
+<app-am-footer
+  [showBack]="true"
+  [showContinue]="true"
+  (continue)="onContinue()"
+  (back)="onBack()"
+  *ngIf="showFooter"
+>
+</app-am-footer>
