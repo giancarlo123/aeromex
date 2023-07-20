@@ -1,0 +1,51 @@
+<app-navbar
+  [showStartOver]="false"
+  [showShortIcon]="true"
+  [showLanguagesButton]="false"
+  [showSkyPriority]="false"
+  [status]="80">
+</app-navbar>
+<div class="AMPaymenSelect_container text-am-white">
+  <div class="AMPaymenSelect_options"> <!--Inicia opciones pago -->
+    <p class="fs-52px fw-medium">Confirma tu compra</p>
+    <p class="fs-24px fw-light">Selecciona un método de pago</p>
+    <form action="" class="w-100 d-flex flex-column">
+      <label class="fs-28px">
+        <div>
+          <input type="radio" id="visa" class="AMPaymenSelect_radio am mx-2" name="option"value="visaMaster"> Visa <span class=" opacity-60 fw-ultra-light">|</span> Mastercard
+        </div>
+        <div class="AMPaymenSelect_cards">
+          <img src="./assets/images/masterCard.svg" alt="MasterCard">
+          <div class="separate m-4"></div>
+          <img src="./assets/images/visa.svg" alt="VISA"></div>
+      </label>
+      <label class="fs-28px">
+        <div>
+          <input type="radio" id="amex" class="AMPaymenSelect_radio mx-3" name="option" value="amex">Amercian Express
+        </div>
+        <div>
+          <img src="./assets/images/amex.svg" alt="American Express">
+        </div>
+      </label>
+    </form>
+  </div>
+  <div class="AMPaymenSelect_cart bg-blue-cart"> <!--Inicia carrito -->
+    <p class="fs-32px">Tu Carrito</p>
+    <div class="AMPaymenSelect_items">
+      <div class="AMPaymenSelect_item fs-22px" *ngFor="let item of items">
+        <div>{{ item.quantity }} {{ item.type }}</div>
+        <div>{{ item.subtotal }}<span class="fw-ultra-light fs-14px ms-1">{{ currency }}</span></div>
+      </div>
+    </div>
+    <div class="AMPaymenSelect_edit">
+      <button class="text-am-white fs-22px">
+        Editar carrito
+      </button>
+
+    </div>
+  </div>
+</div>
+<app-am-footer
+  [showBack]="true"
+  [showContinue]="true"
+></app-am-footer>

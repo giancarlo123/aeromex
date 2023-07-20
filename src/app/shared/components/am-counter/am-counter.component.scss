@@ -1,0 +1,26 @@
+.AmCounter_content {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+
+  button {
+    align-items: center;
+    border: none;
+    border-radius: 50%;
+    box-sizing: border-box;
+    color: #004990;
+    display: flex;
+    font-weight: bold;
+    font-size: 42px;
+    height: 40px;
+    justify-content: center;
+    margin: 0 14px;
+    padding-bottom: 8px;
+    width: 40px;
+    span {
+      text-align: center;
+    }
+
+  }
+}
+
