@@ -2,7 +2,7 @@
 
 /* Importing Bootstrap SCSS file. */
 @import 'bootstrap/scss/bootstrap';
-@import 'assets/theme/variables';
+@import 'variables';
 
 @font-face {
   font-family: 'Neue Haas Unica Pro';
@@ -95,6 +95,10 @@
   font-size: 85px;
 }
 
+.fs-100px {
+  font-size: 100px;
+}
+
 .fs-142px {
   font-size: 142px;
 }
@@ -127,6 +131,9 @@
 .bg-am-ultra-light-blue {
   background: $blue-xlight;
 }
+.bg-blue-cart {
+  background: #175A9B;
+}
 .bg-light {
   background-color: #fff;
 }
@@ -151,6 +158,10 @@
 .text-am-blue-dark {
   color: $blue-dark
 }
+.tex-am-blue-medium {
+  color: $blue-medium;
+}
+
 .text-am-blue-light {
   color: $blue-light;
 }
