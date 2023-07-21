@@ -20,7 +20,7 @@ import { PremierComponent } from './premier/premier.component';
     BagTagPrintingConfirmComponent,
     PrintBagTagComponent,
     BagSelectionComponent,
-    BagsDropOffResultComponent
+    BagsDropOffResultComponent,
     PremierComponent
   ],
   imports: [
