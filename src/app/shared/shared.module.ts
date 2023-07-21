@@ -31,6 +31,7 @@ import { AmShowVideoComponent } from './components/am-show-video/am-show-video.c
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AmCounterComponent } from './components/am-counter/am-counter.component';
 import { AmBagsBannerComponent } from '@components/am-bags-banner/am-bags-banner.component';
+import { AmBagsTableComponent } from './components/am-bags-table/am-bags-table.component';
 
 
 
@@ -61,7 +62,8 @@ import { AmBagsBannerComponent } from '@components/am-bags-banner/am-bags-banner
     LoyaltyProgramsPipe,
     AmShowVideoComponent,
     AmCounterComponent,
-    AmBagsBannerComponent
+    AmBagsBannerComponent,
+    AmBagsTableComponent
   ],
     exports: [
         NavbarComponent,
@@ -97,6 +99,7 @@ import { AmBagsBannerComponent } from '@components/am-bags-banner/am-bags-banner
         FormsModule,
         ReactiveFormsModule,
         AmShowVideoComponent,
+        AmBagsTableComponent,
         NgbModule
     ],
   imports: [

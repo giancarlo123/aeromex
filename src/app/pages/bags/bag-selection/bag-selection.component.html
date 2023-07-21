@@ -4,12 +4,37 @@
   [showShortIcon]="true"
   [showStartOver]="true"
 ></app-navbar>
-<div class="d-flex flex-column text-am-white AMBagSelection_container">
-  <p class="fs-52px">{{ (isPremier ? 'bagsSelection.titlePremier': 'bagsSelection.title') | translate }}</p>
-  <ul>
-    <li class="fs-22px">{{ 'bagsSelection.subtitle' | translate }} </li>
-  </ul>
-  <am-bags-banner [fareFamily]="'AMPLUS'" [hasBags20Kg]="false" *ngIf="!isPremier"></am-bags-banner>
+<div class="am-content text-am-white">
+
+
+  <div class="row">
+    <div class="col-md-12">
+      <p class="fs-52px">{{ (isPremier ? 'bagsSelection.titlePremier': 'bagsSelection.title') | translate }}</p>
+    </div>
+  </div>
+
+  <div class="row justify-content-between">
+    <div class="col-md-8">
+      <ul>
+        <li class="fs-22px">{{ 'bagsSelection.subtitle' | translate }} </li>
+      </ul>
+    </div>
+    <div class="col-md-auto">
+      <button class="btn btn-outline-primary">VER POLÍTICA DE EQUIPAJE</button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <am-bags-banner class="mb-4" [fareFamily]="'AMPLUS'" [hasBags20Kg]="false" *ngIf="!isPremier"></am-bags-banner>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12 mt-4">
+      <am-bags-table></am-bags-table>
+    </div>
+  </div>
 </div>
 <app-am-footer
   [showContinue]="true"
