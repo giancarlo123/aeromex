@@ -1,9 +1,9 @@
 <div class="am-footer am-theme-ligth animate__animated animate__fadeInUp" [ngClass]="theme"
-    [ngClass]="{ '.AmFooter-footerAdapter': weightBag, 'justify-content-end': flow === 'printTag' && !showBack }">
+    [ngClass]="{ 'AmFooter-adapterLuggage': weightBag, 'justify-content-end': flow === 'printTag' && !showBack, 'AmFooter-adapterCart': totalFooter > 0 }">
     <button (click)="onBack()" *ngIf="showBack" class="am-button am-button-ligth" [ngClass]="{
         'am-button-ligth': theme === 'am-theme-ligth', 
         'am-button-dark': theme === 'am-theme-blue',
-        'AmFooter-changeSize': weightBag
+        'AmFooter-changeSize': weightBag || totalFooter > 0
     }">
         {{ textOnBack }}
     </button>
@@ -13,18 +13,20 @@
         </span>
     </div>
     <button (click)="onContinue()" *ngIf="showContinue" class="am-button am-button-red" [disabled]="isDisbaleContinue"
-        [ngClass]="{ 'AmFooter-changeSize': weightBag, 'AmFooter-positionRight': flow === 'printTag' && !showBack }">
+        [ngClass]="{ 'AmFooter-changeSize': weightBag || totalFooter > 0, 'AmFooter-positionRight': flow === 'printTag' && !showBack }">
         {{ textContinue }}
     </button>
     <button (click)="onAddToCar()" *ngIf="showAddToCar" class="am-button am-button-red">
         ADD TO CAR
     </button>
     <div class="am-price" *ngIf="showTotal">
-        <p>
-            total $392 USD
-        </p>
-        <p>
+        <span class="d-flex gap-2 align-items-center" style="height: 45px;">
+            <div class="fs-20px">Total</div>
+            <div class="fs-42px">${{ totalFooter }}</div>
+            <div class="fs-24px">{{'USD'}}</div>
+        </span>
+        <div>
             Review cart
-        </p>
+        </div>
     </div>
 </div>

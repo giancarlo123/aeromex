@@ -10,9 +10,16 @@
   z-index: 10;
 }
 .am-price {
-  align-items: center;
+  align-items: flex-start;
+  background: #F2F8FC;
+  border-left: 1px solid black;
   display: flex;
   flex-direction: column;
+  gap: 5px;
+  height: 100%;
+  justify-content: center;
+  padding-left: 64px;
+  width: 368px;
 }
 .am-theme-ligth {
   background: #FFFFFF
@@ -45,11 +52,18 @@
 }
 .am-button:disabled {
   opacity: 0.5;
+  background: $grey-medium-before;
 }
 
-.AmFooter-footerAdapter {
+.AmFooter-adapterLuggage {
   display: flex;
   justify-content: space-evenly;
+}
+
+.AmFooter-adapterCart {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0 0 20px;
 }
 
 .AmFooter-changeSize {

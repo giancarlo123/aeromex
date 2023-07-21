@@ -16,6 +16,7 @@ export class AmFooterComponent implements OnInit {
   @Input() textOnBack = 'GO BACK';
   @Input() theme = 'am-theme-ligth';
   @Input() weightBag = false;
+  @Input() totalFooter = 0;
 
   @Output() private addToCar: EventEmitter<any>;
   @Output() private back: EventEmitter<any>;
