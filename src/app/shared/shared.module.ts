@@ -32,6 +32,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AmScrollComponent } from '@components/am-scroll/am-scroll.component';
 import { AmCounterComponent } from './components/am-counter/am-counter.component';
 import { AmBagsBannerComponent } from '@components/am-bags-banner/am-bags-banner.component';
+import { AmBagsTableComponent } from './components/am-bags-table/am-bags-table.component';
 
 
 
@@ -63,7 +64,8 @@ import { AmBagsBannerComponent } from '@components/am-bags-banner/am-bags-banner
     AmShowVideoComponent,
     AmScrollComponent,
     AmCounterComponent,
-    AmBagsBannerComponent
+    AmBagsBannerComponent,
+    AmBagsTableComponent
   ],
     exports: [
         NavbarComponent,
@@ -99,6 +101,7 @@ import { AmBagsBannerComponent } from '@components/am-bags-banner/am-bags-banner
         FormsModule,
         ReactiveFormsModule,
         AmShowVideoComponent,
+        AmBagsTableComponent,
         NgbModule,
         AmScrollComponent
     ],
