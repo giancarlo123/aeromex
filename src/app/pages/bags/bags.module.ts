@@ -9,6 +9,7 @@ import { BagTagPrintingConfirmComponent } from './bag-tag-printing-confirm/bag-t
 import { PrintBagTagComponent } from './print-bag-tag/print-bag-tag.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { BagSelectionComponent } from './bag-selection/bag-selection.component';
+import { BagsDropOffResultComponent } from './bags-drop-off-result/bags-drop-off-result.component';
 
 
 @NgModule({
@@ -17,7 +18,8 @@ import { BagSelectionComponent } from './bag-selection/bag-selection.component';
     LuggageRulesComponent,
     BagTagPrintingConfirmComponent,
     PrintBagTagComponent,
-    BagSelectionComponent
+    BagSelectionComponent,
+    BagsDropOffResultComponent
   ],
   imports: [
     CommonModule,

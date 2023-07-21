@@ -58,6 +58,10 @@ const routes: Routes = [
     loadChildren: () => import('./pages/bags/bags.module').then(m => m.BagsModule)
   },
   {
+    path: 'printingBoardinPasses',
+    loadChildren: () => import('./pages/printing-boarding-passes/printing-boarding-passes.module').then(m => m.PrintingBoardingPassesModule)
+  },
+  {
     path: '**',
     redirectTo: ''
   }
