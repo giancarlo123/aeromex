@@ -2,7 +2,7 @@
 
 /* Importing Bootstrap SCSS file. */
 @import 'bootstrap/scss/bootstrap';
-@import 'assets/theme/variables';
+@import 'variables';
 
 @font-face {
   font-family: 'Neue Haas Unica Pro';
@@ -93,6 +93,10 @@
 
 .fs-85px {
   font-size: 85px;
+}
+
+.fs-100px {
+  font-size: 100px;
 }
 
 .fs-142px {
