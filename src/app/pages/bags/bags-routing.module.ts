@@ -5,6 +5,7 @@ import { LuggageWeighingComponent } from './luggage-weighing/luggage-weighing.co
 import { LuggageRulesComponent } from './luggage-rules/luggage-rules.component';
 import { PrintBagTagComponent } from './print-bag-tag/print-bag-tag.component';
 import {BagSelectionComponent} from "pages/bags/bag-selection/bag-selection.component";
+import {BagsDropOffResultComponent} from "pages/bags/bags-drop-off-result/bags-drop-off-result.component";
 
 const routes: Routes = [
   {
@@ -26,6 +27,10 @@ const routes: Routes = [
   {
     path: 'luggage-rules',
     component: LuggageRulesComponent
+  },
+  {
+    path: 'bagsDropOffResult',
+    component: BagsDropOffResultComponent
   }
 ];
 
