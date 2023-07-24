@@ -38,14 +38,14 @@
       </div>
     </div>
     <div class="AMPaymenSelect_edit">
-      <button class="text-am-white fs-22px">
+      <button class="text-am-white fs-22px" (click)="onEditCart()">
         Editar carrito
       </button>
-
     </div>
   </div>
 </div>
 <app-am-footer
   [showBack]="true"
-  [showContinue]="true"
+  [showContinue]="false"
+  [showTotal]="true"
 ></app-am-footer>

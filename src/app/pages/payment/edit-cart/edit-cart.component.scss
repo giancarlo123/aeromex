@@ -1,0 +1,58 @@
+@import 'variables';
+
+.EditCart {
+    display: flex;
+    flex-direction: column;
+    padding: 25px 80px 0px 80px;
+}
+
+.EditCart-title {
+    color: $white;
+    border-bottom: 1px solid $white;
+    padding-bottom: 22px;
+}
+
+.EditCart-item {
+    color: $white;
+    display: flex;
+    width: 100%;
+    border-bottom: 1px solid $white;
+    padding: 30px 0;
+    justify-content: space-between;
+}
+
+.EditCart-quantityName {
+    display: flex;
+    gap: 20px;
+}
+
+.EditCart-costClose {
+    display: flex;
+    gap: 20px;
+}
+
+.EditCart-cost {
+    align-items: flex-end;
+    display: flex;
+    gap: 7px;
+}
+
+.EditCart-buttonBack {
+    display: flex;
+    margin-top: 45px;
+    position: relative;
+}
+
+.EditCart-button {
+    align-items: center;
+    background: transparent;
+    border-radius: 100px;
+    border: 1px solid $white-sfade;
+    color: $white;
+    display: flex;
+    height: 69px;
+    justify-content: center;
+    position: absolute;
+    right: 7%;
+    width: 243px;
+}
