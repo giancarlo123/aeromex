@@ -1,4 +1,4 @@
-import { Component, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
@@ -330,7 +330,7 @@ export class ReviewSeatsComponent implements OnInit {
                         seatFacilities: null,
                         subjectToSeatSelectionFee: false
                       },
-                      seatCost: {
+                      seatCost: /* null */ {
                         currency: 'USD',
                         cost: 100,
                       },
@@ -354,10 +354,10 @@ export class ReviewSeatsComponent implements OnInit {
                         seatFacilities: null,
                         subjectToSeatSelectionFee: false
                       },
-                      seatCost: {
+                      seatCost: null /* {
                         currency: 'USD',
                         cost: 100,
-                      },
+                      } */,
                       segmentCode: "MEX_CUN_AM_2023-07-20_1130",
                       status: null
                     }
@@ -714,10 +714,10 @@ export class ReviewSeatsComponent implements OnInit {
                         seatFacilities: null,
                         subjectToSeatSelectionFee: false
                       },
-                      seatCost: {
+                      seatCost: null /* {
                         currency: 'USD',
                         cost: 150,
-                      },
+                      } */,
                       segmentCode: "MEX_CUN_AM_2023-07-20_1130",
                       status: null
                     },
@@ -738,10 +738,10 @@ export class ReviewSeatsComponent implements OnInit {
                         seatFacilities: null,
                         subjectToSeatSelectionFee: false
                       },
-                      seatCost: {
+                      seatCost: null /* {
                         currency: 'USD',
                         cost: 150,
-                      },
+                      } */,
                       segmentCode: "MEX_CUN_AM_2023-07-20_1130",
                       status: null
                     }
@@ -1302,8 +1302,8 @@ export class ReviewSeatsComponent implements OnInit {
   seatCostPassenger = this.resp.carts._collection[0].travelerInfo._collection.reduce((acumulador, traveler) => {
     let seatsPassenger = 0;
 
-    traveler.segmentChoices._collection.forEach((seat) => {
-      seatsPassenger += seat.seatCost.cost;
+    traveler?.segmentChoices?._collection.forEach((seat) => {
+      seatsPassenger += !seat.seatCost ? 0 : seat.seatCost.cost;
     });
 
     return [...acumulador, seatsPassenger];
@@ -1323,7 +1323,12 @@ export class ReviewSeatsComponent implements OnInit {
   onBack() {
     this.router.navigate(['/information']);
   }
+
   onSelect(){
     this.router.navigate(['/seat-map']);
+  }
+
+  onReviewCart() {
+    this.router.navigate(['/payment/paymentSelect']);
   }
 }

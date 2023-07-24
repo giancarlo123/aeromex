@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-payment-select',
@@ -20,9 +21,12 @@ export class PaymentSelectComponent implements OnInit {
   ]
 
   currency = 'USD'
-  constructor() { }
+  constructor(private router: Router) { }
 
   ngOnInit(): void {
   }
 
+  onEditCart() {
+    this.router.navigate(['/payment/editCart']);
+  }
 }

@@ -21,11 +21,13 @@ export class AmFooterComponent implements OnInit {
   @Output() private addToCar: EventEmitter<any>;
   @Output() private back: EventEmitter<any>;
   @Output() private continue: EventEmitter<any>;
+  @Output() private reviewCart: EventEmitter<any>;
 
   constructor() {
     this.addToCar = new EventEmitter();
     this.back = new EventEmitter();
     this.continue = new EventEmitter();
+    this.reviewCart = new EventEmitter();
   }
 
   ngOnInit(): void {
@@ -41,6 +43,10 @@ export class AmFooterComponent implements OnInit {
 
   onAddToCar(): void {
     this.addToCar.emit();
+  }
+  
+  onReviewCart(): void {
+    this.reviewCart.emit();
   }
 
 }

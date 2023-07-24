@@ -2,14 +2,14 @@
     [showShortIcon]="true"
     [showStartOver]="true"
 ></app-navbar>
-<section class=" am-content text-am-white animate__animated animate__fadeInDown">
+<section class="am-content text-am-white animate__animated animate__fadeInDown">
     <!-- appAmInactive -->
     <div class="d-flex flex-column">
         <div class="fs-52px my-3">
-            Review your seats
+            {{ 'Review your seats' }}
         </div>
         <div class="fs-24px mb-5">
-            Press CONTINUE to save time. We will select your seat for you
+            {{ 'Press CONTINUE to save time. We will select your seat for you' }}
         </div>
     </div>
     <div class="am-table">
@@ -17,17 +17,21 @@
             <div class="am-table-row-header d-flex justify-content-between">
                 <div class="fs-15px am-height-table-column-header am-table-columns-description d-flex justify-content-start align-items-center pl-4"
                     style="color: rgba(255, 255, 255, 0.6); text-transform: uppercase;">
-                    Passengers
+                    {{ 'Passengers' }}
                 </div>
                 <div class="d-flex">
                     <div class="am-table-column am-border-radius-header mx-3" 
                         [ngClass]="{ 'am-table-column--onlyRoutes': resp.legs._collection.length >= 3 }" *ngFor="let leg of resp.legs._collection; let i = index">
-                        {{ leg.segments._collection[0].segment.departureAirport }} -> {{ leg.segments._collection[0].segment.arrivalAirport }}
+                        <div class="d-flex gap-2 align-items-center">
+                            <div>{{ leg.segments._collection[0].segment.departureAirport }}</div>
+                            <img alt="" src="../../../../assets/images/arrowLeg.svg" />
+                            <div>{{ leg.segments._collection[0].segment.arrivalAirport }}</div>
+                        </div>
                     </div>
                     <div class="fs-15px am-table-column-price d-flex justify-content-start align-items-center pl-4"
                         style="color: rgba(255, 255, 255, 0.6); text-transform: uppercase;"
                         *ngIf="resp.legs._collection.length < 3">
-                        Price
+                        {{ 'Price' }}
                     </div>
                 </div>
             </div>
@@ -37,19 +41,24 @@
                 <div class="am-table-columns-description d-flex justify-content-start align-items-center fs-24px">
                     <div class="d-flex flex-column">
                         <div>{{ passenger.displayName }}</div>
-                        <div class="fs-16px">Frecuent Flyer: 123456789012</div>
+                        <div class="fs-16px">
+                            {{ 'Frecuent Flyer' }}: 123456789012
+                        </div>
                     </div>
                 </div>
                 <div class="am-columns-seats d-flex">
                     <div class="am-table-column-seat mx-3 fs-22px"
                         [ngClass]="{ 'am-table-column-seat--onlyRoutes': resp.legs._collection.length >= 3 }" *ngFor="let seat of resp.legs._collection; let iLeg = index">
-                        <div *ngIf="!passenger.segmentChoices._collection?.[iLeg]">No seat</div>
+                        <div *ngIf="!passenger.segmentChoices._collection?.[iLeg]">{{ 'No seat' }}</div>
                         <div *ngIf="passenger.segmentChoices._collection?.[iLeg]">
                             <div class="d-flex flex-column">
                                 <div>
                                     <b>{{ passenger.segmentChoices._collection?.[iLeg].seat?.code }}</b> Window
                                 </div>
-                                <div class="fs-16px opacity-60">Regular seating</div>
+                                <div class="d-flex gap-1">
+                                    <img alt="" class="am-img-tagSmall" src="../../../../assets/images/tagGreen.svg" />
+                                    <div class="fs-16px opacity-60">{{ 'Regular seating' }}</div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -67,20 +76,24 @@
         </div>
         <div class="am-tfoot am-row-end">
             <div class="am-table-row am-row-footer">
-                <div class="fs-22px am-table-columns-description d-flex justify-content-start align-items-center fs-24px pl-4">
-                    Seat selection
+                <div class="am-table-columns-description fs-22px d-flex gap-1 justify-content-start align-items-center pl-4">
+                    <img alt="" src="../../../../assets/images/seatsPassengers.svg" />
+                    <div>{{ 'Seat selection' }}</div>
                 </div>
                 <div class="am-columns-buttons d-flex">
                     <div class="am-table-column-select mx-3 "
                         [ngClass]="{ 'am-table-column-select--onlyRoutes': resp.legs._collection.length >= 3 }" *ngFor="let item of resp.legs._collection">
                         <button class="am-select-button fs-16px" (click)="onSelect()">
-                            Select
+                            {{ 'Select' }}
                         </button>
                     </div>
                     <div class="fs-22px am-table-column-price d-flex justify-content-start align-items-center fs-24px pl-4"
                         *ngIf="resp.legs._collection.length < 3">
-                        <div>
-                            <b>${{ totalSeatsPassengers }}</b> USD
+                        <div *ngIf="totalSeatsPassengers === 0">Pagado</div>
+                        <div *ngIf="totalSeatsPassengers > 0">
+                            <div>
+                                <b>${{ totalSeatsPassengers }}</b> USD
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -88,10 +101,19 @@
         </div>
     </div>
 </section>
+<div class="row mt-3" style="position: relative;" *ngIf="totalSeatsPassengers > 0">
+    <div class="d-flex gap-1 justify-content-end" style="position: absolute; right: 60px; color: #FFF;">
+        <img alt="" class="am-img-tagMedium" src="../../../../assets/images/tagGreen.svg" />
+        <div class="fs-16px">
+            {{ 'It is required to pay for some seats. Please review' }}
+        </div>
+    </div>
+</div>
 <app-am-footer
     (back)="onBack()"
     [showBack]="true"
     [showContinue]="true"
     [showTotal]="totalSeatsPassengers > 0"
+    (reviewCart)="onReviewCart()"
     [totalFooter]="totalSeatsPassengers"
 ></app-am-footer>

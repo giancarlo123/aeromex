@@ -77,7 +77,6 @@
 
 .am-table-column-seat, .am-table-column-select {
   align-items: center;
-  background: rgba(0, 58, 118, 0.8);
   color: #fff;
   display: flex;
   justify-content: center;
@@ -86,6 +85,16 @@
   &--onlyRoutes {
     width: 256px;
   }
+}
+
+.am-img-tagSmall {
+  height: 17px;
+  width: 11px;
+}
+
+.am-img-tagMedium {
+  height: 20px;
+  width: 14px;
 }
 
 .am-table-column-select {
