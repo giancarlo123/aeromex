@@ -10,6 +10,7 @@ import { GlobalsService } from '@services/globals.service';
 import {Subscription} from "rxjs";
 import PNRValdation from '@utils/validations/pnr.validation';
 import { AmKeyboardService } from '@components/am-keyboard/am-keyboard.service';
+import {TimerEnum} from "@enums/timer.enum";
 
 @Component({
   selector: 'app-code-reservation',
@@ -18,6 +19,7 @@ import { AmKeyboardService } from '@components/am-keyboard/am-keyboard.service';
 })
 export class CodeReservationComponent implements OnInit, OnDestroy {
   loading = false;
+  inactiveTimer = TimerEnum
   // pnr = '';
   lookup: PNRLookupInt;
   isFocusInput = false;

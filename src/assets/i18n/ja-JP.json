@@ -143,6 +143,31 @@
     "11": "11. 個人情報の不適切な処理",
     "11.msg": "もしお客様の個人情報保護権が当社のいかなる行為または不作為により損なわれた、またはお客様は自分の個人情報が当社により不適切に使われていると判断し、個人情報の保護に関する連邦法の規定に違反していると思われる場合は、国立透明性研究にご苦情やクレームを申し出るか、また個人データ保護情報（INAI）にアクセスしてください。詳しくは公式ウェブサイドwww.inai.org.mxをご覧ください。"
   },
+
+  "bagTagPrintingConfirm": {
+    "checkingBags": "{{count}}スーツケースお預け"
+  },
+
+  "luggageRules": {
+    "baggagePolicy": "手荷物ポリシー",
+    "mexTo": "メキシコから",
+    "mexico" : "メキシコ",
+    "usa" : "米国/カナダ",
+    "europe" : "ヨーロッパ",
+    "asia" : "アジア",
+    "caribbeanCentralSouthAmerica" : "ザ・カリビアン, 中米 , 南米",
+    "coachCabin" : "エコノミキャビン",
+    "premierCabin" : "プレミアキャビン",
+    "pieces" : "荷物の数",
+    "weight" : "重さ",
+    "dimensions" : "大きさ",
+    "checkedBaggage" : "受託荷物",
+    "carryOnBaggage" : "手荷物",
+    "personalItems" : "個人用品",
+    "additionalItems" : "追加品",
+    "infants" : "お子様連れのご旅行"
+  },
+
   "menuPassengerSelection": {
     "title": "何をご希望されますか",
     "printBoardingPass": "Imprimir pases de abordar",

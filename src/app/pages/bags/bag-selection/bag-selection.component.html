@@ -1,0 +1,18 @@
+<app-navbar
+  [status]="75"
+  [showLanguagesButton]="false"
+  [showShortIcon]="true"
+  [showStartOver]="true"
+></app-navbar>
+<div class="d-flex flex-column text-am-white AMBagSelection_container">
+  <p class="fs-52px">{{ (isPremier ? 'bagsSelection.titlePremier': 'bagsSelection.title') | translate }}</p>
+  <ul>
+    <li class="fs-22px">{{ 'bagsSelection.subtitle' | translate }} </li>
+  </ul>
+  <am-bags-banner [fareFamily]="'AMPLUS'" [hasBags20Kg]="false" *ngIf="!isPremier"></am-bags-banner>
+</div>
+<app-am-footer
+  [showContinue]="true"
+  [showBack]="true"
+>
+</app-am-footer>

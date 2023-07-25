@@ -8,13 +8,19 @@ import { Router } from '@angular/router';
 })
 export class LuggageRulesComponent implements OnInit {
 
+  selectedButton = 1;
+
   constructor(private router: Router) { }
 
   ngOnInit(): void {
+    this.selectButton(this.selectedButton);
   }
 
   onClose() {
     this.router.navigate(['/review-bags']);
   }
 
+  selectButton(buttonIndex: number) {
+    this.selectedButton = buttonIndex;
+  }
 }

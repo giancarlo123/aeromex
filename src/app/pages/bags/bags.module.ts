@@ -8,6 +8,8 @@ import { SharedModule } from '@app/shared/shared.module';
 import { BagTagPrintingConfirmComponent } from './bag-tag-printing-confirm/bag-tag-printing-confirm.component';
 import { PrintBagTagComponent } from './print-bag-tag/print-bag-tag.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { BagSelectionComponent } from './bag-selection/bag-selection.component';
+import { BagsDropOffResultComponent } from './bags-drop-off-result/bags-drop-off-result.component';
 
 
 @NgModule({
@@ -15,7 +17,9 @@ import { TranslateModule } from '@ngx-translate/core';
     LuggageWeighingComponent,
     LuggageRulesComponent,
     BagTagPrintingConfirmComponent,
-    PrintBagTagComponent
+    PrintBagTagComponent,
+    BagSelectionComponent,
+    BagsDropOffResultComponent
   ],
   imports: [
     CommonModule,

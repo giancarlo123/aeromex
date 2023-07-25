@@ -17,6 +17,7 @@
     color: #007CC2;
     font-size: 18px;
     padding: 3px 26px;
+    text-transform: uppercase;
     width: auto;
 }
 
@@ -30,4 +31,41 @@
 .LuggageRules-text {
     height: 100%;
     width: 100%;
+}
+
+.LuggageRules-buttonGroup {
+    display: flex;
+    gap: 10px;
+}
+  
+.LuggageRules-button {
+    background-color: #fff;
+    border-radius: 20px;
+    border: 1px solid #002B5C;
+    color: #002B5C;
+    padding: 4px 30px;
+}
+  
+.LuggageRules-button.active {
+    background-color: #007CC2;
+    border: 1px solid #007CC2;
+    color: #fff;
+}
+
+.LuggageRules-table {
+    border-collapse: collapse;
+}
+
+.LuggageRules-table td {
+    padding: 10px;
+    border-bottom: 1px solid #d3d3d3;
+    border-right: 1px solid #d3d3d3;
+}
+
+.LuggageRules-table tr:last-child td {
+    border-bottom: none;
+}
+
+.LuggageRules-table td:last-child {
+    border-right: none;
 }

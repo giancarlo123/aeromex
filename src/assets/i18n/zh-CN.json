@@ -167,5 +167,29 @@
     "10.b": "通过互联网获取通知的步骤如下：(I) 前往我们的网站 www.aeromexico.com。如果本隐私通告存有任何更改或更新，您将收到通知；(ii) 点击隐私通告链接；(iii) 您会找到最新更新的当前版本。",
     "11": "11.个人数据的不当处理。",
     "11.msg": "如果您认为自己的个人数据权利受到任何行为的损害或我方有所遗漏，或者存在违反《联邦政府私人团体个人数据保有保护法》中任何条款、法规及其他法令的情况，您可以将自己的投诉或指控提交给国家个人数据透明、信息存取和保护机构。有关详细信息，我们建议您访问其官方网站 www.inai.org.mx 进行了解。"
+  },
+
+  "bagTagPrintingConfirm": {
+    "checkingBags": "正在办理托运第 {{count}} 件行李。"
+  },
+
+  "luggageRules": {
+    "baggagePolicy": "免费行李",
+    "mexTo": "从墨西哥至",
+    "mexico" : "墨西哥",
+    "usa" : "美国/加拿大",
+    "europe" : "欧洲",
+    "asia" : "亚洲",
+    "caribbeanCentralSouthAmerica" : "加勒比, 中美, 南美",
+    "coachCabin" : "经济舱",
+    "premierCabin" : "总统套舱",
+    "pieces" : "件数",
+    "weight" : "重量",
+    "dimensions" : "尺寸",
+    "checkedBaggage" : "件托运行李",
+    "carryOnBaggage" : "随身携带行李",
+    "personalItems" : "个人物品",
+    "additionalItems" : "追加物品",
+    "infants" : "携带幼儿的旅行"
   }
 }

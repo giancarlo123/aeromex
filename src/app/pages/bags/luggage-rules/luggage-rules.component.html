@@ -3,59 +3,72 @@
         <div class="row d-flex justify-content-end">
             <button class="LuggageRules-close mt-4" (click)="onClose()">
                 <span class="mx-2">
-                    CERRAR
+                  {{ "close" | translate }}
                 </span>
             </button>
         </div>
         <div class="LuggageRules-title row fs-52px">
-            Política de Equipaje
+            {{ "luggageRules.baggagePolicy" | translate }}
         </div>
-        <div class="row mt-4 fs-18px" style="color: grey;">
-            De México a
+        <div class="row mt-4 fs-18px text-am-medium-gray">
+          {{ "luggageRules.mexTo" | translate }}
         </div>
     </div>
     <div class="LuggageRules-content bg-light text-am-blue-dark">
-        <table class="table">
-            <thead>
-              <tr>
-                <th class="text-am-blue-dark p-4" scope="col">CABINA TURISTA</th>
-                <th class="text-am-blue-dark p-4 text-center" scope="col">Piezas</th>
-                <th class="text-am-blue-dark p-4 text-center" scope="col">Peso</th>
-                <th class="text-am-blue-dark p-4 text-center" scope="col">Dimensiones</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th class="text-am-blue-dark p-4" scope="row">Equipaje Documentado</th>
-                <td class="text-center">1 (Básica & Clásica: 0)** **</td>
-                <td class="text-center">Máx 25 kg</td>
-                <td class="text-center">Superficie lineal</td>
-              </tr>
-              <tr>
-                <th class="text-am-blue-dark p-4" scope="row">Equipaje de Mano</th>
-                <td class="text-center">2 (Básica no incluido)</td>
-                <td class="text-center">Máx 10 kg</td>
-                <td class="text-center">Superficie lineal</td>
-              </tr>
-              <tr>
-                <th class="text-am-blue-dark p-4" scope="row">Objetos Personales</th>
-                <td class="text-center">1</td>
-                <td class="text-center">Máx 3 kg (6.6 lb)</td>
-                <td class="text-center">n/a</td>
-              </tr>
-              <tr>
-                <th class="text-am-blue-dark p-4" scope="row">Objetos Adicionales</th>
-                <td class="text-center">1</td>
-                <td class="text-center">n/a</td>
-                <td class="text-center">n/a</td>
-              </tr>
-              <tr>
-                <th class="text-am-blue-dark p-4" scope="row">Viajando con Infante</th>
-                <td class="text-center">2 carriola o bambineto o moisés</td>
-                <td class="text-center">Máx 25 kg</td>
-                <td class="text-center">Superficie lineal</td>
-              </tr>
-            </tbody>
-        </table>
+        <div class="LuggageRules-buttonGroup">
+            <button class="LuggageRules-button" [class.active]="selectedButton === 1" (click)="selectButton(1)">
+              {{ "luggageRules.mexico" | translate }}
+            </button>
+            <button class="LuggageRules-button" [class.active]="selectedButton === 2" (click)="selectButton(2)">
+              {{ "luggageRules.usa" | translate }}
+            </button>
+            <button class="LuggageRules-button" [class.active]="selectedButton === 3" (click)="selectButton(3)">
+              {{ "luggageRules.europe" | translate }}
+            </button>
+            <button class="LuggageRules-button" [class.active]="selectedButton === 4" (click)="selectButton(4)">
+              {{ "luggageRules.asia" | translate }}
+            </button>
+            <button class="LuggageRules-button" [class.active]="selectedButton === 5" (click)="selectButton(5)">
+              {{ "luggageRules.caribbeanCentralSouthAmerica" | translate }}
+            </button>
+        </div>          
+        <table class="LuggageRules-table table mt-4">
+            <tr>
+              <td class="text-am-blue-dark p-4"><b>{{ "luggageRules.coachCabin" | translate }}</b></td>
+              <td class="text-am-blue-dark p-4 text-center">{{ "luggageRules.pieces" | translate }}</td>
+              <td class="text-am-blue-dark p-4 text-center">{{ "luggageRules.weight" | translate }}</td>
+              <td class="text-am-blue-dark p-4 text-center">{{ "luggageRules.dimensions" | translate }}</td>
+            </tr>
+            <tr>
+              <td class="text-am-blue-dark p-4">{{ "luggageRules.checkedBaggage" | translate }}</td>
+              <td class="text-am-medium-gray text-center" >1 (Básica & Clásica: 0)** **</td>
+              <td class="text-am-medium-gray text-center" >Máx 25 kg</td>
+              <td class="text-am-medium-gray text-center" >Superficie lineal</td>
+            </tr>
+            <tr>
+              <td class="text-am-blue-dark p-4">{{ "luggageRules.carryOnBaggage" | translate }}</td>
+              <td class="text-am-medium-gray text-center" >2 (Básica no incluido)</td>
+              <td class="text-am-medium-gray text-center" >Máx 10 kg</td>
+              <td class="text-am-medium-gray text-center" >Superficie lineal</td>
+            </tr>
+            <tr>
+              <td class="text-am-blue-dark p-4">{{ "luggageRules.personalItems" | translate }}</td>
+              <td class="text-am-medium-gray text-center" >1</td>
+              <td class="text-am-medium-gray text-center" >Máx 3 kg (6.6 lb)</td>
+              <td class="text-am-medium-gray text-center" >n/a</td>
+            </tr>
+            <tr>
+              <td class="text-am-blue-dark p-4">{{ "luggageRules.additionalItems" | translate }}</td>
+              <td class="text-am-medium-gray text-center" >1</td>
+              <td class="text-am-medium-gray text-center" >n/a</td>
+              <td class="text-am-medium-gray text-center" >n/a</td>
+            </tr>
+            <tr>
+              <td class="text-am-blue-dark p-4">{{ "luggageRules.infants" | translate }}</td>
+              <td class="text-am-medium-gray text-center" >2 carriola o bambineto o moisés</td>
+              <td class="text-am-medium-gray text-center" >Máx 25 kg</td>
+              <td class="text-am-medium-gray text-center" >Superficie lineal</td>
+            </tr>
+          </table>
     </div>
 </section>

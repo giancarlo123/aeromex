@@ -30,6 +30,8 @@ import { LoyaltyProgramsPipe } from '@pipes/loyalty-programs.pipe';
 import { AmShowVideoComponent } from './components/am-show-video/am-show-video.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AmScrollComponent } from '@components/am-scroll/am-scroll.component';
+import { AmCounterComponent } from './components/am-counter/am-counter.component';
+import { AmBagsBannerComponent } from '@components/am-bags-banner/am-bags-banner.component';
 
 
 
@@ -59,7 +61,9 @@ import { AmScrollComponent } from '@components/am-scroll/am-scroll.component';
     AmSelectPassengerComponent,
     LoyaltyProgramsPipe,
     AmShowVideoComponent,
-    AmScrollComponent
+    AmScrollComponent,
+    AmCounterComponent,
+    AmBagsBannerComponent
   ],
     exports: [
         NavbarComponent,
@@ -86,6 +90,8 @@ import { AmScrollComponent } from '@components/am-scroll/am-scroll.component';
         AmRowSeatComponent,
         AmColumnSeatComponent,
         AmSelectPassengerComponent,
+        AmCounterComponent,
+        AmBagsBannerComponent,
         WaitModalComponent,
         AmKeyboardDirective,
         AmInactiveDirective,

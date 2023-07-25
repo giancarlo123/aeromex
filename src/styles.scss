@@ -2,7 +2,7 @@
 
 /* Importing Bootstrap SCSS file. */
 @import 'bootstrap/scss/bootstrap';
-@import 'assets/theme/variables';
+@import 'variables';
 
 @font-face {
   font-family: 'Neue Haas Unica Pro';
@@ -95,6 +95,10 @@
   font-size: 85px;
 }
 
+.fs-100px {
+  font-size: 100px;
+}
+
 .fs-142px {
   font-size: 142px;
 }
@@ -127,6 +131,9 @@
 .bg-am-ultra-light-blue {
   background: $blue-xlight;
 }
+.bg-blue-cart {
+  background: #175A9B;
+}
 .bg-light {
   background-color: #fff;
 }
@@ -151,6 +158,10 @@
 .text-am-blue-dark {
   color: $blue-dark
 }
+.tex-am-blue-medium {
+  color: $blue-medium;
+}
+
 .text-am-blue-light {
   color: $blue-light;
 }
@@ -468,10 +479,14 @@ input:-ms-input-placeholder {
   padding-right: 80px;
   padding-left: 80px;
 }
+.px-70px {
+  padding-right: 70px;
+  padding-left: 70px;
+}
 .input-onfocus {
   box-shadow: 2px 5px 15px 2px rgba(0, 0, 0, 0.49);
-  outline: 1px solid $red;
   outline-offset: 1px;
+  outline: none;
 }
 
 .am-bg-progressbar {
@@ -486,6 +501,7 @@ body {
   padding: 0;
   width: 100vw;
   height: 100vh;
+  overflow: hidden;
 }
 
 ngb-progressbar {

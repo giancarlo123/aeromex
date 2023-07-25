@@ -43,6 +43,10 @@ const routes: Routes = [
     loadChildren: () => import('./pages/review-seats/review-seats.module').then(m => m.ReviewSeatsModule)
   },
   {
+    path: 'payment',
+    loadChildren: () => import('./pages/payment/payment.module').then(m => m.PaymentModule)
+  },
+  {
     path: 'seat-map',
     loadChildren: () => import('./pages/select-seat/select-seat.module').then(m => m.SelectSeatModule)
   },{
@@ -54,12 +58,8 @@ const routes: Routes = [
     loadChildren: () => import('./pages/bags/bags.module').then(m => m.BagsModule)
   },
   {
-    path: 'use-boarding-pass',
-    loadChildren: () => import('./pages/use-boarding-pass/use-boarding-pass.module').then(m => m.UseboardingpassModule)
-  },
-  {
-    path: 'search-by-passport',
-    loadChildren: () => import('./pages/search-by-passport/search-by-passport.module').then(m => m.SearchbypassportModule)
+    path: 'printingBoardinPasses',
+    loadChildren: () => import('./pages/printing-boarding-passes/printing-boarding-passes.module').then(m => m.PrintingBoardingPassesModule)
   },
   {
     path: '**',

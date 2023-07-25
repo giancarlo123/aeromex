@@ -5,7 +5,7 @@
 <div class="BagTagPrintingConfirm d-flex flex-column text-center">
     <div class="BagTagPrintingConfirm-title row">
         <span class="fs-72px">
-            Documentando 3 maletas
+            <div [innerHTML]="'bagTagPrintingConfirm.checkingBags' | translate:{ count: 3 }"></div>
         </span>
     </div>
     <div class="BagTagPrintingConfirm-imageBag row">

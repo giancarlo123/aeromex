@@ -165,11 +165,34 @@
     "11.msg": "Si usted considera que su derecho a la protección de los datos personales ha sido lesionado por alguna conducta u omisión de nuestra parte, o presume alguna violación a las disposiciones previstas en la Ley Federal de Protección de Datos Personales en Posesión de los Particulares, su Reglamento y demás ordenamientos aplicables, podrá interponer su inconformidad o denuncia ante el Instituto Nacional de Transparencia, Acceso a la Información y Protección de Datos Personales (INAI). Para mayor información, le sugerimos visitar su página oficial de Internet www.inai.org.mx."
   },
 
+  "bagTagPrintingConfirm": {
+    "checkingBags": "Documentando {{count}} Maleta(s)"
+  },
+
+  "luggageRules": {
+    "baggagePolicy": "Política de Equipaje",
+    "mexTo": "De México a",
+    "mexico" : "México",
+    "usa" : "E.U.A/Canadá",
+    "europe" : "Europa",
+    "asia" : "Asia",
+    "caribbeanCentralSouthAmerica" : "El Caribe, Centroamérica, Sudamérica",
+    "coachCabin" : "CABINA TURISTA",
+    "premierCabin" : "CABINA PREMIER",
+    "pieces" : "Piezas",
+    "weight" : "Peso",
+    "dimensions" : "Dimensiones",
+    "checkedBaggage" : "Equipaje Documentado",
+    "carryOnBaggage" : "Equipaje de Mano",
+    "personalItems" : "Objetos Personales",
+    "additionalItems" : "Objetos Adicionales",
+    "infants" : "Viajando con Infante"
+  },
+
   "luggageWeighing": {
     "overweight": "Tu equipaje documentado está <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> sobre el límite",
     "extraCost": "Es necesario cubrir el costo de un equipaje documentado: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>"
   },
-  
   "home": {
     "getBordeginPass": "Obtenga su pase de abordar"
   },
@@ -180,5 +203,26 @@
     "bagSelect": "Documenta o pesa equipaje",
     "flyTitle": "Vuelo",
     "boarding": "Abordaje"
+  },
+  "bagsSelection": {
+    "title": "Revisa tu equipaje documentado",
+    "titlePremier": "Agrega tu equipaje extra",
+    "subtitle": "Maletas cuyas dimensiones no rebasen los 158 cm lineales ",
+    "banner": {
+      "classic": {
+        "normal": "Adquiere aquí tu <b>equipaje de 25 kg</b>. Recuerda que el equipaje de mano no podrá ser documentado.",
+        "with20kg": "Adquiere aquí <b>tu equipaje de 25 kg</b>. Recuerda que el equipaje de mano no podrá ser documentado.<br>Las maletas de 20 kg solo se pueden adquirir en nuestros canales digitales"
+      },
+      "amplus": {
+        "normal": "Aquí podrás documentar tu <b>piezas de equipaje de 25 kg</b> para cada pasajero sin costo.<br>Si lo deseas puedes añadir más equipaje de 25 kg.",
+        "with20kg": "Aquí podrás documentar <b>tu piezas de equipaje de 25 kg</b> para cada pasajero sin costo.<br>Puedes añadir más equipaje de 25 kg. Maletas de 20 kg solo se pueden adquirir en web o en app."
+      },
+      "premier": {
+        "normal": "Aquí podrás documentar tus <b>2 piezas de equipaje de 32 kg</b> para cada pasajero sin costo. <br>Si lo deseas al continuar podrás añadir más equipaje de 25 kg."
+      }
+    },
+    "paymentSelect": {
+
+    }
   }
 }

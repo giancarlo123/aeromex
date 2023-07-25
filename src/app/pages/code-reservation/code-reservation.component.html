@@ -2,7 +2,7 @@
 <app-navbar [showLanguagesButton]="true" [showStartOver]="true" [showShortIcon]="isFocusInput"></app-navbar>
 <!-- div pricipal de la sección -->
 <!-- <form class="w-100 mx-auto d-flex justify-content-center "> -->
-<div class="d-flex flex-column justify-content-center text-am-white" *ngIf="!loading" appAmInactive>
+<div class="d-flex flex-column justify-content-center text-am-white" *ngIf="!loading" [appAmInactive]="inactiveTimer.MD">
   <p class="text-center fs-62px margin-title" *ngIf="!isFocusInput">
     {{ 'findReservation' | translate}}
   </p>
@@ -30,9 +30,9 @@
             <i class="fas fa-search fa-2x"></i>
           </button>
         </div>
-        <button 
-          class="am-button-clear am-pnr-position animate__animated animate__fadeIn" 
-          [hidden]="showClear()" 
+        <button
+          class="am-button-clear am-pnr-position animate__animated animate__fadeIn"
+          [hidden]="showClear()"
           (click)="onPNRClear()">
           <i class="fa fa-times" aria-hidden="true">
           </i>
