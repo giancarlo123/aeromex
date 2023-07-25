@@ -5,39 +5,53 @@
   [showStartOver]="true"
 ></app-navbar>
 <div class="am-content text-am-white">
-
-
   <div class="row">
     <div class="col-md-12">
-      <p class="fs-52px">{{ (isPremier ? 'bagsSelection.titlePremier': 'bagsSelection.title') | translate }}</p>
+      <p class="fs-52px">
+        {{
+          (isPremier ? "bagsSelection.titlePremier" : "bagsSelection.title")
+            | translate
+        }}
+      </p>
     </div>
   </div>
 
   <div class="row justify-content-between">
     <div class="col-md-8">
       <ul>
-        <li class="fs-22px">{{ 'bagsSelection.subtitle' | translate }} </li>
+        <li class="fs-22px">{{ "bagsSelection.subtitle" | translate }}</li>
       </ul>
     </div>
     <div class="col-md-auto">
-      <button class="btn btn-outline-primary">VER POLÍTICA DE EQUIPAJE</button>
+      <app-button
+        width="340px"
+        text="touchScreen"
+        height="63px"
+        theme="transparent"
+        text="VER POLÍTICA DE EQUIPAJE"
+      ></app-button>
     </div>
   </div>
 
-  <div class="row">
+  <div class="row mb-4">
     <div class="col-md-12">
-      <am-bags-banner class="mb-4" [fareFamily]="'AMPLUS'" [hasBags20Kg]="false" *ngIf="!isPremier"></am-bags-banner>
+      <am-bags-banner
+        class="mb-4"
+        [fareFamily]="'AMPLUS'"
+        [hasBags20Kg]="false"
+        *ngIf="!isPremier"
+      ></am-bags-banner>
     </div>
   </div>
 
   <div class="row">
     <div class="col-md-12 mt-4">
-      <am-bags-table></am-bags-table>
+      <am-bags-table
+      [hasBags32Kg] = "true"
+      [hasBags25Kg] = "true"
+      [hasBags20Kg] = "true">
+      </am-bags-table>
     </div>
   </div>
 </div>
-<app-am-footer
-  [showContinue]="true"
-  [showBack]="true"
->
-</app-am-footer>
+<app-am-footer [showContinue]="true" [showBack]="true"> </app-am-footer>

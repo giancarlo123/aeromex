@@ -33,6 +33,7 @@ import { AmScrollComponent } from '@components/am-scroll/am-scroll.component';
 import { AmCounterComponent } from './components/am-counter/am-counter.component';
 import { AmBagsBannerComponent } from '@components/am-bags-banner/am-bags-banner.component';
 import { AmBagsTableComponent } from './components/am-bags-table/am-bags-table.component';
+import { AmBagsPassengerComponent } from './components/am-bags-passenger/am-bags-passenger.component';
 
 
 
@@ -65,6 +66,7 @@ import { AmBagsTableComponent } from './components/am-bags-table/am-bags-table.c
     AmScrollComponent,
     AmCounterComponent,
     AmBagsBannerComponent,
+    AmBagsPassengerComponent,
     AmBagsTableComponent
   ],
     exports: [
@@ -103,7 +105,8 @@ import { AmBagsTableComponent } from './components/am-bags-table/am-bags-table.c
         AmShowVideoComponent,
         AmBagsTableComponent,
         NgbModule,
-        AmScrollComponent
+        AmScrollComponent,
+        AmBagsPassengerComponent,
     ],
   imports: [
     TranslateModule,

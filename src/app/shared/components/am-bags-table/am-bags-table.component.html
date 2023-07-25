@@ -1,27 +1,48 @@
 <div class="bag-table">
   <div class="table-content">
+    <!-- table header -->
     <div class="table-header">
-      <div class="th">PASAJEROS</div>
-      <div class="th">maleta de 20kg</div>
-      <div class="th">maleta de 25kg</div>
-      <div class="th">precio</div>
+      <div class="th">{{'bagsSelection.table.headers.passenger' | translate}}</div>
+      <div *ngIf="hasBagPayment" class="th">{{'bagsSelection.table.headers.bagsPayment' | translate}}</div>
+      <div *ngIf="hasBags32Kg" class="th">{{'bagsSelection.table.headers.bags32Kg' | translate}}</div>
+      <div *ngIf="hasBags20Kg" class="th">{{'bagsSelection.table.headers.bags20Kg' | translate}}</div>
+      <div *ngIf="hasBags25Kg" class="th">{{'bagsSelection.table.headers.bags25Kg' | translate}}</div>
+      <div class="th">{{'bagsSelection.table.headers.price' | translate}}</div>
     </div>
+    <!-- table body -->
     <div class="table-body">
       <div *ngFor="let item of [1, 2, 3]" class="tr">
         <div class="td">
-          <p class="mb-0">Angelica Romero</p>
-          <p class="mb-1">Aeroméxico Rewards: 123456789011</p>
+          <am-bags-passenger></am-bags-passenger>
         </div>
-        <div class="td">col - {{ item }}</div>
-        <div class="td">col - {{ item }}</div>
-        <div class="td">col - {{ item }}</div>
+        <div *ngIf="hasBagPayment" class="td"></div>
+        <div *ngIf="hasBags32Kg" class="td"><am-counter></am-counter></div>
+        <div *ngIf="hasBags20Kg" class="td"><am-counter></am-counter></div>
+        <div *ngIf="hasBags25Kg" class="td"><am-counter></am-counter></div>
+        <div class="td">$0.00</div>
       </div>
     </div>
   </div>
+  <!-- table footer -->
   <div class="table-footer">
-    <div class="tf">Total de maletas</div>
-    <div *ngFor="let item of [1, 2, 3]" class="tf">
-      col - {{ item }}
+    <div class="tf">
+      <div class="container-info-footer">
+        <img src="./assets//images/bags/icon-bag-footer.svg" alt="footer-bags">
+        <span>{{'bagsSelection.table.footer.passenger' | translate}}</span>
+      </div>
     </div>
+    <div *ngIf="hasBags32Kg" class="tf">
+      <span>0</span>
+      {{'bagsSelection.table.headers.bagsPayment' | translate}}
+    </div>
+    <div *ngIf="hasBags20Kg" class="tf">
+      <span>0</span>
+      {{'bagsSelection.table.headers.bagsPayment' | translate}}
+    </div>
+    <div *ngIf="hasBags25Kg" class="tf">
+      <span>0</span>
+      {{'bagsSelection.table.headers.bagsPayment' | translate}}
+    </div>
+    <div class="tf">$0.00</div>
   </div>
 </div>

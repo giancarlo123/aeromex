@@ -221,6 +221,24 @@
         "normal": "Aquí podrás documentar tus <b>2 piezas de equipaje de 32 kg</b> para cada pasajero sin costo. <br>Si lo deseas al continuar podrás añadir más equipaje de 25 kg."
       }
     },
+    "table":{
+      "headers": {
+        "passenger": "Pasajero",
+        "bags20Kg": "Maleta de 20kg",
+        "bags25Kg": "Maleta de 25kg",
+        "bags32Kg": "Maleta de 32kg",
+        "bagsPayment": "Maletas pagadas",
+        "price": "Precio"
+      },
+      "footer": {
+        "passenger": "Total de maletas",
+        "bags20Kg": "de 20KG",
+        "bags25Kg": "de 25kg",
+        "bags32Kg": "de 32kg",
+        "bagsPayment": "Pagados",
+        "price": "Precio"
+      }
+    },
     "paymentSelect": {
 
     }
