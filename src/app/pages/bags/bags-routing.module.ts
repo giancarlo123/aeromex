@@ -6,6 +6,7 @@ import { LuggageRulesComponent } from './luggage-rules/luggage-rules.component';
 import { PrintBagTagComponent } from './print-bag-tag/print-bag-tag.component';
 import {BagSelectionComponent} from "pages/bags/bag-selection/bag-selection.component";
 import {BagsDropOffResultComponent} from "pages/bags/bags-drop-off-result/bags-drop-off-result.component";
+import { PremierComponent } from './premier/premier.component';
 
 const routes: Routes = [
   {
@@ -13,7 +14,7 @@ const routes: Routes = [
     component: BagSelectionComponent
   },
   {
-    path: 'pintBagTagConfirm',
+    path: 'printBagTagConfirm',
     component: BagTagPrintingConfirmComponent
   },
   {
@@ -31,6 +32,11 @@ const routes: Routes = [
   {
     path: 'bagsDropOffResult',
     component: BagsDropOffResultComponent
+  }
+  ,
+  {
+    path: 'premier',
+    component: PremierComponent
   }
 ];
 

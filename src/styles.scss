@@ -109,11 +109,24 @@
 .fw-light {
   font-weight: 300;
 }
+.fw-light-x {
+  font-weight: 350;
+}
 .fw-regular {
   font-weight: 400;
 }
 .fw-medium {
   font-weight: 500;
+}
+
+.lh-24px {
+  line-height: 24px;
+}
+.lh-28px {
+  line-height: 28px;
+}
+.lh-45px {
+  line-height: 45px;
 }
 
 .bg-am-darkblue {
@@ -133,6 +146,10 @@
 }
 .bg-blue-cart {
   background: #175A9B;
+}
+
+.bg-purple-premier {
+  background: $premier-purple;
 }
 .bg-light {
   background-color: #fff;
@@ -179,6 +196,10 @@
 }
 .text-purple {
   color: $purple;
+}
+
+.text-purple-premier {
+  color: $premier-purple;
 }
 .border-am-left {
   border-left-color: $white;
@@ -508,5 +529,11 @@ ngb-progressbar {
   .bg-info {
     background-color: #fff !important;
   }
+}
+
+.am-content{
+  width: 100%;
+  height: calc(100% - 46px);
+  padding: 28px 80px;
 }
 

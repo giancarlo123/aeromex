@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { FLOW_FOOTER } from '@enums/index';
 
 @Component({
   selector: 'app-payment-select',
@@ -19,6 +20,8 @@ export class PaymentSelectComponent implements OnInit {
       subtotal: 96
     }
   ]
+
+  flowFooter = FLOW_FOOTER;
 
   currency = 'USD'
   constructor(private router: Router) { }
