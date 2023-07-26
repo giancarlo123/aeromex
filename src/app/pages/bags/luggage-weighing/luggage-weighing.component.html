@@ -3,7 +3,7 @@
     [showStartOver]="true"
 ></app-navbar>
 <div class="LuggageWeighing d-flex flex-column text-center">
-    <div class="LuggageWeighing-header row">
+    <div class="LuggageWeighing-header row w-100">
         <span class="LuggageWeighing-title fs-72px">
             Equipaje documentado de <b>Alejandro</b>
         </span>
@@ -11,7 +11,7 @@
             Superficie lineal máxima de cada pieza de equipaje: 158 cm/62 in
         </span>
     </div>
-    <div class="LuggageWeighing-contentWeight row">
+    <div class="LuggageWeighing-contentWeight row w-100">
         <div class="LuggageWeighing-weightBag">
             <div class="LuggageWeighing-weightCircle" [ngClass]="{ 'LuggageWeighing-weightCircle--active': weight > 20 }">
                 <div class="fs-142px">{{ weight }}</div>
@@ -20,7 +20,7 @@
             <img alt="redBag" class="LuggageWeighing-redBag" src="../../../../assets/images/redBag.svg" />
         </div>
     </div>
-    <div class="LuggageWeighing-descriptionBag row">
+    <div class="LuggageWeighing-descriptionBag row w-100">
         <span class="LuggageWeighing-textDescription" *ngIf="weight <= 20">
             <span class="fs-28px">
                 Peso máximo de

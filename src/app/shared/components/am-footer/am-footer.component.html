@@ -1,10 +1,18 @@
 <div class="am-footer am-theme-ligth animate__animated animate__fadeInUp" [ngClass]="theme"
-    [ngClass]="{ 'AmFooter-adapterLuggage': weightBag, 'justify-content-end': flow === 'printTag' && !showBack, 'AmFooter-adapterCart': showTotal, 'AmFooter-onlyBack': showTotal && !showContinue }">
-    <button (click)="onBack()" *ngIf="showBack" class="am-button am-button-ligth" [ngClass]="{
-        'am-button-ligth': theme === 'am-theme-ligth', 
-        'am-button-dark': theme === 'am-theme-blue',
-        'AmFooter-changeSize': weightBag || showTotal
+    [ngClass]="{
+        'AmFooter-adapterLuggage': weightBag,
+        'justify-content-end': flow === flowType.PRINT_TAG && !showBack,
+        'AmFooter-adapterCart': showTotal,
+        'AmFooter-onlyBack': showTotal && !showContinue,
+        'AmFooter-threeButton': showBack && showContinue && showOptionalButton
     }">
+    <button class="am-button am-button-ligth" (click)="onBack()" *ngIf="showBack"
+        [ngClass]="{
+            'am-button-ligth': theme === 'am-theme-ligth',
+            'am-button-dark': theme === 'am-theme-blue',
+            'AmFooter-changeSizeWeight': weightBag,
+            'AmFooter-changeSizeTotal': showTotal
+        }">
         {{ textOnBack }}
     </button>
     <div class="AmFooter-stepBags" *ngIf="weightBag">
@@ -12,27 +20,40 @@
             MALETA 1 DE 3
         </span>
     </div>
-    <button (click)="onContinue()" *ngIf="showContinue" class="am-button am-button-red" [disabled]="isDisbaleContinue"
-        [ngClass]="{ 'AmFooter-changeSize': weightBag || showTotal, 'AmFooter-positionRight': flow === 'printTag' && !showBack }">
+    <button class="am-button am-button-ligth" (click)="onOptional()" *ngIf="showOptionalButton"
+        [ngClass]="{
+            'am-button-ligth': theme === 'am-theme-ligth',
+            'am-button-dark': theme === 'am-theme-blue',
+            'AmFooter-changeSizeWeight': weightBag,
+            'AmFooter-changeSizeTotal': showTotal
+        }">
+        {{ textOptionalButton }}
+    </button>
+    <button class="am-button am-button-red" (click)="onContinue()" [disabled]="isDisbaleContinue" *ngIf="showContinue"
+        [ngClass]="{
+            'AmFooter-changeSizeWeight': weightBag,
+            'AmFooter-changeSizeTotal': showTotal,
+            'AmFooter-positionRight': flow === flowType.PRINT_TAG && !showBack
+        }">
         {{ textContinue }}
     </button>
-    <button (click)="onAddToCar()" *ngIf="showAddToCar" class="am-button am-button-red">
+    <button class="am-button am-button-red" (click)="onAddToCar()" *ngIf="showAddToCar">
         ADD TO CAR
     </button>
     <div class="am-price" *ngIf="showTotal">
         <span class="AmFooter-textTotal">
-            <div class="AmFooter-alignBottom fs-20px" style="font-weight: 500; line-height: 24px;">
+            <div class="AmFooter-alignBottom fs-20px fw-medium lh-24px">
                 <b>{{ 'Total' }}</b>
             </div>
-            <div class="fs-42px" style="font-weight: 500; line-height: 45px;">
+            <div class="fs-42px fw-medium lh-45px">
                 <b>${{ totalFooter }}</b>
             </div>
-            <div class="AmFooter-alignBottom fs-24px" style="font-weight: 350; line-height: 28px;">
+            <div class="AmFooter-alignBottom fs-24px fw-light-x lh-28px">
                 {{ 'USD' }}
             </div>
         </span>
         <div class="fs-18px">
-            <span class="AmFooter-reviewCart" (click)="onReviewCart()">
+            <span class="AmFooter-reviewCart" (click)="onReviewCart()" *ngIf="flow !== flowType.PAYMENT">
                 <b>{{ 'Review cart' }}</b>
                 <img alt="" src="../../../../assets/images/arrowRight.svg" />
             </span>
