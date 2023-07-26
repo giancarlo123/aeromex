@@ -1,47 +1,57 @@
 <div class="main-box" *ngIf="id">
-    <div class="header bg-purple" [ngClass]="{'bg-purple': amClass === 'premier', 'bg-am-light-blue': amClass === 'amplus', 'bg-success': amClass === 'preferred', 'bg-teal': amClass === 'exitrow', 'bg-white text-am-blue-dark': amClass === 'default'}">
-        <div class="px-2 header-class">
-            <img src="" alt="">imagen</div>
-        <div class="px-2 header-title">
-            <p class="fs-22px">Premier</p>
-            <p class="fs-18px opacity-60">
-                <span *ngIf="amClass==='premier'">Not aviable</span>
-                <span *ngIf="amClass==='amplus'">$60 USD</span>
-                <span *ngIf="amClass==='preferred'">$32 USD</span>
-                <span *ngIf="amClass==='exitrow'">$38 USD</span>
-            </p>
-        </div>
-        <div class="px-2 header-images">
-            images
-        </div>
-        <div class="px-2 header-picker border-am-left">
-            <a class="button-picker" data-toggle="collapse" [href]="reference" role="button" aria-expanded="false" [attr.aria-controls]="id">
-                <i class="fas fa-caret-down fa-2x ml-2"></i>
-            </a>
-        </div>
+  <div class="header bg-purple"
+    [ngClass]="{'bg-purple': amClass === 'premier', 'bg-am-light-blue': amClass === 'amplus', 'bg-success': amClass === 'preferred', 'bg-teal': amClass === 'exitrow', 'bg-white text-am-blue-dark': amClass === 'default'}">
+    <div class="px-2 header-class">
+      <div class="am-title"><img class="am-image-subtitle" [src]="image" [srcset]="image"></div>
     </div>
-    <div class="p-4 class-properties collapse" [id]="id" [attr.aria-labelledby]="id" data-parent="#rateBox">
-        <div class="am-content-options">
-            <div></div>
-            <div>
-                <ul class="text-am-dark-gray " *ngIf="amClass==='premier'">
-                    <li>elemento 1</li>
-                    <li>elemento 2</li>
-                    <li>elemento 3</li>
-                </ul>
-                <ul class="text-am-dark-gray " *ngIf="amClass==='amplus'">
-                    <li>Priority when bording an alighting</li>
-                    <li>Greater space and confort</li>
-                    <li>Seat located in front of the tourist cabin</li>
-                </ul>
-                <ul class="text-am-dark-gray " *ngIf="amClass==='preferred'">
-                    <li>Priority location</li>
-                    <li>Priority landing</li>
-                </ul>
-                <ul class="text-am-dark-gray " *ngIf="amClass==='exitrow'">
-                    <li>More space between seats</li>
-                </ul>
-            </div>
-        </div>        
+    <div class="px-2 header-title">
+      <p class="fs-22px">{{title}}</p>
+      <p class="fs-18px opacity-60">
+        <span>{{content}}</span>
+      </p>
     </div>
+    <div class="header-images">
+
+      <div class="d-flex flex-row ">
+        <div class="d-flex flex-row ml-5 am-text-formart am-subtitle">
+          <div class="d-flex flex-column text-am-white" *ngFor="let row of images">
+            <div class="am-title"><img class="am-image-header" [src]="row.url" [srcset]="row.url"> </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-2 header-picker border-am-left">
+      <!-- <a class="button-picker" data-toggle="collapse" [href]="reference" role="button" aria-expanded="false" [attr.aria-controls]="id"> -->
+      <a class="button-picker" data-bs-toggle="collapse" role="button" [href]="reference" aria-expanded="false"
+        [attr.aria-controls]="id">
+        <i class="fas fa-caret-down fa-2x ml-2"></i>
+      </a>
+    </div>
+  </div>
+  <div class="p-4 class-properties collapse" [id]="id" [attr.aria-labelledby]="id" data-parent="#rateBox">
+    <div class="am-content-options">
+      <div></div>
+      <div>
+        <ul class="text-am-dark-gray " *ngIf="amClass==='premier'">
+          <li>Zona con fila central vacía</li>
+          <li>Servicio personalizado</li>
+          <li>Menú exclusivo por reconocidos chefs</li>
+          <li>Prioridad durante todo tu viaje</li>
+        </ul>
+        <ul class="text-am-dark-gray " *ngIf="amClass==='amplus'">
+          <li>Priority when bording an alighting</li>
+          <li>Greater space and confort</li>
+          <li>Seat located in front of the tourist cabin</li>
+        </ul>
+        <ul class="text-am-dark-gray " *ngIf="amClass==='preferred'">
+          <li>Priority location</li>
+          <li>Priority landing</li>
+        </ul>
+        <ul class="text-am-dark-gray " *ngIf="amClass==='exitrow'">
+          <li>More space between seats</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </div>

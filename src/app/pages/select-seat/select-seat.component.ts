@@ -4,6 +4,7 @@ import { AirplaneStyle, ErrorInt, SeatAirplanes, SeatmapCollectionInt } from '@i
 import { GlobalsService } from '@services/globals.service';
 import { MessagesService } from '@services/messages.service';
 import { SeatsService } from '@services/seats.service';
+import { BookedTravelerInt } from '@interfaces/';
 
 @Component({
   selector: 'app-select-seat',
@@ -11,6 +12,7 @@ import { SeatsService } from '@services/seats.service';
   styleUrls: ['./select-seat.component.scss']
 })
 export class SelectSeatComponent implements OnInit {
+  passengers: Array<BookedTravelerInt> = [];
   airplaneMap: null| SeatmapCollectionInt = null;
   seatMap: null | SeatAirplanes;
   mapDiv: null | HTMLElement ;
@@ -18,14 +20,15 @@ export class SelectSeatComponent implements OnInit {
     private router: Router,
     private seatsServ: SeatsService,
     private global: GlobalsService,
-    private messages: MessagesService
+    private messages: MessagesService,
     ) {
-
       const cartId = this.global.getPNRLookup()._collection[0].carts._collection[0]._meta.cartId;
       this.setSiteMap(cartId);
+      this.passengers = global.getPassengers();
     }
 
   ngOnInit(): void {
+    console.log(this.passengers)
   }
   onExit() {
     this.router.navigate(['/review-seats'])

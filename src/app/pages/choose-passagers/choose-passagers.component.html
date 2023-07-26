@@ -5,9 +5,7 @@
     <p class="fs-52px">Toque los pasajeros para seleccionarlos</p>
   </div>
   <div class="fs-24px  am-checkAll-wrapper">
-    <!-- <div class="row"> -->
     <p class="fs-30px">Tarifa</p>
-    <!-- </div> -->
     <div class="d-flex flex-row ">
       <div class="d-flex flex-row ml-5 image-size">
         <div class="am-title"><img class="am-image-title" src="../../../assets/images/BasicaNomal.svg"
@@ -25,31 +23,9 @@
         </div>
       </div>
     </div>
-    <!-- <div class="am-information-title">
-      <div class="am-title"><img class="am-image-title" src="../../../assets/images/BasicaNomal.svg"
-          srcset="../../../assets/images/BasicaNomal.svg"><span class="am-text-title">Basica</span> </div>
-      <div class="am-title"><img class="am-image-title" src="../../../assets/images/BasicaNomal.svg"
-          srcset="../../../assets/images/BasicaNomal.svg"><span class="am-text-title">Basica</span> </div>
-    </div> -->
-    <!-- </div> -->
   </div>
-
-  <!-- <div class="fs-24px  am-checkAll-wrapper">
-        <input type="checkbox" id="selectAll"  #selectAll class="am-checkAll" (click)="onSelectedAll()">
-        <label for="selectAll">
-            <span class="am-label-selectAll">Select all passengers for check-in</span>
-        </label>
-    </div> -->
   <div class="am-passengers">
     <form class="scroll row">
-      <!-- <div [formGroup]="formPassengers"  *ngFor="let passaenger of passengers" class="fs-32px p-2 col-5 m-3"> -->
-      <!--<div formArrayName="passengers" *ngFor="let passaenger of passengersArray.controls; let i = index" class="fs-32px p-2 col-5 m-3">
-                    <label class="am-checkbox-wrapper" (click)="validateCheck(i)">
-                        <input type="checkbox" class="mx-3" class="am-checkbox" [formControlName]="i" name="passengers" />
-                        <span class="am-checkbox-icon"></span>
-                        <p class="am-label">{{ passengers[i].displayName }}</p>
-                    </label>
-                </div> -->
       <div *ngFor="let passaenger of passengers; let i = index" class=" am-message-info-init">
         <div *ngIf="passaenger.checkinStatus" class="am-passanger-checkin " >
           <label class="checkin-child">
