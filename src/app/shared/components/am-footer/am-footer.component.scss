@@ -4,9 +4,10 @@
   align-items: center;
   bottom: 0;
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
   height: 125px;
   left: 0;
+  padding: 0 80px;
   position: absolute;
   width: 100%;
   z-index: 10;
@@ -95,15 +96,25 @@
 .AmFooter-adapterCart {
   display: flex;
   justify-content: space-between;
-  padding: 0 0 0 20px;
+  padding: 0 0 0 80px;
+}
+
+.AmFooter-threeButton {
+  display: flex;
+  gap: 16px;
+  padding: 0 80px;
 }
 
 .AmFooter-onlyBack {
   padding: 0 0 0 80px;
 }
 
-.AmFooter-changeSize {
-  width: 416px;
+.AmFooter-changeSizeWeight {
+  max-width: 416px;
+}
+
+.AmFooter-changeSizeTotal {
+  max-width: 364px;
 }
 
 .AmFooter-positionRight {

@@ -27,20 +27,31 @@
           {{ item.currency }}
         </div>
       </div>
-      <div class="EditCart-close">
-        X
-      </div>
+      <button class="EditCart-close" (click)="handleDelete(item)">
+        <img src="../../../../assets/images/closeSlim.svg" alt="close">
+      </button>
     </div>
   </div>
 </div>
-<div class="EditCart-buttonBack row">
-  <button class="EditCart-button fs-22px">
+<div class="EditCart-buttonBack row w-100">
+  <button class="EditCart-button fs-22px" (click)="onBack()">
     {{ 'REGRESAR' }}
   </button>
 </div>
-<app-am-footer
+<!-- <app-am-footer
   (back)="onBack()"
+  [flow]="flowFooter.PAYMENT"
   [showBack]="true"
   [showContinue]="false"
   [showTotal]="true">
+</app-am-footer> -->
+<app-am-footer
+  (back)="onBack()"
+  [showBack]="true"
+  [showContinue]="true"
+  [showOptionalButton]="true"
+  textOnBack="DOCUMENTAR EQUIPAJE"
+  textContinue="FINALIZAR"
+  textOptionalButton="CAMBIAR ASIENTOS"
+>
 </app-am-footer>
