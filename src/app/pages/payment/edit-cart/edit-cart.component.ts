@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { FLOW_FOOTER } from '@enums/index';
 
 @Component({
   selector: 'app-edit-cart',
@@ -23,6 +24,8 @@ export class EditCartComponent implements OnInit {
     }
   ];
 
+  flowFooter = FLOW_FOOTER;
+
   constructor(private router: Router) { }
 
   ngOnInit(): void {
@@ -30,5 +33,9 @@ export class EditCartComponent implements OnInit {
 
   onBack() {
     this.router.navigate(['/payment/paymentSelect']);
+  }
+
+  handleDelete(item) {
+    console.log('Delete item: ', item);
   }
 }
