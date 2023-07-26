@@ -31,6 +31,10 @@ import { AmShowVideoComponent } from './components/am-show-video/am-show-video.c
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AmCounterComponent } from './components/am-counter/am-counter.component';
 import { AmBagsBannerComponent } from '@components/am-bags-banner/am-bags-banner.component';
+import { AmBagsTableComponent } from './components/am-bags-table/am-bags-table.component';
+import { AmBagsPassengerComponent } from './components/am-bags-passenger/am-bags-passenger.component';
+import { AlertPremierDisclaimerComponent } from './modals/alert-premier-disclaimer/alert-premier-disclaimer.component';
+import { ConfirmPremierDislaimerComponent } from './modals/confirm-premier-dislaimer/confirm-premier-dislaimer.component';
 
 
 
@@ -61,7 +65,11 @@ import { AmBagsBannerComponent } from '@components/am-bags-banner/am-bags-banner
     LoyaltyProgramsPipe,
     AmShowVideoComponent,
     AmCounterComponent,
-    AmBagsBannerComponent
+    AmBagsBannerComponent,
+    AmBagsPassengerComponent,
+    AmBagsTableComponent,
+    AlertPremierDisclaimerComponent,
+    ConfirmPremierDislaimerComponent
   ],
     exports: [
         NavbarComponent,
@@ -97,6 +105,8 @@ import { AmBagsBannerComponent } from '@components/am-bags-banner/am-bags-banner
         FormsModule,
         ReactiveFormsModule,
         AmShowVideoComponent,
+        AmBagsTableComponent,
+        AmBagsPassengerComponent,
         NgbModule
     ],
   imports: [

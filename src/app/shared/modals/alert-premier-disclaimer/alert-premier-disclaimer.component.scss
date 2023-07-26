@@ -1,0 +1,39 @@
+@import "variables";
+.AMAlertPremierDisclaimer_container {
+  border-radius: 6px;
+  padding: 31px 64px 60px 64px;
+  width: 926px;
+  .AMAlertPremierDisclaimer_image {
+    background: $white;
+    border-radius: 50%;
+    height: 166px;
+    width: 166px;
+    img:last-child {
+      height: 45px;
+      width: 45px;
+      position: absolute;
+      bottom: 0;
+      right: 4px;
+    }
+
+  }
+  .AMAlertPremierDisclaimer_text {
+    margin: 40px 0;
+  }
+  .AMAlertPremierDisclaimer_button {
+    border-radius: 8px;
+    box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.05), 0px -5px 10px 0px rgba(0, 0, 0, 0.05);
+    color: $premier-purple;
+    font-size: 24px;
+    padding: 32px 20px;
+  }
+}
+
+.AMAlertPremierDisclaimer_close{
+  background: transparent;
+  border: none;
+  outline: none;
+  position: absolute;
+  right: -80px;
+  top: 30px;
+}
