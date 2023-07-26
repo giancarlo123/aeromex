@@ -238,9 +238,25 @@
         "bagsPayment": "Pagados",
         "price": "Precio"
       }
-    },
-    "paymentSelect": {
-
     }
+
+  },
+  "modalPremierDisclaimer": {
+    "title": "A continuación podrás agregar tu equipaje incluido de 32 kg",
+    "button": "ENTENDIDO",
+    "prePaid": {
+      "subTitle": "Podrás agregar tu equipaje prepagado en el siguiente paso."
+    },
+    "withoutPrepaid": {
+      "subTitle": "Si lo deseas, podrás agregar equipaje extra de 25 kg en el siguiente paso."
+    }
+  },
+  "modalConfirmPremierDisclaimer": {
+    "title": "¿Deseas agregar más equipaje de 25 kg?",
+    "subTitle": "Tu tarifa Premier incluye 2 pieza de equipaje de 32kg para cada pasajero. \nA partir de la tercera pieza, únicamente se podrán adquirir maletas de 25kg.",
+    "no": "NO GRACIAS, CONTINUAR",
+    "yes": "SI, COMPRAR MÁS EQUIPAJE",
+    "total": "Total de maletas a documentar",
+    "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> DE 32KG</span>"
   }
 }
