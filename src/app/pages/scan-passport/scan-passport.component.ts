@@ -32,13 +32,6 @@ export class ScanpassportComponent implements OnInit {
 
   openModal(): void {
 
-    /*const modalRef = this.modalService.open( UpgradePremierModalComponent,
-        {
-          centered: true,
-          size: 'xl',
-          backdrop : 'static',
-          keyboard : false
-        });*/
     this.router.navigate(['/information']);
 
   }

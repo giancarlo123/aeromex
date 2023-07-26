@@ -2,93 +2,40 @@
 <!-- appAmInactive -->
 <section class="am-section py-5 px-70px">
   <div class="my-4">
-    <p class="fs-52px">Toque los pasajeros para seleccionarlos</p>
+    <p class="fs-52px">Información de Homero</p>
   </div>
-  <div class="fs-24px  am-checkAll-wrapper">
+  <div class="am-checkAll-wrapper">
     <!-- <div class="row"> -->
-    <p class="fs-30px">Tarifa</p>
-    <!-- </div> -->
-    <div class="d-flex flex-row ">
-      <div class="d-flex flex-row ml-5 image-size">
-        <div class="am-title"><img class="am-image-title" src="../../../assets/images/BasicaNomal.svg"
-            srcset="../../../assets/images/BasicaNomal.svg"><span class="am-text-title">Basica</span> </div>
-      </div>
+    <p class="fs-28px">Por favor revisa y completa la información de tu pasaporte.</p>
+  </div>
+  <div class="am-checkAll-wrapper">
+    <!-- <div class="row"> -->
+    <p class="fs-28pxn">Ingresa los datos de tu pasaporte más rápido, fácil y seguro, sólo escaneándolo.</p>
 
-      <div class="d-flex flex-row ml-5 text-formart am-subtitle">
-        <div class="d-flex flex-column text-am-white">
-          <div class="am-title"><img class="am-image-subtitle" src="../../../assets/images/Group_1569.svg"
-              srcset="../../../assets/images/Group_1569.svg"><span class="am-text-subtitle">Artículo personal y equipaje
-              de mano de</span> </div>
-          <div class="am-title"><img class="am-image-subtitle" src="../../../assets/images/Seat_Selection.svg"
-              srcset="../../../assets/images/Seat_Selection.svg"><span class="am-text-subtitle">Selección de siento
-              regular con costo</span> </div>
+    <div class="btn-center">
+      <button class="btn am-btn-scan am-btn-layout" type="button" id="button-modal" (click)="openModal()">
+        <div>
+           <img alt="" class="circle-im size-im-cir" src="../../../../assets/images/scan-passport.gif" />
         </div>
-      </div>
+        <div class="am-btn-img-div">
+          <img alt="" class="sta-im" src="../../../../assets/images/passportScanHand.svg" />
+        <p class="fs-32px">Escanear pasaporte</p>
+        </div>
+      </button>
     </div>
-    <!-- <div class="am-information-title">
-      <div class="am-title"><img class="am-image-title" src="../../../assets/images/BasicaNomal.svg"
-          srcset="../../../assets/images/BasicaNomal.svg"><span class="am-text-title">Basica</span> </div>
-      <div class="am-title"><img class="am-image-title" src="../../../assets/images/BasicaNomal.svg"
-          srcset="../../../assets/images/BasicaNomal.svg"><span class="am-text-title">Basica</span> </div>
-    </div> -->
-    <!-- </div> -->
+
+    <div class="btn-center">
+      <button class="btn am-checkAll-wrapper am-btn-scan am-btn2-layout" type="button" id="button-page" (click)="openModal()">
+        <p class="fs-32px">Ingresar datos manualmente</p>
+      </button>
+    </div>
   </div>
 
-  <!-- <div class="fs-24px  am-checkAll-wrapper">
-        <input type="checkbox" id="selectAll"  #selectAll class="am-checkAll" (click)="onSelectedAll()">
-        <label for="selectAll">
-            <span class="am-label-selectAll">Select all passengers for check-in</span>
-        </label>
-    </div> -->
-  <div class="am-passengers">
-    <form class="scroll row">
-      <!-- <div [formGroup]="formPassengers"  *ngFor="let passaenger of passengers" class="fs-32px p-2 col-5 m-3"> -->
-      <!--<div formArrayName="passengers" *ngFor="let passaenger of passengersArray.controls; let i = index" class="fs-32px p-2 col-5 m-3">
-                    <label class="am-checkbox-wrapper" (click)="validateCheck(i)">
-                        <input type="checkbox" class="mx-3" class="am-checkbox" [formControlName]="i" name="passengers" />
-                        <span class="am-checkbox-icon"></span>
-                        <p class="am-label">{{ passengers[i].displayName }}</p>
-                    </label>
-                </div> -->
-      <div *ngFor="let passaenger of passengers; let i = index" class=" am-message-info-init">
-        <div *ngIf="passaenger.checkinStatus" class="am-passanger-checkin " >
-          <label class="checkin-child">
-            Check-in Completo
-          </label>
-        </div>
-        <label class="am-checkbox-wrapper">
-          <input type="checkbox" class="mx-3" class="am-checkbox" [(ngModel)]="passaenger.isSelectedToCheckin"
-            name="passengers" (click)="validateCheck()" />
-          <span class="am-checkbox-icon"></span>
-          <div class="am-label">
-            <div class="fs-32px">
-              <div class="am-information-club">Club Premier 98522222</div>
-              <p [ngClass]="{'m-0': passaenger.frequentFlyerNumber && passaenger.frequentFlyerProgram}">
-                {{ passaenger.displayName }} <span class="am-child" *ngIf="passaenger.infant"> +1 <img
-                    src="../../../assets/images/child.svg" alt="Child" srcset="../../../assets/images/child.svg"></span>
-              </p>
-              <div class="am-information">
-                <div class="animate__animated_1 animate__zoomIn animate__faster"> <img class="am-image"
-                    src="../../../assets/images/Checked_Bag_none.svg"
-                    srcset="../../../assets/images/Checked_Bag_none.svg"> <span class="am-text">Sin equipaje
-                    documentado</span></div>
-                <div class="animate__animated animate__zoomIn animate__faster"><img class="am-image"
-                    src="../../../assets/images/Seat_No_Seat.svg" srcset="../../../assets/images/Seat_No_Seat.svg"><span
-                    class="am-text">Asiento regular incluido</span> </div>
-              </div>
-            </div>
-            <div *ngIf="passaenger.frequentFlyerNumber && passaenger.frequentFlyerProgram">
-              <p class="fs-18px text-am-light-gray">{{ passaenger.frequentFlyerProgram | loyaltyPrograms }}: {{
-                passaenger.frequentFlyerNumber }}</p>
-
-            </div>
-          </div>
-          <!-- <label for="i"></label> -->
-        </label>
-      </div>
-
-    </form>
-  </div>
 </section>
-<app-am-bar-frecuent (add)="onAdd()"></app-am-bar-frecuent>
-<app-am-footer [showBack]="true" [showContinue]="true" (continue)="openModal()" (back)="onBack()"></app-am-footer>
+<app-am-footer
+    (back)="onBack()"
+    [showBack]="true"
+    [showContinue]="true"
+    textContinue="SIGUENTE"
+    textOnBack="REGRESAR"
+></app-am-footer>
