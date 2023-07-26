@@ -30,26 +30,38 @@
   </div>
   <div class="p-4 class-properties collapse" [id]="id" [attr.aria-labelledby]="id" data-parent="#rateBox">
     <div class="am-content-options">
-      <div></div>
       <div>
-        <ul class="text-am-dark-gray " *ngIf="amClass==='premier'">
-          <li>Zona con fila central vacía</li>
-          <li>Servicio personalizado</li>
-          <li>Menú exclusivo por reconocidos chefs</li>
-          <li>Prioridad durante todo tu viaje</li>
-        </ul>
-        <ul class="text-am-dark-gray " *ngIf="amClass==='amplus'">
-          <li>Priority when bording an alighting</li>
-          <li>Greater space and confort</li>
-          <li>Seat located in front of the tourist cabin</li>
-        </ul>
-        <ul class="text-am-dark-gray " *ngIf="amClass==='preferred'">
-          <li>Priority location</li>
-          <li>Priority landing</li>
-        </ul>
-        <ul class="text-am-dark-gray " *ngIf="amClass==='exitrow'">
-          <li>More space between seats</li>
-        </ul>
+        <div class="text-am-dark-gray " *ngIf="amClass==='premier'">
+          <div class="fs-24px  am-checkAll-wrapper">
+            <div class="d-flex flex-row ">
+              <div class="d-flex flex-row ml-5 image-size">
+                <div class="am-title"><img class="am-image-premier-header" src="../../../assets/images/premier/787-8_Premier.png" srcset="../../../assets/images/premier/787-8_Premier.png"> </div>
+              </div>
+              <div class="d-flex ">
+                <div class="d-flex flex-column am-text-premier">
+                  <div class="am-title"><img class="am-image-premier" src="../../../assets/images/premier/am_flat_bed.svg" srcset="../../../assets/images/premier/am_flat_bed.svg"> <span>Asiento cama reclinable a 180º</span></div>
+                  <div class="am-title"><img class="am-image-premier" src="../../../assets/images/premier/am-extra_benefits.svg" srcset="../../../assets/images/premier/am-extra_benefits.svg"> <span>Servicio personalizado</span> </div>
+                  <div class="am-title"><img class="am-image-premier" src="../../../assets/images/premier/am-extra_benefits_1.svg" srcset="../../../assets/images/premier/am-extra_benefits_1.svg"> <span>Menú exclusivo por reconocidos chefs</span> </div>
+                  <div class="am-title"><img class="am-image-premier" src="../../../assets/images/premier/am-extra_benefits_2.svg" srcset="../../../assets/images/premier/am-extra_benefits_2.svg"> <span>Prioridad durante todo tu viaje</span> </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="text-am-dark-gray " *ngIf="amClass==='amplus'">
+          <p><i class="fas fa-check fa-2x ml-2 am-icon-plus"></i>Priority when bording an alighting</p>
+          <p><i class="fas fa-check fa-2x ml-2 am-icon-plus"></i>Greater space and confort</p>
+          <p><i class="fas fa-check fa-2x ml-2 am-icon-plus"></i>Seat located in front of the tourist cabin</p>
+
+        </div>
+        <div class="text-am-dark-gray " *ngIf="amClass==='preferred'">
+          <p><i class="fas fa-check fa-2x ml-2 am-icon"></i>Priority location</p>
+          <p><i class="fas fa-check fa-2x ml-2 am-icon"></i>Priority landing</p>
+        </div>
+        <div class="text-am-dark-gray " *ngIf="amClass==='exitrow'">
+          <p><i class="fas fa-check fa-2x ml-2 am-icon"></i>More space between seats</p>
+        </div>
       </div>
     </div>
   </div>
