@@ -134,6 +134,10 @@
 .bg-blue-cart {
   background: #175A9B;
 }
+
+.bg-purple-premier {
+  background: $premier-purple;
+}
 .bg-light {
   background-color: #fff;
 }
@@ -179,6 +183,10 @@
 }
 .text-purple {
   color: $purple;
+}
+
+.text-purple-premier {
+  color: $premier-purple;
 }
 .border-am-left {
   border-left-color: $white;

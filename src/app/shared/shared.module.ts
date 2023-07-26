@@ -33,6 +33,8 @@ import { AmCounterComponent } from './components/am-counter/am-counter.component
 import { AmBagsBannerComponent } from '@components/am-bags-banner/am-bags-banner.component';
 import { AmBagsTableComponent } from './components/am-bags-table/am-bags-table.component';
 import { AmBagsPassengerComponent } from './components/am-bags-passenger/am-bags-passenger.component';
+import { AlertPremierDisclaimerComponent } from './modals/alert-premier-disclaimer/alert-premier-disclaimer.component';
+import { ConfirmPremierDislaimerComponent } from './modals/confirm-premier-dislaimer/confirm-premier-dislaimer.component';
 
 
 
@@ -65,7 +67,9 @@ import { AmBagsPassengerComponent } from './components/am-bags-passenger/am-bags
     AmCounterComponent,
     AmBagsBannerComponent,
     AmBagsPassengerComponent,
-    AmBagsTableComponent
+    AmBagsTableComponent,
+    AlertPremierDisclaimerComponent,
+    ConfirmPremierDislaimerComponent
   ],
     exports: [
         NavbarComponent,
