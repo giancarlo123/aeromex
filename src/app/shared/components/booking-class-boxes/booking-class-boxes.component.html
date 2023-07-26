@@ -4,14 +4,13 @@
     <div class="px-2 header-class">
       <div class="am-title"><img class="am-image-subtitle" [src]="image" [srcset]="image"></div>
     </div>
-    <div class="px-2 header-title">
-      <p class="fs-22px">{{title}}</p>
-      <p class="fs-18px opacity-60">
+    <div class="px-2 header-title" [ngClass]="{'header-title-one': content === '', 'header-title': content != ''}">
+      <p class="fs-22px" *ngIf="title!=''">{{title}}</p>
+      <p class="fs-18px opacity-60" *ngIf="content!=''">
         <span>{{content}}</span>
       </p>
     </div>
-    <div class="header-images">
-
+    <div class="header-images" *ngIf="check==true">
       <div class="d-flex flex-row ">
         <div class="d-flex flex-row ml-5 am-text-formart am-subtitle">
           <div class="d-flex flex-column text-am-white" *ngFor="let row of images">

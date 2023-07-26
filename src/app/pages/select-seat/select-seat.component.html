@@ -1,32 +1,42 @@
-<nav class="fs-20px">
-  <div class="dropdown">
-    <!-- <a class="btn btn-light dropdown-toggle" role="button" id="tripsSelect" data-toggle="dropdown" aria-haspopup="true"
-      aria-expanded="false"> -->
-      <button class="btn btn-light dropdown-toggle" type="button" id="tripsSelect" data-bs-toggle="dropdown"
-        aria-expanded="false">
-      <div class="d-flex">
-        <div class="nav-counter"> 1 of 3 </div>
-        <div class="nav-trip"> MEX -> CUN</div>
-      </div>
-      </button>
+<nav class="fs-20px am-nav-header">
 
-    <div class="dropdown-menu" aria-labelledby="tripsSelect">
-      <div class="d-flex">
-        <div class="nav-counter"> 1 of 3 </div>
-        <div class="nav-trip"> BOG -> MEX</div>
+  <div class="main">
+    <div class="header bg-white">
+      <div class="px-2 header-class">
+        <div class="d-flex">
+          <div class="nav-counter"> 1 of 3 </div>
+          <div class="nav-trip"> MEX -> CUN</div>
+          <div class="px-2 header-picker border-am-left">
+            <a class="button-picker" data-bs-toggle="collapse" role="button" href="#id" aria-expanded="false"
+              attr.aria-controls="id">
+              <i class="fas fa-caret-down fa-2x ml-2 am-icon"></i>
+            </a>
+          </div>
+        </div>
       </div>
+    </div>
 
-      <div class="d-flex">
-        <div class="nav-counter"> 2 of 3 </div>
-        <div class="nav-trip"> CUN -> MEX</div>
-      </div>
+    <div class="p-4 class-properties collapse am-collade" id="id" attr.aria-labelledby="id" data-parent="#rateBox">
+      <div class="am-content-options">
+        <div class="d-flex">
+          <div class="nav-counter"> 1 of 3 </div>
+          <div class="nav-trip"> BOG -> MEX</div>
+        </div>
 
-      <div class="d-flex">
-        <div class="nav-counter"> 3 of 3 </div>
-        <div class="nav-trip"> MEX -> MTY</div>
+        <div class="d-flex">
+          <div class="nav-counter"> 2 of 3 </div>
+          <div class="nav-trip"> CUN -> MEX</div>
+        </div>
+
+        <div class="d-flex">
+          <div class="nav-counter"> 3 of 3 </div>
+          <div class="nav-trip"> MEX -> MTY</div>
+        </div>
+
       </div>
     </div>
   </div>
+
   <div class="nav-notice"> Touch a seat to select it </div>
   <div class="nav-subtotal">
     <span class="my-1 text-am-blue-light fs-16px ">Sub Total</span>
@@ -73,38 +83,108 @@
     </div>
   </div>
 </section>
-<footer class="fs-26px">
+
+<footer class="fs-26px am-footer">
   <div class="footer-passengers">
-    Passangers 1 of {{passengers.length}}
+    Passanger 1 of {{passengers.length}}
 
   </div>
-  <div class="row">
-  <ul class="dropdown-menu">
-    <li><span class="dropdown-item-text">Texto del elemento Dropdown</span></li>
-    <li><a class="dropdown-item" href="#">Acción</a></li>
-    <li><a class="dropdown-item" href="#">Otra acción</a></li>
-    <li><a class="dropdown-item" href="#">Algo más aqui</a></li>
-  </ul>
-</div>
-  <div class="footer-current-passengers">
-    <div class="dropdown">
-      <button class="btn btn-light dropdown-toggle" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown"
-        aria-expanded="false">
-        Botón Dropdown
-      </button>
-      <ul class="dropdown-menu dropdown-menu" aria-labelledby="dropdownMenuButton2" *ngFor="let row of passengers">
-        <li><a class="dropdown-item active">{{row.firstName}} {{row.lastName}}</a></li>
-      </ul>
+
+  <div class="main footer-current-passengers">
+    <div class="header bg-white">
+      <div class="px-2 header-class">
+        <div class="d-flex">
+          <div class="am-passengers"> Marjorie Simpson 14F - Window </div>
+
+          <div class="px-2 header-picker border-am-right am-passengers-up">
+            <a class="button-picker" data-bs-toggle="collapse" role="button" href="#passengersList"
+              aria-expanded="false" attr.aria-controls="passengersList">
+              <i class="fas fa-caret-up fa-2x ml-2 am-icon"></i>
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
-    <!-- <ul class="dropdown-menu">
-        <li><span class="dropdown-item-text">Texto del elemento Dropdown</span></li>
-        <li><a class="dropdown-item" href="#">Acción</a></li>
-        <li><a class="dropdown-item" href="#">Otra acción</a></li>
-        <li><a class="dropdown-item" href="#">Algo más aqui</a></li>
-      </ul> -->
+
+    <div class="p-4 class-properties collapse am-collade" id="passengersList"
+      attr.aria-labelledby="paspassengersListsengers" data-parent="#rateBox">
+
+      <table class="am-table am-table">
+        <thead class="am-thead">
+          <tr class="am-table-row">
+            <th class="fs-14px" style="background-color: unset">PASSANGERS</th>
+            <th class="am-table-column fs-14px">SEAT</th>
+            <th class="am-table-column fs-14px">TYPE</th>
+            <th class="am-table-column fs-14px">PRICE</th>
+          </tr>
+        </thead>
+        <tbody class="am-table-body am-scroll">
+          <tr class="am-table-row">
+            <td class="am-table-column fs-18px"><span>HOMER SIMPSON</span></td>
+            <td class="am-table-column fs-18px opacity-50">5F Window</td>
+            <td class="am-table-column fs-18px opacity-50">AM Plus</td>
+            <td class="am-table-column fs-18px opacity-50">
+              <div class="d-flex">
+                <div class="fs-18px"> <b>$60</b> USD </div>
+                <div class="am-icon-circle">
+                  <i class="fas fa-check-circle  fa-2x ml-2 "></i>
+                </div>
+              </div>
+            </td>
+
+          </tr>
+          <tr class="am-table-row">
+            <td class="am-table-column fs-18px"><span>MARJORIE SIMPSON</span></td>
+            <td class="am-table-column fs-18px opacity-50">14F Window</td>
+            <td class="am-table-column fs-18px opacity-50">Preferred</td>
+            <td class="am-table-column fs-18px opacity-50">
+              <div class="d-flex">
+                <div class="fs-18px"> <b>$38</b> USD </div>
+                <div class="am-icon-circle">
+                  <i class="fas fa-check-circle  fa-2x ml-2 "></i>
+                </div>
+              </div>
+            </td>
+
+          </tr>
+          <tr class="am-table-row" cols>
+            <td class="am-table-column fs-18px"><span>MARJORIE SIMPSON</span></td>
+            <td class="am-table-column fs-18px opacity-50" colspan="2">14F Window</td>
+
+
+          </tr>
+        </tbody>
+      </table>
+
+
+      <!-- <div class="am-content-options">
+              <div class="row">
+                <div class="d-flex">
+                  <div class="am-passengers-list"> Marjorie Simpson 14F - Window</div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="d-flex">
+                  <div class="am-passengers-list"> Bartholomew Simpson 14F - Window</div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="d-flex">
+                  <div class="am-passengers-list"> Bartholomew Simpson - Window</div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="d-flex">
+                  <div class="am-passengers-list"> Milhouse Van Houten - Window</div>
+                </div>
+              </div>
+
+            </div> -->
+    </div>
   </div>
-  <div class="footer-button">
+
+  <div class="footer-button ">
     <!-- <button>NEXT PASSANGER</button> -->
-    <app-button text="NEXT PASSANGER" [width]="'250px'" height="85px"></app-button>
+    <app-button text="NEXT PASSANGER" [width]="'325px'" height="85px"></app-button>
   </div>
 </footer>

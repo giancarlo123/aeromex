@@ -1,4 +1,5 @@
 @import '../../../assets/theme/variables.scss';
+
 nav {
   align-items: center;
   background: #fff;
@@ -8,21 +9,25 @@ nav {
   justify-content: flex-start;
   width: 100%;
 }
+
 .nav-counter {
   text-align: center;
   border-right: 1px solid $grey-xlight;
   width: 95px;
 }
+
 .nav-trip {
   text-align: center;
   //padding: 0 5px
   width: 300px;
 }
+
 .nav-notice {
   color: $grey-dark;
   text-align: center;
   width: 420px;
 }
+
 .nav-subtotal {
   display: flex;
   flex-direction: column;
@@ -30,6 +35,7 @@ nav {
   //padding: 0 5px
   width: 220px;
 }
+
 .nav-exit button {
   background: #fff;
   border: solid 0.5px $grey-border;
@@ -39,12 +45,14 @@ nav {
   padding: 10px;
   width: 210px;
 }
+
 section {
   background: #fff;
   height: calc(100% - 188px);
   overflow-y: scroll;
   width: 100%;
 }
+
 footer {
   align-items: center;
   background: #fff;
@@ -54,39 +62,114 @@ footer {
   justify-content: flex-start;
   width: 100%;
 }
+
 .footer-passengers {
   padding-left: 20px;
-  width: 290px;
+  width: 210px;
+  font-size: 24px;
+  color: #0B2343;
+  // font-family: Neue Haas Unica Pro;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 400;
+  // line-height: 31.975px;
+  line-height: 3.2625rem;
+  /* 133.229% */
 }
+
 .footer-current-passengers {
   padding-left: 10px;
   width: 700px;
 }
+
 .footer-button {
   padding-left: 10px;
   width: 200px;
 }
+
 .am-map {
   height: 100%;
   overflow-y: scroll;
   overflow-x: hidden;
   width: 100%;
 }
+
 .am-class-boxes {
   position: absolute;
   top: 170px;
   right: 120px;
 }
+
 .am-plane {
   position: relative;
   right: 660px;
 }
+
 .am-seats {
   position: relative;
   top: 412px;
   left: 115px;
   z-index: 10;
 }
+
 .am-name-airplane {
   padding-left: 12px;
 }
+
+.btn:hover {
+  background-color: #fff;
+  border-color: #fff;
+}
+
+.am-nav-header {
+  border-right: 1px solid #E5E5E5;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.am-footer {
+  border-right: 1px solid #E5E5E5;
+  border-top: 1px solid #E5E5E5;
+}
+
+.am-icon {
+  width: 20px;
+  height: 20px;
+  color: red;
+}
+
+.am-passengers-list {
+  // width: 481px;
+  color: #001D42;
+  // font-feature-settings: 'clig' off, 'liga' off;
+  // font-family: Neue Haas Unica Pro;
+  font-size: 28px;
+  font-style: normal;
+  font-weight: 500;
+  // line-height: 28px; /* 100% */
+}
+
+.am-passengers {
+  width: 481px;
+  color: #001D42;
+  // font-feature-settings: 'clig' off, 'liga' off;
+  // font-family: Neue Haas Unica Pro;
+  font-size: 28px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 28px; /* 100% */
+  margin-left: 10px;
+}
+
+.am-passengers-up {
+  width: 191px;
+  text-align: right;
+}
+.am-icon-circle{
+  height: 20px;
+  color: #00AA30;
+}
+.am-collade{
+  // display: inline-flex;
+
+}
+
