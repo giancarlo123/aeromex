@@ -1,8 +1,8 @@
 <nav class="fs-20px am-nav-header">
 
-  <div class="main">
+  <div class="am-main">
     <div class="header bg-white">
-      <div class="px-2 header-class">
+      <div class="px-2 am-header-class">
         <div class="d-flex">
           <div class="nav-counter"> 1 of 3 </div>
           <div class="nav-trip"> MEX -> CUN</div>
@@ -37,12 +37,17 @@
     </div>
   </div>
 
-  <div class="nav-notice"> Touch a seat to select it </div>
-  <div class="nav-subtotal">
+  <div class="nav-notice am-main">
+    <div class="am-header-class">Touch a seat to select it </div>
+
+  </div>
+  <div class="nav-subtotal am-main">
+    <!-- <div class="am-header-class"> -->
     <span class="my-1 text-am-blue-light fs-16px ">Sub Total</span>
     <span>
       <b>$160</b> <span class="fs-16px"> USD</span>
     </span>
+    <!-- </div> -->
   </div>
   <div class="nav-exit">
     <button (click)="onExit()">
@@ -50,6 +55,8 @@
     </button>
   </div>
 </nav>
+
+
 <section>
   <div id="airplane" #airplane>
     <div class="am-map">
@@ -85,14 +92,14 @@
 </section>
 
 <footer class="fs-26px am-footer">
-  <div class="footer-passengers">
+  <div class="footer-passengers am-footer-he  am-header-class">
     Passanger 1 of {{passengers.length}}
 
   </div>
 
-  <div class="main footer-current-passengers">
+  <div class="main footer-current-passengers am-footer-he ">
     <div class="header bg-white">
-      <div class="px-2 header-class">
+      <div class="px-2 header-class  am-header-class">
         <div class="d-flex">
           <div class="am-passengers"> Marjorie Simpson 14F - Window </div>
 
