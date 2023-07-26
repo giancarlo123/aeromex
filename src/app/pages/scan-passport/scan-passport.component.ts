@@ -31,10 +31,16 @@ export class ScanpassportComponent implements OnInit {
   ngOnInit(): void {}
 
   openModal(): void {
-
-    this.router.navigate(['/information']);
-
+    const modalRef = this.modalService.open( ScanpassportComponent,
+        {
+          centered: true,
+          size: 'xl',
+          backdrop : 'static',
+          keyboard : false
+        });
+    // modalRef.componentInstance.msg_validauser = '';
   }
+
 
   onSelectedAll() {
 
