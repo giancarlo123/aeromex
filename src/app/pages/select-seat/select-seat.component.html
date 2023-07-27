@@ -1,34 +1,34 @@
 <nav class="fs-20px am-nav-header">
 
   <div class="am-main">
-    <div class="header bg-white">
+    <div class="header bg-white am-main-size">
       <div class="px-2 am-header-class">
         <div class="d-flex">
           <div class="nav-counter"> 1 of 3 </div>
           <div class="nav-trip"> MEX -> CUN</div>
           <div class="px-2 header-picker border-am-left">
-            <a class="button-picker" data-bs-toggle="collapse" role="button" href="#id" aria-expanded="false"
+            <a class="button-picker"  (click)="validateShowDiv('nav')" data-bs-toggle="collapse" role="button" href="#id" aria-expanded="false "
               attr.aria-controls="id">
-              <i class="fas fa-caret-down fa-2x ml-2 am-icon"></i>
+              <i class="fas fa-caret-down fa-2x ml-2 am-icon" [ngClass]="{'fa-caret-up': navTab === true, 'fa-caret-down': navTab == false}"></i>
             </a>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="p-4 class-properties collapse am-collade" id="id" attr.aria-labelledby="id" data-parent="#rateBox">
+    <div class="p-4 class-properties collapse am-collade am-background-color" id="id" attr.aria-labelledby="id" data-parent="#rateBox">
       <div class="am-content-options">
-        <div class="d-flex">
+        <div class="d-flex am-nav-div">
           <div class="nav-counter"> 1 of 3 </div>
           <div class="nav-trip"> BOG -> MEX</div>
         </div>
 
-        <div class="d-flex">
+        <div class="d-flex am-nav-div">
           <div class="nav-counter"> 2 of 3 </div>
           <div class="nav-trip"> CUN -> MEX</div>
         </div>
 
-        <div class="d-flex">
+        <div class="d-flex am-nav-div">
           <div class="nav-counter"> 3 of 3 </div>
           <div class="nav-trip"> MEX -> MTY</div>
         </div>
@@ -43,9 +43,9 @@
   </div>
   <div class="nav-subtotal am-main">
     <!-- <div class="am-header-class"> -->
-    <span class="my-1 text-am-blue-light fs-16px ">Sub Total</span>
-    <span>
-      <b>$160</b> <span class="fs-16px"> USD</span>
+    <span class="my-1 text-am-blue-light fs-16px am-border">Sub Total</span>
+    <span class="am-border">
+      <b class="">$160</b> <span class="fs-16px"> USD</span>
     </span>
     <!-- </div> -->
   </div>
@@ -57,7 +57,7 @@
 </nav>
 
 
-<section>
+<section class="am-seat-view">
   <div id="airplane" #airplane>
     <div class="am-map">
       <div class="am-seats d-flex flex-column" *ngIf="seatMap && seatMap.seatBlocks">
@@ -90,39 +90,39 @@
     </div>
   </div>
 </section>
-
+<div id="Bloquear" *ngIf="showDiv==true"></div>
 <footer class="fs-26px am-footer">
-  <div class="footer-passengers am-footer-he  am-header-class">
+  <div class="footer-passengers am-footer-he  am-footer-class">
     Passanger 1 of {{passengers.length}}
 
   </div>
 
   <div class="main footer-current-passengers am-footer-he ">
-    <div class="header bg-white">
-      <div class="px-2 header-class  am-header-class">
+    <div class="header bg-white am-footer-list">
+      <div class="px-2 header-class  am-footer-class-name">
         <div class="d-flex">
-          <div class="am-passengers"> Marjorie Simpson 14F - Window </div>
+          <div class="am-passengers"> Marjorie Simpson</div>
 
-          <div class="px-2 header-picker border-am-right am-passengers-up">
-            <a class="button-picker" data-bs-toggle="collapse" role="button" href="#passengersList"
-              aria-expanded="false" attr.aria-controls="passengersList">
-              <i class="fas fa-caret-up fa-2x ml-2 am-icon"></i>
+          <div  class="px-2 header-picker border-am-right am-passengers-up">
+            <a  class="button-picker" data-bs-toggle="collapse" role="button" href="#passengersList"
+              aria-expanded="false" attr.aria-controls="passengersList" (click)="validateShowDiv('footer')">
+              <i class="fas fa-caret-up fa-2x ml-2 am-icon" [ngClass]="{'fa-caret-up': footerTab === false, 'fa-caret-down': footerTab == true}"></i>
             </a>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="p-4 class-properties collapse am-collade" id="passengersList"
+    <div class="p-4 class-properties collapse am-collade am-panel-table" id="passengersList"
       attr.aria-labelledby="paspassengersListsengers" data-parent="#rateBox">
 
-      <table class="am-table am-table">
+      <table class="am-table">
         <thead class="am-thead">
           <tr class="am-table-row">
-            <th class="fs-14px" style="background-color: unset">PASSANGERS</th>
-            <th class="am-table-column fs-14px">SEAT</th>
-            <th class="am-table-column fs-14px">TYPE</th>
-            <th class="am-table-column fs-14px">PRICE</th>
+            <th class="fs-14px" style="background-color: unset" >PASSANGERS</th>
+            <th class="am-table-column fs-14px" style="width:  20%;">SEAT</th>
+            <th class="am-table-column fs-14px" style="width:  20%;">TYPE</th>
+            <th class="am-table-column fs-14px" style="width:  20%;">PRICE</th>
           </tr>
         </thead>
         <tbody class="am-table-body am-scroll">
@@ -134,7 +134,7 @@
               <div class="d-flex">
                 <div class="fs-18px"> <b>$60</b> USD </div>
                 <div class="am-icon-circle">
-                  <i class="fas fa-check-circle  fa-2x ml-2 "></i>
+                  <i class="fas fa-check-circle  fa-2x ml-2 am-icon-circle"></i>
                 </div>
               </div>
             </td>
@@ -148,7 +148,7 @@
               <div class="d-flex">
                 <div class="fs-18px"> <b>$38</b> USD </div>
                 <div class="am-icon-circle">
-                  <i class="fas fa-check-circle  fa-2x ml-2 "></i>
+                  <i class="fas fa-check-circle  fa-2x ml-2 am-icon-circle"></i>
                 </div>
               </div>
             </td>
