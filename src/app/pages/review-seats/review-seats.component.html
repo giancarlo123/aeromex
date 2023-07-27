@@ -1,137 +1,119 @@
-<app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
-<section class=" am-content text-am-white animate__animated animate__fadeInDown" >
+<app-navbar
+    [showShortIcon]="true"
+    [showStartOver]="true"
+></app-navbar>
+<section class="am-content text-am-white animate__animated animate__fadeInDown">
     <!-- appAmInactive -->
-    <div class="d-flex justify-content-between">
+    <div class="d-flex flex-column">
         <div class="fs-52px my-3">
-            Review your seats
+            {{ 'Review your seats' }}
+        </div>
+        <div class="fs-24px mb-5">
+            {{ 'Press CONTINUE to save time. We will select your seat for you' }}
         </div>
     </div>
-    <div class="fs-24px my-5">
-        Press CONTINUE to save time. We will select your seat for you
+    <div class="am-table">
+        <div class="am-thead">
+            <div class="am-table-row-header d-flex justify-content-between">
+                <div class="fs-15px am-height-table-column-header am-table-columns-description d-flex justify-content-start align-items-center pl-4"
+                    style="color: rgba(255, 255, 255, 0.6); text-transform: uppercase;">
+                    {{ 'Passengers' }}
+                </div>
+                <div class="d-flex">
+                    <div class="am-table-column am-border-radius-header mx-3" 
+                        [ngClass]="{ 'am-table-column--onlyRoutes': resp.legs._collection.length >= 3 }" *ngFor="let leg of resp.legs._collection; let i = index">
+                        <div class="d-flex gap-2 align-items-center">
+                            <div>{{ leg.segments._collection[0].segment.departureAirport }}</div>
+                            <img alt="" src="../../../../assets/images/arrowLeg.svg" />
+                            <div>{{ leg.segments._collection[0].segment.arrivalAirport }}</div>
+                        </div>
+                    </div>
+                    <div class="fs-15px am-table-column-price d-flex justify-content-start align-items-center pl-4"
+                        style="color: rgba(255, 255, 255, 0.6); text-transform: uppercase;"
+                        *ngIf="resp.legs._collection.length < 3">
+                        {{ 'Price' }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="am-tbody am-scroll">
+            <div class="am-table-row" *ngFor="let passenger of resp.carts._collection[0].travelerInfo._collection; let iPassenger = index" style="margin-bottom: 12px;">
+                <div class="am-table-columns-description d-flex justify-content-start align-items-center fs-24px">
+                    <div class="d-flex flex-column">
+                        <div>{{ passenger.displayName }}</div>
+                        <div class="fs-16px">
+                            {{ 'Frecuent Flyer' }}: 123456789012
+                        </div>
+                    </div>
+                </div>
+                <div class="am-columns-seats d-flex">
+                    <div class="am-table-column-seat mx-3 fs-22px"
+                        [ngClass]="{ 'am-table-column-seat--onlyRoutes': resp.legs._collection.length >= 3 }" *ngFor="let seat of resp.legs._collection; let iLeg = index">
+                        <div *ngIf="!passenger.segmentChoices._collection?.[iLeg]">{{ 'No seat' }}</div>
+                        <div *ngIf="passenger.segmentChoices._collection?.[iLeg]">
+                            <div class="d-flex flex-column">
+                                <div>
+                                    <b>{{ passenger.segmentChoices._collection?.[iLeg].seat?.code }}</b> Window
+                                </div>
+                                <div class="d-flex gap-1">
+                                    <img alt="" class="am-img-tagSmall" src="../../../../assets/images/tagGreen.svg" />
+                                    <div class="fs-16px opacity-60">{{ 'Regular seating' }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="am-table-column-price d-flex justify-content-start align-items-center fs-24px pl-4"
+                        *ngIf="resp.legs._collection.length < 3">
+                        <div *ngIf="seatCostPassenger[iPassenger] === 0">Pagado</div>
+                        <div *ngIf="seatCostPassenger[iPassenger] > 0">
+                            <div>
+                                <b>${{ seatCostPassenger[iPassenger] }}</b> USD
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="am-tfoot am-row-end">
+            <div class="am-table-row am-row-footer">
+                <div class="am-table-columns-description fs-22px d-flex gap-1 justify-content-start align-items-center pl-4">
+                    <img alt="" src="../../../../assets/images/seatsPassengers.svg" />
+                    <div>{{ 'Seat selection' }}</div>
+                </div>
+                <div class="am-columns-buttons d-flex">
+                    <div class="am-table-column-select mx-3"
+                        [ngClass]="{ 'am-table-column-select--onlyRoutes': resp.legs._collection.length >= 3 }" *ngFor="let item of resp.legs._collection">
+                        <button class="am-select-button fs-16px" (click)="onSelect()">
+                            {{ 'Select' }}
+                        </button>
+                    </div>
+                    <div class="am-table-column-price d-flex justify-content-start align-items-center fs-22px pl-4"
+                        *ngIf="resp.legs._collection.length < 3">
+                        <div *ngIf="totalSeatsPassengers === 0">Pagado</div>
+                        <div *ngIf="totalSeatsPassengers > 0">
+                            <div>
+                                <b>${{ totalSeatsPassengers }}</b> USD
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-    <!-- <table class="am-table">
-        <thead class="am-thead">
-            <tr class="am-table-row">
-                <th class="fs-15px" style="background-color: unset">PASSANGERS</th>
-                <th class="am-table-column">BOG-MEX</th>
-                <th class="am-table-column">MEX-CAN</th>                              
-                <th class="am-table-column">CAN-MTY</th>                              
-            </tr>
-        </thead>
-        <tbody class="am-scroll">
-            <tr class="am-table-row">
-                <td class="am-table-column fs-24px"><span>HOMER SIMPSON</span></td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                
-            </tr>
-            <tr class="am-table-row">
-                <td class="am-table-column fs-24px"><span>MARJORIE SIMPSON</span></td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                
-            </tr>
-            <tr class="am-table-row">
-                <td class="am-table-column fs-24px"><span>LISA SIMPSON</span></td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                
-            </tr>
-            <tr class="am-table-row ">
-                <td class="am-table-column fs-24px"><span>BARTHOLOMEW SIMPSON</span></td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                
-            </tr>
-            <tr class="am-table-row ">
-                <td class="am-table-column fs-24px"><span>BARTHOLOMEW SIMPSON</span></td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                
-            </tr>
-            <tr class="am-table-row ">
-                <td class="am-table-column fs-24px"><span>BARTHOLOMEW SIMPSON</span></td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                
-            </tr>
-            <tr class="am-table-row ">
-                <td class="am-table-column fs-24px"><span>BARTHOLOMEW SIMPSON</span></td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                
-            </tr>
-            <tr class="am-table-row ">
-                <td class="am-table-column fs-24px"><span>BARTHOLOMEW SIMPSON</span></td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                
-            </tr>
-            <tr class="am-table-row ">
-                <td class="am-table-column fs-24px"><span>BARTHOLOMEW SIMPSON</span></td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                <td class="am-table-column fs-22px opacity-50">NO SEAT</td>
-                
-            </tr>
-            
-        </tbody>
-        <tfoot class="am-tfoot">
-            <tr>
-                <td class="fs-22px">Seat selection</td>
-                <td class=""> <button class="am-selelect-button m-auto">SELECT</button> </td>
-                <td class=""> <button class="am-selelect-button m-auto">SELECT</button> </td>
-                <td class=""> <button class="am-selelect-button m-auto">SELECT</button> </td>
-                
-            </tr>
-        </tfoot>
-    </table> ZGEDYQ -->
-
-   <div class="am-table">
-       <div class="am-thead">
-           <div class="am-table-row-header">
-                <div class="fs-15px am-height-table-column-header am-table-columns-description d-flex justify-content-start align-items-center pl-4" style="color: rgba(255, 255, 255, 0.6);">Passengers</div>
-                <div class="am-table-column am-border-radius-header mx-3">MEX -> CUN</div>
-                <div class="am-table-column am-border-radius-header mx-3">CUN -> MTY</div>
-           </div>
-       </div>
-       <div class="am-tbody">
-           <div class="am-table-row">
-                <div class="am-table-columns-description d-flex justify-content-start align-items-center fs-24px pl-4">Luis Rey</div>
-                <div class="am-table-column mx-3 opacity-60 fs-22px">NO SEAT</div>
-                <div class="am-table-column mx-3 opacity-60 fs-22px">NO SEAT</div>
-           </div>
-           <div class="am-table-row">
-                <div class="am-table-columns-description d-flex justify-content-start align-items-center fs-24px pl-4">José José</div>
-                <div class="am-table-column mx-3 opacity-60 fs-22px">NO SEAT</div>
-                <div class="am-table-column mx-3 opacity-60 fs-22px">NO SEAT</div>
-            </div>
-            <div class="am-table-row">
-                <div class="am-table-columns-description d-flex justify-content-start align-items-center fs-24px pl-4">Luis Perales</div>
-                <div class="am-table-column mx-3 opacity-60 fs-22px">NO SEAT</div>
-                <div class="am-table-column mx-3 opacity-60 fs-22px">NO SEAT</div>
-            </div>
-        
-       </div>
-       <div class="am-tfoot">
-           <div class="am-table-row am-row-footer">
-                <div class="fs-22px am-table-columns-description d-flex justify-content-start align-items-center fs-24px pl-4">Seat selection</div>
-                <div class="am-table-column mx-3 ">
-                    <button class="am-selelect-button" (click)="onSelect()">Select</button>
-                </div>
-                <div class="am-table-column mx-3">
-                    <button class="am-selelect-button" (click)="onSelect()">Select</button>
-                </div>
-           </div>        
-       </div>
-   </div>
 </section>
-<app-am-footer [showContinue]="true" [showBack]="true" (back)="onBack()"></app-am-footer>
+<div class="row mt-3 position-relative w-100" *ngIf="totalSeatsPassengers > 0">
+    <div class="tag-align-right d-flex gap-1 justify-content-end position-absolute text-am-white">
+        <img alt="" class="am-img-tagMedium" src="../../../../assets/images/tagGreen.svg" />
+        <div class="fs-16px">
+            {{ 'It is required to pay for some seats. Please review' }}
+        </div>
+    </div>
+</div>
+<app-am-footer
+    (back)="onBack()"
+    [showBack]="true"
+    [showContinue]="true"
+    [showTotal]="totalSeatsPassengers > 0"
+    (reviewCart)="onReviewCart()"
+    [totalFooter]="totalSeatsPassengers"
+></app-am-footer>

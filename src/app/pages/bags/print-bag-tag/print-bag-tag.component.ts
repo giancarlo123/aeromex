@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { FLOW_FOOTER } from '@enums/index';
 
 @Component({
   selector: 'app-print-bag-tag',
@@ -9,6 +10,7 @@ import { Router } from '@angular/router';
 export class PrintBagTagComponent implements OnInit {
 
   printingTag = true;
+  flowFooter = FLOW_FOOTER;
 
   constructor(private router: Router) { }
 

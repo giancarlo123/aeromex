@@ -1,0 +1,48 @@
+<div class="bag-table">
+  <div class="table-content">
+    <!-- table header -->
+    <div class="table-header">
+      <div class="th">{{'bagsSelection.table.headers.passenger' | translate}}</div>
+      <div *ngIf="hasBagPayment" class="th">{{'bagsSelection.table.headers.bagsPayment' | translate}}</div>
+      <div *ngIf="hasBags32Kg" class="th">{{'bagsSelection.table.headers.bags32Kg' | translate}}</div>
+      <div *ngIf="hasBags20Kg" class="th">{{'bagsSelection.table.headers.bags20Kg' | translate}}</div>
+      <div *ngIf="hasBags25Kg" class="th">{{'bagsSelection.table.headers.bags25Kg' | translate}}</div>
+      <div class="th">{{'bagsSelection.table.headers.price' | translate}}</div>
+    </div>
+    <!-- table body -->
+    <div class="table-body">
+      <div *ngFor="let item of [1, 2, 3]" class="tr">
+        <div class="td">
+          <am-bags-passenger></am-bags-passenger>
+        </div>
+        <div *ngIf="hasBagPayment" class="td"></div>
+        <div *ngIf="hasBags32Kg" class="td"><am-counter></am-counter></div>
+        <div *ngIf="hasBags20Kg" class="td"><am-counter></am-counter></div>
+        <div *ngIf="hasBags25Kg" class="td"><am-counter></am-counter></div>
+        <div class="td">$0.00</div>
+      </div>
+    </div>
+  </div>
+  <!-- table footer -->
+  <div class="table-footer">
+    <div class="tf">
+      <div class="container-info-footer">
+        <img src="./assets//images/bags/icon-bag-footer.svg" alt="footer-bags">
+        <span>{{'bagsSelection.table.footer.passenger' | translate}}</span>
+      </div>
+    </div>
+    <div *ngIf="hasBags32Kg" class="tf">
+      <span>0</span>
+      {{'bagsSelection.table.headers.bagsPayment' | translate}}
+    </div>
+    <div *ngIf="hasBags20Kg" class="tf">
+      <span>0</span>
+      {{'bagsSelection.table.headers.bagsPayment' | translate}}
+    </div>
+    <div *ngIf="hasBags25Kg" class="tf">
+      <span>0</span>
+      {{'bagsSelection.table.headers.bagsPayment' | translate}}
+    </div>
+    <div class="tf">$0.00</div>
+  </div>
+</div>

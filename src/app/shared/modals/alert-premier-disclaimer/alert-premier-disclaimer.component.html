@@ -1,0 +1,24 @@
+<div class="d-flex align-items-center flex-column justify-content-center bg-purple-premier AMAlertPremierDisclaimer_container text-am-white">
+  <button
+    class="AMAlertPremierDisclaimer_close text-am-white"
+    (click)="onClose()">
+    <i class="far fa-times-circle fs-64px fw-lighter"></i>
+  </button>
+  <div class="AMAlertPremierDisclaimer_image d-flex position-relative bg-white">
+    <img class="" src="./assets/images/menuPassenger_bagSelection.png" alt="Bags">
+    <img class="" src="./assets/images/bags/premierPlusAdd.svg" alt="plus">
+  </div>
+  <p class="fs-52px text-center mt-2">
+    {{ title | translate }}
+  </p>
+  <p class="AMAlertPremierDisclaimer_text fs-32px text-center">
+    {{ subtitle | translate }}
+  </p>
+  <div class="w-100">
+    <button
+      class="AMAlertPremierDisclaimer_button btn btn-light w-100"
+      (click)="onClose()"
+    >{{ 'modalPremierDisclaimer.button' | translate}}</button>
+  </div>
+
+</div>

@@ -1,0 +1,47 @@
+<app-navbar
+  [showStartOver]="false"
+  [showShortIcon]="true"
+  [showLanguagesButton]="false"
+  [showSkyPriority]="false"
+  [status]="80">
+</app-navbar>
+<div class="EditCart">
+  <div class="EditCart-title fs-32px">
+    {{ 'Tu carrito' }}
+  </div>
+  <div class="EditCart-item fs-22px" *ngFor="let item of items">
+    <div class="EditCart-quantityName">
+      <div class="EditCart-quantity">
+        {{ item.quantity }}
+      </div>
+      <div class="EditCart-name">
+        {{ item.name }}
+      </div>
+    </div>
+    <div class="EditCart-costClose">
+      <div class="EditCart-cost">
+        <div>
+          ${{ item.cost }}
+        </div>
+        <div class="fs-18px opacity-60">
+          {{ item.currency }}
+        </div>
+      </div>
+      <button class="EditCart-close" (click)="handleDelete(item)">
+        <img src="../../../../assets/images/closeSlim.svg" alt="close">
+      </button>
+    </div>
+  </div>
+</div>
+<div class="EditCart-buttonBack row w-100">
+  <button class="EditCart-button fs-22px" (click)="onBack()">
+    {{ 'REGRESAR' }}
+  </button>
+</div>
+<app-am-footer
+  (back)="onBack()"
+  [flow]="flowFooter.PAYMENT"
+  [showBack]="true"
+  [showContinue]="false"
+  [showTotal]="true">
+</app-am-footer>

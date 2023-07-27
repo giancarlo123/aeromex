@@ -1,0 +1,4 @@
+export enum FLOW_FOOTER {
+    PAYMENT= "PAYMENT",
+    PRINT_TAG = "PRINTTAG",
+}
