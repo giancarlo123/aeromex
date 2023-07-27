@@ -258,5 +258,12 @@
     "yes": "SI, COMPRAR MÁS EQUIPAJE",
     "total": "Total de maletas a documentar",
     "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> DE 32KG</span>"
-  }
+  },
+"scanPassportInfo": {
+  "infoPass": "Información de",
+  "revInfoPass": "Por favor revisa y completa la información de tu pasaporte.",
+  "chInfoPass": "Ingresa los datos de tu pasaporte más rápido, fácil y seguro, sólo escaneándolo.",
+  "scanPass": "Escanear pasaporte",
+  "dataPass": "Ingresar datos manualmente"
+}
 }

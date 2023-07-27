@@ -31,7 +31,7 @@ export class ScanpassportComponent implements OnInit {
   ngOnInit(): void {}
 
   openModal(): void {
-    const modalRef = this.modalService.open( ScanpassportComponent,
+    const modalRef = this.modalService.open( ScanpassportModalComponent,
         {
           centered: true,
           size: 'xl',

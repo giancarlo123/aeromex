@@ -2,15 +2,15 @@
 <!-- appAmInactive -->
 <section class="am-section py-5 px-70px">
   <div class="my-4">
-    <p class="fs-52px">Información de Homero</p>
+    <p class="fs-52px">{{ 'scanPassportInfo.infoPass' | translate}} Homero</p>
   </div>
   <div class="am-checkAll-wrapper">
     <!-- <div class="row"> -->
-    <p class="fs-28px">Por favor revisa y completa la información de tu pasaporte.</p>
+    <p class="fs-28px">{{ 'scanPassportInfo.revInfoPass' | translate}}</p>
   </div>
   <div class="am-checkAll-wrapper">
     <!-- <div class="row"> -->
-    <p class="fs-28pxn">Ingresa los datos de tu pasaporte más rápido, fácil y seguro, sólo escaneándolo.</p>
+    <p class="fs-28pxn">{{ 'scanPassportInfo.chInfoPass' | translate}}</p>
 
     <div class="btn-center">
       <button class="btn am-btn-scan am-btn-layout" type="button" id="button-modal" (click)="openModal()">
@@ -19,14 +19,14 @@
         </div>
         <div class="am-btn-img-div">
           <img alt="" class="sta-im" src="../../../../assets/images/passportScanHand.svg" />
-        <p class="fs-32px">Escanear pasaporte</p>
+        <p class="fs-32px">{{ 'scanPassportInfo.scanPass' | translate}}</p>
         </div>
       </button>
     </div>
 
     <div class="btn-center">
       <button class="btn am-checkAll-wrapper am-btn-scan am-btn2-layout" type="button" id="button-page" (click)="openModal()">
-        <p class="fs-32px">Ingresar datos manualmente</p>
+        <p class="fs-32px">{{ 'scanPassportInfo.dataPass' | translate}}</p>
       </button>
     </div>
   </div>
