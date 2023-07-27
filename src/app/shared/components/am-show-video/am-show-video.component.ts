@@ -7,6 +7,7 @@ import { Component, OnInit, Input } from '@angular/core';
 })
 export class AmShowVideoComponent implements OnInit {
   @Input() fileName;
+  @Input() widthVideo: number = 800
   srcComponent;
   constructor() { }
 

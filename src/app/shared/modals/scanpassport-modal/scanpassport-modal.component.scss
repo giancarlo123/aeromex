@@ -1,34 +1,44 @@
-.am-close-div {
-  position: relative;
-  left: 140px;
-}
-.am-modal-close {
-  margin-top: 15px !important;
-  margin-left: -40px !important;
-}
-.am-text-helper div {
-  flex-basis: 50%;
-}
-.am-text-helper div p {
-  padding: unset;
-  margin: unset;
-}
-.helper {
-  flex-grow: 1;
-}
-.am-padding-body {
-  padding: 45px !important;
-}
-.margin-title {
-  margin-top: 40px;
-  height: 48px;
+
+.AMScannPassportModal_container {
+  border-radius: 6px;
+  width: 100%;
+  .AMScannPassportModal_info {
+    align-items: center;
+    border-radius: 0 0 10px 10px;
+    display: flex;
+    height: 62px;
+    justify-content: center;
+    margin-top: -10px;
+    margin-left: -215px;
+    width: 928px;
+
+  }
 }
 
-.body-modal{
-  margin-top: -5px;;
+.am-footer {
+  align-items: center;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  height: 125px;
+  left: 0;
+  padding: 0 80px;
+  position: absolute;
+  width: 100%;
+  z-index: 10;
 }
 
-.line {
-  border-right: 1px solid white;
-  height: 111px;
+.am-theme-blue {
+  background: #002B5C
+}
+
+.am-button-red {
+  background: #E91B2F;
+}
+
+.am-button-ligth {
+  background: #FFFFFF;
+  color: #007CC2;
+  border: 1px solid #D6D6D6;
+  box-sizing: border-box;
 }
