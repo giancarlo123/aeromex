@@ -1,6 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
-
-declare const bootstrap: any;
+import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'app-am-seat-circle',
@@ -9,6 +7,9 @@ declare const bootstrap: any;
 })
 export class AmSeatCircleComponent implements OnInit {
   @Input() name = 'A1';
+  @Input() classType = 'PREMIER';
+
+  @ViewChild('popover-body', { static: true, read: ElementRef }) popover: ElementRef<HTMLElement>;
 
   benefits = [
     {
@@ -16,6 +17,9 @@ export class AmSeatCircleComponent implements OnInit {
     },
     {
       path: '../../../../assets/images/Group2.svg'
+    },
+    {
+      path: '../../../../assets/images/Group3.svg'
     },
     {
       path: '../../../../assets/images/Vector1.svg'
@@ -31,6 +35,29 @@ export class AmSeatCircleComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
+  }
+
+  asignateClass() {
+    let nameClass = '';
+
+    switch(this.classType) {
+      case 'PREMIER':
+          nameClass = 'bg-class-premier';
+        break;
+      case 'PLUS':
+          nameClass = 'bg-class-plus';
+        break;
+      case 'PREF':
+          nameClass = 'bg-class-pref';
+        break;
+      case 'EXIT':
+          nameClass = 'bg-class-exit';
+        break;
+      default:
+          nameClass = 'bg-class-classic';
+    }
+
+    return nameClass;
   }
 
 }
