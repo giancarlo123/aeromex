@@ -1,6 +1,9 @@
+@import 'variables';
+
 .am-section {
-  color: #fff;
+color: $white;
 }
+
 .am-checkAll-wrapper {
     margin: 24px 0 26px 4px !important;
   }
@@ -20,7 +23,7 @@ line-height: 10px;
 }
 
 .fs-28pxn{
-  color: #FFF;
+  color: $white;
   font-size: 28px;
   font-style: normal;
   font-weight: 500;
@@ -28,7 +31,7 @@ line-height: 10px;
 }
 
 .fs-32px{
-  color: #FFF;
+  color: $white;
 font-size: 32px;
 font-style: normal;
 font-weight: 400;
@@ -36,7 +39,7 @@ line-height: 42px;
   }
 
 .fs-32spx{
-    color: #FFF;
+    color: $white;
   font-size: 32px;
   font-style: normal;
   font-weight: 400;

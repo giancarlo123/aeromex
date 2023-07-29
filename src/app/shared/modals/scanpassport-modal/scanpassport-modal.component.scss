@@ -1,3 +1,4 @@
+@import 'variables';
 
 .AMScannPassportModal_container {
   border-radius: 6px;
@@ -26,16 +27,16 @@
   position: absolute;
   width: 82%;
   z-index: 10;
-  background-color: #FFFFFF;
+  background-color: $white;
   top: 570px;
 }
 
 .am-theme-blue {
-  background: #002B5C
+  background: $blue-dark;
 }
 
 .am-button-red {
-  background: #E91B2F;
+  background: $red;
 }
 
 .am-button {
@@ -49,8 +50,8 @@
 }
 
 .am-button-ligth {
-  background: #FFFFFF;
-  color: #007CC2;
-  border: 1px solid #D6D6D6;
+  background: $white;
+  color: $blue-light;
+  border: 1px solid $grey-with-background;
   box-sizing: border-box;
 }
