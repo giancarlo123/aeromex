@@ -7,8 +7,8 @@
           <div class="nav-counter"> 1 of 3 </div>
           <div class="nav-trip"> MEX -> CUN</div>
           <div class="px-2 header-picker border-am-left">
-            <a class="button-picker"  (click)="validateShowDiv('nav')" data-bs-toggle="collapse" role="button" href="#id" aria-expanded="false "
-              attr.aria-controls="id">
+            <a class="button-picker"  (click)="validateShowDiv('nav')" data-bs-toggle="collapse" role="button" href="#id" aria-expanded="false"
+              aria-controls="id">
               <i class="fas fa-caret-down fa-2x ml-2 am-icon" [ngClass]="{'fa-caret-up': navTab === true, 'fa-caret-down': navTab == false}"></i>
             </a>
           </div>
@@ -16,7 +16,7 @@
       </div>
     </div>
 
-    <div class="p-4 class-properties collapse am-collade am-background-color" id="id" attr.aria-labelledby="id" data-parent="#rateBox">
+    <div class="p-4 class-properties collapse am-collade am-background-color" id="id" aria-labelledby="id" data-parent="#rateBox">
       <div class="am-content-options">
         <div class="d-flex am-nav-div">
           <div class="nav-counter"> 1 of 3 </div>
@@ -68,6 +68,7 @@
 
     </div>
     <div class="am-class-boxes" id="rateBox">
+      <app-am-seat-circle></app-am-seat-circle>
       <div *ngIf="seatMap" class="text-am-dark-gray fs-18px am-name-airplane">
         {{ seatMap.name }}
       </div>
@@ -105,7 +106,7 @@
 
           <div  class="px-2 header-picker border-am-right am-passengers-up">
             <a  class="button-picker" data-bs-toggle="collapse" role="button" href="#passengersList"
-              aria-expanded="false" attr.aria-controls="passengersList" (click)="validateShowDiv('footer')">
+              aria-expanded="false" aria-controls="passengersList" (click)="validateShowDiv('footer')">
               <i class="fas fa-caret-up fa-2x ml-2 am-icon" [ngClass]="{'fa-caret-up': footerTab === false, 'fa-caret-down': footerTab == true}"></i>
             </a>
           </div>
@@ -114,7 +115,7 @@
     </div>
 
     <div class="p-4 class-properties collapse am-collade am-panel-table" id="passengersList"
-      attr.aria-labelledby="paspassengersListsengers" data-parent="#rateBox">
+      aria-labelledby="paspassengersListsengers" data-parent="#rateBox">
 
       <table class="am-table">
         <thead class="am-thead">

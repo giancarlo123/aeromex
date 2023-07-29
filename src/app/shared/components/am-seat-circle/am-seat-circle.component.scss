@@ -1,3 +1,5 @@
+@import 'variables';
+
 .am-seat {
   align-items: center;
   background: #fff;
@@ -7,4 +9,25 @@
   justify-content: center;
   height: 30px;
   width: 30px;
+}
+
+::ng-deep .popover-arrow::after {
+  background: $purple;
+}
+
+::ng-deep .popover-arrow::before {
+  background: $purple;
+}
+
+::ng-deep .popover-body {
+  background: $purple;
+  border-radius: 6px;
+  height: 267px;
+  padding: 16px 11px 18px 12px;
+  width: 245px;
+}
+
+::ng-deep .am-popover {
+  height: 100%;
+  width: 100%;
 }

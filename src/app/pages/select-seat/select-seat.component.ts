@@ -26,9 +26,9 @@ export class SelectSeatComponent implements OnInit {
     private global: GlobalsService,
     private messages: MessagesService,
   ) {
-    const cartId = this.global.getPNRLookup()._collection[0].carts._collection[0]._meta.cartId;
+    /* const cartId = this.global.getPNRLookup()._collection[0].carts._collection[0]._meta.cartId;
     this.setSiteMap(cartId);
-    this.passengers = global.getPassengers();
+    this.passengers = global.getPassengers(); */
     this.showDiv = false;
     this.navTab = false;
     this.footerTab = false;
