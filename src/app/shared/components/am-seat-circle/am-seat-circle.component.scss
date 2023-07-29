@@ -11,23 +11,102 @@
   width: 30px;
 }
 
-::ng-deep .popover-arrow::after {
+::ng-deep .bg-class-premier {
   background: $purple;
+
+  .popover-arrow::after, ::before {
+    border-bottom-color: $purple !important;
+  }
+}
+
+::ng-deep .bg-class-plus {
+  background: $blue-light;
+
+  .popover-arrow::after, ::before {
+    border-bottom-color: $blue-light !important;
+  }
+}
+
+::ng-deep .bg-class-pref {
+  background: $green-pref;
+
+  .popover-arrow::after, ::before {
+    border-bottom-color: $green-pref !important;
+  }
+}
+
+::ng-deep .bg-class-exit {
+  background: $teal;
+
+  .popover-arrow::after, ::before {
+    border-bottom-color: $teal !important;
+  }
+}
+
+::ng-deep .popover-arrow::after {
+  border-width: 0 10px 10px !important;
 }
 
 ::ng-deep .popover-arrow::before {
-  background: $purple;
+  border-width: 0 10px 10px !important;
+}
+
+::ng-deep .am-popover {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  justify-content: space-between;
+  height: 100%;
+  width: 100%;
 }
 
 ::ng-deep .popover-body {
-  background: $purple;
   border-radius: 6px;
-  height: 267px;
+  min-height: 267px;
   padding: 16px 11px 18px 12px;
   width: 245px;
 }
 
-::ng-deep .am-popover {
-  height: 100%;
-  width: 100%;
+::ng-deep .am-popover-selectionFor {
+  width: 158px;
+}
+
+::ng-deep .am-popover-header {
+  display: flex;
+  border-bottom: 1px solid $white-2sfade;
+  justify-content: space-between;
+  padding: 0 0 11px 0;
+}
+
+::ng-deep .am-popover-close {
+  height: 14px;
+  width: 13px;
+}
+
+::ng-deep .am-popover-body {
+  border-bottom: 1px solid $white-2sfade;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 16px 0;
+}
+
+::ng-deep .am-popover-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+::ng-deep .am-popover-benefits {
+  display: flex;
+  justify-content: center;
+  gap: 19px;
+}
+
+::ng-deep .am-button {
+  align-items: center;
+  border-radius: 35px;
+  display: flex;
+  height: 40px;
+  justify-content: center;
+  width: 217px;
 }

@@ -68,7 +68,9 @@
 
     </div>
     <div class="am-class-boxes" id="rateBox">
-      <app-am-seat-circle></app-am-seat-circle>
+      <app-am-seat-circle classType="EXIT"></app-am-seat-circle>
+      <app-am-seat-circle name="A2" classType="PREMIER"></app-am-seat-circle>
+      <app-am-seat-circle name="A3" classType="PLUS"></app-am-seat-circle>
       <div *ngIf="seatMap" class="text-am-dark-gray fs-18px am-name-airplane">
         {{ seatMap.name }}
       </div>
