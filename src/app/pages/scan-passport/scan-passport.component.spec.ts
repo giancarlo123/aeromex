@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ChoosePassagersComponent } from './choose-passagers.component';
+import { ScanpassportComponent } from './scan-passport.component';
 
-describe('ChoosePassagersComponent', () => {
-  let component: ChoosePassagersComponent;
-  let fixture: ComponentFixture<ChoosePassagersComponent>;
+describe('ScanpassportComponent', () => {
+  let component: ScanpassportComponent;
+  let fixture: ComponentFixture<ScanpassportComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ChoosePassagersComponent ]
+      declarations: [ ScanpassportComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ChoosePassagersComponent);
+    fixture = TestBed.createComponent(ScanpassportComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

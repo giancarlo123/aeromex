@@ -15,6 +15,9 @@ export class ScanpassportModalComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  onBack() {
+    
+  }
 
 }
 
