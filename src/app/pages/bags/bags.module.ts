@@ -19,6 +19,8 @@ import { PremierComponent } from './premier/premier.component';
     LuggageRulesComponent,
     BagTagPrintingConfirmComponent,
     PrintBagTagComponent,
+    PremierComponent,
+    PrintBagTagComponent,
     BagSelectionComponent,
     BagsDropOffResultComponent,
     PremierComponent

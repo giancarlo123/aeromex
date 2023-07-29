@@ -1,0 +1,19 @@
+<div id="contascroll" class="scrollable-area-content" ng-style="{height: vm.scrollableAreaHeight}">
+	<div ng-transclude></div>
+</div>
+
+<div class="scrollable-area-scrollbar" ng-style="{height: vm.scrollableAreaHeight}" ng-if="vm.showScrollBar">
+	<button class="arrow-btn" ng-click="vm.scrollUp()" ng-disabled="!vm.canScrollUp">
+		<img ng-src="images/arrow-up.svg" alt="up">
+	</button>
+
+	<div class="track">
+		<button class="thumb" ng-style="{height: vm.thumbHeight + 'px' , top: vm.thumbPosition}">
+			<span></span>
+		</button>
+	</div>
+
+	<button class="arrow-btn" ng-click="vm.scrollDown()" ng-disabled="!vm.canScrollDown">
+		<img ng-src="images/arrow-down.svg" alt="down">
+	</button>
+</div>

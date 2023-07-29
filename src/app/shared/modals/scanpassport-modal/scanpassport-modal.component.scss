@@ -1,0 +1,57 @@
+@import 'variables';
+
+.AMScannPassportModal_container {
+  border-radius: 6px;
+  width: 100%;
+  .AMScannPassportModal_info {
+    align-items: center;
+    border-radius: 0 0 10px 10px;
+    display: flex;
+    height: 62px;
+    justify-content: center;
+    margin-top: -10px;
+    margin-left: 100px;
+    width: 928px;
+
+  }
+}
+
+.am-footer {
+  align-items: center;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  height: 100px;
+  left: 100px;
+  padding: 0 80px;
+  position: absolute;
+  width: 82%;
+  z-index: 10;
+  background-color: $white;
+  top: 570px;
+}
+
+.am-theme-blue {
+  background: $blue-dark;
+}
+
+.am-button-red {
+  background: $red;
+}
+
+.am-button {
+  border-radius: 100px;
+  font-size: 24px;
+  height: 80px;
+  width: 347px;
+  max-width: 540px;
+  min-width: 364px;
+  border: none;
+}
+
+.am-button-ligth {
+  background: $white;
+  color: $blue-light;
+  border: 1px solid $grey-with-background;
+  box-sizing: border-box;
+}
