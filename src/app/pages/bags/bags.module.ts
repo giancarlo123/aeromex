@@ -23,6 +23,7 @@ import { PremierComponent } from './premier/premier.component';
     PrintBagTagComponent,
     BagSelectionComponent,
     BagsDropOffResultComponent,
+    PremierComponent
   ],
   imports: [
     CommonModule,

@@ -74,6 +74,7 @@ import {ScanpassportModalComponent} from "@modals/scanpassport-modal/scanpasspor
     AlertPremierDisclaimerComponent,
     ConfirmPremierDislaimerComponent,
     ScanpassportModalComponent,
+    ConfirmPremierDislaimerComponent
   ],
     exports: [
         NavbarComponent,
