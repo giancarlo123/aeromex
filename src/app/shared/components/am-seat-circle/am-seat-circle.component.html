@@ -1,11 +1,11 @@
 <ng-template #popContent>
-    <div class="am-popover text-am-white bg-am-premier">
-        <div class="am-popover-header d-flex">
+    <div class="am-popover text-am-white">
+        <div class="am-popover-header">
             <div class="am-popover-selectionFor fs-18px text-am-white">
                 Selection for Homero
             </div>
             <div class="am-popover-close">
-                <img alt="" src="../../../../assets/images/closeSlim.svg">
+                <img alt="" class="am-popover-close" src="../../../../assets/images/closeSlim.svg" />
             </div>
         </div>
         <div class="am-popover-body">
@@ -17,7 +17,7 @@
             </div>
         </div>
         <div class="am-popover-footer">
-            <div class="am-popover-benefits d-flex">
+            <div class="am-popover-benefits">
                 <div class="am-popover-benefitItem" *ngFor="let item of benefits">
                     <img alt="" [src]="item.path">
                 </div>
@@ -30,6 +30,6 @@
         </div>
     </div>
 </ng-template>
-<button type="button" class="btn btn-outline-secondary" [ngbPopover]="popContent">
+<button type="button" class="am-seat btn btn-outline-secondary" [popoverClass]="asignateClass()" [ngbPopover]="popContent">
 	{{ name }}
 </button>
