@@ -1,0 +1,35 @@
+@import 'variables';
+.AMResidence {
+  padding: 28px 0 0 80px;
+}
+.AMResidence_content {
+  display: flex;
+
+  div:last-child {
+    flex-grow: 1;
+    margin: 0 40px;
+  }
+}
+hr {
+  margin-bottom: 30px;
+  margin-top: 60px;
+}
+
+.am-clear-button{
+  align-items: center;
+  border: 2.5px solid $grey-medium;
+  border-radius: 50%;
+  color: $grey-medium;
+  display: flex;
+  font-size: 25px;
+  height: 32.5px;
+  justify-content: center;
+  position: absolute;
+  right: 5px;
+  top: 2.5px;
+  width: 32.5px;
+}
+
+.form-control {
+  color: $blue-light;
+}
