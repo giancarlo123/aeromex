@@ -11,7 +11,7 @@ export class ResidenceComponent implements OnInit, AfterViewInit {
   @ViewChild('residence', {static: true}) residence!: ElementRef;
   constructor( private fB: FormBuilder) {
     this.formResidence = fB.group({
-      residence: [  , [ Validators.required ]]
+      residence: [ '' , [ Validators.required ]]
     })
   }
 
