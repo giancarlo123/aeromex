@@ -2,10 +2,10 @@ import { Component, ElementRef, OnChanges, OnInit, ViewChild } from '@angular/co
 import { UntypedFormArray, UntypedFormBuilder, FormControl, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { BookedTravelerInt } from '@interfaces/';
+import { BookedTravelerInt } from '@interfaces/*';
 import { GlobalsService } from '@services/globals.service';
 import { MessagesService } from '@services/messages.service';
-import { ScanpassportModalComponent } from 'src/app/shared/modals/scanpassport-modal/scanpassport-modal.component';
+import { ScanpassportModalComponent } from '@modals/scanpassport-modal/scanpassport-modal.component';
 
 @Component({
   selector: 'app-scan-passport',

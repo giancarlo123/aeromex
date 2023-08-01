@@ -39,16 +39,12 @@ const routes: Routes = [
     loadChildren: () => import('./pages/important-info/important-info.module').then(m => m.ImportantInfoModule)
   },
   {
-    path: 'review-seats',
-    loadChildren: () => import('./pages/review-seats/review-seats.module').then(m => m.ReviewSeatsModule)
-  },
-  {
     path: 'payment',
     loadChildren: () => import('./pages/payment/payment.module').then(m => m.PaymentModule)
   },
   {
-    path: 'seatMap',
-    loadChildren: () => import('./pages/select-seat/select-seat.module').then(m => m.SelectSeatModule)
+    path: 'seat',
+    loadChildren: () => import('pages/seats/seats.module').then(m => m.SeatsModule)
   },
   {
     path: 'menuPassengerSelection',
@@ -61,10 +57,6 @@ const routes: Routes = [
   {
     path: 'printingBoardinPasses',
     loadChildren: () => import('./pages/printing-boarding-passes/printing-boarding-passes.module').then(m => m.PrintingBoardingPassesModule)
-  },
-  {
-    path: 'scan-passport',
-    loadChildren: () => import('./pages/scan-passport/scan-passport.module').then(m => m.ScanpassportModule)
   },
   {
     path: 'pax',

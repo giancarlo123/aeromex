@@ -4,11 +4,13 @@ import { CommonModule } from '@angular/common';
 import { PaxRoutingModule } from './pax-routing.module';
 import { ResidenceComponent } from './residence/residence.component';
 import {SharedModule} from "@shared/shared.module";
+import {ScanpassportComponent} from "pages/pax/scan-passport/scan-passport.component";
 
 
 @NgModule({
   declarations: [
-    ResidenceComponent
+    ResidenceComponent,
+    ScanpassportComponent
   ],
   imports: [
     CommonModule,

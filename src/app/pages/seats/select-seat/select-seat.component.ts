@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { AirplaneStyle, ErrorInt, SeatAirplanes, SeatmapCollectionInt } from '@interfaces/';
+import { AirplaneStyle, ErrorInt, SeatAirplanes, SeatmapCollectionInt } from '@interfaces/*';
 import { GlobalsService } from '@services/globals.service';
 import { MessagesService } from '@services/messages.service';
 import { SeatsService } from '@services/seats.service';
-import { BookedTravelerInt } from '@interfaces/';
+import { BookedTravelerInt } from '@interfaces/*';
 
 @Component({
   selector: 'app-select-seat',
