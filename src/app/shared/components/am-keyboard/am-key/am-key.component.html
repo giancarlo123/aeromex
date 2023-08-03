@@ -1,4 +1,4 @@
-<button class="am-key text-center"
+<button class="am-key text-center {{ isDarkTheme? 'am-dark-theme': 'am-light-theme' }}"
         [ngClass]="getClass(key)"
         [disabled]="key.disabled"
         (click) ="onPressKey(key)"

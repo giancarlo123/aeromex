@@ -24,13 +24,13 @@
           </label>
           <div class="position-relative" style="width: 350px">
             <input
-              appAmKeyboard
-              [currentFormGroup]="formResidence"
               type="text"
               id="residence"
               class="form-control"
               #residence
               formControlName="residence"
+              readonly
+              (click)="showModal()"
             >
             <span class="am-clear-button" (click)="clearField(residence.id)" *ngIf="residence.value.length > 0">
                 <i class="fa fa-times" aria-hidden="true">

@@ -1,15 +1,16 @@
 @import "src/assets/theme/variables";
 .am-keyboard {
   align-items: center;
-  background: #F7F7F7;
-  bottom: 125px;
   display: flex;
   flex-direction: column;
   height: 450px;
   justify-content: center;
+  width: 100%;
+}
+.am-keyboard-position{
+  bottom: 125px;
   left: 0;
   position: absolute;
-  width: 100%;
 }
 .am-keyboard-navigation {
   display: flex;

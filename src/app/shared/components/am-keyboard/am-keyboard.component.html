@@ -1,4 +1,4 @@
-<div class="am-keyboard z-index-100 fs-26px">
+<div class="am-keyboard fs-26px {{ isFloat? 'am-keyboard-position z-index-100' : '' }}" [ngClass]="{'bg-light-extra': !isDarkTheme, 'bg-am-darkblue':isDarkTheme}">
     <div class="am-keyboard-navigation border-am-bottom" *ngIf="showNavigateBar">
         <button class="am-navigate-button my-4 mx-4 d-flex align-items-center">
             <i class="fas fa-angle-left fa-2x"></i>
@@ -13,11 +13,12 @@
    <div class="d-flex flex-column justify-content-center align-items-center w-100" *ngIf="!nameList">
         <div class="am-keyboard-numeric" *ngFor="let row of keyBoard" >
             <div *ngFor="let key of row">
-                <app-am-key 
+                <app-am-key
                     [key]="key"
                     [type]="'text'"
                     [reference]=inputReference
                     [currentFormCtr]="currentFormCtr"
+                    [isDarkTheme]="isDarkTheme"
                     *ngIf="inputReference">
                 </app-am-key>
             </div>
