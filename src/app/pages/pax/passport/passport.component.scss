@@ -3,8 +3,16 @@
 .Passport {
     display: flex;
     flex-direction: column;
-    margin: 20px 0 16px 0;
-    padding: 0 80px;
+    height: 799px;
+}
+
+.Passport-container {
+    padding: 20px 80px 0 80px;
+
+    &--keyboard-active  {
+        height: 500px;
+        overflow-y: scroll;
+    }
 }
 
 .Passport-description {

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
 
 @Component({
   selector: 'app-passport',
@@ -8,16 +9,28 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
   styleUrls: ['./passport.component.scss']
 })
 export class PassportComponent implements OnInit {
-
   passportForm: FormGroup;
   scanPassport = true;
 
-  constructor(private router: Router, private formBuilder: FormBuilder) { }
+  public isShowKeyboard: boolean = false;
+
+  constructor(
+    private router: Router,
+    private formBuilder: FormBuilder,
+    public keyboardService: AmKeyboardService
+  ) { }
 
   ngOnInit() {
     this.passportForm = this.formBuilder.group({
       passportNumber: ['', Validators.required],
-      countryOfIssue: ['', Validators.required]
+      countryOfIssue: ['', Validators.required],
+      nationality: ['', Validators.required],
+    });
+
+    this.keyboardService.getStatusKeyboard().subscribe({
+      next: res => {
+        this.isShowKeyboard = res
+      }
     });
   }
 
