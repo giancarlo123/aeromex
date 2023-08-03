@@ -23,22 +23,25 @@ export class AmKeyboardService {
 
   destroy() {
     if (this.keyboardRef){
+      const isFloat = this.keyboardRef.instance.isFloat;
       this.keyboardRef.destroy();
       this.keyboardRef.instance.inputReference.classList.remove('input-onfocus')
       this.keyboardRef = undefined;
-      if( this.divRoot ) {
+      if( this.divRoot && isFloat) {
         this.divRoot.remove();
       }
     }
   }
 
-  show(type: string, inputReference: HTMLElement, currentControl: UntypedFormControl, showNavigateBar: boolean = false, nameList: string = ''): void {
+  show(type: string, inputReference: HTMLElement, currentControl: UntypedFormControl, showNavigateBar: boolean = false, nameList: string = '', isFloat: boolean = true, isDarkTheme = false): void {
     if (this.keyboardRef){
       this.keyboardRef.instance.type = type;
       this.keyboardRef.instance.inputReference = inputReference;
       this.keyboardRef.instance.currentFormCtr = currentControl;
       this.keyboardRef.instance.showNavigateBar = showNavigateBar;
       this.keyboardRef.instance.nameList = nameList;
+      this.keyboardRef.instance.isFloat = isFloat
+      this.keyboardRef.instance.isDarkTheme = isDarkTheme;
     }
     else {
       const componentFactory = this.componentFactoryResolver.resolveComponentFactory(AmKeyboardComponent); // El componete sera remplazadop por un DynamicComponet
@@ -50,10 +53,20 @@ export class AmKeyboardService {
       this.keyboardRef.instance.nameList = nameList;
       this.appRef.attachView(this.keyboardRef.hostView)
       const domElem = (this.keyboardRef.hostView as EmbeddedViewRef<any>).rootNodes[0] as HTMLElement;
-      const element: HTMLElement = document.createElement('div');
-      this.divRoot = element;
-      element.appendChild(domElem);
-      document.body.appendChild(element);
+      this.keyboardRef.instance.isFloat = isFloat;
+      this.keyboardRef.instance.isDarkTheme = isDarkTheme;
+      if(isFloat) {
+        const element: HTMLElement = document.createElement('div');
+        this.divRoot = element;
+        element.appendChild(domElem);
+        document.body.appendChild(element);
+      }
+      else{
+        const displayKeyboard = document.getElementById('keyboard-content');
+        displayKeyboard.appendChild(domElem);
+        this.divRoot = displayKeyboard;
+
+      }
     }
   }
   hide() {

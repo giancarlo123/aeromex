@@ -152,7 +152,11 @@
   background: $premier-purple;
 }
 .bg-light {
-  background-color: #fff;
+  background-color: $white;
+}
+
+.bg-light-extra {
+  background-color: $grey-with-background-extra;
 }
 .bg-red {
   background: $red;
@@ -539,5 +543,25 @@ ngb-progressbar {
   width: 100%;
   height: calc(100% - 46px);
   padding: 28px 80px;
+}
+
+.am-clear-button{
+  align-items: center;
+  border: 2.5px solid $grey-medium;
+  border-radius: 50%;
+  color: $grey-medium;
+  display: flex;
+  font-size: 25px;
+  height: 32.5px;
+  justify-content: center;
+  position: absolute;
+  right: 5px;
+  top: 2.5px;
+  width: 32.5px;
+}
+
+#keyboard-content {
+  min-height: 450px;
+  width: 1280px;
 }
 

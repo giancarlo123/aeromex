@@ -11,6 +11,7 @@ export class AmKeyComponent implements OnInit/* , OnChanges */ {
   @Input() type: string = 'number';
   @Input() reference: HTMLElement;
   @Input() currentFormCtr: UntypedFormControl;
+  @Input() isDarkTheme = false
   eventKeypress: KeyboardEvent;
   currentCtrl: UntypedFormControl;
   constructor() { }
