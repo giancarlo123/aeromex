@@ -13,9 +13,11 @@ import { ScanpassportModalComponent } from '@modals/scanpassport-modal/scanpassp
   styleUrls: ['./scan-passport.component.scss']
 })
 export class ScanpassportComponent implements OnInit {
-  passengers: Array<BookedTravelerInt> = [];
-  formPassengers: UntypedFormGroup;
+
   @ViewChild('selectAll') checkAll: ElementRef;
+  formPassengers: UntypedFormGroup;
+  passengers: Array<BookedTravelerInt> = [];
+
   constructor(
     private modalService: NgbModal,
     private router: Router,

@@ -1,0 +1,166 @@
+<app-navbar
+    [showStartOver]="true"
+    [showShortIcon]="true"
+></app-navbar>
+<div class="Passport text-am-white">
+  <div class="Passport-container" [ngClass]="{ 'Passport-container--keyboard-active': isShowKeyboard }">
+    <div class="Passport-title fs-64px">
+        {{ 'Información de Homero' }}
+    </div>
+    <div class="Passport-description fs-28px fw-light-x lh-38px">
+        {{ 'Por favor revisa y completa la información de tu pasaporte.' }}
+    </div>
+    <div class="Passport-content">
+        <div class="Passport-contentScan">
+            <div class="Passport-scanning">
+                <div class="Passport-verified" *ngIf="scanPassport"
+                    [ngClass]="{ 'Passport-verified--correct': scanPassport, 'Passport-verified--incorrect': !scanPassport }"
+                >
+                    <div class="Passport-iconVerified">
+                        <img alt="" src="../../../assets/images/checked.svg">
+                    </div>
+                    <div class="Passport-textVerified fs-24px">
+                        <div>
+                            {{ 'Pasaporte verificado' }}
+                        </div>
+                    </div>
+                </div>
+                <div class="Passport-verified" *ngIf="!scanPassport" 
+                    [ngClass]="{ 'Passport-verified--correct': scanPassport, 'Passport-verified--incorrect': !scanPassport }"
+                >
+                    <div class="Passport-iconVerified">
+                        <img alt="" src="../../../assets/images/alertSimbol.svg">
+                    </div>
+                    <div class="Passport-textVerified fs-24px">
+                        <div>
+                            {{ 'Pasaporte no verificado' }}
+                        </div>
+                    </div>
+                </div>
+                <div class="Passport-info fs-22px text-am-blue-dark fw-regular lh-32px" *ngIf="scanPassport">
+                    <span>{{ 'Tu pasaporte ha sido escaneado con éxito y ahora es un documento verificado que agilizará tu abordaje.' }}</span>
+                    <div class="Passport-advertisement">
+                        <div>
+                            <img alt="" src="../../../assets/images/infoBlue.svg">
+                        </div>
+                        <span>{{ 'Si algún dato es incorrecto, puedes volver a escanear tu pasaporte.' }}</span>
+                    </div>
+                </div>
+                <div class="Passport-info fs-22px text-am-blue-dark fw-regular lh-32px" *ngIf="!scanPassport">
+                    <span>{{ 'Para que tu pasaporte sea un documento verificado, es necesario escanearlo.' }}</span>
+                    <div class="Passport-advertisement">
+                        <div>
+                            <img alt="" src="../../../assets/images/infoBlue.svg">
+                        </div>
+                        <span>{{ 'Si ingresas tu información de manera manual, deberá ser validada en mostrador.' }}</span>
+                    </div>
+                </div>
+                <div class="Passport-scanAgain" *ngIf="scanPassport">
+                    <div class="Passport-iconVerified">
+                        <img alt="" src="../../../assets/images/reloadPassport.svg">
+                    </div>
+                    <div class="Passport-textScanAgain fs-24px">
+                        <div>
+                            {{ 'Escanear de nuevo' }}
+                        </div>
+                    </div>
+                </div>
+                <div class="Passport-scanAgain" *ngIf="!scanPassport">
+                    <div class="Passport-iconScanAgain">
+                        <img alt="" src="../../../assets/images/passportScanHand.svg">
+                    </div>
+                    <div class="Passport-textScanAgain fs-24px">
+                        <div>
+                            {{ 'Escanear pasaporte' }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="fs-22px">
+                <span class="Passport-enterDataManually">
+                    {{ 'O ingresar datos manualmente' }}
+                </span>
+            </div>
+        </div>
+        <div class="Passport-form">
+            <form [formGroup]="passportForm" (ngSubmit)="onSubmit()">
+                <div class="Passport-field">
+                    <div class="Passport-label fs-22px">
+                        {{ 'Número' }}
+                    </div>
+                    <div class="Passport-input">
+                        <input
+                            appAmKeyboard
+                            autocomplete="off"
+                            class="form-control input-control"
+                            [currentFormGroup]="passportForm"
+                            formControlName="passportNumber"
+                            id="passportNumber"
+                            [isFloat]="false"
+                            [showNav]="true"
+                            type="text"
+                        >
+                    </div>
+                    <div class="Passport-formCorrect Passport-iconVerified" *ngIf="passportForm.get('passportNumber').valid">
+                        <img alt="" ngSrc="../../../assets/images/checkSimple.svg">
+                    </div>
+                </div>
+                <div class="Passport-field mt-4">
+                    <div class="Passport-label fs-22px">
+                        {{ 'País de emisión' }}
+                    </div>
+                    <div class="Passport-input">
+                        <input
+                            appAmKeyboard
+                            autocomplete="off"
+                            class="form-control input-control"
+                            [currentFormGroup]="passportForm"
+                            formControlName="countryOfIssue"
+                            id="countryOfIssue"
+                            [isFloat]="false"
+                            [showNav]="true"
+                            type="text"
+                        >
+                    </div>
+                    <div class="Passport-formCorrect Passport-iconVerified" *ngIf="passportForm.get('countryOfIssue').valid">
+                        <img alt="" src="../../../assets/images/checkSimple.svg">
+                    </div>
+                </div>
+                <div class="Passport-field mt-4">
+                    <div class="Passport-label fs-22px">
+                        {{ 'Nacionalidad' }}
+                    </div>
+                    <div class="Passport-input">
+                        <input
+                            appAmKeyboard
+                            autocomplete="off"
+                            class="form-control input-control"
+                            [currentFormGroup]="passportForm"
+                            formControlName="nationality"
+                            id="nationality"
+                            [isFloat]="false"
+                            [showNav]="true"
+                            type="text"
+                        >
+                    </div>
+                    <div class="Passport-formCorrect Passport-iconVerified" *ngIf="passportForm.get('nationality').valid">
+                        <img alt="" src="../../../assets/images/checkSimple.svg">
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+  </div>
+  <div id="keyboard-content">
+  </div>
+</div>
+<app-am-footer
+    (back)="onBack()"
+    (continue)="onSubmit()"
+    [isDisbaleContinue]="passportForm.invalid"
+    [showBack]="true"
+    [showContinue]="true"
+    textContinue="CONTINUAR"
+    textOnBack="REGRESAR"
+>
+</app-am-footer>

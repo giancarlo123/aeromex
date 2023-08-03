@@ -40,6 +40,22 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
     console.log("[ISDARKTHEME]: ", this.isDarkTheme);
   }
 
+  onNext() {
+    const formKeys = Object.keys(this.currentFormCtr.parent.controls);
+    const currentKey = formKeys.indexOf(this.inputReference.id);
+
+    if (currentKey >= 0 && currentKey < formKeys.length) {
+      const nextKey = formKeys[currentKey + 1];
+
+      this.currentFormCtr.parent.get(nextKey);
+      console.log('con NextKey', this.currentFormCtr.parent.get(nextKey));
+    }
+    console.log(this.currentFormCtr.parent.controls, Object.keys(this.currentFormCtr.parent.controls));
+    console.log(this.inputReference.id);
+  }
+
+  onPrev() {}
+
   pressKey( key: string ) {
     switch (key) {
       case '\tr':
