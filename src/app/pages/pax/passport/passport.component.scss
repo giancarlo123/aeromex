@@ -1,0 +1,120 @@
+@import 'variables';
+
+.Passport {
+    display: flex;
+    flex-direction: column;
+    margin: 20px 0 16px 0;
+    padding: 0 80px;
+}
+
+.Passport-description {
+    border-bottom: 1px solid $white-3sfade;
+    padding: 0 0 20px 0;
+}
+
+.Passport-content {
+    display: flex;
+    gap: 32px;
+    margin: 38px 0 0 0;
+    width: 100%;
+}
+
+.Passport-contentScan {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 352px;
+}
+
+.Passport-scanning {
+    border-radius: 5px;
+    border: 1px solid $white-sfade;
+    display: flex;
+    flex-direction: column;
+    height: 392px;
+    width: 100%;
+}
+
+.Passport-verified {
+    align-items: center;
+    border-radius: 5px 5px 0 0;
+    display: flex;
+    gap: 16px;
+    height: 60px;
+    justify-content: center;
+
+    &--correct {
+        background: $green;
+    }
+    
+    &--incorrect {
+        background: $am-blue;
+    }
+}
+
+.Passport-iconVerified {
+    img {
+        height: 30px;
+        width: 30px;
+    }
+}
+
+.Passport-info {
+    background: $white;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 266px;
+    padding: 20px 15px;
+}
+
+.Passport-advertisement {
+    display: flex;
+    gap: 6px;
+}
+
+.Passport-scanAgain {
+    align-items: center;
+    background: $blue-medium-dark;
+    border-radius: 0 0 5px 5px;
+    display: flex;
+    gap: 16px;
+    height: 66px;
+    justify-content: center;
+}
+
+.Passport-iconScanAgain {
+    img {
+        height: 50px;
+        width: 50px;
+    }
+}
+
+.Passport-enterDataManually {
+    text-decoration-line: underline;
+}
+
+.Passport-field {
+    align-items: center;
+    display: flex;
+    position: relative;
+    width: 640px;
+}
+
+.Passport-label {
+    width: 256px;
+}
+
+.Passport-input {
+    width: 384px;
+
+    input {
+        height: 50px;
+        width: 100%;
+    }
+}
+.Passport-formCorrect {
+    position: absolute;
+    right: -50px;
+}
