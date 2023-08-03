@@ -1,16 +1,28 @@
-@import "src/assets/theme/variables";
+@import "variables";
 .am-key {
   align-items: center;
-  border: #D6D6D6 solid 1px;
+
   display: flex;
   height: 68px;
   justify-content: center;
   margin: 4px 4px;
   width: 110px;
-  background: #FFFFFF;
-  color: #000;
+
   border-radius: 3px;
 }
+
+.am-dark-theme {
+  background: $blue-dark;
+  border: $blue-light solid 1px;
+  color: $white
+}
+
+.am-light-theme {
+  background: $white;
+  border: $grey-with-background solid 1px;
+  color: $blue-dark;
+}
+
 .am-numeric-strings {
   width: 80px;
 }

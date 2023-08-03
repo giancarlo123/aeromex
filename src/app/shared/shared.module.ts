@@ -37,6 +37,7 @@ import { AmBagsPassengerComponent } from './components/am-bags-passenger/am-bags
 import { AlertPremierDisclaimerComponent } from './modals/alert-premier-disclaimer/alert-premier-disclaimer.component';
 import { ConfirmPremierDislaimerComponent } from './modals/confirm-premier-dislaimer/confirm-premier-dislaimer.component';
 import {ScanpassportModalComponent} from "@modals/scanpassport-modal/scanpassport-modal.component";
+import { SelectModalComponent } from './modals/select-modal/select-modal.component';
 
 
 
@@ -74,7 +75,8 @@ import {ScanpassportModalComponent} from "@modals/scanpassport-modal/scanpasspor
     AlertPremierDisclaimerComponent,
     ConfirmPremierDislaimerComponent,
     ScanpassportModalComponent,
-    ConfirmPremierDislaimerComponent
+    ConfirmPremierDislaimerComponent,
+    SelectModalComponent
   ],
     exports: [
         NavbarComponent,

@@ -13,6 +13,7 @@ import { ApiService } from '@services/api.service';
 import { GlobalsService } from '@services/globals.service';
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {ScanpassportModalComponent} from "@modals/scanpassport-modal/scanpassport-modal.component";
+import {SelectModalComponent} from "@modals/select-modal/select-modal.component";
 
 @Component({
   selector: 'app-initial',
@@ -105,7 +106,9 @@ export class InitialComponent implements OnInit, OnDestroy {
 
   showModal() {
 
-    const modalRef = this.modalService.open(ScanpassportModalComponent, {
+    const modalRef = this.modalService.open(SelectModalComponent, {
+      size: 'xl',
+      fullscreen: true,
       centered: true,
       keyboard: false,
       backdrop: true,

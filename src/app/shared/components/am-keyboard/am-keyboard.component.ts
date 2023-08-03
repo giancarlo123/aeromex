@@ -14,6 +14,8 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
   currentFormCtr: UntypedFormControl;
   showNavigateBar: boolean = false;
   nameList: string;
+  isFloat = true;
+  isDarkTheme;
 
   private keyboardQwerty = [
       [ '_', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0'],
@@ -29,13 +31,13 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
     [ 'ABC', '0', '\tr']
   ];
   keyBoard: Array<Array<KeyModel>> | Array<any> = [];
-  constructor() {
-
-  }
+  constructor() {}
   ngOnDestroy(): void {}
 
   ngOnInit(): void {
     this.loadKeyboard();
+
+    console.log("[ISDARKTHEME]: ", this.isDarkTheme);
   }
 
   pressKey( key: string ) {
