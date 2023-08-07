@@ -5,11 +5,16 @@ import {ScanpassportComponent} from "pages/pax/scan-passport/scan-passport.compo
 import {VisaComponent} from "pages/pax/visa/visa.component";
 import {TimaticComponent} from "pages/pax/timatic/timatic.component";
 import {EmergencyContactComponent} from "pages/pax/emergency-contact/emergency-contact.component";
+import { PassportComponent } from './passport/passport.component';
 
 const routes: Routes = [
   {
     path: 'residence',
     component: ResidenceComponent
+  },
+  {
+    path: 'passport',
+    component: PassportComponent
   },
   {
     path: 'scanPassport',

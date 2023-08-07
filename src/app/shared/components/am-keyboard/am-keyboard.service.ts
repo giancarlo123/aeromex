@@ -8,18 +8,35 @@ import {
 } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { AmKeyboardComponent } from './am-keyboard.component';
+import { Observable, Subject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AmKeyboardService {
   keyboardRef:ComponentRef<AmKeyboardComponent> | undefined;
+
   private divRoot: HTMLElement;
+  private _isShow: boolean = false;
+  public isShow$: Subject<boolean> = new Subject<boolean>();
+
   constructor(
       private componentFactoryResolver: ComponentFactoryResolver,
       private injector: Injector,
       private appRef: ApplicationRef,
   ) { }
+
+  getStatusKeyboard(): Observable<boolean> {
+    return this.isShow$.asObservable();
+  }
+
+  get isShow(): boolean {
+    return this._isShow;
+  }
+
+  set isShow(keyboardActive: boolean) {
+    this.isShow$.next(keyboardActive);
+  }
 
   destroy() {
     if (this.keyboardRef){
@@ -29,6 +46,7 @@ export class AmKeyboardService {
       this.keyboardRef = undefined;
       if( this.divRoot && isFloat) {
         this.divRoot.remove();
+        this.isShow = false;
       }
     }
   }
@@ -67,9 +85,11 @@ export class AmKeyboardService {
         this.divRoot = displayKeyboard;
 
       }
+      this.isShow = true;
     }
   }
   hide() {
     this.divRoot.style.display = 'none';
+    this.isShow = false;
   }
 }
