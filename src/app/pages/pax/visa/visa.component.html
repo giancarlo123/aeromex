@@ -1,9 +1,135 @@
 <app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
 
-<app-am-footer
-    (back)="onBack()"
-    [showBack]="true"
-    [showContinue]="true"
-    textContinue="SIGUENTE"
-    textOnBack="REGRESAR"
-></app-am-footer>
+
+<section class="d-flex flex-column justify-content-center text-am-white">
+
+  <div class="Passport-container" [ngClass]="{'Passport-container--keyboard-active':isShowKeyboard}">
+    <app-am-pax-title class=""></app-am-pax-title>
+    <div class="row w-100">
+      <div class="col-md-3">
+        <label class="am-sub-title">
+          {{'visaInfo.subTitle' | translate}}
+        </label>
+      </div>
+      <div class="col-md-6">
+        <!-- <div class="m-5"> -->
+        <!-- Input código de reservación appAmInactive -->
+
+        <form class="am-form" novalidate [formGroup]="destinationFromGroup">
+          <div class="mb-3 row">
+            <div class="col-sm-3">
+            </div>
+            <div class="col-sm-9">
+              <input class="form-check-input am-size-check" type="checkbox" value="" id="flexCheckDefault">
+              <label class="form-check-label am-label-check" for="flexCheckDefault">
+                {{'visaInfo.checkNotVisa' | translate}}
+              </label>
+            </div>
+          </div>
+
+          <div class="mb-3 row">
+            <div class="col-sm-3">
+            </div>
+            <div class="col-sm-9">
+              <input class="form-check-input am-size-check" type="checkbox" value="" id="flexCheckDefault">
+              <label class="form-check-label am-label-check" for="flexCheckDefault">
+                {{'visaInfo.checkVisa' | translate}}
+              </label>
+            </div>
+          </div>
+          <div class="mb-3 row">
+            <div class="col-sm-3">
+              <label for="staticEmail" class="col-form-label fs-28px">{{'visaInfo.type' | translate}}</label>
+            </div>
+            <div class="col-sm-9">
+              <input appAmKeyboard [isFloat]="false" [showNav]="true" autocomplete="off" [currentFormGroup]="destinationFromGroup"
+                formControlName="firstName" type="text" class="form-control input-height am-width-input am-upper-case"
+                id="firstName" name="firstName" autocomplete="off">
+            </div>
+          </div>
+          <div class="mb-3 row">
+            <div class="col-sm-3">
+              <label for="inputPassword" class="col-form-label fs-28px">{{'visaInfo.numberVisa' |
+                translate}}</label>
+            </div>
+            <div class="col-sm-9">
+              <input appAmKeyboard [isFloat]="false" [showNav]="true" autocomplete="off" [currentFormGroup]="destinationFromGroup"
+                formControlName="lastName" type="text" class="form-control input-height am-width-input am-upper-case"
+                id="lastName" name="lastname" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="mb-3 row">
+            <div class="col-sm-3">
+              <label for="inputPassword" class="col-form-label fs-28px">{{'visaInfo.broadcastDate' | translate}}</label>
+            </div>
+            <div class="d-flex " style="width:300px;">
+              <input appAmKeyboard [isFloat]="false" [showNav]="true" autocomplete="off" [currentFormGroup]="destinationFromGroup"
+                formControlName="lastName" type="text"
+                class="form-control input-height am-width-input-date am-upper-case" id="lastName" name="lastname"
+                autocomplete="off">
+              <input appAmKeyboard [isFloat]="false" [showNav]="true" autocomplete="off" [currentFormGroup]="destinationFromGroup"
+                formControlName="lastName" type="text"
+                class="form-control input-height am-width-input-date am-upper-case" id="lastName" name="lastname"
+                autocomplete="off">
+              <input appAmKeyboard [isFloat]="false" [showNav]="true" autocomplete="off" [currentFormGroup]="destinationFromGroup"
+                formControlName="lastName" type="text"
+                class="form-control input-height am-width-input-date am-upper-case" id="lastName" name="lastname"
+                autocomplete="off">
+            </div>
+          </div>
+
+          <div class="mb-3 row">
+            <div class="col-sm-3">
+              <label for="inputPassword" class="col-form-label fs-28px">{{'visaInfo.expirationDate' |
+                translate}}</label>
+            </div>
+            <div class="d-flex " style="width:300px;">
+              <input appAmKeyboard [isFloat]="false" [showNav]="true" autocomplete="off" [currentFormGroup]="destinationFromGroup"
+                formControlName="lastName" type="text"
+                class="form-control input-height am-width-input-date am-upper-case" id="lastName" name="lastname"
+                autocomplete="off">
+              <input appAmKeyboard [isFloat]="false" [showNav]="true" autocomplete="off" [currentFormGroup]="destinationFromGroup"
+                formControlName="lastName" type="text"
+                class="form-control input-height am-width-input-date am-upper-case" id="lastName" name="lastname"
+                autocomplete="off">
+              <input appAmKeyboard [isFloat]="false" [showNav]="true" autocomplete="off" [currentFormGroup]="destinationFromGroup"
+                formControlName="lastName" type="text"
+                class="form-control input-height am-width-input-date am-upper-case" id="lastName" name="lastname"
+                autocomplete="off">
+            </div>
+          </div>
+
+          <div class="mb-3 row">
+            <div class="col-sm-3">
+              <label for="inputPassword" class="col-form-label fs-28px">{{'visaInfo.issuingCity' |
+                translate}}</label>
+            </div>
+            <div class="col-sm-9">
+              <input appAmKeyboard [isFloat]="false" [showNav]="true" autocomplete="off" [currentFormGroup]="destinationFromGroup"
+                formControlName="lastName" type="text" class="form-control input-height am-width-input am-upper-case"
+                id="lastName" name="lastname" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="mb-3 row">
+            <div class="col-sm-3">
+              <label for="inputPassword" class="col-form-label fs-28px">{{'visaInfo.destinationCountry' |
+                translate}}</label>
+            </div>
+            <div class="col-sm-9">
+              <input appAmKeyboard [isFloat]="false" [showNav]="true" autocomplete="off" [currentFormGroup]="destinationFromGroup"
+                formControlName="lastName" type="text" class="form-control input-height am-width-input am-upper-case"
+                id="lastName" name="lastname" autocomplete="off">
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+  <div id="keyboard-content"></div>
+</section>
+
+<app-am-footer (back)="onBack()" [showBack]="true" [showContinue]="true" textContinue="SIGUENTE"
+  textOnBack="REGRESAR"></app-am-footer>
