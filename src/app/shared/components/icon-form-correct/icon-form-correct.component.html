@@ -1,0 +1,10 @@
+<div *ngIf="!typeDate">
+    <div [class]="className" *ngIf="nameForm.get(idField).valid && nameForm.get(idField).touched">
+        <img alt="" [src]="image">
+    </div>
+</div>
+<div *ngIf="typeDate">
+    <div [class]="className" *ngIf="nameForm.get(idD).valid && nameForm.get(idM).valid && nameForm.get(idY).valid">
+        <img alt="" [src]="image">
+    </div>
+</div>

@@ -6,8 +6,18 @@ import {VisaComponent} from "pages/pax/visa/visa.component";
 import {TimaticComponent} from "pages/pax/timatic/timatic.component";
 import {EmergencyContactComponent} from "pages/pax/emergency-contact/emergency-contact.component";
 import { PassportComponent } from './passport/passport.component';
+import { ContactInformationComponent } from './contact-information/contact-information.component';
+import { DestinationAddressComponent } from './destination-address/destination-address.component';
 
 const routes: Routes = [
+  {
+    path: 'contactInformation',
+    component: ContactInformationComponent
+  },
+  {
+    path: 'destinationAddress',
+    component: DestinationAddressComponent
+  },
   {
     path: 'residence',
     component: ResidenceComponent

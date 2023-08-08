@@ -10,6 +10,8 @@ import { TimaticComponent } from './timatic/timatic.component';
 import { EmergencyContactComponent } from './emergency-contact/emergency-contact.component';
 import { PassportComponent } from './passport/passport.component';
 import { ReactiveFormsModule } from '@angular/forms';
+import { ContactInformationComponent } from './contact-information/contact-information.component';
+import { DestinationAddressComponent } from './destination-address/destination-address.component';
 
 
 @NgModule({
@@ -19,7 +21,9 @@ import { ReactiveFormsModule } from '@angular/forms';
     VisaComponent,
     TimaticComponent,
     EmergencyContactComponent,
-    PassportComponent
+    PassportComponent,
+    ContactInformationComponent,
+    DestinationAddressComponent
   ],
   imports: [
     CommonModule,

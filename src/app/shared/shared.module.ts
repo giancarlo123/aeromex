@@ -39,6 +39,7 @@ import { ConfirmPremierDislaimerComponent } from './modals/confirm-premier-disla
 import {ScanpassportModalComponent} from "@modals/scanpassport-modal/scanpassport-modal.component";
 import { SelectModalComponent } from './modals/select-modal/select-modal.component';
 import { AmPaxTitleComponent } from './components/am-pax-title/am-pax-title.component';
+import { IconFormCorrectComponent } from './components/icon-form-correct/icon-form-correct.component';
 
 
 
@@ -78,7 +79,8 @@ import { AmPaxTitleComponent } from './components/am-pax-title/am-pax-title.comp
     ScanpassportModalComponent,
     ConfirmPremierDislaimerComponent,
     SelectModalComponent,
-    AmPaxTitleComponent
+    AmPaxTitleComponent,
+    IconFormCorrectComponent
   ],
     exports: [
         NavbarComponent,
@@ -118,7 +120,8 @@ import { AmPaxTitleComponent } from './components/am-pax-title/am-pax-title.comp
         AmScrollComponent,
         AmBagsPassengerComponent,
         NgbModule,
-        AmPaxTitleComponent
+        AmPaxTitleComponent,
+        IconFormCorrectComponent
     ],
   imports: [
     TranslateModule,
