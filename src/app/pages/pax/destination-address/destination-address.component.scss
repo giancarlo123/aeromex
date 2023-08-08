@@ -1,0 +1,99 @@
+@import 'variables';
+
+.DestinationAddress {
+    display: flex;
+    flex-direction: column;
+    height: 799px;
+}
+
+.DestinationAddress-container {
+    padding: 20px 80px 0 80px;
+
+    &--keyboard-active  {
+        height: 500px;
+        overflow-y: scroll;
+    }
+}
+
+.DestinationAddress-description {
+    border-bottom: 1px solid $white-3sfade;
+    padding: 0 0 20px 0;
+}
+
+.DestinationAddress-content {
+    display: flex;
+    gap: 55px;
+    margin: 38px 0 0 0;
+    width: 100%;
+}
+
+.DestinationAddress-contentIndications {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 150px;
+}
+
+.DestinationAddress-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.DestinationAddress-mandatory {
+    align-items: center;
+    display: flex;
+    gap: 15px;
+}
+
+.DestinationAddress-field {
+    align-items: center;
+    display: flex;
+    position: relative;
+    width: 640px;
+}
+
+.DestinationAddress-label {
+    width: 256px;
+}
+
+.DestinationAddress-input {
+    width: 384px;
+
+    input {
+        height: 50px;
+        width: 100%;
+    }
+}
+
+.DestinationAddress-input-checkbox {
+    align-items: center;
+    display: flex;
+    margin-bottom: 60px;
+}
+
+.DestinationAddress-label-check {
+    width: 100%;
+}
+
+.DestinationAddress-checkbox {
+    height: 50px;
+    width: 50px;
+}
+
+:host ::ng-deep .DestinationAddress-formCorrect {
+    position: absolute;
+    right: -50px;
+    top: 25%;
+}
+
+.DestinationAddress-formCorrect-date {
+    margin: 0 0 0 20px;
+}
+
+.DestinationAddress-content-checkbox {
+    align-items: center;
+    display: flex;
+    gap: 15px;
+    margin-bottom: 60px;
+}

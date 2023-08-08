@@ -1,0 +1,166 @@
+<app-navbar
+    [showStartOver]="true"
+    [showShortIcon]="true"
+></app-navbar>
+<div class="DestinationAddress text-am-white">
+  <div class="DestinationAddress-container" [ngClass]="{ 'DestinationAddress-container--keyboard-active': isShowKeyboard }">
+    <div class="DestinationAddress-title fs-64px">
+        {{ 'Información de John' }}
+    </div>
+    <div class="DestinationAddress-description fs-28px fw-light-x lh-38px">
+        {{ 'Por favor, facilite su información de contacto.' }}
+    </div>
+    <div class="DestinationAddress-content">
+        <div class="DestinationAddress-contentIndications">
+            <div class="DestinationAddress-info fs-32px fw-regular lh-48px">
+                {{ 'Dirección de destino' }}
+            </div>
+        </div>
+        <div class="DestinationAddress-form">
+            <form [formGroup]="destinationAddressForm" (ngSubmit)="onSubmit()">
+                <div class="DestinationAddress-content-checkbox fs-20px">
+                    {{ 'En tránsito' }}
+                    <label class="custom-checkbox">
+                        <input
+                            (change)="toggleChecked()"
+                            [checked]="isChecked"
+                            formControlName="destinationCheck"
+                            id="destinationCheck"
+                            type="checkbox"
+                        />
+                        <span class="checkmark"></span>
+                    </label>
+                    {{ 'Viajo a Estados Unidos únicamente por tránsito.' }}
+                </div>
+                <div class="DestinationAddress-field" *ngIf="!isChecked">
+                    <div class="DestinationAddress-label fs-22px">
+                        {{ 'Dirección' }}
+                    </div>
+                    <div class="DestinationAddress-input">
+                        <input
+                            appAmKeyboard
+                            autocomplete="off"
+                            class="form-control input-control"
+                            [currentFormGroup]="destinationAddressForm"
+                            formControlName="addressDestination"
+                            id="addressDestination"
+                            [isFloat]="false"
+                            [showNav]="true"
+                            type="text"
+                        >
+                    </div>
+                    <app-icon-form-correct
+                        className="DestinationAddress-formCorrect"
+                        idField="addressDestination"
+                        [nameForm]="destinationAddressForm"
+                    ></app-icon-form-correct>
+                </div>
+                <div class="DestinationAddress-field mt-3">
+                    <div class="DestinationAddress-label fs-22px">
+                        {{ 'Ciudad' }}
+                    </div>
+                    <div class="DestinationAddress-input">
+                        <input
+                            appAmKeyboard
+                            autocomplete="off"
+                            class="form-control input-control"
+                            [currentFormGroup]="destinationAddressForm"
+                            formControlName="cityDestination"
+                            id="cityDestination"
+                            [isFloat]="false"
+                            [showNav]="true"
+                            type="text"
+                        >
+                    </div>
+                    <app-icon-form-correct
+                        className="DestinationAddress-formCorrect"
+                        idField="cityDestination"
+                        [nameForm]="destinationAddressForm"
+                    ></app-icon-form-correct>
+                </div>
+                <div class="DestinationAddress-field mt-3">
+                    <div class="DestinationAddress-label fs-22px">
+                        {{ 'Estado/Provincia' }}
+                    </div>
+                    <div class="DestinationAddress-input">
+                        <input
+                            appAmKeyboard
+                            autocomplete="off"
+                            class="form-control input-control"
+                            [currentFormGroup]="destinationAddressForm"
+                            formControlName="stateDestination"
+                            id="stateDestination"
+                            [isFloat]="false"
+                            [showNav]="true"
+                            type="text"
+                        >
+                    </div>
+                    <app-icon-form-correct
+                        className="DestinationAddress-formCorrect"
+                        idField="stateDestination"
+                        [nameForm]="destinationAddressForm"
+                    ></app-icon-form-correct>
+                </div>
+                <div class="DestinationAddress-field mt-3" *ngIf="!isChecked">
+                    <div class="DestinationAddress-label fs-22px">
+                        {{ 'Código postal' }}
+                    </div>
+                    <div class="DestinationAddress-input">
+                        <input
+                            appAmKeyboard
+                            autocomplete="off"
+                            class="form-control input-control"
+                            [currentFormGroup]="destinationAddressForm"
+                            formControlName="postalCodeDestination"
+                            id="postalCodeDestination"
+                            [isFloat]="false"
+                            [showNav]="true"
+                            type="number"
+                        >
+                    </div>
+                    <app-icon-form-correct
+                        className="DestinationAddress-formCorrect"
+                        idField="postalCodeDestination"
+                        [nameForm]="destinationAddressForm"
+                    ></app-icon-form-correct>
+                </div>
+                <div class="DestinationAddress-field mt-3" *ngIf="isChecked">
+                    <div class="DestinationAddress-label fs-22px">
+                        {{ 'Destino' }}
+                    </div>
+                    <div class="DestinationAddress-input">
+                        <input
+                            appAmKeyboard
+                            autocomplete="off"
+                            class="form-control input-control"
+                            [currentFormGroup]="destinationAddressForm"
+                            formControlName="arrivalDestination"
+                            id="arrivalDestination"
+                            [isFloat]="false"
+                            [showNav]="true"
+                            type="text"
+                        >
+                    </div>
+                    <app-icon-form-correct
+                        className="DestinationAddress-formCorrect"
+                        idField="arrivalDestination"
+                        [nameForm]="destinationAddressForm"
+                    ></app-icon-form-correct>
+                </div>
+            </form>
+        </div>
+    </div>
+  </div>
+  <div id="keyboard-content">
+  </div>
+</div>
+<app-am-footer
+    (back)="onBack()"
+    (continue)="onSubmit()"
+    [isDisbaleContinue]="destinationAddressForm.invalid"
+    [showBack]="true"
+    [showContinue]="true"
+    textContinue="CONTINUAR"
+    textOnBack="REGRESAR"
+>
+</app-am-footer>
