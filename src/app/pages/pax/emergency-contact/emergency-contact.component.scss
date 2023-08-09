@@ -1,0 +1,88 @@
+@import 'variables';
+
+.ContactEmergency {
+    display: flex;
+    flex-direction: column;
+    height: 799px;
+}
+
+.ContactEmergency-container {
+    padding: 20px 80px 0 80px;
+
+    &--keyboard-active  {
+        height: 500px;
+        overflow-y: scroll;
+    }
+}
+
+.ContactEmergency-description {
+    border-bottom: 1px solid $white-3sfade;
+    padding: 0 0 20px 0;
+}
+
+.ContactEmergency-content {
+    display: flex;
+    gap: 32px;
+    margin: 38px 0 0 0;
+    width: 100%;
+}
+
+.ContactEmergency-contentIndications {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 200px;
+}
+
+.ContactEmergency-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.ContactEmergency-mandatory {
+    align-items: center;
+    display: flex;
+    gap: 15px;
+}
+
+.ContactEmergency-field {
+    align-items: center;
+    display: flex;
+    position: relative;
+    width: 640px;
+}
+
+.ContactEmergency-label {
+    width: 256px;
+}
+
+.ContactEmergency-input {
+    width: 384px;
+
+    input {
+        height: 50px;
+        width: 100%;
+    }
+}
+
+.ContactEmergency-input-checkbox {
+    align-items: center;
+    display: flex;
+    margin-bottom: 15px;
+}
+
+.ContactEmergency-label-check {
+    width: 320px;
+}
+
+.ContactEmergency-checkbox {
+    height: 50px;
+    width: 50px;
+}
+
+:host ::ng-deep .ContactEmergency-formCorrect {
+    position: absolute;
+    right: -50px;
+    top: 25%;
+}

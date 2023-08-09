@@ -273,5 +273,12 @@
     "expirationDate": "Fecha expiración",
     "issuingCity": "Ciudad emisión",
     "destinationCountry": "País destino"
+  },
+  "contactEmergency":{
+    "textCheckbox": "No tengo contacto de emergencia",
+    "relationship":"Relación",
+    "country":"País",
+    "phone":"Teléfono",
+    "nameContact":"Nombre del contacto"
   }
 }

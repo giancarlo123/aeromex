@@ -1,8 +1,8 @@
-import { Component, ElementRef, OnChanges, OnInit, ViewChild } from '@angular/core';
-import { UntypedFormArray, UntypedFormBuilder, FormControl, UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
-import { ActivatedRouteSnapshot, Router } from '@angular/router';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
-import { LanguagesModalComponent } from '@modals/languages-modal/languages-modal.component';
+// import { LanguagesModalComponent } from '@modals/languages-modal/languages-modal.component';
 @Component({
   selector: 'app-visa',
   templateUrl: './visa.component.html',
@@ -11,20 +11,31 @@ import { LanguagesModalComponent } from '@modals/languages-modal/languages-modal
 
 export class VisaComponent implements OnInit {
   public isShowKeyboard: boolean = false;
-  destinationFromGroup: UntypedFormGroup = new UntypedFormGroup({
-    pnr: new UntypedFormControl(null, [
-      Validators.required
-    ]),
-    firstName: new UntypedFormControl(null, [
-      Validators.required
-    ]),
-    lastName: new UntypedFormControl(null, [
-      Validators.required
-    ])
-  });
-  constructor(private router: Router, public keyboardService: AmKeyboardService) { }
+  isChecked: boolean = false;
+  isCheckedS: boolean = false;
+  visaForm: FormGroup;
+
+  constructor(private router: Router,
+    private formBuilder: FormBuilder,
+    public keyboardService: AmKeyboardService) { }
 
   ngOnInit(): void {
+    this.visaForm = this.formBuilder.group({
+      broadcastDateDay: ['', [Validators.required, Validators.email]],
+      broadcastDateM: ['', [Validators.required, Validators.email]],
+      broadcastDateY: ['', [Validators.required, Validators.email]],
+      expirationDateDd: ['', [Validators.required, Validators.email]],
+      expirationDateMo: ['', [Validators.required, Validators.email]],
+      expirationDateYe: ['', [Validators.required, Validators.email]],
+      type: ['', [Validators.required, Validators.email]],
+      numberVisa: ['', [Validators.required, Validators.email]],
+      broadcastDate: ['', [Validators.required, Validators.email]],
+      expirationDate: ['', [Validators.required, Validators.email]],
+      issuingCity: ['', [Validators.required, Validators.email]],
+      destinationCountry: ['', [Validators.required, Validators.email]],
+      destinationCheck: [false, Validators.required],
+    });
+
     this.keyboardService.getStatusKeyboard().subscribe({
       next: res => {
         this.isShowKeyboard = res
@@ -33,8 +44,13 @@ export class VisaComponent implements OnInit {
   }
 
   onBack() {
-    this.router.navigate(['/flight-info'])
+    this.router.navigate(['/pax/emergency-contact'])
   }
 
+  onSubmit() {
+    if (this.visaForm.valid) {
+      console.log('valores Form ', this.visaForm.value);
+    }
+  }
 
 }
