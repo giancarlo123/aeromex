@@ -26,10 +26,10 @@ export class DestinationAddressComponent implements OnInit {
   ngOnInit() {
     this.destinationAddressForm = this.formBuilder.group({
       destinationCheck: [false],
-      addressDestination: ['', !this.isChecked ? Validators.required : null],
+      addressDestination: ['', Validators.required],
       cityDestination: ['', Validators.required],
       stateDestination: ['', Validators.required],
-      postalCodeDestination: ['', !this.isChecked ? Validators.required : null],
+      postalCodeDestination: ['', Validators.required],
       arrivalDestination: ['', this.isChecked ? Validators.required : null],
     });
 
@@ -58,8 +58,8 @@ export class DestinationAddressComponent implements OnInit {
     this.isChecked = !this.isChecked;
 
     const addressDestination = this.destinationAddressForm.get('addressDestination');
-    const postalCodeDestination = this.destinationAddressForm.get('addressDestination');
-    const arrivalDestination = this.destinationAddressForm.get('addressDestination');
+    const postalCodeDestination = this.destinationAddressForm.get('postalCodeDestination');
+    const arrivalDestination = this.destinationAddressForm.get('arrivalDestination');
 
     if (this.isChecked) {
       arrivalDestination.setValidators([Validators.required]);
@@ -72,5 +72,9 @@ export class DestinationAddressComponent implements OnInit {
       
       arrivalDestination.clearValidators();
     }
+
+    addressDestination.updateValueAndValidity();
+    postalCodeDestination.updateValueAndValidity();
+    arrivalDestination.updateValueAndValidity();
   }
 }
