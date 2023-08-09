@@ -280,5 +280,10 @@
     "country":"País",
     "phone":"Teléfono",
     "nameContact":"Nombre del contacto"
+  },
+  "timatic":{
+    "countryResidence": "País de residencia",
+    "typeStay":"Tipo de estancia",
+    "returnDate":"Fecha de regreso"
   }
 }

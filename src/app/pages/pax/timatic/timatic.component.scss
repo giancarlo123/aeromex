@@ -1,0 +1,110 @@
+@import 'variables';
+
+.timatic {
+    display: flex;
+    flex-direction: column;
+    height: 799px;
+}
+
+.timatic-container {
+    padding: 20px 80px 0 80px;
+
+    &--keyboard-active  {
+        height: 500px;
+        overflow-y: scroll;
+    }
+}
+
+.timatic-description {
+    border-bottom: 1px solid $white-3sfade;
+    padding: 0 0 20px 0;
+}
+
+.timatic-content {
+    display: flex;
+    gap: 32px;
+    margin: 38px 0 0 0;
+    width: 100%;
+}
+
+.timatic-contentIndications {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 200px;
+}
+
+.timatic-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.timatic-mandatory {
+    align-items: center;
+    display: flex;
+    gap: 15px;
+}
+
+.timatic-field {
+    align-items: center;
+    display: flex;
+    position: relative;
+    width: 640px;
+}
+
+.timatic-label {
+    width: 256px;
+}
+
+.timatic-input {
+    width: 384px;
+
+    input {
+        height: 50px;
+        width: 100%;
+    }
+}
+
+.timatic-input-checkbox {
+    align-items: center;
+    display: flex;
+    margin-bottom: 15px;
+}
+
+.timatic-label-check {
+    width: 320px;
+}
+
+.timatic-checkbox {
+    height: 50px;
+    width: 50px;
+}
+
+.timatic-input, .timatic-input-date {
+  width: 384px;
+
+  input {
+      height: 50px;
+      width: 100%;
+  }
+}
+
+.timatic-input-date {
+  width: 295px;
+
+  input {
+      height: 50px;
+      width: auto;
+  }
+
+  .timatic-date {
+      width: 96px;
+  }
+}
+
+:host ::ng-deep .timatic-formCorrect {
+    position: absolute;
+    right: -50px;
+    top: 25%;
+}
