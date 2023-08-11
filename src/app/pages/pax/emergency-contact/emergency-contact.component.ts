@@ -11,6 +11,7 @@ import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboar
 export class EmergencyContactComponent implements OnInit {
   contactInfoForm: FormGroup;
   public isShowKeyboard: boolean = false;
+  isChecked: boolean = false;
   constructor(private router: Router,
     private formBuilder: FormBuilder,
     public keyboardService: AmKeyboardService) { }
@@ -39,5 +40,26 @@ export class EmergencyContactComponent implements OnInit {
     if (this.contactInfoForm.valid) {
       console.log('valores Form ', this.contactInfoForm.value);
     }
+  }
+
+  toggleChecked() {
+    this.isChecked = !this.isChecked;
+    const contactNameContact = this.contactInfoForm.get('contactNameContact')
+    const contactPhone = this.contactInfoForm.get('contactPhone')
+    const contactCountry = this.contactInfoForm.get('contactCountry')
+    const contactRelationship = this.contactInfoForm.get('contactRelationship')
+    if (!this.isChecked) {
+      contactNameContact.setValidators([Validators.required]);
+      contactPhone.setValidators([Validators.required]);
+      contactCountry.setValidators([Validators.required]);
+      contactRelationship.setValidators([Validators.required]);
+ 
+    } else {
+      contactNameContact.clearValidators();
+      contactPhone.clearValidators();
+      contactCountry.clearValidators();
+      contactRelationship.clearValidators();      
+    }
+
   }
 }

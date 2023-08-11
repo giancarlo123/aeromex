@@ -1,165 +1,228 @@
 <app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
 
 
-<section class="d-flex flex-column justify-content-center text-am-white">
-
-  <div class="Passport-container" [ngClass]="{'Passport-container--keyboard-active':isShowKeyboard}">
-    <app-am-pax-title></app-am-pax-title>
-    <div class="row w-100">
-      <div class="col-md-3">
-        <label class="am-sub-title">
-          {{'visaInfo.subTitle' | translate}}
-        </label>
+<div class="ContactEmergency text-am-white">
+  <div class="visa-container" [ngClass]="{ 'visa-container--keyboard-active': isShowKeyboard }">
+    <div class="visa-title fs-64px">
+      {{ 'visaInfo.infoPass' | translate}} JOHN
+    </div>
+    <div class="visa-description fs-28px fw-light-x lh-38px">
+      {{ 'visaInfo.revInfoVisa' | translate}}
+    </div>
+    <div class="visa-content">
+      <div class="visa-contentIndications">
+        <div class="visa-info fs-32px fw-regular lh-48px">
+          <span>{{'visaInfo.subTitle' | translate}}</span>
+          <div class="visa-mandatory">
+            <img alt="" src="../../../assets/images/infoBlue.svg">
+            <span class="fs-20px opacity-60">{{ 'Obligatorio' }}</span>
+          </div>
+        </div>
       </div>
-      <div class="col-md-6">
-        <!-- <div class="m-5"> -->
-        <!-- Input código de reservación appAmInactive -->
-
-        <form class="am-form" [formGroup]="visaForm" (ngSubmit)="onSubmit()">
-          <div class="mb-3 row">
-            <div class="col-sm-3">
+      <div class="visa-form">
+        <form [formGroup]="visaForm" (ngSubmit)="onSubmit()">
+          <div class="visa-field mt-4">
+            <div class="visa-label">
             </div>
-            <div class="col-sm-9">
-              <!-- <input class="form-check-input am-size-check" type="checkbox" value="" id="flexCheckDefault"> -->
-              <label class="custom-checkbox">
-                <input
-                    [checked]="isChecked"
-                    formControlName="destinationCheck"
-                    id="destinationCheck"
-                    type="checkbox"
-                />
-                <span class="checkmark"></span>
-            </label>
-              <label class="form-check-label am-label-check" for="flexCheckDefault">
-                {{'visaInfo.checkNotVisa' | translate}}
-              </label>
-            </div>
-          </div>
-
-          <div class="mb-3 row">
-            <div class="col-sm-3">
-            </div>
-            <div class="col-sm-9">
-              <div class="col-sm-9">
-                <!-- <input class="form-check-input am-size-check" type="checkbox" value="" id="flexCheckDefault"> -->
+            <div class="visa-input-checkbox">
+              <label class="visa-label-check d-flex gap-3">
                 <label class="custom-checkbox">
-                  <input
-                      [checked]="isCheckedS"
-                      formControlName="destinationCheck"
-                      id="destinationCheck"
-                      type="checkbox"
-                  />
+                  <input formControlName="destinationCheck" (change)="toggleChecked()" [checked]="isChecked" id="destinationCheck" required type="checkbox" />
                   <span class="checkmark"></span>
-              </label>
-                <label class="form-check-label am-label-check" for="flexCheckDefault">
-                  {{'visaInfo.checkVisa' | translate}}
                 </label>
-              </div>
+                <span class="visa-label-check-">{{ 'visaInfo.checkNotVisa' | translate}}</span>
+              </label>
             </div>
           </div>
-          <div class="mb-3 row">
-            <div class="col-sm-3">
-              <label for="staticEmail" class="col-form-label fs-28px">{{'visaInfo.type' | translate}}</label>
+          <div class="visa-field mt-4 visa-margin-check">
+            <div class="visa-label">
             </div>
-            <div class="col-sm-9">
-              <input
-
-              appAmKeyboard [currentFormGroup]="visaForm"
-              [isFloat]="false"
-              [showNav]="true"
-              autocomplete="off"
-              formControlName="type"
-              type="text"
-              class="form-control input-height am-width-input am-upper-case"
-              id="type"
-              name="type">
-            </div>
-          </div>
-          <div class="mb-3 row">
-            <div class="col-sm-3">
-              <label for="inputPassword" class="col-form-label fs-28px">{{'visaInfo.numberVisa' |
-                translate}}</label>
-            </div>
-            <div class="col-sm-9">
-              <input appAmKeyboard [currentFormGroup]="visaForm" [isFloat]="false" [showNav]="true" autocomplete="off"
-                 formControlName="numberVisa" type="text"
-                class="form-control input-height am-width-input am-upper-case" id="numberVisa" name="numberVisa"
-               >
+            <div class="visa-input-checkbox">
+              <label class="visa-label-check d-flex gap-3">
+                <label class="custom-checkbox">
+                  <input formControlName="visaCheck" id="visaCheck" 
+                  
+                  required type="checkbox" />
+                  <span class="checkmark"></span>
+                </label>
+                <span class="visa-label-check-">{{ 'visaInfo.checkVisa' | translate}}</span>
+              </label>
             </div>
           </div>
 
-          <div class="mb-3 row">
-            <div class="col-sm-3">
-              <label for="inputPassword" class="col-form-label fs-28px">{{'visaInfo.broadcastDate' | translate}}</label>
+
+          <div class="visa-field" *ngIf="!isChecked">
+            <div class="visa-label fs-18px">
+              {{ 'visaInfo.type' | translate}}
             </div>
-            <div class="d-flex " style="width:300px;">
-              <input appAmKeyboard [currentFormGroup]="visaForm" [isFloat]="false" [showNav]="true" autocomplete="off"
-                 formControlName="broadcastDateDay" [isFloat]="false"
-                placeholder="DD" type="number" class="form-control input-height am-width-input-date am-upper-case"
-                id="broadcastDateDay" name="broadcastDateDay" >
-              <input appAmKeyboard [currentFormGroup]="visaForm" [isFloat]="false" [showNav]="true" placeholder="MM" type="number" autocomplete="off"
-                 formControlName="broadcastDateM"
-                class="form-control input-height am-width-input-date am-upper-case" id="broadcastDateM"
-                name="broadcastDateM" >
-              <input appAmKeyboard [currentFormGroup]="visaForm" [isFloat]="false" [showNav]="true" placeholder="YY" type="number" autocomplete="off"
-                 formControlName="broadcastDateY"
-                class="form-control input-height am-width-input-date am-upper-case" id="broadcastDateY"
-                name="broadcastDateY">
+            <div class="visa-input">
+              <input appAmKeyboard autocomplete="off" class="form-control input-control" [currentFormGroup]="visaForm"
+                formControlName="type" id="type" [isFloat]="false" [showNav]="true" type="text">
             </div>
+            <app-icon-form-correct className="visa-formCorrect" idField="type"
+              [nameForm]="visaForm"></app-icon-form-correct>
           </div>
 
-          <div class="mb-3 row">
-            <div class="col-sm-3">
-              <label for="inputPassword" class="col-form-label fs-28px">{{'visaInfo.expirationDate' |
-                translate}}</label>
+
+          <div class="visa-field mt-4" *ngIf="!isChecked">
+            <div class="visa-label fs-18px">
+              {{ 'visaInfo.numberVisa' | translate}}
             </div>
-            <div class="d-flex " style="width:300px;">
-              <input appAmKeyboard [currentFormGroup]="visaForm" [isFloat]="false" [showNav]="true" placeholder="DD" type="number" autocomplete="off"
-                 formControlName="expirationDateDd"
-                class="form-control input-height am-width-input-date am-upper-case" id="expirationDateDd"
-                name="expirationDateDd" >
-              <input appAmKeyboard [currentFormGroup]="visaForm" [isFloat]="false" [showNav]="true" placeholder="MM" type="number" autocomplete="off"
-                 formControlName="expirationDateMo"
-                class="form-control input-height am-width-input-date am-upper-case" id="expirationDateMo"
-                name="expirationDateMo" >
-              <input appAmKeyboard [currentFormGroup]="visaForm" [isFloat]="false" [showNav]="true" placeholder="YY" type="number" autocomplete="off"
-                 formControlName="expirationDateYe"
-                class="form-control input-height am-width-input-date am-upper-case" id="expirationDateYe"
-                name="expirationDateYe">
+            <div class="visa-input">
+              <input appAmKeyboard autocomplete="off" class="form-control input-control" [currentFormGroup]="visaForm"
+                formControlName="numberVisa" id="numberVisa" [isFloat]="false" [showNav]="true" type="text">
             </div>
+            <!-- <app-icon-form-correct className="visa-formCorrect" idField="numberVisa"
+              [nameForm]="visaForm"></app-icon-form-correct> -->
           </div>
 
-          <div class="mb-3 row">
-            <div class="col-sm-3">
-              <label for="inputPassword" class="col-form-label fs-28px">{{'visaInfo.issuingCity' |
-                translate}}</label>
+          <div class="visa-field mt-4" *ngIf="!isChecked">
+            <div class="visa-label fs-18px">
+              {{ 'visaInfo.broadcastDate' | translate}}
             </div>
-            <div class="col-sm-9">
-              <input appAmKeyboard [currentFormGroup]="visaForm" [isFloat]="false" [showNav]="true" autocomplete="off"
-                 formControlName="issuingCity" type="text"
-                class="form-control input-height am-width-input am-upper-case" id="issuingCity" name="issuingCity">
+            <!-- <div class="visa-input"> -->
+              <div class="visa-input-date d-flex align-items-center gap-1">
+                <input
+                    appAmKeyboard
+                    autocomplete="off"
+                    class="visa-date form-control input-control"
+                    [currentFormGroup]="visaForm"
+                    formControlName="broadcastDateDay"
+                    id="broadcastDateDay"
+                    [isFloat]="false"
+                    placeholder="DD"
+                    [showNav]="true"
+                    type="number"
+                >
+                <input
+                    appAmKeyboard
+                    autocomplete="off"
+                    class="visa-date form-control input-control"
+                    [currentFormGroup]="visaForm"
+                    formControlName="broadcastDateM"
+                    id="broadcastDateM"
+                    [isFloat]="false"
+                    placeholder="MM"
+                    [showNav]="true"
+                    type="number"
+                >
+                <input
+                    appAmKeyboard
+                    autocomplete="off"
+                    class="visa-date form-control input-control"
+                    [currentFormGroup]="visaForm"
+                    formControlName="broadcastDateY"
+                    id="broadcastDateY"
+                    [isFloat]="false"
+                    placeholder="YYYY"
+                    [showNav]="true"
+                    type="number"
+                >
+                <!-- <app-icon-form-correct
+                  className="visa-formCorrect-date"
+                  idD="broadcastDateDay"
+                  idM="broadcastDateM"
+                  idY="broadcastDateY"
+                  [nameForm]="visaForm"
+                  [typeDate]="true"
+                ></app-icon-form-correct> -->
+            <!-- </div> -->
             </div>
+            <!-- <app-icon-form-correct className="visa-formCorrect" idField="returnDate"
+              [nameForm]="visaForm"></app-icon-form-correct> -->
           </div>
 
-          <div class="mb-3 row">
-            <div class="col-sm-3">
-              <label for="inputPassword" class="col-form-label fs-28px">{{'visaInfo.destinationCountry' |
-                translate}}</label>
+
+          <div class="visa-field mt-4" *ngIf="!isChecked">
+            <div class="visa-label fs-18px">
+              {{ 'visaInfo.expirationDate' | translate}}
             </div>
-            <div class="col-sm-9">
-              <input appAmKeyboard [currentFormGroup]="visaForm" [isFloat]="false" [showNav]="true" autocomplete="off"
-                 formControlName="destinationCountry" type="text"
-                class="form-control input-height am-width-input am-upper-case" id="destinationCountry"
-                name="destinationCountry">
+            <!-- <div class="visa-input"> -->
+              <div class="visa-input-date d-flex align-items-center gap-1">
+                <input
+                    appAmKeyboard
+                    autocomplete="off"
+                    class="visa-date form-control input-control"
+                    [currentFormGroup]="visaForm"
+                    formControlName="expirationDateDd"
+                    id="expirationDateDd"
+                    [isFloat]="false"
+                    placeholder="DD"
+                    [showNav]="true"
+                    type="number"
+                >
+                <input
+                    appAmKeyboard
+                    autocomplete="off"
+                    class="visa-date form-control input-control"
+                    [currentFormGroup]="visaForm"
+                    formControlName="expirationDateMo"
+                    id="expirationDateMo"
+                    [isFloat]="false"
+                    placeholder="MM"
+                    [showNav]="true"
+                    type="number"
+                >
+                <input
+                    appAmKeyboard
+                    autocomplete="off"
+                    class="visa-date form-control input-control"
+                    [currentFormGroup]="visaForm"
+                    formControlName="expirationDateYe"
+                    id="expirationDateYe"
+                    [isFloat]="false"
+                    placeholder="YYYY"
+                    [showNav]="true"
+                    type="number"
+                >
+                <!-- <app-icon-form-correct
+                  className="visa-formCorrect-date"
+                  idD="expirationDateDd"
+                  idM="expirationDateMo"
+                  idY="expirationDateYe"
+                  [nameForm]="visaForm"
+                  [typeDate]="true"
+                ></app-icon-form-correct> -->
+            <!-- </div> -->
             </div>
+            <!-- <app-icon-form-correct className="visa-formCorrect" idField="returnDate"
+              [nameForm]="visaForm"></app-icon-form-correct> -->
+          </div>
+
+          
+          <div class="visa-field mt-4" *ngIf="!isChecked">
+            <div class="visa-label fs-18px">
+              {{ 'visaInfo.issuingCity' | translate}}
+            </div>
+            <div class="visa-input">
+              <input appAmKeyboard autocomplete="off" class="form-control input-control" [currentFormGroup]="visaForm"
+                formControlName="issuingCity" id="issuingCity" [isFloat]="false" [showNav]="true" type="tel">
+            </div>
+            <!-- <app-icon-form-correct className="visa-formCorrect" idField="issuingCity"
+              [nameForm]="visaForm"></app-icon-form-correct> -->
+          </div>
+
+          <div class="visa-field mt-4" *ngIf="!isChecked">
+            <div class="visa-label fs-18px">
+              {{ 'visaInfo.destinationCountry' | translate}}
+            </div>
+            <div class="visa-input">
+              <input appAmKeyboard autocomplete="off" class="form-control input-control" [currentFormGroup]="visaForm"
+                formControlName="destinationCountry" id="destinationCountry" [isFloat]="false" [showNav]="true"
+                type="text">
+            </div>
+            <!-- <app-icon-form-correct className="visa-formCorrect" idField="destinationCountry"
+              [nameForm]="visaForm"></app-icon-form-correct> -->
           </div>
 
         </form>
       </div>
     </div>
   </div>
-  <div id="keyboard-content"></div>
-</section>
+  <div id="keyboard-content">
+  </div>
+</div>
+
 
 <app-am-footer (back)="onBack()" [showBack]="true" [showContinue]="true" textContinue="SIGUENTE"
   textOnBack="REGRESAR"></app-am-footer>

@@ -30,6 +30,7 @@
                                 <input
                                     formControlName="contactCheck"
                                     id="contactCheck"
+                                    (change)="toggleChecked()" [checked]="isChecked"
                                     required
                                     type="checkbox"
                                 />
@@ -39,7 +40,7 @@
                         </label>
                     </div>
                 </div>
-                <div class="ContactEmergency-field">
+                <div class="ContactEmergency-field" *ngIf="!isChecked">
                     <div class="ContactEmergency-label fs-18px">
                       {{ 'contactEmergency.nameContact' | translate}}
                     </div>
@@ -62,7 +63,7 @@
                         [nameForm]="contactInfoForm"
                     ></app-icon-form-correct>
                 </div>
-                <div class="ContactEmergency-field mt-4">
+                <div class="ContactEmergency-field mt-4" *ngIf="!isChecked">
                     <div class="ContactEmergency-label fs-18px">
                       {{ 'contactEmergency.country' | translate}}
                     </div>
@@ -85,7 +86,7 @@
                         [nameForm]="contactInfoForm"
                     ></app-icon-form-correct>
                 </div>
-                <div class="ContactEmergency-field mt-4">
+                <div class="ContactEmergency-field mt-4" *ngIf="!isChecked">
                   <div class="ContactEmergency-label fs-18px">
                     {{ 'contactEmergency.phone' | translate}}
                   </div>
@@ -109,7 +110,7 @@
                   ></app-icon-form-correct>
               </div>
 
-              <div class="ContactEmergency-field mt-4">
+              <div class="ContactEmergency-field mt-4" *ngIf="!isChecked">
                 <div class="ContactEmergency-label fs-18px">
                   {{ 'contactEmergency.relationship' | translate}}
                 </div>

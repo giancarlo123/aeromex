@@ -1,41 +1,121 @@
+@import 'variables';
 
-.am-width-input{
-  width: 350px !important;
-  height: 50px !important;
+.visa {
+    display: flex;
+    flex-direction: column;
+    height: 799px;
 }
 
-.am-size-check{
-  height: 30px;
-  width: 30px;
-  margin-right: 10px;
+.visa-container {
+    padding: 20px 80px 0 80px;
+
+    &--keyboard-active  {
+        height: 350px;
+        overflow-y: scroll;
+    }
 }
 
-.w-100{
-  padding-top: 110px;
-}
-.am-label-check{
-  padding-left: 10px;
+.visa-description {
+    border-bottom: 1px solid $white-3sfade;
+    padding: 0 0 20px 0;
 }
 
-.am-sub-title{
-  font-size: 36px;
-  // margin-left: 80px;
+.visa-content {
+    display: flex;
+    gap: 32px;
+    margin: 38px 0 0 0;
+    width: 100%;
 }
 
-.am-width-input-date{
-  display: flex !important;
-  width: 70px !important;
-  height: 50px !important;
+.visa-contentIndications {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 200px;
 }
 
-.Passport-container {
-  padding: 20px 80px 0 80px;
-  &--keyboard-active  {
-      height: 350px;
-      overflow-y: scroll;
+.visa-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.visa-mandatory {
+    align-items: center;
+    display: flex;
+    gap: 15px;
+}
+
+.visa-field {
+    align-items: center;
+    display: flex;
+    position: relative;
+    width: 640px;
+}
+
+.visa-label {
+    width: 256px;
+}
+
+.visa-input {
+    width: 384px;
+
+    input {
+        height: 50px;
+        width: 100%;
+    }
+}
+
+.visa-input-checkbox {
+    align-items: center;
+    display: flex;
+    // margin-bottom: 15px; 
+}
+
+.visa-label-check {
+    width: 320px;
+}
+
+.visa-checkbox {
+    height: 50px;
+    width: 50px;
+}
+
+.visa-input, .visa-input-date {
+  width: 384px;
+
+  input {
+      height: 50px;
+      width: 100%;
   }
 }
 
+.visa-input-date {
+  width: 295px;
+
+  input {
+      height: 50px;
+      width: auto;
+  }
+
+  .visa-date {
+      width: 96px;
+  }
+}
+
+:host ::ng-deep .visa-formCorrect {
+    position: absolute;
+    right: -50px;
+    top: 25%;
+}
+
 .custom-checkbox{
-  margin-bottom: 0px !important;
+  margin-bottom: -5px;
+}
+.visa-margin-check{
+  margin-bottom: 25px;
+}
+
+.visa-label-check-{
+    margin-top: 15px;
 }

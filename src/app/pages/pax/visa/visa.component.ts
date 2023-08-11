@@ -1,8 +1,8 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Component, ElementRef, OnChanges, OnInit, ViewChild } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
-// import { LanguagesModalComponent } from '@modals/languages-modal/languages-modal.component';
+
 @Component({
   selector: 'app-visa',
   templateUrl: './visa.component.html',
@@ -34,6 +34,7 @@ export class VisaComponent implements OnInit {
       issuingCity: ['', [Validators.required, Validators.email]],
       destinationCountry: ['', [Validators.required, Validators.email]],
       destinationCheck: [false, Validators.required],
+      visaCheck: [false, Validators.required],
     });
 
     this.keyboardService.getStatusKeyboard().subscribe({
@@ -51,6 +52,54 @@ export class VisaComponent implements OnInit {
     if (this.visaForm.valid) {
       console.log('valores Form ', this.visaForm.value);
     }
+  }
+
+  toggleChecked() {
+    this.isChecked = !this.isChecked;
+    const broadcastDateDay = this.visaForm.get('broadcastDateDay')
+    const broadcastDateM = this.visaForm.get('broadcastDateM')
+    const broadcastDateY = this.visaForm.get('broadcastDateY')
+    const expirationDateDd = this.visaForm.get('expirationDateDd')
+    const expirationDateMo = this.visaForm.get('expirationDateMo')
+    const expirationDateYe = this.visaForm.get('expirationDateYe')
+    const type = this.visaForm.get('type')
+    const numberVisa = this.visaForm.get('numberVisa')
+    const broadcastDate = this.visaForm.get('broadcastDate')
+    const expirationDate = this.visaForm.get('expirationDate')
+    const issuingCity = this.visaForm.get('issuingCity')
+    const destinationCountry = this.visaForm.get('destinationCountry')
+    const destinationCheck = this.visaForm.get('destinationCheck')
+
+    if (!this.isChecked) {
+      broadcastDateDay.setValidators([Validators.required]);
+      broadcastDateM
+      broadcastDateY.setValidators([Validators.required]);
+      expirationDateDd.setValidators([Validators.required]);
+      expirationDateMo.setValidators([Validators.required]);
+      expirationDateYe.setValidators([Validators.required]);
+      type.setValidators([Validators.required]);
+      numberVisa.setValidators([Validators.required]);
+      broadcastDate.setValidators([Validators.required]);
+      expirationDate.setValidators([Validators.required]);
+      issuingCity.setValidators([Validators.required]);
+      destinationCountry.setValidators([Validators.required]);
+      destinationCheck
+    } else {
+      broadcastDateDay.clearValidators();
+      broadcastDateM.clearValidators();
+      broadcastDateY.clearValidators();
+      expirationDateDd.clearValidators();
+      expirationDateMo.clearValidators();
+      expirationDateYe.clearValidators();
+      type.clearValidators();
+      numberVisa.clearValidators();
+      broadcastDate.clearValidators();
+      expirationDate.clearValidators();
+      issuingCity.clearValidators();
+      destinationCountry.clearValidators();
+      destinationCheck.clearValidators();
+    }
+
   }
 
 }
