@@ -284,6 +284,12 @@
   "timatic":{
     "countryResidence": "País de residencia",
     "typeStay":"Tipo de estancia",
-    "returnDate":"Fecha de regreso"
+    "returnDate":"Fecha de regreso"},
+  "modalSelect": {
+    "residence": {
+      "title": "País de residencia",
+      "subtitle": "Ingresa el país de residencia",
+      "notice": "Selecciona abajo el país de residencia"
+    }
   }
 }
