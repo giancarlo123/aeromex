@@ -1,12 +1,12 @@
 @import 'variables';
 
-.timatic {
+.AMTimatic {
     display: flex;
     flex-direction: column;
     height: 799px;
 }
 
-.timatic-container {
+.AMTimatic-container {
     padding: 20px 80px 0 80px;
 
     &--keyboard-active  {
@@ -15,19 +15,19 @@
     }
 }
 
-.timatic-description {
+.AMTimatic-description {
     border-bottom: 1px solid $white-3sfade;
     padding: 0 0 20px 0;
 }
 
-.timatic-content {
+.AMTimatic-content {
     display: flex;
     gap: 32px;
     margin: 38px 0 0 0;
     width: 100%;
 }
 
-.timatic-contentIndications {
+.AMTimatic-contentIndications {
     align-items: center;
     display: flex;
     flex-direction: column;
@@ -35,29 +35,29 @@
     width: 200px;
 }
 
-.timatic-info {
+.AMTimatic-info {
     display: flex;
     flex-direction: column;
 }
 
-.timatic-mandatory {
+.AMTimatic-mandatory {
     align-items: center;
     display: flex;
     gap: 15px;
 }
 
-.timatic-field {
+.AMTimatic-field {
     align-items: center;
     display: flex;
     position: relative;
     width: 640px;
 }
 
-.timatic-label {
+.AMTimatic-label {
     width: 256px;
 }
 
-.timatic-input {
+.AMTimatic-input {
     width: 384px;
 
     input {
@@ -66,22 +66,22 @@
     }
 }
 
-.timatic-input-checkbox {
+.AMTimatic-input-checkbox {
     align-items: center;
     display: flex;
     margin-bottom: 15px;
 }
 
-.timatic-label-check {
+.AMTimatic-label-check {
     width: 320px;
 }
 
-.timatic-checkbox {
+.AMTimatic-checkbox {
     height: 50px;
     width: 50px;
 }
 
-.timatic-input, .timatic-input-date {
+.AMTimatic-input, .AMTimatic-input-date {
   width: 384px;
 
   input {
@@ -90,7 +90,7 @@
   }
 }
 
-.timatic-input-date {
+.AMTimatic-input-date {
   width: 295px;
 
   input {
@@ -98,12 +98,12 @@
       width: auto;
   }
 
-  .timatic-date {
+  .AMTimatic-date {
       width: 96px;
   }
 }
 
-:host ::ng-deep .timatic-formCorrect {
+:host ::ng-deep .AMTimatic-formCorrect {
     position: absolute;
     right: -50px;
     top: 25%;

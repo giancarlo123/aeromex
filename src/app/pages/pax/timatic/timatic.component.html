@@ -1,52 +1,52 @@
 <app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
-<div class="timatic text-am-white">
-  <div class="timatic-container" [ngClass]="{ 'timatic-container--keyboard-active': isShowKeyboard }">
-    <div class="timatic-title fs-64px">
+<div class="AMTimatic text-am-white">
+  <div class="AMTimatic-container" [ngClass]="{ 'AMTimatic-container--keyboard-active': isShowKeyboard }">
+    <div class="AMTimatic-title fs-64px">
       {{ 'visaInfo.infoPass' | translate}} JOHN
     </div>
-    <div class="timatic-description fs-28px fw-light-x lh-38px">
+    <div class="AMTimatic-description fs-28px fw-light-x lh-38px">
       {{ 'visaInfo.revInfoVisa' | translate}}
     </div>
-    <div class="timatic-content">
-      <div class="timatic-contentIndications">
+    <div class="AMTimatic-content">
+      <div class="AMTimatic-contentIndications">
       </div>
-      <div class="timatic-form">
+      <div class="AMTimatic-form">
         <form [formGroup]="timaticForm" (ngSubmit)="onSubmit()">
 
-          <div class="timatic-field">
-            <div class="timatic-label fs-18px">
+          <div class="AMTimatic-field">
+            <div class="AMTimatic-label fs-18px">
               {{ 'timatic.countryResidence' | translate}}
             </div>
-            <div class="timatic-input">
+            <div class="AMTimatic-input">
               <input appAmKeyboard autocomplete="off" class="form-control input-control"
                 [currentFormGroup]="timaticForm" formControlName="countryResidence" id="countryResidence"
                 [isFloat]="false" [showNav]="true" type="text">
             </div>
-            <app-icon-form-correct className="timatic-formCorrect" idField="countryResidence"
+            <app-icon-form-correct className="AMTimatic-formCorrect" idField="countryResidence"
               [nameForm]="timaticForm"></app-icon-form-correct>
           </div>
-          <div class="timatic-field mt-4">
-            <div class="timatic-label fs-18px">
+          <div class="AMTimatic-field mt-4">
+            <div class="AMTimatic-label fs-18px">
               {{ 'timatic.typeStay' | translate}}
             </div>
-            <div class="timatic-input">
+            <div class="AMTimatic-input">
               <input appAmKeyboard autocomplete="off" class="form-control input-control"
                 [currentFormGroup]="timaticForm" formControlName="typeStay" id="typeStay" [isFloat]="false"
                 [showNav]="true" type="text">
             </div>
-            <app-icon-form-correct className="timatic-formCorrect" idField="typeStay"
+            <app-icon-form-correct className="AMTimatic-formCorrect" idField="typeStay"
               [nameForm]="timaticForm"></app-icon-form-correct>
           </div>
-          <div class="timatic-field mt-4">
-            <div class="timatic-label fs-18px">
+          <div class="AMTimatic-field mt-4">
+            <div class="AMTimatic-label fs-18px">
               {{ 'timatic.returnDate' | translate}}
             </div>
-            <!-- <div class="timatic-input"> -->
-              <div class="timatic-input-date d-flex align-items-center gap-1">
+            <!-- <div class="AMTimatic-input"> -->
+              <div class="AMTimatic-input-date d-flex align-items-center gap-1">
                 <input
                     appAmKeyboard
                     autocomplete="off"
-                    class="timatic-date form-control input-control"
+                    class="AMTimatic-date form-control input-control"
                     [currentFormGroup]="timaticForm"
                     formControlName="expDay"
                     id="expDay"
@@ -58,7 +58,7 @@
                 <input
                     appAmKeyboard
                     autocomplete="off"
-                    class="timatic-date form-control input-control"
+                    class="AMTimatic-date form-control input-control"
                     [currentFormGroup]="timaticForm"
                     formControlName="expMonth"
                     id="expMonth"
@@ -70,7 +70,7 @@
                 <input
                     appAmKeyboard
                     autocomplete="off"
-                    class="timatic-date form-control input-control"
+                    class="AMTimatic-date form-control input-control"
                     [currentFormGroup]="timaticForm"
                     formControlName="expYear"
                     id="expYear"
@@ -80,7 +80,7 @@
                     type="number"
                 >
                 <app-icon-form-correct
-                  className="timatic-formCorrect-date"
+                  className="AMTimatic-formCorrect-date"
                   idD="expDay"
                   idM="expMonth"
                   idY="expYear"
@@ -89,7 +89,7 @@
                 ></app-icon-form-correct>
             <!-- </div> -->
             </div>
-            <app-icon-form-correct className="timatic-formCorrect" idField="returnDate"
+            <app-icon-form-correct className="AMTimatic-formCorrect" idField="returnDate"
               [nameForm]="timaticForm"></app-icon-form-correct>
           </div>
         </form>

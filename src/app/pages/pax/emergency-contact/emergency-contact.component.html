@@ -1,31 +1,31 @@
 <app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
 <!-- <app-am-pax-title></app-am-pax-title> -->
 
-<div class="ContactEmergency text-am-white">
-  <div class="ContactEmergency-container" [ngClass]="{ 'ContactEmergency-container--keyboard-active': isShowKeyboard }">
-    <div class="ContactEmergency-title fs-64px">
+<div class="AMContactEmergency text-am-white">
+  <div class="AMContactEmergency-container" [ngClass]="{ 'AMContactEmergency-container--keyboard-active': isShowKeyboard }">
+    <div class="AMContactEmergency-title fs-64px">
        {{ 'visaInfo.infoPass' | translate}} JOHN
     </div>
-    <div class="ContactEmergency-description fs-28px fw-light-x lh-38px">
+    <div class="AMContactEmergency-description fs-28px fw-light-x lh-38px">
        {{ 'visaInfo.revInfoVisa' | translate}}
     </div>
-    <div class="ContactEmergency-content">
-        <div class="ContactEmergency-contentIndications">
-            <div class="ContactEmergency-info fs-32px fw-regular lh-48px">
+    <div class="AMContactEmergency-content">
+        <div class="AMContactEmergency-contentIndications">
+            <div class="AMContactEmergency-info fs-32px fw-regular lh-48px">
                 <span>{{ 'Verifica tu información de contacto' }}</span>
-                 <div class="ContactEmergency-mandatory">
+                 <div class="AMContactEmergency-mandatory">
                     <img alt="" src="../../../assets/images/infoBlue.svg">
                     <span class="fs-20px opacity-60">{{ 'Obligatorio' }}</span>
                 </div>
             </div>
         </div>
-        <div class="ContactEmergency-form">
+        <div class="AMContactEmergency-form">
             <form [formGroup]="contactInfoForm" (ngSubmit)="onSubmit()">
-                <div class="ContactEmergency-field mt-4">
-                    <div class="ContactEmergency-label">
+                <div class="AMContactEmergency-field mt-4">
+                    <div class="AMContactEmergency-label">
                     </div>
-                    <div class="ContactEmergency-input-checkbox">
-                        <label class="ContactEmergency-label-check d-flex gap-3">
+                    <div class="AMContactEmergency-input-checkbox">
+                        <label class="AMContactEmergency-label-check d-flex gap-3">
                             <label class="custom-checkbox">
                                 <input
                                     formControlName="contactCheck"
@@ -40,11 +40,11 @@
                         </label>
                     </div>
                 </div>
-                <div class="ContactEmergency-field" *ngIf="!isChecked">
-                    <div class="ContactEmergency-label fs-18px">
+                <div class="AMContactEmergency-field" *ngIf="!isChecked">
+                    <div class="AMContactEmergency-label fs-18px">
                       {{ 'contactEmergency.nameContact' | translate}}
                     </div>
-                    <div class="ContactEmergency-input">
+                    <div class="AMContactEmergency-input">
                         <input
                             appAmKeyboard
                             autocomplete="off"
@@ -58,16 +58,16 @@
                         >
                     </div>
                     <app-icon-form-correct
-                        className="ContactEmergency-formCorrect"
+                        className="AMContactEmergency-formCorrect"
                         idField="contactNameContact"
                         [nameForm]="contactInfoForm"
                     ></app-icon-form-correct>
                 </div>
-                <div class="ContactEmergency-field mt-4" *ngIf="!isChecked">
-                    <div class="ContactEmergency-label fs-18px">
+                <div class="AMContactEmergency-field mt-4" *ngIf="!isChecked">
+                    <div class="AMContactEmergency-label fs-18px">
                       {{ 'contactEmergency.country' | translate}}
                     </div>
-                    <div class="ContactEmergency-input">
+                    <div class="AMContactEmergency-input">
                         <input
                             appAmKeyboard
                             autocomplete="off"
@@ -81,16 +81,16 @@
                         >
                     </div>
                     <app-icon-form-correct
-                        className="ContactEmergency-formCorrect"
+                        className="AMContactEmergency-formCorrect"
                         idField="contactCountry"
                         [nameForm]="contactInfoForm"
                     ></app-icon-form-correct>
                 </div>
-                <div class="ContactEmergency-field mt-4" *ngIf="!isChecked">
-                  <div class="ContactEmergency-label fs-18px">
+                <div class="AMContactEmergency-field mt-4" *ngIf="!isChecked">
+                  <div class="AMContactEmergency-label fs-18px">
                     {{ 'contactEmergency.phone' | translate}}
                   </div>
-                  <div class="ContactEmergency-input">
+                  <div class="AMContactEmergency-input">
                       <input
                           appAmKeyboard
                           autocomplete="off"
@@ -104,17 +104,17 @@
                       >
                   </div>
                   <app-icon-form-correct
-                      className="ContactEmergency-formCorrect"
+                      className="AMContactEmergency-formCorrect"
                       idField="contactPhone"
                       [nameForm]="contactInfoForm"
                   ></app-icon-form-correct>
               </div>
 
-              <div class="ContactEmergency-field mt-4" *ngIf="!isChecked">
-                <div class="ContactEmergency-label fs-18px">
+              <div class="AMContactEmergency-field mt-4" *ngIf="!isChecked">
+                <div class="AMContactEmergency-label fs-18px">
                   {{ 'contactEmergency.relationship' | translate}}
                 </div>
-                <div class="ContactEmergency-input">
+                <div class="AMContactEmergency-input">
                     <input
                         appAmKeyboard
                         autocomplete="off"
@@ -128,7 +128,7 @@
                     >
                 </div>
                 <app-icon-form-correct
-                    className="ContactEmergency-formCorrect"
+                    className="AMContactEmergency-formCorrect"
                     idField="contactRelationship"
                     [nameForm]="contactInfoForm"
                 ></app-icon-form-correct>
