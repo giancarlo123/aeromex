@@ -43,6 +43,7 @@ export class ResidenceComponent implements OnInit, AfterViewInit {
     this.countries = []
     this.formResidence.get(field)?.reset();
   }
+
   showModal() {
     const backup = this.countries[0] || null ;
     this.countries = [];

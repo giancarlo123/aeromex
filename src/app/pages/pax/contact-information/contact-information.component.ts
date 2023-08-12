@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
 
@@ -25,7 +25,7 @@ export class ContactInformationComponent implements OnInit {
   ngOnInit() {
     this.contactInfoForm = this.formBuilder.group({
       contactEmail: ['', [Validators.required, Validators.email]],
-      contactPhone: ['', Validators.required],
+      contactPhone: ['', [Validators.required, Validators.max(5)]],
       contactCheck: [false, Validators.required],
     });
 
@@ -33,6 +33,10 @@ export class ContactInformationComponent implements OnInit {
       next: res => {
         this.isShowKeyboard = res
       }
+    });
+
+    this.contactInfoForm.valueChanges.subscribe({
+      next: console.log
     });
   }
 

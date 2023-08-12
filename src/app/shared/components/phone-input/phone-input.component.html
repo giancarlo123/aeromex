@@ -1,0 +1,28 @@
+<form 
+class="PhoneInput {{ className }}"
+[formGroup]="formPhone"
+>
+    <input
+        appAmKeyboard
+        autocomplete="off"
+        class="form-control input-control"
+        [currentFormGroup]="formPhone"
+        formControlName="phone"
+        id="phone"
+        [isFloat]="false"
+        type="text"
+    />
+    <div class="PhoneInput-contentCode" (click)="showModal()">
+        <span class="PhoneInput-country fs-12px text-am-blue-dark">
+            {{ countrySelected }}
+        </span>
+        <img
+            alt=""
+            class="PhoneInput-arrow"
+            src="https://www.iconpacks.net/icons/2/free-arrow-down-icon-3101-thumb.png"
+        />
+    </div>
+    <span class="PhoneInput-ladaCode fs-12px text-am-blue-dark">
+        {{ countryCode }}
+    </span>
+</form>

@@ -39,6 +39,7 @@ import { ConfirmPremierDislaimerComponent } from './modals/confirm-premier-disla
 import {ScanpassportModalComponent} from "@modals/scanpassport-modal/scanpassport-modal.component";
 import { SelectModalComponent } from './modals/select-modal/select-modal.component';
 import { IconFormCorrectComponent } from './components/icon-form-correct/icon-form-correct.component';
+import { PhoneInputComponent } from './components/phone-input/phone-input.component';
 
 
 
@@ -78,7 +79,8 @@ import { IconFormCorrectComponent } from './components/icon-form-correct/icon-fo
     ScanpassportModalComponent,
     ConfirmPremierDislaimerComponent,
     SelectModalComponent,
-    IconFormCorrectComponent
+    IconFormCorrectComponent,
+    PhoneInputComponent
   ],
     exports: [
         NavbarComponent,
@@ -118,7 +120,8 @@ import { IconFormCorrectComponent } from './components/icon-form-correct/icon-fo
         AmScrollComponent,
         AmBagsPassengerComponent,
         NgbModule,
-        IconFormCorrectComponent
+        IconFormCorrectComponent,
+        PhoneInputComponent
     ],
   imports: [
     TranslateModule,
