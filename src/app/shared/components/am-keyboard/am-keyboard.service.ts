@@ -38,7 +38,7 @@ export class AmKeyboardService {
     this.isShow$.next(keyboardActive);
   }
 
-  destroy() {
+  destroy(notify = false) {
     if (this.keyboardRef){
       const isFloat = this.keyboardRef.instance.isFloat;
       this.keyboardRef.destroy();
@@ -48,10 +48,21 @@ export class AmKeyboardService {
         this.divRoot.remove();
         this.isShow = false;
       }
+
+      if(notify) {
+        this.isShow = false;
+      }
     }
   }
 
-  show(type: string, inputReference: HTMLElement, currentControl: UntypedFormControl, showNavigateBar: boolean = false, nameList: string = '', isFloat: boolean = true, isDarkTheme = false): void {
+  show(
+      type: string,
+      inputReference: HTMLElement,
+      currentControl: UntypedFormControl,
+      showNavigateBar: boolean = false,
+      nameList: string = '',
+      isFloat: boolean = true,
+      isDarkTheme = false): void {
     if (this.keyboardRef){
       this.keyboardRef.instance.type = type;
       this.keyboardRef.instance.inputReference = inputReference;
