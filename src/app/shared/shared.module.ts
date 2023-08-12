@@ -38,6 +38,7 @@ import { AlertPremierDisclaimerComponent } from './modals/alert-premier-disclaim
 import { ConfirmPremierDislaimerComponent } from './modals/confirm-premier-dislaimer/confirm-premier-dislaimer.component';
 import {ScanpassportModalComponent} from "@modals/scanpassport-modal/scanpassport-modal.component";
 import { SelectModalComponent } from './modals/select-modal/select-modal.component';
+import { AmPaxTitleComponent } from './components/am-pax-title/am-pax-title.component';
 import { IconFormCorrectComponent } from './components/icon-form-correct/icon-form-correct.component';
 
 
@@ -78,6 +79,7 @@ import { IconFormCorrectComponent } from './components/icon-form-correct/icon-fo
     ScanpassportModalComponent,
     ConfirmPremierDislaimerComponent,
     SelectModalComponent,
+    AmPaxTitleComponent,
     IconFormCorrectComponent
   ],
     exports: [
@@ -118,6 +120,7 @@ import { IconFormCorrectComponent } from './components/icon-form-correct/icon-fo
         AmScrollComponent,
         AmBagsPassengerComponent,
         NgbModule,
+        AmPaxTitleComponent,
         IconFormCorrectComponent
     ],
   imports: [
