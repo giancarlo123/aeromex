@@ -40,6 +40,7 @@ import {ScanpassportModalComponent} from "@modals/scanpassport-modal/scanpasspor
 import { SelectModalComponent } from './modals/select-modal/select-modal.component';
 import { AmPaxTitleComponent } from './components/am-pax-title/am-pax-title.component';
 import { IconFormCorrectComponent } from './components/icon-form-correct/icon-form-correct.component';
+import { PhoneInputComponent } from './components/phone-input/phone-input.component';
 
 
 
@@ -79,6 +80,7 @@ import { IconFormCorrectComponent } from './components/icon-form-correct/icon-fo
     ScanpassportModalComponent,
     ConfirmPremierDislaimerComponent,
     SelectModalComponent,
+    PhoneInputComponent,
     AmPaxTitleComponent,
     IconFormCorrectComponent
   ],
@@ -120,6 +122,7 @@ import { IconFormCorrectComponent } from './components/icon-form-correct/icon-fo
         AmScrollComponent,
         AmBagsPassengerComponent,
         NgbModule,
+        PhoneInputComponent,
         AmPaxTitleComponent,
         IconFormCorrectComponent
     ],

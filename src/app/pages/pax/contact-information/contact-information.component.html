@@ -50,17 +50,12 @@
                         {{ 'Teléfono' }}
                     </div>
                     <div class="ContactInformation-input">
-                        <input
-                            appAmKeyboard
-                            autocomplete="off"
-                            class="form-control input-control"
-                            [currentFormGroup]="contactInfoForm"
+                        <app-phone-input
                             formControlName="contactPhone"
-                            id="contactPhone"
-                            [isFloat]="false"
-                            [showNav]="true"
-                            type="tel"
                         >
+                        <!-- controlTel="contactPhone"
+                            [nameForm]="contactInfoForm" -->
+                        </app-phone-input>
                     </div>
                     <app-icon-form-correct
                         className="ContactInformation-formCorrect"

@@ -1,0 +1,127 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { AbstractControl, ControlValueAccessor, FormControl, FormGroup, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors } from '@angular/forms';
+import { CountriesInt, SelectModalData } from '@app/interfaces';
+import { LocalDataService } from '@app/services/local-data.service';
+import { MessagesService } from '@app/services/messages.service';
+import { TranslateService } from '@ngx-translate/core';
+
+@Component({
+  selector: 'app-phone-input',
+  templateUrl: './phone-input.component.html',
+  styleUrls: ['./phone-input.component.scss'],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      multi: true,
+      useExisting: PhoneInputComponent
+    },
+    { 
+      provide: NG_VALIDATORS,
+      multi: true,
+      useExisting: PhoneInputComponent
+    }
+  ]
+})
+export class PhoneInputComponent implements OnInit, ControlValueAccessor {
+
+  @Input() className = '';
+  // @Input() controlTel = '';
+  // @Input() nameForm: FormGroup;
+
+  formPhone = new FormGroup({
+    phone: new FormControl()
+  });
+
+  countrySelected = 'MEX';
+  countryCode = '+52';
+  phone = '';
+  
+  currentLang = '';
+  countries: CountriesInt[] = [];
+
+  private onChange: any = (val) => {};
+  private onTouched: any = (val) => {};
+
+  constructor(
+    private messageServ: MessagesService,
+    private localServ: LocalDataService,
+    localeServ: TranslateService )
+  {
+    this.currentLang = localeServ.currentLang.replace("-", "_");
+  }
+
+  writeValue(value: any): void {
+    this.phone = value;
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState?(isDisabled: boolean): void {
+  }
+
+  ngOnInit(): void {
+    this.control.valueChanges.subscribe({
+      next: (val) => this.inputPhone = val
+    });
+
+    const { country3, countryCode } = this.localServ.countries.find(country => country.country3 === 'MEX');
+
+    this.countrySelected = country3;
+    this.countryCode = `+${countryCode}`;
+
+    this.inputPhone = '';
+  }
+
+  showModal() {
+    const backup = this.countries[0] || null ;
+    this.countries = [];
+
+    const options: SelectModalData = {
+      title: 'modalSelect.residence.title',
+      subtitle: 'modalSelect.residence.subtitle',
+      notice: 'modalSelect.residence.notice',
+      list: this.localServ.countries
+    };
+
+    this.messageServ.showListSelect(options)
+      .then(res => {
+        this.countrySelected = res.country3;
+        this.countryCode = `+${res.countryCode}`;
+
+        this.inputPhone = this.phone;
+      })
+      .catch(() => {
+        if (backup) {
+          this.countries.push(backup);
+        }
+      })
+      .finally()
+  }
+
+  validate(control: AbstractControl): ValidationErrors | null
+  {
+    return null;
+  }
+
+  set inputPhone(val: string) {
+    this.phone =  val;
+
+    const dataPhone = {
+      countryCode: this.countryCode,
+      phone: this.phone || this.control.value
+    };
+
+    this.onChange(dataPhone);
+    this.onTouched(dataPhone);
+  }
+
+  get control() {
+    return this.formPhone.get('phone');
+  }
+}
