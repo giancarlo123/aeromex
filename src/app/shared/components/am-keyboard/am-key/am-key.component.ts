@@ -1,6 +1,7 @@
 import {Component, Input, OnChanges, OnInit, SimpleChanges} from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { KeyModel } from  '@models/keyModel.model'
+import {AmKeyboardService} from "@components/am-keyboard/am-keyboard.service";
 @Component({
   selector: 'app-am-key',
   templateUrl: './am-key.component.html',
@@ -12,20 +13,14 @@ export class AmKeyComponent implements OnInit/* , OnChanges */ {
   @Input() reference: HTMLElement;
   @Input() currentFormCtr: UntypedFormControl;
   @Input() isDarkTheme = false
-  eventKeypress: KeyboardEvent;
   currentCtrl: UntypedFormControl;
-  constructor() { }
+  constructor(
+      private keyboarServ: AmKeyboardService
+  ) { }
 
   ngOnInit(): void {
     this.currentCtrl = this.currentFormCtr;
-    /* this.eventKeypress = new KeyboardEvent('keyup',{
-      'code': key.code.toString(),
-      'key': key.key
-    });
-    this.reference.onkeyup = (event) => {
-      event.preventDefault();
-      this.addKey(event.key, inputValue);
-    }; */
+
   }
 
   onPressKey(key: KeyModel): void {
@@ -78,13 +73,17 @@ export class AmKeyComponent implements OnInit/* , OnChanges */ {
    * @param inputRef
    */
   validateKey(key: string, inputRef: HTMLInputElement) {
-    if ( key ) {
+    if (key) {
       if (key === '\tr' || (key && key.toUpperCase() === 'BACKSPACE')) {
         this.remove(inputRef.value);
       }
+      else if (key === 'hide') {
+        this.keyboarServ.destroy(true);
+      }
       else {
-        if (inputRef){
-          this.addKey(key, inputRef);
+        if (inputRef) {
+          if(this.validadLen(inputRef.maxLength, this.currentCtrl))
+            this.addKey(key, inputRef);
           // inputRef.dispatchEvent(this.eventKeypress);
         }
       }
@@ -101,12 +100,24 @@ export class AmKeyComponent implements OnInit/* , OnChanges */ {
 
   addKey(key: string, inputValue: HTMLInputElement) {
     const k = key ?  key.toUpperCase() : '';
+    if ((key && key.toUpperCase() === 'SPACE')) {
+      key = ' ';
+    }
     if(k && (k !== '\tr' && k !== "BACKSPACE")) {
-      // inputValue.value += key;
       const value = inputValue.value + key
       this.currentCtrl.setValue(value);
     }
+  }
 
+  private validadLen( inputLen: number, control: UntypedFormControl): boolean {
+    let isValid = true;
+    inputLen = inputLen <= -1 ? 50 : inputLen;
+    const len = control.value.length
+    if(inputLen) {
+      if(len >= inputLen)
+        isValid = false
+    }
+    return isValid
   }
 
 }

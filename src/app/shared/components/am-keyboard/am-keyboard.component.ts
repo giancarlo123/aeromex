@@ -1,7 +1,8 @@
-import { OnDestroy } from '@angular/core';
+import {ElementRef, OnDestroy, QueryList, Renderer2, ViewChild, ViewChildren} from '@angular/core';
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { LoyaltyPrograms, LoyaltyProgramsModel, KeyModel } from '@models/index';
+import {AmKeyboardService} from "@components/am-keyboard/am-keyboard.service";
 
 @Component({
   selector: 'app-am-keyboard',
@@ -18,7 +19,7 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
   isDarkTheme;
 
   private keyboardQwerty = [
-      [ '_', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0'],
+      [ '_', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'hide'],
     [ 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
     [ 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'/*, 'Ñ'*/],
     [ 'aux1','Z', 'X', 'C', 'V', 'B', 'N', 'M', 'aux2', '\tr'],
@@ -31,13 +32,13 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
     [ 'ABC', '0', '\tr']
   ];
   keyBoard: Array<Array<KeyModel>> | Array<any> = [];
-  constructor() {}
+  constructor(
+    private keboardServ: AmKeyboardService
+  ) {}
   ngOnDestroy(): void {}
 
   ngOnInit(): void {
     this.loadKeyboard();
-
-    console.log("[ISDARKTHEME]: ", this.isDarkTheme);
   }
 
   onNext() {
@@ -45,16 +46,40 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
     const currentKey = formKeys.indexOf(this.inputReference.id);
 
     if (currentKey >= 0 && currentKey < formKeys.length) {
-      const nextKey = formKeys[currentKey + 1];
-
-      this.currentFormCtr.parent.get(nextKey);
-      console.log('con NextKey', this.currentFormCtr.parent.get(nextKey));
+      let nextKey = formKeys[currentKey + 1];
+      if(!nextKey) {
+        nextKey = formKeys[0];
+      }
+      const nextControl = this.currentFormCtr.parent.get(nextKey);
+      const nextHtml = document.getElementById(nextKey);
+      console.log('con NextKey', nextControl, nextKey, nextHtml);
+      const el = document.getElementById(nextKey)
+      if(el.getAttribute('type') === 'radio') {
+        this.keboardServ.destroy(true);
+      }
+      el.focus()
     }
-    console.log(this.currentFormCtr.parent.controls, Object.keys(this.currentFormCtr.parent.controls));
-    console.log(this.inputReference.id);
   }
 
-  onPrev() {}
+  onPrev() {
+    const formKeys = Object.keys(this.currentFormCtr.parent.controls);
+    const currentKey = formKeys.indexOf(this.inputReference.id);
+
+    if (currentKey >= 0 && currentKey < formKeys.length) {
+      let nextKey = formKeys[currentKey - 1];
+      if (!nextKey) {
+        nextKey = formKeys[0];
+      }
+      const nextControl = this.currentFormCtr.parent.get(nextKey);
+      const nextHtml = document.getElementById(nextKey);
+      console.log('con NextKey', nextControl, nextKey, nextHtml);
+      const el = document.getElementById(nextKey)
+      if(el.getAttribute('type') === 'radio') {
+        this.keboardServ.destroy(true);
+      }
+      el.focus()
+    }
+  }
 
   pressKey( key: string ) {
     switch (key) {
@@ -135,6 +160,4 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
         break;
     }
   }
-
-
 }
