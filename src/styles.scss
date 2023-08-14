@@ -122,11 +122,25 @@
 .lh-24px {
   line-height: 24px;
 }
+
 .lh-28px {
   line-height: 28px;
 }
+
+.lh-32px {
+  line-height: 32px;
+}
+
+.lh-38px {
+  line-height: 38px;
+}
+
 .lh-45px {
   line-height: 45px;
+}
+
+.lh-48px {
+  line-height: 48px;
 }
 
 .bg-am-darkblue {
@@ -152,7 +166,11 @@
   background: $premier-purple;
 }
 .bg-light {
-  background-color: #fff;
+  background-color: $white;
+}
+
+.bg-light-extra {
+  background-color: $grey-with-background-extra;
 }
 .bg-red {
   background: $red;
@@ -541,3 +559,79 @@ ngb-progressbar {
   padding: 28px 80px;
 }
 
+.am-clear-button{
+  align-items: center;
+  border: 2.5px solid $grey-medium;
+  border-radius: 50%;
+  color: $grey-medium;
+  display: flex;
+  font-size: 25px;
+  height: 32.5px;
+  justify-content: center;
+  position: absolute;
+  right: 5px;
+  top: 2.5px;
+  width: 32.5px;
+}
+
+#keyboard-content {
+  min-height: 450px;
+  width: 1280px;
+}
+
+/* Inicio: Estilos checkbox */
+
+.custom-checkbox {
+  cursor: pointer;
+  display: inline-block;
+  height: 35px;
+  margin-bottom: 12px;
+  padding-left: 25px;
+  position: relative;
+  width: 50px;
+}
+
+.custom-checkbox input {
+  cursor: pointer;
+  height: 0;
+  opacity: 0;
+  position: absolute;
+  width: 0;
+}
+
+.checkmark {
+  background-color: $blue-medium;
+  border-radius: 5px;
+  border: 2px solid $white;
+  height: 50px;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 50px;
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+  background-color: $blue-light;
+}
+
+.checkmark:after {
+  content: "";
+  display: none;
+  position: absolute;
+}
+
+.custom-checkbox input:checked ~ .checkmark:after {
+  display: block;
+}
+
+.custom-checkbox .checkmark:after {
+  left: 33%;
+  top: 10%;
+  width: 15px;
+  height: 30px;
+  border: solid $white;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+/* Fin: Estilos checkbox */

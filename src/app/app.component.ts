@@ -24,6 +24,9 @@ export class AppComponent implements OnInit{
     this.loadAirports();
     this.loadDestinations();
     this.loadLoyaltyPrograms();
+    if (this.localServ.countries) {
+      this.loadCountries();
+    }
 
   }
 
@@ -71,6 +74,17 @@ export class AppComponent implements OnInit{
     () => {
       Airports.setAirports(response);
     });
+  }
+
+  loadCountries() {
+    this.localServ.getCountries().subscribe(
+      {
+        next: (countries) => {
+          this.localServ.countries = countries;
+        },
+        error: () => {}
+      }
+    )
   }
   ngOnInit(): void { }
 }

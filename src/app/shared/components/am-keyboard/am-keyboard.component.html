@@ -1,11 +1,11 @@
-<div class="am-keyboard z-index-100 fs-26px">
+<div class="am-keyboard fs-26px {{ isFloat? 'am-keyboard-position z-index-100' : '' }}" [ngClass]="{'bg-light-extra': !isDarkTheme, 'bg-am-darkblue':isDarkTheme}">
     <div class="am-keyboard-navigation border-am-bottom" *ngIf="showNavigateBar">
-        <button class="am-navigate-button my-4 mx-4 d-flex align-items-center">
+        <button class="am-navigate-button my-4 mx-4 d-flex align-items-center" (click)="onPrev()">
             <i class="fas fa-angle-left fa-2x"></i>
-            <span class="ml-4">Anterior</span>
+            <span class="ml-4">Campo Anterior</span>
         </button>
-        <button class="am-navigate-button my-4 mx-4 d-flex align-items-center ">
-            <span class="mr-4">Siguiente</span>
+        <button class="am-navigate-button my-4 mx-4 d-flex align-items-center" (click)="onNext()">
+            <span class="mr-4">Campo Siguiente</span>
             <i class="fas fa-angle-right fa-2x"></i>
 
         </button>
@@ -13,11 +13,12 @@
    <div class="d-flex flex-column justify-content-center align-items-center w-100" *ngIf="!nameList">
         <div class="am-keyboard-numeric" *ngFor="let row of keyBoard" >
             <div *ngFor="let key of row">
-                <app-am-key 
+                <app-am-key
                     [key]="key"
                     [type]="'text'"
                     [reference]=inputReference
                     [currentFormCtr]="currentFormCtr"
+                    [isDarkTheme]="isDarkTheme"
                     *ngIf="inputReference">
                 </app-am-key>
             </div>

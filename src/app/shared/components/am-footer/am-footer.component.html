@@ -1,4 +1,4 @@
-<div class="am-footer am-theme-ligth animate__animated animate__fadeInUp" [ngClass]="theme"
+<div class="am-footer animate__animated animate__fadeInUp {{ theme }}"
     [ngClass]="{
         'AmFooter-adapterLuggage': weightBag,
         'justify-content-end': flow === flowType.PRINT_TAG && !showBack,
@@ -8,8 +8,8 @@
     }">
     <button class="am-button am-button-ligth" (click)="onBack()" *ngIf="showBack"
         [ngClass]="{
-            'am-button-ligth': theme === 'am-theme-ligth',
-            'am-button-dark': theme === 'am-theme-blue',
+            'am-button-ligth': !themeDark,
+            'am-button-dark': themeDark,
             'AmFooter-changeSizeWeight': weightBag,
             'AmFooter-changeSizeTotal': showTotal
         }">
@@ -22,8 +22,8 @@
     </div>
     <button class="am-button am-button-ligth" (click)="onOptional()" *ngIf="showOptionalButton"
         [ngClass]="{
-            'am-button-ligth': theme === 'am-theme-ligth',
-            'am-button-dark': theme === 'am-theme-blue',
+            'am-button-ligth': !themeDark,
+            'am-button-dark': themeDark,
             'AmFooter-changeSizeWeight': weightBag,
             'AmFooter-changeSizeTotal': showTotal
         }">

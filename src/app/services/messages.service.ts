@@ -1,5 +1,8 @@
 import { Injectable } from '@angular/core';
 import Swal from 'sweetalert2'
+import {SelectModalComponent} from "@modals/select-modal/select-modal.component";
+import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
+import {SelectModalData} from "@interfaces/*";
 
 
 @Injectable({
@@ -21,7 +24,9 @@ export class MessagesService {
     }
   }
 
-  constructor() {}
+  constructor(
+    private modalService: NgbModal
+  ) {}
 
   successMessage(title: string, text: string, callback: any = () => {} ) {
     Swal.fire({
@@ -87,6 +92,21 @@ export class MessagesService {
       confirmButtonText: 'Continuar',
 
     })
+  }
+
+  showListSelect(options: SelectModalData): Promise<any> {
+    const { title, subtitle, notice, list } = options
+    const modalRef = this.modalService.open(SelectModalComponent, {
+      fullscreen: true,
+      centered: true,
+      keyboard: false,
+      backdrop: true,
+    });
+    modalRef.componentInstance.title = title;
+    modalRef.componentInstance.subtitle = subtitle;
+    modalRef.componentInstance.notice = notice;
+    modalRef.componentInstance.list = list;
+    return modalRef.result;
   }
 
 }

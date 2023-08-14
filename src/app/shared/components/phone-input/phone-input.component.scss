@@ -1,0 +1,38 @@
+@import 'variables';
+
+.PhoneInput {
+    height: 50px;
+    position: relative;
+    width: 384px;
+
+    input {
+        height: 100%;
+        padding-left: 118px;
+        width: 100%;
+    }
+}
+
+.PhoneInput-contentCode {
+    align-items: center;
+    border-right: 1px solid $grey-light;
+    cursor: pointer;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    height: 100%;
+    left: 7px;
+    position: absolute;
+    padding: 0 15px 0 0;
+    top: 0;
+}
+
+.PhoneInput-arrow{
+    height: 10px;
+    width: 10px;
+}
+
+.PhoneInput-ladaCode {
+    left: 80px;
+    position: absolute;
+    top: 13px;
+}

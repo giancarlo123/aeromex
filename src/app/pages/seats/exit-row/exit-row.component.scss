@@ -1,0 +1,24 @@
+@import '../../../../assets/theme/variables';
+.AMExitRow_container {
+  display: flex;
+  height: 100%;
+  padding: 109px 126px 0 129px;
+}
+
+.AMExitRow_info_container {
+  margin-left: 33px;
+}
+
+.AMExitRow_list_container {
+  display: flex;
+  margin-top: 30px;
+  ul {
+    width: 50%;
+    li {
+      margin: 18px 0;
+
+    }::marker{
+       color: $blue-dark !important;
+     }
+  }
+}

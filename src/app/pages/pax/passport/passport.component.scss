@@ -1,0 +1,157 @@
+@import 'variables';
+
+.Passport {
+    display: flex;
+    flex-direction: column;
+    height: 799px;
+}
+
+.Passport-container {
+    padding: 20px 80px 0 80px;
+
+    &--keyboard-active  {
+        height: 500px;
+        overflow-y: scroll;
+    }
+}
+
+.Passport-description {
+    border-bottom: 1px solid $white-3sfade;
+    padding: 0 0 20px 0;
+}
+
+.Passport-content {
+    display: flex;
+    gap: 32px;
+    margin: 38px 0 0 0;
+    width: 100%;
+}
+
+.Passport-contentScan {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 352px;
+}
+
+.Passport-scanning {
+    border-radius: 5px;
+    border: 1px solid $white-sfade;
+    display: flex;
+    flex-direction: column;
+    height: 392px;
+    width: 100%;
+}
+
+.Passport-verified {
+    align-items: center;
+    border-radius: 5px 5px 0 0;
+    display: flex;
+    gap: 16px;
+    height: 60px;
+    justify-content: center;
+
+    &--correct {
+        background: $green;
+    }
+    
+    &--incorrect {
+        background: $am-blue;
+    }
+}
+
+.Passport-iconVerified {
+    img {
+        height: 30px;
+        width: 30px;
+    }
+}
+
+.Passport-info {
+    background: $white;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 266px;
+    padding: 20px 15px;
+}
+
+.Passport-advertisement {
+    display: flex;
+    gap: 6px;
+}
+
+.Passport-scanAgain {
+    align-items: center;
+    background: $blue-medium-dark;
+    border-radius: 0 0 5px 5px;
+    display: flex;
+    gap: 16px;
+    height: 66px;
+    justify-content: center;
+}
+
+.Passport-iconScanAgain {
+    img {
+        height: 50px;
+        width: 50px;
+    }
+}
+
+.Passport-enterDataManually {
+    text-decoration-line: underline;
+}
+
+.Passport-field {
+    align-items: center;
+    display: flex;
+    position: relative;
+    width: 640px;
+}
+
+.Passport-label {
+    width: 256px;
+}
+
+.Passport-input, .Passport-input-date {
+    width: 384px;
+
+    input {
+        height: 50px;
+        width: 100%;
+    }
+}
+
+.Passport-input-date {
+    width: 295px;
+
+    input {
+        height: 50px;
+        width: auto;
+    }
+
+    .Passport-date {
+        width: 96px;
+    }
+}
+
+:host ::ng-deep .Passport-formCorrect {
+    position: absolute;
+    right: -50px;
+    top: 25%;
+}
+
+:host ::ng-deep .Passport-formCorrect-date {
+    margin: 0 0 0 20px;
+}
+
+.Passport-input-radio {
+    display: flex;
+    gap: 43px;
+}
+
+.Passport-control-radio {
+    height: 20px;
+    width: 20px;
+}

@@ -1,0 +1,50 @@
+@import "variables";
+.AMSelectModal {
+  align-items: start;
+  color: $blue-dark;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+
+  div:first-child {
+    border-bottom: 1px solid $grey-medium;
+    width: 100%;
+  }
+  .AMSelectModal_content{
+    padding: 26px 130px 0 130px;
+  }
+
+  .AMSelectModal_selections {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: start;
+    min-height: 180px;
+
+    button {
+      background: $white;
+      border: 1px solid $grey-dark;
+      border-radius: 22px;
+      color: $blue-light;
+      margin: 12.5px 20px;
+      max-width: 300px;
+      padding: 12.5px 0;
+      text-align: center;
+      white-space: nowrap;
+      width: 300px;
+    }
+  }
+}
+
+.input-control {
+  font-size: 42px !important;
+  height: 66px;
+  font-weight: normal !important;
+}
+.am-clear-button {
+  height: 60px;
+  width: 60px;
+  font-size: 45px;
+}

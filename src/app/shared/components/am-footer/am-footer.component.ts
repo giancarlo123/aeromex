@@ -17,7 +17,7 @@ export class AmFooterComponent implements OnInit {
   @Input() textContinue = 'CONTINUE';
   @Input() textOnBack = 'GO BACK';
   @Input() textOptionalButton = 'CHANGE SEATS';
-  @Input() theme = 'am-theme-ligth';
+  @Input() themeDark = false;
   @Input() weightBag = false;
   @Input() totalFooter = 0;
 
@@ -29,6 +29,8 @@ export class AmFooterComponent implements OnInit {
 
   flowType = FLOW_FOOTER;
 
+  theme: String;
+
   constructor() {
     this.addToCar = new EventEmitter();
     this.back = new EventEmitter();
@@ -38,6 +40,7 @@ export class AmFooterComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.theme = this.themeDark ? 'am-theme-dark' : 'am-theme-light';
   }
 
   onAddToCar(): void {

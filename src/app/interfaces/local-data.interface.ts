@@ -6,3 +6,26 @@ export interface LoyaltyProgramsInt {
     max: number;
     allowAlpha: boolean
 }
+
+export interface CountriesInt {
+  en_US: string,
+  ja_JP: string,
+  kr_KR: string,
+  zh_CN: string,
+  du_NL: string,
+  pt_PT: string,
+  fr_FR: string,
+  es_MX: string,
+  searchCriteria: Array<string>,
+  countryCode: string,
+  country3: string,
+  country: string
+}
+
+
+export interface SelectModalData {
+  title: string;
+  subtitle: string;
+  notice: string;
+  list: Array<CountriesInt | any>
+}
