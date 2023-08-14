@@ -30,14 +30,18 @@ import { LoyaltyProgramsPipe } from '@pipes/loyalty-programs.pipe';
 import { AmShowVideoComponent } from './components/am-show-video/am-show-video.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AmScrollComponent } from '@components/am-scroll/am-scroll.component';
-import { AmCounterComponent } from './components/am-counter/am-counter.component';
+import { AmCounterComponent } from './components/am-bags-table-components/am-counter/am-counter.component';
 import { AmBagsBannerComponent } from '@components/am-bags-banner/am-bags-banner.component';
-import { AmBagsTableComponent } from './components/am-bags-table/am-bags-table.component';
-import { AmBagsPassengerComponent } from './components/am-bags-passenger/am-bags-passenger.component';
+import { AmBagsTableComponent } from './components/am-bags-table-components/am-bags-table/am-bags-table.component';
+import { AmBagsPassengerComponent } from './components/am-bags-table-components/am-bags-passenger/am-bags-passenger.component';
 import { AlertPremierDisclaimerComponent } from './modals/alert-premier-disclaimer/alert-premier-disclaimer.component';
 import { ConfirmPremierDislaimerComponent } from './modals/confirm-premier-dislaimer/confirm-premier-dislaimer.component';
 import {ScanpassportModalComponent} from "@modals/scanpassport-modal/scanpassport-modal.component";
 import { SelectModalComponent } from './modals/select-modal/select-modal.component';
+import { AmInputComponent } from './components/am-input/am-input.component';
+import { AmBagsPaymentComponent } from './components/am-bags-table-components/am-bags-payment/am-bags-payment.component';
+import { AmBagsFooterCountBagsComponent } from './components/am-bags-table-components/am-bags-footer-count-bags/am-bags-footer-count-bags.component';
+import { AmBagStatusComponent } from './components/am-bags-table-components/am-bag-status/am-bag-status.component';
 
 
 
@@ -76,7 +80,11 @@ import { SelectModalComponent } from './modals/select-modal/select-modal.compone
     ConfirmPremierDislaimerComponent,
     ScanpassportModalComponent,
     ConfirmPremierDislaimerComponent,
-    SelectModalComponent
+    SelectModalComponent,
+    AmInputComponent,
+    AmBagsPaymentComponent,
+    AmBagsFooterCountBagsComponent,
+    AmBagStatusComponent
   ],
     exports: [
         NavbarComponent,
@@ -115,6 +123,7 @@ import { SelectModalComponent } from './modals/select-modal/select-modal.compone
         AmBagsTableComponent,
         AmScrollComponent,
         AmBagsPassengerComponent,
+        AmInputComponent,
         NgbModule
     ],
   imports: [

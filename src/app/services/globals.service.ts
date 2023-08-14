@@ -1,5 +1,8 @@
 import { Injectable } from '@angular/core';
-import {BookedSegmentInt, BookedTravelerInt, LanguagesInt, PNRLookupInt} from '@interfaces/';
+import { Segment } from '@app/models/cart/segment.model';
+import { Passenger } from '@app/models/passenger.model';
+import { Reservation } from '@app/models/reservation.model';
+import { LanguagesInt} from '@interfaces/';
 
 @Injectable({
   providedIn: 'root'
@@ -42,20 +45,24 @@ export class GlobalsService {
       }
     ];
   languageSelected: LanguagesInt = this.languages[0];
-  pnrLookUp: PNRLookupInt | null = null;
-  selectedTrip: BookedSegmentInt | null  = null;
-  passengersTrip: Array<BookedTravelerInt> = [];
-  passengerSelected: BookedTravelerInt | null = null;
+  pnrLookUp:  Array<Reservation> = [];
+  selectedTrip: Segment | null  = null;
+  passengersTrip: Array<Passenger> = [];
+  passengerSelected: Passenger | null = null;
+
+  reservation: Reservation | null = null;
+  selectedSegment: Segment | null = null;
+
   constructor() { }
 
-  setPNRLookUp( pnr: PNRLookupInt ): void {
-    if ( pnr || Object.keys( pnr ).length > 0 ) {
-      this.pnrLookUp = pnr;
-      sessionStorage.setItem('pnrLookUp', JSON.stringify(pnr));
+  setPNRLookUp( reservation: Array<Reservation>): void {
+    if ( reservation || Object.keys( reservation ).length > 0 ) {
+      this.pnrLookUp = reservation;
+      sessionStorage.setItem('pnrLookUp', JSON.stringify(reservation));
     }
   }
 
-  getPNRLookup(): PNRLookupInt {
+  getPNRLookup(): Array<Reservation>{
     if ( this.pnrLookUp ){
       return this.pnrLookUp;
     }
@@ -63,14 +70,14 @@ export class GlobalsService {
     return sessionPNR ? JSON.parse(sessionPNR) : {};
   }
 
-  setSelectedTrip( segment: BookedSegmentInt ): void {
-    if ( segment || Object.keys( segment ).length > 0 ) {
+  setSelectedTrip( segment: Segment ): void {
+    if (segment) {
       this.selectedTrip = segment;
       sessionStorage.setItem('selectedTrip', JSON.stringify(segment));
     }
   }
 
-  getSelectedTrip(): BookedSegmentInt {
+  getSelectedTrip(): Segment {
     if (this.selectedTrip){
       return this.selectedTrip;
     }
@@ -79,14 +86,15 @@ export class GlobalsService {
     this.selectedTrip =  sessionTrip;
     return sessionTrip;
   }
-  setPassengers( passengers:  Array<BookedTravelerInt>): void {
+
+  setPassengers( passengers:  Array<Passenger>): void {
     if ( passengers || Object.keys( passengers ).length > 0 ) {
       this.passengersTrip = passengers;
       sessionStorage.setItem('passengers', JSON.stringify(passengers));
     }
   }
 
-  getPassengers(): Array<BookedTravelerInt> {
+  getPassengers(): Array<Passenger> {
     if (this.passengersTrip.length > 0) {
       return this.passengersTrip;
     }
@@ -96,10 +104,10 @@ export class GlobalsService {
     this.passengersTrip =  sessionTrip;
     return sessionTrip;
   }
-  setPassengerSelected(passenger: BookedTravelerInt) {
+  setPassengerSelected(passenger: Passenger) {
     this.passengerSelected = passenger;
   }
-  getPassengerSelected(passenger: BookedTravelerInt) {
+  getPassengerSelected(passenger: Passenger) {
     console.info(passenger)
     return this.passengerSelected
   }

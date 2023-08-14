@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-bag-selection',
@@ -6,10 +7,31 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./bag-selection.component.scss']
 })
 export class BagSelectionComponent implements OnInit {
+
   isPremier = true;
-  constructor() { }
+  passengers:[];
+  country: string = 'MEX'
+  frm:FormGroup;
+
+  constructor(
+    private formBuilder: FormBuilder,
+  ) { }
 
   ngOnInit(): void {
+    this.formInit();
   }
 
+  formInit(){
+    this.frm = this.formBuilder.group({
+      name: ['', Validators.required],
+    });
+  }
+
+  get nameField () : AbstractControl{
+    return this.frm.get('name');
+  }
+
+  submit(){
+    console.log('[Datos del formulario]',this.frm.value);
+  }
 }

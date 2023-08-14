@@ -7,6 +7,8 @@ import { GlobalsService } from '@services/globals.service';
 import { MessagesService } from '@services/messages.service';
 import { environment } from '@env/environment';
 import { AirportsInt, BookedSegmentInt, ErrorInt, PNRLookupInt } from '../../interfaces'
+import { Reservation } from '@app/models/reservation.model';
+import { Segment } from '@app/models/cart/segment.model';
 
 @Component({
   selector: 'app-flight-info',
@@ -15,7 +17,7 @@ import { AirportsInt, BookedSegmentInt, ErrorInt, PNRLookupInt } from '../../int
 })
 export class FlightInfoComponent implements OnInit {
   showFooter = false;
-  selectedTrip: BookedSegmentInt;
+  selectedTrip: Segment;
   language: string = '';
   airportsList: Array<AirportsInt> = [];
   titleDest = '';
@@ -45,7 +47,7 @@ export class FlightInfoComponent implements OnInit {
         () => {
           this.airportsList = airportsResponse as Array<AirportsInt>;
           let arrival = this.airportsList.find((airport: AirportsInt) => {
-            return airport.code === this.selectedTrip.segment.arrivalAirport;
+            return airport.code === this.selectedTrip.arrivalAirport;
           });
           if (arrival){
             this.titleDest = arrival.es_MX;
@@ -53,9 +55,9 @@ export class FlightInfoComponent implements OnInit {
             this.loadImage(foudDestination);
           }
         });
-      this.status = this.selectedTrip.segment.flightStatus.replace('_', ' ')
-      this.flight = `${ this.selectedTrip.segment.operatingCarrier } ${ this.selectedTrip.segment.marketingFlightCode}`
-      this.selectedTrip.segment.estimatedArrivalTime;
+      this.status = this.selectedTrip.flightStatus.replace('_', ' ')
+      this.flight = `${ this.selectedTrip.flightNumber}`
+      this.selectedTrip.estimatedArrivalTime;
 
       // this.selectedTrip.segment.stops.length > 0
       setTimeout(() => {
@@ -78,7 +80,7 @@ export class FlightInfoComponent implements OnInit {
   }
 
   getDateAbording() {
-    const { boardingTime } = this.selectedTrip.segment;
+    const { boardingTime } = this.selectedTrip;
     const abording = new Date();
     let  dateAbording = '';
     let arrayDAbording: Array<string> = [];
@@ -91,8 +93,8 @@ export class FlightInfoComponent implements OnInit {
     return abording;
   }
 
-  getPassengers(pnrLookUp: PNRLookupInt) {
-    const passengers = pnrLookUp._collection[0].carts._collection[0].travelerInfo._collection;
+  getPassengers(pnrLookUp: Reservation[]) {
+    const passengers = pnrLookUp[0].passengers;
     this.global.setPassengers(passengers);
   }
 

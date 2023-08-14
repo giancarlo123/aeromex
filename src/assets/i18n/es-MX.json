@@ -238,6 +238,11 @@
         "bagsPayment": "Pagados",
         "price": "Precio"
       }
+    },
+    "bags-payment":{
+      "bags20Kg": "20 KG",
+      "bags25Kg": "25 KG",
+      "bags32Kg": "32 KG"
     }
 
   },

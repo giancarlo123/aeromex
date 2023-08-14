@@ -6,6 +6,7 @@ import { BookedTravelerInt } from '@interfaces/';
 import { GlobalsService } from '@services/globals.service';
 import { MessagesService } from '@services/messages.service';
 import { UpgradePremierModalComponent } from 'src/app/shared/modals/upgrade-premier-modal/upgrade-premier-modal.component';
+import { Passenger } from '@app/models/passenger.model';
 
 @Component({
   selector: 'app-choose-passagers',
@@ -13,7 +14,7 @@ import { UpgradePremierModalComponent } from 'src/app/shared/modals/upgrade-prem
   styleUrls: ['./choose-passagers.component.scss']
 })
 export class ChoosePassagersComponent implements OnInit {
-  passengers: Array<BookedTravelerInt> = [];
+  passengers: Array<Passenger> = [];
   formPassengers: UntypedFormGroup;
   @ViewChild('selectAll') checkAll: ElementRef;
   constructor(
@@ -46,7 +47,7 @@ export class ChoosePassagersComponent implements OnInit {
   onSelectedAll() {
 
     if ( this.passengers.length > 0){
-      this.passengers.forEach( (passenger: BookedTravelerInt) => {
+      this.passengers.forEach( (passenger: Passenger) => {
         passenger.isSelectedToCheckin = !passenger.isSelectedToCheckin;
       });
     }
@@ -79,7 +80,7 @@ export class ChoosePassagersComponent implements OnInit {
   validateCheck(): void {
     // this.passengers[index].isSelectedToCheckin = this.passengersArray.controls[index].value; // se comenta por uso de ReactiveForms
     setTimeout(() => {
-      const selected =  this.passengers.some((element: BookedTravelerInt) => {
+      const selected =  this.passengers.some((element: Passenger) => {
         return element.isSelectedToCheckin === false;
       });
       this.setCheckedAll(selected)

@@ -24,11 +24,11 @@
     </div>
     <div class="col-md-auto">
       <app-button
-        width="340px"
-        text="touchScreen"
         height="63px"
-        theme="transparent"
         text="VER POLÍTICA DE EQUIPAJE"
+        text="touchScreen"
+        theme="transparent"
+        width="340px"
       ></app-button>
     </div>
   </div>
@@ -47,11 +47,33 @@
   <div class="row">
     <div class="col-md-12 mt-4">
       <am-bags-table
-      [hasBags32Kg] = "true"
-      [hasBags25Kg] = "true"
-      [hasBags20Kg] = "true">
+        [hasBags20Kg]= "true"
+        [hasBags32Kg]="true"
+        [hasBagPayment]="true"
+        [passengers]="passengers"
+      >
       </am-bags-table>
     </div>
   </div>
+
+  <div class="row">
+    <div class="col-md-8">
+      <form [formGroup]="frm">
+        <div class="row">
+          <div class="col-md-4">
+            <am-input formControlName="name" [setCountry]="country"></am-input>
+            <p>{{nameField.value}}</p>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="col-md-4">
+      <input type="text" placeholder="Mex" class="form-control" id="country" name="country" [(ngModel)]="country"/>
+    </div>
+    <div class="col-md-4">
+      <button (click)="submit()">Continuar</button>
+    </div>
+  </div>
+
 </div>
 <app-am-footer [showContinue]="true" [showBack]="true"> </app-am-footer>

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { Passenger } from '@app/models/passenger.model';
 import { BookedTravelerInt } from '@interfaces/';
 import { GlobalsService } from '@services/globals.service';
 
@@ -9,7 +10,7 @@ import { GlobalsService } from '@services/globals.service';
   styleUrls: ['./frequent-flyer.component.scss']
 })
 export class FrequentFlyerComponent implements OnInit {
-  passengers: Array<BookedTravelerInt> = [];
+  passengers: Array<Passenger> = [];
   constructor(
     private router: Router,
     private globals: GlobalsService
@@ -25,7 +26,7 @@ export class FrequentFlyerComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  onAdd(item: BookedTravelerInt) {
+  onAdd(item: Passenger) {
     if ( item) {
       this.globals.passengerSelected = item;
       this.router.navigate(['/frequent-flyer/detail'])

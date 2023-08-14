@@ -6,8 +6,8 @@ export class BookedSegmentChoiceCollection {
   constructor(segmentChoices) {
     this._collection = [];
     if (segmentChoices != null && segmentChoices._collection != null) {
-      for (var index = 0; index < segmentChoices._collection.length; index++) {
-        var segmentChoice = segmentChoices._collection[index];
+      for (let index = 0; index < segmentChoices._collection.length; index++) {
+        let segmentChoice = segmentChoices._collection[index];
         const segmentChoise = new SegmentChoice({segmentChoice});
         if (segmentChoise != null) {
           this.addSegmentChoice(segmentChoice);
@@ -26,8 +26,8 @@ addSegmentChoice (segmentChoice) {
 };
 
 clearSeats () {
-    for (var index = 0; index < this._collection.length; index++) {
-        var segmentChoice = this._collection[index];
+    for (let index = 0; index < this._collection.length; index++) {
+        let segmentChoice = this._collection[index];
         segmentChoice.clearSeat();
     }
 };
@@ -37,7 +37,7 @@ clearSeats () {
  * @param segmentCode
  */
 clearSeat (segmentCode) {
-    var segmentChoice = this.findSegmentChoice(segmentCode);
+    let segmentChoice = this.findSegmentChoice(segmentCode);
     if (segmentChoice != null) {
         segmentChoice.clearSeat();
     }
@@ -48,8 +48,8 @@ clearSeat (segmentCode) {
  * @param bookedSegmentChoiceCollection
  */
 merge (bookedSegmentChoiceCollection) {
-    for (var index = 0; index < bookedSegmentChoiceCollection._collection.length; index++) {
-        var segmentChoice = bookedSegmentChoiceCollection._collection[index];
+    for (let index = 0; index < bookedSegmentChoiceCollection._collection.length; index++) {
+        let segmentChoice = bookedSegmentChoiceCollection._collection[index];
         this.addSegmentChoice(segmentChoice);
     }
 };
@@ -69,9 +69,9 @@ removeSegmentChoice (segmentChoiceToRemove: SegmentChoice) {
 };
 
 getSeatBalance () {
-    var total = 0;
-    for (var index = 0; index < this._collection.length; index++) {
-        var segmentChoice = this._collection[index];
+    let total = 0;
+    for (let index = 0; index < this._collection.length; index++) {
+        let segmentChoice = this._collection[index];
         total += segmentChoice.getSeatBalance();
     }
     return total;
