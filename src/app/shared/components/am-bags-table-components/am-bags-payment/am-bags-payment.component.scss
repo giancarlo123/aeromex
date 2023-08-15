@@ -1,8 +1,7 @@
-.bags-payment-content{
+.AmBagsPayment-content{
   width: 100%;
 
-
-  .item{
+  .AmBagsPayment-item{
     align-items: center;
     display: flex;
     flex-wrap: wrap;
@@ -18,11 +17,9 @@
       line-height: 22px;
       text-transform: uppercase;
     }
-
     .bags-check{
       margin-left: 5px;
     }
-
   }
 
 }

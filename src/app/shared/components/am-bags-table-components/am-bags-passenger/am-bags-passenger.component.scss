@@ -1,13 +1,13 @@
-.container-passenger {
+.AmBagsPassenger-container{
   width: 100%;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
 
-  .passenger-name{
+  .AmBagsPassenger-detail{
     overflow: hidden;
-    .name{
+    &-name{
       color: #FFF;
       font-size: 24px;
       font-style: normal;
@@ -20,7 +20,7 @@
       text-overflow: ellipsis;
     }
 
-    .club{
+    &-club{
       color: #FFF;
       font-size: 14px;
       font-style: normal;
@@ -30,6 +30,4 @@
       margin-bottom: 2px;
     }
   }
-
-
 }
