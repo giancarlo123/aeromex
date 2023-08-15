@@ -25,7 +25,7 @@ export class ContactInformationComponent implements OnInit {
   ngOnInit() {
     this.contactInfoForm = this.formBuilder.group({
       contactEmail: ['', [Validators.required, Validators.email]],
-      contactPhone: ['', [Validators.required, Validators.max(5)]],
+      contactPhone: ['', Validators.required],
       contactCheck: [false, Validators.required],
     });
 
