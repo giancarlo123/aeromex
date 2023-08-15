@@ -1,7 +1,7 @@
-import {Component, Input, OnChanges, OnInit, SimpleChanges} from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { KeyModel } from  '@models/keyModel.model'
-import {AmKeyboardService} from "@components/am-keyboard/am-keyboard.service";
+import { AmKeyboardService } from "@components/am-keyboard/am-keyboard.service";
 @Component({
   selector: 'app-am-key',
   templateUrl: './am-key.component.html',
@@ -14,6 +14,7 @@ export class AmKeyComponent implements OnInit/* , OnChanges */ {
   @Input() currentFormCtr: UntypedFormControl;
   @Input() isDarkTheme = false
   currentCtrl: UntypedFormControl;
+
   constructor(
       private keyboarServ: AmKeyboardService
   ) { }
@@ -26,6 +27,7 @@ export class AmKeyComponent implements OnInit/* , OnChanges */ {
   onPressKey(key: KeyModel): void {
     const inputValue = (<HTMLInputElement>this.reference);
     this.currentCtrl = this.currentFormCtr;
+
     if (this.reference){
       if(key){
         this.validateKey(key.key, inputValue);
@@ -34,7 +36,8 @@ export class AmKeyComponent implements OnInit/* , OnChanges */ {
   }
 
   getClass(key: KeyModel): string {
-    let cssClass = ''
+    let cssClass = '';
+
     if (this.type === 'text') {
       switch (key.key) {
         case '':
@@ -67,6 +70,7 @@ export class AmKeyComponent implements OnInit/* , OnChanges */ {
     }
     return cssClass;
   }
+
   /**
    *
    * @param key
@@ -95,14 +99,17 @@ export class AmKeyComponent implements OnInit/* , OnChanges */ {
       value = value.slice(0, -1);
       this.currentCtrl.setValue(value);
     }
+
     return value;
   }
 
   addKey(key: string, inputValue: HTMLInputElement) {
     const k = key ?  key.toUpperCase() : '';
+
     if ((key && key.toUpperCase() === 'SPACE')) {
       key = ' ';
     }
+
     if(k && (k !== '\tr' && k !== "BACKSPACE")) {
       const value = inputValue.value + key
       this.currentCtrl.setValue(value);
@@ -112,14 +119,14 @@ export class AmKeyComponent implements OnInit/* , OnChanges */ {
   private validadLen( inputLen: number, control: UntypedFormControl): boolean {
     let isValid = true;
     inputLen = inputLen <= -1 ? 50 : inputLen;
-    const len = control.value.length
+    const len = control?.value?.length
+
     if(inputLen) {
       if(len >= inputLen)
-        isValid = false
+        isValid = false;
     }
-    return isValid
+
+    return isValid;
   }
 
 }
-
-

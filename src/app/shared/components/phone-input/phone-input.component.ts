@@ -25,8 +25,6 @@ import { TranslateService } from '@ngx-translate/core';
 export class PhoneInputComponent implements OnInit, ControlValueAccessor {
 
   @Input() className = '';
-  // @Input() controlTel = '';
-  // @Input() nameForm: FormGroup;
 
   formPhone = new FormGroup({
     phone: new FormControl()
@@ -35,7 +33,7 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
   countrySelected = 'MEX';
   countryCode = '+52';
   phone = '';
-  
+
   currentLang = '';
   countries: CountriesInt[] = [];
 
