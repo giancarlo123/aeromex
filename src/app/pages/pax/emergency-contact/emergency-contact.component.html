@@ -1,0 +1,152 @@
+<app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
+<!-- <app-am-pax-title></app-am-pax-title> -->
+
+<div class="AMContactEmergency text-am-white">
+  <div class="AMContactEmergency-container" [ngClass]="{ 'AMContactEmergency-container--keyboard-active': isShowKeyboard }">
+    <div class="AMContactEmergency-title fs-64px">
+       {{ 'visaInfo.infoPass' | translate}} JOHN
+    </div>
+    <div class="AMContactEmergency-description fs-28px fw-light-x lh-38px">
+       {{ 'visaInfo.revInfoVisa' | translate}}
+    </div>
+    <div class="AMContactEmergency-content">
+        <div class="AMContactEmergency-contentIndications">
+            <div class="AMContactEmergency-info fs-32px fw-regular lh-48px">
+                <span>{{ 'Verifica tu información de contacto' }}</span>
+                 <div class="AMContactEmergency-mandatory">
+                    <img alt="" src="../../../assets/images/infoBlue.svg">
+                    <span class="fs-20px opacity-60">{{ 'Obligatorio' }}</span>
+                </div>
+            </div>
+        </div>
+        <div class="AMContactEmergency-form">
+            <form [formGroup]="contactInfoForm" (ngSubmit)="onSubmit()">
+                <div class="AMContactEmergency-field mt-4">
+                    <div class="AMContactEmergency-label">
+                    </div>
+                    <div class="AMContactEmergency-input-checkbox">
+                        <label class="AMContactEmergency-label-check d-flex gap-3">
+                            <label class="custom-checkbox">
+                                <input
+                                    formControlName="contactCheck"
+                                    id="contactCheck"
+                                    (change)="toggleChecked()" [checked]="isChecked"
+                                    required
+                                    type="checkbox"
+                                />
+                                <span class="checkmark"></span>
+                            </label>
+                            {{ 'contactEmergency.textCheckbox' | translate}}
+                        </label>
+                    </div>
+                </div>
+                <div class="AMContactEmergency-field" *ngIf="!isChecked">
+                    <div class="AMContactEmergency-label fs-18px">
+                      {{ 'contactEmergency.nameContact' | translate}}
+                    </div>
+                    <div class="AMContactEmergency-input">
+                        <input
+                            appAmKeyboard
+                            autocomplete="off"
+                            class="form-control input-control"
+                            [currentFormGroup]="contactInfoForm"
+                            formControlName="contactNameContact"
+                            id="contactNameContact"
+                            [isFloat]="false"
+                            [showNav]="true"
+                            type="text"
+                        >
+                    </div>
+                    <app-icon-form-correct
+                        className="AMContactEmergency-formCorrect"
+                        idField="contactNameContact"
+                        [nameForm]="contactInfoForm"
+                    ></app-icon-form-correct>
+                </div>
+                <div class="AMContactEmergency-field mt-4" *ngIf="!isChecked">
+                    <div class="AMContactEmergency-label fs-18px">
+                      {{ 'contactEmergency.country' | translate}}
+                    </div>
+                    <div class="AMContactEmergency-input">
+                        <input
+                            appAmKeyboard
+                            autocomplete="off"
+                            class="form-control input-control"
+                            [currentFormGroup]="contactInfoForm"
+                            formControlName="contactCountry"
+                            id="contactCountry"
+                            [isFloat]="false"
+                            [showNav]="true"
+                            type="text"
+                        >
+                    </div>
+                    <app-icon-form-correct
+                        className="AMContactEmergency-formCorrect"
+                        idField="contactCountry"
+                        [nameForm]="contactInfoForm"
+                    ></app-icon-form-correct>
+                </div>
+                <div class="AMContactEmergency-field mt-4" *ngIf="!isChecked">
+                  <div class="AMContactEmergency-label fs-18px">
+                    {{ 'contactEmergency.phone' | translate}}
+                  </div>
+                  <div class="AMContactEmergency-input">
+                      <input
+                          appAmKeyboard
+                          autocomplete="off"
+                          class="form-control input-control"
+                          [currentFormGroup]="contactInfoForm"
+                          formControlName="contactPhone"
+                          id="contactPhone"
+                          [isFloat]="false"
+                          [showNav]="true"
+                          type="tel"
+                      >
+                  </div>
+                  <app-icon-form-correct
+                      className="AMContactEmergency-formCorrect"
+                      idField="contactPhone"
+                      [nameForm]="contactInfoForm"
+                  ></app-icon-form-correct>
+              </div>
+
+              <div class="AMContactEmergency-field mt-4" *ngIf="!isChecked">
+                <div class="AMContactEmergency-label fs-18px">
+                  {{ 'contactEmergency.relationship' | translate}}
+                </div>
+                <div class="AMContactEmergency-input">
+                    <input
+                        appAmKeyboard
+                        autocomplete="off"
+                        class="form-control input-control"
+                        [currentFormGroup]="contactInfoForm"
+                        formControlName="contactRelationship"
+                        id="contactRelationship"
+                        [isFloat]="false"
+                        [showNav]="true"
+                        type="text"
+                    >
+                </div>
+                <app-icon-form-correct
+                    className="AMContactEmergency-formCorrect"
+                    idField="contactRelationship"
+                    [nameForm]="contactInfoForm"
+                ></app-icon-form-correct>
+            </div>
+
+            </form>
+        </div>
+    </div>
+  </div>
+  <div id="keyboard-content">
+  </div>
+</div>
+
+
+<app-am-footer
+    (back)="onBack()"
+    [showBack]="true"
+    [showContinue]="true"
+    textContinue="SIGUENTE"
+    textOnBack="REGRESAR"
+></app-am-footer>

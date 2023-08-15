@@ -38,6 +38,9 @@ import { AlertPremierDisclaimerComponent } from './modals/alert-premier-disclaim
 import { ConfirmPremierDislaimerComponent } from './modals/confirm-premier-dislaimer/confirm-premier-dislaimer.component';
 import {ScanpassportModalComponent} from "@modals/scanpassport-modal/scanpassport-modal.component";
 import { SelectModalComponent } from './modals/select-modal/select-modal.component';
+import { AmPaxTitleComponent } from './components/am-pax-title/am-pax-title.component';
+import { IconFormCorrectComponent } from './components/icon-form-correct/icon-form-correct.component';
+import { PhoneInputComponent } from './components/phone-input/phone-input.component';
 import { AmInputComponent } from './components/am-input/am-input.component';
 import { AmBagsPaymentComponent } from './components/am-bags-table-components/am-bags-payment/am-bags-payment.component';
 import { AmBagsFooterCountBagsComponent } from './components/am-bags-table-components/am-bags-footer-count-bags/am-bags-footer-count-bags.component';
@@ -80,6 +83,10 @@ import { AmBagStatusComponent } from './components/am-bags-table-components/am-b
     ConfirmPremierDislaimerComponent,
     ScanpassportModalComponent,
     ConfirmPremierDislaimerComponent,
+    SelectModalComponent,
+    PhoneInputComponent,
+    AmPaxTitleComponent,
+    IconFormCorrectComponent,
     SelectModalComponent,
     AmInputComponent,
     AmBagsPaymentComponent,
@@ -124,6 +131,9 @@ import { AmBagStatusComponent } from './components/am-bags-table-components/am-b
         AmScrollComponent,
         AmBagsPassengerComponent,
         AmInputComponent,
+        PhoneInputComponent,
+        AmPaxTitleComponent,
+        IconFormCorrectComponent,
         NgbModule
     ],
   imports: [

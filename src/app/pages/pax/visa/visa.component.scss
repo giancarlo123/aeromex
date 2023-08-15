@@ -1,0 +1,121 @@
+@import 'variables';
+
+.AMVisa {
+    display: flex;
+    flex-direction: column;
+    height: 799px;
+}
+
+.AMVisa-container {
+    padding: 20px 80px 0 80px;
+
+    &--keyboard-active  {
+        height: 350px;
+        overflow-y: scroll;
+    }
+}
+
+.AMVisa-description {
+    border-bottom: 1px solid $white-3sfade;
+    padding: 0 0 20px 0;
+}
+
+.AMVisa-content {
+    display: flex;
+    gap: 32px;
+    margin: 38px 0 0 0;
+    width: 100%;
+}
+
+.AMVisa-contentIndications {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 200px;
+}
+
+.AMVisa-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.AMVisa-mandatory {
+    align-items: center;
+    display: flex;
+    gap: 15px;
+}
+
+.AMVisa-field {
+    align-items: center;
+    display: flex;
+    position: relative;
+    width: 640px;
+}
+
+.AMVisa-label {
+    width: 256px;
+}
+
+.AMVisa-input {
+    width: 384px;
+
+    input {
+        height: 50px;
+        width: 100%;
+    }
+}
+
+.AMVisa-input-checkbox {
+    align-items: center;
+    display: flex;
+    // margin-bottom: 15px; 
+}
+
+.AMVisa-label-check {
+    width: 320px;
+}
+
+.AMVisa-checkbox {
+    height: 50px;
+    width: 50px;
+}
+
+.AMVisa-input, .AMVisa-input-date {
+  width: 384px;
+
+  input {
+      height: 50px;
+      width: 100%;
+  }
+}
+
+.AMVisa-input-date {
+  width: 295px;
+
+  input {
+      height: 50px;
+      width: auto;
+  }
+
+  .AMVisa-date {
+      width: 96px;
+  }
+}
+
+:host ::ng-deep .AMVisa-formCorrect {
+    position: absolute;
+    right: -50px;
+    top: 25%;
+}
+
+.custom-checkbox{
+  margin-bottom: -5px;
+}
+.AMVisa-margin-check{
+  margin-bottom: 25px;
+}
+
+.AMVisa-label-check-{
+    margin-top: 15px;
+}

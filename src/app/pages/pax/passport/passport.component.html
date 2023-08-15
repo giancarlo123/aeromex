@@ -101,9 +101,11 @@
                             type="text"
                         >
                     </div>
-                    <div class="Passport-formCorrect Passport-iconVerified" *ngIf="passportForm.get('passportNumber').valid">
-                        <img alt="" ngSrc="../../../assets/images/checkSimple.svg">
-                    </div>
+                    <app-icon-form-correct
+                        className="Passport-formCorrect"
+                        idField="passportNumber"
+                        [nameForm]="passportForm"
+                    ></app-icon-form-correct>
                 </div>
                 <div class="Passport-field mt-4">
                     <div class="Passport-label fs-22px">
@@ -122,9 +124,11 @@
                             type="text"
                         >
                     </div>
-                    <div class="Passport-formCorrect Passport-iconVerified" *ngIf="passportForm.get('countryOfIssue').valid">
-                        <img alt="" src="../../../assets/images/checkSimple.svg">
-                    </div>
+                    <app-icon-form-correct
+                        className="Passport-formCorrect"
+                        idField="countryOfIssue"
+                        [nameForm]="passportForm"
+                    ></app-icon-form-correct>
                 </div>
                 <div class="Passport-field mt-4">
                     <div class="Passport-label fs-22px">
@@ -143,9 +147,151 @@
                             type="text"
                         >
                     </div>
-                    <div class="Passport-formCorrect Passport-iconVerified" *ngIf="passportForm.get('nationality').valid">
-                        <img alt="" src="../../../assets/images/checkSimple.svg">
+                    <app-icon-form-correct
+                        className="Passport-formCorrect"
+                        idField="nationality"
+                        [nameForm]="passportForm"
+                    ></app-icon-form-correct>
+                </div>
+                <div class="Passport-field mt-4">
+                    <div class="Passport-label fs-22px">
+                        {{ 'Fecha de Expiración' }}
                     </div>
+                    <div class="Passport-input-date d-flex align-items-center gap-1">
+                        <input
+                            appAmKeyboard
+                            autocomplete="off"
+                            class="Passport-date form-control input-control"
+                            [currentFormGroup]="passportForm"
+                            formControlName="expDay"
+                            id="expDay"
+                            [isFloat]="false"
+                            placeholder="DD"
+                            [showNav]="true"
+                            type="number"
+                        >
+                        <input
+                            appAmKeyboard
+                            autocomplete="off"
+                            class="Passport-date form-control input-control"
+                            [currentFormGroup]="passportForm"
+                            formControlName="expMonth"
+                            id="expMonth"
+                            [isFloat]="false"
+                            placeholder="MM"
+                            [showNav]="true"
+                            type="number"
+                        >
+                        <input
+                            appAmKeyboard
+                            autocomplete="off"
+                            class="Passport-date form-control input-control"
+                            [currentFormGroup]="passportForm"
+                            formControlName="expYear"
+                            id="expYear"
+                            [isFloat]="false"
+                            placeholder="YYYY"
+                            [showNav]="true"
+                            type="number"
+                        >
+                        <app-icon-form-correct
+                          className="Passport-formCorrect-date"
+                          idD="expDay"
+                          idM="expMonth"
+                          idY="expYear"
+                          [nameForm]="passportForm"
+                          [typeDate]="true"
+                        ></app-icon-form-correct>
+                    </div>
+                </div>
+                <div class="Passport-field mt-4">
+                  <div class="Passport-label fs-22px">
+                      {{ 'Genero' }}
+                  </div>
+                  <div class="Passport-input-radio">
+                    <div *ngFor="let item of genders">
+                      <label class="fs-22px d-flex align-items-center gap-2">
+                        <input
+                          class="Passport-control-radio"
+                          formControlName="selectedGender"
+                          id="selectedGender"
+                          type="radio"
+                          [value]="item"
+                        >
+                        {{ item }}
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <div class="Passport-field mt-4">
+                  <div class="Passport-label fs-22px">
+                      {{ 'Fecha de Nacimiento' }}
+                  </div>
+                  <div class="Passport-input-date d-flex align-items-center gap-1">
+                      <input
+                          appAmKeyboard
+                          autocomplete="off"
+                          class="Passport-date form-control input-control"
+                          [currentFormGroup]="passportForm"
+                          formControlName="birthDay"
+                          id="birthDay"
+                          [isFloat]="false"
+                          placeholder="DD"
+                          [showNav]="true"
+                          type="number"
+                      >
+                      <input
+                          appAmKeyboard
+                          autocomplete="off"
+                          class="Passport-date form-control input-control"
+                          [currentFormGroup]="passportForm"
+                          formControlName="birthMonth"
+                          id="birthMonth"
+                          [isFloat]="false"
+                          placeholder="MM"
+                          [showNav]="true"
+                          type="number"
+                      >
+                      <input
+                          appAmKeyboard
+                          autocomplete="off"
+                          class="Passport-date form-control input-control"
+                          [currentFormGroup]="passportForm"
+                          formControlName="birthYear"
+                          id="birthYear"
+                          [isFloat]="false"
+                          placeholder="YYYY"
+                          [showNav]="true"
+                          type="number"
+                      >
+                      <app-icon-form-correct
+                          className="Passport-formCorrect-date"
+                          idD="birthDay"
+                          idM="birthMonth"
+                          idY="birthYear"
+                          [nameForm]="passportForm"
+                          [typeDate]="true"
+                        ></app-icon-form-correct>
+                  </div>
+                </div>
+                <div class="Passport-field mt-4">
+                  <div class="Passport-label fs-22px">
+                      {{ 'Número KTN' }}
+                  </div>
+                  <div class="Passport-input">
+                      <input
+                          appAmKeyboard
+                          autocomplete="off"
+                          class="form-control input-control"
+                          [currentFormGroup]="passportForm"
+                          formControlName="numberKTN"
+                          id="numberKTN"
+                          [isFloat]="false"
+                          placeholder="Opcional"
+                          [showNav]="true"
+                          type="text"
+                      >
+                  </div>
                 </div>
             </form>
         </div>

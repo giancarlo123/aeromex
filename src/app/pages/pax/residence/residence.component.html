@@ -23,16 +23,20 @@
             País de residencia
           </label>
           <div class="position-relative" style="width: 350px">
-            <input
-              type="text"
-              id="residence"
+            <select
               class="form-control"
+              id="residence"
               #residence
               formControlName="residence"
               readonly
               (click)="showModal()"
+              autocomplete="off"
             >
-            <span class="am-clear-button" (click)="clearField(residence.id)" *ngIf="residence.value.length > 0">
+              <option [value]="item.country" *ngFor="let item of countries">
+                {{ item[currentLang] }}
+              </option>
+            </select>
+            <span class="am-clear-button" (click)="clearField(residence.id)" *ngIf="residence?.value?.length > 0">
                 <i class="fa fa-times" aria-hidden="true">
             </i>
             </span>

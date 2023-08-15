@@ -1,10 +1,10 @@
 <div class="AMSelectModal Container bg-light">
   <div class="fs-52px py-2 px-3">
-    País de emisión
+    {{ title | translate}}
   </div>
   <div class="AMSelectModal_content mt-2 w-100">
     <p class="fs-20px">
-      Ingresa el país de emisión
+      {{ subtitle | translate}}
     </p>
     <div class="d-flex">
       <form [formGroup]="findForm" novalidate class="w-100">
@@ -20,36 +20,22 @@
               class="form-control input-control"
               #find
               formControlName="find"
+              autocomplete="off"
             >
             <span class="am-clear-button" (click)="clearField()" *ngIf="find.value.length > 0">
                 <i class="fa fa-times" aria-hidden="true">
-            </i>
+              </i>
             </span>
           </div>
         </div>
       </form>
     </div>
     <p class="fs-20px my-3">
-      Selecciona abajo el pais de emisión
+      {{ notice | translate}}
     </p>
     <div class="AMSelectModal_selections">
-      <button>
-        Estados Unido de America
-      </button>
-      <button>
-        México
-      </button>
-      <button>
-        México
-      </button>
-      <button>
-        México
-      </button>
-      <button>
-        México
-      </button>
-      <button>
-        México
+      <button (click)="onSelected(item)" *ngFor="let item of buttons">
+        {{ item[currentLang] }}
       </button>
     </div>
 
@@ -62,4 +48,6 @@
   [themeDark]="true"
   [showContinue]="true"
   [showBack]="true"
+  (back)="onClose()"
+  (continue)="onContinue()"
 ></app-am-footer>
