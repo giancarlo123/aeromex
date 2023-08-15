@@ -5,12 +5,15 @@ import { FinderpnrModalComponent } from  '@modals/finderpnr-modal/finderpnr-moda
 import {ApiService} from "@services/api.service";
 import { Router } from '@angular/router';
 import { MessagesService } from '@services/messages.service';
-import { PNRLookupInt, ErrorInt, BookedSegmentInt } from '@interfaces/';
+import { ErrorInt } from '@interfaces/';
 import { GlobalsService } from '@services/globals.service';
 import {Subscription} from "rxjs";
 import PNRValdation from '@utils/validations/pnr.validation';
 import { AmKeyboardService } from '@components/am-keyboard/am-keyboard.service';
 import {TimerEnum} from "@enums/timer.enum";
+import { Reservation } from '@app/models/reservation.model';
+import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE } from '@app/enums';
+import { Segment } from '@app/models/cart/segment.model';
 
 @Component({
   selector: 'app-code-reservation',
@@ -21,7 +24,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
   loading = false;
   inactiveTimer = TimerEnum
   // pnr = '';
-  lookup: PNRLookupInt;
+  lookup: Reservation[];
   isFocusInput = false;
   suscribeMember: Subscription;
   pnrForm: UntypedFormGroup = new  UntypedFormGroup({
@@ -59,9 +62,49 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
     if ( this.pnrForm.get('pnr')?.value) {
       this.loading = true;
       this.keyboardServ.destroy();
-      let response: any;
-      this.suscribeMember = this.apiService.lookupPNR(pnr).subscribe(
-        res => {
+      this.suscribeMember = this.apiService.lookupPNR(pnr).subscribe({
+        next: (response)=>{
+          this.loading = false;
+          this.lookup = response;
+          this.global.setPNRLookUp( response );
+          const PNRCollection = this.lookup[0];
+          const { flightItineraryType } = PNRCollection ;
+          if (flightItineraryType === FLIGHT_ITINERARY_TYPE.ONEWAY) {
+            let trip:any = this.lookup[0].segments[0];
+            this.global.setSelectedTrip(trip);
+            this.router.navigate(['/flight-info']);
+          }
+          else {
+            if (flightItineraryType === FLIGHT_ITINERARY_TYPE.ROUNDTRIP) {
+              let trips = this.lookup;
+              let tripSelected: null | Segment = null
+              for (const trip of trips) {
+                if (trip.checkinStatus === CHECKIN_STATUS.OPEN) {
+                  tripSelected = trip.segments[0];
+                }
+              }
+              if (tripSelected) {
+                this.global.setSelectedTrip(tripSelected);
+                this.router.navigate(['/flight-info']);
+              }
+            }
+          }
+        },
+        error: (error: ErrorInt)=>{
+          this.loading = false;
+          this.message.errorMessage(`Error  code: ${error.error.code} `, error.error.msg, ()=> {
+            const pnrField = document.getElementById('pnr');
+            if( pnrField ){
+              pnrField.focus();
+            }
+          });
+        },
+        complete() {
+
+        },
+      }
+
+        /*res => {
           response = res;
         },
         (error: ErrorInt) => {
@@ -102,7 +145,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
 
             }
           }
-        }
+        }*/
       );
     }
   }

@@ -1,0 +1,56 @@
+<div class="AmBagsTable">
+  <div class="AmBagsTable-content">
+    <!-- table header -->
+    <div class="AmBagsTable-header">
+      <div class="th">{{'bagsSelection.table.headers.passenger' | translate}}</div>
+      <div *ngIf="hasBags25Kg" class="th">beneficio</div>
+      <div *ngIf="hasBagPayment && hasBags32Kg" class="th"><span>{{'bagsSelection.table.headers.bagsPayment' | translate}}</span></div>
+      <div *ngIf="hasBags32Kg" class="th">
+        <span>{{'bagsSelection.table.headers.bags32Kg' | translate}}</span>
+        <img src="./assets/images/bags/icon-bag-header-premier.svg">
+      </div>
+      <div *ngIf="hasBags20Kg" class="th"><span>{{'bagsSelection.table.headers.bags20Kg' | translate}}</span></div>
+      <div *ngIf="hasBags25Kg" class="th"><span>{{'bagsSelection.table.headers.bags25Kg' | translate}}</span></div>
+      <div class="th"><span>{{'bagsSelection.table.headers.price' | translate}}</span></div>
+    </div>
+    <!-- table body -->
+    <div class="AmBagsTable-body">
+      <div *ngFor="let item of [1, 2, 3]" class="tr">
+        <div class="td">
+          <am-bags-passenger ></am-bags-passenger>
+        </div>
+        <div *ngIf="hasBags25Kg" class="td">beneficio</div>
+        <div *ngIf="hasBagPayment && hasBags32Kg" class="td">
+          <am-bags-payment [countBags20kg]="1"></am-bags-payment>
+        </div>
+        <div *ngIf="hasBags32Kg" class="td"><am-counter></am-counter></div>
+        <div *ngIf="hasBags20Kg" class="td"><am-counter></am-counter></div>
+        <div *ngIf="hasBags25Kg" class="td"><am-counter></am-counter></div>
+        <div class="td"><am-bag-status></am-bag-status></div>
+      </div>
+    </div>
+  </div>
+  <!-- table footer -->
+  <div class="AmBagsTable-footer">
+    <div class="tf">
+      <div class="container-info-footer">
+        <img src="./assets//images/bags/icon-bag-footer.svg" alt="footer-bags">
+        <span>{{'bagsSelection.table.footer.passenger' | translate}}</span>
+      </div>
+    </div>
+    <div *ngIf="hasBags25Kg" class="tf">
+      beneficio
+    </div>
+    <div *ngIf="hasBagPayment && hasBags32Kg" class="tf"></div>
+    <div *ngIf="hasBags32Kg" class="tf">
+      <am-bags-footer-count-bags [count]="0" [bagWeight]="BagsWeight._32KG"></am-bags-footer-count-bags>
+    </div>
+    <div *ngIf="hasBags20Kg" class="tf">
+      <am-bags-footer-count-bags [count]="0" [bagWeight]="BagsWeight._20KG"></am-bags-footer-count-bags>
+    </div>
+    <div *ngIf="hasBags25Kg" class="tf">
+      <am-bags-footer-count-bags [count]="0" [bagWeight]="BagsWeight._20KG"></am-bags-footer-count-bags>
+    </div>
+    <div class="tf">$0.00</div>
+  </div>
+</div>

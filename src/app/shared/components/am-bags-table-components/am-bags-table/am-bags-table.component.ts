@@ -1,5 +1,5 @@
 import {Component, Input, OnInit} from '@angular/core';
-import {FARES_FAMILY} from "@app/enums";
+import {BagsWeight, FARES_FAMILY} from "@app/enums";
 
 @Component({
   selector: 'am-bags-table',
@@ -17,6 +17,7 @@ export class AmBagsTableComponent implements OnInit {
    @Input() passengers:[];
   // #endregion Vars input
 
+  BagsWeight = BagsWeight; //Enumeracion para usar en el html
 
   constructor() {
   }

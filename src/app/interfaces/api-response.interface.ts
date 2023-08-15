@@ -760,7 +760,7 @@ export interface BookedLegInt {
     cabin?: any;
     isChangeAvailable: boolean;
     flightStatus: string;
-    checkinStatus: string;
+    checkinStatus: CHECKIN_STATUS;
     originalCheckinStatus: string;
     manageStatus: string;
     segments: Segments;

@@ -1,0 +1,25 @@
+.AmBagsPayment-content{
+  width: 100%;
+
+  .AmBagsPayment-item{
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: center;
+    margin-bottom: 3px;
+
+    span{
+      font-size: 15px;
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: 0.28px;
+      line-height: 22px;
+      text-transform: uppercase;
+    }
+    .bags-check{
+      margin-left: 5px;
+    }
+  }
+
+}

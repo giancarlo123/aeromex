@@ -25,6 +25,7 @@ export class Passenger {
   private _checkedBags20KG: number = 0;
   private _checkinStatus: boolean = false;
   private _isCorporateFrequentFlyer: boolean;
+
   private _frequentFlyerNumber: string;
   private _frequentFlyerProgram: string;
   private _countryOfResidence: string;
@@ -57,6 +58,13 @@ export class Passenger {
   private _timaticInfo: any;
   private _travelDocument: any;
   private _visaInfo: any;
+  //
+  private _classificationPaxType: string;
+  private _passengerType: string;
+  private _checkinSelected: boolean;
+  private _showAdditionalInfo: boolean;
+  private _corporateFrequentFlyerNumber: string;
+
   private _freeCheckedBagAllowance: number = 0;
   private _freeCarryOnBagAllowance: number = 0;
   private _paidBags = 0;
@@ -69,49 +77,59 @@ export class Passenger {
   private _bagsBenefit: Array<BagBenefitItem> = [];
   private _seatBenefit: SeatBenefit;
   private _seats: Array<SeatPassanger> = [];
+  //
 
   constructor(passenger: BookedTravelerInt) {
-    this.allTicketNumbers = passenger.allTicketNumbers;
+    //this.frequentFlierNumber = passenger.frequentFlierNumber; //pendiente
+    this._classificationPaxType = passenger.classificationPaxType;
+    this._checkinStatus = passenger.checkinStatus;
+    this._passengerType = passenger.passengerType;
+    this._checkinSelected = false;
+    this._showAdditionalInfo = true;
+
+    /////
+    this._allTicketNumbers = passenger.allTicketNumbers;
     this._ancillaries = passenger.ancillaries;
-    this.bookingClasses = passenger.bookingClasses;
-    this.checkedBags = passenger.checkedBags;
-    this.checkedBags20KG = passenger.checkedBags20KG;
-    this.carryOnChecked = passenger.carryOnChecked ? 1 : 0;
-    this.paxType = passenger.paxType;
-    this.frequentFlyerNumber = passenger.frequentFlyerNumber ?? passenger.corporateFrequentFlyerNumber;
-    this.frequentFlyerProgram = passenger.frequentFlyerProgram ?? passenger.corporateFrequentFlyerProgram;
-    this.corporateFrequentFlyerNumber = passenger.corporateFrequentFlyerNumber && passenger.corporateFrequentFlyerProgram;
-    this.countryOfResidence = passenger.countryOfResidence;
-    this.dateOfBirth = passenger.dateOfBirth;
-    this.declinedEmergencyContact = passenger.declinedEmergencyContact
-    this.destinationAddress = passenger.destinationAddress;
-    this.displayName = passenger.displayName;
-    this.email = passenger.email;
-    this.firstName = passenger.firstName;
-    this.lastName = passenger.lastName;
-    this.gender = passenger.gender;
-    this.id = passenger.id;
-    this.ineligibleReasons = passenger.ineligibleReasons;
-    this.infant = passenger.infant;
-    this.isEligibleToCheckin = passenger.isEligibleToCheckin;
-    this.isOverBookingEligible = passenger.isOverBookingEligible;
-    this.isSelectedToCheckin = passenger.isSelectedToCheckin;
-    this.isSkyPriority = passenger.isSkyPriority;
-    this.ktn = passenger.ktn;
-    this.loyalty = passenger.loyalty;
-    this.missingCheckinRequiredFields = passenger.missingCheckinRequiredFields;
-    this.nameRefNumber = passenger.nameRefNumber;
-    this.phones = passenger.phones;
-    this.redressNumber = passenger.redressNumber;
-    this.savedEmails = passenger.savedEmails;
-    this.segmentChoices = passenger.segmentChoices;
-    this.ssrRemarks = passenger.ssrRemarks;
-    this.timaticInfo = passenger.timaticInfo;
-    this.travelDocument = passenger.travelDocument;
-    this.visaInfo = passenger.visaInfo;
+    this._bookingClasses = passenger.bookingClasses;
+    this._checkedBags = passenger.checkedBags;
+    this._checkedBags20KG = passenger.checkedBags20KG;
+    this._carryOnChecked = passenger.carryOnChecked ? 1 : 0;
+    this._paxType = passenger.paxType;
+    this._frequentFlyerNumber = passenger.frequentFlyerNumber ?? passenger.corporateFrequentFlyerNumber;
+    this._corporateFrequentFlyerNumber = passenger.corporateFrequentFlyerNumber;
+    this._frequentFlyerProgram = passenger.frequentFlyerProgram ?? passenger.corporateFrequentFlyerProgram;
+    this._isCorporateFrequentFlyer = passenger.corporateFrequentFlyerNumber && passenger.corporateFrequentFlyerProgram;
+    this._countryOfResidence = passenger.countryOfResidence;
+    this._dateOfBirth = passenger.dateOfBirth;
+    this._declinedEmergencyContact = passenger.declinedEmergencyContact
+    this._destinationAddress = passenger.destinationAddress;
+    this._displayName = passenger.displayName;
+    this._email = passenger.email;
+    this._firstName = passenger.firstName;
+    this._lastName = passenger.lastName;
+    this._gender = passenger.gender;
+    this._id = passenger.id;
+    this._ineligibleReasons = passenger.ineligibleReasons;
+    this._infant = passenger.infant;
+    this._isEligibleToCheckin = passenger.isEligibleToCheckin;
+    this._isOverBookingEligible = passenger.isOverBookingEligible;
+    this._isSelectedToCheckin = passenger.isSelectedToCheckin;
+    this._isSkyPriority = passenger.isSkyPriority;
+    this._ktn = passenger.ktn;
+    this._loyalty = passenger.loyalty;
+    this._missingCheckinRequiredFields = passenger.missingCheckinRequiredFields;
+    this._nameRefNumber = passenger.nameRefNumber;
+    this._phones = passenger.phones;
+    this._redressNumber = passenger.redressNumber;
+    this._savedEmails = passenger.savedEmails;
+    this._segmentChoices = passenger.segmentChoices;
+    this._ssrRemarks = passenger.ssrRemarks;
+    this._timaticInfo = passenger.timaticInfo;
+    this._travelDocument = passenger.travelDocument;
+    this._visaInfo = passenger.visaInfo;
     const includeBags = this.getBagsInclude(passenger.freeBaggageAllowancePerLegsArray, passenger.freeBaggageAllowance);
-    this.freeCarryOnBagAllowance = includeBags.carryOn;
-    this.freeCheckedBagAllowance = includeBags.bagChecked;
+    this._freeCarryOnBagAllowance = includeBags.carryOn;
+    this._freeCheckedBagAllowance = includeBags.bagChecked;
     this.getStackBags(includeBags.bagChecked, passenger.ancillaries)
     //
     this.getStackBagsBenifit(passenger.benefit);
@@ -180,7 +198,7 @@ export class Passenger {
     return this._isCorporateFrequentFlyer;
   }
 
-  set corporateFrequentFlyerNumber(value: boolean) {
+  set isCorporateFrequentFlyer(value: boolean) {
     this._isCorporateFrequentFlyer = value;
   }
 
@@ -190,6 +208,13 @@ export class Passenger {
 
   set frequentFlyerNumber(value: string) {
     this._frequentFlyerNumber = value;
+  }
+
+  public get corporateFrequentFlyerNumber(): string {
+    return this._corporateFrequentFlyerNumber;
+  }
+  public set corporateFrequentFlyerNumber(value: string) {
+    this._corporateFrequentFlyerNumber = value;
   }
 
   get frequentFlyerProgram(): string {
