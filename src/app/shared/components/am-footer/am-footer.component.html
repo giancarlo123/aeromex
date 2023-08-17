@@ -37,6 +37,14 @@
         }">
         {{ textContinue }}
     </button>
+    <button class="am-button-finish am-button-red" (click)="onFinish()" *ngIf="showFinish"
+        [ngClass]="{
+            'AmFooter-changeSizeWeight': weightBag,
+            'AmFooter-changeSizeTotal': showTotal,
+            'AmFooter-positionRight': flow === flowType.PRINT_TAG && !showBack
+        }">
+        {{ textFinish }}
+    </button>
     <button class="am-button am-button-red" (click)="onAddToCar()" *ngIf="showAddToCar">
         ADD TO CAR
     </button>
