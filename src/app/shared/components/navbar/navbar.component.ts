@@ -22,7 +22,7 @@ export class NavbarComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.logoURL = `../../../assets/images/${ this.showShortIcon? 'shortIcon':'Logo_AMlogo' }.svg`
+    this.logoURL = `assets/images/${ this.showShortIcon? 'shortIcon':'Logo_AMlogo' }.svg`
   }
   onStarOver() {
 
