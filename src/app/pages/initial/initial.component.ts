@@ -74,7 +74,8 @@ export class InitialComponent implements OnInit, OnDestroy {
 
   }
   onClick(): void{
-    this.router.navigate(['languages']);
+    this.router.navigate(['pnr-lookup']);
+    this.translate.use('es-MX');
   }
 
   ngOnDestroy() {
@@ -108,18 +109,6 @@ export class InitialComponent implements OnInit, OnDestroy {
     }
     this.getKioskProfile(KioskID);
   }
-
-  showModal() {
-
-    const modalRef = this.modalService.open(SelectModalComponent, {
-      size: 'xl',
-      fullscreen: true,
-      centered: true,
-      keyboard: false,
-      backdrop: true,
-    })
-  }
-
   async getSomthing() {
     const choose = "test";
     const response = await  new Promise((resolve, reject) => {

@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {CommonModule, NgOptimizedImage, provideImgixLoader} from '@angular/common';
 import { NavbarComponent } from '@components/navbar/navbar.component';
 //import { MatButtonModule } from '@angular/material/button';
 //import { MatKeyboardModule } from 'angular-onscreen-material-keyboard';
@@ -88,6 +88,7 @@ import { BagsModalComponent } from './modals/bags-modal/bags-modal.component';
     PhoneInputComponent,
     AmPaxTitleComponent,
     IconFormCorrectComponent,
+    IconFormCorrectComponent,
     SelectModalComponent,
     AmBagsPaymentComponent,
     AmBagsFooterCountBagsComponent,
@@ -138,15 +139,16 @@ import { BagsModalComponent } from './modals/bags-modal/bags-modal.component';
         IconFormCorrectComponent,
         AmImageComponent,
         AMPMPipe,
-        NgbModule
+        NgbModule,
+        NgOptimizedImage
     ],
   imports: [
     TranslateModule,
     CommonModule,
-    //RouterModule,
     FormsModule,
     ReactiveFormsModule,
-    NgbModule
+    NgbModule,
+    NgOptimizedImage
   ]
 })
 export class SharedModule { }
