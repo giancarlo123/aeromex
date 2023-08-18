@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import {CommonModule, NgOptimizedImage, provideImgixLoader} from '@angular/common';
+import {CommonModule, NgOptimizedImage} from '@angular/common';
 import { NavbarComponent } from '@components/navbar/navbar.component';
 //import { MatButtonModule } from '@angular/material/button';
 //import { MatKeyboardModule } from 'angular-onscreen-material-keyboard';
