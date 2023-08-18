@@ -12,8 +12,6 @@ import { KioskProfileModel } from '@models/kiosk-profile.model';
 import { ApiService } from '@services/api.service';
 import { GlobalsService } from '@services/globals.service';
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
-import {ScanpassportModalComponent} from "@modals/scanpassport-modal/scanpassport-modal.component";
-import {SelectModalComponent} from "@modals/select-modal/select-modal.component";
 
 @Component({
   selector: 'app-initial',
@@ -40,13 +38,10 @@ export class InitialComponent implements OnInit, OnDestroy {
     private router: Router,
     private imagesServ: ImagesCmsService,
     private translate: TranslateService,
-    private langService: LangCmsService,
     private changeLangServ: ChangeLangService,
     private keyboardServ: AmKeyboardService,
     private apiServ: ApiService,
-    private activeRoute: ActivatedRoute,
     private global: GlobalsService,
-    private modalService: NgbModal
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
@@ -57,7 +52,6 @@ export class InitialComponent implements OnInit, OnDestroy {
     this.global.clearAll()
     this.keyboardServ.destroy();
     this.cmsSuscribe = this.imagesServ.connectCms().subscribe( res => {
-      //bconsole.log('[responseCMS]: ', res);
       const value = res.upsellmodal[0].upsell;
       this.title = value.title;
       this.subtitle = value.textBenefit3;
