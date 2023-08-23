@@ -23,6 +23,10 @@ export class FlightInfoComponent implements OnInit {
   titleDest = '';
   status = '';
   flight = '';
+  multiple = true;
+  isChecked = false;
+  isCheckedd = false;
+  passengersList:any;
   @ViewChild('imageRef ', {static: false}) imageRef : ElementRef;
   constructor(
     private router: Router,
@@ -95,6 +99,8 @@ export class FlightInfoComponent implements OnInit {
 
   getPassengers(pnrLookUp: Reservation[]) {
     const passengers = pnrLookUp[0].passengers;
+    this.passengersList = passengers;
+    console.log('passengerspassengers' , passengers)
     this.global.setPassengers(passengers);
   }
 
@@ -103,5 +109,9 @@ export class FlightInfoComponent implements OnInit {
     if(this.imageRef){
       this.imageRef.nativeElement.src = `${ environment.cmsUrl }/${ image }`;
     }
+  }
+
+  toggleChecked(){
+
   }
 }

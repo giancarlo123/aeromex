@@ -44,6 +44,7 @@ import { PhoneInputComponent } from './components/phone-input/phone-input.compon
 import { AmBagsPaymentComponent } from './components/am-bags-table-components/am-bags-payment/am-bags-payment.component';
 import { AmBagsFooterCountBagsComponent } from './components/am-bags-table-components/am-bags-footer-count-bags/am-bags-footer-count-bags.component';
 import { AmBagStatusComponent } from './components/am-bags-table-components/am-bag-status/am-bag-status.component';
+import { AmImageComponent } from './components/am-image/am-image.component';
 
 
 
@@ -89,7 +90,8 @@ import { AmBagStatusComponent } from './components/am-bags-table-components/am-b
     SelectModalComponent,
     AmBagsPaymentComponent,
     AmBagsFooterCountBagsComponent,
-    AmBagStatusComponent
+    AmBagStatusComponent,
+    AmImageComponent
   ],
     exports: [
         NavbarComponent,
@@ -131,6 +133,7 @@ import { AmBagStatusComponent } from './components/am-bags-table-components/am-b
         PhoneInputComponent,
         AmPaxTitleComponent,
         IconFormCorrectComponent,
+        AmImageComponent,
         NgbModule
     ],
   imports: [
