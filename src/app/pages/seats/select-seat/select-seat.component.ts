@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { AirplaneStyle, ErrorInt, SeatAirplanes, SeatmapCollectionInt } from '@interfaces/*';
+import { AirplaneStyle, ErrorInt, SeatAirplanes, SeatMapsInt, SeatmapCollectionInt } from '@interfaces/*';
 import { GlobalsService } from '@services/globals.service';
 import { MessagesService } from '@services/messages.service';
 import { SeatsService } from '@services/seats.service';
@@ -35,21 +35,26 @@ export class SelectSeatComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log(this.passengers)
+    console.log(this.passengers);
+
+    this.seatsServ.getSeatMap("2568a96d-98c7-433b-aecf-92d1109da20d").subscribe( response => console.log('seatMap -> ', response));
   }
+
   onExit() {
     this.router.navigate(['/review-seats'])
   }
 
   setSiteMap(cartId: string) {
-    let resp: SeatmapCollectionInt;
+    let resp: SeatMapsInt[] ;
     return this.seatsServ.getSeatMap(cartId).subscribe(
-      (rest) => { resp = rest as SeatmapCollectionInt },
+      (rest) => { resp = rest},
       (error: ErrorInt) => this.messages.errorMessage(`Code: ${error.error.code}`, error.error.msg),
       () => {
-        let airplane = resp._collection[0].segment.aircraftType;
+        console.log('resp ', resp);
+        
+        /* let airplane = resp._collection[0].segment.aircraftType;
         this.airplaneMap = resp;
-        this.setAirplane(airplane);
+        this.setAirplane(airplane); */
         // ._collection[0].segment.aircraftType
       }
     );

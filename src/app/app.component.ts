@@ -6,6 +6,7 @@ import { Destinations } from '@models/destinations.model';
 import { LocalDataService } from '@services/local-data.service';
 import { Airports, LoyaltyPrograms } from '@models/index';
 import { AirportsService } from '@services/airports.service';
+import { ApiService } from './services/api.service';
 
 @Component({
   selector: 'app-root',
@@ -18,7 +19,8 @@ export class AppComponent implements OnInit{
       translate: TranslateService,
       private imageService: ImagesCmsService,
       private localServ: LocalDataService,
-      private airportServ: AirportsService
+      private airportServ: AirportsService,
+      private apiServ: ApiService
   ) {
     translate.use('es-MX');
     this.loadAirports();
@@ -86,5 +88,9 @@ export class AppComponent implements OnInit{
       }
     )
   }
-  ngOnInit(): void { }
+  ngOnInit(): void {
+    this.apiServ.getKioskProfile().subscribe((res) => console.log('res profile ', res));
+
+    this.apiServ.getAncillaries().subscribe((res) => console.log('resp ancillaries ', res));
+  }
 }
