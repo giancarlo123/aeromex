@@ -1,3 +1,4 @@
+import { Meta } from "./api-response.interface";
 
 export interface ExtraInfoInt {
         extra: string;
@@ -20,11 +21,13 @@ export interface ErrorInt {
 }
 
 export interface KioskProfileInt {
-    id: string;
-    _collection: ValueInt[]
+    _collection: ItemKioskProfileInt[];
+    _meta?: Meta;
+    id?: string;
+    maletas25KG?: boolean;
 }
 
-export interface ValueInt {
+export interface ItemKioskProfileInt {
     name: string;
-    value: boolean
+    value: boolean;
 }
