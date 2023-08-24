@@ -432,6 +432,7 @@ export interface TaxDetails {
 
 }
 export interface CurrencyValueInt {
+  _meta?: Meta;
   currencyCode: string,
   base: number,
   taxDetails: {
@@ -545,93 +546,94 @@ export interface BenefitCorporateRecognition {
 
 export interface BookedTravelerInt {
     _meta: Meta;
-    checkinStatus: boolean;
-    checkinStatusBySegment: CheckinStatusBySegment;
-    showEmailCapture: boolean;
-    isEligibleToCheckin: boolean;
-    isSelectedToCheckin: boolean;
-    missingCheckinRequiredFields: string[];
-    infant?: any;
-    paxType: string;
-    couponCode: string;
-    ticketNumber: string;
-    token?: any;
+    _warnings?: any;
     allTicketNumbers: string[];
-    ticketNumbers: TicketNumber[];
-    benefitRedeemedCollection: BenefitRedeemedCollection;
     ancillaries: AncillariesInt;
-    segmentChoices: SegmentChoices;
+    benefit?: any;
+    benefitCorporateRecognition: BenefitCorporateRecognition;
+    benefitRedeemedCollection: BenefitRedeemedCollection;
     bookingClasses: BookingClasses;
-    itineraryBookingClasses: ItineraryBookingClasses;
-    fareBasisCodes: FareBasisCodes;
-    couponNumbers: CouponNumbers;
-    editCodesBySegment?: any;
-    ineligibleReasons: any[];
-    nameRefNumber: string;
-    digitalSignatureStatus?: any;
-    passengerType: string;
+    candidateForUpgradeList: boolean;
     carryOnChecked: boolean;
+    changeSeatAllowed: boolean;
     checkedBags: number;
     checkedBags20KG: number;
     checkinNumber?: any;
-    selectee: boolean;
-    overBookingInfo?: any;
-    priorityCode?: any;
-    upgradeCode?: any;
-    priorityBySegmentCollection?: any;
-    candidateForUpgradeList: boolean;
-    isTitular: boolean;
-    isCompanion: boolean;
-    onStandByList: boolean;
-    onUpgradeList: boolean;
-    changeSeatAllowed: boolean;
-    mealSelectionAllowed?: any;
-    mealSelected?: any;
-    ManageUserProfileAccount?: any;
+    checkinStatus: boolean;
+    checkinStatusBySegment: CheckinStatusBySegment;
     classificationPaxType: string;
+    corporateFrequentFlyerNumber?: any;
+    corporateFrequentFlyerProgram?: any;
+    countryOfResidence?: any;
+    couponCode: string;
+    couponNumbers: CouponNumbers;
+    covidRestrictionConfirmed: boolean;
+    dateOfBirth: string;
+    declinedEmergencyContact: boolean;
+    destinationAddress?: any;
+    digitalSignatureStatus?: any;
     displayName: string;
-    firstName: string;
-    middleName?: any;
-    lastName: string;
-    prefix?: any;
-    id: string;
-    phones: Phones;
+    editCodesBySegment?: any;
     email?: any;
-    savedEmails?: any;
-    ssrRemarks: SsrRemarks;
+    emergencyContact?: any;
+    etaAlreadySent: boolean;
+    fareBasisCodes: FareBasisCodes;
+    firstName: string;
     freeBaggageAllowance: FreeBaggageAllowance;
     freeBaggageAllowancePerLegsArray: FreeBaggageAllowancePerLegsArray[];
-    gender: string;
-    dateOfBirth: string;
-    frequentFlyerProgram?: any;
     frequentFlyerNumber?: any;
-    tierLevel?: any;
-    corporateFrequentFlyerProgram?: any;
-    corporateFrequentFlyerNumber?: any;
-    loyalty?: any;
-    redressNumber?: any;
+    frequentFlyerProgram?: any;
+    gender: string;
+    id: string;
+    ineligibleReasons: any[];
+    infant?: any;
+    isCompanion: boolean;
+    isEligibleToCheckin: boolean;
+    isOverBookingEligible: boolean;
+    isSelected: boolean;
+    isSelectedToCheckin: boolean;
+    isSkyPriority: boolean;
+    isTitular: boolean;
+    itineraryBookingClasses: ItineraryBookingClasses;
     ktn?: any;
-    travelDocument?: any;
+    lastName: string;
+    loyalty?: any;
+    ManageUserProfileAccount?: any;
+    mealSelected?: any;
+    mealSelectionAllowed?: any;
+    middleName?: any;
+    missingCheckinRequiredFields: string[];
+    nameRefNumber: string;
+    nickname?: any;
+    onStandByList: boolean;
+    onUpgradeList: boolean;
+    onwardTravelDate?: any;
+    overBookingInfo?: any;
+    passengerType: string;
+    paxType: string;
+    phones: Phones;
+    prefix?: any;
+    priorityBySegmentCollection?: any;
+    priorityCode?: any;
+    redressNumber?: any;
+    requiresAddProfile: boolean;
+    requiresUpdateProfile: boolean;
+    returningDateAlreadySent: boolean;
+    savedEmails?: any;
+    segmentChoices: SegmentChoices;
+    selectee: boolean;
+    showEmailCapture: boolean;
+    ssrRemarks: SsrRemarks;
+    ticketNumber: string;
+    ticketNumbers: TicketNumber[];
+    tierLevel?: any;
     timaticInfo?: any;
     timaticProvided: boolean;
+    token?: any;
+    travelDocument?: any;
+    upgradeCode?: any;
     visaInfo?: any;
     visaInfoAlreadySent: boolean;
-    etaAlreadySent: boolean;
-    returningDateAlreadySent: boolean;
-    countryOfResidence?: any;
-    destinationAddress?: any;
-    declinedEmergencyContact: boolean;
-    emergencyContact?: any;
-    onwardTravelDate?: any;
-    benefit?: any;
-    isOverBookingEligible: boolean;
-    isSkyPriority: boolean;
-    requiresUpdateProfile: boolean;
-    requiresAddProfile: boolean;
-    nickname?: any;
-    benefitCorporateRecognition: BenefitCorporateRecognition;
-    covidRestrictionConfirmed: boolean;
-    isSelected: boolean;
 }
 
 export interface TravelerInfo {
@@ -827,7 +829,9 @@ export interface PNRLookupInt {
     _warnings: Warnings;
     _meta: Meta;
     _collection: Array<PNRCollectionInt>;
-}export interface CartPNRUpdateInt {
+}
+
+export interface CartPNRUpdateInt {
     cartId: string;
     travelerInfo: TravelerInfo;
 }

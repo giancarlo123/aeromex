@@ -6,8 +6,8 @@ export interface SeatmapCollectionInt {
     _warnings: {
         _collection: Array<any>
     }
-
 }
+
 export interface SeatmapInt {
     _links: LinktInt;
     segment: SegmentInt;
@@ -23,6 +23,19 @@ export interface SeatmapInt {
     seatDistributionCollection: seatDistributionCollectionInt;
     seatFacilitiesMap: object;
 }
+
+export interface SeatMapsInt {
+    seatMap: any[]
+    seatSelectionFee?: any;
+    seatSummary: SeatSummaryInt;
+    sections: {
+        _collection: Array<SeatmapSectionInt>
+    };
+    sectionInfo: any[]
+    segment: SegmentInt;
+    status: string;
+}
+
 export interface SeatSummaryInt {
     amPlus: number;
     price: number;

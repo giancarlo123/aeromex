@@ -1,3 +1,5 @@
+import { CurrencyValueInt, Meta, Warnings } from "./api-response.interface";
+
 export interface SeatInfo {
   id: string;
   typeId: string;
@@ -5,3 +7,82 @@ export interface SeatInfo {
   tax: number;
   count: number;
 }
+
+export interface CartRequestPNRInt {
+    cartId: string;
+    travelerInfo: TravelerInfoCart;
+    _warnings: Warnings;
+}
+
+export interface TravelerInfoCart {
+    _meta: Meta;
+    _collection: BookedCartInt[];
+}
+
+export interface BookedCartInt {
+    _meta: Meta;
+    _warnings?: any;
+    ancillaries: AncillariesCartInt;
+    id?: string;
+    isSelectedToCheckin?: boolean;
+    segmentChoices?: any;
+  }
+
+  export interface AncillariesCartInt {
+    _meta: Meta;
+    _collection: AncillaryCompleteInt[];
+}
+
+  export interface AncillaryCardInt {
+    _meta: Meta;
+    legCode: string;
+    quantity: number;
+    type: string;
+  }
+  
+  export interface AncillaryCompleteInt {
+    _meta: Meta;
+    ancillary?: AncillaryCompleteInt;
+    bookingIndicator?: string;
+    bookingSource?: any;
+    commercialName?: string;
+    commisionIndicator?: string;
+    currency?: CurrencyValueInt;
+    currencyEquivalent?: any;
+    currencyPerLegArray?: any;
+    currencyPerPassengerArray?: any;
+    discountPrice?: any;
+    emdConsummedAtIssuance?: any;
+    emdType?: string;
+    equipmentType?: any;
+    fareGuaranteedIndicator?: any;
+    farelogixPrice?: boolean;
+    feeApplicationIndicator?: string;
+    groupCode?: string;
+    interlineIndicator?: string;
+    isChubbPrice?: boolean;
+    legCode?: string;
+    offerCode?: any;
+    order?: number;
+    originTotalCost?: any;
+    owningCarrierCode?: string;
+    perUnit?: boolean;
+    points?: number;
+    priceCalcList?: any;
+    purchaseIdCP?: any;
+    quantity?: number;
+    redeemed?: boolean;
+    redeemedCP?: boolean;
+    refundFormIndicator?: any;
+    refundIndicator?: any;
+    rficCode?: string;
+    rficSubcode?: string;
+    segmentIndicator?: string;
+    ssrCode?: string;
+    taxExemption?: any;
+    ticketingIndicator?: any;
+    ticketUsedForEMDPricing?: any;
+    type?: string;
+    unitIdCP?: any;
+    vendor?: string;
+  }
