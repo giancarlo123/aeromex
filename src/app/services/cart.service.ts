@@ -31,7 +31,7 @@ export class CartService {
 
   constructor(private http: HttpClient) { }
 
-   addItem(id: string, typeId: string, cost: number, tax: number, count: number, revertData: any): void { //revisar si puedo crear una interface para revertData
+   addItem(id: string, typeId: string, cost: number, tax: number, count: number, revertData: any): void {
     let item: any = {};
     item.cost = cost;
     item.tax = tax;
@@ -170,13 +170,6 @@ getCartTotal(excludingTypes: any) {
         count: 0,
         amount: 0
     });
-
-    // itemTypes.push({
-    //     typeId: CART_ITEM_ID.ADMIN_FEE,
-    //     name: 'Admin Fee(s)',
-    //     count: 0,
-    //     amount: 0
-    // });
 
     itemTypes.push({
         typeId: CART_ITEM_ID.AM_PLUS_SEATS,
@@ -547,7 +540,7 @@ updateSeatInReservation(passengerId, segmentChoice) {
     //     if (passenger.id == id) {
     //         return passenger;
     //     }
-    // } checar el servicio dataStore
+    // }
     // return null;
 }
 
@@ -579,7 +572,7 @@ addExtraWeightAncillary(totalWeight, amountOverWeight, successCallback, failureC
     //     if (failureCallback) {
     //         failureCallback(response);
     //     }
-    // }); checar servicios
+    // });
 }
 
 removeExtraWeightAncillary(successCallback: (response: any) => void, failureCallback: (response: any) => void) {
