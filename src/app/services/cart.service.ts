@@ -1,32 +1,35 @@
 import { Injectable } from '@angular/core';
 import { CART_ITEM_ID }  from '../../app/enums/cart.enum';
-import { SeatInfo } from '@interfaces/';
-import { Observable, forkJoin } from 'rxjs';
-
+import { SeatInfo,CartRequestPNRInt, SeatAirplanes } from '@interfaces/';
+import { Observable, forkJoin,of } from 'rxjs';
+import { map, tap } from 'rxjs/operators';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { CartMapper } from '@app/mappers/cart.mapper';
+import { environment } from '@env/environment';
 @Injectable({
   providedIn: 'root'
 })
 
 export class CartService {
-
-  FREE_BAGS: string = "freeBags";
-  EXCESS_BAGS: string = "extraBags";
-  EXCESS_BAGS20: string = "extraBags20";
-  ADMIN_FEE: string = "adminFee";
-  AM_PLUS_SEATS = 'amPlusSeats';
-  AM_PREFERRED_SEATS: string = 'amPreferredSeats';
-  FIRST_CLASS_SEATS: string = 'firstClassSeats';
-  COACH_SEATS: string = 'coachSeats';
-  SEATS: string = 'seat';
-  SEAT_SELECTION_FEE: string = 'seatSelectionFee';
-  CARRY_ON: string = 'CARRY_ON';
+  url = `${ environment.urlApi }`;
+  FREE_BAGS = CART_ITEM_ID.FREE_BAGS;
+  EXCESS_BAGS = CART_ITEM_ID.EXTRA_BAGS;
+  EXCESS_BAGS20 = CART_ITEM_ID.EXTRA_BAGS20;
+  ADMIN_FEE = CART_ITEM_ID.ADMIN_FEE;
+  AM_PLUS_SEATS = CART_ITEM_ID.AM_PLUS_SEATS;
+  AM_PREFERRED_SEATS = CART_ITEM_ID.AM_PREFERRED_SEATS;
+  FIRST_CLASS_SEATS = CART_ITEM_ID.COACH_SEATS;
+  COACH_SEATS = CART_ITEM_ID.COACH_SEATS;
+  SEATS = CART_ITEM_ID.SEAT;
+  SEAT_SELECTION_FEE = CART_ITEM_ID.SEAT_SELECTION_FEE;
+  CARRY_ON = CART_ITEM_ID.CARRY_ON;
   PREMIERE_SEAT_UPGRADE = CART_ITEM_ID.PREMIERE_SEAT_UPGRADE;
   EXTRA_WEIGHT = CART_ITEM_ID.EXTRA_WEIGHT;
   total: number = 0;
   unpaidItemsAdded: boolean = false;
   cart: SeatInfo[] = [];
 
-  constructor() { }
+  constructor(private http: HttpClient) { }
 
    addItem(id: string, typeId: string, cost: number, tax: number, count: number, revertData: any): void { //revisar si puedo crear una interface para revertData
     let item: any = {};
@@ -91,15 +94,6 @@ getCartTotal(excludingTypes: any) {
     return total;
 }
 
-// Revisar si se utilizan
-//  getBase() {
-//     return this.base;
-// }
-
-
-//  getTax() {
-//     return this.tax;
-// }
 
  getItems(typeId: string) {
     if (typeId == null) {
@@ -145,11 +139,11 @@ getCartTotal(excludingTypes: any) {
     return nonEmptyItemType;
 }
 
- getType(typeId, itemTypes) { // investigar de que tipo puede ser itemTypes y
+ getType(typeId: string, itemTypes: any) { 
     for (let index = 0; index < itemTypes.length; index++) {
         const itemType = itemTypes[index];
         if (itemType.typeId == typeId)
-            return itemType;// checar que regresa aqui
+            return itemType;
     }
     return null;
 }
@@ -333,18 +327,21 @@ getCartTotal(excludingTypes: any) {
     return amount;
 }
 
-//  cartPnrUpdate(cartPnr) {
-//     if (cartPnr.validate()) {
-//         // make copy to not affect the obj in the reservation
-//         var cartClone = angular.copy(cartPnr);
-//         cartClone.clearEmpty();
-//         var promise = dataService.cartPnrUpdate(cartClone);
-//         promise.then(updateCart, updateCart);
-//         return promise;
-//     } else {
-//         return $q.when();   // checar esta funcion como convertirla a observable
-//     }
-// }
+ cartPnrUpdate(cartPnr) {
+    if (cartPnr.validate()) {
+        // make copy to not affect the obj in the reservation
+        const cartClone =  { ...cartPnr }
+        const cartCloneId = cartClone.cartId;
+        cartClone.clearEmpty();
+       return this.cartPNRUpdate(cartCloneId,cartClone).pipe(
+        tap({
+            next: this.updateCart,
+            error: this.updateCart
+        }));
+    } else {
+        return of();
+    }
+}
 
  updateCart(response) {
 
@@ -355,8 +352,8 @@ getCartTotal(excludingTypes: any) {
   //Disabled the pushig of the entire shopping cart object to analygics
     //as it is not being used for anything.
     //analytics.pushEvent(analytics.CART_UPDATE, response.data);
-    // const reservation = this.dataStore.getReservation();    // checar el datasote
-    // const apiCart = CartPNRUpdate.build(reservation, response.data); // checar cartPNRupdate
+    // const reservation = this.dataStore.getReservation(); 
+    //const apiCart = CartPNRUpdate.build(reservation, response.data); 
 
     this.clearCart();
     this.extractTotal(response.data);
@@ -551,7 +548,7 @@ updateSeatInReservation(passengerId, segmentChoice) {
     //         return passenger;
     //     }
     // } checar el servicio dataStore
-    return null;
+    // return null;
 }
 
 
@@ -585,7 +582,7 @@ addExtraWeightAncillary(totalWeight, amountOverWeight, successCallback, failureC
     // }); checar servicios
 }
 
-removeExtraWeightAncillary(successCallback, failureCallback) {
+removeExtraWeightAncillary(successCallback: (response: any) => void, failureCallback: (response: any) => void) {
     // var reservation = dataStore.getReservation();
     // var currentPassenger = dataStore.getCurrentPassenger();
     // var extraWeightInfo = dataStore.getBagOverweightData();
@@ -604,17 +601,45 @@ removeExtraWeightAncillary(successCallback, failureCallback) {
     // var pnrUpdateData = CartPNRUpdate.build(reservation);
     // pnrUpdateData.addBookedTraveler(bookedTraveler);
 
-    // cartPnrUpdate(pnrUpdateData).then(function(response) {
+    // this.cartPnrUpdate(pnrUpdateData).pipe(tap(response =>{
     //     if (successCallback) {
     //         successCallback(response);
     //     }
-    // }, function(response) {
+    // },response => {
     //     if (failureCallback) {
     //         failureCallback(response);
     //     }
-    // });  checar servicios
-
+    // })
+    // )
 }
+
+cartPNRUpdate(cartId: string, body: CartRequestPNRInt): Observable<CartRequestPNRInt> {
+    const timeOfRequest =  new Date().getTime().toString();
+    const p = {
+      timeOfRequest,
+      pos: 'kiosk',
+      store: 'MX',
+      overrideTsa: 'true',
+      overrideDocv: 'true',
+      kioskId: 'ATOMEXK01',
+      uiVersion: '4.5.19-109',
+      languageUI: 'es_MX',
+      location: 'MEX',
+      currency: 'MXN',
+      paymentEnabled: 'true'
+    };
+
+    const params = new HttpParams ({ fromObject: p });
+
+    return this.http.put<CartRequestPNRInt>(`${ this.url }/carts/${ cartId }`, body, { params })
+      .pipe(map((res) => {
+        return CartMapper.cartPnrUpdate(cartId, res);
+      }));
+  }
+
+  getSeatByAirplane(plane: string) {
+    return this.http.get(`../../assets/data/seatConfigs/${ plane }.json`, {}).pipe( map (( res ) => res as SeatAirplanes));
+  }
 
 }
 
