@@ -18,56 +18,30 @@ export class ApiService {
   constructor(private http: HttpClient) { }
 
   lookupPNR(recordLocator: string): Observable<Reservation[]> {
-    const timeOfRequest = new Date().getTime().toString();
     const params = new HttpParams({
       fromObject: {
-        timeOfRequest,
-        pos: 'kiosk',
-        store: 'MX',
-        overrideTsa: 'true',
-        overrideDocv: 'false',
-        kioskId: 'ATOMEXK01',
-        uiVersion: '4.5.19-109',
-        location: 'MEX',
-        currency: 'MXN',
-        paymentEnabled: 'true',
-        premiereUpgrade: 'false',
-        volunteerOffer: 'false',
         recordLocator
       }
     });
+    return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(map((res) => {
+      return PnrLookUpMapper.pnrBuild(res?._collection[0]);
+    }));
+  }
+
+  lookupPNRByDestination(from: string = '', to: string = '', firstName: string = '', lastName: string = ''): Observable<Reservation[]> {
+    const lname = firstName;
+    const fname = lastName;
+    const p = {from, to, lname, fname};
+
+    const params = new HttpParams({ fromObject: p });
 
     return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(map((res) => {
       return PnrLookUpMapper.pnrBuild(res?._collection[0]);
     }));
   }
 
-  lookupPNRByDestination(from: string = '', to: string = '', firstName: string = '', lastName: string = ''): Observable<PNRLookupInt> {
-    const timeOfRequest = new Date().getTime().toString();
-    const lname = firstName;
-    const fname = lastName;
-    const p = {
-      timeOfRequest,
-      pos: 'kiosk',
-      store: 'MX',
-      overrideTsa: 'true',
-      overrideDocv: 'false',
-      kioskId: 'ATOMEXK01',
-      uiVersion: '4.5.19-109',
-      location: 'MEX',
-      currency: 'MXN',
-      paymentEnabled: 'true',
-      premiereUpgrade: 'false',
-      volunteerOffer: 'false',
-      from,
-      to,
-      lname,
-      fname
-    };
+  lookupReservationByFlightNumber(){//pendiente
 
-    const params = new HttpParams({ fromObject: p });
-
-    return this.http.get(`${this.url}/pnr`, { params }).pipe(map((res) => res as PNRLookupInt));
   }
 
   getKioskProfile(kioskId: string = 'ATOMEXK01'): Observable<KioskProfileInt> {

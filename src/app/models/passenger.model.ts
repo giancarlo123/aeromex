@@ -13,11 +13,12 @@ import {
   SegmentChoices,
   TierBenefit
 } from "@interfaces/*";
-import { GROUP_CODE } from "@app/enums";
+import { GROUP_CODE, PAX_TYPE } from "@app/enums";
 
 export class Passenger {
   private _allTicketNumbers: string[] = [];
   private _ancillaries: AncillariesInt;
+  private _paidAncillaries: AncillariesInt;
   private _benefit: any[] = [];
   private _bookingClasses: any;
   private _carryOnChecked: number;
@@ -42,6 +43,7 @@ export class Passenger {
   private _ineligibleReasons: string[];
   private _infant: any;
   private _isEligibleToCheckin: boolean;
+  private _isOverBookingOfferAccepted:boolean;
   private _isOverBookingEligible: boolean;
   private _isSelectedToCheckin: boolean;
   private _isSkyPriority: boolean;
@@ -64,6 +66,9 @@ export class Passenger {
   private _checkinSelected: boolean;
   private _showAdditionalInfo: boolean;
   private _corporateFrequentFlyerNumber: string;
+  private _isChild: boolean;
+  private _cabinClass: string;
+  private _ssrCodes: string[];
 
   private _freeCheckedBagAllowance: number = 0;
   private _freeCarryOnBagAllowance: number = 0;
@@ -76,6 +81,9 @@ export class Passenger {
   ///
   private _bagsBenefit: Array<BagBenefitItem> = [];
   private _seatBenefit: SeatBenefit;
+  private _prePaidSeat: boolean;
+  private _apiSeats: Array<SeatPassanger> = [];
+  private _apiSeatsPaids: Array<SeatPassanger> = [];
   private _seats: Array<SeatPassanger> = [];
   //
 
@@ -86,6 +94,7 @@ export class Passenger {
     this._passengerType = passenger.passengerType;
     this._checkinSelected = false;
     this._showAdditionalInfo = true;
+    this._isChild = passenger.classificationPaxType == PAX_TYPE.CHILD ? true : false;
 
     /////
     this._allTicketNumbers = passenger.allTicketNumbers;
@@ -113,6 +122,7 @@ export class Passenger {
     this._infant = passenger.infant;
     this._isEligibleToCheckin = passenger.isEligibleToCheckin;
     this._isOverBookingEligible = passenger.isOverBookingEligible;
+    this._isOverBookingOfferAccepted = passenger.overBookingInfo?.accepted ? passenger.overBookingInfo.accepted : false;
     this._isSelectedToCheckin = passenger.isSelectedToCheckin;
     this._isSkyPriority = passenger.isSkyPriority;
     this._ktn = passenger.ktn;
@@ -134,6 +144,23 @@ export class Passenger {
     //
     this.getStackBagsBenifit(passenger.benefit);
     this.getSeatBenifit(passenger.benefit);
+    this.getSeatPassanger(passenger.segmentChoices)
+    // Paid Ancillaries
+    this._paidAncillaries._collection = passenger.ancillaries._collection.map(function (bag) {
+      bag.weight = ''//dataStore.findCodebag20Kg(bag.rficSubcode) ? 20 : 25;//pendiente
+      return bag;
+    });
+
+    if (passenger.bookingClasses?._collection?.length > 0) {
+      this._cabinClass = passenger.bookingClasses._collection[0].bookingCabin == 'Y' ? 'Normal' : 'Priority';
+    } else {
+      this._cabinClass = 'Normal';
+    }
+
+    // SSR Remarks
+    if (passenger.ssrRemarks && passenger.ssrRemarks.ssrCodes) {
+      this._ssrCodes = passenger.ssrRemarks.ssrCodes;
+    }
 
   }
 
@@ -490,6 +517,8 @@ export class Passenger {
     return 2
   }
 
+
+
   private getBagsInclude(freeBaggagePerLegsArray: Array<FreeBaggageAllowancePerLegsArray>, freeBaggage: FreeBaggageAllowance): { bagChecked: number, carryOn: number } {
     let bagChecked = 0;
     let carryOn = 0;
@@ -574,45 +603,57 @@ export class Passenger {
     const benefitData: TierBenefit = benefit ? benefit._collection[0] : undefined//passengerInfo.benefit._collection[0];
     if (benefitData) {
       this._seatBenefit = benefitData.seatBenefits;
+      this._seatBenefit.label = "freeSeatUpgradeBenefit";
     } else {
       this._seatBenefit = null;
     }
   }
 
   private getSeatPassanger(segmentChoices: BookedSegmentChoiceCollection) {
+    this._seats = [];
+    // api seats is the actual assigned seat of a passenger on the api
+    this._apiSeats = [];
+    this._apiSeatsPaids = [];
     segmentChoices?._collection.map(x => {
       const seat_ = x.seat;
       let seat: SeatPassanger;
-
-      seat.seat = seat_.code.charAt(0) == "0" ? seat_.code.substring(1, seat_.code.length) : seat_.code;
-      ///seat.type pendiente
-      seat.currency = x.seatCost.currencyCode;
-      seat.paidSeat = x.paidSeat;
       if (seat_) {
-        /*if (seat_.currency != null && seat_.currency.total != null && seat_.currency.total > 0) {
+        seat.seat = seat_.code.charAt(0) == "0" ? seat_.code.substring(1, seat_.code.length) : seat_.code;
+        //seat.type  = x.seat.type; //pendiente
+        //seat.currency = x.seatCost.currencyCode; //pendiente
+        seat.paidSeat = x.paidSeat;
+
+        /*pendiente
+        if (seat_.currency != null && seat_.currency.total != null && seat_.currency.total > 0) {
           seat.paymentDue = true;
           seat.segmentCode = x.segmentCode;
           seat.cost = seat_.currency.total;
         } else {
           seat.paymentDue = false;
         }
-
+        */
         //is this a pre-paid seat?
         if (x._meta && x._meta.class === "PaidSegmentChoice") {
-          passenger.prePaidSeat = true;
+          this._prePaidSeat = true;
         }
         //KS22-308
         if (seat.paidSeat) {
-          passenger.apiSeatsPaids.push(seat);
-        }*/
+          this._apiSeatsPaids.push(seat);
+        }
       }
       else {
         seat.seat = "not assigned";
         seat.paymentDue = false;
       }
       this._seats.push(seat);
-
     });
+    // for when seat upgrades are removed we need to revert back to the reservation seats
+    this._apiSeats = [];
+    for (var seatIndex = 0; seatIndex < this._seats.length; seatIndex++) {
+      var seat = this._seats[seatIndex];
+      this._apiSeats.push({ "seat": seat.seat });
+    }
+
   }
 
 }

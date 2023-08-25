@@ -8,8 +8,6 @@ export interface Warnings {
     _meta: Meta;
     _collection: any[];
 }
-export interface TaxDetails {
-}
 
 export interface TaxDetailsRefundable {
 }
@@ -89,6 +87,7 @@ export interface AncillaryInt {
   used: boolean;
   selected?: boolean
   currency?: CurrencyValueInt;
+  weight?: string;
 }
 
 /**
@@ -160,21 +159,20 @@ export interface SeatBenefit{
   feeRequired: FeeSeat;
   feeDiscounted: FeeSeat;
   reason: string;
+  label?: string;
 }
 
 export interface SeatPassanger {
-
   seat: string;
-  type: string;
-  currency: string;
-  paymentDue: boolean;
-  segmentCode: string;
-  cost: string;
-  paidSeat: any;
+  type?: string;
+  currency?: string;
+  paymentDue?: boolean;
+  segmentCode?: string;
+  cost?: string;
+  paidSeat?: any;
 }
 
 export interface BookedSegmentChoiceCollection{
-
   _meta: Meta;
   _collection: PaidSegmentChoice[];
 }
@@ -199,6 +197,7 @@ export interface SeatChoice{
   code: string;
   seatCharacteristics: any[];
   seatFacilities: any;
+  type?: string;
 }
 
 export interface SeatCost{
@@ -340,97 +339,6 @@ export interface FeeSeat {
 
  */
 
-export interface SeatPassanger {
-
-  seat: string;
-
-  type: string;
-
-  currency: string;
-
-  paymentDue: boolean;
-
-  segmentCode: string;
-
-  cost: string;
-
-  paidSeat: any;
-
-}
-
-export interface BookedSegmentChoiceCollection{
-
-  _meta: Meta;
-
-  _collection: PaidSegmentChoice[];
-
-}
-
-export interface PaidSegmentChoice{
-
-  paidSeat: boolean;
-
-  seatCost: SeatCost;
-
-  changeSeatAllowed: boolean;
-
-  isGenericSeat: boolean;
-
-  _meta: Meta;
-
-  seat: SeatChoice;
-
-  fareType: any;
-
-  status: any;
-
-  segmentCode: string;
-
-}
-
-export interface SeatChoice{
-
-  subjectToSeatSelectionFee: boolean;
-
-  _meta: Meta;
-
-  code: string;
-
-  seatCharacteristics: any[];
-
-  seatFacilities: any;
-
-}
-
-export interface SeatCost{
-
-  _meta: Meta;
-
-  currencyCode: string;
-
-  base: number;
-
-  taxDetails: TaxDetails;
-
-  totalTax: number;
-
-  taxDetailsRefundable: any;
-
-  totalTaxRefundable: number;
-
-  subTotal: number;
-
-  total: number;
-
-  totalCPPoints: number;
-
-}
-
-export interface TaxDetails {
-
-  MXA: number
-
-}
 export interface CurrencyValueInt {
   currencyCode: string,
   base: number,
