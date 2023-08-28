@@ -45,6 +45,7 @@ import { AmBagsPaymentComponent } from './components/am-bags-table-components/am
 import { AmBagsFooterCountBagsComponent } from './components/am-bags-table-components/am-bags-footer-count-bags/am-bags-footer-count-bags.component';
 import { AmBagStatusComponent } from './components/am-bags-table-components/am-bag-status/am-bag-status.component';
 import { AmImageComponent } from './components/am-image/am-image.component';
+import { BagsModalComponent } from './modals/bags-modal/bags-modal.component';
 
 
 
@@ -91,7 +92,8 @@ import { AmImageComponent } from './components/am-image/am-image.component';
     AmBagsPaymentComponent,
     AmBagsFooterCountBagsComponent,
     AmBagStatusComponent,
-    AmImageComponent
+    AmImageComponent,
+    BagsModalComponent
   ],
     exports: [
         NavbarComponent,

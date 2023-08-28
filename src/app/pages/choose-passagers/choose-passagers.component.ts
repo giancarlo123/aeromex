@@ -3,6 +3,7 @@ import { UntypedFormArray, UntypedFormBuilder, FormControl, UntypedFormGroup } f
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { BookedTravelerInt } from '@interfaces/';
+import { BagsModalComponent } from '@modals/bags-modal/bags-modal.component';
 import { GlobalsService } from '@services/globals.service';
 import { MessagesService } from '@services/messages.service';
 import { UpgradePremierModalComponent } from 'src/app/shared/modals/upgrade-premier-modal/upgrade-premier-modal.component';
@@ -42,6 +43,17 @@ export class ChoosePassagersComponent implements OnInit {
         });*/
     this.router.navigate(['/information']);
 
+  }
+
+  open(): void {
+    const modalRef = this.modalService.open( BagsModalComponent,
+      {
+        centered: true,
+        size: 'xl',
+        backdrop : 'static',
+        keyboard : false
+      });
+    modalRef.componentInstance.msg_validauser = '';
   }
 
   onSelectedAll() {
