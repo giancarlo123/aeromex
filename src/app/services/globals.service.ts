@@ -63,6 +63,7 @@ export class GlobalsService {
   }
 
   getPNRLookup(): Array<Reservation>{
+    console.log('serviceGlobal ', this.pnrLookUp);
     if ( this.pnrLookUp ){
       return this.pnrLookUp;
     }
@@ -110,6 +111,26 @@ export class GlobalsService {
   getPassengerSelected(passenger: Passenger) {
     console.info(passenger)
     return this.passengerSelected
+  }
+
+  setOverbookingFlow(yesNo) {
+    sessionStorage.setItem('overBookingFlow', JSON.stringify(yesNo));
+  }
+
+  getOverbookingFlow() {
+    const overBookingFlow = sessionStorage.getItem('overBookingFlow');
+    
+    return overBookingFlow ? JSON.parse(overBookingFlow) : false;
+  }
+
+  setCurrentBagTag(obj) {
+    sessionStorage.setItem('currentBagTag', JSON.stringify(obj));
+  }
+
+  getCurrentBagTag() {
+    const currentBagTag = sessionStorage.getItem('currentBagTag');
+    
+    return currentBagTag ? JSON.parse(currentBagTag) : {};
   }
 
   clearPNRLookUp(): void {
