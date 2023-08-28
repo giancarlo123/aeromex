@@ -99,9 +99,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
             }
           });
         },
-        complete() {
-
-        },
+        complete() {},
       }
 
         /*res => {

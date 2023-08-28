@@ -28,20 +28,20 @@ export class ApiService {
     }));
   }
 
-  lookupPNRByDestination(from: string = '', to: string = '', firstName: string = '', lastName: string = ''): Observable<Reservation[]> {
-    const lname = firstName;
-    const fname = lastName;
-    const p = {from, to, lname, fname};
-
-    const params = new HttpParams({ fromObject: p });
+  lookupPNRByDestination(parameters: {from:string, to:string, fname:string, lname:string}): Observable<Reservation[]> {
+    const params = new HttpParams({ fromObject: parameters });
 
     return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(map((res) => {
       return PnrLookUpMapper.pnrBuild(res?._collection[0]);
     }));
   }
 
-  lookupReservationByFlightNumber(){//pendiente
+  lookupReservationByFlightNumber(parameters: {flight: '', lname: '', fname: '', from: '', premiereUpgrade: '', volunteerOffer: ''}){
+    const params = new HttpParams({ fromObject: parameters });
 
+    return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(map((res) => {
+      return PnrLookUpMapper.pnrBuild(res?._collection[0]);
+    }));
   }
 
   getKioskProfile(kioskId: string = 'ATOMEXK01'): Observable<KioskProfileInt> {

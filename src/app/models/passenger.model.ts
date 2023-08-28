@@ -655,6 +655,185 @@ export class Passenger {
     }
 
   }
+/*
+  private bags(passengerInfo:any){
+      //#region Maletas
+      if (passengerInfo.freeBaggageAllowancePerLegsArray && passengerInfo.freeBaggageAllowancePerLegsArray.length && passengerInfo.freeBaggageAllowancePerLegsArray.length > 0) {
+
+        this.freeCheckedBagAllowance = passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checked;
+        this.freeCarryOnBagAllowance = passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.carryOn;
+        this.freeCarryOnBagAllowanceUnits = {
+          kg: passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.carryOnWeightKG,
+          lb: passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.carryOnWeightLB,
+        };
+
+
+
+        if (passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection.length > 1) {
+
+          if (passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[0].checkedWeightUnit === 'LB') {
+
+            //Need the KG weight unit
+            this.freeCheckedBagAllowanceMaxWeight = passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[1].checkedFreeWeight;
+            this.freeCheckedBagAllowanceWeightUnit = passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[1].checkedWeightUnit;
+
+            this.freeCheckedBagAllowanceLabel =
+              passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[1].checkedFreeWeight + " " + passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[1].checkedWeightUnit + "/" +
+              passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[0].checkedFreeWeight + " " + passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[0].checkedWeightUnit;
+
+          } else {
+            this.freeCheckedBagAllowanceMaxWeight = passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[0].checkedFreeWeight;
+            this.freeCheckedBagAllowanceWeightUnit = passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[0].checkedWeightUnit;
+
+            if (passengerInfo.freeBaggageAllowancePerLegsArray.length >= 1 && passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance && passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection.length >= 2) {
+              this.freeCheckedBagAllowanceLabel =
+                passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[0].checkedFreeWeight + " " + passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[0].checkedWeightUnit + "/" +
+                passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[1].checkedFreeWeight + " " + passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[1].checkedWeightUnit;
+            } else if (passengerInfo.freeBaggageAllowancePerLegsArray.length >= 1 && passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance && passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection.length >= 1) {
+              this.freeCheckedBagAllowanceLabel =
+                passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[0].checkedFreeWeight + " " + passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[0].checkedWeightUnit;
+            }
+          }
+        }
+
+        // add free weight
+        let bagsWeightArr = passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection;
+        let checkedFreeOverWeight = bagsWeightArr[1].checkedFreeOverWeight;
+        if (checkedFreeOverWeight !== 0) {
+          this.freeCheckedBagAllowenceExtraWeight = {
+            lb: bagsWeightArr[0].checkedFreeOverWeight,
+            kg: checkedFreeOverWeight
+          };
+        }
+      } else if (passengerInfo.freeBaggageAllowance) {
+        this.freeCheckedBagAllowance = passengerInfo.freeBaggageAllowance.checked;
+        this.freeCarryOnBagAllowance = passengerInfo.freeBaggageAllowance.carryOn;
+
+        this.freeCheckedBagAllowanceMaxWeight = passengerInfo.freeBaggageAllowance.checkedMaxWeight;
+        this.freeCheckedBagAllowanceWeightUnit = passengerInfo.freeBaggageAllowance.checkedWeightUnit;
+
+        this.freeCheckedBagAllowanceWeightUnit;
+
+        this.freeCarryOnBagAllowanceUnits = {
+          kg: passengerInfo.freeBaggageAllowance.carryOnWeightKG,
+          lb: passengerInfo.freeBaggageAllowance.carryOnWeightLB,
+        };
+      } else {
+        // agregamos letiable temporal para carryon
+        this.freeCheckedBagAllowance = 0;
+      }
+
+      // agregamos letiable temporal para carryon
+      this.isCarryOnDroppedOff = passengerInfo.carryOnChecked;
+      if (passengerInfo.carryOnChecked !== null) {
+        this.carryOnChecked = passengerInfo.carryOnChecked ? 1 : 0;
+      }
+      else {
+        this.carryOnChecked = 0;
+      }
+
+      if (passengerInfo.loyalty && passengerInfo.loyalty[0]) {
+        this.loyalty = passengerInfo.loyalty[0];
+      }
+
+      this.bagsMaxAllowableWeight = 45;
+      this.bagsOverweightUnitCharge = 99.0;
+
+      this.numPaidBags = 0;
+      this.numPaidAndUsedBags = 0;
+      this.numPaidUsedBags = 0;
+
+      this.numRedeemedBags = 0;
+      this.numRedeemedUsedBags = 0;
+      this.numRedeemedAndUsedBags = 0;
+
+      this.numPaidCarryOnBags = 0;
+
+      // 20Kg
+      this.numPaidBags20K = 0;
+      this.numPaidAndUsedBags20K = 0;
+      this.numPaidUsedBags20K = 0;
+
+      if (passengerInfo.ancillaries && passengerInfo.ancillaries._collection &&
+        passengerInfo.ancillaries._collection.length) {
+        for (let index = 0; index < passengerInfo.ancillaries._collection.length; index++) {
+          let ancillary = passengerInfo.ancillaries._collection[index];
+
+          if (cart.legCode === ancillary.legCode) {
+            try {
+              if (ancillary.rficSubcode === '07X' && ancillary.groupCode === "TS") {
+                this.numPaidCarryOnBags = 1;
+                this.freeCarryOnBagAllowanceUnits = {
+                  kg: 15,
+                  lb: 33
+                };
+                continue;
+              }
+            }
+            catch (e) {
+              console.error(e);
+            }
+
+
+
+
+            if (ancillary.groupCode && ancillary.groupCode === 'BG') {
+
+              // set redeemed bag benefits
+              if (ancillary.redeemed) {
+                this.numRedeemedAndUsedBags++;
+                if (ancillary.used) {
+                  this.numRedeemedUsedBags++;
+                } else {
+                  this.numRedeemedBags++;
+                }
+
+                continue;
+              }
+
+              // paid bags
+              if (ancillary.used) {
+                // maletas usadas
+                if (true) {//!dataStore.findCodebag20Kg(ancillary.rficSubcode)) { pendiente
+                  this.numPaidAndUsedBags + 1;
+                  this.numPaidUsedBags += 1;
+                }
+                else {
+                  this.numPaidAndUsedBags20K + 1;
+                  this.numPaidUsedBags20K + 1;
+                }
+              } else {
+                // maletas no usadas
+                if (true) {//!dataStore.findCodebag20Kg(ancillary.rficSubcode)) { pendiente
+                  this.numPaidBags + 1;
+                  this.numPaidAndUsedBags + 1;
+                }
+                else {
+                  this.numPaidBags20K + 1;
+                  this.numPaidAndUsedBags20K + 1;
+                }
+              }
+            }
+          }
+        }
+      }
+      this.numCheckedInBags = 0;
+      this.numCheckedInBags20 = 0;
+      this.numCarryOnBags = 0;
+      this.totalDue = 0;
+      this.numBagsDroppedOff = 0;
+      if (passengerInfo.checkedBags) {
+        this.numBagsDroppedOff = passengerInfo.checkedBags;
+      }
+
+      this.numBagsDroppedOff20KG = 0;
+      if (passengerInfo.checkedBags20KG) {
+        this.numBagsDroppedOff20KG = passengerInfo.checkedBags20KG;
+      }
+      this.numCheckedInBagsPremier = 0;
+      //#endregion Maletas
+
+  }*/
 
 }
 

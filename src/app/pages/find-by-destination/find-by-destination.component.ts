@@ -8,6 +8,9 @@ import { ApiService } from '@services/api.service';
 import { GlobalsService } from '@services/globals.service';
 import { MessagesService } from '@services/messages.service';
 import { AmKeyboardService } from '@components/am-keyboard/am-keyboard.service';
+import { Reservation } from '@app/models/reservation.model';
+import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE } from '@app/enums';
+import { Segment } from '@app/models/cart/segment.model';
 
 @Component({
   selector: 'app-find-by-destination',
@@ -15,21 +18,24 @@ import { AmKeyboardService } from '@components/am-keyboard/am-keyboard.service';
   styleUrls: ['./find-by-destination.component.scss']
 })
 export class FindByDestinationComponent implements OnInit {
-  destinationFromGroup:  UntypedFormGroup = new  UntypedFormGroup({
+  destinationFromGroup: UntypedFormGroup = new UntypedFormGroup({
     pnr: new UntypedFormControl(null, [
-        Validators.required
+      Validators.required
     ]),
     firstName: new UntypedFormControl(null, [
-        Validators.required
+      Validators.required
     ]),
     lastName: new UntypedFormControl(null, [
-        Validators.required
+      Validators.required
     ])
   });
   isSelectAirport = false;
   airports: Array<AirportModel> = [];
-  airportsFinder: Array<AirportModel>= [];
+  airportsFinder: Array<AirportModel> = [];
   selectedAirport: AirportModel | null;
+
+  lookup: Reservation[];
+
   constructor(
     private router: Router,
     private airportsService: AirportsService,
@@ -37,7 +43,7 @@ export class FindByDestinationComponent implements OnInit {
     private apiService: ApiService,
     private global: GlobalsService,
     private keyboardServ: AmKeyboardService
-    ) { }
+  ) { }
 
   ngOnInit(): void {
     this.destinationFromGroup.get('pnr')?.valueChanges.subscribe(value => this.onChangeAirport(value))
@@ -45,29 +51,51 @@ export class FindByDestinationComponent implements OnInit {
   onLookupPNR() {
     const form = this.destinationFromGroup;
     const toArray = this.pnrValue.split(' ');
-    const to: string = toArray ? this.pnrValue.split(' ')[toArray.length -1]: '';
+    const to: string = toArray ? this.pnrValue.split(' ')[toArray.length - 1] : '';
     console.log(to);
 
     const from = 'MEX'
-    let response: any;
-    this.apiService.lookupPNRByDestination( from, to, this.firstNameValue.toUpperCase(), this.lastNameValue.toUpperCase() ).subscribe(
-      data => {
-        response = data;
-    },
-
-    ( error: ErrorInt ) => {
-      this.messages.errorMessage(error.error.code, error.error.msg)
-    },
-    () => {
-      console.log(response);
-
+    const postData = { from, to, fname: this.firstNameValue.toLocaleUpperCase(), lname: this.lastNameValue.toLocaleUpperCase() }
+    debugger
+    this.apiService.lookupPNRByDestination(postData).subscribe({
+      next: (response) => {
+        debugger
+        this.lookup = response;
+        this.global.setPNRLookUp(response);
+        const PNRCollection = this.lookup[0];
+        const { flightItineraryType } = PNRCollection;
+        if (flightItineraryType === FLIGHT_ITINERARY_TYPE.ONEWAY) {
+          let trip: any = this.lookup[0].segments[0];
+          this.global.setSelectedTrip(trip);
+          this.router.navigate(['/flight-info']);
+        }
+        else {
+          if (flightItineraryType === FLIGHT_ITINERARY_TYPE.ROUNDTRIP) {
+            let trips = this.lookup;
+            let tripSelected: null | Segment = null
+            for (const trip of trips) {
+              if (trip.checkinStatus === CHECKIN_STATUS.OPEN) {
+                tripSelected = trip.segments[0];
+              }
+            }
+            if (tripSelected) {
+              this.global.setSelectedTrip(tripSelected);
+              this.router.navigate(['/flight-info']);
+            }
+          }
+        }
+      },
+      error: (error: ErrorInt) => {
+        this.messages.errorMessage(error.error.code, error.error.msg)
+      },
+      complete() { }
     });
   }
 
   onChangeAirport(value: string) {
 
-    if ( value){
-      let tag =  value.toLocaleUpperCase();
+    if (value) {
+      let tag = value.toLocaleUpperCase();
       this.airportsFinder = this.filterAirport(tag);
     }
     else {
@@ -75,7 +103,7 @@ export class FindByDestinationComponent implements OnInit {
     }
 
   }
-  onSelectAirport( airport: AirportModel ) {
+  onSelectAirport(airport: AirportModel) {
     this.isSelectAirport = true;
     this.pnrValue = airport.code;
     this.selectedAirport = airport;
@@ -103,8 +131,8 @@ export class FindByDestinationComponent implements OnInit {
     this.keyboardServ.destroy();
   }
 
-  filterAirport( tag: string ): AirportModel[] {
-    return Airports.getAirports().filter((  airport: AirportModel ) => {
+  filterAirport(tag: string): AirportModel[] {
+    return Airports.getAirports().filter((airport: AirportModel) => {
       return airport.code.includes(tag) || airport.es_MX.includes(tag);
     });
 
