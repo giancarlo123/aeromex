@@ -8,6 +8,8 @@ import { Reservation } from '@app/models/reservation.model';
 import { CartPNRUpdate } from '@app/models/cart/cart-pnr-update.model';
 import { Segment } from '@app/models/cart/segment.model';
 import { PnrLookUpMapper } from '@app/mappers';
+import { PassengerMapper } from '@app/mappers/passenger.mapper';
+import { CheckInResultInt } from '@app/interfaces/passenger.interface';
 
 @Injectable({
   providedIn: 'root'
@@ -67,5 +69,45 @@ export class ApiService {
     return this.http.get<KioskProfileInt>(`${this.url}/kiosk-profile`, { params }).pipe(
       map((res: KioskProfileInt) => res as KioskProfileInt
       ));
+  }
+
+  checkin(
+    cartId: string,
+    cardInfo?: any,
+    paymentAmount: any = null,
+    currency?: string,
+    authResponse: any = null
+  ): Observable<CheckInResultInt> {
+    const timeOfRequest =  new Date().getTime().toString();
+    const p = {
+      timeOfRequest,
+      pos: 'kiosk',
+      store: 'MX',
+      overrideTsa: 'true',
+      overrideDocv: 'true',
+      kioskId: 'ATOMEXK01',
+      uiVersion: '4.5.19-109',
+      languageUI: 'es_MX',
+      location: 'MEX',
+      currency: 'MXN',
+      paymentEnabled: 'true'
+    };
+
+    const body: any = {
+      _meta: {
+          class: "PurchaseOrder"
+      },
+      cartId,
+      operation: "CHECKIN",
+      paymentInfo: paymentAmount,
+      authorizationResult: authResponse
+    };
+
+    const params = new HttpParams ({fromObject: p});
+
+    return this.http.post<any>(`${ this.url }/po`, body, { params })
+      .pipe(map((res) => {
+        return new PassengerMapper().checkIn(res);
+      }));
   }
 }

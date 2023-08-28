@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { ApiService } from '@app/services/api.service';
+import { GlobalsService } from '@app/services/globals.service';
 import { ProhibitedObjectsInt } from '@interfaces/';
 
 @Component({
@@ -50,10 +52,17 @@ export class ImportantInfoComponent implements OnInit {
       image: 'gases',
     }
   ];
+  pnrLookup: any;
+  cartId: string;
 
   constructor(
-    private router: Router
-  ) { }
+    private router: Router,
+    private apiServ: ApiService,
+    private globalServ: GlobalsService
+  ) {
+    this.pnrLookup = this.globalServ.getPNRLookup();
+    this.cartId = this.pnrLookup[0]._apiCart._cartId;
+  }
 
   ngOnInit(): void {
   }
@@ -63,7 +72,24 @@ export class ImportantInfoComponent implements OnInit {
   }
 
   onContinue() {
-    this.router.navigate(['/review-seats']);
+    this.router.navigate(['/seat']);
+
+    this.apiServ.checkin(this.cartId).subscribe({
+      next: (res) => {
+        console.log('res checkin ', res);
+
+        if (res.mustOfferOverbooking) {
+          this.globalServ.setOverbookingFlow(true);
+        } else {
+          this.globalServ.setOverbookingFlow(false);
+        }
+
+        if (res.issuedBagTags && res.issuedBagTags.length > 0) {
+          this.globalServ.setCurrentBagTag(res.issuedBagTags[0]);
+        }
+    
+      }
+    });
   }
 
   onViewPrivacy() {
