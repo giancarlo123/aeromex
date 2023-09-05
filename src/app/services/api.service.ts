@@ -8,6 +8,8 @@ import { Reservation } from '@app/models/reservation.model';
 import { CartPNRUpdate } from '@app/models/cart/cart-pnr-update.model';
 import { Segment } from '@app/models/cart/segment.model';
 import { PnrLookUpMapper } from '@app/mappers';
+import { PassengerMapper } from '@app/mappers/passenger.mapper';
+import { CheckInResultInt } from '@app/interfaces/passenger.interface';
 import { ProfileMapper } from '@app/mappers/profile.mapper';
 import { AncillariesMapper } from '@app/mappers/ancillaries.mapper';
 
@@ -20,56 +22,24 @@ export class ApiService {
   constructor(private http: HttpClient) { }
 
   lookupPNR(recordLocator: string): Observable<Reservation[]> {
-    const timeOfRequest = new Date().getTime().toString();
-    const params = new HttpParams({
-      fromObject: {
-        timeOfRequest,
-        pos: 'kiosk',
-        store: 'MX',
-        overrideTsa: 'true',
-        overrideDocv: 'false',
-        kioskId: 'ATOMEXK01',
-        uiVersion: '4.5.19-109',
-        location: 'MEX',
-        currency: 'MXN',
-        paymentEnabled: 'true',
-        premiereUpgrade: 'false',
-        volunteerOffer: 'false',
-        recordLocator
-      }
-    });
-
+    const params = new HttpParams({fromObject: {recordLocator}});
     return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(map((res) => {
       return PnrLookUpMapper.pnrBuild(res?._collection[0]);
     }));
   }
 
-  lookupPNRByDestination(from: string = '', to: string = '', firstName: string = '', lastName: string = ''): Observable<PNRLookupInt> {
-    const timeOfRequest = new Date().getTime().toString();
-    const lname = firstName;
-    const fname = lastName;
-    const p = {
-      timeOfRequest,
-      pos: 'kiosk',
-      store: 'MX',
-      overrideTsa: 'true',
-      overrideDocv: 'false',
-      kioskId: 'ATOMEXK01',
-      uiVersion: '4.5.19-109',
-      location: 'MEX',
-      currency: 'MXN',
-      paymentEnabled: 'true',
-      premiereUpgrade: 'false',
-      volunteerOffer: 'false',
-      from,
-      to,
-      lname,
-      fname
-    };
+  lookupPNRByDestination(parameters: {from:string, to:string, fname:string, lname:string}): Observable<Reservation[]> {
+    const params = new HttpParams({ fromObject: parameters });
+    return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(map((res) => {
+      return PnrLookUpMapper.pnrBuild(res?._collection[0]);
+    }));
+  }
 
-    const params = new HttpParams({ fromObject: p });
-
-    return this.http.get(`${this.url}/pnr`, { params }).pipe(map((res) => res as PNRLookupInt));
+  lookupReservationByFlightNumber(parameters: {flight: string, lname: string, fname: string, from: string, premiereUpgrade: string, volunteerOffer: string}){
+    const params = new HttpParams({ fromObject: parameters });
+    return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(map((res) => {
+      return PnrLookUpMapper.pnrBuild(res?._collection[0]);
+    }));
   }
 
   getKioskProfile(kioskId: string = 'ATOMEXK01'): Observable<KioskProfileInt> {
@@ -93,10 +63,49 @@ export class ApiService {
     const params = new HttpParams({ fromObject: p });
 
     return this.http.get<KioskProfileInt>(`${this.url}/kiosk-profile`, { params }).pipe(
-      map((res) => {
-        return ProfileMapper.getProfile(res);
-      }
+      map((res: KioskProfileInt) => res as KioskProfileInt
       ));
+  }
+
+
+  checkin(
+    cartId: string,
+    cardInfo?: any,
+    paymentAmount: any = null,
+    currency?: string,
+    authResponse: any = null
+  ): Observable<CheckInResultInt> {
+    const timeOfRequest =  new Date().getTime().toString();
+    const p = {
+      timeOfRequest,
+      pos: 'kiosk',
+      store: 'MX',
+      overrideTsa: 'true',
+      overrideDocv: 'true',
+      kioskId: 'ATOMEXK01',
+      uiVersion: '4.5.19-109',
+      languageUI: 'es_MX',
+      location: 'MEX',
+      currency: 'MXN',
+      paymentEnabled: 'true'
+    };
+
+    const body: any = {
+      _meta: {
+          class: "PurchaseOrder"
+      },
+      cartId,
+      operation: "CHECKIN",
+      paymentInfo: paymentAmount,
+      authorizationResult: authResponse
+    };
+
+    const params = new HttpParams ({fromObject: p});
+
+    return this.http.post<any>(`${ this.url }/po`, body, { params })
+      .pipe(map((res) => {
+        return new PassengerMapper().checkIn(res);
+      }));
   }
 
   getAncillaries(): Observable<AncillariesInt> {

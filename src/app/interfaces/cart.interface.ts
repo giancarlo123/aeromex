@@ -35,7 +35,7 @@ export interface BookedCartInt {
     quantity: number;
     type: string;
   }
-  
+
   export interface AncillaryCompleteInt {
     _meta: Meta;
     ancillary?: AncillaryCompleteInt;
