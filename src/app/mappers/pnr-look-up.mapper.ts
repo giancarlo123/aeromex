@@ -11,7 +11,6 @@ export class PnrLookUpMapper {
   constructor() { }
 
   static pnrBuild(pnrLookUp: PNRCollectionInt) {
-    debugger
     this.reservations = [];
     let reservation: Reservation;
     if (pnrLookUp) {
