@@ -11,6 +11,7 @@ export class PnrLookUpMapper {
   constructor() { }
 
   static pnrBuild(pnrLookUp: PNRCollectionInt) {
+    debugger
     this.reservations = [];
     let reservation: Reservation;
     if (pnrLookUp) {
@@ -82,12 +83,13 @@ export class PnrLookUpMapper {
     return segments;
   }
 
-  private static buildPassengers(cart) {
+  private static buildPassengers(cart:BookedTravelerCollectionInt) {
     let passengers: Passenger[] = [];
     let travelerInfo = cart.travelerInfo;
     if (travelerInfo && travelerInfo._collection && travelerInfo._collection.length > 0) {
       for (let passIndex = 0; passIndex < travelerInfo._collection.length; passIndex++) {
         let passengerInfo = travelerInfo._collection[passIndex];
+        passengerInfo.legCode = cart.legCode;
         let passenger  = new Passenger(passengerInfo);
         passengers.push(passenger);
       }

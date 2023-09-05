@@ -20,11 +20,7 @@ export class ApiService {
   constructor(private http: HttpClient) { }
 
   lookupPNR(recordLocator: string): Observable<Reservation[]> {
-    const params = new HttpParams({
-      fromObject: {
-        recordLocator
-      }
-    });
+    const params = new HttpParams({fromObject: {recordLocator}});
     return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(map((res) => {
       return PnrLookUpMapper.pnrBuild(res?._collection[0]);
     }));
@@ -32,15 +28,13 @@ export class ApiService {
 
   lookupPNRByDestination(parameters: {from:string, to:string, fname:string, lname:string}): Observable<Reservation[]> {
     const params = new HttpParams({ fromObject: parameters });
-
     return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(map((res) => {
       return PnrLookUpMapper.pnrBuild(res?._collection[0]);
     }));
   }
 
-  lookupReservationByFlightNumber(parameters: {flight: '', lname: '', fname: '', from: '', premiereUpgrade: '', volunteerOffer: ''}){
+  lookupReservationByFlightNumber(parameters: {flight: string, lname: string, fname: string, from: string, premiereUpgrade: string, volunteerOffer: string}){
     const params = new HttpParams({ fromObject: parameters });
-
     return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(map((res) => {
       return PnrLookUpMapper.pnrBuild(res?._collection[0]);
     }));

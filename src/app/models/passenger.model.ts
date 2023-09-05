@@ -6,11 +6,12 @@ import {
   Benefit,
   BookedSegmentChoiceCollection,
   BookedTravelerInt,
+  BookingClasses,
   FreeBaggageAllowance,
   FreeBaggageAllowancePerLegsArray,
   SeatBenefit,
   SeatPassanger,
-  SegmentChoices,
+  SegmentChoicesInt,
   TierBenefit
 } from "@interfaces/*";
 import { GROUP_CODE, PAX_TYPE } from "@app/enums";
@@ -18,7 +19,7 @@ import { GROUP_CODE, PAX_TYPE } from "@app/enums";
 export class Passenger {
   private _allTicketNumbers: string[] = [];
   private _ancillaries: AncillariesInt;
-  private _paidAncillaries: AncillariesInt;
+  private _paidAncillaries: AncillaryInt[];
   private _benefit: any[] = [];
   private _bookingClasses: any;
   private _carryOnChecked: number;
@@ -43,7 +44,7 @@ export class Passenger {
   private _ineligibleReasons: string[];
   private _infant: any;
   private _isEligibleToCheckin: boolean;
-  private _isOverBookingOfferAccepted:boolean;
+  private _isOverBookingOfferAccepted: boolean;
   private _isOverBookingEligible: boolean;
   private _isSelectedToCheckin: boolean;
   private _isSkyPriority: boolean;
@@ -71,7 +72,36 @@ export class Passenger {
   private _ssrCodes: string[];
 
   private _freeCheckedBagAllowance: number = 0;
+  private _freeCheckedBagAllowanceMaxWeight: number;
+  private _freeCheckedBagAllowanceWeightUnit: string;
+  private _freeCheckedBagAllowanceLabel: string;
+  private _freeCheckedBagAllowenceExtraWeight: any;
+  ///CarryOn
   private _freeCarryOnBagAllowance: number = 0;
+  private _freeCarryOnBagAllowanceUnits: any;
+  private _isCarryOnDroppedOff: boolean;
+
+  private _bagsMaxAllowableWeight: number;
+  private _bagsOverweightUnitCharge: number;
+  private _numPaidBags: number;
+  private _numPaidAndUsedBags: number;
+  private _numPaidUsedBags: number;
+  private _numRedeemedBags: number;
+  private _numRedeemedUsedBags: number;
+  private _numRedeemedAndUsedBags: number;
+  private _numPaidCarryOnBags: number;
+  private _numPaidBags20K: number;
+  private _numPaidAndUsedBags20K: number;
+  private _numPaidUsedBags20K: number;
+  private _numCheckedInBags: number;
+  private _numCheckedInBags20: number;
+  private _numCarryOnBags: number;
+  private _totalDue: number;
+  private _numBagsDroppedOff: number;
+  private _numBagsDroppedOff20KG: number;
+  private _numCheckedInBagsPremier: number;
+
+
   private _paidBags = 0;
   private _reedemBags = 0;
   private _paidBagsAndUsed = 0;
@@ -137,6 +167,7 @@ export class Passenger {
     this._timaticInfo = passenger.timaticInfo;
     this._travelDocument = passenger.travelDocument;
     this._visaInfo = passenger.visaInfo;
+    this._ssrCodes = passenger.ssrRemarks?.ssrCodes || [];
     const includeBags = this.getBagsInclude(passenger.freeBaggageAllowancePerLegsArray, passenger.freeBaggageAllowance);
     this._freeCarryOnBagAllowance = includeBags.carryOn;
     this._freeCheckedBagAllowance = includeBags.bagChecked;
@@ -145,22 +176,9 @@ export class Passenger {
     this.getStackBagsBenifit(passenger.benefit);
     this.getSeatBenifit(passenger.benefit);
     this.getSeatPassanger(passenger.segmentChoices)
-    // Paid Ancillaries
-    this._paidAncillaries._collection = passenger.ancillaries._collection.map(function (bag) {
-      bag.weight = ''//dataStore.findCodebag20Kg(bag.rficSubcode) ? 20 : 25;//pendiente
-      return bag;
-    });
-
-    if (passenger.bookingClasses?._collection?.length > 0) {
-      this._cabinClass = passenger.bookingClasses._collection[0].bookingCabin == 'Y' ? 'Normal' : 'Priority';
-    } else {
-      this._cabinClass = 'Normal';
-    }
-
+    this.getBookingClasse(passenger.bookingClasses);
+    this.bags(passenger);
     // SSR Remarks
-    if (passenger.ssrRemarks && passenger.ssrRemarks.ssrCodes) {
-      this._ssrCodes = passenger.ssrRemarks.ssrCodes;
-    }
 
   }
 
@@ -171,6 +189,13 @@ export class Passenger {
 
   set allTicketNumbers(value: string[]) {
     this._allTicketNumbers = value;
+  }
+
+  get ancillaries(): AncillariesInt {
+    return this._ancillaries;
+  }
+  set ancillaries(value: AncillariesInt) {
+    this._ancillaries = value;
   }
 
   get benefit(): any[] {
@@ -498,6 +523,182 @@ export class Passenger {
   set freeCarryOnBagAllowance(value: number) {
     this._freeCarryOnBagAllowance = value;
   }
+
+  get freeCheckedBagAllowanceMaxWeight(): number {
+    return this._freeCheckedBagAllowanceMaxWeight;
+  }
+  set freeCheckedBagAllowanceMaxWeight(value: number) {
+    this._freeCheckedBagAllowanceMaxWeight = value;
+  }
+
+  get freeCheckedBagAllowanceWeightUnit(): string {
+    return this._freeCheckedBagAllowanceWeightUnit;
+  }
+  set freeCheckedBagAllowanceWeightUnit(value: string) {
+    this._freeCheckedBagAllowanceWeightUnit = value;
+  }
+
+  get freeCheckedBagAllowanceLabel(): string {
+    return this._freeCheckedBagAllowanceLabel;
+  }
+  set freeCheckedBagAllowanceLabel(value: string) {
+    this._freeCheckedBagAllowanceLabel = value;
+  }
+
+  get freeCheckedBagAllowenceExtraWeight(): any {
+    return this._freeCheckedBagAllowenceExtraWeight;
+  }
+  set freeCheckedBagAllowenceExtraWeight(value: any) {
+    this._freeCheckedBagAllowenceExtraWeight = value;
+  }
+
+  get freeCarryOnBagAllowanceUnits(): any {
+    return this._freeCarryOnBagAllowanceUnits;
+  }
+  set freeCarryOnBagAllowanceUnits(value: any) {
+    this._freeCarryOnBagAllowanceUnits = value;
+  }
+
+  get isCarryOnDroppedOff(): boolean {
+    return this._isCarryOnDroppedOff;
+  }
+  set isCarryOnDroppedOff(value: boolean) {
+    this._isCarryOnDroppedOff = value;
+  }
+
+  get bagsMaxAllowableWeight(): number {
+    return this._bagsMaxAllowableWeight;
+  }
+  set bagsMaxAllowableWeight(value: number) {
+    this._bagsMaxAllowableWeight = value;
+  }
+
+  get bagsOverweightUnitCharge(): number {
+    return this._bagsOverweightUnitCharge;
+  }
+  set bagsOverweightUnitCharge(value: number) {
+    this._bagsOverweightUnitCharge = value;
+  }
+
+  get numPaidBags(): number {
+    return this._numPaidBags;
+  }
+  set numPaidBags(value: number) {
+    this._numPaidBags = value;
+  }
+
+  get numPaidAndUsedBags(): number {
+    return this._numPaidAndUsedBags;
+  }
+  set numPaidAndUsedBags(value: number) {
+    this._numPaidAndUsedBags = value;
+  }
+
+  get numPaidUsedBags(): number {
+    return this._numPaidUsedBags;
+  }
+  set numPaidUsedBags(value: number) {
+    this._numPaidUsedBags = value;
+  }
+
+  get numRedeemedBags(): number {
+    return this._numRedeemedBags;
+  }
+  set numRedeemedBags(value: number) {
+    this._numRedeemedBags = value;
+  }
+
+  get numRedeemedUsedBags(): number {
+    return this._numRedeemedUsedBags;
+  }
+  set numRedeemedUsedBags(value: number) {
+    this._numRedeemedUsedBags = value;
+  }
+
+  get numRedeemedAndUsedBags(): number {
+    return this._numRedeemedAndUsedBags;
+  }
+  set numRedeemedAndUsedBags(value: number) {
+    this._numRedeemedAndUsedBags = value;
+  }
+
+  get numPaidCarryOnBags(): number {
+    return this._numPaidCarryOnBags;
+  }
+  set numPaidCarryOnBags(value: number) {
+    this._numPaidCarryOnBags = value;
+  }
+
+  get numPaidBags20K(): number {
+    return this._numPaidBags20K;
+  }
+  set numPaidBags20K(value: number) {
+    this._numPaidBags20K = value;
+  }
+
+  get numPaidAndUsedBags20K(): number {
+    return this._numPaidAndUsedBags20K;
+  }
+  set numPaidAndUsedBags20K(value: number) {
+    this._numPaidAndUsedBags20K = value;
+  }
+
+  get numPaidUsedBags20K(): number {
+    return this._numPaidUsedBags20K;
+  }
+  set numPaidUsedBags20K(value: number) {
+    this._numPaidUsedBags20K = value;
+  }
+
+  get numCheckedInBags(): number {
+    return this._numCheckedInBags;
+  }
+  set numCheckedInBags(value: number) {
+    this._numCheckedInBags = value;
+  }
+
+  get numCheckedInBags20(): number {
+    return this._numCheckedInBags20;
+  }
+  set numCheckedInBags20(value: number) {
+    this._numCheckedInBags20 = value;
+  }
+
+  get numCarryOnBags(): number {
+    return this._numCarryOnBags;
+  }
+  set numCarryOnBags(value: number) {
+    this._numCarryOnBags = value;
+  }
+
+  get totalDue(): number {
+    return this._totalDue;
+  }
+  set totalDue(value: number) {
+    this._totalDue = value;
+  }
+
+  get numBagsDroppedOff(): number {
+    return this._numBagsDroppedOff;
+  }
+  set numBagsDroppedOff(value: number) {
+    this._numBagsDroppedOff = value;
+  }
+
+  get numBagsDroppedOff20KG(): number {
+    return this._numBagsDroppedOff20KG;
+  }
+  set numBagsDroppedOff20KG(value: number) {
+    this._numBagsDroppedOff20KG = value;
+  }
+
+  get numCheckedInBagsPremier(): number {
+    return this._numCheckedInBagsPremier;
+  }
+  set numCheckedInBagsPremier(value: number) {
+    this._numCheckedInBagsPremier = value;
+  }
+
   get nameRefNumber(): string {
     return this._nameRefNumber;
   }
@@ -556,7 +757,7 @@ export class Passenger {
       })
     }
 
-    for (const acillary of ancillaries) {
+    for (const acillary of ancillaries._collection) {
       this.bagStack.push(
         {
           ...acillary,
@@ -569,7 +770,7 @@ export class Passenger {
   }
 
   private getStackBagsBenifit(benefit: Benefit) {
-    const benefitData: TierBenefit = benefit ? benefit._collection[0] : undefined//passengerInfo.benefit._collection[0];
+    const benefitData: TierBenefit = benefit?._collection ? benefit._collection[0] : undefined//passengerInfo.benefit._collection[0];
     if (benefitData) {
       this._bagsBenefit = [];
       if (benefitData.bagBenefit && benefitData.bagBenefit.freeBagAllowance.checked > 0) {
@@ -616,7 +817,7 @@ export class Passenger {
     this._apiSeatsPaids = [];
     segmentChoices?._collection.map(x => {
       const seat_ = x.seat;
-      let seat: SeatPassanger;
+      let seat: SeatPassanger = {};
       if (seat_) {
         seat.seat = seat_.code.charAt(0) == "0" ? seat_.code.substring(1, seat_.code.length) : seat_.code;
         //seat.type  = x.seat.type; //pendiente
@@ -655,185 +856,187 @@ export class Passenger {
     }
 
   }
-/*
-  private bags(passengerInfo:any){
-      //#region Maletas
-      if (passengerInfo.freeBaggageAllowancePerLegsArray && passengerInfo.freeBaggageAllowancePerLegsArray.length && passengerInfo.freeBaggageAllowancePerLegsArray.length > 0) {
 
-        this.freeCheckedBagAllowance = passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checked;
-        this.freeCarryOnBagAllowance = passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.carryOn;
-        this.freeCarryOnBagAllowanceUnits = {
-          kg: passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.carryOnWeightKG,
-          lb: passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.carryOnWeightLB,
-        };
+  private getBookingClasse(bookingClasses: BookingClasses) {
+    if (bookingClasses?._collection?.length > 0) {
+      this._cabinClass = bookingClasses._collection[0].bookingCabin == 'Y' ? 'Normal' : 'Priority';
+    } else {
+      this._cabinClass = 'Normal';
+    }
+  }
 
+  private bags(passengerInfo: any) {
+    //#region Maletas
+    const freeBaggageAllowancePerLegsArray = passengerInfo.freeBaggageAllowancePerLegsArray;
 
+    if (freeBaggageAllowancePerLegsArray?.length > 0) {
+      const freeBaggageAllowance = freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance;
+      this.freeCheckedBagAllowance = freeBaggageAllowance.checked;
+      this.freeCarryOnBagAllowance = freeBaggageAllowance.carryOn;
+      this.freeCarryOnBagAllowanceUnits = {
+        kg: freeBaggageAllowance.carryOnWeightKG,
+        lb: freeBaggageAllowance.carryOnWeightLB,
+      };
+      const checkedWeightCollection = freeBaggageAllowance?.checkedWeightCollection;
+      if (checkedWeightCollection?.length > 1) {
+        if (checkedWeightCollection[0].checkedWeightUnit === 'LB') {
+          //Need the KG weight unit
+          this.freeCheckedBagAllowanceMaxWeight = checkedWeightCollection[1].checkedFreeWeight;
+          this.freeCheckedBagAllowanceWeightUnit = checkedWeightCollection[1].checkedWeightUnit;
 
-        if (passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection.length > 1) {
+          this.freeCheckedBagAllowanceLabel =
+            checkedWeightCollection[1].checkedFreeWeight + " " + checkedWeightCollection[1].checkedWeightUnit + "/" +
+            checkedWeightCollection[0].checkedFreeWeight + " " + checkedWeightCollection[0].checkedWeightUnit;
+        } else {
+          this.freeCheckedBagAllowanceMaxWeight = checkedWeightCollection[0].checkedFreeWeight;
+          this.freeCheckedBagAllowanceWeightUnit = checkedWeightCollection[0].checkedWeightUnit;
 
-          if (passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[0].checkedWeightUnit === 'LB') {
-
-            //Need the KG weight unit
-            this.freeCheckedBagAllowanceMaxWeight = passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[1].checkedFreeWeight;
-            this.freeCheckedBagAllowanceWeightUnit = passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[1].checkedWeightUnit;
-
+          if (freeBaggageAllowancePerLegsArray.length >= 1 && freeBaggageAllowance && checkedWeightCollection.length >= 2) {
             this.freeCheckedBagAllowanceLabel =
-              passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[1].checkedFreeWeight + " " + passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[1].checkedWeightUnit + "/" +
-              passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[0].checkedFreeWeight + " " + passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[0].checkedWeightUnit;
-
-          } else {
-            this.freeCheckedBagAllowanceMaxWeight = passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[0].checkedFreeWeight;
-            this.freeCheckedBagAllowanceWeightUnit = passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[0].checkedWeightUnit;
-
-            if (passengerInfo.freeBaggageAllowancePerLegsArray.length >= 1 && passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance && passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection.length >= 2) {
-              this.freeCheckedBagAllowanceLabel =
-                passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[0].checkedFreeWeight + " " + passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[0].checkedWeightUnit + "/" +
-                passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[1].checkedFreeWeight + " " + passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[1].checkedWeightUnit;
-            } else if (passengerInfo.freeBaggageAllowancePerLegsArray.length >= 1 && passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance && passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection.length >= 1) {
-              this.freeCheckedBagAllowanceLabel =
-                passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[0].checkedFreeWeight + " " + passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection[0].checkedWeightUnit;
-            }
+              checkedWeightCollection[0].checkedFreeWeight + " " + checkedWeightCollection[0].checkedWeightUnit + "/" +
+              checkedWeightCollection[1].checkedFreeWeight + " " + checkedWeightCollection[1].checkedWeightUnit;
+          } else if (freeBaggageAllowancePerLegsArray.length >= 1 && freeBaggageAllowance && checkedWeightCollection.length >= 1) {
+            this.freeCheckedBagAllowanceLabel =
+              checkedWeightCollection[0].checkedFreeWeight + " " + checkedWeightCollection[0].checkedWeightUnit;
           }
         }
 
         // add free weight
-        let bagsWeightArr = passengerInfo.freeBaggageAllowancePerLegsArray[0].freeBaggageAllowance.checkedWeightCollection;
-        let checkedFreeOverWeight = bagsWeightArr[1].checkedFreeOverWeight;
+        var checkedFreeOverWeight = checkedWeightCollection[1].checkedFreeOverWeight;
         if (checkedFreeOverWeight !== 0) {
           this.freeCheckedBagAllowenceExtraWeight = {
-            lb: bagsWeightArr[0].checkedFreeOverWeight,
+            lb: checkedWeightCollection[0].checkedFreeOverWeight,
             kg: checkedFreeOverWeight
           };
         }
-      } else if (passengerInfo.freeBaggageAllowance) {
-        this.freeCheckedBagAllowance = passengerInfo.freeBaggageAllowance.checked;
-        this.freeCarryOnBagAllowance = passengerInfo.freeBaggageAllowance.carryOn;
-
-        this.freeCheckedBagAllowanceMaxWeight = passengerInfo.freeBaggageAllowance.checkedMaxWeight;
-        this.freeCheckedBagAllowanceWeightUnit = passengerInfo.freeBaggageAllowance.checkedWeightUnit;
-
-        this.freeCheckedBagAllowanceWeightUnit;
-
-        this.freeCarryOnBagAllowanceUnits = {
-          kg: passengerInfo.freeBaggageAllowance.carryOnWeightKG,
-          lb: passengerInfo.freeBaggageAllowance.carryOnWeightLB,
-        };
-      } else {
-        // agregamos letiable temporal para carryon
-        this.freeCheckedBagAllowance = 0;
       }
 
-      // agregamos letiable temporal para carryon
-      this.isCarryOnDroppedOff = passengerInfo.carryOnChecked;
-      if (passengerInfo.carryOnChecked !== null) {
-        this.carryOnChecked = passengerInfo.carryOnChecked ? 1 : 0;
-      }
-      else {
-        this.carryOnChecked = 0;
-      }
 
-      if (passengerInfo.loyalty && passengerInfo.loyalty[0]) {
-        this.loyalty = passengerInfo.loyalty[0];
-      }
+    } else if (passengerInfo.freeBaggageAllowance) {
+      this.freeCheckedBagAllowance = passengerInfo.freeBaggageAllowance.checked;
+      this.freeCarryOnBagAllowance = passengerInfo.freeBaggageAllowance.carryOn;
 
-      this.bagsMaxAllowableWeight = 45;
-      this.bagsOverweightUnitCharge = 99.0;
+      this.freeCheckedBagAllowanceMaxWeight = passengerInfo.freeBaggageAllowance.checkedMaxWeight;
+      this.freeCheckedBagAllowanceWeightUnit = passengerInfo.freeBaggageAllowance.checkedWeightUnit;
 
-      this.numPaidBags = 0;
-      this.numPaidAndUsedBags = 0;
-      this.numPaidUsedBags = 0;
+      this.freeCheckedBagAllowanceLabel = this.freeCheckedBagAllowanceMaxWeight + "/" + this.freeCheckedBagAllowanceWeightUnit;
 
-      this.numRedeemedBags = 0;
-      this.numRedeemedUsedBags = 0;
-      this.numRedeemedAndUsedBags = 0;
+      this.freeCarryOnBagAllowanceUnits = {
+        kg: passengerInfo.freeBaggageAllowance.carryOnWeightKG,
+        lb: passengerInfo.freeBaggageAllowance.carryOnWeightLB,
+      };
+    } else {
+      // agregamos variable temporal para carryon
+      this.freeCheckedBagAllowance = 0;
+    }
+    // agregamos variable temporal para carryon
+    this.isCarryOnDroppedOff = passengerInfo.carryOnChecked;
+    this.carryOnChecked = passengerInfo.carryOnChecked ? 1 : 0;
 
-      this.numPaidCarryOnBags = 0;
+    this.loyalty = passengerInfo.loyalty?.length > 0 ? passengerInfo.loyalty[0] : passengerInfo.loyalty;
 
-      // 20Kg
-      this.numPaidBags20K = 0;
-      this.numPaidAndUsedBags20K = 0;
-      this.numPaidUsedBags20K = 0;
+    this.bagsMaxAllowableWeight = 45;
+    this.bagsOverweightUnitCharge = 99.0;
 
-      if (passengerInfo.ancillaries && passengerInfo.ancillaries._collection &&
-        passengerInfo.ancillaries._collection.length) {
-        for (let index = 0; index < passengerInfo.ancillaries._collection.length; index++) {
-          let ancillary = passengerInfo.ancillaries._collection[index];
+    this.numPaidBags = 0;
+    this.numPaidAndUsedBags = 0;
+    this.numPaidUsedBags = 0;
 
-          if (cart.legCode === ancillary.legCode) {
-            try {
-              if (ancillary.rficSubcode === '07X' && ancillary.groupCode === "TS") {
-                this.numPaidCarryOnBags = 1;
-                this.freeCarryOnBagAllowanceUnits = {
-                  kg: 15,
-                  lb: 33
-                };
-                continue;
-              }
+    this.numRedeemedBags = 0;
+    this.numRedeemedUsedBags = 0;
+    this.numRedeemedAndUsedBags = 0;
+
+    this.numPaidCarryOnBags = 0;
+
+    // 20Kg
+    this.numPaidBags20K = 0;
+    this.numPaidAndUsedBags20K = 0;
+    this.numPaidUsedBags20K = 0;
+
+    if (passengerInfo.ancillaries && passengerInfo.ancillaries._collection &&
+      passengerInfo.ancillaries._collection.length) {
+      for (var index = 0; index < passengerInfo.ancillaries._collection.length; index++) {
+        var ancillary = passengerInfo.ancillaries._collection[index];
+
+        if (passengerInfo.legCode === ancillary.legCode) {
+          try {
+            if (ancillary.rficSubcode === '07X' && ancillary.groupCode === "TS") {
+              this.numPaidCarryOnBags = 1;
+              this.freeCarryOnBagAllowanceUnits = {
+                kg: 15,
+                lb: 33
+              };
+              continue;
             }
-            catch (e) {
-              console.error(e);
-            }
+          }
+          catch (e) {
+            console.error(e);
+          }
 
-
-
-
-            if (ancillary.groupCode && ancillary.groupCode === 'BG') {
-
-              // set redeemed bag benefits
-              if (ancillary.redeemed) {
-                this.numRedeemedAndUsedBags++;
-                if (ancillary.used) {
-                  this.numRedeemedUsedBags++;
-                } else {
-                  this.numRedeemedBags++;
-                }
-
-                continue;
-              }
-
-              // paid bags
+          if (ancillary.groupCode && ancillary.groupCode === 'BG') {
+            // set redeemed bag benefits
+            if (ancillary.redeemed) {
+              this.numRedeemedAndUsedBags++;
               if (ancillary.used) {
-                // maletas usadas
-                if (true) {//!dataStore.findCodebag20Kg(ancillary.rficSubcode)) { pendiente
-                  this.numPaidAndUsedBags + 1;
-                  this.numPaidUsedBags += 1;
-                }
-                else {
-                  this.numPaidAndUsedBags20K + 1;
-                  this.numPaidUsedBags20K + 1;
-                }
+                this.numRedeemedUsedBags++;
               } else {
-                // maletas no usadas
-                if (true) {//!dataStore.findCodebag20Kg(ancillary.rficSubcode)) { pendiente
-                  this.numPaidBags + 1;
-                  this.numPaidAndUsedBags + 1;
-                }
-                else {
-                  this.numPaidBags20K + 1;
-                  this.numPaidAndUsedBags20K + 1;
-                }
+                this.numRedeemedBags++;
               }
+              continue;
+            }
+            // paid bags
+            if (ancillary.used) {
+              // maletas usadas
+              /**
+               * PENDIENTE
+               *
+              if (!dataStore.findCodebag20Kg(ancillary.rficSubcode)) {
+                this.numPaidAndUsedBags = this.numPaidAndUsedBags + 1;
+                this.numPaidUsedBags += 1;
+              }
+              else {
+                this.numPaidAndUsedBags20K = this.numPaidAndUsedBags20K + 1;
+                this.numPaidUsedBags20K = this.numPaidUsedBags20K + 1;
+              }*/
+            } else {
+              // maletas no usadas
+              /*
+               * PENDIENTE
+              if (!dataStore.findCodebag20Kg(ancillary.rficSubcode)) {
+                this.numPaidUsedBags = this.numPaidUsedBags + 1;
+                this.numPaidBags += 1;
+              }
+              else {
+                this.numPaidBags20K = this.numPaidBags20K + 1;
+                this.numPaidUsedBags20K = this.numPaidUsedBags20K + 1;
+              }*/
             }
           }
         }
       }
-      this.numCheckedInBags = 0;
-      this.numCheckedInBags20 = 0;
-      this.numCarryOnBags = 0;
-      this.totalDue = 0;
-      this.numBagsDroppedOff = 0;
-      if (passengerInfo.checkedBags) {
-        this.numBagsDroppedOff = passengerInfo.checkedBags;
-      }
+    }
+    this.numCheckedInBags = 0;
+    this.numCheckedInBags20 = 0;
+    this.numCarryOnBags = 0;
+    this.totalDue = 0;
+    this.numBagsDroppedOff = 0;
+    if (passengerInfo.checkedBags) {
+      this.numBagsDroppedOff = passengerInfo.checkedBags;
+    }
 
-      this.numBagsDroppedOff20KG = 0;
-      if (passengerInfo.checkedBags20KG) {
-        this.numBagsDroppedOff20KG = passengerInfo.checkedBags20KG;
-      }
-      this.numCheckedInBagsPremier = 0;
-      //#endregion Maletas
+    this.numBagsDroppedOff20KG = 0;
+    if (passengerInfo.checkedBags20KG) {
+      this.numBagsDroppedOff20KG = passengerInfo.checkedBags20KG;
+    }
+    this.numCheckedInBagsPremier = 0;
+    // Paid Ancillaries
+    this._paidAncillaries = this.ancillaries._collection.map(function (bag) {
+      bag.weight = ''//dataStore.findCodebag20Kg(bag.rficSubcode) ? 20 : 25;//pendiente
+      return bag;
+    });
+    //#endregion Maletas
 
-  }*/
+  }
 
 }
 

@@ -163,7 +163,7 @@ export interface SeatBenefit{
 }
 
 export interface SeatPassanger {
-  seat: string;
+  seat?: string;
   type?: string;
   currency?: string;
   paymentDue?: boolean;
@@ -353,7 +353,7 @@ export interface CurrencyValueInt {
   totalCPPoints: number
 }
 
-export interface SegmentChoices {
+export interface SegmentChoicesInt {
     _meta: Meta;
     _collection: any[];
 }
@@ -468,7 +468,7 @@ export interface BookedTravelerInt {
     ticketNumbers: TicketNumber[];
     benefitRedeemedCollection: BenefitRedeemedCollection;
     ancillaries: AncillariesInt;
-    segmentChoices: SegmentChoices;
+    segmentChoices: SegmentChoicesInt;
     bookingClasses: BookingClasses;
     itineraryBookingClasses: ItineraryBookingClasses;
     fareBasisCodes: FareBasisCodes;
@@ -540,6 +540,7 @@ export interface BookedTravelerInt {
     benefitCorporateRecognition: BenefitCorporateRecognition;
     covidRestrictionConfirmed: boolean;
     isSelected: boolean;
+    legCode?: string;
 }
 
 export interface TravelerInfo {

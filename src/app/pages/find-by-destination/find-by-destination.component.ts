@@ -56,10 +56,8 @@ export class FindByDestinationComponent implements OnInit {
 
     const from = 'MEX'
     const postData = { from, to, fname: this.firstNameValue.toLocaleUpperCase(), lname: this.lastNameValue.toLocaleUpperCase() }
-    debugger
     this.apiService.lookupPNRByDestination(postData).subscribe({
       next: (response) => {
-        debugger
         this.lookup = response;
         this.global.setPNRLookUp(response);
         const PNRCollection = this.lookup[0];
