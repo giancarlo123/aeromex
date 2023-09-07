@@ -1,0 +1,29 @@
+<div class="modal-content am-modal-content modal-xl text-white bg-am-medium-blue"
+  style="background: transparent !important;">
+  <div class="d-flex  justify-content-center p-4 bg-am-medium-blue">
+    <div class="margin-title fs-22px">
+      {{ 'chooseLanguage' | translate}}
+    </div>
+    <div class="am-close-div bg-am-medium-blue">
+      <button type="button" class=" text-am-white am-modal-close" (click)="modal.dismiss()">
+        <img src="../../../../assets/images/close.svg" alt="close">
+      </button>
+    </div>
+  </div>
+  <div class="bg-am-medium-blue p-4 am-content">
+    <div class="am-content-items">
+      <div class="am-image-content">
+      <img class="am-image-subtitle" src="../../../assets/images/bags/bag.svg"
+        srcset="../../../assets/images/bags/bag.svg"></div>
+      <p class="am-text fs-52px">Tienes 2 maletas documentadas</p>
+      <p class="fs-28px">Si no deseas agregar una maleta adicional a la documentada, imprime tu comprobante, de
+        lo contrario da clic en Continuar.</p>
+      <p class="am-space">//</p>
+      <p class="am-space">//</p>
+    </div>
+  </div>
+  <div class="am-footer">
+    <button class="am-button am-button-ligth" (click)="onClose()">IMPRIMIR COMPROBANTE</button>
+    <button class="am-button am-button-red" (click)="onContinue()">CONTINUAR</button>
+  </div>
+</div>
