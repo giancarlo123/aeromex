@@ -1,5 +1,5 @@
 <app-navbar [showLanguagesButton]="false" [showShortIcon]="true" [showStartOver]="true"></app-navbar>
-<section class="AMFlightInfo-section" appAmInactive *ngIf="multiple == false">
+<section class="AMFlightInfo-section" appAmInactive >
   <div class="AMFlightInfo-image ">
     <!-- <img #imageRef src="assets/images/lugares/monterrey.png"
       class="AMFlightInfo-image-destination animate__animated animate__zoomIn animate__slower"> -->
@@ -64,66 +64,5 @@
   </div>
 </section>
 
-<section class="AMFlightInfo-section" appAmInactive *ngIf="multiple == true ">
-  <div class="AMFlightInfo-multiple-info-section">
-    <p class="fs-62px AMFlightInfo-title-multiple"> Selección de vuelo</p>
-    <div class="AMFlightInfo-multiple-info">
-      <p class="fs-32px"> Eres elegible para hacer Check-in en mas de un vuelo.</p>
-      <p class="fs-32px"> Primer vuelo segundo vuelo.</p>
-    </div>
-  </div>
-  <div class=" AMFlightInfo-message-info-init d-flex">
-    <!-- <div class="AMFlightInfo-input-radio"> -->
-      <label class="fs-42px d-flex align-items-center gap-2">
-        <input
-          class="AMFlightInfo-control-radio"
-          id="selectedGender"
-          type="radio"
-          [value]=1
-        >
-      </label>
-    <!-- </div> -->
-    <div class="AMFlightInfo-title-flight AMFlightInfo-origin">
-      <div class="fs-38px">
-        Vuelo de Salida
-      </div>
-    </div>
-
-    <div class="AMFlightInfo-title-flight ">
-      <div class="fs-38px">
-        Cancún → Cd. de México
-      </div>
-    </div>
-    <div class="AMFlightInfo-image ">
-      <app-am-image [name]="'MEX_large'" [size]="'am-small'"></app-am-image>
-    </div>
-  </div>
-
-  <div class="AMFlightInfo-message-info-init d-flex">
-      <label class="fs-22px d-flex align-items-center gap-2">
-        <input
-          class="AMFlightInfo-control-radio"
-          id="selectedGender"
-          type="radio"
-          [value]=1
-        >
-      </label>
-    <div class="AMFlightInfo-title-flight AMFlightInfo-origin">
-      <div class="fs-38px">
-        Vuelo de Regreso
-      </div>
-    </div>
-    <div class="AMFlightInfo-title-flight ">
-      <div class="fs-38px">
-        Cd. de México → Cancún
-      </div>
-    </div>
-    <div class="AMFlightInfo-image ">
-      <app-am-image [name]="'monterrey'" [size]="'am-small'"></app-am-image>
-    </div>
-
-  </div>
-
-</section>
 <app-am-footer [showBack]="true" [showContinue]="true" (continue)="onContinue()" (back)="onBack()" *ngIf="showFooter">
 </app-am-footer>

@@ -27,6 +27,10 @@ const routes: Routes = [
     loadChildren: () => import('./pages/flight-info/flight-info.module').then(m => m.FlightInfoModule)
   },
   {
+    path: 'flight-select',
+    loadChildren: () => import('./pages/flight-select/flight-select.module').then(m => m.FlightInfoModule)
+  },
+  {
     path: 'choose-passagers',
     loadChildren: () => import('./pages/choose-passagers/choose-passagers.module').then(m => m.ChoosePassagersModule)
   },

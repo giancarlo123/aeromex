@@ -64,15 +64,22 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
       this.keyboardServ.destroy();
       this.suscribeMember = this.apiService.lookupPNR(pnr).subscribe({
         next: (response)=>{
+          console.log('Dentro deeee ' , response)
           this.loading = false;
           this.lookup = response;
           this.global.setPNRLookUp( response );
           const PNRCollection = this.lookup[0];
           const { flightItineraryType } = PNRCollection ;
+          console.log('FLIGHT_ITINERARY_TYPE.ONEWAY ' , FLIGHT_ITINERARY_TYPE.ONEWAY)
+          console.log('FLIGHT_ITINERARY_TYPE.ROUNDTRIP ' , FLIGHT_ITINERARY_TYPE.ROUNDTRIP)
           if (flightItineraryType === FLIGHT_ITINERARY_TYPE.ONEWAY) {
             let trip:any = this.lookup[0].segments[0];
             this.global.setSelectedTrip(trip);
-            this.router.navigate(['/flight-info']);
+            if(response.length > 1){
+              this.router.navigate(['/flight-select']);
+            }else{
+              this.router.navigate(['/flight-info']);
+            }
           }
           else {
             if (flightItineraryType === FLIGHT_ITINERARY_TYPE.ROUNDTRIP) {
@@ -85,7 +92,11 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
               }
               if (tripSelected) {
                 this.global.setSelectedTrip(tripSelected);
-                this.router.navigate(['/flight-info']);
+                if(response.length > 1){
+                  this.router.navigate(['/flight-select']);
+                }else{
+                  this.router.navigate(['/flight-info']);
+                }
               }
             }
           }
