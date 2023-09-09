@@ -3,6 +3,8 @@ import Swal from 'sweetalert2'
 import {SelectModalComponent} from "@modals/select-modal/select-modal.component";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {SelectModalData} from "@interfaces/*";
+import { TypesErrors } from '@app/enums/errors.enum';
+import { TranslateService } from '@ngx-translate/core';
 
 
 @Injectable({
@@ -25,7 +27,8 @@ export class MessagesService {
   }
 
   constructor(
-    private modalService: NgbModal
+    private modalService: NgbModal,
+    private _translateService: TranslateService,
   ) {}
 
   successMessage(title: string, text: string, callback: any = () => {} ) {
@@ -42,7 +45,12 @@ export class MessagesService {
 
     })
   }
-  errorMessage(title: string, text: string, callback: any = () => {} ) {
+
+  errorMessage(message:{title?: string, text?: string,typesError?: TypesErrors}, callback: any = () => {} ) {
+    if(message.typesError){
+      Object.assign(message,this.getError(message.typesError));
+    }
+    const {title,text} = message;
     Swal.fire({
       title,
       text,
@@ -56,6 +64,7 @@ export class MessagesService {
 
     })
   }
+
   infoMessage(title: string, text: string, callback: any = () => {} ) {
     Swal.fire({
       title,
@@ -70,6 +79,7 @@ export class MessagesService {
 
     })
   }
+
   warnMessage(title: string, text: string, callback: any = () => {} ) {
     return Swal.fire({
       title,
@@ -107,6 +117,75 @@ export class MessagesService {
     modalRef.componentInstance.notice = notice;
     modalRef.componentInstance.list = list;
     return modalRef.result;
+  }
+
+  getError(error: TypesErrors) {
+    let title, text = '';
+    switch (error) {
+      case TypesErrors.GENERIC_ERROR:
+      case TypesErrors.PAYMENT_ERROR_RETRY:
+      case TypesErrors.PAYMENT_ERROR_COUNTER:
+      case TypesErrors.UNACCOMPANIED_MINOR:
+      case TypesErrors.CREDIT_CARD_READ_ERROR:
+      case TypesErrors.PASSPORT_SCAN_ERROR:
+      case TypesErrors.RESERVATION_NOT_FOUND:
+        title = this._translateService.instant('errors.pnrLookup.reservationNoFound.title');
+        text = this._translateService.instant('errors.pnrLookup.reservationNoFound.text');
+        break;
+      case TypesErrors.RESERVATION_PNR_NOT_FOUND:
+        title = this._translateService.instant('errors.pnrLookup.reservationPnrNotFound.title');
+        text = this._translateService.instant('errors.pnrLookup.reservationPnrNotFound.text');
+        break;
+      case TypesErrors.UNABLE_TO_REMOVE_ITEM:
+      case TypesErrors.TOO_LATE_FOR_CHECKIN:
+      case TypesErrors.TOO_EARLY_FOR_CHECKIN:
+      case TypesErrors.FLIGHT_NOT_OPERATED_BY_AM:
+      case TypesErrors.CREDIT_CARD_DECLINED:
+      case TypesErrors.CREDIT_CARD_HOST_ERROR:
+      case TypesErrors.CHECKIN_ERROR:
+      case TypesErrors.CHECKIN_OVI_ERROR:
+      case TypesErrors.CHECKIN_OVS_ERROR:
+      case TypesErrors.CHECKIN_ABOVE_AUTHORIZATION_ERROR:
+      case TypesErrors.LOAD_BALANCER:
+      case TypesErrors.TIMEOUT_ERROR:
+      case TypesErrors.SCAN_PASSPORT_ERROR:
+      case TypesErrors.PINPAD_NOT_READY_ERROR:
+      case TypesErrors.TSA_VALIDATION:
+      case TypesErrors.PNR_LOOKUP_FAILURE:
+      case TypesErrors.PAID_SEAT_AT_COUNTER:
+      case TypesErrors.NO_ELIGIBLE_PASSENGERS:
+      case TypesErrors.STATIC_PROFILE_UPDATE:
+      case TypesErrors.PROFILE_UPDATE:
+      case TypesErrors.PP_SCAN_FAIL:
+      case TypesErrors.DEST_SEARCH_FAIL:
+      case TypesErrors.FLIGHT_SEARCH_FAIL:
+      case TypesErrors.PINPAD_INIT_FAIL:
+      case TypesErrors.MANUALLY_ENTERED_CARD_ERROR:
+      case TypesErrors.EMAIL_ERROR:
+      case TypesErrors.REPRINT_BOARDING_PASSES_ERROR:
+      case TypesErrors.FAILED_TO_RESERVE_PREMIERE_UPGRADE:
+      case TypesErrors.OVERWEIGHT_BAG_CHECKIN_ERROR:
+      case TypesErrors.ALL_SEATS_SELECTED:
+      case TypesErrors.PAYMENT_NOT_SUPPORTED:
+      case TypesErrors.CART_UPDATE_FAILED:
+      case TypesErrors.BAGGAGE_OVERWEIGHT_ERROR:
+      case TypesErrors.AGENT_SCAN_FAILED:
+      case TypesErrors.FREQUENT_FLIER_ERROR:
+      case TypesErrors.START_OVER_AUTH_REQUIRED:
+      case TypesErrors.START_OVER_AUTH_REQUIRED_CANCELLED:
+      case TypesErrors.BAG_TAG_ERROR:
+      case TypesErrors.BAG_TAG_RETRY_WARNING:
+      case TypesErrors.OVER_BOOKING_UPDATE_ERROR:
+      case TypesErrors.OVERBOOKING_CONFIRMATION:
+      case TypesErrors.WARNING_CONECCTION_BAGGAGE:
+      case TypesErrors.PREMIER_TYPE_WITHOUT_BAGGAGE:
+      case TypesErrors.PREMIER_TYPE_WITH_BAGGAGE:
+      case TypesErrors.PREMIER_TYPE_ADD:
+    }
+    return {
+      title,
+      text
+    }
   }
 
 }

@@ -48,10 +48,10 @@ export class SelectSeatComponent implements OnInit {
     let resp: SeatMapsInt[] ;
     return this.seatsServ.getSeatMap(cartId).subscribe(
       (rest) => { resp = rest},
-      (error: ErrorInt) => this.messages.errorMessage(`Code: ${error.error.code}`, error.error.msg),
+      (error: ErrorInt) => this.messages.errorMessage({title:`Code: ${error.error.code}`,text:error.error.msg}),
       () => {
         console.log('resp ', resp);
-        
+
         /* let airplane = resp._collection[0].segment.aircraftType;
         this.airplaneMap = resp;
         this.setAirplane(airplane); */

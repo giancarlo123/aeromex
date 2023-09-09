@@ -24,6 +24,7 @@
           formControlName="pnr"
           (focus)="isFocusInput=true"
           autocomplete="off"
+          maxlength="13"
           >
           <div class="input-group-append" style="border: unset">
           <button class="btn bg-am-ultra-light-blue search-button" type="button" id="button-addon2" (click)="onLookupPNR()">
@@ -41,7 +42,7 @@
       </form>
   </div>
   <div class="d-flex justify-content-center" style="margin-top: 40px">
-    <button class="am-button-reservation text-center text-am-white fs-22px" (click)="openModal()">
+    <button class="am-button-reservation text-center text-am-white fs-22px" (click)="openCodeInfoModal()">
       {{ 'whereFindReservationCode' | translate}}
     </button>
 
@@ -87,5 +88,15 @@
   </div>
 </div>
 <app-am-loading *ngIf="loading"></app-am-loading>
-<app-am-footer [showBack]="true" [showContinue]="true" (continue)="onLookupPNR()" (back)="onBack()" *ngIf="!loading && isFocusInput" [isDisbaleContinue]="formIsInvalid()"></app-am-footer>
+<app-am-footer
+  (back)="onBack()"
+  (continue)="onLookupPNR()"
+  *ngIf="!loading && isFocusInput"
+  [isDisbaleContinue]="formIsInvalid()"
+  [showBack]="true"
+  [showContinue]="true"
+  textContinue="Continuar"
+  textOnBack="Regresar"
+>
+</app-am-footer>
 <!-- </form> -->

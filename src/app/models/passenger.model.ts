@@ -262,11 +262,18 @@ export class Passenger {
     this._frequentFlyerNumber = value;
   }
 
-  public get corporateFrequentFlyerNumber(): string {
+  get corporateFrequentFlyerNumber(): string {
     return this._corporateFrequentFlyerNumber;
   }
-  public set corporateFrequentFlyerNumber(value: string) {
+  set corporateFrequentFlyerNumber(value: string) {
     this._corporateFrequentFlyerNumber = value;
+  }
+
+  get isChild(): boolean {
+    return this._isChild;
+  }
+  set isChild(value: boolean) {
+    this._isChild = value;
   }
 
   get frequentFlyerProgram(): string {

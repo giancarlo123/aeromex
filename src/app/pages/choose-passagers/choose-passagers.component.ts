@@ -66,7 +66,7 @@ export class ChoosePassagersComponent implements OnInit {
       this.router.navigate(['/frequent-flyer']);
     }
     else {
-      this.messages.errorMessage('Cuidado', 'Debe seleccionar una pasajero');
+      this.messages.errorMessage({title:'Cuidado', text:'Debe seleccionar una pasajero'});
     }
 
   }
