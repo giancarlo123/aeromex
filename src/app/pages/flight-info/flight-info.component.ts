@@ -42,7 +42,7 @@ export class FlightInfoComponent implements OnInit {
           airportsResponse = res as Array<AirportsInt>;
         },
         (error: ErrorInt) => {
-          this.messages.errorMessage(`Code: ${ error.error.code }`, error.error.msg);
+          this.messages.errorMessage({title:`Code: ${ error.error.code }`, text: error.error.msg});
         },
         () => {
           this.airportsList = airportsResponse as Array<AirportsInt>;

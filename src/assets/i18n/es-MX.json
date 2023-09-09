@@ -296,5 +296,18 @@
       "subtitle": "Ingresa el país de residencia",
       "notice": "Selecciona abajo el país de residencia"
     }
+  },
+  "errors":{
+    "pnrLookup":{
+      "reservationPnrNotFound":{
+        "title": "Reservación no encontrada",
+        "text": "Estimado cliente, \nEl número de reservación ingresado es incorrecto, recuerda que consta de 6 letras. También puedes escanear tu pase de abordar o buscar tu destino para poder ingresar a tu reservación."
+      },
+      "reservationNoFound":{
+        "title": "Reservación no encontrada",
+        "text": "Estimado cliente, \nNuestra prioridad es brindarte el mejor servicio. \nPara continuar con el proceso por favor verifica que la información proporcionada sea correcta e intenta nuevamente o imprime tu tarjeta informativa y dirígete a nuestros mostradores."
+      }
+    }
   }
+
 }
