@@ -16,7 +16,7 @@
   <div class="d-flex flex-row border-am am-message-info line">
     <div class="d-flex flex-row ml-5 image-size">
       <div class="am-image-warp bg-am-brand-blue p-5">
-        <img class="am-image" [src]="image" alt="Baggage_image">
+        <img class="am-image" [ngSrc]="image" alt="Baggage_image" height="233" width="233">
 
       </div>
       <div class="bg-red am-add-one d-flex align-items-center text-center justify-content-center fs-22px">
@@ -32,7 +32,7 @@
         </div>
         <div class="d-flex justify-content-between pt-3">
           <div>
-            <img [src]="imgageSantander" alt="Tarjeta Santander" [srcset]="imgageSantander" class="am-image-card">
+            <img [ngSrc]="imgageSantander" alt="Tarjeta Santander" class="am-image-card" height="96" width="96">
           </div>
           <div class="d-flex align-items-center">
             <span class="fs-22px mt-4">
@@ -50,5 +50,3 @@
     </div>
   </div>
 </section>
-
-<app-am-statusbar></app-am-statusbar>

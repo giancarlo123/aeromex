@@ -131,15 +131,17 @@ import { AmBagStatusComponent } from './components/am-bags-table-components/am-b
         PhoneInputComponent,
         AmPaxTitleComponent,
         IconFormCorrectComponent,
+        NgOptimizedImage,
+        IconFormCorrectComponent,
         NgbModule
     ],
   imports: [
     TranslateModule,
     CommonModule,
-    //RouterModule,
     FormsModule,
     ReactiveFormsModule,
-    NgbModule
+    NgbModule,
+    NgOptimizedImage
   ]
 })
 export class SharedModule { }
