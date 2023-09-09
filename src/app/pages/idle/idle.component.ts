@@ -11,11 +11,18 @@ import { ErrorInt, KioskProfileInt } from '@interfaces/';
 import { KioskProfileModel } from '@models/kiosk-profile.model';
 import { ApiService } from '@services/api.service';
 import { GlobalsService } from '@services/globals.service';
+import {SharedModule} from "@shared/shared.module";
+import {CommonModule} from "@angular/common";
 
 @Component({
+  standalone: true,
   selector: 'app-idle',
   templateUrl: './idle.component.html',
-  styleUrls: ['./idle.component.scss']
+  styleUrls: ['./idle.component.scss'],
+  imports: [
+    SharedModule,
+    CommonModule
+  ]
 })
 export class IdleComponent implements OnInit {
   changeLangSub: Subscription;
@@ -27,7 +34,7 @@ export class IdleComponent implements OnInit {
   languages: Array<string> = environment.languages;
   interval: any;
   cmsSuscribe: Subscription;
-  
+
   constructor(
     private router: Router,
     private imagesServ: ImagesCmsService,

@@ -1,10 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import {SharedModule} from "@shared/shared.module";
+import {CommonModule} from "@angular/common";
 
 @Component({
+  standalone: true,
   selector: 'app-scan-documents',
   templateUrl: './scan-documents.component.html',
-  styleUrls: ['./scan-documents.component.scss']
+  styleUrls: ['./scan-documents.component.scss'],
+  imports: [SharedModule, CommonModule]
 })
 export class ScanDocumentsComponent implements OnInit {
   flag: string;
