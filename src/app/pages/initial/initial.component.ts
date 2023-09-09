@@ -23,6 +23,9 @@ import {SelectModalComponent} from "@modals/select-modal/select-modal.component"
 export class InitialComponent implements OnInit, OnDestroy {
   changeLangSub: Subscription;
   image = `${environment.cmsUrl}/sites/default/files/CheckedBaggage_totem-v2_0.png`;
+  image1 = `../../../assets/images/home/Ellipse25Image1.png`;
+  image2 = `../../../assets/images/home/Ellipse2526.png`;
+  image3 = `../../../assets/images/home/Ellipse2527.png`;
   imgageSantander = `${environment.cmsUrl}/sites/default/files/Santander_Platino.png`;
   title = '';
   subtitle = '';

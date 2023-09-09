@@ -42,24 +42,24 @@ export class FlightSelectComponent implements OnInit {
       this.language = traslateService.currentLang;
       //obtenemos los aeropuertos
       let airportsResponse: Array<AirportsInt>;
-      this.airportsService.loadAirports().subscribe(
-        (res: Array<AirportsInt>) => {
-          airportsResponse = res as Array<AirportsInt>;
-        },
-        (error: ErrorInt) => {
-          this.messages.errorMessage(`Code: ${ error.error.code }`, error.error.msg);
-        },
-        () => {
-          this.airportsList = airportsResponse as Array<AirportsInt>;
-          let arrival = this.airportsList.find((airport: AirportsInt) => {
-            return airport.code === this.selectedTrip.arrivalAirport;
-          });
-          if (arrival){
-            this.titleDest = arrival.es_MX;
-            let foudDestination = Destinations.findDestination(arrival.code);
-            this.loadImage(foudDestination);
-          }
-        });
+      // this.airportsService.loadAirports().subscribe(
+      //   (res: Array<AirportsInt>) => {
+      //     airportsResponse = res as Array<AirportsInt>;
+      //   },
+      //   (error: ErrorInt) => {
+      //     this.messages.errorMessage(`Code: ${ error.error.code }`, error.error.msg);
+      //   },
+      //   () => {
+      //     this.airportsList = airportsResponse as Array<AirportsInt>;
+      //     let arrival = this.airportsList.find((airport: AirportsInt) => {
+      //       return airport.code === this.selectedTrip.arrivalAirport;
+      //     });
+      //     if (arrival){
+      //       this.titleDest = arrival.es_MX;
+      //       let foudDestination = Destinations.findDestination(arrival.code);
+      //       this.loadImage(foudDestination);
+      //     }
+      //   });
       this.status = this.selectedTrip.flightStatus.replace('_', ' ')
       this.flight = `${ this.selectedTrip.flightNumber}`
       this.selectedTrip.estimatedArrivalTime;
@@ -75,7 +75,7 @@ export class FlightSelectComponent implements OnInit {
 
   }
   onContinue(): void {
-    this.router.navigate(['choose-passagers']);
+    this.router.navigate(['/flight-info']);
   }
   onBack() {
     this.router.navigate(['pnr-lookup']);

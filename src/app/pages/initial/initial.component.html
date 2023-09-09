@@ -13,42 +13,158 @@
       <app-button width="400px" text="touchScreen" height="120px" (click)="onClick()"></app-button>
     </div>
   </div>
-  <div class="d-flex flex-row border-am am-message-info line">
-    <div class="d-flex flex-row ml-5 image-size">
-      <div class="am-image-warp bg-am-brand-blue p-5">
-        <img class="am-image" [src]="image" alt="Baggage_image">
+  <!--  -->
 
-      </div>
-      <div class="bg-red am-add-one d-flex align-items-center text-center justify-content-center fs-22px">
-        <span class="text-center">+1</span>
-      </div>
-    </div>
-    <div class="d-flex flex-row ml-5 text-formart">
-      <div class="d-flex flex-column text-am-white">
-        <div class="pt-3">
-          <span class="fs-48px">
-            {{ 'textBaggege' | translate }}
-          </span>
-        </div>
-        <div class="d-flex justify-content-between pt-3">
-          <div>
-            <img [src]="imgageSantander" alt="Tarjeta Santander" [srcset]="imgageSantander" class="am-image-card">
-          </div>
-          <div class="d-flex align-items-center">
-            <span class="fs-22px mt-4">
-              {{ 'textBaggege2' | translate }}
-            </span>
-          </div>
+  <ngb-carousel  #carousel [interval]="5000">
+    <ng-template ngbSlide>
+      <div class="d-flex flex-row border-am am-message-info line">
+        <div class="d-flex flex-row ml-5 image-size">
+          <div class="am-image-warp bg-am-brand-blue p-5">
+            <img class="am-image" [src]="image" alt="Baggage_image">
 
+          </div>
+          <div class="bg-red am-add-one d-flex align-items-center text-center justify-content-center fs-22px">
+            <span class="text-center">+1</span>
+          </div>
         </div>
-        <div class="pt-3">
-          <span class="fs-22px mt-4">
-            {{ 'textBaggege3' | translate }}
-          </span>
+        <div class="d-flex flex-row ml-5 text-formart">
+          <div class="d-flex flex-column text-am-white">
+            <div class="pt-3">
+              <span class="fs-48px">
+                {{ 'textBaggege' | translate }}
+              </span>
+            </div>
+            <div class="d-flex justify-content-between pt-3">
+              <div>
+                <img [src]="imgageSantander" alt="Tarjeta Santander" [srcset]="imgageSantander" class="am-image-card">
+              </div>
+              <div class="d-flex align-items-center">
+                <span class="fs-22px mt-4">
+                  {{ 'textBaggege2' | translate }}
+                </span>
+              </div>
+
+            </div>
+            <div class="pt-3">
+              <span class="fs-22px mt-4">
+                {{ 'textBaggege3' | translate }}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
+    </ng-template>
+    <ng-template ngbSlide>
+      <div class="d-flex flex-row border-am am-message-info line">
+        <div class="d-flex flex-row ml-5 image-size">
+          <div class="am-image-warp-full p-5">
+            <img class="am-image" [src]="image1" alt="Baggage_image">
+
+          </div>
+        </div>
+        <div class="d-flex flex-row ml-5 text-formart">
+          <div class="d-flex flex-column text-am-white">
+            <div class="pt-3">
+              <span class="fs-48px">
+                {{ 'textBaggege' | translate }}
+              </span>
+            </div>
+            <div class="d-flex justify-content-between pt-3">
+              <div>
+                <img [src]="imgageSantander" alt="Tarjeta Santander" [srcset]="imgageSantander" class="am-image-card">
+              </div>
+              <div class="d-flex align-items-center">
+                <span class="fs-22px mt-4">
+                  {{ 'textBaggege2' | translate }}
+                </span>
+              </div>
+
+            </div>
+            <div class="pt-3">
+              <span class="fs-22px mt-4">
+                {{ 'textBaggege3' | translate }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template ngbSlide>
+      <div class="d-flex flex-row border-am am-message-info line">
+        <div class="d-flex flex-row ml-5 image-size">
+          <div class="am-image-warp-full p-5">
+            <img class="am-image" [src]="image2" alt="Baggage_image">
+
+          </div>
+        </div>
+        <div class="d-flex flex-row ml-5 text-formart">
+          <div class="d-flex flex-column text-am-white">
+            <div class="pt-3">
+              <span class="fs-48px">
+                {{ 'textBaggege' | translate }}
+              </span>
+            </div>
+            <div class="d-flex justify-content-between pt-3">
+              <div>
+                <img [src]="imgageSantander" alt="Tarjeta Santander" [srcset]="imgageSantander" class="am-image-card">
+              </div>
+              <div class="d-flex align-items-center">
+                <span class="fs-22px mt-4">
+                  {{ 'textBaggege2' | translate }}
+                </span>
+              </div>
+
+            </div>
+            <div class="pt-3">
+              <span class="fs-22px mt-4">
+                {{ 'textBaggege3' | translate }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template ngbSlide>
+      <div class="d-flex flex-row border-am am-message-info line">
+        <div class="d-flex flex-row ml-5 image-size">
+          <div class="am-image-warp-full p-5">
+            <img class="am-image" [src]="image3" alt="Baggage_image">
+
+          </div>
+        </div>
+        <div class="d-flex flex-row ml-5 text-formart">
+          <div class="d-flex flex-column text-am-white">
+            <div class="pt-3">
+              <span class="fs-48px">
+                {{ 'textBaggege' | translate }}
+              </span>
+            </div>
+            <div class="d-flex justify-content-between pt-3">
+              <div>
+                <img [src]="imgageSantander" alt="Tarjeta Santander" [srcset]="imgageSantander" class="am-image-card">
+              </div>
+              <div class="d-flex align-items-center">
+                <span class="fs-22px mt-4">
+                  {{ 'textBaggege2' | translate }}
+                </span>
+              </div>
+
+            </div>
+            <div class="pt-3">
+              <span class="fs-22px mt-4">
+                {{ 'textBaggege3' | translate }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+
+  </ngb-carousel>
+
+
 </section>
 
 <app-am-statusbar></app-am-statusbar>
