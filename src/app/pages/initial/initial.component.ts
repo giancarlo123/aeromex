@@ -27,6 +27,8 @@ export class InitialComponent implements OnInit, OnDestroy {
   image2 = `../../../assets/images/home/Ellipse2526.png`;
   image3 = `../../../assets/images/home/Ellipse2527.png`;
   imgageSantander = `${environment.cmsUrl}/sites/default/files/Santander_Platino.png`;
+  imgageSantander1= `../../../assets/images/home/AMEX.png`;
+  imgageSantander2 = `../../../assets/images/home/CHUBB.png`;
   title = '';
   subtitle = '';
   subtitle2 = '';
