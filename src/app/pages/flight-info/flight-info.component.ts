@@ -36,6 +36,7 @@ export class FlightInfoComponent implements OnInit {
     private messages: MessagesService,
     ) {
       // obtenemos el trip seleccionado
+      console.log(global.getSelectedTrip(), 'global.getSelectedTrip();')
       this.selectedTrip = global.getSelectedTrip();
       // obtenemos lenguaje
       this.language = traslateService.currentLang;
@@ -100,7 +101,6 @@ export class FlightInfoComponent implements OnInit {
   getPassengers(pnrLookUp: Reservation[]) {
     const passengers = pnrLookUp[0].passengers;
     this.passengersList = passengers;
-    console.log('passengerspassengers' , passengers)
     this.global.setPassengers(passengers);
   }
 

@@ -29,6 +29,9 @@ export class FlightSelectComponent implements OnInit {
   isCheckedd = false;
   passengersList: any;
   selectedFlight: '';
+  trip: any
+  departingFlight: any;
+  returningFlight: any;
   @ViewChild('imageRef ', { static: false }) imageRef: ElementRef;
   constructor(
     private router: Router,
@@ -43,6 +46,9 @@ export class FlightSelectComponent implements OnInit {
     this.language = traslateService.currentLang;
     //obtenemos los aeropuertos
     let airportsResponse: Array<AirportsInt>;
+    this.trip = this.global.getPNRLookup()
+    this.departingFlight = this.trip[0]
+    this.returningFlight = this.trip[1]
     this.airportsService.loadAirports().subscribe(
       (res: Array<AirportsInt>) => {
         airportsResponse = res as Array<AirportsInt>;
@@ -52,6 +58,10 @@ export class FlightSelectComponent implements OnInit {
       },
       () => {
         this.airportsList = airportsResponse as Array<AirportsInt>;
+        this.departingFlight.arrivalCity ={es_MX:''}
+this.departingFlight.departureCity ={es_MX:''}
+this.returningFlight.arrivalCity ={es_MX:''}
+this.returningFlight.departureCity ={es_MX:''}
         let arrival = this.airportsList.find((airport: AirportsInt) => {
           return airport.code === this.selectedTrip.arrivalAirport;
         });
@@ -60,11 +70,26 @@ export class FlightSelectComponent implements OnInit {
           let foudDestination = Destinations.findDestination(arrival.code);
           this.loadImage(foudDestination);
         }
+        this.departingFlight.arrivalCity = this.airportsList.find((airport: AirportsInt) => {
+          return airport.code === this.departingFlight.flightSummary.arrivalAirport;
+        });
+        this.departingFlight.departureCity = this.airportsList.find((airport: AirportsInt) => {
+          return airport.code === this.departingFlight.flightSummary._departureAirport;
+        });
+
+        this.returningFlight.arrivalCity = this.airportsList.find((airport: AirportsInt) => {
+          return airport.code === this.returningFlight.flightSummary.arrivalAirport;
+        });
+        this.returningFlight.departureCity = this.airportsList.find((airport: AirportsInt) => {
+          return airport.code === this.returningFlight.flightSummary._departureAirport;
+        });
       });
+
+
     this.status = this.selectedTrip.flightStatus.replace('_', ' ')
     this.flight = `${this.selectedTrip.flightNumber}`
     this.selectedTrip.estimatedArrivalTime;
-
+    console.log(this.departingFlight , this.returningFlight , 'returningFlightreturningFlightreturningFlight')
     // this.selectedTrip.segment.stops.length > 0
     setTimeout(() => {
       this.showFooter = true;
@@ -73,7 +98,6 @@ export class FlightSelectComponent implements OnInit {
 
   ngOnInit(): void {
     this.getPassengers(this.global.getPNRLookup());
-
   }
   onContinue(): void {
     this.router.navigate(['/flight-info']);
@@ -102,7 +126,6 @@ export class FlightSelectComponent implements OnInit {
   getPassengers(pnrLookUp: Reservation[]) {
     const passengers = pnrLookUp[0].passengers;
     this.passengersList = passengers;
-    console.log('passengerspassengers', passengers)
     this.global.setPassengers(passengers);
   }
 
@@ -119,7 +142,18 @@ export class FlightSelectComponent implements OnInit {
 
   validateFlight(type) {
     this.selectedFlight = type
-    console.log(this.selectedFlight , 'selectedFlight')
+    // let trip: any = this.global.getPNRLookup()
+    console.log(this.trip[0].segments, 'this.selectedTrip')
+    let tripSelected: null | Segment = null
+    if (type == 'returning') {
+      tripSelected = this.trip[1].segments[0];
+      console.log(tripSelected, 'tripSelectedselectedTrip')
+      this.global.setSelectedTrip(tripSelected);
+    } else {
+      tripSelected = this.trip[0].segments[0];
+      console.log(tripSelected, 'tripSelectedselectedTrip')
+      this.global.setSelectedTrip(tripSelected);
+    }
   }
 
 }

@@ -70,10 +70,9 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
           this.global.setPNRLookUp( response );
           const PNRCollection = this.lookup[0];
           const { flightItineraryType } = PNRCollection ;
-          console.log('FLIGHT_ITINERARY_TYPE.ONEWAY ' , FLIGHT_ITINERARY_TYPE.ONEWAY)
-          console.log('FLIGHT_ITINERARY_TYPE.ROUNDTRIP ' , FLIGHT_ITINERARY_TYPE.ROUNDTRIP)
           if (flightItineraryType === FLIGHT_ITINERARY_TYPE.ONEWAY) {
             let trip:any = this.lookup[0].segments[0];
+            // console.log(trip, ' dskjfnksdfjskdfnksdf')
             this.global.setSelectedTrip(trip);
             if(response.length > 1){
               this.router.navigate(['/flight-select']);
@@ -90,6 +89,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
                   tripSelected = trip.segments[0];
                 }
               }
+              // console.log(tripSelected, ' dskjfnksdfjskdfnksdf')
               if (tripSelected) {
                 this.global.setSelectedTrip(tripSelected);
                 if(response.length > 1){
