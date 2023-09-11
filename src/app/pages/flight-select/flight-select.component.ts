@@ -58,10 +58,10 @@ export class FlightSelectComponent implements OnInit {
       },
       () => {
         this.airportsList = airportsResponse as Array<AirportsInt>;
-        this.departingFlight.arrivalCity ={es_MX:''}
-this.departingFlight.departureCity ={es_MX:''}
-this.returningFlight.arrivalCity ={es_MX:''}
-this.returningFlight.departureCity ={es_MX:''}
+        this.departingFlight.arrivalCity = { es_MX: '' }
+        this.departingFlight.departureCity = { es_MX: '' }
+        this.returningFlight.arrivalCity = { es_MX: '' }
+        this.returningFlight.departureCity = { es_MX: '' }
         let arrival = this.airportsList.find((airport: AirportsInt) => {
           return airport.code === this.selectedTrip.arrivalAirport;
         });
@@ -73,6 +73,9 @@ this.returningFlight.departureCity ={es_MX:''}
         this.departingFlight.arrivalCity = this.airportsList.find((airport: AirportsInt) => {
           return airport.code === this.departingFlight.flightSummary.arrivalAirport;
         });
+        this.returningFlight.departureCity = this.airportsList.find((airport: AirportsInt) => {
+          return airport.code === this.returningFlight.flightSummary._departureAirport;
+        });
         this.departingFlight.departureCity = this.airportsList.find((airport: AirportsInt) => {
           return airport.code === this.departingFlight.flightSummary._departureAirport;
         });
@@ -80,16 +83,16 @@ this.returningFlight.departureCity ={es_MX:''}
         this.returningFlight.arrivalCity = this.airportsList.find((airport: AirportsInt) => {
           return airport.code === this.returningFlight.flightSummary.arrivalAirport;
         });
-        this.returningFlight.departureCity = this.airportsList.find((airport: AirportsInt) => {
-          return airport.code === this.returningFlight.flightSummary._departureAirport;
-        });
+        this.returningFlight.arrivalCity.nameImage = this.returningFlight.arrivalCity.code + '_large'
+        this.departingFlight.arrivalCity.nameImage = this.departingFlight.arrivalCity.code + '_large'
+        // console.log(this.returningFlight , 'this.departingFlight.')
+        // console.log(this.departingFlight , 'this.departingFlight.')
       });
 
 
     this.status = this.selectedTrip.flightStatus.replace('_', ' ')
     this.flight = `${this.selectedTrip.flightNumber}`
     this.selectedTrip.estimatedArrivalTime;
-    console.log(this.departingFlight , this.returningFlight , 'returningFlightreturningFlightreturningFlight')
     // this.selectedTrip.segment.stops.length > 0
     setTimeout(() => {
       this.showFooter = true;

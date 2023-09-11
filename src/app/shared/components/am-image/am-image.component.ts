@@ -13,10 +13,13 @@ export class AmImageComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
-    this.url = 'assets/images/lugares/'+ this.name+'.png'
-    if(this.size == 'am-full'){
-      this.size = this. size + ' animate__animated animate__zoomIn animate__slower'
-    }
+    setTimeout(() => {
+      this.url = 'assets/images/lugares/'+ this.name+'.png'
+      if(this.size == 'am-full'){
+        this.size = this. size + ' animate__animated animate__zoomIn animate__slower'
+      }
+    }, 500);
+
   }
 
 }

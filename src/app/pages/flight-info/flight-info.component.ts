@@ -24,6 +24,7 @@ export class FlightInfoComponent implements OnInit {
   status = '';
   flight = '';
   multiple = true;
+  nameImage=''
   isChecked = false;
   isCheckedd = false;
   passengersList:any;
@@ -56,8 +57,10 @@ export class FlightInfoComponent implements OnInit {
           });
           if (arrival){
             this.titleDest = arrival.es_MX;
+            this.nameImage = arrival.code+'_large'
+            console.log(this.nameImage)
             let foudDestination = Destinations.findDestination(arrival.code);
-            this.loadImage(foudDestination);
+             this.loadImage(foudDestination);
           }
         });
       this.status = this.selectedTrip.flightStatus.replace('_', ' ')
