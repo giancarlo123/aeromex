@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Validators,FormBuilder, FormGroup } from '@angular/forms';
+import { Validators, FormBuilder, FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FinderpnrModalComponent } from '@modals/finderpnr-modal/finderpnr-modal.component';
 import { ApiService } from "@services/api.service";
@@ -29,6 +29,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
   inactiveTimer = TimerEnum
   language: string = '';
   isFocusInput = false;
+  pnrLookupFailureCount:1;
 
   lookup: Reservation[];
   suscribtions: Subscription[] = [];
@@ -109,7 +110,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
         this.global.setPNRLookUp(response);
         const PNRCollection = this.lookup[0];
         const { flightItineraryType } = PNRCollection;
-        switch(flightItineraryType){
+        switch (flightItineraryType) {
           case FLIGHT_ITINERARY_TYPE.ONEWAY:
             let trip: any = this.lookup[0].segments[0];
             this.global.setSelectedTrip(trip);
@@ -118,15 +119,15 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
             } else {
               this.router.navigate(['/flight-info']);
             }
-          break;
-          case FLIGHT_ITINERARY_TYPE.ROUNDTRIP:
+            break;
+          case FLIGHT_ITINERARY_TYPE.ROUNDTRIP, FLIGHT_ITINERARY_TYPE.MULTICITY:
             let tripSelected: Segment | null;
             //busqueda de reservaciones abiertas
             const openTrips = this.lookup.filter(x => x.checkinStatus === CHECKIN_STATUS.OPEN);
             tripSelected = openTrips?.reverse()[0].segments[0];
             this.global.setSelectedTrip(tripSelected);
             if (openTrips?.length > 1) {
-              this.router.navigate(['/multy-info']);// saber que parametros envio para tomarlo como con mas de un viaje
+              this.router.navigate(['/multi-info']);// saber que parametros envio para tomarlo como con mas de un viaje
             } else {
               if (PNRCollection.passengers[0].isChild) {
                 this.router.navigate(['/noticeChild']);
@@ -134,31 +135,20 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
                 this.router.navigate(['/flight-info']);
               }
             }
-          break;
-          case FLIGHT_ITINERARY_TYPE.MULTICITY:
-
-          break;
+            break;
         }
       },
       error: (error: ErrorInt) => {
         this.loading = false;
-        /*
-         if (vm.pnrLookupFailureCount >= 2 && !vm.scanPpSearch) {
-                if (vm.flightFieldForErrorCard != null) {
-                    errorService.printErrorCard(errorService.FLIGHT_SEARCH_FAIL, response.data);
-                } else if (vm.destFieldForErrorCard != null) {
-                    errorService.printErrorCard(errorService.DEST_SEARCH_FAIL, response.data);
-                } else {
-                    errorService.printErrorCard(errorService.PNR_LOOKUP_FAILURE, response.data);
-                }
-            }
-        */
-
+        if (this.pnrLookupFailureCount >= 2) {
+            //this.message.printErrorCard({ typesError: TypesErrors.PNR_LOOKUP_FAILURE }, response.dat);
+        }
         if (error?.error?.code == CodesError.RESERVATION_PNR_NOT_FOUND) {
           this.message.errorMessage({ typesError: TypesErrors.RESERVATION_PNR_NOT_FOUND }, this.setFocusPnr);
         } else {
           this.message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND }, this.setFocusPnr);
         }
+        this.pnrLookupFailureCount++;
       },
       complete() { },
     });

@@ -175,5 +175,18 @@
     "bagSelect": "Documenta o pesa equipaje",
     "flyTitle": "Vuelo",
     "boarding": "Abordaje"
+  },
+
+  "errors":{
+    "pnrLookup":{
+      "reservationPnrNotFound":{
+        "title": "ご予約が見つかりません",
+        "text": "お客様、\n入力された予約番号に誤りがあります。6文字で構成されていることをご確認ください。また、搭乗券をスキャンしたり、目的地を検索して予約確認をすることも可能です。"
+      },
+      "reservationNoFound":{
+        "title": "ご予約が見つかりません",
+        "text": "お客さま     私たちは、お客様に最高のサービスを提供することを第一に考えています。入力された情報が正しいことを確認した上で、再度手続きを行うか、情報カードを印刷してカウンターまでお越しください。"
+      }
+    }
   }
 }
