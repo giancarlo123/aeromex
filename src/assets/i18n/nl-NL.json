@@ -47,5 +47,18 @@
     "personalItems" : "Persoonlijke bagage",
     "additionalItems" : "Extra bagage",
     "infants" : "Reizen met een klein kind"
+  },
+
+  "errors":{
+    "pnrLookup":{
+      "reservationPnrNotFound":{
+        "title": "Reservering niet gevonden",
+        "text": "Beste klant, \nHet ingevoerde reserveringsnummer is onjuist. Onthoud dat het uit zes letters bestaat. Je kunt ook je instapkaart scannen of zoeken op bestemming om de reservering te openen."
+      },
+      "reservationNoFound":{
+        "title": "Reservering niet gevonden",
+        "text": "Beste klant,\nHet is onze prioriteit u een zo goed mogelijke service te bieden; voor verdere afhandeling van deze procedure vragen we u te controleren of de opgegeven informatie juist is en het opnieuw te proberen, of de informatie af te drukken en naar een van onze balies te gaan."
+      }
+    }
   }
 }

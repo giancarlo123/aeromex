@@ -84,7 +84,7 @@ export class FindByDestinationComponent implements OnInit {
         }
       },
       error: (error: ErrorInt) => {
-        this.messages.errorMessage(error.error.code, error.error.msg)
+        this.messages.errorMessage({title: error.error.code, text: error.error.msg})
       },
       complete() { }
     });

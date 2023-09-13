@@ -194,5 +194,18 @@
   },
   "menuPassengerSelection": {
     "title": "What do you want to do?"
+  },
+
+  "errors":{
+    "pnrLookup":{
+      "reservationPnrNotFound":{
+        "title": "Reservation not found",
+        "text": "Dear customer: \nThe booking number entered is incorrect, remember that it must have 6 letters. You can also scan your boarding pass or look for your destination to access your booking"
+      },
+      "reservationNoFound":{
+        "title": "Reservation not found",
+        "text": "Dear Client,\nOur priority is to provide you with the best service; to continue with your process, please check that the information provided is correct and try again or print your information card and proceed to our counters"
+      }
+    }
   }
 }
