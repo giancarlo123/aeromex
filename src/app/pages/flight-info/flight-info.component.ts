@@ -37,7 +37,7 @@ export class FlightInfoComponent implements OnInit {
     private messages: MessagesService,
     ) {
       // obtenemos el trip seleccionado
-      console.log(global.getSelectedTrip(), 'global.getSelectedTrip();')
+      // console.log(global.getSelectedTrip(), 'global.getSelectedTrip();')
       this.selectedTrip = global.getSelectedTrip();
       // obtenemos lenguaje
       this.language = traslateService.currentLang;
@@ -58,14 +58,13 @@ export class FlightInfoComponent implements OnInit {
           if (arrival){
             this.titleDest = arrival.es_MX;
             this.nameImage = arrival.code+'_large'
-            console.log(this.nameImage)
             let foudDestination = Destinations.findDestination(arrival.code);
              this.loadImage(foudDestination);
           }
         });
       this.status = this.selectedTrip.flightStatus.replace('_', ' ')
       this.flight = `${ this.selectedTrip.flightNumber}`
-      this.selectedTrip.estimatedArrivalTime;
+      // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
 
       // this.selectedTrip.segment.stops.length > 0
       setTimeout(() => {
