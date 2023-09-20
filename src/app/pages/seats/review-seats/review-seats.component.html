@@ -6,10 +6,10 @@
     <!-- appAmInactive -->
     <div class="d-flex flex-column">
         <div class="fs-52px my-3">
-            {{ 'Review your seats' }}
+            {{ 'seatReview.review_your_seats' | translate}}
         </div>
         <div class="fs-24px mb-5">
-            {{ 'Press CONTINUE to save time. We will select your seat for you' }}
+            {{ 'seatReview.continue_save_time' | translate }}
         </div>
     </div>
     <div class="am-table">
@@ -17,43 +17,46 @@
             <div class="am-table-row-header d-flex justify-content-between">
                 <div class="fs-15px am-height-table-column-header am-table-columns-description d-flex justify-content-start align-items-center pl-4"
                     style="color: rgba(255, 255, 255, 0.6); text-transform: uppercase;">
-                    {{ 'Passengers' }}
+                    {{ 'seatReview.titlePassengers' | translate }}
                 </div>
                 <div class="d-flex">
-                    <div class="am-table-column am-border-radius-header mx-3" 
-                        [ngClass]="{ 'am-table-column--onlyRoutes': resp.legs._collection.length >= 3 }" *ngFor="let leg of resp.legs._collection; let i = index">
+                    <div class="am-table-column am-border-radius-header mx-3"
+                        [ngClass]="{ 'am-table-column--onlyRoutes': reservation?.segments?.length >= 3 }"
+                        *ngFor="let leg of reservation?.segments; let i = index">
                         <div class="d-flex gap-2 align-items-center">
-                            <div>{{ leg.segments._collection[0].segment.departureAirport }}</div>
+                            <div>{{ leg.departureAirport }}</div>
                             <img alt="" src="../../../../assets/images/arrowLeg.svg" />
-                            <div>{{ leg.segments._collection[0].segment.arrivalAirport }}</div>
+                            <div>{{ leg.arrivalAirport }}</div>
                         </div>
                     </div>
                     <div class="fs-15px am-table-column-price d-flex justify-content-start align-items-center pl-4"
                         style="color: rgba(255, 255, 255, 0.6); text-transform: uppercase;"
-                        *ngIf="resp.legs._collection.length < 3">
-                        {{ 'Price' }}
+                        *ngIf="reservation?.segments?.length < 3">
+                        {{ 'seatReview.titlePrice' | translate }}
                     </div>
                 </div>
             </div>
         </div>
         <div class="am-tbody am-scroll">
-            <div class="am-table-row" *ngFor="let passenger of resp.carts._collection[0].travelerInfo._collection; let iPassenger = index" style="margin-bottom: 12px;">
+            <div class="am-table-row" *ngFor="let passenger of passengers; let iPassenger = index"
+            style="margin-bottom: 12px;">
                 <div class="am-table-columns-description d-flex justify-content-start align-items-center fs-24px">
                     <div class="d-flex flex-column">
                         <div>{{ passenger.displayName }}</div>
-                        <div class="fs-16px">
-                            {{ 'Frecuent Flyer' }}: 123456789012
+                        <div class="fs-16px" *ngIf="passenger.frequentFlyerProgram ">
+                            {{ 'Frecuent Flyer' }}: {{passenger.frequentFlyerProgramDisplayName}} : {{passenger.frequentFlyerNumber}}
                         </div>
                     </div>
                 </div>
                 <div class="am-columns-seats d-flex">
                     <div class="am-table-column-seat mx-3 fs-22px"
-                        [ngClass]="{ 'am-table-column-seat--onlyRoutes': resp.legs._collection.length >= 3 }" *ngFor="let seat of resp.legs._collection; let iLeg = index">
-                        <div *ngIf="!passenger.segmentChoices._collection?.[iLeg]">{{ 'No seat' }}</div>
-                        <div *ngIf="passenger.segmentChoices._collection?.[iLeg]">
+                        [ngClass]="{ 'am-table-column-seat--onlyRoutes': reservation?.segments?.length >= 3 }"
+                        *ngFor="let seat of reservation?.segments; let iLeg = index">
+                        <div *ngIf="!passenger.seats?.[iLeg]">{{ 'seatReview.withoutSeat' | translate }}</div>
+                        <div *ngIf="passenger.seats?.[iLeg]">
                             <div class="d-flex flex-column">
                                 <div>
-                                    <b>{{ passenger.segmentChoices._collection?.[iLeg].seat?.code }}</b> Window
+                                    <b>{{ passenger.seats?.[iLeg]?.code }}</b> Window
                                 </div>
                                 <div class="d-flex gap-1">
                                     <img alt="" class="am-img-tagSmall" src="../../../../assets/images/tagGreen.svg" />
@@ -63,12 +66,11 @@
                         </div>
                     </div>
                     <div class="am-table-column-price d-flex justify-content-start align-items-center fs-24px pl-4"
-                        *ngIf="resp.legs._collection.length < 3">
-                        <div *ngIf="seatCostPassenger[iPassenger] === 0">Pagado</div>
-                        <div *ngIf="seatCostPassenger[iPassenger] > 0">
-                            <div>
-                                <b>${{ seatCostPassenger[iPassenger] }}</b> USD
-                            </div>
+                        *ngIf="reservation?.segments?.length < 3">
+                        <div [ngSwitch]="passenger.getStatusSeatPreview()">
+                          <span *ngSwitchCase="SeatPassangerEstatus.ASSIGNED">{{ 'seatReview.assigned' | translate }}</span>
+                          <span *ngSwitchCase="SeatPassangerEstatus.PAID">{{ 'seatReview.paid' | translate }}</span>
+                          <span *ngSwitchCase="SeatPassangerEstatus.PENDING_PAYMENT">USD</span>
                         </div>
                     </div>
                 </div>
@@ -78,22 +80,21 @@
             <div class="am-table-row am-row-footer">
                 <div class="am-table-columns-description fs-22px d-flex gap-1 justify-content-start align-items-center pl-4">
                     <img alt="" src="../../../../assets/images/seatsPassengers.svg" />
-                    <div>{{ 'Seat selection' }}</div>
+                    <div>{{ 'seatReview.yourSeatSelection' | translate }}</div>
                 </div>
                 <div class="am-columns-buttons d-flex">
                     <div class="am-table-column-select mx-3"
-                        [ngClass]="{ 'am-table-column-select--onlyRoutes': resp.legs._collection.length >= 3 }" *ngFor="let item of resp.legs._collection">
+                        [ngClass]="{ 'am-table-column-select--onlyRoutes': reservation?.segments?.length >= 3 }" *ngFor="let item of reservation?.segments">
                         <button class="am-select-button fs-16px" (click)="onSelect()">
-                            {{ 'Select' }}
+                            {{ 'seatReview.optionBtnSelection' | translate}}
                         </button>
                     </div>
                     <div class="am-table-column-price d-flex justify-content-start align-items-center fs-22px pl-4"
-                        *ngIf="resp.legs._collection.length < 3">
-                        <div *ngIf="totalSeatsPassengers === 0">Pagado</div>
-                        <div *ngIf="totalSeatsPassengers > 0">
-                            <div>
-                                <b>${{ totalSeatsPassengers }}</b> USD
-                            </div>
+                        *ngIf="reservation?.segments?.length < 3">
+                        <div [ngSwitch]="statusGlobalSeats">
+                          <span *ngSwitchCase="SeatPassangerEstatus.ASSIGNED">{{ 'seatReview.assigned' | translate }}</span>
+                          <span *ngSwitchCase="SeatPassangerEstatus.PAID">{{ 'seatReview.paid' | translate }}</span>
+                          <span *ngSwitchCase="SeatPassangerEstatus.PENDING_PAYMENT">{{totalSeatsPassengers | currency}}</span>
                         </div>
                     </div>
                 </div>
@@ -105,7 +106,7 @@
     <div class="tag-align-right d-flex gap-1 justify-content-end position-absolute text-am-white">
         <img alt="" class="am-img-tagMedium" src="../../../../assets/images/tagGreen.svg" />
         <div class="fs-16px">
-            {{ 'It is required to pay for some seats. Please review' }}
+            {{ "seatReview.payment_is_due_on_seats_review" | translate }}
         </div>
     </div>
 </div>

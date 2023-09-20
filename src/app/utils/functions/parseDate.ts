@@ -8,6 +8,38 @@ function parseDate(day: number, month: number, year: number): string {
   return sDate[0];
 }
 
+function abbreviateString(string, maxLength) {
+  if (string == null || maxLength == null) {
+      return string;
+  }
+  var newString = string;
+  if (newString.length >= maxLength) {
+      newString = newString.substring(0, maxLength - 2);
+      newString += '..';
+  }
+  return newString;
+}
+
+  /**
+   * shortens a Frequent Flyer name if the name + number length is >= 32
+   * @param passenger
+   * @param shortenNames are there enough passengers to cause the name ot shorten
+   */
+  function shortenFfName(passenger, shortenNames=true) {
+    if (passenger.frequentFlyerProgram == null || passenger.frequentFlyerNumber == null) {
+        return '';
+    }
+    var characters = passenger.frequentFlyerProgram.length + passenger.frequentFlyerNumber.length;
+    var shortenAmount = characters - 32;
+    if (shortenNames && shortenAmount > 0) {
+        var displayName = passenger.frequentFlyerProgram.substring(0, passenger.frequentFlyerProgram.length - shortenAmount);
+        return displayName += '..';
+    } else
+        return passenger.frequentFlyerProgram;
+  }
+
 export {
-  parseDate
+  parseDate,
+  abbreviateString,
+  shortenFfName
 }

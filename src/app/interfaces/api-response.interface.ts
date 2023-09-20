@@ -162,16 +162,6 @@ export interface SeatBenefit{
   label?: string;
 }
 
-export interface SeatPassanger {
-  seat?: string;
-  type?: string;
-  currency?: string;
-  paymentDue?: boolean;
-  segmentCode?: string;
-  cost?: string;
-  paidSeat?: any;
-}
-
 export interface BookedSegmentChoiceCollection{
   _meta: Meta;
   _collection: PaidSegmentChoice[];

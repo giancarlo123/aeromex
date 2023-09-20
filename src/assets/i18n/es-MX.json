@@ -209,6 +209,23 @@
     "flyTitle": "Vuelo",
     "boarding": "Abordaje"
   },
+  "seatReview": {
+    "continue_save_time": "Presiona CONTINUAR para ahorrar tiempo. Nosotros seleccionaremos el asiento por ti",
+    "review_your_seats": "Revisa tus asientos",
+    "select_seats": "Seleccionar asientos",
+    "titlePassengers": "Pasajeros",
+    "titlePrice": "Precio",
+    "withoutSeat": "Sin asiento",
+    "optionBtnSelection": "Seleccionar",
+    "yourSeatSelection": "Tu elección asientos",
+    "paid": "Pagado",
+    "assigned": "Asignado",
+    "selection": "SELECCIONAR",
+    "unavailable": "No disponible",
+    "payment_is_due_on_seats_review": "Se debe pagar por algunos asientos. Por favor revisa."
+  },
+
+
   "bagsSelection": {
     "title": "Revisa tu equipaje documentado",
     "titlePremier": "Agrega tu equipaje extra",

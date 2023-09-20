@@ -23,7 +23,7 @@ export class ApiService {
 
   lookupPNR(recordLocator: string): Observable<Reservation[]> {
     const params = new HttpParams({fromObject: {recordLocator}});
-    return this.http.get<PNRLookupInt>(`${this.url}/pnr`, {    }).pipe(map((res) => {
+    return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(map((res) => {
       return PnrLookUpMapper.pnrBuild(res?._collection[0]);
     }));
   }
