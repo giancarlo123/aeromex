@@ -14,7 +14,7 @@ import {
   SegmentChoicesInt,
   TierBenefit
 } from "@interfaces/*";
-import { GROUP_CODE, PAX_TYPE } from "@app/enums";
+import { GROUP_CODE, PAX_TYPE, SeatPassangerEstatus } from "@app/enums";
 
 export class Passenger {
   private _allTicketNumbers: string[] = [];
@@ -30,6 +30,7 @@ export class Passenger {
 
   private _frequentFlyerNumber: string;
   private _frequentFlyerProgram: string;
+  private _frequentFlyerProgramDisplayName: string;
   private _countryOfResidence: string;
   private _dateOfBirth: string;
   private _declinedEmergencyContact: boolean = false
@@ -262,6 +263,13 @@ export class Passenger {
     this._frequentFlyerNumber = value;
   }
 
+  get checkinSelected(): boolean {
+    return this._checkinSelected;
+  }
+  set checkinSelected(value: boolean) {
+    this._checkinSelected = value;
+  }
+
   get corporateFrequentFlyerNumber(): string {
     return this._corporateFrequentFlyerNumber;
   }
@@ -282,6 +290,13 @@ export class Passenger {
 
   set frequentFlyerProgram(value: string) {
     this._frequentFlyerProgram = value;
+  }
+
+  get frequentFlyerProgramDisplayName(): string {
+    return this._frequentFlyerProgramDisplayName;
+  }
+  set frequentFlyerProgramDisplayName(value: string) {
+    this._frequentFlyerProgramDisplayName = value;
   }
 
   get countryOfResidence(): string {
@@ -725,7 +740,12 @@ export class Passenger {
     return 2
   }
 
-
+  get seats(): Array<SeatPassanger> {
+    return this._seats;
+  }
+  set seats(value: Array<SeatPassanger>) {
+    this._seats = value;
+  }
 
   private getBagsInclude(freeBaggagePerLegsArray: Array<FreeBaggageAllowancePerLegsArray>, freeBaggage: FreeBaggageAllowance): { bagChecked: number, carryOn: number } {
     let bagChecked = 0;
@@ -825,11 +845,19 @@ export class Passenger {
     segmentChoices?._collection.map(x => {
       const seat_ = x.seat;
       let seat: SeatPassanger = {};
+      seat.segmentCode = x.segmentCode;
       if (seat_) {
-        seat.seat = seat_.code.charAt(0) == "0" ? seat_.code.substring(1, seat_.code.length) : seat_.code;
-        //seat.type  = x.seat.type; //pendiente
-        //seat.currency = x.seatCost.currencyCode; //pendiente
+        seat.code = seat_.code.charAt(0) == "0" ? seat_.code.substring(1, seat_.code.length) : seat_.code;
         seat.paidSeat = x.paidSeat;
+        if(seat.paidSeat){ //Asiento pagado
+          seat.currency = x.seatCost.currencyCode;
+          seat.status = SeatPassangerEstatus.PAID;
+        }else{
+          seat.status = SeatPassangerEstatus.ASSIGNED;
+        }
+
+        //seat.type  = x.seat.type; //pendiente
+
 
         /*pendiente
         if (seat_.currency != null && seat_.currency.total != null && seat_.currency.total > 0) {
@@ -839,18 +867,19 @@ export class Passenger {
         } else {
           seat.paymentDue = false;
         }
-        */
+
         //is this a pre-paid seat?
         if (x._meta && x._meta.class === "PaidSegmentChoice") {
           this._prePaidSeat = true;
-        }
+        }*/
         //KS22-308
         if (seat.paidSeat) {
           this._apiSeatsPaids.push(seat);
         }
       }
       else {
-        seat.seat = "not assigned";
+        seat.code = "not assigned"
+        seat.status = SeatPassangerEstatus.NO_ASSIGNED;
         seat.paymentDue = false;
       }
       this._seats.push(seat);
@@ -859,9 +888,25 @@ export class Passenger {
     this._apiSeats = [];
     for (var seatIndex = 0; seatIndex < this._seats.length; seatIndex++) {
       var seat = this._seats[seatIndex];
-      this._apiSeats.push({ "seat": seat.seat });
+      this._apiSeats.push({ "code": seat.code });
     }
+  }
 
+  public getStatusSeatPreview(){
+    const seatsPending = this.seats.find(x=> x.status == SeatPassangerEstatus.PENDING_PAYMENT);
+    const seatsPaid = this.seats.find(x=> x.status == SeatPassangerEstatus.PAID);
+    const seatsAssigned = this.seats.find(x=> x.status == SeatPassangerEstatus.ASSIGNED);
+    if(seatsPending){
+      return SeatPassangerEstatus.PENDING_PAYMENT;
+    }
+    if(seatsPaid){
+      return SeatPassangerEstatus.PAID;
+    }
+    if(seatsAssigned){
+      return SeatPassangerEstatus.ASSIGNED;
+    }else{
+      return SeatPassangerEstatus.NO_ASSIGNED;
+    }
   }
 
   private getBookingClasse(bookingClasses: BookingClasses) {

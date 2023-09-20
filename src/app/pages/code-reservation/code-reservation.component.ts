@@ -109,6 +109,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
         this.lookup = response;
         this.global.setPNRLookUp(response);
         const PNRCollection = this.lookup[0];
+        this.global.setReservation(PNRCollection);
         const { flightItineraryType } = PNRCollection;
         switch (flightItineraryType) {
           case FLIGHT_ITINERARY_TYPE.ONEWAY:
