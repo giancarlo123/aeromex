@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Segment } from '@app/models/cart/segment.model';
 import { Passenger } from '@app/models/passenger.model';
 import { Reservation } from '@app/models/reservation.model';
-import { LanguagesInt} from '@interfaces/';
+import { LanguagesInt } from '@interfaces/';
 
 @Injectable({
   providedIn: 'root'
@@ -45,8 +45,8 @@ export class GlobalsService {
       }
     ];
   languageSelected: LanguagesInt = this.languages[0];
-  pnrLookUp:  Array<Reservation> = [];
-  selectedTrip: Segment | null  = null;
+  pnrLookUp: Array<Reservation> = [];
+  selectedTrip: Segment | null = null;
   passengersTrip: Array<Passenger> = [];
   passengerSelected: Passenger | null = null;
 
@@ -55,23 +55,23 @@ export class GlobalsService {
 
   constructor() { }
 
-  setPNRLookUp( reservation: Array<Reservation>): void {
-    if ( reservation || Object.keys( reservation ).length > 0 ) {
+  setPNRLookUp(reservation: Array<Reservation>): void {
+    if (reservation || Object.keys(reservation).length > 0) {
       this.pnrLookUp = reservation;
       sessionStorage.setItem('pnrLookUp', JSON.stringify(reservation));
     }
   }
 
-  getPNRLookup(): Array<Reservation>{
+  getPNRLookup(): Array<Reservation> {
     console.log('serviceGlobal ', this.pnrLookUp);
-    if ( this.pnrLookUp ){
+    if (this.pnrLookUp) {
       return this.pnrLookUp;
     }
     const sessionPNR = sessionStorage.getItem('pnrLookUp') || '';
     return sessionPNR ? JSON.parse(sessionPNR) : {};
   }
 
-  setSelectedTrip( segment: Segment ): void {
+  setSelectedTrip(segment: Segment): void {
     if (segment) {
       this.selectedTrip = segment;
       sessionStorage.setItem('selectedTrip', JSON.stringify(segment));
@@ -79,17 +79,17 @@ export class GlobalsService {
   }
 
   getSelectedTrip(): Segment {
-    if (this.selectedTrip){
+    if (this.selectedTrip) {
       return this.selectedTrip;
     }
     const sessionSelectedTrip = sessionStorage.getItem('selectedTrip') || '';
     const sessionTrip = sessionSelectedTrip ? JSON.parse(sessionSelectedTrip) : {};
-    this.selectedTrip =  sessionTrip;
+    this.selectedTrip = sessionTrip;
     return sessionTrip;
   }
 
-  setPassengers( passengers:  Array<Passenger>): void {
-    if ( passengers || Object.keys( passengers ).length > 0 ) {
+  setPassengers(passengers: Array<Passenger>): void {
+    if (passengers || Object.keys(passengers).length > 0) {
       this.passengersTrip = passengers;
       sessionStorage.setItem('passengers', JSON.stringify(passengers));
     }
@@ -102,7 +102,7 @@ export class GlobalsService {
 
     const sessionPassengerTrip = sessionStorage.getItem('passengers') || '';
     const sessionTrip = sessionPassengerTrip ? JSON.parse(sessionPassengerTrip) : {};
-    this.passengersTrip =  sessionTrip;
+    this.passengersTrip = sessionTrip;
     return sessionTrip;
   }
   setPassengerSelected(passenger: Passenger) {
@@ -119,7 +119,7 @@ export class GlobalsService {
 
   getOverbookingFlow() {
     const overBookingFlow = sessionStorage.getItem('overBookingFlow');
-    
+
     return overBookingFlow ? JSON.parse(overBookingFlow) : false;
   }
 
@@ -129,7 +129,7 @@ export class GlobalsService {
 
   getCurrentBagTag() {
     const currentBagTag = sessionStorage.getItem('currentBagTag');
-    
+
     return currentBagTag ? JSON.parse(currentBagTag) : {};
   }
 
@@ -151,4 +151,41 @@ export class GlobalsService {
     this.clearSelectTrip();
     this.clearPassengers();
   }
+
+  abbreviateString(string, maxLength) {
+    if (string == null || maxLength == null) {
+      return string;
+    }
+    var newString = string;
+    if (newString.length >= maxLength) {
+      newString = newString.substring(0, maxLength - 2);
+      newString += '..';
+    }
+    return newString;
+  }
+
+  separateIntoGroups(list, sizeOfGroup) {
+    if (list == null || sizeOfGroup == null) {
+      throw "Null Not Allowed";
+    }
+    var groups = [];
+    var groupIndex = 0;
+    for (var index = 0; index < list.length; index++) {
+      var passenger = list[index];
+      if (groups[groupIndex] == null) {
+        // init group
+        groups[groupIndex] = [];
+      }
+      // add to the current group
+      groups[groupIndex].push(passenger);
+
+      // when at the max move to the next group
+      if (groups[groupIndex].length == sizeOfGroup) {
+        groupIndex++;
+      }
+    }
+    return groups;
+  }
+
+
 }

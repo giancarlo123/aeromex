@@ -100,7 +100,7 @@ export class FlightSelectComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.getPassengers(this.global.getPNRLookup());
+    // this.getPassengers(this.global.getPNRLookup());
   }
   onContinue(): void {
     this.router.navigate(['/flight-info']);
@@ -126,8 +126,8 @@ export class FlightSelectComponent implements OnInit {
     return abording;
   }
 
-  getPassengers(pnrLookUp: Reservation[]) {
-    const passengers = pnrLookUp[0].passengers;
+  getPassengers(pnrLookUp: Reservation[],index) {
+    const passengers = pnrLookUp[index].passengers;
     this.passengersList = passengers;
     this.global.setPassengers(passengers);
   }
@@ -150,11 +150,11 @@ export class FlightSelectComponent implements OnInit {
     let tripSelected: null | Segment = null
     if (type == 'returning') {
       tripSelected = this.trip[1].segments[0];
-      console.log(tripSelected, 'tripSelectedselectedTrip')
+      this.getPassengers(this.global.getPNRLookup(),1);
       this.global.setSelectedTrip(tripSelected);
     } else {
       tripSelected = this.trip[0].segments[0];
-      console.log(tripSelected, 'tripSelectedselectedTrip')
+      this.getPassengers(this.global.getPNRLookup(),0);
       this.global.setSelectedTrip(tripSelected);
     }
   }

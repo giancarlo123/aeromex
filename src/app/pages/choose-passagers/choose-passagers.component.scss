@@ -58,6 +58,34 @@
   border-radius: 3px;
   line-height: 1.0625rem;
   border: 1px solid white;
+
+}
+
+.am-message-info-init-ckeck {
+  justify-content: space-between;
+  width: 550px;
+  height: 136px;
+  margin: 10px auto;
+  background: rgb(255, 255, 255);
+  padding: 30px;
+  border-radius: 3px;
+  line-height: 1.0625rem;
+  border: 1px solid white;
+  .am-information-club{
+    color: #004990;
+  }
+  .am-information{
+    color:#004990
+  }
+  .fs-32px{
+    color: #0B2343;
+  }
+  .am-text{
+    color:#004990
+  }
+  .am-image{
+    color: #004990;
+  }
 }
 
 .am-image {
