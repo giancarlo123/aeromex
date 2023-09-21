@@ -71,7 +71,22 @@ export class GlobalsService {
     return sessionPNR ? JSON.parse(sessionPNR) : {};
   }
 
-  setSelectedTrip(segment: Segment): void {
+  setReservation( reservation: Reservation): void {
+    if ( reservation || Object.keys( reservation ).length > 0 ) {
+      this.reservation = reservation;
+      sessionStorage.setItem('reservation', JSON.stringify(reservation));
+    }
+  }
+
+  getReservation(): Reservation{
+    if ( this.reservation ){
+      return this.reservation;
+    }
+    const sessionReservation = sessionStorage.getItem('reservation') || '';
+    return JSON.parse(sessionReservation)
+  }
+
+  setSelectedTrip( segment: Segment ): void {
     if (segment) {
       this.selectedTrip = segment;
       sessionStorage.setItem('selectedTrip', JSON.stringify(segment));

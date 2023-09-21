@@ -1,3 +1,5 @@
+import { SeatPassangerEstatus } from "@app/enums";
+
 export interface CheckInResultInt {
   boardingPassPrinterInit: any;
   boardingPasses: any[];
@@ -11,4 +13,15 @@ export interface CheckInResultInt {
   mustOfferOverbooking: boolean;
   responseCode: any;
   issuedBagTags: any[];
+}
+
+export interface SeatPassanger {
+  code?: string;
+  type?: string;
+  currency?: string;
+  paymentDue?: boolean;
+  segmentCode?: string;
+  cost?: string;
+  paidSeat?: any;
+  status?: SeatPassangerEstatus
 }

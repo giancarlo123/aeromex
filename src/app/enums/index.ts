@@ -2,3 +2,4 @@ export * from './legs-status.enum';
 export * from './passengers-status.enum';
 export * from './bags.enum';
 export * from './flows.enum';
+export * from './seats.enum';
