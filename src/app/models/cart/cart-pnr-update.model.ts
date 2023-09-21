@@ -1,25 +1,26 @@
-import { BookedTravelerCollectionInt, Carts } from "@app/interfaces";
+import { BookedTravelerCollectionInt, Carts, Meta } from "@app/interfaces";
 import { Reservation } from "../reservation.model";
 import { BookedTravelerCollection } from "./booked-traveler-collection.model";
 
 export class CartPNRUpdate {
-  private _cartId: string;
-  private _travelerInfo: any;
+  public _meta: Meta;
+  public cartId: string;
+  public travelerInfo: any;
 
   constructor(value: { reservation:Reservation, apiCart:BookedTravelerCollectionInt }) {
     const { reservation, apiCart } = value;
+    this._meta= { class: 'CartPNRUpdate'};
 
-    this._cartId = reservation.flightSummary.cartId;
+    this.cartId = reservation.flightSummary.cartId;
     if (!apiCart) {
-      this._travelerInfo = new BookedTravelerCollection();
+      this.travelerInfo = new BookedTravelerCollection();
     } else if (apiCart) {
-      this._travelerInfo = new BookedTravelerCollection(apiCart.travelerInfo);
+      this.travelerInfo = new BookedTravelerCollection(apiCart.travelerInfo);
     } else {
-      this._travelerInfo = new BookedTravelerCollection().buildWithReservation(reservation);
+      this.travelerInfo = new BookedTravelerCollection().buildWithReservation(reservation);
     }
-
   }
-
+  /*
   get cartId(): string {
     return this._cartId;
   }
@@ -35,22 +36,22 @@ export class CartPNRUpdate {
   set travelerInfo(travelerInfo: any) {
     this._travelerInfo = travelerInfo;
   }
-
+*/
 
   addBookedTraveler(BookedTraveler) {
-    this._travelerInfo.addBookedTraveler(BookedTraveler);
+    this.travelerInfo.addBookedTraveler(BookedTraveler);
   }
 
   clearPremiereUpgrade() {
-    this._travelerInfo.clearPremiereUpgrade();
+    this.travelerInfo.clearPremiereUpgrade();
   }
 
   clearSeats() {
-    this._travelerInfo.clearSeats();
+    this.travelerInfo.clearSeats();
   }
 
   findBookedTravelerById(id) {
-    return this._travelerInfo.findBookedTravelerById(id);
+    return this.travelerInfo.findBookedTravelerById(id);
   }
 
   /**
@@ -58,18 +59,18 @@ export class CartPNRUpdate {
    * @return {boolean|*} true when valid, false otherwise
    */
   validate() {
-    return this._cartId != null && this._travelerInfo.validate();
+    return this.cartId != null && this.travelerInfo.validate();
   }
 
   getSeatBalance() {
-    return this._travelerInfo.getSeatBalance();
+    return this.travelerInfo.getSeatBalance();
   }
 
   /**
    * objects with empty _collection will be set to null
    */
   clearEmpty() {
-    this._travelerInfo.clearEmpty();
+    this.travelerInfo.clearEmpty();
   }
 
 }

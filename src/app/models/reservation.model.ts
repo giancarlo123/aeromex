@@ -2,38 +2,41 @@ import { FlightSummary } from "@models/flight-summary.model";
 import { Passenger } from "@models/passenger.model";
 import { BookedLegInt, BookedTravelerCollectionInt, Carts, PNRLookupInt, SegmentInt } from "@interfaces/*";
 import { Segment } from "@models/cart/segment.model";
-import { CartPNRUpdate } from "./cart/cart-pnr-update.model";
 import { CHECKIN_STATUS } from "@app/enums";
 
 export class Reservation {
-  private _apiCart: any;
-  private _checkinStatus: CHECKIN_STATUS;
-  private _autoCheckin: string;
-  private _corporateRecognition: any;
-  private _flightItineraryType: any;
-  private _flightSummary: FlightSummary;
-  private _isStandByBooking: any;
-  private _kioskStartTime: any;
-  private _passengers: Passenger[];
-  private _paxOnStandByList: any;
-  private _pnr: string;
-  private _pnrCode: any;
-  private _segments: Segment[];
-  private _showAttestation: boolean;
-  private _standByListPaxLimit: any;
-  private _toHavana: boolean;
+   apiCart: any;
+   checkinStatus: CHECKIN_STATUS;
+   autoCheckin: string;
+   corporateRecognition: any;
+   flightItineraryType: any;
+   flightSummary: FlightSummary;
+   isStandByBooking: any;
+   kioskStartTime: any;
+   passengers: Passenger[];
+   paxOnStandByList: any;
+   pnr: string;
+   pnrCode: any;
+   segments: Segment[];
+   showAttestation: boolean;
+   standByListPaxLimit: any;
+   toHavana: boolean;
 
-  constructor(pnrCode: string, cart: BookedTravelerCollectionInt, leg: BookedLegInt, kioskLocation: string) {
-    this._flightSummary = new FlightSummary(cart, leg, kioskLocation);
-    this._kioskStartTime = new Date();
-    this._paxOnStandByList = leg.paxOnStandByList;
-    this._pnr = pnrCode;
-    this._showAttestation = cart.showAttestation;
-    this._standByListPaxLimit = leg.standByListPaxLimit;
-    this._toHavana = cart.toHavana;
-    this._checkinStatus = leg.checkinStatus;
+  constructor(data?:{pnrCode: string, cart: BookedTravelerCollectionInt, leg: BookedLegInt, kioskLocation: string}) {
+    if(data){
+      const {pnrCode,cart,leg,kioskLocation} = data;
+      this.flightSummary = new FlightSummary(cart, leg, kioskLocation);
+      this.kioskStartTime = new Date();
+      this.paxOnStandByList = leg.paxOnStandByList;
+      this.pnr = pnrCode;
+      this.showAttestation = cart.showAttestation;
+      this.standByListPaxLimit = leg.standByListPaxLimit;
+      this.toHavana = cart.toHavana;
+      this.checkinStatus = leg.checkinStatus;
+    }
   }
 
+  /*
   get pnr(): string {
     return this._pnr;
   }
@@ -143,6 +146,9 @@ export class Reservation {
   public set corporateRecognition(value: any) {
     this._corporateRecognition = value;
   }
+*/
 
-
+  getPnr(){
+    return this.pnr;
+  }
 }

@@ -12,6 +12,7 @@ import { PassengerMapper } from '@app/mappers/passenger.mapper';
 import { CheckInResultInt } from '@app/interfaces/passenger.interface';
 import { ProfileMapper } from '@app/mappers/profile.mapper';
 import { AncillariesMapper } from '@app/mappers/ancillaries.mapper';
+import { GlobalsService } from './globals.service';
 
 @Injectable({
   providedIn: 'root'
@@ -19,11 +20,15 @@ import { AncillariesMapper } from '@app/mappers/ancillaries.mapper';
 export class ApiService {
   url = `${environment.urlApi}`;
   kioskProfile: KioskProfileInt;
-  constructor(private http: HttpClient) { }
+  constructor(
+    private http: HttpClient,
+    private _globalService: GlobalsService,
+  ) { }
 
   lookupPNR(recordLocator: string): Observable<Reservation[]> {
     const params = new HttpParams({fromObject: {recordLocator}});
     return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(map((res) => {
+      this._globalService.setPNRLookUpApi(res?._collection[0]);
       return PnrLookUpMapper.pnrBuild(res?._collection[0]);
     }));
   }
@@ -31,6 +36,7 @@ export class ApiService {
   lookupPNRByDestination(parameters: {from:string, to:string, fname:string, lname:string}): Observable<Reservation[]> {
     const params = new HttpParams({ fromObject: parameters });
     return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(map((res) => {
+      this._globalService.setPNRLookUpApi(res?._collection[0]);
       return PnrLookUpMapper.pnrBuild(res?._collection[0]);
     }));
   }
@@ -38,6 +44,7 @@ export class ApiService {
   lookupReservationByFlightNumber(parameters: {flight: string, lname: string, fname: string, from: string, premiereUpgrade: string, volunteerOffer: string}){
     const params = new HttpParams({ fromObject: parameters });
     return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(map((res) => {
+      this._globalService.setPNRLookUpApi(res?._collection[0]);
       return PnrLookUpMapper.pnrBuild(res?._collection[0]);
     }));
   }

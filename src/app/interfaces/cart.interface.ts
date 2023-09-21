@@ -7,7 +7,8 @@ export interface SeatInfo {
 export interface CartRequestPNRInt {
     cartId: string;
     travelerInfo: TravelerInfoCart;
-    _warnings: Warnings;
+    _meta?: Meta;
+    _warnings?: Warnings;
 }
 
 export interface TravelerInfoCart {
@@ -18,7 +19,7 @@ export interface TravelerInfoCart {
 export interface BookedCartInt {
     _meta: Meta;
     _warnings?: any;
-    ancillaries: AncillariesCartInt;
+    ancillaries?: AncillariesCartInt;
     id?: string;
     isSelectedToCheckin?: boolean;
     segmentChoices?: any;

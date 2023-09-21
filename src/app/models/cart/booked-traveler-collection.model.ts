@@ -1,10 +1,12 @@
-import { TravelerInfo } from "@app/interfaces";
+import { Meta, TravelerInfo } from "@app/interfaces";
 import { BookedTraveler } from "./booked-traveler.model";
-
 export class BookedTravelerCollection {
+  public _meta: Meta;
   private _collection: any[];
 
   constructor(bookedTravelerCollection?:TravelerInfo) { //apiCart
+    this._meta = {class: 'BookedTravelerCollection'};
+
     this._collection = [];
     if (bookedTravelerCollection?._collection) {
       for (let index = 0; index < bookedTravelerCollection._collection.length; index++) {

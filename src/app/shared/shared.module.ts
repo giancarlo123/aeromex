@@ -26,7 +26,7 @@ import { AmRowSeatComponent } from '@components/am-row-seat/am-row-seat.componen
 import { AmColumnSeatComponent } from '@components/am-column-seat/am-column-seat.component';
 import { WaitModalComponent } from '@modals/wait-modal/wait-modal.component';
 import { AmSelectPassengerComponent } from '@components/am-select-passenger/am-select-passenger.component'
-import { LoyaltyProgramsPipe } from '@pipes/loyalty-programs.pipe';
+import { AMPMPipe, LoyaltyProgramsPipe } from '@pipes/loyalty-programs.pipe';
 import { AmShowVideoComponent } from './components/am-show-video/am-show-video.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AmScrollComponent } from '@components/am-scroll/am-scroll.component';
@@ -93,7 +93,8 @@ import { BagsModalComponent } from './modals/bags-modal/bags-modal.component';
     AmBagsFooterCountBagsComponent,
     AmBagStatusComponent,
     AmImageComponent,
-    BagsModalComponent
+    BagsModalComponent,
+    AMPMPipe,
   ],
     exports: [
         NavbarComponent,
@@ -136,6 +137,7 @@ import { BagsModalComponent } from './modals/bags-modal/bags-modal.component';
         AmPaxTitleComponent,
         IconFormCorrectComponent,
         AmImageComponent,
+        AMPMPipe,
         NgbModule
     ],
   imports: [

@@ -108,20 +108,20 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
         this.loading = false;
         this.lookup = response;
         this.global.setPNRLookUp(response);
-        const PNRCollection = this.lookup[0];
-        this.global.setReservation(PNRCollection);
-        const { flightItineraryType } = PNRCollection;
+        const reservation = this.lookup[0];
+        const { flightItineraryType } = reservation;
         switch (flightItineraryType) {
           case FLIGHT_ITINERARY_TYPE.ONEWAY:
+            this.global.setReservation(reservation);
             let trip: any = this.lookup[0].segments[0];
             this.global.setSelectedTrip(trip);
-            if (PNRCollection.passengers[0].isChild) {
+            if (reservation.passengers[0].isChild) {
               this.router.navigate(['/noticeChild']);
             } else {
               this.router.navigate(['/flight-info']);
             }
             break;
-          case FLIGHT_ITINERARY_TYPE.ROUNDTRIP, FLIGHT_ITINERARY_TYPE.MULTICITY:
+          case FLIGHT_ITINERARY_TYPE.ROUNDTRIP: case FLIGHT_ITINERARY_TYPE.MULTICITY:
             let tripSelected: Segment | null;
             //busqueda de reservaciones abiertas
             const openTrips = this.lookup.filter(x => x.checkinStatus === CHECKIN_STATUS.OPEN);
@@ -130,7 +130,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
             if (openTrips?.length > 1) {
               this.router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
             } else {
-              if (PNRCollection.passengers[0].isChild) {
+              if (reservation.passengers[0].isChild) {
                 this.router.navigate(['/noticeChild']);
               } else {
                 this.router.navigate(['/flight-info']);

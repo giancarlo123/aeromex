@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
+import { PnrLookUpMapper } from '@app/mappers';
 import { Segment } from '@app/models/cart/segment.model';
 import { Passenger } from '@app/models/passenger.model';
 import { Reservation } from '@app/models/reservation.model';
-import { LanguagesInt} from '@interfaces/';
+import { LanguagesInt, PNRCollectionInt} from '@interfaces/';
 
 @Injectable({
   providedIn: 'root'
@@ -45,6 +46,7 @@ export class GlobalsService {
       }
     ];
   languageSelected: LanguagesInt = this.languages[0];
+  pnrLookUpApi: PNRCollectionInt;
   pnrLookUp:  Array<Reservation> = [];
   selectedTrip: Segment | null  = null;
   passengersTrip: Array<Passenger> = [];
@@ -55,6 +57,13 @@ export class GlobalsService {
 
   constructor() { }
 
+  setPNRLookUpApi(pnrLookUpApi: PNRCollectionInt){
+    if ( pnrLookUpApi || Object.keys( pnrLookUpApi ).length > 0 ) {
+      this.pnrLookUpApi = pnrLookUpApi;
+      sessionStorage.setItem('pnrLookUpApi', JSON.stringify(pnrLookUpApi));
+    }
+  }
+
   setPNRLookUp( reservation: Array<Reservation>): void {
     if ( reservation || Object.keys( reservation ).length > 0 ) {
       this.pnrLookUp = reservation;
@@ -64,11 +73,17 @@ export class GlobalsService {
 
   getPNRLookup(): Array<Reservation>{
     console.log('serviceGlobal ', this.pnrLookUp);
-    if ( this.pnrLookUp ){
+    if ( this.pnrLookUp?.length > 0 ){
       return this.pnrLookUp;
+    }else{
+      const sessionPNR = sessionStorage.getItem('pnrLookUpApi');
+      if(sessionPNR){
+        this.pnrLookUp = PnrLookUpMapper.pnrBuild(JSON.parse(sessionPNR));
+        return this.pnrLookUp;
+      }else{
+        return [];
+      }
     }
-    const sessionPNR = sessionStorage.getItem('pnrLookUp') || '';
-    return sessionPNR ? JSON.parse(sessionPNR) : {};
   }
 
   setReservation( reservation: Reservation): void {
@@ -82,8 +97,13 @@ export class GlobalsService {
     if ( this.reservation ){
       return this.reservation;
     }
-    const sessionReservation = sessionStorage.getItem('reservation') || '';
-    return JSON.parse(sessionReservation)
+    let sessionReservation = sessionStorage.getItem('reservation');
+    this.reservation = new Reservation();
+    if(sessionReservation){
+      sessionReservation =  JSON.parse(sessionReservation);
+      Object.assign(this.reservation,sessionReservation);
+    }
+    return this.reservation;
   }
 
   setSelectedTrip( segment: Segment ): void {

@@ -16,7 +16,7 @@ export class BookedTraveler {
     this._id = passenger.id;
     this._isSelectedToCheckin = passenger.checkinSelected;
 
-    if (passenger.overBooking) {
+    if (passenger.isOverBookingEligible) {
       //pendiente
       //this._overBookingInfo = OverBookingInfo.build(passenger);
     } else {

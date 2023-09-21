@@ -41,8 +41,8 @@ export class ChoosePassagersComponent implements OnInit {
           backdrop : 'static',
           keyboard : false
         });*/
-    this.router.navigate(['/information']);
-
+        //this.router.navigate(['/information']);
+        this.router.navigate(['/menuPassengerSelection']);
   }
 
   open(): void {

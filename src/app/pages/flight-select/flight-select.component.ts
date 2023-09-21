@@ -151,10 +151,12 @@ export class FlightSelectComponent implements OnInit {
     if (type == 'returning') {
       tripSelected = this.trip[1].segments[0];
       console.log(tripSelected, 'tripSelectedselectedTrip')
+      this.global.setReservation(this.trip[1]);
       this.global.setSelectedTrip(tripSelected);
     } else {
       tripSelected = this.trip[0].segments[0];
       console.log(tripSelected, 'tripSelectedselectedTrip')
+      this.global.setReservation(this.trip[0]);
       this.global.setSelectedTrip(tripSelected);
     }
   }

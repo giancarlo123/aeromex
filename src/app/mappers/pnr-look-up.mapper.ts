@@ -22,7 +22,7 @@ export class PnrLookUpMapper {
         carts._collection.forEach(cart => {
           const bookedLeg = legs._collection.find(x => x.segments.legCode == cart.legCode);
           if (bookedLeg) {
-            reservation = new Reservation(pnrLookUp.pnr, cart, bookedLeg, kioskLocation);
+            reservation = new Reservation({pnrCode: pnrLookUp.pnr, cart, leg: bookedLeg, kioskLocation});
             reservation.autoCheckin = pnrLookUp.autoCheckin;
             reservation.flightItineraryType = pnrLookUp.flightItineraryType;
             if (pnrLookUp.corporateRecognition) {
@@ -50,7 +50,7 @@ export class PnrLookUpMapper {
             cartId: ''
           },
         };
-        reservation = new Reservation(pnrLookUp.pnr, cart, leg, kioskLocation);
+        reservation = new Reservation({pnrCode: pnrLookUp.pnr, cart, leg, kioskLocation});
         reservation.passengers = [];//[{ ineligibleReasons: [] }];
         reservation.segments = this.buildFlightSegments(cart, leg);
         this.reservations.push(reservation);
