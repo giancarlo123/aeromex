@@ -26,21 +26,22 @@
   </div>
   <div class="am-passengers">
     <form class="scroll row">
-      <div *ngFor="let passaenger of passengers; let i = index" class=" am-message-info-init">
-        <div *ngIf="passaenger.checkinStatus" class="am-passanger-checkin " >
+      <div *ngFor="let passaenger of passengers; let i = index" class=" am-message-info-init" [ngClass]="{'am-message-info-init-ckeck': passaenger.isSelectedToCheckin ==true}">
+        <div *ngIf="passaenger.checkinStatus" class="am-passanger-checkin" >
           <label class="checkin-child">
             Check-in Completo
           </label>
         </div>
         <label class="am-checkbox-wrapper">
           <input type="checkbox" class="mx-3" class="am-checkbox" [(ngModel)]="passaenger.isSelectedToCheckin"
-            name="passengers" (click)="validateCheck()" />
+            name="passengers" (click)="validateCheck(passaenger)" />
           <span class="am-checkbox-icon"></span>
           <div class="am-label">
             <div class="fs-32px">
               <div class="am-information-club">Club Premier 98522222</div>
-              <p [ngClass]="{'m-0': passaenger.frequentFlyerNumber && passaenger.frequentFlyerProgram}">
-                {{ passaenger.displayName }} <span class="am-child" *ngIf="passaenger.infant"> +1 <img
+              <!--  -->
+              <p class="fs-32px" [ngClass]="{'m-0': passaenger.frequentFlyerNumber && passaenger.frequentFlyerProgram}" >
+                {{ passaenger._displayName }} <span class="am-child" *ngIf="passaenger.infant"> +1 <img
                     src="../../../assets/images/child.svg" alt="Child" srcset="../../../assets/images/child.svg"></span>
               </p>
               <div class="am-information">
@@ -67,4 +68,4 @@
   </div>
 </section>
 <app-am-bar-frecuent (add)="onAdd()"></app-am-bar-frecuent>
-<app-am-footer [showBack]="true" [showContinue]="true" (continue)="openModal()" (back)="onBack()"></app-am-footer>
+<app-am-footer [showBack]="true" [showContinue]="continue" [isDisbaleContinue]="isDisable" (continue)="openModal()" (back)="onBack()"></app-am-footer>

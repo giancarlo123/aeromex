@@ -37,6 +37,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
     this.reservation =  this._globalService.getReservation();//pnrLookUp[0];//
     console.log('[pnrLookUp]',pnrLookUp)
     console.log('[reservation]',this.reservation)
+    console.log('[reservation]',this.reservation.pnr)
     //this.language = this._traslateService.currentLang;
   }
 
@@ -100,7 +101,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
   }
 
   onBack(){
-
+    this._router.navigate(['/choose-passagers']);
   }
 
   onContinue(){

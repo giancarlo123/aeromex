@@ -8,6 +8,7 @@ import { GlobalsService } from '@services/globals.service';
 import { MessagesService } from '@services/messages.service';
 import { UpgradePremierModalComponent } from 'src/app/shared/modals/upgrade-premier-modal/upgrade-premier-modal.component';
 import { Passenger } from '@app/models/passenger.model';
+import { Segment } from '@app/models/cart/segment.model';
 
 @Component({
   selector: 'app-choose-passagers',
@@ -17,6 +18,9 @@ import { Passenger } from '@app/models/passenger.model';
 export class ChoosePassagersComponent implements OnInit {
   passengers: Array<Passenger> = [];
   formPassengers: UntypedFormGroup;
+  continue: boolean;
+  isDisable:boolean;
+  selectedTrip: Segment;
   @ViewChild('selectAll') checkAll: ElementRef;
   constructor(
     private modalService: NgbModal,
@@ -26,40 +30,36 @@ export class ChoosePassagersComponent implements OnInit {
     private fb: UntypedFormBuilder
   ) {
     this.passengers = global.getPassengers();
-    console.log(this.passengers , ' Passengersss')
-    this.validateCheck();
+    this.selectedTrip = global.getSelectedTrip();
+    console.log(this.passengers, ' Passengersss' , this.selectedTrip)
+    // this.validateCheck();
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.continue = true;
+    this.isDisable = true;
+  }
 
   openModal(): void {
-
-    /*const modalRef = this.modalService.open( UpgradePremierModalComponent,
-        {
-          centered: true,
-          size: 'xl',
-          backdrop : 'static',
-          keyboard : false
-        });*/
-        //this.router.navigate(['/information']);
-        this.router.navigate(['/menuPassengerSelection']);
+    this.global.setPassengers(this.passengers);
+    this.router.navigate(['/menuPassengerSelection']);
   }
 
   open(): void {
-    const modalRef = this.modalService.open( BagsModalComponent,
+    const modalRef = this.modalService.open(BagsModalComponent,
       {
         centered: true,
         size: 'xl',
-        backdrop : 'static',
-        keyboard : false
+        backdrop: 'static',
+        keyboard: false
       });
     modalRef.componentInstance.msg_validauser = '';
   }
 
   onSelectedAll() {
 
-    if ( this.passengers.length > 0){
-      this.passengers.forEach( (passenger: Passenger) => {
+    if (this.passengers.length > 0) {
+      this.passengers.forEach((passenger: Passenger) => {
         passenger.isSelectedToCheckin = !passenger.isSelectedToCheckin;
       });
     }
@@ -71,14 +71,13 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   onAdd() {
-
-    this.global.setPassengers( this.passengers );
+    this.global.setPassengers(this.passengers);
     let selected = this.passengers.find((selected) => selected.isSelectedToCheckin === true);
-    if (selected){
+    if (selected) {
       this.router.navigate(['/frequent-flyer']);
     }
     else {
-      this.messages.errorMessage({title:'Cuidado', text:'Debe seleccionar una pasajero'});
+      this.messages.errorMessage({ title: 'Cuidado', text: 'Debe seleccionar una pasajero' });
     }
 
   }
@@ -89,16 +88,17 @@ export class ChoosePassagersComponent implements OnInit {
     })
   }
 
-  validateCheck(): void {
+  validateCheck(event): void {
+    console.log('dentro de aquí', event , event._id , event._displayName)
     // this.passengers[index].isSelectedToCheckin = this.passengersArray.controls[index].value; // se comenta por uso de ReactiveForms
-    setTimeout(() => {
-      const selected =  this.passengers.some((element: Passenger) => {
-        return element.isSelectedToCheckin === false;
-      });
-      this.setCheckedAll(selected)
-    }, 20);
+    // setTimeout(() => {
+    //   const selected = this.passengers.some((element: Passenger) => {
+    //     return element.isSelectedToCheckin === false;
+    //   });
+    //   this.setCheckedAll(selected)
+    // }, 20);
 
-
+    this.passengerSelected(event._id)
   }
 
   /* get passengersArray() : FormArray {
@@ -112,4 +112,87 @@ export class ChoosePassagersComponent implements OnInit {
       else
         this.checkAll.nativeElement.removeAttribute('checked');
   }
+
+  passengerSelected(id) {
+    this.passengers.forEach(element => {
+      if (element.id == id) {
+        if (element.isEligibleToCheckin == true) {
+          if (element.isEligibleToCheckin == true) {
+            element.isEligibleToCheckin = false
+          } else {
+            element.isEligibleToCheckin = true
+            if (element.checkinStatus) {
+              this.unselectNonCheckedInPassengers()
+            } else {
+              this.unselectCheckedInPassengers()
+            }
+          }
+        }
+        element.isSelectedToCheckin = true
+      }
+    });
+    this.updateContinueButton()
+  }
+
+  unselectNonCheckedInPassengers() {
+    for (var index = 0; index < this.passengers.length; index++) {
+      var passenger = this.passengers[index]
+      if (!passenger.checkinStatus) {
+        passenger.checkinSelected = false;
+        break;
+      }
+    }
+  }
+
+  unselectCheckedInPassengers() {
+    for (var index = 0; index < this.passengers.length; index++) {
+      var passenger = this.passengers[index]
+      if (passenger.checkinStatus) {
+        passenger.checkinSelected = false;
+        break;
+      }
+    }
+  }
+
+  updateContinueButton() {
+    var numSelected = 0;
+    this.passengers.forEach(element => {
+      if (element.checkinSelected) {
+        numSelected++;
+      }
+    });
+
+    if (numSelected > 0) {
+      this.isDisable = true
+    } else {
+      this.isDisable = false
+      // setCheckinText(false);
+    }
+  }
+
+//   maxPassengerPerPageSetup() {
+//     this.determineMaxPaxPerPage();
+//     // split the passengers into groups of the max per page, fill group before starting new one
+//     global.getPassengers()
+//     vm.passengerGroups = util.separateIntoGroups(vm.reservation.passengers, vm.maxPaxPerPage);
+//     vm.passengerGroupIndex = 0;
+
+//     refreshPassengers();
+// }
+
+//  determineMaxPaxPerPage() {
+//     // number of passengers where the content shrinks, at this number and greater than
+//     vm.smallContentPassengerCount = null;
+//     // maximum number of passengers to display on a page
+//     vm.maxPaxPerPage = null;
+//     if(vm.showPremiereCabinUpdgrade) {
+//         vm.smallContentPassengerCount = 5;
+//         vm.maxPaxPerPage = 6;
+//     } else {
+//         vm.smallContentPassengerCount = 7;
+//         vm.maxPaxPerPage = 9;
+//     }
+// }
+
 }
+

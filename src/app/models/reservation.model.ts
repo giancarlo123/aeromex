@@ -146,7 +146,7 @@ export class Reservation {
   public set corporateRecognition(value: any) {
     this._corporateRecognition = value;
   }
-*/
+  */
 
   getPnr(){
     return this.pnr;
