@@ -21,6 +21,9 @@ export class ChoosePassagersComponent implements OnInit {
   continue: boolean;
   isDisable: boolean;
   selectedTrip: Segment;
+  fareFamily: string = '';
+  text1 :string = '';
+  text2 :string = '';
   @ViewChild('selectAll') checkAll: ElementRef;
   constructor(
     private modalService: NgbModal,
@@ -37,6 +40,29 @@ export class ChoosePassagersComponent implements OnInit {
   ngOnInit(): void {
     this.continue = true;
     this.isDisable = true;
+    this.selectedTrip.fareFamily
+    switch (this.selectedTrip.fareFamily) {
+      case 'PREMIER':
+        this.fareFamily = 'Premier';
+        this.text1 = 'Artículo personal y equipaje de mano de 15 kg';
+        this.text2 = 'Selección de siento Premier sin costo';
+        break;
+      case 'CLASSIC':
+        this.fareFamily = 'Clásica';
+        this.text1 = 'Artículo personal y equipaje de mano de 15 kg';
+        this.text2 = 'Selección de siento regular incluida';
+        break;
+      case 'CLASSIC':
+        this.fareFamily = 'Básica';
+        this.text1 = 'Artículo personal y equipaje de mano de 10 kg';
+        this.text2 = 'Selección de siento regular con costo';
+        break;
+      case 'AMPLUS':
+        this.fareFamily = 'AM Plus';
+        this.text1 = 'Artículo personal y equipaje de mano de 15 kg';
+        this.text2 = 'Selección de siento AM Plus incluida';
+        break;
+    }
   }
 
   openModal(): void {
@@ -46,7 +72,7 @@ export class ChoosePassagersComponent implements OnInit {
         passangerList.push(element)
       }
     });
-    console.log(passangerList , 'passangerListpassangerListpassangerList')
+    console.log(passangerList, 'passangerListpassangerListpassangerList')
     this.global.setPassengers(passangerList);
     this.router.navigate(['/menuPassengerSelection']);
   }
@@ -95,7 +121,7 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   validateCheck(event): void {
-    console.log('dentro de aquí', event, event._id, event._displayName)
+    console.log('dentro de aquí', event, event.id, event.displayName)
     // this.passengers[index].isSelectedToCheckin = this.passengersArray.controls[index].value; // se comenta por uso de ReactiveForms
     // setTimeout(() => {
     //   const selected = this.passengers.some((element: Passenger) => {
@@ -104,12 +130,8 @@ export class ChoosePassagersComponent implements OnInit {
     //   this.setCheckedAll(selected)
     // }, 20);
 
-    this.passengerSelected(event._id)
+    this.passengerSelected(event.id)
   }
-
-  /* get passengersArray() : FormArray {
-    return this.formPassengers.get("passengers") as FormArray // se comenta por uso de ReactiveForms
-  } */
 
   setCheckedAll(selected: boolean): void {
     if (this.checkAll)
@@ -121,12 +143,12 @@ export class ChoosePassagersComponent implements OnInit {
 
   passengerSelected(id) {
     this.passengers.forEach(element => {
-      if (element._id == id) {
-        if (element._isEligibleToCheckin == true) {
-          element._isEligibleToCheckin = false
+      if (element.id == id) {
+        if (element.isEligibleToCheckin == true) {
+          element.isEligibleToCheckin = false
         } else {
-          element._isEligibleToCheckin = true
-          if (element._checkinStatus) {
+          element.isEligibleToCheckin = true
+          if (element.checkinStatus) {
             this.unselectNonCheckedInPassengers()
           } else {
             this.unselectCheckedInPassengers()
@@ -140,8 +162,8 @@ export class ChoosePassagersComponent implements OnInit {
   unselectNonCheckedInPassengers() {
     for (var index = 0; index < this.passengers.length; index++) {
       var passenger = this.passengers[index]
-      if (passenger._checkinStatus) {
-        passenger._checkinSelected = false;
+      if (passenger.checkinStatus) {
+        passenger.checkinSelected = false;
         break;
       }
     }
@@ -150,8 +172,8 @@ export class ChoosePassagersComponent implements OnInit {
   unselectCheckedInPassengers() {
     for (var index = 0; index < this.passengers.length; index++) {
       var passenger = this.passengers[index]
-      if (passenger._checkinStatus) {
-        passenger._checkinSelected = false;
+      if (passenger.checkinStatus) {
+        passenger.checkinSelected = false;
         break;
       }
     }
