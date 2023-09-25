@@ -60,7 +60,6 @@ export class ReviewSeatsComponent implements OnInit {
     const pnrLookUp = this._globalService.getPNRLookup();
     this.reservation = pnrLookUp[0];
     this.language = this._traslateService.currentLang;
-    console.log('this.reservation', this.reservation)
     this.preparePassengers();
     this.getStatusGlobalSeats();
   }
@@ -139,11 +138,11 @@ export class ReviewSeatsComponent implements OnInit {
   //#region Events
 
   onBack() {
-    this._router.navigate(['/information']);
+    this._router.navigate(['/menuPassengerSelection']);
   }
 
   onSelect() {
-    this._router.navigate(['/seat-map']);
+    this._router.navigate(['/seat/seatMap']);
   }
 
   onReviewCart() {
