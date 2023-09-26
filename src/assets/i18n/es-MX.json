@@ -31,7 +31,10 @@
   "ticketNumber": "Número de boleto",
   "space": "Espacio",
   "close": "Cerrar",
+  "goBack": "REGRESAR",
+  "iAgree": "SÍ, ESTOY DE ACUERDO",
   "privacyPolicy": "Política de privacidad",
+
   "importantInfo": {
     "agree": "Al continuar esta aceptando que leyó y entendió lo arriba mencionado.",
     "bagHeader": "Tu equipaje no debe contener",
