@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-bag-selection',
@@ -14,6 +15,7 @@ export class BagSelectionComponent implements OnInit {
   frm:FormGroup;
 
   constructor(
+    private _router: Router,
     private formBuilder: FormBuilder,
   ) { }
 
@@ -33,5 +35,9 @@ export class BagSelectionComponent implements OnInit {
 
   submit(){
     console.log('[Datos del formulario]',this.frm.value);
+  }
+
+  onBack(){
+    this._router.navigate(['/menuPassengerSelection']);
   }
 }

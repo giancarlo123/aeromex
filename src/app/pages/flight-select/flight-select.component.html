@@ -21,11 +21,11 @@
     <div class="AMFlightInfo-title-flight ">
       <div class="fs-38px">
         <!-- Cd. de México → Cancún -->
-        {{ departingFlight.departureCity.es_MX ||'Cd. de México'}} &rarr; {{ departingFlight.arrivalCity.es_MX ||'Cancún' }}
+        {{ departingFlight?.departureCity?.es_MX ||'Cd. de México'}} &rarr; {{ departingFlight?.arrivalCity?.es_MX ||'Cancún' }}
       </div>
     </div>
     <div class="AMFlightInfo-image ">
-      <app-am-image [name]="departingFlight.arrivalCity.nameImage " [size]="'am-small'"></app-am-image>
+      <app-am-image [name]="departingFlight?.arrivalCity?.nameImage " [size]="'am-small'"></app-am-image>
     </div>
   </div>
   <div class=" AMFlightInfo-message-info-init d-flex">
@@ -41,11 +41,11 @@
     <div class="AMFlightInfo-title-flight ">
       <div class="fs-38px">
          <!-- →  -->
-        {{ returningFlight.departureCity.es_MX || 'Cancún' }} &rarr; {{ returningFlight.arrivalCity.es_MX||'Cd. de México' }}
+        {{ returningFlight?.departureCity?.es_MX || 'Cancún' }} &rarr; {{ returningFlight?.arrivalCity?.es_MX||'Cd. de México' }}
       </div>
     </div>
     <div class="AMFlightInfo-image ">
-      <app-am-image [name]="returningFlight.arrivalCity.nameImage" [size]="'am-small'"></app-am-image>
+      <app-am-image [name]="returningFlight?.arrivalCity?.nameImage" [size]="'am-small'"></app-am-image>
     </div>
 
   </div>

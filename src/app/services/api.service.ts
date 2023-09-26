@@ -74,6 +74,18 @@ export class ApiService {
       ));
   }
 
+  reprintBoardingPasses(parameters: {pnrCode: string, language: string,legCode:string,passengerIds: string[]}): Observable<any> {
+    const {pnrCode,language,legCode} = parameters;
+    let paxId = '';
+    for(let id of parameters.passengerIds){
+      paxId+= `&paxId${id}`;
+    }
+    //parameters += '&paxId=' + input.passengerIds[0];
+    const params = new HttpParams({ fromObject: {language:language.toUpperCase(),legCode,paxId} });
+    return this.http.get<any>(`${this.url}/boarding-passes/${pnrCode}`, { params }).pipe(map((res) => {
+      console.log('[response -> reprintBoardingPasses]',res)
+    }));
+}
 
   checkin(
     cartId: string,
