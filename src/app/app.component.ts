@@ -26,6 +26,7 @@ export class AppComponent implements OnInit{
     this.loadAirports();
     this.loadDestinations();
     this.loadLoyaltyPrograms();
+    this.getBagsRules();
     if (this.localServ.countries) {
       this.loadCountries();
     }
@@ -88,6 +89,18 @@ export class AppComponent implements OnInit{
       }
     )
   }
+
+  getBagsRules() {
+    this.localServ.getBagsRules().subscribe(
+      {
+        next: (bagRules) => {
+          this.localServ.bagRules = bagRules;
+        },
+        error: () => {}
+      }
+    )
+  }
+
   ngOnInit(): void {
     this.apiServ.getKioskProfile().subscribe((res) => console.log('res profile ', res));
 

@@ -19,8 +19,11 @@ export class ChoosePassagersComponent implements OnInit {
   passengers: Array<Passenger> = [];
   formPassengers: UntypedFormGroup;
   continue: boolean;
-  isDisable:boolean;
+  isDisable: boolean;
   selectedTrip: Segment;
+  fareFamily: string = '';
+  text1 :string = '';
+  text2 :string = '';
   @ViewChild('selectAll') checkAll: ElementRef;
   constructor(
     private modalService: NgbModal,
@@ -31,17 +34,46 @@ export class ChoosePassagersComponent implements OnInit {
   ) {
     this.passengers = global.getPassengers();
     this.selectedTrip = global.getSelectedTrip();
-    console.log(this.passengers, ' Passengersss' , this.selectedTrip)
-    // this.validateCheck();
+    console.log(this.passengers, ' Passengersss', this.selectedTrip)
   }
 
   ngOnInit(): void {
     this.continue = true;
     this.isDisable = true;
+    this.selectedTrip.fareFamily
+    switch (this.selectedTrip.fareFamily) {
+      case 'PREMIER':
+        this.fareFamily = 'Premier';
+        this.text1 = 'Artículo personal y equipaje de mano de 15 kg';
+        this.text2 = 'Selección de siento Premier sin costo';
+        break;
+      case 'CLASSIC':
+        this.fareFamily = 'Clásica';
+        this.text1 = 'Artículo personal y equipaje de mano de 15 kg';
+        this.text2 = 'Selección de siento regular incluida';
+        break;
+      case 'CLASSIC':
+        this.fareFamily = 'Básica';
+        this.text1 = 'Artículo personal y equipaje de mano de 10 kg';
+        this.text2 = 'Selección de siento regular con costo';
+        break;
+      case 'AMPLUS':
+        this.fareFamily = 'AM Plus';
+        this.text1 = 'Artículo personal y equipaje de mano de 15 kg';
+        this.text2 = 'Selección de siento AM Plus incluida';
+        break;
+    }
   }
 
   openModal(): void {
-    this.global.setPassengers(this.passengers);
+    let passangerList = []
+    this.passengers.forEach(element => {
+      if (element.isSelectedToCheckin == true) {
+        passangerList.push(element)
+      }
+    });
+    console.log(passangerList, 'passangerListpassangerListpassangerList')
+    this.global.setPassengers(passangerList);
     this.router.navigate(['/menuPassengerSelection']);
   }
 
@@ -89,7 +121,7 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   validateCheck(event): void {
-    console.log('dentro de aquí', event , event._id , event._displayName)
+    console.log('dentro de aquí', event, event.id, event.displayName)
     // this.passengers[index].isSelectedToCheckin = this.passengersArray.controls[index].value; // se comenta por uso de ReactiveForms
     // setTimeout(() => {
     //   const selected = this.passengers.some((element: Passenger) => {
@@ -98,12 +130,8 @@ export class ChoosePassagersComponent implements OnInit {
     //   this.setCheckedAll(selected)
     // }, 20);
 
-    this.passengerSelected(event._id)
+    this.passengerSelected(event.id)
   }
-
-  /* get passengersArray() : FormArray {
-    return this.formPassengers.get("passengers") as FormArray // se comenta por uso de ReactiveForms
-  } */
 
   setCheckedAll(selected: boolean): void {
     if (this.checkAll)
@@ -117,18 +145,15 @@ export class ChoosePassagersComponent implements OnInit {
     this.passengers.forEach(element => {
       if (element.id == id) {
         if (element.isEligibleToCheckin == true) {
-          if (element.isEligibleToCheckin == true) {
-            element.isEligibleToCheckin = false
+          element.isEligibleToCheckin = false
+        } else {
+          element.isEligibleToCheckin = true
+          if (element.checkinStatus) {
+            this.unselectNonCheckedInPassengers()
           } else {
-            element.isEligibleToCheckin = true
-            if (element.checkinStatus) {
-              this.unselectNonCheckedInPassengers()
-            } else {
-              this.unselectCheckedInPassengers()
-            }
+            this.unselectCheckedInPassengers()
           }
         }
-        element.isSelectedToCheckin = true
       }
     });
     this.updateContinueButton()
@@ -137,7 +162,7 @@ export class ChoosePassagersComponent implements OnInit {
   unselectNonCheckedInPassengers() {
     for (var index = 0; index < this.passengers.length; index++) {
       var passenger = this.passengers[index]
-      if (!passenger.checkinStatus) {
+      if (passenger.checkinStatus) {
         passenger.checkinSelected = false;
         break;
       }
@@ -169,30 +194,6 @@ export class ChoosePassagersComponent implements OnInit {
       // setCheckinText(false);
     }
   }
-
-//   maxPassengerPerPageSetup() {
-//     this.determineMaxPaxPerPage();
-//     // split the passengers into groups of the max per page, fill group before starting new one
-//     global.getPassengers()
-//     vm.passengerGroups = util.separateIntoGroups(vm.reservation.passengers, vm.maxPaxPerPage);
-//     vm.passengerGroupIndex = 0;
-
-//     refreshPassengers();
-// }
-
-//  determineMaxPaxPerPage() {
-//     // number of passengers where the content shrinks, at this number and greater than
-//     vm.smallContentPassengerCount = null;
-//     // maximum number of passengers to display on a page
-//     vm.maxPaxPerPage = null;
-//     if(vm.showPremiereCabinUpdgrade) {
-//         vm.smallContentPassengerCount = 5;
-//         vm.maxPaxPerPage = 6;
-//     } else {
-//         vm.smallContentPassengerCount = 7;
-//         vm.maxPaxPerPage = 9;
-//     }
-// }
 
 }
 
