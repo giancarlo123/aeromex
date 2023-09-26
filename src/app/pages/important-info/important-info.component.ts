@@ -61,7 +61,7 @@ export class ImportantInfoComponent implements OnInit {
     private globalServ: GlobalsService
   ) {
     this.pnrLookup = this.globalServ.getPNRLookup();
-    this.cartId = this.pnrLookup[0]._apiCart._cartId;
+    this.cartId = this.pnrLookup[0]?._apiCart?._cartId;
   }
 
   ngOnInit(): void {

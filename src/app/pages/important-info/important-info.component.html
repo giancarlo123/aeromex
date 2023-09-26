@@ -1,18 +1,18 @@
 <section class="bg-white py-5 text-am-blue-dark animate__animated animate__fadeInDown" appAmInactive>
-    <div class="d-flex flex-column my-3">
-        <div class="my-4 fs-52px">
-            <p>
+    <div class="d-flex flex-column my-3 w-100">
+        <div class="my-4 fs-64px">
+            <span>
                 {{ "importantInfo.importantNotice" | translate }}
-            </p>
+            </span>
         </div>
-        <div class="d-flex" style="height: 552px;">
-            <div class="d-flex flex-column am-border-information m-2 am-boxes" style="position: relative;">
-                <div class="fs-24px py-4 padding-prohibited">
+        <div class="d-flex gap-5" style="height: 552px; width: 1120px;">
+            <div class="d-flex flex-column" style="width: 522px;">
+                <div class="fs-30px pb-3 pt-2">
                     {{ "importantInfo.prohibitedItems" | translate }}
                 </div>
-                <div class="row py-4 pt-0 padding-prohibited">
-                    <div class="col-6 d-flex flex-row flex-nowrap my-2 align-items-center gap-4" *ngFor="let item of important">
-                        <div class=" mr-2">
+                <div class="row">
+                    <div class="col-6 d-flex flex-nowrap my-3 align-items-center gap-2 p-0" *ngFor="let item of important">
+                        <div>
                             <img alt="" [src]="'../../../assets/images/information/'+ item.image +'.svg'" />
                         </div>
                         <div class="fs-18px ml-2">
@@ -20,30 +20,29 @@
                         </div>
                     </div>
                 </div>
-                <div class="fs-28px border-am-top w-100" style="align-items: center; display: flex; height: 125px; position: absolute; bottom: 0;">
-                    <p class="fs-18px m-0 px-4">
-                        {{ "importantInfo.concerns" | translate }}
-                    </p>
-                </div>
             </div>
-            <div class="d-flex flex-column am-border-information m-2 p-4 am-boxes">
-                <div class="fs-24px padding-privacy">
+            <div class="ImportantInfo-separator"></div>
+            <div class="d-flex flex-column m-2" style="width: 522px;">
+                <div class="fs-30px">
                     {{ "privacyPolicy" | translate }}
                 </div>
                 <div class="my-4 ">
-                    <p class="fs-18px text-am-dark-gray am-line-height-policy padding-privacy">
+                    <p class="fs-18px text-am-dark-blue am-line-height-policy">
                         {{ "importantInfo.messageLegal" | translate }}
                     </p>
                 </div>
-                <div class="d-flex align-items-center justify-content-center">
-                    <button class="am-button-read" (click)="onViewPrivacy()">
+                <div class="d-flex align-items-center justify-content-center w-100">
+                    <button class="am-button-read w-100" (click)="onViewPrivacy()">
                         {{ "importantInfo.readFullPrivacy" | translate }}
                     </button>
                 </div>
             </div>
         </div>
-        <div class="fs-28px am-line-height" style="margin-top: 42px;">
-            <p>
+        <div class="w-100" style="margin-top: 20px;">
+            <p class="fs-18px m-0">
+                {{ "importantInfo.concerns" | translate }}
+            </p>
+            <p class="fs-30px">
                 {{ "importantInfo.agree" | translate }}
             </p>
         </div>
@@ -52,9 +51,10 @@
 </section>
 <app-am-footer
     (back)="onBack()"
+    [borderTop]="true"
     (continue)="onContinue()"
     [showBack]="true"
-    [showContinue] ="true"
-    [textContinue] = "'SÍ, ESTOY DE ACUERDO'"
-    [themeDark]="true"
-    ></app-am-footer>
+    [showContinue]="true"
+    textContinue="iAgree"
+    textOnBack="goBack"
+></app-am-footer>

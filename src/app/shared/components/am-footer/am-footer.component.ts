@@ -7,6 +7,7 @@ import { FLOW_FOOTER } from '@enums/index'
   styleUrls: ['./am-footer.component.scss']
 })
 export class AmFooterComponent implements OnInit {
+  @Input() borderTop = false;
   @Input() flow = "";
   @Input() isDisbaleContinue = false;
   @Input() showAddToCar = false;
