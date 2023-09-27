@@ -1,4 +1,4 @@
-import {CHECKIN_STATUS, FARES_FAMILY, FLIGHT_STATUS, GROUP_CODE, MARKET_FLIGHT, REGION_KEY} from "@app/enums";
+import {BagsWeight, CHECKIN_STATUS, FARES_FAMILY, FLIGHT_STATUS, GROUP_CODE, MARKET_FLIGHT, REGION_KEY} from "@app/enums";
 
 export interface Meta {
     class: string;
@@ -88,6 +88,11 @@ export interface AncillaryInt {
   selected?: boolean
   currency?: CurrencyValueInt;
   weight?: string;
+}
+
+export interface BagPassangerInt extends AncillaryInt {
+  bagWeight: BagsWeight;
+  paid: boolean;
 }
 
 /**

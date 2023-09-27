@@ -3,6 +3,7 @@ import {
   AncillaryInt,
   BagBenefit,
   BagBenefitItem,
+  BagPassangerInt,
   Benefit,
   BookedSegmentChoiceCollection,
   BookedTravelerInt,
@@ -14,7 +15,7 @@ import {
   SegmentChoicesInt,
   TierBenefit
 } from "@interfaces/*";
-import { GROUP_CODE, PAX_TYPE, SeatPassangerEstatus } from "@app/enums";
+import { BagsWeight, BagsWeightCode, BagsWeightForWeight, GROUP_CODE, PAX_TYPE, SeatPassangerEstatus, WeightUnit } from "@app/enums";
 
 export class Passenger {
   public allTicketNumbers: string[] = [];
@@ -84,15 +85,11 @@ export class Passenger {
   public bagsMaxAllowableWeight: number;
   public bagsOverweightUnitCharge: number;
   public numPaidBags: number;
-  public numPaidAndUsedBags: number;
-  public numPaidUsedBags: number;
   public numRedeemedBags: number;
   public numRedeemedUsedBags: number;
   public numRedeemedAndUsedBags: number;
   public numPaidCarryOnBags: number;
   public numPaidBags20K: number;
-  public numPaidAndUsedBags20K: number;
-  public numPaidUsedBags20K: number;
   public numCheckedInBags: number;
   public numCheckedInBags20: number;
   public numCarryOnBags: number;
@@ -106,7 +103,7 @@ export class Passenger {
   public reedemBags = 0;
   public paidBagsAndUsed = 0;
   public reedemBagsAndUSed = 0;
-  public bagStack: Array<AncillaryInt> = [];
+  public bagStack: Array<BagPassangerInt> = [];
   public codeBags20 = []
   ///
   public bagsBenefit: Array<BagBenefitItem> = [];
@@ -183,19 +180,32 @@ export class Passenger {
   }
 
 
-  public getBagsInclude(freeBaggagePerLegsArray: Array<FreeBaggageAllowancePerLegsArray>, freeBaggage: FreeBaggageAllowance): { bagChecked: number, carryOn: number } {
-    let bagChecked = 0;
-    let carryOn = 0;
-    if (freeBaggagePerLegsArray && freeBaggagePerLegsArray.length > 0) {
-      if (freeBaggagePerLegsArray[0].freeBaggageAllowance) {
-        const freeBaggageAllowance = freeBaggagePerLegsArray[0].freeBaggageAllowance;
-        bagChecked = freeBaggageAllowance.checked;
-        carryOn = freeBaggageAllowance.carryOn;
+  public getBagsInclude(freeBaggagePerLegsArray: Array<FreeBaggageAllowancePerLegsArray>, freeBaggage: FreeBaggageAllowance): { bagChecked: any, carryOn: any } {
+    let bagChecked = {
+      count: 0,
+      bagWeight: 0,
+      legCode: ''
+    };
+    let carryOn = {
+      count: 0,
+      //bagWeight: 0, pendiente
+      legCode: ''
+    };
+    if (freeBaggagePerLegsArray.length > 0) {
+      for (let freeBaggage of freeBaggagePerLegsArray) {
+        const freeBaggageAllowance = freeBaggage.freeBaggageAllowance;
+        bagChecked.count = freeBaggageAllowance.checked;
+        bagChecked.legCode = freeBaggage.legCode;
+        carryOn.count = freeBaggageAllowance.carryOn;
+        carryOn.legCode = freeBaggage.legCode;
+        //weight
+        const bagCheckedWeight = freeBaggageAllowance.checkedWeightCollection.find(x => x.checkedWeightUnit == WeightUnit.KG).checkedFreeWeight;
+        bagChecked.bagWeight = BagsWeightForWeight["20KG"].includes(`${bagCheckedWeight}`) ? BagsWeight._20KG : (BagsWeightForWeight["25KG"].includes(`${bagCheckedWeight}`) ? BagsWeight._25KG : BagsWeight._32KG)
       }
-    }
-    else {
-      bagChecked = freeBaggage.checked;
-      carryOn = freeBaggage.carryOn;
+    } else {
+      //preguntar al jesus, de que peso se consideran en caso que no venga el arreglo de maletas incluidas.
+      bagChecked.count = freeBaggage.checked;
+      carryOn.count = freeBaggage.carryOn;
     }
     return {
       bagChecked,
@@ -204,11 +214,11 @@ export class Passenger {
   }
 
   public getStackBags(freeCheckedBagAllowance, ancillaries) {
-    for (let i = 0; i < freeCheckedBagAllowance; i++) {
+    for (let i = 0; i < freeCheckedBagAllowance?.count; i++) {
       this.bagStack.push({
         commercialName: '',
         emdConsummedAtIssuance: '',
-        legCode: '',
+        legCode: freeCheckedBagAllowance.legCode,
         quantity: 1,
         redeemed: false,
         used: i < this.checkedBags,
@@ -216,15 +226,20 @@ export class Passenger {
         groupCode: GROUP_CODE.BAGS,
         selected: false,
         type: '',
-        rficSubcode: ''
+        rficSubcode: '',
+        bagWeight: freeCheckedBagAllowance.bagWeight,
+        paid: false
       })
     }
 
     for (const acillary of ancillaries._collection) {
+      const bagWeight = BagsWeightCode["20KG"].includes(acillary.rficSubcode) ? BagsWeight._20KG : (BagsWeightCode["25KG"].includes(acillary.rficSubcode) ? BagsWeight._25KG : BagsWeight._32KG)
       this.bagStack.push(
         {
           ...acillary,
           selected: false,
+          bagWeight,
+          paid: true
         }
       )
     }
@@ -285,10 +300,10 @@ export class Passenger {
       if (seat_) {
         seat.code = seat_.code.charAt(0) == "0" ? seat_.code.substring(1, seat_.code.length) : seat_.code;
         seat.paidSeat = x.paidSeat;
-        if(seat.paidSeat){ //Asiento pagado
+        if (seat.paidSeat) { //Asiento pagado
           seat.currency = x.seatCost.currencyCode;
           seat.status = SeatPassangerEstatus.PAID;
-        }else{
+        } else {
           seat.status = SeatPassangerEstatus.ASSIGNED;
         }
 
@@ -328,19 +343,19 @@ export class Passenger {
     }
   }
 
-  public getStatusSeatPreview(){
-    const seatsPending = this.seats.find(x=> x.status == SeatPassangerEstatus.PENDING_PAYMENT);
-    const seatsPaid = this.seats.find(x=> x.status == SeatPassangerEstatus.PAID);
-    const seatsAssigned = this.seats.find(x=> x.status == SeatPassangerEstatus.ASSIGNED);
-    if(seatsPending){
+  public getStatusSeatPreview() {
+    const seatsPending = this.seats.find(x => x.status == SeatPassangerEstatus.PENDING_PAYMENT);
+    const seatsPaid = this.seats.find(x => x.status == SeatPassangerEstatus.PAID);
+    const seatsAssigned = this.seats.find(x => x.status == SeatPassangerEstatus.ASSIGNED);
+    if (seatsPending) {
       return SeatPassangerEstatus.PENDING_PAYMENT;
     }
-    if(seatsPaid){
+    if (seatsPaid) {
       return SeatPassangerEstatus.PAID;
     }
-    if(seatsAssigned){
+    if (seatsAssigned) {
       return SeatPassangerEstatus.ASSIGNED;
-    }else{
+    } else {
       return SeatPassangerEstatus.NO_ASSIGNED;
     }
   }
@@ -423,12 +438,11 @@ export class Passenger {
 
     this.loyalty = passengerInfo.loyalty?.length > 0 ? passengerInfo.loyalty[0] : passengerInfo.loyalty;
 
+
     this.bagsMaxAllowableWeight = 45;
     this.bagsOverweightUnitCharge = 99.0;
 
     this.numPaidBags = 0;
-    this.numPaidAndUsedBags = 0;
-    this.numPaidUsedBags = 0;
 
     this.numRedeemedBags = 0;
     this.numRedeemedUsedBags = 0;
@@ -438,8 +452,6 @@ export class Passenger {
 
     // 20Kg
     this.numPaidBags20K = 0;
-    this.numPaidAndUsedBags20K = 0;
-    this.numPaidUsedBags20K = 0;
 
     if (passengerInfo.ancillaries && passengerInfo.ancillaries._collection &&
       passengerInfo.ancillaries._collection.length) {
@@ -460,8 +472,8 @@ export class Passenger {
           catch (e) {
             console.error(e);
           }
-
           if (ancillary.groupCode && ancillary.groupCode === 'BG') {
+
             // set redeemed bag benefits
             if (ancillary.redeemed) {
               this.numRedeemedAndUsedBags++;
@@ -473,31 +485,12 @@ export class Passenger {
               continue;
             }
             // paid bags
-            if (ancillary.used) {
-              // maletas usadas
-              /**
-               * PENDIENTE
-               *
-              if (!dataStore.findCodebag20Kg(ancillary.rficSubcode)) {
-                this.numPaidAndUsedBags = this.numPaidAndUsedBags + 1;
-                this.numPaidUsedBags += 1;
-              }
-              else {
-                this.numPaidAndUsedBags20K = this.numPaidAndUsedBags20K + 1;
-                this.numPaidUsedBags20K = this.numPaidUsedBags20K + 1;
-              }*/
-            } else {
-              // maletas no usadas
-              /*
-               * PENDIENTE
-              if (!dataStore.findCodebag20Kg(ancillary.rficSubcode)) {
-                this.numPaidUsedBags = this.numPaidUsedBags + 1;
-                this.numPaidBags += 1;
-              }
-              else {
-                this.numPaidBags20K = this.numPaidBags20K + 1;
-                this.numPaidUsedBags20K = this.numPaidUsedBags20K + 1;
-              }*/
+            const bag20kg = BagsWeightCode["20KG"].includes(ancillary.rficSubcode);
+            if (bag20kg) {
+              this.numPaidBags20K++;
+            }
+            else {
+              this.numPaidBags++;
             }
           }
         }
@@ -517,6 +510,7 @@ export class Passenger {
       this.numBagsDroppedOff20KG = passengerInfo.checkedBags20KG;
     }
     this.numCheckedInBagsPremier = 0;
+
     // Paid Ancillaries
     this.paidAncillaries = this.ancillaries._collection.map(function (bag) {
       bag.weight = ''//dataStore.findCodebag20Kg(bag.rficSubcode) ? 20 : 25;//pendiente

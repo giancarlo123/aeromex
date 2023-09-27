@@ -140,6 +140,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
         }
       },
       error: (error: ErrorInt) => {
+        console.log('Error: ',error)
         this.loading = false;
         if (this.pnrLookupFailureCount >= 2) {
             //this.message.printErrorCard({ typesError: TypesErrors.PNR_LOOKUP_FAILURE }, response.dat);
