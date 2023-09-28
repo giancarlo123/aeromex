@@ -24,15 +24,15 @@ const routes: Routes = [
   },
   {
     path: 'flight-info',
-    loadChildren: () => import('./pages/flight-info/flight-info.module').then(m => m.FlightInfoModule)
+    loadComponent: () => import('./pages/flight-info/flight-info.component').then(m => m.FlightInfoComponent)
   },
   {
     path: 'flight-select',
-    loadChildren: () => import('./pages/flight-select/flight-select.module').then(m => m.FlightInfoModule)
+    loadComponent: () => import('./pages/flight-select/flight-select.component').then(m => m.FlightSelectComponent)
   },
   {
     path: 'choose-passagers',
-    loadChildren: () => import('./pages/choose-passagers/choose-passagers.module').then(m => m.ChoosePassagersModule)
+    loadChildren: () => import('./pages/choose-passagers/choose-passagers.component').then(m => m.ChoosePassagersComponent)
   },
   {
     path: 'frequent-flyer',

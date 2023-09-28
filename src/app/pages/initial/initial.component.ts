@@ -1,22 +1,28 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {ActivatedRoute, Params, Router} from '@angular/router';
+import {Params, Router} from '@angular/router';
 import {ImagesCmsService} from '@services/images-cms.service';
 import {TranslateService} from "@ngx-translate/core";
 import {environment} from "@env/environment";
 import {ChangeLangService} from "@services/change-lang.service";
 import {Subscription} from "rxjs";
-import {LangCmsService} from "@services/lang-cms.service";
 import { AmKeyboardService } from '@shared/components/am-keyboard/am-keyboard.service';
 import { ErrorInt, KioskProfileInt } from '@interfaces/';
 import { KioskProfileModel } from '@models/kiosk-profile.model';
 import { ApiService } from '@services/api.service';
 import { GlobalsService } from '@services/globals.service';
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
+import {SharedModule} from "@shared/shared.module";
+import {CommonModule} from "@angular/common";
 
 @Component({
+  standalone: true,
   selector: 'app-initial',
   templateUrl: './initial.component.html',
-  styleUrls: ['./initial.component.scss']
+  styleUrls: ['./initial.component.scss'],
+  imports: [
+    SharedModule,
+    CommonModule
+  ]
 })
 export class InitialComponent implements OnInit, OnDestroy {
   changeLangSub: Subscription;

@@ -44,13 +44,6 @@ import { AmBagsFooterCountBagsComponent } from './components/am-bags-table-compo
 import { AmBagStatusComponent } from './components/am-bags-table-components/am-bag-status/am-bag-status.component';
 import { AmImageComponent } from './components/am-image/am-image.component';
 import { BagsModalComponent } from './modals/bags-modal/bags-modal.component';
-import { SelectModalComponent } from '@modals/select-modal/select-modal.component';
-import { AmPaxTitleComponent } from '@components/am-pax-title/am-pax-title.component';
-import { IconFormCorrectComponent } from '@components/icon-form-correct/icon-form-correct.component';
-import { PhoneInputComponent } from '@components/phone-input/phone-input.component';
-import { AmBagsPaymentComponent } from '@components/am-bags-table-components/am-bags-payment/am-bags-payment.component';
-import { AmBagsFooterCountBagsComponent } from '@components/am-bags-table-components/am-bags-footer-count-bags/am-bags-footer-count-bags.component';
-import { AmBagStatusComponent } from '@components/am-bags-table-components/am-bag-status/am-bag-status.component';
 
 
 

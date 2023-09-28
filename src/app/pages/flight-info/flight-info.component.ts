@@ -9,11 +9,18 @@ import { environment } from '@env/environment';
 import { AirportsInt, BookedSegmentInt, ErrorInt, PNRLookupInt } from '../../interfaces'
 import { Reservation } from '@app/models/reservation.model';
 import { Segment } from '@app/models/cart/segment.model';
+import {SharedModule} from "@shared/shared.module";
+import {CommonModule} from "@angular/common";
 
 @Component({
+  standalone: true,
   selector: 'app-flight-info',
   templateUrl: './flight-info.component.html',
-  styleUrls: ['./flight-info.component.scss']
+  styleUrls: ['./flight-info.component.scss'],
+  imports: [
+    CommonModule,
+    SharedModule,
+  ]
 })
 export class FlightInfoComponent implements OnInit {
   showFooter = false;
