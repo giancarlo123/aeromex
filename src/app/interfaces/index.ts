@@ -12,3 +12,4 @@ export * from './seatmap.interface';
 export * from './use-boarding-pass.interface';
 export * from './search-by-passport.interface';
 export * from './passenger.interface';
+export * from './bag.interface';
