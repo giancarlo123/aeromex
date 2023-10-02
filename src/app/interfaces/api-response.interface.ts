@@ -81,18 +81,12 @@ export interface AncillaryInt {
   legCode: string;
   quantity: number;
   redeemed: boolean;
-  redeemedCP: boolean
-  rficSubcode: string
+  rficSubcode: string;
   type: string;
   used: boolean;
-  selected?: boolean
+  selected?: boolean;
   currency?: CurrencyValueInt;
   weight?: string;
-}
-
-export interface BagPassangerInt extends AncillaryInt {
-  bagWeight: BagsWeight;
-  paid: boolean;
 }
 
 /**

@@ -19,3 +19,11 @@ export enum BagsWeightForWeight {
   "25KG" = "25",
   "32KG" = "32"
 }
+
+export enum StatusBag{
+  include= 1,
+  redeemed,
+  redeemedApplied,
+  paid,
+  toPay
+}

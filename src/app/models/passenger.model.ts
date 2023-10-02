@@ -4,6 +4,7 @@ import {
   BagBenefit,
   BagBenefitItem,
   BagPassangerInt,
+  BagStackInt,
   Benefit,
   BookedSegmentChoiceCollection,
   BookedTravelerInt,
@@ -15,17 +16,13 @@ import {
   SegmentChoicesInt,
   TierBenefit
 } from "@interfaces/*";
-import { BagsWeight, BagsWeightCode, BagsWeightForWeight, GROUP_CODE, PAX_TYPE, SeatPassangerEstatus, WeightUnit } from "@app/enums";
+import { BagsWeight, BagsWeightCode, BagsWeightForWeight, GROUP_CODE, PAX_TYPE, SeatPassangerEstatus, StatusBag, WeightUnit } from "@app/enums";
 
 export class Passenger {
   public allTicketNumbers: string[] = [];
   public ancillaries: AncillariesInt;
   public paidAncillaries: AncillaryInt[];
-  public benefit: any[] = [];
   public bookingClasses: any;
-  public carryOnChecked: number;
-  public checkedBags: number = 0;
-  public checkedBags20KG: number = 0;
   public checkinStatus: boolean = false;
   public isCorporateFrequentFlyer: boolean;
   public frequentFlyerNumber: string;
@@ -98,13 +95,20 @@ export class Passenger {
   public numBagsDroppedOff20KG: number;
   public numCheckedInBagsPremier: number;
 
-
   public paidBags = 0;
-  public reedemBags = 0;
   public paidBagsAndUsed = 0;
   public reedemBagsAndUSed = 0;
-  public bagStack: Array<BagPassangerInt> = [];
   public codeBags20 = []
+
+  ///Bag variables utilizadas actualmente
+  public carryOnChecked: number;
+  public checkedBags: number = 0;
+  public checkedBags20KG: number = 0;
+  public reedemBags = 0;
+  public freeBaggageAllowancePerLegsArray;
+  public freeBaggageAllowance;
+  public benefit: any;
+  public bagStack: Array<BagPassangerInt> = [];
   ///
   public bagsBenefit: Array<BagBenefitItem> = [];
   public seatBenefit: SeatBenefit;
@@ -127,9 +131,6 @@ export class Passenger {
     this.allTicketNumbers = passenger.allTicketNumbers;
     this.ancillaries = passenger.ancillaries;
     this.bookingClasses = passenger.bookingClasses;
-    this.checkedBags = passenger.checkedBags;
-    this.checkedBags20KG = passenger.checkedBags20KG;
-    this.carryOnChecked = passenger.carryOnChecked ? 1 : 0;
     this.paxType = passenger.paxType;
     this.frequentFlyerNumber = passenger.frequentFlyerNumber ?? passenger.corporateFrequentFlyerNumber;
     this.corporateFrequentFlyerNumber = passenger.corporateFrequentFlyerNumber;
@@ -165,12 +166,16 @@ export class Passenger {
     this.travelDocument = passenger.travelDocument;
     this.visaInfo = passenger.visaInfo;
     this.ssrCodes = passenger.ssrRemarks?.ssrCodes || [];
-    const includeBags = this.getBagsInclude(passenger.freeBaggageAllowancePerLegsArray, passenger.freeBaggageAllowance);
-    this.freeCarryOnBagAllowance = includeBags.carryOn;
-    this.freeCheckedBagAllowance = includeBags.bagChecked;
-    this.getStackBags(includeBags.bagChecked, passenger.ancillaries)
-    //
-    this.getStackBagsBenifit(passenger.benefit);
+
+    /////
+    this.benefit = passenger.benefit;
+    this.freeBaggageAllowancePerLegsArray = passenger.freeBaggageAllowancePerLegsArray;
+    this.freeBaggageAllowance = passenger.freeBaggageAllowance;
+    this.checkedBags = passenger.checkedBags;
+    this.checkedBags20KG = passenger.checkedBags20KG;
+    this.carryOnChecked = passenger.carryOnChecked ? 1 : 0;
+
+    this.getStackBags();
     this.getSeatBenifit(passenger.benefit);
     this.getSeatPassanger(passenger.segmentChoices)
     this.getBookingClasse(passenger.bookingClasses);
@@ -179,89 +184,127 @@ export class Passenger {
 
   }
 
+  //#region  StackBags
 
-  public getBagsInclude(freeBaggagePerLegsArray: Array<FreeBaggageAllowancePerLegsArray>, freeBaggage: FreeBaggageAllowance): { bagChecked: any, carryOn: any } {
-    let bagChecked = {
-      count: 0,
-      bagWeight: 0,
-      legCode: ''
-    };
-    let carryOn = {
-      count: 0,
-      //bagWeight: 0, pendiente
-      legCode: ''
-    };
-    if (freeBaggagePerLegsArray.length > 0) {
-      for (let freeBaggage of freeBaggagePerLegsArray) {
-        const freeBaggageAllowance = freeBaggage.freeBaggageAllowance;
-        bagChecked.count = freeBaggageAllowance.checked;
-        bagChecked.legCode = freeBaggage.legCode;
-        carryOn.count = freeBaggageAllowance.carryOn;
-        carryOn.legCode = freeBaggage.legCode;
-        //weight
-        const bagCheckedWeight = freeBaggageAllowance.checkedWeightCollection.find(x => x.checkedWeightUnit == WeightUnit.KG).checkedFreeWeight;
-        bagChecked.bagWeight = BagsWeightForWeight["20KG"].includes(`${bagCheckedWeight}`) ? BagsWeight._20KG : (BagsWeightForWeight["25KG"].includes(`${bagCheckedWeight}`) ? BagsWeight._25KG : BagsWeight._32KG)
-      }
-    } else {
-      //preguntar al jesus, de que peso se consideran en caso que no venga el arreglo de maletas incluidas.
-      bagChecked.count = freeBaggage.checked;
-      carryOn.count = freeBaggage.carryOn;
-    }
-    return {
-      bagChecked,
-      carryOn
-    }
-  }
-
-  public getStackBags(freeCheckedBagAllowance, ancillaries) {
-    for (let i = 0; i < freeCheckedBagAllowance?.count; i++) {
+  private getStackBags() {
+    //region maletas incluidas
+    const includeBags = this.getBagsInclude(this.freeBaggageAllowancePerLegsArray, this.freeBaggageAllowance);
+    const {bagsChecked,bagsCarryOn} = includeBags;
+    bagsChecked.map((bag,i) => {
       this.bagStack.push({
         commercialName: '',
         emdConsummedAtIssuance: '',
-        legCode: freeCheckedBagAllowance.legCode,
+        legCode: bag.legCode,
         quantity: 1,
         redeemed: false,
         used: i < this.checkedBags,
-        redeemedCP: false,
         groupCode: GROUP_CODE.BAGS,
         selected: false,
         type: '',
         rficSubcode: '',
-        bagWeight: freeCheckedBagAllowance.bagWeight,
-        paid: false
+        bagWeight: bag.bagWeight,
+        paid: false,
+        statusBag: StatusBag.include
       })
-    }
+    });
+    //region maletas incluidas
 
-    for (const acillary of ancillaries._collection) {
+    //region maletas en redencion sin aplicar
+    const benefitBags = this.getStackBagsBenifit(this.benefit);
+    benefitBags.map((bag,i) => {
+      this.bagStack.push({
+        commercialName: '',
+        emdConsummedAtIssuance: '',
+        legCode: bag.legCode,
+        quantity: 1,
+        redeemed: true,
+        used: (i+1) < benefitBags.length,
+        groupCode: GROUP_CODE.BAGS,
+        selected: false,
+        type: '',
+        rficSubcode: '',
+        bagWeight: bag.bagWeight,
+        paid: false,
+        redeemedApplied: false,
+        statusBag: StatusBag.redeemed
+      })
+    });
+    //region maletas en redencion sin aplicar
+
+    //region maletas pagadas
+    for (const acillary of this.ancillaries._collection) {
       const bagWeight = BagsWeightCode["20KG"].includes(acillary.rficSubcode) ? BagsWeight._20KG : (BagsWeightCode["25KG"].includes(acillary.rficSubcode) ? BagsWeight._25KG : BagsWeight._32KG)
       this.bagStack.push(
         {
           ...acillary,
           selected: false,
           bagWeight,
-          paid: true
+          paid: acillary.redeemed ? false : true,
+          redeemedApplied: acillary.redeemed,
+          statusBag: acillary.redeemed ? StatusBag.redeemedApplied : StatusBag.paid,
         }
       )
     }
-
-
+    //region maletas pagadas
   }
 
-  public getStackBagsBenifit(benefit: Benefit) {
+  private getBagsInclude(freeBaggagePerLegsArray: Array<FreeBaggageAllowancePerLegsArray>, freeBaggage: FreeBaggageAllowance): { bagsChecked: BagStackInt[], bagsCarryOn: BagStackInt[] } {
+    let bagsChecked: BagStackInt[] = []
+    let bagsCarryOn: BagStackInt[] = []
+    if (freeBaggagePerLegsArray?.length > 0) {
+      for (let freeBaggage of freeBaggagePerLegsArray) {
+        const freeBaggageAllowance = freeBaggage.freeBaggageAllowance;
+        const bagCheckedWeight = freeBaggageAllowance.checkedWeightCollection.find(x => x.checkedWeightUnit == WeightUnit.KG).checkedFreeWeight;
+        for(let i= 0; i < freeBaggageAllowance.checked; i++){
+          const bagWeight = BagsWeightForWeight["20KG"].includes(`${bagCheckedWeight}`) ? BagsWeight._20KG : (BagsWeightForWeight["25KG"].includes(`${bagCheckedWeight}`) ? BagsWeight._25KG : BagsWeight._32KG)
+          const bag: BagStackInt = {
+            legCode: freeBaggage.legCode,
+            bagWeight
+          }
+          bagsChecked.push(bag);
+        }
+        /*condicionar para carrion cuando si y cuando no agregarlas a la pila de incluidas
+        for(let i= 0; i < freeBaggageAllowance.carryOn; i++){
+          const bagCarryon: BagStackInt = {
+            legCode: freeBaggage.legCode
+          }
+          bagsChecked.push(bagCarryon);
+        }*/
+      }
+    }
+    this.freeCarryOnBagAllowance = bagsChecked?.length;
+    this.freeCheckedBagAllowance = bagsCarryOn?.length;
+    return {
+      bagsChecked,
+      bagsCarryOn
+    }
+  }
+
+  private getStackBagsBenifit(benefit: Benefit): BagStackInt[] {
+    let bagsCheckedBenefit: BagStackInt[] = []
     const benefitData: TierBenefit = benefit?._collection ? benefit._collection[0] : undefined//passengerInfo.benefit._collection[0];
     if (benefitData) {
       this.bagsBenefit = [];
-      if (benefitData.bagBenefit && benefitData.bagBenefit.freeBagAllowance.checked > 0) {
+      const bagsCount = benefitData.bagBenefit.freeBagAllowance.checked;
+      if (benefitData.bagBenefit && bagsCount > 0) {
         this.bagsBenefit.push({
           title: benefitData.bagBenefit.description,
-          desc: 'freeBagBenefit_' + benefitData.bagBenefit.freeBagAllowance.checked,
+          desc: 'freeBagBenefit_' + bagsCount,
           code: benefitData.bagBenefit.reason,
-          count: benefitData.bagBenefit.freeBagAllowance.checked,
+          count: bagsCount,
         });
+        const {legCode} = benefitData.bagBenefit;
+        const appliedBags = this.ancillaries._collection.filter(x=> x.legCode == legCode && x.redeemed)?.length || 0;
+        for(let i= 0; i < (bagsCount-appliedBags); i++){
+            const bag: BagStackInt = {
+              legCode: legCode,
+              bagWeight: BagsWeight._25KG
+            }
+            bagsCheckedBenefit.push(bag);
+        }
       }
 
       if (benefitData.bagBenefitCobrand && benefitData.bagBenefitCobrand.freeBagAllowanceByCardList) {
-
         for (var i = 0; i < benefitData.bagBenefitCobrand.freeBagAllowanceByCardList.length; i++) {
           var benefitCobrand = benefitData.bagBenefitCobrand.freeBagAllowanceByCardList[i];
           if (!benefitCobrand.checked) continue;
@@ -276,7 +319,11 @@ export class Passenger {
     } else {
       this.bagsBenefit = null;
     }
+    this.reedemBags = benefitData?.bagBenefit?.freeBagAllowance?.checked || 0;
+    return bagsCheckedBenefit
   }
+
+  //#endregion StackBags
 
   public getSeatBenifit(benefit: Benefit) {
     const benefitData: TierBenefit = benefit ? benefit._collection[0] : undefined//passengerInfo.benefit._collection[0];
