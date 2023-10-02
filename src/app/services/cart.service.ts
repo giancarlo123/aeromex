@@ -45,7 +45,7 @@ export class CartService {
 }
 
  removeItem(id: string, typeId: string) {
-    for (let index = 0; index < this.cart.length; index++) {
+    for ( const [index,_] of this.cart.entries()) {
         let item = this.cart[index];
         if (item.id == id && item.typeId == typeId) {
             this.cart.splice(index, 1);
