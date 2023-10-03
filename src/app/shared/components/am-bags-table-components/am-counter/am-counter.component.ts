@@ -1,4 +1,4 @@
-import {Component, EventEmitter, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 
 @Component({
   selector: 'am-counter',
@@ -8,23 +8,29 @@ import {Component, EventEmitter, OnInit, Output} from '@angular/core';
 export class AmCounterComponent implements OnInit {
   @Output() plus: EventEmitter<any> = new EventEmitter<any>();
   @Output() minus: EventEmitter<any> = new EventEmitter<any>();
-  count = 0;
+  @Input() count = 0;
+  @Input() maxBags = 7;
   constructor() { }
 
   ngOnInit(): void {
   }
 
   onPlus() {
-    this.count++;
-    this.plus.emit();
+    if((this.count + 1)  <= this.maxBags){
+      this.count++;
+      this.plus.emit(this.count);
+    }
   }
 
   onMinus() {
     if (this.count >0) {
       this.count--;
-      this.minus.emit();
+      this.minus.emit(this.count);
     }
+  }
 
+  get disabledAdd(){
+    return this.count == this.maxBags;
   }
 
 }
