@@ -1,6 +1,32 @@
-.bag-table{
+@import 'variables';
+
+.container, .bag-table {
   width: 100%;
   color: white;
+
+  .bag-btn-policy-baggage {
+    align-items: center;
+    background: transparent;
+    border-radius: 100px;
+    border: 1px solid $white-sfade;
+    color: $white;
+    display: flex;
+    height: 63px;
+    justify-content: center;
+    width: 299px;
+  }
+
+  .bag-banner {
+    align-items: center;
+    color: $am-blue;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    height: 99px;
+    border-radius: 5px;
+    background: $white;
+    padding: 15px 20px 15px 20px;
+  }
 
   .table-content{
     width: 100%;
@@ -102,6 +128,10 @@
       }
     }
   }
+}
+
+::ng-deep .Premier-modal .modal-dialog {
+  max-width: 926px;
 }
 
 

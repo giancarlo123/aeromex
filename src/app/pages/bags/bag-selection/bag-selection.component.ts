@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { GlobalsService } from '@app/services/globals.service';
 
 @Component({
   selector: 'app-bag-selection',
@@ -16,7 +17,8 @@ export class BagSelectionComponent implements OnInit {
 
   constructor(
     private _router: Router,
-    private formBuilder: FormBuilder,
+    private _formBuilder: FormBuilder,
+    private _globalServ: GlobalsService,
   ) { }
 
   ngOnInit(): void {
@@ -24,7 +26,7 @@ export class BagSelectionComponent implements OnInit {
   }
 
   formInit(){
-    this.frm = this.formBuilder.group({
+    this.frm = this._formBuilder.group({
       name: ['', Validators.required],
     });
   }

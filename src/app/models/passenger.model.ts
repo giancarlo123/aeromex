@@ -204,7 +204,7 @@ export class Passenger {
         rficSubcode: '',
         bagWeight: bag.bagWeight,
         paid: false,
-        statusBag: StatusBag.include
+        statusBag: StatusBag.INCLUDE
       })
     });
     //region maletas incluidas
@@ -226,7 +226,7 @@ export class Passenger {
         bagWeight: bag.bagWeight,
         paid: false,
         redeemedApplied: false,
-        statusBag: StatusBag.redeemed
+        statusBag: StatusBag.REDEEMED
       })
     });
     //region maletas en redencion sin aplicar
@@ -241,7 +241,7 @@ export class Passenger {
           bagWeight,
           paid: acillary.redeemed ? false : true,
           redeemedApplied: acillary.redeemed,
-          statusBag: acillary.redeemed ? StatusBag.redeemedApplied : StatusBag.paid,
+          statusBag: acillary.redeemed ? StatusBag.REDEEMED_APPLIED : StatusBag.PAID,
         }
       )
     }

@@ -4,8 +4,27 @@
   [showStartOver]="true"
 ></app-navbar>
 <div>
-  <div class="container p-4 mt-4">
-    <div class="row">
+  <div class="container p-4">
+    <div class="bag-header mb-3">
+      <span class="fs-52px">
+        Equipaje incluido en tu tarifa de 32 kg
+      </span>
+      <div class="d-flex justify-content-between align-items-center my-3">
+        <span class="fs-22px">
+          Maletas cuyas dimensiones no rebasen los 55 cm x 40 cm x 25 cm
+        </span>
+        <button class="bag-btn-policy-baggage">
+          VER POLÍTICA DE EQUIPAJE
+        </button>
+      </div>
+      <div class="bag-banner" *ngIf="showBannerPremier">
+        <img src="../../../../assets/images/basgIconBannerPremier.svg" alt="" />
+        <span class="fs-22px">
+          Aquí podrás documentar tus <b>2 piezas de equipaje de 32 kg</b> para cada pasajero sin costo. Si lo deseas al continuar podrás añadir más equipaje de 25 kg.
+        </span>
+      </div>
+    </div>
+    <div class="row w-100">
       <div class="col-md-12">
         <div class="bag-table">
           <div class="table-content">

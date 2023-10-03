@@ -35,7 +35,7 @@ const routes: Routes = [
   }
   ,
   {
-    path: 'premier',
+    path: 'bagsPremier',
     component: PremierComponent
   }
 ];
