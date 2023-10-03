@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { BagsWeight } from '@app/enums';
 import { PnrLookUpMapper } from '@app/mappers';
 import { Segment } from '@app/models/cart/segment.model';
 import { Passenger } from '@app/models/passenger.model';
@@ -225,11 +226,11 @@ export class GlobalsService {
   }
 
   hasPremierBags() {
-    const passengers = this.getPassengers();
+    const passengers: Passenger[] = this.getPassengers();
     const reservation = this.getReservation();
     let existsPremierBags = undefined;
     if (reservation.flightSummary.fareFamily === 'PREMIER') {
-      existsPremierBags = passengers.find(x => x.numBagsDroppedOff < x.freeCheckedBagAllowance);
+      existsPremierBags = passengers.find(x => x.bagStack.find(y => y.bagWeight == BagsWeight._32KG && !y.used));
     }
     return existsPremierBags ? true : false;
   }

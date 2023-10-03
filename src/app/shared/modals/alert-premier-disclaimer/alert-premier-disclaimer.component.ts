@@ -7,19 +7,27 @@ import {NgbActiveModal} from "@ng-bootstrap/ng-bootstrap";
   styleUrls: ['./alert-premier-disclaimer.component.scss']
 })
 export class AlertPremierDisclaimerComponent implements OnInit {
+  
   @Input() hasPrePaidBags = false;
+  
+  modal32kg = true;
+  prePaidBags = this.hasPrePaidBags;
   title: string;
   subtitle: string;
+  
   constructor(
     public modal: NgbActiveModal,
   ) { }
 
   ngOnInit(
   ): void {
-    const option = this.hasPrePaidBags?'prePaid':'withoutPrepaid';
-    this.title = `modalPremierDisclaimer.title`;
-    this.subtitle = `modalPremierDisclaimer.${ option }.subTitle`;
+    const optionTitle = this.modal32kg ? 'withoutluggagee' : 'addluggagee';
+    const optionSubtitle = this.prePaidBags ? 'prePaid' : 'withoutPrepaid';
+
+    this.title = `modalPremierDisclaimer.${ optionTitle }.title`;
+    this.subtitle = `modalPremierDisclaimer.${ optionSubtitle }.subTitle`;
   }
+  
   onClose() {
     this.modal.close();
   }

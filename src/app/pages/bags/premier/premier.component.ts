@@ -10,7 +10,8 @@ import {ConfirmPremierDislaimerComponent} from "@modals/confirm-premier-dislaime
 })
 export class PremierComponent implements OnInit {
 
-  showFooter: boolean= true;
+  showBannerPremier: boolean = false;
+  showFooter: boolean = true;
   constructor(private modalService: NgbModal,) { }
 
   ngOnInit(): void {
@@ -26,16 +27,17 @@ export class PremierComponent implements OnInit {
   }
 
   openModalPremierDisclaimer(): void {
-
     const modalRef = this.modalService.open( AlertPremierDisclaimerComponent,
         {
           centered: true,
           size: 'lg',
           backdrop : 'static',
-          keyboard : false
-        });
-    modalRef.componentInstance.hasPrePaidBags = false;
+          keyboard : false,
+          windowClass: 'Premier-modal'
+        }
+    );
 
+    modalRef.componentInstance.hasPrePaidBags = false;
   }
 
   openModalPremierConfirm() {
