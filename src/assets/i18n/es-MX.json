@@ -268,10 +268,19 @@
       "bags20Kg": "20 KG",
       "bags25Kg": "25 KG",
       "bags32Kg": "32 KG"
+    },
+    "bag-redeem":{
+      "redeem": "Redimir",
+      "redeemed": "Redimido"
     }
   },
   "modalPremierDisclaimer": {
-    "title": "A continuación podrás agregar tu equipaje incluido de 32 kg",
+    "addluggagee": {
+      "title": "¿Deseas agregar más equipaje de 25 kg?"
+    },
+    "withoutluggagee": {
+      "title": "A continuación podrás agregar tu equipaje incluido de 32 kg"
+    },
     "button": "ENTENDIDO",
     "prePaid": {
       "subTitle": "Podrás agregar tu equipaje prepagado en el siguiente paso."

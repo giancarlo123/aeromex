@@ -41,6 +41,7 @@ export class BagSelectionComponent implements OnInit {
     this.language = this._traslateService.currentLang;
     console.log('[pnrLookUp]', pnrLookUp)
     console.log('[reservation]', this.reservation)
+    console.log('[passengerSelected]', this.passengerSelected)
   }
 
 
@@ -49,13 +50,13 @@ export class BagSelectionComponent implements OnInit {
     return existsBags ? true: false;
   }
 
-  get hasBags25Kg(){
-    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._25KG));
+  get hasBags32Kg(){
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._32KG));
     return existsBags ? true: false;
   }
 
-  get hasBagsRedeemed(){
-    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.statusBag == StatusBag.redeemed || bag.statusBag == StatusBag.redeemedApplied));
+  get hasRedeeme(){
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.statusBag == StatusBag.REDEEMED || bag.statusBag == StatusBag.REDEEMED_APPLIED));
     return existsBags ? true: false;
   }
 

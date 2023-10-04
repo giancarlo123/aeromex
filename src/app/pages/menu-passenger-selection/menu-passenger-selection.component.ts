@@ -123,7 +123,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
       passenger.checkinSelected = true;
       passengersCheckingIn.push(passenger);
     }
-    const url = this._globalService.hasPremierBags() ? "/review-bags/bagsSelectionPremier" : "/review-bags/bagSelection";
+    const url = this._globalService.hasPremierBags() ? "/review-bags/bagsPremier" : "/review-bags/bagSelection";
     this._router.navigate([url]);
   }
   //#endregion Functions internals
