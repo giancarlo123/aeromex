@@ -6,7 +6,7 @@
   </button>
   <div class="fs-22px">{{ count }}</div>
   <button
-    [disabled]="disabledAdd"
+    [disabled]="!enablePlus"
     (click)="onPlus()"
     class="btn btn-light">
     <span>+</span>

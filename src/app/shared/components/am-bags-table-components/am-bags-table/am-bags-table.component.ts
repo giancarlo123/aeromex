@@ -1,5 +1,5 @@
 import {Component, Input, OnInit} from '@angular/core';
-import {BagsWeight, FARES_FAMILY} from "@app/enums";
+import {BagsWeight, FARES_FAMILY, StatusBag} from "@app/enums";
 import { BagPassangerInt } from '@app/interfaces';
 import { Passenger } from '@app/models';
 
@@ -15,28 +15,25 @@ export class AmBagsTableComponent implements OnInit {
    @Input() hasBags25Kg: boolean = false;
    @Input() hasBags32Kg: boolean = false;
    @Input() hasBagPayment: boolean = false;
-   @Input() hasRedeemed: boolean = false;
+   @Input() hasRedeeme: boolean = false;
    @Input() fareFamily: string;
    @Input() passengers: Passenger[];
-
-   bags20Kg: BagPassangerInt;
-   bags25Kg: BagPassangerInt;
-   bags32Kg: BagPassangerInt;
-   bagPayment: BagPassangerInt;
-   bedeemed: BagPassangerInt;
   // #endregion Vars input
 
   BagsWeight = BagsWeight; //Enumeracion para usar en el html
+  StatusBag = StatusBag; //Enumeracion para usar en el html
+  statusGlobalBags: StatusBag;
 
   constructor() {
   }
 
   ngOnInit(): void {
-
+    this.initPage();
   }
 
   // #region Functions internals
-  initComponents(){
+  initPage(){
+    this.getStatusGlobalBags();
     switch (this.fareFamily) {
       case FARES_FAMILY.BASIC:
       case FARES_FAMILY.CLASSIC:
@@ -48,21 +45,51 @@ export class AmBagsTableComponent implements OnInit {
     }
   }
 
-  initBags(){
+  getStatusGlobalBags(){
+    //get status bags
+    const statusPassangers = this.passengers.map(x => { return x.getStatusBagColumn });
+    const bagsReeemedAplied = statusPassangers.find(x => x == StatusBag.REDEEMED_APPLIED);
+    const bagsInclude = statusPassangers.find(x => x == StatusBag.INCLUDE);
+    const bagsPaid = statusPassangers.find(x => x == StatusBag.PAID);
+    const bagsToPay = statusPassangers.find(x => x == StatusBag.TO_PAY);
+    if(bagsToPay) {
+      this.statusGlobalBags = StatusBag.TO_PAY;
+    }else if (bagsPaid) {
+      this.statusGlobalBags = StatusBag.PAID;
+    }else if (bagsReeemedAplied) {
+      this.statusGlobalBags = StatusBag.REDEEMED_APPLIED;
+    }else if(bagsInclude)
+      this.statusGlobalBags = StatusBag.INCLUDE;
+    else
+      this.statusGlobalBags = StatusBag.NONE
+    //get total seats
+    /*this.totalSeatsPassengers = 0;
+    if(this.statusGlobalSeats == SeatPassangerEstatus.PENDING_PAYMENT){
+      this.passengers.map(x=> {
+        const seats = x.seats.filter(seat=> seat.status == SeatPassangerEstatus.PENDING_PAYMENT);
+        seats?.map(x=> {
+          this.totalSeatsPassengers += +x.cost;
+        })
+      });
+    }*/
   }
+
+  totalBagsForWeight(bagWeight: BagsWeight){
+    let total = 0;
+    this.passengers.map(passenger => {
+      total += passenger.bagStack.filter(bag=> bag.bagWeight == bagWeight && bag.selected)?.length || 0
+    });
+    return total;
+  }
+
   // #endregion Functions internals
 
   // #region Events
-  onChangeBags20Kg(){
-
+  onRedeemed(event){
+    console.log(event)
   }
-
-  onChangeBags25Kg(){
-
-  }
-
-  onChangeBags32Kg(){
-
+  handleCountBags($event){
+    this.getStatusGlobalBags();
   }
   // #endregion Events
 

@@ -8,6 +8,7 @@ export interface BagStackInt {
 }
 
 export interface BagPassangerInt extends AncillaryInt {
+  idBag: string;
   bagWeight: BagsWeight;
   paid: boolean;
   redeemedApplied?: boolean;
