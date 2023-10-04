@@ -1,4 +1,4 @@
-import {Component, EventEmitter, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 
 @Component({
   selector: 'am-counter',
@@ -6,9 +6,12 @@ import {Component, EventEmitter, OnInit, Output} from '@angular/core';
   styleUrls: ['./am-counter.component.scss']
 })
 export class AmCounterComponent implements OnInit {
+
   @Output() plus: EventEmitter<any> = new EventEmitter<any>();
   @Output() minus: EventEmitter<any> = new EventEmitter<any>();
-  count = 0;
+  @Output() handleCount: EventEmitter<any> = new EventEmitter<any>();
+  @Input() count = 0;
+  @Input() enablePlus: boolean = false;
   constructor() { }
 
   ngOnInit(): void {
@@ -16,15 +19,16 @@ export class AmCounterComponent implements OnInit {
 
   onPlus() {
     this.count++;
-    this.plus.emit();
+    this.plus.emit(this.count);
+    this.handleCount.emit(this.count);
   }
 
   onMinus() {
     if (this.count >0) {
       this.count--;
-      this.minus.emit();
+      this.minus.emit(this.count);
+      this.handleCount.emit(this.count);
     }
-
   }
 
 }

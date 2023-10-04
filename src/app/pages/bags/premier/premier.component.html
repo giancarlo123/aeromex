@@ -24,35 +24,16 @@
         </span>
       </div>
     </div>
-    <div class="row w-100">
-      <div class="col-md-12">
-        <div class="bag-table">
-          <div class="table-content">
-            <div class="table-header">
-              <div class="th">PASAJEROS</div>
-              <div class="th">maleta de 20kg</div>
-              <div class="th">maleta de 25kg</div>
-              <div class="th">precio</div>
-            </div>
-            <div class="table-body">
-              <div *ngFor="let item of [1, 2, 3]" class="tr">
-                <div class="td">
-                  <p class="mb-0">Angelica Romero</p>
-                  <p class="mb-1">Aeroméxico Rewards: 123456789011</p>
-                </div>
-                <div class="td">col - {{ item }}</div>
-                <div class="td">col - {{ item }}</div>
-                <div class="td">col - {{ item }}</div>
-              </div>
-            </div>
-          </div>
-          <div class="table-footer">
-            <div class="tf">Total de maletas</div>
-            <div *ngFor="let item of [1, 2, 3]" class="tf">
-              col - {{ item }}
-            </div>
-          </div>
-        </div>
+    <div class="row">
+      <div class="col-md-12 mt-4">
+        <am-bags-table
+          [hasBags20Kg]= "hasBags20Kg"
+          [hasBags25Kg]= "hasBags25Kg"
+          [hasRedeeme]= "hasRedeeme"
+          [hasBags32Kg]= "hasBags32Kg"
+          [passengers]= "passengerSelected"
+        >
+        </am-bags-table>
       </div>
     </div>
   </div>

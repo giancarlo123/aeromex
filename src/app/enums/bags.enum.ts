@@ -21,6 +21,7 @@ export enum BagsWeightForWeight {
 }
 
 export enum StatusBag{
+  NONE = "NONE",
   INCLUDE = "include",
   REDEEMED = "redeemed",
   REDEEMED_APPLIED = "redeemedApplied",

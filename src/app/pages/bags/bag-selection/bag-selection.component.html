@@ -4,19 +4,17 @@
   [showShortIcon]="true"
   [showStartOver]="true"
 ></app-navbar>
+
 <div class="am-content text-am-white">
   <div class="row">
     <div class="col-md-12">
       <p class="fs-52px">
-        {{
-          (isPremier ? "bagsSelection.titlePremier" : "bagsSelection.title")
-            | translate
-        }}
+        {{ "bagsSelection.title" | translate }}
       </p>
     </div>
   </div>
 
-  <div class="row justify-content-between">
+  <div class="row justify-content-between mb-4">
     <div class="col-md-8">
       <ul>
         <li class="fs-22px">{{ "bagsSelection.subtitle" | translate }}</li>
@@ -26,7 +24,6 @@
       <app-button
         height="63px"
         text="VER POLÍTICA DE EQUIPAJE"
-        text="touchScreen"
         theme="transparent"
         width="340px"
       ></app-button>
@@ -39,7 +36,6 @@
         class="mb-4"
         [fareFamily]="'AMPLUS'"
         [hasBags20Kg]="false"
-        *ngIf="!isPremier"
       ></am-bags-banner>
     </div>
   </div>
@@ -47,10 +43,11 @@
   <div class="row">
     <div class="col-md-12 mt-4">
       <am-bags-table
-        [hasBags20Kg]= "true"
-        [hasBags32Kg]="true"
-        [hasBagPayment]="true"
-        [passengers]="passengers"
+        [hasBags20Kg]= "hasBags20Kg"
+        [hasBags25Kg]= "true"
+        [hasRedeeme]= "hasRedeeme"
+        [hasBags32Kg]= "hasBags32Kg"
+        [passengers]= "passengerSelected"
       >
       </am-bags-table>
     </div>

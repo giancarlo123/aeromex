@@ -46,6 +46,7 @@ import { AmBagsFooterCountBagsComponent } from './components/am-bags-table-compo
 import { AmBagStatusComponent } from './components/am-bags-table-components/am-bag-status/am-bag-status.component';
 import { AmImageComponent } from './components/am-image/am-image.component';
 import { BagsModalComponent } from './modals/bags-modal/bags-modal.component';
+import { AmBagRedeemedComponent } from './components/am-bags-table-components/am-bag-redeemed/am-bag-redeemed.component';
 
 
 
@@ -92,6 +93,7 @@ import { BagsModalComponent } from './modals/bags-modal/bags-modal.component';
     AmBagsPaymentComponent,
     AmBagsFooterCountBagsComponent,
     AmBagStatusComponent,
+    AmBagRedeemedComponent,
     AmImageComponent,
     BagsModalComponent,
     AMPMPipe,

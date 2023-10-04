@@ -136,11 +136,15 @@ export class GlobalsService {
     if (this.passengersTrip.length > 0) {
       return this.passengersTrip;
     }
-
-    const sessionPassengerTrip = sessionStorage.getItem('passengers') || '';
-    const sessionTrip = sessionPassengerTrip ? JSON.parse(sessionPassengerTrip) : [];
-    this.passengersTrip = sessionTrip;
-    return sessionTrip;
+    let sessionPassengerTrip = sessionStorage.getItem('passengers') || '';
+    sessionPassengerTrip = sessionPassengerTrip ? JSON.parse(sessionPassengerTrip) : [];
+    this.passengersTrip = [];
+    for(let passenger of sessionPassengerTrip){
+      let passenger_ = new Passenger();
+      Object.assign(passenger_,passenger)
+      this.passengersTrip.push(passenger_);
+    }
+    return this.passengersTrip;
   }
 
   setPassengerSelected(passenger: Passenger) {
