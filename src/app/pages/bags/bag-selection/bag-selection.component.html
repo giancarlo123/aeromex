@@ -43,10 +43,12 @@
   <div class="row">
     <div class="col-md-12 mt-4">
       <am-bags-table
+        (updateBags)= "onUpdateBags($event)"
+        [extraBags]= "extraBags"
         [hasBags20Kg]= "hasBags20Kg"
         [hasBags25Kg]= "true"
-        [hasRedeeme]= "hasRedeeme"
         [hasBags32Kg]= "hasBags32Kg"
+        [hasRedeeme]= "hasRedeeme"
         [passengers]= "passengerSelected"
       >
       </am-bags-table>
@@ -54,4 +56,14 @@
   </div>
 
 </div>
-<app-am-footer [showContinue]="true" (back)="onBack()" [showBack]="true"> </app-am-footer>
+<app-am-footer
+(back)="onBack()"
+[currencyCode]="currencyCodeBags"
+[showBack]="true"
+[showContinue]="true"
+[showTotal]="bagsToPay"
+textContinue="CONTINUAR"
+[totalFooter]="totalAmountBags"
+textOnBack= "REGRESAR"
+>
+</app-am-footer>

@@ -47,10 +47,10 @@
                 <b>{{ 'Total' }}</b>
             </div>
             <div class="fs-42px fw-medium lh-45px">
-                <b>${{ totalFooter }}</b>
+                <b>{{ totalFooter | currency:'':'symbol':'0.0' }}</b>
             </div>
             <div class="AmFooter-alignBottom fs-24px fw-light-x lh-28px">
-                {{ 'USD' }}
+                {{ currencyCode }}
             </div>
         </span>
         <div class="fs-18px">

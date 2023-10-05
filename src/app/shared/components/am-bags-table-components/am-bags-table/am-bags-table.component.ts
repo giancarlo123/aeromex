@@ -1,6 +1,6 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {BagsWeight, FARES_FAMILY, StatusBag} from "@app/enums";
-import { BagPassangerInt } from '@app/interfaces';
+import { BagAncillarieInt, BagPassangerInt, ExtrasBagsAncillarieInt } from '@app/interfaces';
 import { Passenger } from '@app/models';
 
 @Component({
@@ -18,11 +18,16 @@ export class AmBagsTableComponent implements OnInit {
    @Input() hasRedeeme: boolean = false;
    @Input() fareFamily: string;
    @Input() passengers: Passenger[];
+   @Input() extraBags: BagAncillarieInt[]; //requerido
+
+   @Output() updateBags: EventEmitter<any> = new EventEmitter();
   // #endregion Vars input
 
   BagsWeight = BagsWeight; //Enumeracion para usar en el html
   StatusBag = StatusBag; //Enumeracion para usar en el html
   statusGlobalBags: StatusBag;
+  totalAmountBags: number = 0;
+  currencyCodeBags: string;
 
   constructor() {
   }
@@ -63,17 +68,19 @@ export class AmBagsTableComponent implements OnInit {
     else
       this.statusGlobalBags = StatusBag.NONE
     //get total seats
-    /*this.totalSeatsPassengers = 0;
-    if(this.statusGlobalSeats == SeatPassangerEstatus.PENDING_PAYMENT){
+    this.totalAmountBags = 0;
+    if(this.statusGlobalBags == StatusBag.TO_PAY){
       this.passengers.map(x=> {
-        const seats = x.seats.filter(seat=> seat.status == SeatPassangerEstatus.PENDING_PAYMENT);
-        seats?.map(x=> {
-          this.totalSeatsPassengers += +x.cost;
+        const bags = x.bagStack.filter(bag=> bag.statusBag == StatusBag.TO_PAY);
+        bags?.map(x=> {
+          this.totalAmountBags += x.currency?.total;
+          this.currencyCodeBags = x.currency.currencyCode
         })
       });
-    }*/
+    }
   }
 
+  //Función que permite tener el tota de maletas seleccionadas por tipo de peso
   totalBagsForWeight(bagWeight: BagsWeight){
     let total = 0;
     this.passengers.map(passenger => {
@@ -90,6 +97,10 @@ export class AmBagsTableComponent implements OnInit {
   }
   handleCountBags($event){
     this.getStatusGlobalBags();
+    this.updateBags.emit({
+      totalAmountBags : this.totalAmountBags,
+      currencyCodeBags: this.currencyCodeBags
+    });
   }
   // #endregion Events
 

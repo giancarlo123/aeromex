@@ -1,6 +1,7 @@
 import {
   AncillariesInt,
   AncillaryInt,
+  BagAncillarieInt,
   BagBenefit,
   BagBenefitItem,
   BagPassangerInt,
@@ -362,11 +363,12 @@ export class Passenger {
   }
 
   //Función que se usa al momento de aumentar una maleta en el contador de la columna de 25kg
-  public onPlus25kg(count: number){
+  public onPlus25kg(count: number,extrasBags: BagAncillarieInt[]){
     const bags = this.bagStack.filter(x=> x.bagWeight == BagsWeight._25KG && x.statusBag != StatusBag.REDEEMED && !x.used);
     bags.map((x,index)=> {if(index < count){x.selected = true}});
     if(count > bags.length){
-      this.addBagToPay(BagsWeight._25KG);
+      const extraBags = extrasBags.find(x=> x.order == (this.bagStack.length + 1))
+      this.addBagToPay(BagsWeight._25KG,extraBags);
     }
     //console.log('bagStack',this.bagStack)
   }
@@ -410,21 +412,22 @@ export class Passenger {
   }
 
   //Función privada que se permite agregar maletas de un peso determinado por pagar a la pila de maletas
-  private addBagToPay(bagWeight:BagsWeight){
+  private addBagToPay(bagWeight:BagsWeight, extraBags?: BagAncillarieInt){
     const bag: BagPassangerInt = {
       idBag: getUniqueId(4),
-      commercialName: '',
+      commercialName: extraBags?.commercialName || '',
       emdConsummedAtIssuance: '',
       legCode: '',
       quantity: 1,
       used: false,
       groupCode: GROUP_CODE.BAGS,
       selected: true,
-      type: '',
+      type: extraBags?.type || '',
       rficSubcode: '',
       bagWeight: bagWeight,
       paid: false,
-      statusBag: StatusBag.TO_PAY
+      statusBag: StatusBag.TO_PAY,
+      currency: extraBags?.currency || undefined
     }
     this.bagStack.push(bag);
   }
@@ -444,6 +447,24 @@ export class Passenger {
       return StatusBag.INCLUDE;
     else
       return StatusBag.NONE
+  }
+
+  public get getTotalAmountBagColumn(){
+    const bagsToPay = this.bagStack.find(x => x.statusBag == StatusBag.TO_PAY && !x.used && x.selected);
+    let total = 0;
+    if(bagsToPay) {
+      this.bagStack.filter(x => x.statusBag == StatusBag.TO_PAY && !x.used && x.selected).map(x=> total += x?.currency?.total)
+    }
+    return total;
+  }
+
+  public get getCurrencyCodeBagsToPay(){
+    let currencyCode = 'MXN';
+    const bagsToPay = this.bagStack.find(x => x.statusBag == StatusBag.TO_PAY && !x.used && x.selected);
+    if(bagsToPay) {
+      currencyCode = bagsToPay.currency?.currencyCode;
+    }
+    return currencyCode;
   }
 
   //#endregion StackBags

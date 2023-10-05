@@ -9,6 +9,8 @@ import { StatusBag } from '@app/enums';
 export class AmBagStatusComponent implements OnInit {
 
   @Input() statusBag: StatusBag;
+  @Input() totalAmount: number;
+  @Input() currencyCode: string;
 
   StatusBag = StatusBag;
   constructor() { }

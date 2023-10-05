@@ -40,36 +40,41 @@
         </div>
         <div *ngIf="hasBags32Kg" class="td">
           <am-counter
+            (handleCount)="handleCountBags($event)"
             (minus)="item.onMinusBag($event, BagsWeight._32KG)"
             (plus)="item.onPlus32kg($event)"
             [count]="item.bags32Kg"
             [enablePlus]="item.availableBagsAdd(BagsWeight._32KG)"
-            (handleCount)="handleCountBags($event)"
           >
           </am-counter>
         </div>
         <div *ngIf="hasBags20Kg" class="td">
           <am-counter
+            (handleCount)="handleCountBags($event)"
             (minus)="item.onMinusBag($event, BagsWeight._20KG)"
             (plus)="item.onPlus20kg($event)"
             [count]="item.bags20Kg"
             [enablePlus]="item.availableBagsAdd(BagsWeight._20KG)"
-            (handleCount)="handleCountBags($event)"
           >
           </am-counter>
         </div>
         <div *ngIf="hasBags25Kg" class="td">
           <am-counter
+            (handleCount)="handleCountBags($event)"
             (minus)="item.onMinusBag($event, BagsWeight._25KG)"
-            (plus)="item.onPlus25kg($event)"
+            (plus)="item.onPlus25kg($event,extraBags)"
             [count]="item.bags25Kg"
             [enablePlus]="item.availableBagsAdd(BagsWeight._25KG)"
-            (handleCount)="handleCountBags($event)"
           >
           </am-counter>
         </div>
         <div class="td">
-          <am-bag-status [statusBag]="item.getStatusBagColumn"></am-bag-status>
+          <am-bag-status
+          [currencyCode]= "item.getCurrencyCodeBagsToPay"
+          [statusBag]="item.getStatusBagColumn"
+          [totalAmount]="item.getTotalAmountBagColumn"
+          >
+        </am-bag-status>
         </div>
       </div>
     </div>
@@ -111,7 +116,7 @@
       <span *ngSwitchCase="StatusBag.INCLUDE">INCLUDE</span>
       <span *ngSwitchCase="StatusBag.REDEEMED_APPLIED">REDEEMED_APPLIED</span>
       <span *ngSwitchCase="StatusBag.PAID">PAID</span>
-      <span *ngSwitchCase="StatusBag.TO_PAY">$000</span>
+      <span *ngSwitchCase="StatusBag.TO_PAY">{{totalAmountBags | currency:'':'symbol':'0.0'}} {{currencyCodeBags}}</span>
     </div>
   </div>
 </div>

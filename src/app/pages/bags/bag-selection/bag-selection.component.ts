@@ -2,7 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { BagsWeight, StatusBag } from '@app/enums';
+import { BagAncillarieInt } from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
+import { ApiService } from '@app/services/api.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -18,14 +20,18 @@ export class BagSelectionComponent implements OnInit {
    language: string = '';
    reservation: Reservation;
    passengerSelected: Passenger[];
-   isPremier: boolean=false;
+   extraBags: BagAncillarieInt[]=[];
+
+   bagsToPay: boolean = false;
+   totalAmountBags: number = 0;
+   currencyCodeBags: string = 'MXN';
    //#endregion Vars
 
    constructor(
      private _router: Router,
      private _globalService: GlobalsService,
      private _traslateService: TranslateService,
-     //private _apiService: ApiService
+     private _apiService: ApiService
    ) { }
 
    ngOnInit(){
@@ -35,13 +41,10 @@ export class BagSelectionComponent implements OnInit {
    //#region Functions internals
 
    initPage() {
-    const pnrLookUp = this._globalService.getPNRLookup();
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
     this.passengerSelected = this._globalService.getPassengers();
     this.language = this._traslateService.currentLang;
-    console.log('[pnrLookUp]', pnrLookUp)
-    console.log('[reservation]', this.reservation)
-    console.log('[passengerSelected]', this.passengerSelected)
+    this.getAncillaries();
   }
 
 
@@ -63,29 +66,26 @@ export class BagSelectionComponent implements OnInit {
   //#endregion Functions internals
 
   //#region Apis
-  /*cartPnrUpdate(postData: CartRequestPNRInt) {
-    this._seatService.cartPnrUpdate(this.reservation.flightSummary.cartId, postData).subscribe({
-      next: (response) => {
-        switch (this.optionSelected) {
-          case OPTIONS_MENU.PRINTING_BOARDING_PASS:
-            this.toBoardingPassesSuccess(response);
-            break;
-          case OPTIONS_MENU.SELECTION_SEAT:
-            this.toSeatSuccess(response);
-            break;
-          case OPTIONS_MENU.SELECTION_BAGS:
-            this.toBagsSuccess(response);
-            break;
-        }
-      },
-      error(error: any) {},
-      complete: () => { },
-    })
-  }*/
 
+  getAncillaries(){
+    const cartId = this.reservation.apiCart.cartId;
+    this._apiService.getAncillaries(cartId).subscribe((res) => {
+      this.extraBags = res.extraBags;
+      const extraBags20KG = res.extraBags20KG;
+      const extraWeight = res.extraWeight;
+      console.log('ancillaries ', res);
+    });
+  }
   //#endregion Apis
 
   //#region Events
+  onUpdateBags(data:any){
+    this.totalAmountBags = data?.totalAmountBags || 0;
+    this.currencyCodeBags = data?.currencyCodeBags;
+    this.bagsToPay = this.totalAmountBags > 0
+
+  }
+
   onBack(){
     this._router.navigate(['/menuPassengerSelection']);
   }

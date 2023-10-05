@@ -74,10 +74,9 @@ export class ChoosePassagersComponent implements OnInit {
     }
 
     this.apiServ.getAncillaries(this.cartId).subscribe((res) => {
-      const extraBags = res._collection[0].extraBags._collection;
-      const extraBags20KG = res._collection[0].extraBags20KG._collection;
-      const extraWeight = res._collection[0].extraWeight._collection;
-
+      const extraBags = res.extraBags;
+      const extraBags20KG = res.extraBags20KG;
+      const extraWeight = res.extraWeight;
       console.log('ancillaries ', extraBags, extraBags20KG, extraWeight);
     });
   }
