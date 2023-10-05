@@ -9,6 +9,8 @@ import { MessagesService } from '@services/messages.service';
 import { UpgradePremierModalComponent } from 'src/app/shared/modals/upgrade-premier-modal/upgrade-premier-modal.component';
 import { Passenger } from '@app/models/passenger.model';
 import { Segment } from '@app/models/cart/segment.model';
+import { ApiService } from '@app/services/api.service';
+import { Reservation } from '@app/models';
 
 @Component({
   selector: 'app-choose-passagers',
@@ -16,16 +18,20 @@ import { Segment } from '@app/models/cart/segment.model';
   styleUrls: ['./choose-passagers.component.scss']
 })
 export class ChoosePassagersComponent implements OnInit {
-  passengers: Array<Passenger> = [];
-  formPassengers: UntypedFormGroup;
+  cartId: string;
   continue: boolean;
-  isDisable: boolean;
-  selectedTrip: Segment;
   fareFamily: string = '';
+  formPassengers: UntypedFormGroup;
+  isDisable: boolean;
+  passengers: Array<Passenger> = [];
+  pnr: Reservation[];
+  selectedTrip: Segment;
   text1 :string = '';
   text2 :string = '';
   @ViewChild('selectAll') checkAll: ElementRef;
+
   constructor(
+    private apiServ: ApiService,
     private modalService: NgbModal,
     private router: Router,
     private global: GlobalsService,
@@ -34,7 +40,10 @@ export class ChoosePassagersComponent implements OnInit {
   ) {
     this.passengers = global.getPassengers();
     this.selectedTrip = global.getSelectedTrip();
-    console.log(this.passengers, ' Passengersss', this.selectedTrip)
+    this.pnr = global.getPNRLookup();
+    this.cartId = this.pnr[0]?.apiCart?.cartId;
+
+    console.log(' Passengersss', this.passengers, this.selectedTrip, this.pnr);
   }
 
   ngOnInit(): void {
@@ -63,6 +72,14 @@ export class ChoosePassagersComponent implements OnInit {
         this.text2 = 'Selección de siento AM Plus incluida';
         break;
     }
+
+    this.apiServ.getAncillaries(this.cartId).subscribe((res) => {
+      const extraBags = res._collection[0].extraBags._collection;
+      const extraBags20KG = res._collection[0].extraBags20KG._collection;
+      const extraWeight = res._collection[0].extraWeight._collection;
+
+      console.log('ancillaries ', extraBags, extraBags20KG, extraWeight);
+    });
   }
 
   openModal(): void {
