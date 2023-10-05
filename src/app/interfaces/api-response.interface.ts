@@ -77,6 +77,9 @@ export interface AncillariesInt {
 export interface AncillaryInt {
   commercialName: string;
   emdConsummedAtIssuance: string;
+  extraBags?: any;
+  extraBags20KG?: any;
+  extraWeight?: any;
   groupCode: GROUP_CODE;
   legCode: string;
   quantity: number;
