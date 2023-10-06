@@ -1,6 +1,6 @@
 <div class="AmBagsPassenger-container">
   <div class="AmBagsPassenger-detail">
-    <p class="AmBagsPassenger-detail-name">Alejandro Vega</p>
-    <p class="AmBagsPassenger-detail-club">Club Premier: 123456789012</p>
+    <p class="AmBagsPassenger-detail-name">{{ passenger?.displayName }}</p>
+    <p class="AmBagsPassenger-detail-club" *ngIf="passenger?.frequentFlyerNumber">Club Premier: {{ passenger?.frequentFlyerNumber }}</p>
   </div>
 </div>

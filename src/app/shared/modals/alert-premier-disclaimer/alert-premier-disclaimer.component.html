@@ -12,10 +12,10 @@
     <p class="fs-52px text-center mt-2">
       {{ title | translate }}
     </p>
-    <p class="AMAlertPremierDisclaimer_text fs-32px text-center" *ngIf="modal32kg">
+    <p class="AMAlertPremierDisclaimer_text fs-32px text-center" *ngIf="!options.buyMoreBags">
       {{ subtitle | translate }}
     </p>
-    <div class="AMAlertPremierDisclaimer-banner mb-4" *ngIf="!modal32kg">
+    <div class="AMAlertPremierDisclaimer-banner mb-4" *ngIf="options.buyMoreBags">
       <img alt="" src="./assets/images/crownIcon.png" />
       <span class="fs-20px">
         <p class="m-0">Tu tarifa Premier incluye 2 pieza de equipaje de 32kg para cada pasajero.</p>
@@ -26,27 +26,27 @@
       <button
         class="AMAlertPremierDisclaimer_button btn btn-light w-100"
         (click)="onClose()"
-        *ngIf="modal32kg"
+        *ngIf="!options.buyMoreBags"
       >
         {{ 'modalPremierDisclaimer.button' | translate}}
       </button>
-      <div class="d-flex gap-3" *ngIf="!modal32kg">
-        <button class="AMAlertPremierDisclaimer_button btn btn-light w-100">
-          NO GRACIAS, CONTINUAR
+      <div class="d-flex gap-3" *ngIf="options.buyMoreBags">
+        <button class="AMAlertPremierDisclaimer_button btn btn-light w-100" (click)="onClose()">
+          {{ 'modalConfirmPremierDisclaimer.no' | translate}}
         </button>
-        <button class="AMAlertPremierDisclaimer_button btn btn-light w-100">
-          SI, COMPRAR MÁS EQUIPAJE
+        <button class="AMAlertPremierDisclaimer_button btn btn-light w-100" (click)="onBuyBags()">
+          {{ 'modalConfirmPremierDisclaimer.yes' | translate}}
         </button>
       </div>
     </div>
   </div>
-  <div class="AMAlertPremierDisclaimer-totalBags" *ngIf="!modal32kg">
+  <div class="AMAlertPremierDisclaimer-totalBags" *ngIf="options.buyMoreBags">
     <div class="AMAlertPremierDisclaimer-textTotal">
       <img alt="" src="./assets/images/bagWhite.svg" />
       <span class="fs-24px">Total de maletas a documentar</span>
     </div>
     <div class="AMAlertPremierDisclaimer-counterBags fs-32px">
-      <span>6</span>
+      <span>2</span>
       <span style="opacity: 0.75;">DE 32KG</span>
     </div>
   </div>

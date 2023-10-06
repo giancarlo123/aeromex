@@ -432,11 +432,19 @@ export class Passenger {
     this.bagStack.push(bag);
   }
 
-  public get getStatusBagColumn(){
+  public getStatusBagColumn(isViewPremier: boolean = false){
     const bagsReeemedAplied = this.bagStack.find(x => x.statusBag == StatusBag.REDEEMED_APPLIED && !x.used && x.selected);
-    const bagsInclude = this.bagStack.find(x => x.statusBag == StatusBag.INCLUDE && !x.used && x.selected);
-    const bagsPaid = this.bagStack.find(x => x.statusBag == StatusBag.PAID && !x.used && x.selected);
     const bagsToPay = this.bagStack.find(x => x.statusBag == StatusBag.TO_PAY && !x.used && x.selected);
+    let bagsInclude, bagsPaid;
+
+    if (isViewPremier) {
+      bagsInclude = this.bagStack.find(x => x.statusBag == StatusBag.INCLUDE && !x.used && x.selected && x.bagWeight != BagsWeight._32KG);
+      bagsPaid = this.bagStack.find(x => x.statusBag == StatusBag.PAID && !x.used && x.selected);
+    } else {
+      bagsInclude = this.bagStack.find(x => x.statusBag == StatusBag.INCLUDE && !x.used && x.selected);
+      bagsPaid = this.bagStack.find(x => x.statusBag == StatusBag.PAID && !x.used && x.selected && x.bagWeight != BagsWeight._25KG);
+    }
+
     if(bagsToPay) {
       return StatusBag.TO_PAY;
     }else if (bagsPaid) {

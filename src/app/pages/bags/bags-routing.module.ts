@@ -18,7 +18,7 @@ const routes: Routes = [
     component: BagTagPrintingConfirmComponent
   },
   {
-    path: 'luggage-weighing',
+    path: 'luggageWeighing',
     component: LuggageWeighingComponent
   },
   {

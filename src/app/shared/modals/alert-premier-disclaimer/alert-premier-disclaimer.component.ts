@@ -8,10 +8,11 @@ import {NgbActiveModal} from "@ng-bootstrap/ng-bootstrap";
 })
 export class AlertPremierDisclaimerComponent implements OnInit {
   
-  @Input() hasPrePaidBags = false;
-  
-  modal32kg = true;
-  prePaidBags = this.hasPrePaidBags;
+  @Input() options = {
+    hasPrePaidBags: false,
+    buyMoreBags: false
+  };
+
   title: string;
   subtitle: string;
   
@@ -21,8 +22,8 @@ export class AlertPremierDisclaimerComponent implements OnInit {
 
   ngOnInit(
   ): void {
-    const optionTitle = this.modal32kg ? 'withoutluggagee' : 'addluggagee';
-    const optionSubtitle = this.prePaidBags ? 'prePaid' : 'withoutPrepaid';
+    const optionTitle = this.options.buyMoreBags ? 'addluggagee' : 'withoutluggagee';
+    const optionSubtitle = this.options.hasPrePaidBags ? 'prePaid' : 'withoutPrepaid';
 
     this.title = `modalPremierDisclaimer.${ optionTitle }.title`;
     this.subtitle = `modalPremierDisclaimer.${ optionSubtitle }.subTitle`;
@@ -30,5 +31,9 @@ export class AlertPremierDisclaimerComponent implements OnInit {
   
   onClose() {
     this.modal.close();
+  }
+
+  onBuyBags() {
+    this.modal.close({ buyMore: true });
   }
 }

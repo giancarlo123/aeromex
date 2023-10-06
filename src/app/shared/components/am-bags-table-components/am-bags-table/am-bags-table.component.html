@@ -27,7 +27,10 @@
     <div class="AmBagsTable-body">
       <div *ngFor="let item of passengers" class="tr">
         <div class="td">
-          <am-bags-passenger></am-bags-passenger>
+          <am-bags-passenger
+            [passenger]="item"
+          >
+          </am-bags-passenger>
         </div>
         <div *ngIf="hasRedeeme" class="td">
           <am-bag-redeemed
@@ -71,7 +74,7 @@
         <div class="td">
           <am-bag-status
           [currencyCode]= "item.getCurrencyCodeBagsToPay"
-          [statusBag]="item.getStatusBagColumn"
+          [statusBag]="item.getStatusBagColumn(isViewPremier)"
           [totalAmount]="item.getTotalAmountBagColumn"
           >
         </am-bag-status>
