@@ -80,6 +80,20 @@ export class PremierComponent implements OnInit {
     return existsBags ? true : false;
   }
 
+  get hasRedeeme(){
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.statusBag == StatusBag.REDEEMED || bag.statusBag == StatusBag.REDEEMED_APPLIED));
+    return existsBags ? true: false;
+  }
+
+  getTotalBagsgSelected(bagWeight: BagsWeight) {
+    let totalBags = 0;
+    this.passengerSelected.map((passenger) => {
+      totalBags += passenger.bagStack.filter((bag) => bag.bagWeight == bagWeight && bag.selected)?.length || 0;
+    });
+
+    return totalBags;
+  }
+
   //#endregion Functions internals
 
   //#region Apis
@@ -130,8 +144,9 @@ export class PremierComponent implements OnInit {
     );
 
     modalRef.componentInstance.options = {
+      buyMoreBags: typeModal,
       hasPrePaidBags: this.hasBags25KgPrePaid,
-      buyMoreBags: typeModal
+      totalBags32: this.getTotalBagsgSelected(BagsWeight._32KG)
     };
 
     if (typeModal) {
