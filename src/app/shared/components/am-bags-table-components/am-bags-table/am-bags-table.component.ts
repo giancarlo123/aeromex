@@ -11,23 +11,30 @@ import { Passenger } from '@app/models';
 export class AmBagsTableComponent implements OnInit {
 
    // #region Vars input
+   @Input() extraBags: BagAncillarieInt[]; //requerido
+   @Input() fareFamily: string;
+   @Input() hasBagPayment: boolean = false;
    @Input() hasBags20Kg: boolean = false;
    @Input() hasBags25Kg: boolean = false;
    @Input() hasBags32Kg: boolean = false;
-   @Input() hasBagPayment: boolean = false;
    @Input() hasRedeeme: boolean = false;
-   @Input() fareFamily: string;
    @Input() passengers: Passenger[];
-   @Input() extraBags: BagAncillarieInt[]; //requerido
+   @Input() set setViewPremier(value: boolean) {
+    this.isViewPremier = value;
+    if (this.isViewPremier) {
+      this.getStatusGlobalBags();
+    }
+   }
 
    @Output() updateBags: EventEmitter<any> = new EventEmitter();
   // #endregion Vars input
 
   BagsWeight = BagsWeight; //Enumeracion para usar en el html
+  currencyCodeBags: string;
+  isViewPremier: boolean = false;
   StatusBag = StatusBag; //Enumeracion para usar en el html
   statusGlobalBags: StatusBag;
   totalAmountBags: number = 0;
-  currencyCodeBags: string;
 
   constructor() {
   }
@@ -39,6 +46,7 @@ export class AmBagsTableComponent implements OnInit {
   // #region Functions internals
   initPage(){
     this.getStatusGlobalBags();
+
     switch (this.fareFamily) {
       case FARES_FAMILY.BASIC:
       case FARES_FAMILY.CLASSIC:
@@ -52,11 +60,12 @@ export class AmBagsTableComponent implements OnInit {
 
   getStatusGlobalBags(){
     //get status bags
-    const statusPassangers = this.passengers.map(x => { return x.getStatusBagColumn });
+    const statusPassangers = this.passengers.map(x => { return x.getStatusBagColumn(this.isViewPremier) });
     const bagsReeemedAplied = statusPassangers.find(x => x == StatusBag.REDEEMED_APPLIED);
     const bagsInclude = statusPassangers.find(x => x == StatusBag.INCLUDE);
     const bagsPaid = statusPassangers.find(x => x == StatusBag.PAID);
     const bagsToPay = statusPassangers.find(x => x == StatusBag.TO_PAY);
+
     if(bagsToPay) {
       this.statusGlobalBags = StatusBag.TO_PAY;
     }else if (bagsPaid) {
@@ -69,7 +78,7 @@ export class AmBagsTableComponent implements OnInit {
       this.statusGlobalBags = StatusBag.NONE
     //get total seats
     this.totalAmountBags = 0;
-    if(this.statusGlobalBags == StatusBag.TO_PAY){
+    if(this.statusGlobalBags == StatusBag.TO_PAY) {
       this.passengers.map(x=> {
         const bags = x.bagStack.filter(bag=> bag.statusBag == StatusBag.TO_PAY);
         bags?.map(x=> {
@@ -83,9 +92,11 @@ export class AmBagsTableComponent implements OnInit {
   //Función que permite tener el tota de maletas seleccionadas por tipo de peso
   totalBagsForWeight(bagWeight: BagsWeight){
     let total = 0;
+
     this.passengers.map(passenger => {
       total += passenger.bagStack.filter(bag=> bag.bagWeight == bagWeight && bag.selected)?.length || 0
     });
+
     return total;
   }
 
@@ -97,6 +108,7 @@ export class AmBagsTableComponent implements OnInit {
   }
   handleCountBags($event){
     this.getStatusGlobalBags();
+
     this.updateBags.emit({
       totalAmountBags : this.totalAmountBags,
       currencyCodeBags: this.currencyCodeBags

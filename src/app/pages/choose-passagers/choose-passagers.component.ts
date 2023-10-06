@@ -9,7 +9,6 @@ import { MessagesService } from '@services/messages.service';
 import { UpgradePremierModalComponent } from 'src/app/shared/modals/upgrade-premier-modal/upgrade-premier-modal.component';
 import { Passenger } from '@app/models/passenger.model';
 import { Segment } from '@app/models/cart/segment.model';
-import { ApiService } from '@app/services/api.service';
 import { Reservation } from '@app/models';
 
 @Component({
@@ -18,7 +17,6 @@ import { Reservation } from '@app/models';
   styleUrls: ['./choose-passagers.component.scss']
 })
 export class ChoosePassagersComponent implements OnInit {
-  cartId: string;
   continue: boolean;
   fareFamily: string = '';
   formPassengers: UntypedFormGroup;
@@ -31,7 +29,6 @@ export class ChoosePassagersComponent implements OnInit {
   @ViewChild('selectAll') checkAll: ElementRef;
 
   constructor(
-    private apiServ: ApiService,
     private modalService: NgbModal,
     private router: Router,
     private global: GlobalsService,
@@ -41,7 +38,6 @@ export class ChoosePassagersComponent implements OnInit {
     this.passengers = global.getPassengers();
     this.selectedTrip = global.getSelectedTrip();
     this.pnr = global.getPNRLookup();
-    this.cartId = this.pnr[0]?.apiCart?.cartId;
 
     console.log(' Passengersss', this.passengers, this.selectedTrip, this.pnr);
   }
@@ -72,13 +68,6 @@ export class ChoosePassagersComponent implements OnInit {
         this.text2 = 'Selección de siento AM Plus incluida';
         break;
     }
-
-    this.apiServ.getAncillaries(this.cartId).subscribe((res) => {
-      const extraBags = res.extraBags;
-      const extraBags20KG = res.extraBags20KG;
-      const extraWeight = res.extraWeight;
-      console.log('ancillaries ', extraBags, extraBags20KG, extraWeight);
-    });
   }
 
   openModal(): void {

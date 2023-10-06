@@ -29,9 +29,9 @@
         <am-bags-table
         (updateBags)= "onUpdateBags($event)"
         [extraBags]= "extraBags"
-        [hasBags25Kg]= "hasBags25Kg"
-        [hasBags32Kg]= "!hasBags25Kg"
-        [hasRedeeme]= "hasRedeeme"
+        [hasBags25Kg]= "showBags25Kg"
+        [hasBags32Kg]= "!showBags25Kg"
+        [setViewPremier]="showBags25Kg"
         [passengers]= "passengerSelected"
         >
         </am-bags-table>
@@ -47,6 +47,7 @@
 [showContinue]="true"
 [showTotal]="bagsToPay"
 textContinue="CONTINUAR"
+[isDisbaleContinue]="countBagsSelected == 0"
 [totalFooter]="totalAmountBags"
 textOnBack= "REGRESAR"
 >
