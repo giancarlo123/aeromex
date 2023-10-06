@@ -9,8 +9,9 @@ import {NgbActiveModal} from "@ng-bootstrap/ng-bootstrap";
 export class AlertPremierDisclaimerComponent implements OnInit {
   
   @Input() options = {
+    buyMoreBags: false,
     hasPrePaidBags: false,
-    buyMoreBags: false
+    totalBags32: 0
   };
 
   title: string;
