@@ -22,8 +22,8 @@ export class ChoosePassagersComponent implements OnInit {
   isDisable: boolean;
   selectedTrip: Segment;
   fareFamily: string = '';
-  text1 :string = '';
-  text2 :string = '';
+  text1: string = '';
+  text2: string = '';
   @ViewChild('selectAll') checkAll: ElementRef;
   constructor(
     private modalService: NgbModal,
@@ -38,6 +38,9 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    console.log('dentro de aqui')
+    this.validateCheck(null);
+    this.updateContinueButton();
     this.continue = true;
     this.isDisable = true;
     this.selectedTrip.fareFamily
@@ -121,16 +124,18 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   validateCheck(event): void {
-    console.log('dentro de aquí', event, event.id, event.displayName)
-    // this.passengers[index].isSelectedToCheckin = this.passengersArray.controls[index].value; // se comenta por uso de ReactiveForms
-    // setTimeout(() => {
-    //   const selected = this.passengers.some((element: Passenger) => {
-    //     return element.isSelectedToCheckin === false;
-    //   });
-    //   this.setCheckedAll(selected)
-    // }, 20);
-
-    this.passengerSelected(event.id)
+    if (event == null) {
+      setTimeout(() => {
+        const selected = this.passengers.some((element: Passenger) => {
+          return element.isSelectedToCheckin === false;
+        });
+        this.setCheckedAll(selected)
+      }, 20);
+    } else {
+      console.log('dentro de aquí', event, event.id, event.displayName)
+      this.passengerSelected(event.id)
+    }
+    //  this.passengers[index].isSelectedToCheckin = this.passengersArray.controls[index].value; // se comenta por uso de ReactiveForms
   }
 
   setCheckedAll(selected: boolean): void {
@@ -191,8 +196,8 @@ export class ChoosePassagersComponent implements OnInit {
       this.isDisable = true
     } else {
       this.isDisable = false
-      // setCheckinText(false);
     }
+
   }
 
 }
