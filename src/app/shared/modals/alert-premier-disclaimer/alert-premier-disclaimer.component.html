@@ -1,24 +1,53 @@
-<div class="d-flex align-items-center flex-column justify-content-center bg-purple-premier AMAlertPremierDisclaimer_container text-am-white">
-  <button
-    class="AMAlertPremierDisclaimer_close text-am-white"
-    (click)="onClose()">
-    <i class="far fa-times-circle fs-64px fw-lighter"></i>
-  </button>
-  <div class="AMAlertPremierDisclaimer_image d-flex position-relative bg-white">
-    <img class="" src="./assets/images/menuPassenger_bagSelection.png" alt="Bags">
-    <img class="" src="./assets/images/bags/premierPlusAdd.svg" alt="plus">
-  </div>
-  <p class="fs-52px text-center mt-2">
-    {{ title | translate }}
-  </p>
-  <p class="AMAlertPremierDisclaimer_text fs-32px text-center">
-    {{ subtitle | translate }}
-  </p>
-  <div class="w-100">
+<div class="AMAlertPremierDisclaimer bg-purple-premier text-am-white">
+  <div class="AMAlertPremierDisclaimer_container d-flex align-items-center flex-column justify-content-center ">
     <button
-      class="AMAlertPremierDisclaimer_button btn btn-light w-100"
-      (click)="onClose()"
-    >{{ 'modalPremierDisclaimer.button' | translate}}</button>
+      class="AMAlertPremierDisclaimer_close text-am-white"
+      (click)="onClose()">
+      <i class="far fa-times-circle fs-64px fw-lighter"></i>
+    </button>
+    <div class="AMAlertPremierDisclaimer_image d-flex position-relative bg-white">
+      <img class="" src="./assets/images/menuPassenger_bagSelection.png" alt="Bags">
+      <img class="" src="./assets/images/bags/premierPlusAdd.svg" alt="plus">
+    </div>
+    <p class="fs-52px text-center mt-2">
+      {{ title | translate }}
+    </p>
+    <p class="AMAlertPremierDisclaimer_text fs-32px text-center" *ngIf="!options.buyMoreBags">
+      {{ subtitle | translate }}
+    </p>
+    <div class="AMAlertPremierDisclaimer-banner mb-4" *ngIf="options.buyMoreBags">
+      <img alt="" src="./assets/images/crownIcon.png" />
+      <span class="fs-20px">
+        <p class="m-0">Tu tarifa Premier incluye 2 pieza de equipaje de 32kg para cada pasajero.</p>
+        <p class="m-0">A partir de la tercera pieza, únicamente se podrán adquirir maletas de 25kg.</p>
+      </span>
+    </div>
+    <div class="w-100">
+      <button
+        class="AMAlertPremierDisclaimer_button btn btn-light w-100"
+        (click)="onClose()"
+        *ngIf="!options.buyMoreBags"
+      >
+        {{ 'modalPremierDisclaimer.button' | translate}}
+      </button>
+      <div class="d-flex gap-3" *ngIf="options.buyMoreBags">
+        <button class="AMAlertPremierDisclaimer_button btn btn-light w-100" (click)="onClose()">
+          {{ 'modalConfirmPremierDisclaimer.no' | translate}}
+        </button>
+        <button class="AMAlertPremierDisclaimer_button btn btn-light w-100" (click)="onBuyBags()">
+          {{ 'modalConfirmPremierDisclaimer.yes' | translate}}
+        </button>
+      </div>
+    </div>
   </div>
-
+  <div class="AMAlertPremierDisclaimer-totalBags" *ngIf="options.buyMoreBags">
+    <div class="AMAlertPremierDisclaimer-textTotal">
+      <img alt="" src="./assets/images/bagWhite.svg" />
+      <span class="fs-24px">Total de maletas a documentar</span>
+    </div>
+    <div class="AMAlertPremierDisclaimer-counterBags fs-32px">
+      <span>{{ options.totalBags32 }}</span>
+      <span style="opacity: 0.75;">DE 32KG</span>
+    </div>
+  </div>
 </div>

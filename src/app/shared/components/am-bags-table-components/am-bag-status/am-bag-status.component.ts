@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { StatusBag } from '@app/enums';
 
 @Component({
   selector: 'am-bag-status',
@@ -7,6 +8,11 @@ import { Component, OnInit } from '@angular/core';
 })
 export class AmBagStatusComponent implements OnInit {
 
+  @Input() statusBag: StatusBag;
+  @Input() totalAmount: number;
+  @Input() currencyCode: string;
+
+  StatusBag = StatusBag;
   constructor() { }
 
   ngOnInit(): void {

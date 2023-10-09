@@ -1,4 +1,8 @@
-<div class="am-bag-status-content">
-  <span>$0.00</span>
+<div class="am-bag-status-content" [ngSwitch]="statusBag">
+  <span *ngSwitchCase="StatusBag.NONE">---</span>
+  <span *ngSwitchCase="StatusBag.INCLUDE">INCLUDE</span>
+  <span *ngSwitchCase="StatusBag.PAID">PAID</span>
+  <span *ngSwitchCase="StatusBag.REDEEMED_APPLIED">REDEEMED_APPLIED</span>
+  <span *ngSwitchCase="StatusBag.TO_PAY">{{totalAmount | currency:'':'symbol':'0.0'}} {{currencyCode}}</span>
 </div>
 

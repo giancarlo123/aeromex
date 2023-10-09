@@ -9,6 +9,7 @@ import { MessagesService } from '@services/messages.service';
 import { UpgradePremierModalComponent } from 'src/app/shared/modals/upgrade-premier-modal/upgrade-premier-modal.component';
 import { Passenger } from '@app/models/passenger.model';
 import { Segment } from '@app/models/cart/segment.model';
+import { Reservation } from '@app/models';
 
 @Component({
   selector: 'app-choose-passagers',
@@ -16,15 +17,17 @@ import { Segment } from '@app/models/cart/segment.model';
   styleUrls: ['./choose-passagers.component.scss']
 })
 export class ChoosePassagersComponent implements OnInit {
-  passengers: Array<Passenger> = [];
-  formPassengers: UntypedFormGroup;
   continue: boolean;
-  isDisable: boolean;
-  selectedTrip: Segment;
   fareFamily: string = '';
-  text1: string = '';
-  text2: string = '';
+  formPassengers: UntypedFormGroup;
+  isDisable: boolean;
+  passengers: Array<Passenger> = [];
+  pnr: Reservation[];
+  selectedTrip: Segment;
+  text1 :string = '';
+  text2 :string = '';
   @ViewChild('selectAll') checkAll: ElementRef;
+
   constructor(
     private modalService: NgbModal,
     private router: Router,
@@ -34,7 +37,9 @@ export class ChoosePassagersComponent implements OnInit {
   ) {
     this.passengers = global.getPassengers();
     this.selectedTrip = global.getSelectedTrip();
-    console.log(this.passengers, ' Passengersss', this.selectedTrip)
+    this.pnr = global.getPNRLookup();
+
+    console.log(' Passengersss', this.passengers, this.selectedTrip, this.pnr);
   }
 
   ngOnInit(): void {

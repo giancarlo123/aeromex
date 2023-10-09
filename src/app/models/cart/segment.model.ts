@@ -9,267 +9,64 @@ import { CHECKIN_STATUS, FARES_FAMILY } from "@app/enums";
 import { Passenger } from "@models/passenger.model";
 
 export class Segment {
-  private _aircraftType: string;
-  private _arrivalAirport: string;
-  private _arrivalCityName: string;
-  private _arrivalTime: string;
-  private _checkinStatus: CHECKIN_STATUS;
-  private _departureAirport: string;
-  private _departureCityName: string;
-  private _departureDateTime: Date;
-  private _departureTime: string;
-  private _fareBasisCode: string;
-  private _fareFamily: FARES_FAMILY;
-  private _flightStatus: string;
+  aircraftType: string;
+  arrivalAirport: string;
+  arrivalCityName: string;
+  arrivalTime: string;
+  checkinStatus: CHECKIN_STATUS;
+  departureAirport: string;
+  departureCityName: string;
+  departureDateTime: Date;
+  departureTime: string;
+  fareBasisCode: string;
+  fareFamily: FARES_FAMILY;
+  flightStatus: string;
 
-  private _flightNumber: string;
-  private _isPremierAvailable: boolean;
-  private _layoverHours: number;
-  private _layoverMinutes: number;
-  private _layoverToNextSegmentsInHours: number;
-  private _layoverToNextSegmentsInMinutes: number;
-  private _premiereUpgrade: PremiereUpgradeInt;
-  private _segmentCode: string;
-  private _upgradingPassengers: Passenger[] = [];
-  private _operatingCarrier: string;
-  private _estimatedArrivalTime: Date;
-  private _estimatedDepartureTime: Date;
-  private _boardingTime: string;
-  private _stops: any[];
+  flightNumber: string;
+  isPremierAvailable: boolean;
+  layoverHours: number;
+  layoverMinutes: number;
+  layoverToNextSegmentsInHours: number;
+  layoverToNextSegmentsInMinutes: number;
+  premiereUpgrade: PremiereUpgradeInt;
+  segmentCode: string;
+  upgradingPassengers: Passenger[] = [];
+  operatingCarrier: string;
+  estimatedArrivalTime: Date;
+  estimatedDepartureTime: Date;
+  boardingTime: string;
+  stops: any[];
 
   constructor(cart: BookedTravelerCollectionInt, segment: SegmentInt) {
-    this._aircraftType = segment.aircraftType;
-    this._arrivalAirport = segment.arrivalAirport;
-    this._arrivalTime = this.getTime(segment.arrivalDateTime);
-    this._checkinStatus = segment.checkinStatus;
-    this._departureAirport = segment.departureAirport;
-    this._departureDateTime = segment.departureDateTime;
-    this._departureTime = this.getTime(segment.departureDateTime);
-    this._fareBasisCode = segment.fareBasisCode;
-    this._fareFamily = segment.fareFamily;
-    this._flightNumber = segment.marketingCarrier + " " + segment.marketingFlightCode;
-    this._flightStatus = segment.flightStatus;
-    this._layoverToNextSegmentsInMinutes = segment.layoverToNextSegmentsInMinutes;
-    this._segmentCode = segment.segmentCode;
-    this._operatingCarrier = segment.operatingCarrier;
-    this._estimatedArrivalTime = segment.estimatedArrivalTime;
-    this._estimatedDepartureTime = segment.estimatedDepartureTime;
-    this._boardingTime = segment.boardingTime;
-    this._stops = segment.stops;
+    this.aircraftType = segment.aircraftType;
+    this.arrivalAirport = segment.arrivalAirport;
+    this.arrivalTime = this.getTime(segment.arrivalDateTime);
+    this.checkinStatus = segment.checkinStatus;
+    this.departureAirport = segment.departureAirport;
+    this.departureDateTime = segment.departureDateTime;
+    this.departureTime = this.getTime(segment.departureDateTime);
+    this.fareBasisCode = segment.fareBasisCode;
+    this.fareFamily = segment.fareFamily;
+    this.flightNumber = segment.marketingCarrier + " " + segment.marketingFlightCode;
+    this.flightStatus = segment.flightStatus;
+    this.layoverToNextSegmentsInMinutes = segment.layoverToNextSegmentsInMinutes;
+    this.segmentCode = segment.segmentCode;
+    this.operatingCarrier = segment.operatingCarrier;
+    this.estimatedArrivalTime = segment.estimatedArrivalTime;
+    this.estimatedDepartureTime = segment.estimatedDepartureTime;
+    this.boardingTime = segment.boardingTime;
+    this.stops = segment.stops;
     if (this.layoverToNextSegmentsInMinutes && this.layoverToNextSegmentsInMinutes > 0) {
-      this._layoverHours = Math.floor(this.layoverToNextSegmentsInHours);
-      this._layoverMinutes = Number(this.layoverToNextSegmentsInMinutes) % 60;
-      this._layoverToNextSegmentsInHours = Number((this.layoverToNextSegmentsInMinutes / 60).toFixed(2));
+      this.layoverHours = Math.floor(this.layoverToNextSegmentsInHours);
+      this.layoverMinutes = Number(this.layoverToNextSegmentsInMinutes) % 60;
+      this.layoverToNextSegmentsInHours = Number((this.layoverToNextSegmentsInMinutes / 60).toFixed(2));
     }
 
-    this._arrivalCityName = ""; //dataStore.getCityName(this.arrivalAirport);
-    this._departureCityName = ""; //dataStore.getCityName(this.departureAirport);
-    this._isPremierAvailable = segment.isPremierAvailable;
-    this._premiereUpgrade = this.buildPremiereUpgrade(cart, this.segmentCode, this.isPremierAvailable);
+    this.arrivalCityName = ""; //dataStore.getCityName(this.arrivalAirport);
+    this.departureCityName = ""; //dataStore.getCityName(this.departureAirport);
+    this.isPremierAvailable = segment.isPremierAvailable;
+    this.premiereUpgrade = this.buildPremiereUpgrade(cart, this.segmentCode, this.isPremierAvailable);
   }
-
-  //#region get and seters
-  get flightNumber(): string {
-    return this._flightNumber;
-  }
-
-  set flightNumber(value: string) {
-    this._flightNumber = value;
-  }
-
-  get departureTime(): string {
-    return this._departureTime;
-  }
-
-  set departureTime(value: string) {
-    this._departureTime = value;
-  }
-
-  get departureAirport(): string {
-    return this._departureAirport;
-  }
-
-  set departureAirport(value: string) {
-    this._departureAirport = value;
-  }
-
-  get arrivalTime(): string {
-    return this._arrivalTime;
-  }
-
-  set arrivalTime(value: string) {
-    this._arrivalTime = value;
-  }
-
-  get arrivalAirport(): string {
-    return this._arrivalAirport;
-  }
-
-  set arrivalAirport(value: string) {
-    this._arrivalAirport = value;
-  }
-
-  get segmentCode(): string {
-    return this._segmentCode;
-  }
-
-  set segmentCode(value: string) {
-    this._segmentCode = value;
-  }
-
-  get aircraftType(): string {
-    return this._aircraftType;
-  }
-
-  set aircraftType(value: string) {
-    this._aircraftType = value;
-  }
-
-  get layoverToNextSegmentsInMinutes(): number {
-    return this._layoverToNextSegmentsInMinutes;
-  }
-
-  set layoverToNextSegmentsInMinutes(value: number) {
-    this._layoverToNextSegmentsInMinutes = value;
-  }
-
-  get layoverToNextSegmentsInHours(): number {
-    return this._layoverToNextSegmentsInHours;
-  }
-
-  set layoverToNextSegmentsInHours(value: number) {
-    this._layoverToNextSegmentsInHours = value;
-  }
-
-  get layoverHours(): number {
-    return this._layoverHours;
-  }
-
-  set layoverHours(value: number) {
-    this._layoverHours = value;
-  }
-
-  get layoverMinutes(): number {
-    return this._layoverMinutes;
-  }
-
-  set layoverMinutes(value: number) {
-    this._layoverMinutes = value;
-  }
-
-  get departureCityName(): string {
-    return this._departureCityName;
-  }
-
-  set departureCityName(value: string) {
-    this._departureCityName = value;
-  }
-
-  get arrivalCityName(): string {
-    return this._arrivalCityName;
-  }
-
-  set arrivalCityName(value: string) {
-    this._arrivalCityName = value;
-  }
-
-  get upgradingPassengers(): Passenger[] {
-    return this._upgradingPassengers;
-  }
-
-  set upgradingPassengers(value: Passenger[]) {
-    this._upgradingPassengers = value;
-  }
-
-  get isPremierAvailable(): boolean {
-    return this._isPremierAvailable;
-  }
-
-  set isPremierAvailable(value: boolean) {
-    this._isPremierAvailable = value;
-  }
-
-  get premiereUpgrade(): PremiereUpgradeInt {
-    return this._premiereUpgrade;
-  }
-
-  set premiereUpgrade(value: PremiereUpgradeInt) {
-    this._premiereUpgrade = value;
-  }
-
-  get departureDateTime(): Date {
-    return this._departureDateTime;
-  }
-
-  set departureDateTime(value: Date) {
-    this._departureDateTime = value;
-  }
-
-  get fareFamily(): FARES_FAMILY {
-    return this._fareFamily;
-  }
-
-  set fareFamily(value: FARES_FAMILY) {
-    this._fareFamily = value;
-  }
-
-  get fareBasisCode(): string {
-    return this._fareBasisCode;
-  }
-
-  set fareBasisCode(value: string) {
-    this._fareBasisCode = value;
-  }
-
-  get checkinStatus(): CHECKIN_STATUS {
-    return this._checkinStatus;
-  }
-  set checkinStatus(value: CHECKIN_STATUS) {
-    this._checkinStatus = value;
-  }
-
-  get flightStatus(): string {
-    return this._flightStatus;
-  }
-  set flightStatus(value: string) {
-    this._flightStatus = value;
-  }
-
-  get operatingCarrier(): string {
-    return this._operatingCarrier;
-  }
-  set operatingCarrier(value: string) {
-    this._operatingCarrier = value;
-  }
-
-  get estimatedArrivalTime(): Date {
-    return this._estimatedArrivalTime;
-  }
-  set estimatedArrivalTime(value: Date) {
-    this._estimatedArrivalTime = value;
-  }
-
-  get boardingTime(): string {
-    return this._boardingTime;
-  }
-  set boardingTime(value: string) {
-    this._boardingTime = value;
-  }
-
-  get estimatedDepartureTime(): Date {
-    return this._estimatedDepartureTime;
-  }
-  set estimatedDepartureTime(value: Date) {
-    this._estimatedDepartureTime = value;
-  }
-
-  get stops(): any[] {
-    return this._stops;
-  }
-  set stops(value: any[]) {
-    this._stops = value;
-  }
-  //#endregion get and seters
 
   hasPremiereUpgradeOffer() {
     if (!this.premiereUpgrade.available) {

@@ -103,7 +103,5 @@ export class AppComponent implements OnInit{
 
   ngOnInit(): void {
     this.apiServ.getKioskProfile().subscribe((res) => console.log('res profile ', res));
-
-    this.apiServ.getAncillaries().subscribe((res) => console.log('resp ancillaries ', res));
   }
 }

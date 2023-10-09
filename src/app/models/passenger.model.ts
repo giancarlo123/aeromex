@@ -1,8 +1,11 @@
 import {
   AncillariesInt,
   AncillaryInt,
+  BagAncillarieInt,
   BagBenefit,
   BagBenefitItem,
+  BagPassangerInt,
+  BagStackInt,
   Benefit,
   BookedSegmentChoiceCollection,
   BookedTravelerInt,
@@ -14,848 +17,307 @@ import {
   SegmentChoicesInt,
   TierBenefit
 } from "@interfaces/*";
-import { GROUP_CODE, PAX_TYPE, SeatPassangerEstatus } from "@app/enums";
+import { BagsWeight, BagsWeightCode, BagsWeightForWeight, GROUP_CODE, PAX_TYPE, SeatPassangerEstatus, StatusBag, WeightUnit } from "@app/enums";
+import { getUniqueId } from "@app/utils";
 
 export class Passenger {
-  public _allTicketNumbers: string[] = [];
-  public _ancillaries: AncillariesInt;
-  public _paidAncillaries: AncillaryInt[];
-  public _benefit: any[] = [];
-  public _bookingClasses: any;
-  public _carryOnChecked: number;
-  public _checkedBags: number = 0;
-  public _checkedBags20KG: number = 0;
-  public _checkinStatus: boolean = false;
-  public _isCorporateFrequentFlyer: boolean;
-
-  // public _frequentFlyerNumber: string;
-  // public _frequentFlyerProgram: string;
-  // public _countryOfResidence: string;
-  // public _dateOfBirth: string;
-  // public _declinedEmergencyContact: boolean = false
-  // public _destinationAddress: string;
-  // public _displayName: string;
-  // public _email: string;
-  // public _emergencyContact: string;
-  // public _firstName: string;
-  // public _lastName: string;
-  // public _gender: string;
-  // public _id: string;
-  // public _ineligibleReasons: string[];
-  // public _infant: any;
-  // public _isEligibleToCheckin: boolean;
-  // public _isOverBookingOfferAccepted: boolean;
-  // public _isOverBookingEligible: boolean;
-  // public _isSelectedToCheckin: boolean;
-  // public _isSkyPriority: boolean;
-  // public _ktn: string;
-  // public _loyalty: string;
-  // public _missingCheckinRequiredFields: string[];
-  // public _nameRefNumber: string
-  // public _paxType: string;
-  // public _phones: any;
-  // public _redressNumber: string;
-  // public _savedEmails: string[];
-  // public _segmentChoices: any;
-  // public _ssrRemarks: any;
-  // public _timaticInfo: any;
-  // public _travelDocument: any;
-  // public _visaInfo: any;
-  public _frequentFlyerNumber: string;
-  public _frequentFlyerProgram: string;
-  public _frequentFlyerProgramDisplayName: string;
-  public _countryOfResidence: string;
-  public _dateOfBirth: string;
-  public _declinedEmergencyContact: boolean = false
-  public _destinationAddress: string;
-  public _displayName: string;
-  public _email: string;
-  public _emergencyContact: string;
-  public _firstName: string;
-  public _lastName: string;
-  public _gender: string;
-  public _id: string;
-  public _ineligibleReasons: string[];
-  public _infant: any;
-  public _isEligibleToCheckin: boolean;
-  public _isOverBookingOfferAccepted: boolean;
-  public _isOverBookingEligible: boolean;
-  public _isSelectedToCheckin: boolean;
-  public _isSkyPriority: boolean;
-  public _ktn: string;
-  public _loyalty: string;
-  public _missingCheckinRequiredFields: string[];
-  public _nameRefNumber: string
-  public _paxType: string;
-  public _phones: any;
-  public _redressNumber: string;
-  public _savedEmails: string[];
-  public _segmentChoices: any;
-  public _ssrRemarks: any;
-  public _timaticInfo: any;
-  public _travelDocument: any;
-  public _visaInfo: any;
+  public allTicketNumbers: string[] = [];
+  public ancillaries: AncillariesInt;
+  public paidAncillaries: AncillaryInt[];
+  public bookingClasses: any;
+  public checkinStatus: boolean = false;
+  public isCorporateFrequentFlyer: boolean;
+  public frequentFlyerNumber: string;
+  public frequentFlyerProgram: string;
+  public frequentFlyerProgramDisplayName: string;
+  public countryOfResidence: string;
+  public dateOfBirth: string;
+  public declinedEmergencyContact: boolean = false
+  public destinationAddress: string;
+  public displayName: string;
+  public email: string;
+  public emergencyContact: string;
+  public firstName: string;
+  public lastName: string;
+  public gender: string;
+  public id: string;
+  public ineligibleReasons: string[];
+  public infant: any;
+  public isEligibleToCheckin: boolean;
+  public isOverBookingOfferAccepted: boolean;
+  public isOverBookingEligible: boolean;
+  public isSelectedToCheckin: boolean;
+  public isSkyPriority: boolean;
+  public ktn: string;
+  public loyalty: string;
+  public missingCheckinRequiredFields: string[];
+  public nameRefNumber: string
+  public paxType: string;
+  public phones: any;
+  public redressNumber: string;
+  public savedEmails: string[];
+  public segmentChoices: any;
+  public ssrRemarks: any;
+  public timaticInfo: any;
+  public travelDocument: any;
+  public visaInfo: any;
   //
-  public _classificationPaxType: string;
-  public _passengerType: string;
-  public _checkinSelected: boolean;
-  public _showAdditionalInfo: boolean;
-  public _corporateFrequentFlyerNumber: string;
-  public _isChild: boolean;
-  public _cabinClass: string;
-  public _ssrCodes: string[];
+  public classificationPaxType: string;
+  public passengerType: string;
+  public checkinSelected: boolean;
+  public showAdditionalInfo: boolean;
+  public corporateFrequentFlyerNumber: string;
+  public isChild: boolean;
+  public cabinClass: string;
+  public ssrCodes: string[];
 
-  public _freeCheckedBagAllowance: number = 0;
-  public _freeCheckedBagAllowanceMaxWeight: number;
-  public _freeCheckedBagAllowanceWeightUnit: string;
-  public _freeCheckedBagAllowanceLabel: string;
-  public _freeCheckedBagAllowenceExtraWeight: any;
+  public freeCheckedBagAllowance: number = 0;
+  public freeCheckedBagAllowanceMaxWeight: number;
+  public freeCheckedBagAllowanceWeightUnit: string;
+  public freeCheckedBagAllowanceLabel: string;
+  public freeCheckedBagAllowenceExtraWeight: any;
   ///CarryOn
-  public _freeCarryOnBagAllowance: number = 0;
-  public _freeCarryOnBagAllowanceUnits: any;
-  public _isCarryOnDroppedOff: boolean;
+  public freeCarryOnBagAllowance: number = 0;
+  public freeCarryOnBagAllowanceUnits: any;
+  public isCarryOnDroppedOff: boolean;
 
-  public _bagsMaxAllowableWeight: number;
-  public _bagsOverweightUnitCharge: number;
-  public _numPaidBags: number;
-  public _numPaidAndUsedBags: number;
-  public _numPaidUsedBags: number;
-  public _numRedeemedBags: number;
-  public _numRedeemedUsedBags: number;
-  public _numRedeemedAndUsedBags: number;
-  public _numPaidCarryOnBags: number;
-  public _numPaidBags20K: number;
-  public _numPaidAndUsedBags20K: number;
-  public _numPaidUsedBags20K: number;
-  public _numCheckedInBags: number;
-  public _numCheckedInBags20: number;
-  public _numCarryOnBags: number;
-  public _totalDue: number;
-  public _numBagsDroppedOff: number;
-  public _numBagsDroppedOff20KG: number;
-  public _numCheckedInBagsPremier: number;
+  public bagsMaxAllowableWeight: number;
+  public bagsOverweightUnitCharge: number;
+  public numPaidBags: number;
+  public numRedeemedBags: number;
+  public numRedeemedUsedBags: number;
+  public numRedeemedAndUsedBags: number;
+  public numPaidCarryOnBags: number;
+  public numPaidBags20K: number;
+  public numCheckedInBags: number;
+  public numCheckedInBags20: number;
+  public numCarryOnBags: number;
+  public totalDue: number;
+  public numBagsDroppedOff: number;
+  public numBagsDroppedOff20KG: number;
+  public numCheckedInBagsPremier: number;
 
-
-  public _paidBags = 0;
-  public _reedemBags = 0;
-  public _paidBagsAndUsed = 0;
-  public _reedemBagsAndUSed = 0;
-  public _bagStack: Array<AncillaryInt> = [];
+  public paidBags = 0;
+  public paidBagsAndUsed = 0;
+  public reedemBagsAndUSed = 0;
   public codeBags20 = []
+
+  ///Bag variables utilizadas actualmente
+  public carryOnChecked: number;
+  public checkedBags: number = 0;
+  public checkedBags20KG: number = 0;
+  public reedemBags = 0;
+  public freeBaggageAllowancePerLegsArray;
+  public freeBaggageAllowance;
+  public benefit: any;
+  public bagStack: Array<BagPassangerInt> = [];
   ///
-  public _bagsBenefit: Array<BagBenefitItem> = [];
-  public _seatBenefit: SeatBenefit;
-  public _prePaidSeat: boolean;
-  public _apiSeats: Array<SeatPassanger> = [];
-  public _apiSeatsPaids: Array<SeatPassanger> = [];
-  public _seats: Array<SeatPassanger> = [];
+  public bagsBenefit: Array<BagBenefitItem> = [];
+  public seatBenefit: SeatBenefit;
+  public prePaidSeat: boolean;
+  public apiSeats: Array<SeatPassanger> = [];
+  public apiSeatsPaids: Array<SeatPassanger> = [];
+  public seats: Array<SeatPassanger> = [];
   //
 
-  constructor(passenger: BookedTravelerInt) {
-    //this.frequentFlierNumber = passenger.frequentFlierNumber; //pendiente
-    this._classificationPaxType = passenger.classificationPaxType;
-    this._checkinStatus = passenger.checkinStatus;
-    this._passengerType = passenger.passengerType;
-    this._checkinSelected = false;
-    this._showAdditionalInfo = true;
-    this._isChild = passenger.classificationPaxType == PAX_TYPE.CHILD ? true : false;
-
-    /////
-    this._allTicketNumbers = passenger.allTicketNumbers;
-    this._ancillaries = passenger.ancillaries;
-    this._bookingClasses = passenger.bookingClasses;
-    this._checkedBags = passenger.checkedBags;
-    this._checkedBags20KG = passenger.checkedBags20KG;
-    this._carryOnChecked = passenger.carryOnChecked ? 1 : 0;
-    this._paxType = passenger.paxType;
-    this._frequentFlyerNumber = passenger.frequentFlyerNumber ?? passenger.corporateFrequentFlyerNumber;
-    this._corporateFrequentFlyerNumber = passenger.corporateFrequentFlyerNumber;
-    this._frequentFlyerProgram = passenger.frequentFlyerProgram ?? passenger.corporateFrequentFlyerProgram;
-    this._isCorporateFrequentFlyer = passenger.corporateFrequentFlyerNumber && passenger.corporateFrequentFlyerProgram;
-    this._countryOfResidence = passenger.countryOfResidence;
-    this._dateOfBirth = passenger.dateOfBirth;
-    this._declinedEmergencyContact = passenger.declinedEmergencyContact
-    this._destinationAddress = passenger.destinationAddress;
-    this._displayName = passenger.displayName;
-    this._email = passenger.email;
-    this._firstName = passenger.firstName;
-    this._lastName = passenger.lastName;
-    this._gender = passenger.gender;
-    this._id = passenger.id;
-    this._ineligibleReasons = passenger.ineligibleReasons;
-    this._infant = passenger.infant;
-    this._isEligibleToCheckin = passenger.isEligibleToCheckin;
-    this._isOverBookingEligible = passenger.isOverBookingEligible;
-    this._isOverBookingOfferAccepted = passenger.overBookingInfo?.accepted ? passenger.overBookingInfo.accepted : false;
-    this._isSelectedToCheckin = passenger.isSelectedToCheckin;
-    this._isSkyPriority = passenger.isSkyPriority;
-    this._ktn = passenger.ktn;
-    this._loyalty = passenger.loyalty;
-    this._missingCheckinRequiredFields = passenger.missingCheckinRequiredFields;
-    this._nameRefNumber = passenger.nameRefNumber;
-    this._phones = passenger.phones;
-    this._redressNumber = passenger.redressNumber;
-    this._savedEmails = passenger.savedEmails;
-    this._segmentChoices = passenger.segmentChoices;
-    this._ssrRemarks = passenger.ssrRemarks;
-    this._timaticInfo = passenger.timaticInfo;
-    this._travelDocument = passenger.travelDocument;
-    this._visaInfo = passenger.visaInfo;
-    this._ssrCodes = passenger.ssrRemarks?.ssrCodes || [];
-    const includeBags = this.getBagsInclude(passenger.freeBaggageAllowancePerLegsArray, passenger.freeBaggageAllowance);
-    this._freeCarryOnBagAllowance = includeBags.carryOn;
-    this._freeCheckedBagAllowance = includeBags.bagChecked;
-    this.getStackBags(includeBags.bagChecked, passenger.ancillaries)
-    //
-    this.getStackBagsBenifit(passenger.benefit);
-    this.getSeatBenifit(passenger.benefit);
-    this.getSeatPassanger(passenger.segmentChoices)
-    this.getBookingClasse(passenger.bookingClasses);
-    this.bags(passenger);
-    // SSR Remarks
-
-  }
-
-
-  get allTicketNumbers(): string[] {
-    return this._allTicketNumbers;
-  }
-
-  set allTicketNumbers(value: string[]) {
-    this._allTicketNumbers = value;
-  }
-
-  get ancillaries(): AncillariesInt {
-    return this._ancillaries;
-  }
-  set ancillaries(value: AncillariesInt) {
-    this._ancillaries = value;
-  }
-
-  get benefit(): any[] {
-    return this._benefit;
-  }
-
-  set benefit(value: any[]) {
-    this._benefit = value;
-  }
-
-  get bookingClasses(): any {
-    return this._bookingClasses;
-  }
-
-  set bookingClasses(value: any) {
-    this._bookingClasses = value;
-  }
-
-  get carryOnChecked(): number {
-    return this._carryOnChecked;
-  }
-
-  set cabinClass(value: any) {
-    this._cabinClass = value;
-  }
-
-  get cabinClass(): string {
-    return this._cabinClass;
-  }
-
-  set carryOnChecked(value: number) {
-    this._carryOnChecked = value;
-  }
-
-  get checkedBags(): number {
-    return this._checkedBags;
-  }
-
-  set checkedBags(value: number) {
-    this._checkedBags = value;
-  }
-
-  get checkedBags20KG(): number {
-    return this._checkedBags20KG;
-  }
-
-  set checkedBags20KG(value: number) {
-    this._checkedBags20KG = value;
-  }
-
-  get checkinStatus(): boolean {
-    return this._checkinStatus;
-  }
-
-  set checkinStatus(value: boolean) {
-    this._checkinStatus = value;
-  }
-
-  get isCorporateFrequentFlyer(): boolean {
-    return this._isCorporateFrequentFlyer;
-  }
-
-  set isCorporateFrequentFlyer(value: boolean) {
-    this._isCorporateFrequentFlyer = value;
-  }
-
-  get frequentFlyerNumber(): string {
-    return this._frequentFlyerNumber;
-  }
-
-  set frequentFlyerNumber(value: string) {
-    this._frequentFlyerNumber = value;
-  }
-
-  get checkinSelected(): boolean {
-    return this._checkinSelected;
-  }
-  set checkinSelected(value: boolean) {
-    this._checkinSelected = value;
-  }
-
-  get corporateFrequentFlyerNumber(): string {
-    return this._corporateFrequentFlyerNumber;
-  }
-  set corporateFrequentFlyerNumber(value: string) {
-    this._corporateFrequentFlyerNumber = value;
-  }
-
-  get isChild(): boolean {
-    return this._isChild;
-  }
-  set isChild(value: boolean) {
-    this._isChild = value;
-  }
-
-  get frequentFlyerProgram(): string {
-    return this._frequentFlyerProgram;
-  }
-
-  set frequentFlyerProgram(value: string) {
-    this._frequentFlyerProgram = value;
-  }
-
-  get frequentFlyerProgramDisplayName(): string {
-    return this._frequentFlyerProgramDisplayName;
-  }
-  set frequentFlyerProgramDisplayName(value: string) {
-    this._frequentFlyerProgramDisplayName = value;
-  }
-
-  get countryOfResidence(): string {
-    return this._countryOfResidence;
-  }
-
-  set countryOfResidence(value: string) {
-    this._countryOfResidence = value;
-  }
-
-  get dateOfBirth(): string {
-    return this._dateOfBirth;
-  }
-
-  set dateOfBirth(value: string) {
-    this._dateOfBirth = value;
-  }
-
-  get declinedEmergencyContact(): boolean {
-    return this._declinedEmergencyContact;
-  }
-
-  set declinedEmergencyContact(value: boolean) {
-    this._declinedEmergencyContact = value;
-  }
-
-  get destinationAddress(): string {
-    return this._destinationAddress;
-  }
-
-  set destinationAddress(value: string) {
-    this._destinationAddress = value;
-  }
-
-  get displayName(): string {
-    return this._displayName;
-  }
-
-  set displayName(value: string) {
-    this._displayName = value;
-  }
-
-  get email(): string {
-    return this._email;
-  }
-
-  set email(value: string) {
-    this._email = value;
-  }
-
-  get emergencyContact(): string {
-    return this._emergencyContact;
-  }
-
-  set emergencyContact(value: string) {
-    this._emergencyContact = value;
-  }
-
-  get firstName(): string {
-    return this._firstName;
-  }
-
-  set firstName(value: string) {
-    this._firstName = value;
-  }
-
-  get lastName(): string {
-    return this._lastName;
-  }
-
-  set lastName(value: string) {
-    this._lastName = value;
-  }
-
-  get gender(): string {
-    return this._gender;
-  }
-
-  set gender(value: string) {
-    this._gender = value;
-  }
-
-  get id(): string {
-    return this._id;
-  }
-
-  set id(value: string) {
-    this._id = value;
-  }
-
-  get ineligibleReasons(): string[] {
-    return this._ineligibleReasons;
-  }
-
-  set ineligibleReasons(value: string[]) {
-    this._ineligibleReasons = value;
-  }
-
-  get infant(): any {
-    return this._infant;
-  }
-
-  set infant(value: any) {
-    this._infant = value;
-  }
-
-  get isEligibleToCheckin(): boolean {
-    return this._isEligibleToCheckin;
-  }
-
-  set isEligibleToCheckin(value: boolean) {
-    this._isEligibleToCheckin = value;
-  }
-
-  get isOverBookingEligible(): boolean {
-    return this._isOverBookingEligible;
-  }
-
-  set isOverBookingEligible(value: boolean) {
-    this._isOverBookingEligible = value;
-  }
-
-  get isSelectedToCheckin(): boolean {
-    return this._isSelectedToCheckin;
-  }
-
-  set isSelectedToCheckin(value: boolean) {
-    this._isSelectedToCheckin = value;
-  }
-
-  get isSkyPriority(): boolean {
-    return this._isSkyPriority;
-  }
-
-  set isSkyPriority(value: boolean) {
-    this._isSkyPriority = value;
-  }
-
-  get ktn(): string {
-    return this._ktn;
-  }
-
-  set ktn(value: string) {
-    this._ktn = value;
-  }
-
-  get loyalty(): string {
-    return this._loyalty;
-  }
-
-  set loyalty(value: string) {
-    this._loyalty = value;
-  }
-
-  get missingCheckinRequiredFields(): string[] {
-    return this._missingCheckinRequiredFields;
-  }
-
-  set missingCheckinRequiredFields(value: string[]) {
-    this._missingCheckinRequiredFields = value;
-  }
-
-  get paxType(): string {
-    return this._paxType;
-  }
-
-  set paxType(value: string) {
-    this._paxType = value;
-  }
-
-  get phones(): any {
-    return this._phones;
-  }
-
-  set phones(value: any) {
-    this._phones = value;
-  }
-
-  get redressNumber(): string {
-    return this._redressNumber;
-  }
-
-  set redressNumber(value: string) {
-    this._redressNumber = value;
-  }
-
-  get savedEmails(): string[] {
-    return this._savedEmails;
-  }
-
-  set savedEmails(value: string[]) {
-    this._savedEmails = value;
-  }
-
-  get segmentChoices(): any {
-    return this._segmentChoices;
-  }
-
-  set segmentChoices(value: any) {
-    this._segmentChoices = value;
-  }
-
-  get ssrRemarks(): any {
-    return this._ssrRemarks;
-  }
-
-  set ssrRemarks(value: any) {
-    this._ssrRemarks = value;
-  }
-
-  get timaticInfo(): any {
-    return this._timaticInfo;
-  }
-
-  set timaticInfo(value: any) {
-    this._timaticInfo = value;
-  }
-
-  get travelDocument(): any {
-    return this._travelDocument;
-  }
-
-  set travelDocument(value: any) {
-    this._travelDocument = value;
-  }
-
-  get visaInfo(): any {
-    return this._visaInfo;
-  }
-
-  set visaInfo(value: any) {
-    this._visaInfo = value;
-  }
-  get freeCheckedBagAllowance(): number {
-    return this._freeCheckedBagAllowance;
-  }
-
-  set freeCheckedBagAllowance(value: number) {
-    this._freeCheckedBagAllowance = value;
-  }
-
-  get freeCarryOnBagAllowance(): number {
-    return this._freeCarryOnBagAllowance;
-  }
-
-  set freeCarryOnBagAllowance(value: number) {
-    this._freeCarryOnBagAllowance = value;
-  }
-
-  get freeCheckedBagAllowanceMaxWeight(): number {
-    return this._freeCheckedBagAllowanceMaxWeight;
-  }
-  set freeCheckedBagAllowanceMaxWeight(value: number) {
-    this._freeCheckedBagAllowanceMaxWeight = value;
-  }
-
-  get freeCheckedBagAllowanceWeightUnit(): string {
-    return this._freeCheckedBagAllowanceWeightUnit;
-  }
-  set freeCheckedBagAllowanceWeightUnit(value: string) {
-    this._freeCheckedBagAllowanceWeightUnit = value;
-  }
-
-  get freeCheckedBagAllowanceLabel(): string {
-    return this._freeCheckedBagAllowanceLabel;
-  }
-  set freeCheckedBagAllowanceLabel(value: string) {
-    this._freeCheckedBagAllowanceLabel = value;
-  }
-
-  get freeCheckedBagAllowenceExtraWeight(): any {
-    return this._freeCheckedBagAllowenceExtraWeight;
-  }
-  set freeCheckedBagAllowenceExtraWeight(value: any) {
-    this._freeCheckedBagAllowenceExtraWeight = value;
-  }
-
-  get freeCarryOnBagAllowanceUnits(): any {
-    return this._freeCarryOnBagAllowanceUnits;
-  }
-  set freeCarryOnBagAllowanceUnits(value: any) {
-    this._freeCarryOnBagAllowanceUnits = value;
-  }
-
-  get isCarryOnDroppedOff(): boolean {
-    return this._isCarryOnDroppedOff;
-  }
-  set isCarryOnDroppedOff(value: boolean) {
-    this._isCarryOnDroppedOff = value;
-  }
-
-  get bagsMaxAllowableWeight(): number {
-    return this._bagsMaxAllowableWeight;
-  }
-  set bagsMaxAllowableWeight(value: number) {
-    this._bagsMaxAllowableWeight = value;
-  }
-
-  get bagsOverweightUnitCharge(): number {
-    return this._bagsOverweightUnitCharge;
-  }
-  set bagsOverweightUnitCharge(value: number) {
-    this._bagsOverweightUnitCharge = value;
-  }
-
-  get numPaidBags(): number {
-    return this._numPaidBags;
-  }
-  set numPaidBags(value: number) {
-    this._numPaidBags = value;
-  }
-
-  get numPaidAndUsedBags(): number {
-    return this._numPaidAndUsedBags;
-  }
-  set numPaidAndUsedBags(value: number) {
-    this._numPaidAndUsedBags = value;
-  }
-
-  get numPaidUsedBags(): number {
-    return this._numPaidUsedBags;
-  }
-  set numPaidUsedBags(value: number) {
-    this._numPaidUsedBags = value;
-  }
-
-  get numRedeemedBags(): number {
-    return this._numRedeemedBags;
-  }
-  set numRedeemedBags(value: number) {
-    this._numRedeemedBags = value;
-  }
-
-  get numRedeemedUsedBags(): number {
-    return this._numRedeemedUsedBags;
-  }
-  set numRedeemedUsedBags(value: number) {
-    this._numRedeemedUsedBags = value;
-  }
-
-  get numRedeemedAndUsedBags(): number {
-    return this._numRedeemedAndUsedBags;
-  }
-  set numRedeemedAndUsedBags(value: number) {
-    this._numRedeemedAndUsedBags = value;
-  }
-
-  get numPaidCarryOnBags(): number {
-    return this._numPaidCarryOnBags;
-  }
-  set numPaidCarryOnBags(value: number) {
-    this._numPaidCarryOnBags = value;
-  }
-
-  get numPaidBags20K(): number {
-    return this._numPaidBags20K;
-  }
-  set numPaidBags20K(value: number) {
-    this._numPaidBags20K = value;
-  }
-
-  get numPaidAndUsedBags20K(): number {
-    return this._numPaidAndUsedBags20K;
-  }
-  set numPaidAndUsedBags20K(value: number) {
-    this._numPaidAndUsedBags20K = value;
-  }
-
-  get numPaidUsedBags20K(): number {
-    return this._numPaidUsedBags20K;
-  }
-  set numPaidUsedBags20K(value: number) {
-    this._numPaidUsedBags20K = value;
-  }
-
-  get numCheckedInBags(): number {
-    return this._numCheckedInBags;
-  }
-  set numCheckedInBags(value: number) {
-    this._numCheckedInBags = value;
-  }
-
-  get numCheckedInBags20(): number {
-    return this._numCheckedInBags20;
-  }
-  set numCheckedInBags20(value: number) {
-    this._numCheckedInBags20 = value;
-  }
-
-  get numCarryOnBags(): number {
-    return this._numCarryOnBags;
-  }
-  set numCarryOnBags(value: number) {
-    this._numCarryOnBags = value;
-  }
-
-  get totalDue(): number {
-    return this._totalDue;
-  }
-  set totalDue(value: number) {
-    this._totalDue = value;
-  }
-
-  get numBagsDroppedOff(): number {
-    return this._numBagsDroppedOff;
-  }
-  set numBagsDroppedOff(value: number) {
-    this._numBagsDroppedOff = value;
-  }
-
-  get numBagsDroppedOff20KG(): number {
-    return this._numBagsDroppedOff20KG;
-  }
-  set numBagsDroppedOff20KG(value: number) {
-    this._numBagsDroppedOff20KG = value;
-  }
-
-  get numCheckedInBagsPremier(): number {
-    return this._numCheckedInBagsPremier;
-  }
-  set numCheckedInBagsPremier(value: number) {
-    this._numCheckedInBagsPremier = value;
-  }
-
-  get nameRefNumber(): string {
-    return this._nameRefNumber;
-  }
-  set nameRefNumber(value: string) {
-    this._nameRefNumber = value;
-  }
-
-  get bagsStack(): Array<AncillaryInt> {
-    return this._bagStack;
-  }
-  set bagStack(value: Array<AncillaryInt>) {
-    this._bagStack = value;
-  }
-
-  get paidBags(): number {
-    //return this._ancillaries._collection.filter((ancillary) => ancillary.type === )
-    return 2
-  }
-
-  get seats(): Array<SeatPassanger> {
-    return this._seats;
-  }
-  set seats(value: Array<SeatPassanger>) {
-    this._seats = value;
-  }
-
-  public getBagsInclude(freeBaggagePerLegsArray: Array<FreeBaggageAllowancePerLegsArray>, freeBaggage: FreeBaggageAllowance): { bagChecked: number, carryOn: number } {
-    let bagChecked = 0;
-    let carryOn = 0;
-    if (freeBaggagePerLegsArray && freeBaggagePerLegsArray.length > 0) {
-      if (freeBaggagePerLegsArray[0].freeBaggageAllowance) {
-        const freeBaggageAllowance = freeBaggagePerLegsArray[0].freeBaggageAllowance;
-        bagChecked = freeBaggageAllowance.checked;
-        carryOn = freeBaggageAllowance.carryOn;
-      }
-    }
-    else {
-      bagChecked = freeBaggage.checked;
-      carryOn = freeBaggage.carryOn;
-    }
-    return {
-      bagChecked,
-      carryOn
+  constructor(passenger?: BookedTravelerInt) {
+    if(passenger){
+      //this.frequentFlierNumber = passenger.frequentFlierNumber; //pendiente
+      this.classificationPaxType = passenger.classificationPaxType;
+      this.checkinStatus = passenger.checkinStatus;
+      this.passengerType = passenger.passengerType;
+      this.checkinSelected = false;
+      this.showAdditionalInfo = true;
+      this.isChild = passenger.classificationPaxType == PAX_TYPE.CHILD ? true : false;
+
+      /////
+      this.allTicketNumbers = passenger.allTicketNumbers;
+      this.ancillaries = passenger.ancillaries;
+      this.bookingClasses = passenger.bookingClasses;
+      this.paxType = passenger.paxType;
+      this.frequentFlyerNumber = passenger.frequentFlyerNumber ?? passenger.corporateFrequentFlyerNumber;
+      this.corporateFrequentFlyerNumber = passenger.corporateFrequentFlyerNumber;
+      this.frequentFlyerProgram = passenger.frequentFlyerProgram ?? passenger.corporateFrequentFlyerProgram;
+      this.isCorporateFrequentFlyer = passenger.corporateFrequentFlyerNumber && passenger.corporateFrequentFlyerProgram;
+      this.countryOfResidence = passenger.countryOfResidence;
+      this.dateOfBirth = passenger.dateOfBirth;
+      this.declinedEmergencyContact = passenger.declinedEmergencyContact
+      this.destinationAddress = passenger.destinationAddress;
+      this.displayName = passenger.displayName;
+      this.email = passenger.email;
+      this.firstName = passenger.firstName;
+      this.lastName = passenger.lastName;
+      this.gender = passenger.gender;
+      this.id = passenger.id;
+      this.ineligibleReasons = passenger.ineligibleReasons;
+      this.infant = passenger.infant;
+      this.isEligibleToCheckin = passenger.isEligibleToCheckin;
+      this.isOverBookingEligible = passenger.isOverBookingEligible;
+      this.isOverBookingOfferAccepted = passenger.overBookingInfo?.accepted ? passenger.overBookingInfo.accepted : false;
+      this.isSelectedToCheckin = passenger.isSelectedToCheckin;
+      this.isSkyPriority = passenger.isSkyPriority;
+      this.ktn = passenger.ktn;
+      this.loyalty = passenger.loyalty;
+      this.missingCheckinRequiredFields = passenger.missingCheckinRequiredFields;
+      this.nameRefNumber = passenger.nameRefNumber;
+      this.phones = passenger.phones;
+      this.redressNumber = passenger.redressNumber;
+      this.savedEmails = passenger.savedEmails;
+      this.segmentChoices = passenger.segmentChoices;
+      this.ssrRemarks = passenger.ssrRemarks;
+      this.timaticInfo = passenger.timaticInfo;
+      this.travelDocument = passenger.travelDocument;
+      this.visaInfo = passenger.visaInfo;
+      this.ssrCodes = passenger.ssrRemarks?.ssrCodes || [];
+
+      /////
+      this.benefit = passenger.benefit;
+      this.freeBaggageAllowancePerLegsArray = passenger.freeBaggageAllowancePerLegsArray;
+      this.freeBaggageAllowance = passenger.freeBaggageAllowance;
+      this.checkedBags = passenger.checkedBags;
+      this.checkedBags20KG = passenger.checkedBags20KG;
+      this.carryOnChecked = passenger.carryOnChecked ? 1 : 0;
+
+      this.getStackBags();
+      this.getSeatBenifit(passenger.benefit);
+      this.getSeatPassanger(passenger.segmentChoices)
+      this.getBookingClasse(passenger.bookingClasses);
+      this.bags(passenger);
+      // SSR Remarks
     }
   }
 
-  public getStackBags(freeCheckedBagAllowance, ancillaries) {
-    for (let i = 0; i < freeCheckedBagAllowance; i++) {
-      this.bagsStack.push({
+  //#region  StackBags
+
+  //Función que permite generar la pila de maletas
+  private getStackBags() {
+    //region maletas incluidas
+    const includeBags = this.getBagsInclude(this.freeBaggageAllowancePerLegsArray, this.freeBaggageAllowance);
+    const {bagsChecked,bagsCarryOn} = includeBags;
+    bagsChecked.map((bag,i) => {
+      this.bagStack.push({
+        idBag: getUniqueId(4),
         commercialName: '',
         emdConsummedAtIssuance: '',
-        legCode: '',
+        legCode: bag.legCode,
         quantity: 1,
         redeemed: false,
         used: i < this.checkedBags,
-        redeemedCP: false,
+        groupCode: GROUP_CODE.BAGS,
+        selected: i >= this.checkedBags,
+        type: '',
+        rficSubcode: '',
+        bagWeight: bag.bagWeight,
+        paid: false,
+        statusBag: StatusBag.INCLUDE
+      })
+    });
+    //region maletas incluidas
+
+    //region maletas en redencion sin aplicar
+    const benefitBags = this.getStackBagsBenifit(this.benefit);
+    benefitBags.map((bag,i) => {
+      this.bagStack.push({
+        idBag: getUniqueId(4),
+        commercialName: '',
+        emdConsummedAtIssuance: '',
+        legCode: bag.legCode,
+        quantity: 1,
+        redeemed: true,
+        used: (i+1) < benefitBags.length,
         groupCode: GROUP_CODE.BAGS,
         selected: false,
         type: '',
-        rficSubcode: ''
+        rficSubcode: '',
+        bagWeight: bag.bagWeight,
+        paid: false,
+        redeemedApplied: false,
+        statusBag: StatusBag.REDEEMED
       })
-    }
+    });
+    //region maletas en redencion sin aplicar
 
-    for (const acillary of ancillaries._collection) {
+    //region maletas pagadas
+    for (const acillary of this.ancillaries._collection) {
+      const bagWeight = BagsWeightCode["20KG"].includes(acillary.rficSubcode) ? BagsWeight._20KG : (BagsWeightCode["25KG"].includes(acillary.rficSubcode) ? BagsWeight._25KG : BagsWeight._32KG)
       this.bagStack.push(
         {
+          idBag: getUniqueId(4),
           ...acillary,
-          selected: false,
+          selected: !acillary.used,
+          bagWeight,
+          paid: acillary.redeemed ? false : true,
+          redeemedApplied: acillary.redeemed,
+          statusBag: acillary.redeemed ? StatusBag.REDEEMED_APPLIED : StatusBag.PAID,
         }
       )
     }
-
-
+    //region maletas pagadas
   }
 
-  public getStackBagsBenifit(benefit: Benefit) {
+  //Función que permite obtener las maletas incluidas de acuerdo al response recibido del pnrlookup
+  private getBagsInclude(freeBaggagePerLegsArray: Array<FreeBaggageAllowancePerLegsArray>, freeBaggage: FreeBaggageAllowance): { bagsChecked: BagStackInt[], bagsCarryOn: BagStackInt[] } {
+    let bagsChecked: BagStackInt[] = []
+    let bagsCarryOn: BagStackInt[] = []
+    if (freeBaggagePerLegsArray?.length > 0) {
+      for (let freeBaggage of freeBaggagePerLegsArray) {
+        const freeBaggageAllowance = freeBaggage.freeBaggageAllowance;
+        const bagCheckedWeight = freeBaggageAllowance.checkedWeightCollection.find(x => x.checkedWeightUnit == WeightUnit.KG).checkedFreeWeight;
+        for(let i= 0; i < freeBaggageAllowance.checked; i++){
+          const bagWeight = BagsWeightForWeight["20KG"].includes(`${bagCheckedWeight}`) ? BagsWeight._20KG : (BagsWeightForWeight["25KG"].includes(`${bagCheckedWeight}`) ? BagsWeight._25KG : BagsWeight._32KG)
+          const bag: BagStackInt = {
+            legCode: freeBaggage.legCode,
+            bagWeight
+          }
+          bagsChecked.push(bag);
+        }
+        /*condicionar para carrion cuando si y cuando no agregarlas a la pila de incluidas
+        for(let i= 0; i < freeBaggageAllowance.carryOn; i++){
+          const bagCarryon: BagStackInt = {
+            legCode: freeBaggage.legCode
+          }
+          bagsChecked.push(bagCarryon);
+        }*/
+      }
+    }
+    this.freeCarryOnBagAllowance = bagsChecked?.length;
+    this.freeCheckedBagAllowance = bagsCarryOn?.length;
+    return {
+      bagsChecked,
+      bagsCarryOn
+    }
+  }
+
+  //Función que permite obtener las maletas de redención de acuerdo al response recibido del pnrlookup
+  private getStackBagsBenifit(benefit: Benefit): BagStackInt[] {
+    let bagsCheckedBenefit: BagStackInt[] = []
     const benefitData: TierBenefit = benefit?._collection ? benefit._collection[0] : undefined//passengerInfo.benefit._collection[0];
     if (benefitData) {
-      this._bagsBenefit = [];
-      if (benefitData.bagBenefit && benefitData.bagBenefit.freeBagAllowance.checked > 0) {
-        this._bagsBenefit.push({
+      this.bagsBenefit = [];
+      const bagsCount = benefitData.bagBenefit.freeBagAllowance.checked;
+      if (benefitData.bagBenefit && bagsCount > 0) {
+        this.bagsBenefit.push({
           title: benefitData.bagBenefit.description,
-          desc: 'freeBagBenefit_' + benefitData.bagBenefit.freeBagAllowance.checked,
+          desc: 'freeBagBenefit_' + bagsCount,
           code: benefitData.bagBenefit.reason,
-          count: benefitData.bagBenefit.freeBagAllowance.checked,
+          count: bagsCount,
         });
+        const {legCode} = benefitData.bagBenefit;
+        const appliedBags = this.ancillaries._collection.filter(x=> x.legCode == legCode && x.redeemed)?.length || 0;
+        for(let i= 0; i < (bagsCount-appliedBags); i++){
+            const bag: BagStackInt = {
+              legCode: legCode,
+              bagWeight: BagsWeight._25KG
+            }
+            bagsCheckedBenefit.push(bag);
+        }
       }
 
       if (benefitData.bagBenefitCobrand && benefitData.bagBenefitCobrand.freeBagAllowanceByCardList) {
-
         for (var i = 0; i < benefitData.bagBenefitCobrand.freeBagAllowanceByCardList.length; i++) {
           var benefitCobrand = benefitData.bagBenefitCobrand.freeBagAllowanceByCardList[i];
           if (!benefitCobrand.checked) continue;
-          this._bagsBenefit.push({
+          this.bagsBenefit.push({
             title: benefitCobrand.description,
             desc: 'freeBagBenefit_' + benefitCobrand.checked,
             code: benefitCobrand.cobrandCode,
@@ -864,25 +326,172 @@ export class Passenger {
         }
       }
     } else {
-      this._bagsBenefit = null;
+      this.bagsBenefit = null;
+    }
+    this.reedemBags = benefitData?.bagBenefit?.freeBagAllowance?.checked || 0;
+    return bagsCheckedBenefit
+  }
+
+  //Función que permite obtener el total de las maletas de 20kg sin usar
+  public get bags20Kg(){
+    return this.bagStack.filter(x=> x.bagWeight == BagsWeight._20KG && !x.used)?.length || 0;
+  }
+
+  //Función que permite obtener el total de las maletas de 25kg sin usar
+  public get bags25Kg(){
+    return this.bagStack.filter(x=> x.bagWeight == BagsWeight._25KG && x.statusBag != StatusBag.REDEEMED && !x.used)?.length || 0;
+  }
+
+  //Función que permite obtener el total de las maletas de 32kg sin usar
+  public get bags32Kg(){
+    return this.bagStack.filter(x=> x.bagWeight == BagsWeight._32KG && !x.used)?.length || 0;
+  }
+
+  //Función que permite obtener el total de las maletas redimidas
+  public get hasRedeemed(){
+    return this.bagStack.find(x=> x.statusBag == StatusBag.REDEEMED_APPLIED) ? true: false;
+  }
+
+  //Función que se usa al momento de aumentar una maleta en el contador de la columna de 20kg
+  public onPlus20kg(count: number){
+    const bags = this.bagStack.filter(x=> x.bagWeight == BagsWeight._20KG && !x.used);
+    bags.map((x,index)=> {if(index < count){x.selected = true}});
+    if(count > bags.length){
+      this.addBagToPay(BagsWeight._20KG);
+    }
+    //console.log('bagStack',this.bagStack)
+  }
+
+  //Función que se usa al momento de aumentar una maleta en el contador de la columna de 25kg
+  public onPlus25kg(count: number,extrasBags: BagAncillarieInt[]){
+    const bags = this.bagStack.filter(x=> x.bagWeight == BagsWeight._25KG && x.statusBag != StatusBag.REDEEMED && !x.used);
+    bags.map((x,index)=> {if(index < count){x.selected = true}});
+    if(count > bags.length){
+      const extraBags = extrasBags.find(x=> x.order == (this.bagStack.length + 1))
+      this.addBagToPay(BagsWeight._25KG,extraBags);
+    }
+    //console.log('bagStack',this.bagStack)
+  }
+
+  //Función que se usa al momento de aumentar una maleta en el contador de la columna de 32kg
+  public onPlus32kg(count: number){
+    const bags = this.bagStack.filter(x=> x.bagWeight == BagsWeight._32KG && !x.used);
+    bags.map((x,index)=> {if(index < count){x.selected = true}});
+    if(count > bags.length){
+      this.addBagToPay(BagsWeight._32KG);
+    }
+    console.log('bagStack',this.bagStack)
+  }
+
+  //Función que se usa al momento de quitar una maleta en el contador de cualquier columna, y se especifica sobre que columna ocurrio el evento
+  public onMinusBag(count: number, bagWeight:BagsWeight){
+    const bags = this.bagStack.filter(x=> x.bagWeight == bagWeight && !x.used && x.selected);
+    if(count < bags.length){
+      let lastBag = bags.reverse()[0];
+      if(lastBag.statusBag == StatusBag.TO_PAY){
+        this.bagStack = this.bagStack.filter(x=> x.idBag != lastBag.idBag);
+      }else{
+        lastBag.selected = false;
+      }
+    }
+    console.log('bagStack',this.bagStack)
+  }
+
+  //Función que se permite determinar si habilita el boton de agregar maletas en el contador de acuerdo a la columna indicada
+  public availableBagsAdd(bagWeight:BagsWeight){
+    const totalBags = 7;
+    if(bagWeight == BagsWeight._20KG){
+      return this.bagStack.filter(x=> x.bagWeight == BagsWeight._20KG && !x.used && x.selected == false)?.length > 0 ;
+    }else if(bagWeight == BagsWeight._25KG){
+      return (totalBags - this.bagStack?.length)>0;
+    }else if(bagWeight == BagsWeight._32KG){
+      return this.bagStack.filter(x=> x.bagWeight == BagsWeight._32KG && !x.used && x.selected == false)?.length > 0 ;
+    }else{
+      return (totalBags - this.bagStack?.length) > 0
     }
   }
+
+  //Función privada que se permite agregar maletas de un peso determinado por pagar a la pila de maletas
+  private addBagToPay(bagWeight:BagsWeight, extraBags?: BagAncillarieInt){
+    const bag: BagPassangerInt = {
+      idBag: getUniqueId(4),
+      commercialName: extraBags?.commercialName || '',
+      emdConsummedAtIssuance: '',
+      legCode: '',
+      quantity: 1,
+      used: false,
+      groupCode: GROUP_CODE.BAGS,
+      selected: true,
+      type: extraBags?.type || '',
+      rficSubcode: '',
+      bagWeight: bagWeight,
+      paid: false,
+      statusBag: StatusBag.TO_PAY,
+      currency: extraBags?.currency || undefined
+    }
+    this.bagStack.push(bag);
+  }
+
+  public getStatusBagColumn(isViewPremier: boolean = false){
+    const bagsReeemedAplied = this.bagStack.find(x => x.statusBag == StatusBag.REDEEMED_APPLIED && !x.used && x.selected);
+    const bagsToPay = this.bagStack.find(x => x.statusBag == StatusBag.TO_PAY && !x.used && x.selected);
+    let bagsInclude, bagsPaid;
+
+    if (isViewPremier) {
+      bagsInclude = this.bagStack.find(x => x.statusBag == StatusBag.INCLUDE && !x.used && x.selected && x.bagWeight != BagsWeight._32KG);
+      bagsPaid = this.bagStack.find(x => x.statusBag == StatusBag.PAID && !x.used && x.selected);
+    } else {
+      bagsInclude = this.bagStack.find(x => x.statusBag == StatusBag.INCLUDE && !x.used && x.selected);
+      bagsPaid = this.bagStack.find(x => x.statusBag == StatusBag.PAID && !x.used && x.selected && x.bagWeight != BagsWeight._25KG);
+    }
+
+    if(bagsToPay) {
+      return StatusBag.TO_PAY;
+    }else if (bagsPaid) {
+      return StatusBag.PAID;
+    }else if (bagsReeemedAplied) {
+      return StatusBag.REDEEMED_APPLIED;
+    }else if(bagsInclude)
+      return StatusBag.INCLUDE;
+    else
+      return StatusBag.NONE
+  }
+
+  public get getTotalAmountBagColumn(){
+    const bagsToPay = this.bagStack.find(x => x.statusBag == StatusBag.TO_PAY && !x.used && x.selected);
+    let total = 0;
+    if(bagsToPay) {
+      this.bagStack.filter(x => x.statusBag == StatusBag.TO_PAY && !x.used && x.selected).map(x=> total += x?.currency?.total)
+    }
+    return total;
+  }
+
+  public get getCurrencyCodeBagsToPay(){
+    let currencyCode = 'MXN';
+    const bagsToPay = this.bagStack.find(x => x.statusBag == StatusBag.TO_PAY && !x.used && x.selected);
+    if(bagsToPay) {
+      currencyCode = bagsToPay.currency?.currencyCode;
+    }
+    return currencyCode;
+  }
+
+  //#endregion StackBags
 
   public getSeatBenifit(benefit: Benefit) {
     const benefitData: TierBenefit = benefit ? benefit._collection[0] : undefined//passengerInfo.benefit._collection[0];
     if (benefitData) {
-      this._seatBenefit = benefitData.seatBenefits;
-      this._seatBenefit.label = "freeSeatUpgradeBenefit";
+      this.seatBenefit = benefitData.seatBenefits;
+      this.seatBenefit.label = "freeSeatUpgradeBenefit";
     } else {
-      this._seatBenefit = null;
+      this.seatBenefit = null;
     }
   }
 
   public getSeatPassanger(segmentChoices: BookedSegmentChoiceCollection) {
-    this._seats = [];
+    this.seats = [];
     // api seats is the actual assigned seat of a passenger on the api
-    this._apiSeats = [];
-    this._apiSeatsPaids = [];
+    this.apiSeats = [];
+    this.apiSeatsPaids = [];
     segmentChoices?._collection.map(x => {
       const seat_ = x.seat;
       let seat: SeatPassanger = {};
@@ -890,10 +499,10 @@ export class Passenger {
       if (seat_) {
         seat.code = seat_.code.charAt(0) == "0" ? seat_.code.substring(1, seat_.code.length) : seat_.code;
         seat.paidSeat = x.paidSeat;
-        if(seat.paidSeat){ //Asiento pagado
+        if (seat.paidSeat) { //Asiento pagado
           seat.currency = x.seatCost.currencyCode;
           seat.status = SeatPassangerEstatus.PAID;
-        }else{
+        } else {
           seat.status = SeatPassangerEstatus.ASSIGNED;
         }
 
@@ -911,11 +520,11 @@ export class Passenger {
 
         //is this a pre-paid seat?
         if (x._meta && x._meta.class === "PaidSegmentChoice") {
-          this._prePaidSeat = true;
+          this.prePaidSeat = true;
         }*/
         //KS22-308
         if (seat.paidSeat) {
-          this._apiSeatsPaids.push(seat);
+          this.apiSeatsPaids.push(seat);
         }
       }
       else {
@@ -923,38 +532,38 @@ export class Passenger {
         seat.status = SeatPassangerEstatus.NO_ASSIGNED;
         seat.paymentDue = false;
       }
-      this._seats.push(seat);
+      this.seats.push(seat);
     });
     // for when seat upgrades are removed we need to revert back to the reservation seats
-    this._apiSeats = [];
-    for (var seatIndex = 0; seatIndex < this._seats.length; seatIndex++) {
-      var seat = this._seats[seatIndex];
-      this._apiSeats.push({ "code": seat.code });
+    this.apiSeats = [];
+    for (var seatIndex = 0; seatIndex < this.seats.length; seatIndex++) {
+      var seat = this.seats[seatIndex];
+      this.apiSeats.push({ "code": seat.code });
     }
   }
 
-  public getStatusSeatPreview(){
-    const seatsPending = this.seats.find(x=> x.status == SeatPassangerEstatus.PENDING_PAYMENT);
-    const seatsPaid = this.seats.find(x=> x.status == SeatPassangerEstatus.PAID);
-    const seatsAssigned = this.seats.find(x=> x.status == SeatPassangerEstatus.ASSIGNED);
-    if(seatsPending){
+  public getStatusSeatPreview() {
+    const seatsPending = this.seats.find(x => x.status == SeatPassangerEstatus.PENDING_PAYMENT);
+    const seatsPaid = this.seats.find(x => x.status == SeatPassangerEstatus.PAID);
+    const seatsAssigned = this.seats.find(x => x.status == SeatPassangerEstatus.ASSIGNED);
+    if (seatsPending) {
       return SeatPassangerEstatus.PENDING_PAYMENT;
     }
-    if(seatsPaid){
+    if (seatsPaid) {
       return SeatPassangerEstatus.PAID;
     }
-    if(seatsAssigned){
+    if (seatsAssigned) {
       return SeatPassangerEstatus.ASSIGNED;
-    }else{
+    } else {
       return SeatPassangerEstatus.NO_ASSIGNED;
     }
   }
 
   public getBookingClasse(bookingClasses: BookingClasses) {
     if (bookingClasses?._collection?.length > 0) {
-      this._cabinClass = bookingClasses._collection[0].bookingCabin == 'Y' ? 'Normal' : 'Priority';
+      this.cabinClass = bookingClasses._collection[0].bookingCabin == 'Y' ? 'Normal' : 'Priority';
     } else {
-      this._cabinClass = 'Normal';
+      this.cabinClass = 'Normal';
     }
   }
 
@@ -1028,12 +637,11 @@ export class Passenger {
 
     this.loyalty = passengerInfo.loyalty?.length > 0 ? passengerInfo.loyalty[0] : passengerInfo.loyalty;
 
+
     this.bagsMaxAllowableWeight = 45;
     this.bagsOverweightUnitCharge = 99.0;
 
     this.numPaidBags = 0;
-    this.numPaidAndUsedBags = 0;
-    this.numPaidUsedBags = 0;
 
     this.numRedeemedBags = 0;
     this.numRedeemedUsedBags = 0;
@@ -1043,8 +651,6 @@ export class Passenger {
 
     // 20Kg
     this.numPaidBags20K = 0;
-    this.numPaidAndUsedBags20K = 0;
-    this.numPaidUsedBags20K = 0;
 
     if (passengerInfo.ancillaries && passengerInfo.ancillaries._collection &&
       passengerInfo.ancillaries._collection.length) {
@@ -1065,8 +671,8 @@ export class Passenger {
           catch (e) {
             console.error(e);
           }
-
           if (ancillary.groupCode && ancillary.groupCode === 'BG') {
+
             // set redeemed bag benefits
             if (ancillary.redeemed) {
               this.numRedeemedAndUsedBags++;
@@ -1078,31 +684,12 @@ export class Passenger {
               continue;
             }
             // paid bags
-            if (ancillary.used) {
-              // maletas usadas
-              /**
-               * PENDIENTE
-               *
-              if (!dataStore.findCodebag20Kg(ancillary.rficSubcode)) {
-                this.numPaidAndUsedBags = this.numPaidAndUsedBags + 1;
-                this.numPaidUsedBags += 1;
-              }
-              else {
-                this.numPaidAndUsedBags20K = this.numPaidAndUsedBags20K + 1;
-                this.numPaidUsedBags20K = this.numPaidUsedBags20K + 1;
-              }*/
-            } else {
-              // maletas no usadas
-              /*
-               * PENDIENTE
-              if (!dataStore.findCodebag20Kg(ancillary.rficSubcode)) {
-                this.numPaidUsedBags = this.numPaidUsedBags + 1;
-                this.numPaidBags += 1;
-              }
-              else {
-                this.numPaidBags20K = this.numPaidBags20K + 1;
-                this.numPaidUsedBags20K = this.numPaidUsedBags20K + 1;
-              }*/
+            const bag20kg = BagsWeightCode["20KG"].includes(ancillary.rficSubcode);
+            if (bag20kg) {
+              this.numPaidBags20K++;
+            }
+            else {
+              this.numPaidBags++;
             }
           }
         }
@@ -1122,8 +709,9 @@ export class Passenger {
       this.numBagsDroppedOff20KG = passengerInfo.checkedBags20KG;
     }
     this.numCheckedInBagsPremier = 0;
+
     // Paid Ancillaries
-    this._paidAncillaries = this.ancillaries._collection.map(function (bag) {
+    this.paidAncillaries = this.ancillaries._collection.map(function (bag) {
       bag.weight = ''//dataStore.findCodebag20Kg(bag.rficSubcode) ? 20 : 25;//pendiente
       return bag;
     });
@@ -1132,7 +720,3 @@ export class Passenger {
   }
 
 }
-
-
-
-

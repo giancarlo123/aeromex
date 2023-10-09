@@ -1,4 +1,4 @@
-import {CHECKIN_STATUS, FARES_FAMILY, FLIGHT_STATUS, GROUP_CODE, MARKET_FLIGHT, REGION_KEY} from "@app/enums";
+import {BagsWeight, CHECKIN_STATUS, FARES_FAMILY, FLIGHT_STATUS, GROUP_CODE, MARKET_FLIGHT, REGION_KEY} from "@app/enums";
 
 export interface Meta {
     class: string;
@@ -77,15 +77,17 @@ export interface AncillariesInt {
 export interface AncillaryInt {
   commercialName: string;
   emdConsummedAtIssuance: string;
+  extraBags?: any;
+  extraBags20KG?: any;
+  extraWeight?: any;
   groupCode: GROUP_CODE;
   legCode: string;
   quantity: number;
-  redeemed: boolean;
-  redeemedCP: boolean
-  rficSubcode: string
+  redeemed?: boolean;
+  rficSubcode: string;
   type: string;
   used: boolean;
-  selected?: boolean
+  selected?: boolean;
   currency?: CurrencyValueInt;
   weight?: string;
 }
