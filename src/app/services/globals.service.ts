@@ -119,10 +119,13 @@ export class GlobalsService {
     if (this.selectedTrip) {
       return this.selectedTrip;
     }
-    const sessionSelectedTrip = sessionStorage.getItem('selectedTrip') || '';
-    const sessionTrip = sessionSelectedTrip ? JSON.parse(sessionSelectedTrip) : {};
-    this.selectedTrip = sessionTrip;
-    return sessionTrip;
+    let segmentSelectedTrip = sessionStorage.getItem('selectedTrip') || '';
+    this.selectedTrip = new Segment();
+    if(segmentSelectedTrip){
+      segmentSelectedTrip = JSON.parse(segmentSelectedTrip);
+      Object.assign(this.selectedTrip,segmentSelectedTrip)
+    }
+    return this.selectedTrip;
   }
 
   setPassengers(passengers: Array<Passenger>): void {

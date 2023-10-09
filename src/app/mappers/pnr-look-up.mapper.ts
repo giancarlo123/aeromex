@@ -77,7 +77,7 @@ export class PnrLookUpMapper {
   private static buildFlightSegments(cart: BookedTravelerCollectionInt, leg: BookedLegInt) {
     let segments: Segment[] = [];
     leg.segments?._collection?.forEach(segment => {
-      segments.push(new Segment(cart, segment.segment));
+      segments.push(new Segment({cart, segment:segment.segment}));
     })
     return segments;
   }

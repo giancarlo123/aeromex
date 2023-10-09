@@ -4,6 +4,7 @@
   width: 100%;
 
   .AmBagsTable-content{
+    min-height: 290px;
     overflow: hidden;
     position: relative;
     width: 100%;
@@ -142,6 +143,11 @@
       gap: 15px;
       height: 100%;
       width: 100%;
+    }
+    .status-global{
+      span{
+        text-transform: uppercase;
+      }
     }
   }
 }
