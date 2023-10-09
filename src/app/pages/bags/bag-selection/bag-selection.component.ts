@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { BagsWeight, StatusBag } from '@app/enums';
+import { BagsWeight, FARES_FAMILY, StatusBag } from '@app/enums';
 import { BagAncillarieInt } from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
@@ -22,6 +22,8 @@ export class BagSelectionComponent implements OnInit {
    passengerSelected: Passenger[];
    extraBags: BagAncillarieInt[]=[];
 
+   FARES_FAMILY = FARES_FAMILY;
+   fareFamily:FARES_FAMILY;
    bagsToPay: boolean = false;
    totalAmountBags: number = 0;
    currencyCodeBags: string = 'MXN';
@@ -42,11 +44,15 @@ export class BagSelectionComponent implements OnInit {
 
    initPage() {
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
+    this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
     this.passengerSelected = this._globalService.getPassengers();
     this.language = this._traslateService.currentLang;
     this.getAncillaries();
   }
 
+  getStateGlobal(){
+
+  }
 
   get hasBags20Kg(){
     const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._20KG));
@@ -60,6 +66,11 @@ export class BagSelectionComponent implements OnInit {
 
   get hasRedeeme(){
     const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.statusBag == StatusBag.REDEEMED || bag.statusBag == StatusBag.REDEEMED_APPLIED));
+    return existsBags ? true: false;
+  }
+
+  get hasBagsSelected(){
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.selected));
     return existsBags ? true: false;
   }
 
@@ -83,11 +94,18 @@ export class BagSelectionComponent implements OnInit {
     this.totalAmountBags = data?.totalAmountBags || 0;
     this.currencyCodeBags = data?.currencyCodeBags;
     this.bagsToPay = this.totalAmountBags > 0
-
   }
 
   onBack(){
     this._router.navigate(['/menuPassengerSelection']);
+  }
+
+  onContinue(){
+    if(this.bagsToPay){
+      this._router.navigate(['/payment/paymentSelect']);
+    }else if(this.hasBagsSelected){
+      this._router.navigate(['/review-bags/luggageWeighing']);
+    }
   }
   //#endregion Events
 }

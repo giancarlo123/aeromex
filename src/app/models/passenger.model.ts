@@ -182,7 +182,7 @@ export class Passenger {
       this.getSeatBenifit(passenger.benefit);
       this.getSeatPassanger(passenger.segmentChoices)
       this.getBookingClasse(passenger.bookingClasses);
-      this.bags(passenger);
+      //this.bags(passenger);
       // SSR Remarks
     }
   }

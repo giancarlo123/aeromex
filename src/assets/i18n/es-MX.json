@@ -262,6 +262,9 @@
         "bags32Kg": "de 32kg",
         "bagsPayment": "Pagados",
         "price": "Precio"
+      },
+      "footer-extas":{
+        "redeem": "Algunos pasajeros cuentan con una maleta sin costo de 25 kg. Redímelas ahora."
       }
     },
     "bags-payment":{
@@ -272,6 +275,12 @@
     "bag-redeem":{
       "redeem": "Redimir",
       "redeemed": "Redimido"
+    },
+    "bag-status":{
+      "none": "---",
+      "include": "Incluida",
+      "paid": "Pagado",
+      "redeemedAplied": "Remidido"
     }
   },
   "modalPremierDisclaimer": {

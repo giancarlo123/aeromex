@@ -46,16 +46,6 @@ export class AmBagsTableComponent implements OnInit {
   // #region Functions internals
   initPage(){
     this.getStatusGlobalBags();
-
-    switch (this.fareFamily) {
-      case FARES_FAMILY.BASIC:
-      case FARES_FAMILY.CLASSIC:
-        break
-      case FARES_FAMILY.AMPLUS:
-        break
-      case FARES_FAMILY.PREMIER:
-        break;
-    }
   }
 
   getStatusGlobalBags(){
@@ -82,11 +72,16 @@ export class AmBagsTableComponent implements OnInit {
       this.passengers.map(x=> {
         const bags = x.bagStack.filter(bag=> bag.statusBag == StatusBag.TO_PAY);
         bags?.map(x=> {
-          this.totalAmountBags += x.currency?.total;
-          this.currencyCodeBags = x.currency.currencyCode
+          this.totalAmountBags += x.currency?.total || 0;
+          this.currencyCodeBags = x.currency?.currencyCode || ''
         })
       });
     }
+
+    this.updateBags.emit({
+      totalAmountBags : this.totalAmountBags,
+      currencyCodeBags: this.currencyCodeBags
+    });
   }
 
   //Función que permite tener el tota de maletas seleccionadas por tipo de peso
@@ -108,11 +103,6 @@ export class AmBagsTableComponent implements OnInit {
   }
   handleCountBags($event){
     this.getStatusGlobalBags();
-
-    this.updateBags.emit({
-      totalAmountBags : this.totalAmountBags,
-      currencyCodeBags: this.currencyCodeBags
-    });
   }
   // #endregion Events
 
