@@ -1,0 +1,126 @@
+<div id="poc-cuss" ng-controller="pocEmbrossController as pocCrtl">
+  <div class="container">
+
+      <div class="row">
+          <div class="col-md-4">
+              <h3 style="color: #000;">POC-Cuss</h3>
+          </div>
+      </div>
+
+      <div class="row mt-4">
+          <div class="col-md-6">
+              <div class="card-amount">
+                  <h4>BARCODE READER</h4>
+                  <div class="actions">
+                      <button class="btn btn-sm btn-primary" ng-click="pocCrtl.enableBarcodeReader()">Enable
+                      </button>
+                      <button class="btn btn-sm btn-danger" ng-click="pocCrtl.disableBarcodeReader()">Disable
+                      </button>
+                      <button class="btn btn-sm btn-info" ng-click="pocCrtl.readBarcodeReader()">Read
+                      </button>
+                  </div>
+                  <div class="terminal">
+                      <p *ngFor="let item of consoleBarcodeReader">> {{item}}</p>
+                  </div>
+              </div>
+          </div>
+          <div class="col-md-6">
+              <div class="card-amount">
+                  <h4>PASSPORT READER</h4>
+                  <div class="actions">
+                      <button class="btn btn-sm btn-primary" ng-click="pocCrtl.enablePassportReader()">Enable
+                      </button>
+                      <button class="btn btn-sm btn-danger" ng-click="pocCrtl.disablePassportReader()">Disable
+                      </button>
+                      <button class="btn btn-sm btn-info" ng-click="pocCrtl.readPassportReader()">Read
+                      </button>
+                      <button class="btn btn-sm btn-info" ng-click="pocCrtl.emulateReadPassportReader()">Emulate
+                          read
+                      </button>
+                  </div>
+                  <div class="terminal">
+                      <p *ngFor="let item of consoleBarcodeReader">> {{item}}</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <hr>
+      <div class="row">
+          <div class="col-md-12">
+              <div class="card-amount">
+                  <h4>Atb Printer</h4>
+                  <div class="actions">
+                      <button class="btn btn-sm btn-primary" ng-click="pocCrtl.enableAtbPrinter()">Enable
+                      </button>
+                      <button class="btn btn-sm btn-danger" ng-click="pocCrtl.disableAtbPrinter()">Disable
+                      </button>
+                      <button class="btn btn-sm btn-warning" ng-click="pocCrtl.isOKAtbPrinter()">Is Ok?
+                      </button>
+                      <button class="btn btn-sm btn-success" ng-click="pocCrtl.printAtbPrinter()">Print
+                      </button>
+                  </div>
+                  <div class="terminal">
+                      <p *ngFor="let item of consoleBarcodeReader">> {{item}}</p>
+                  </div>
+                  <div class="row">
+                      <div class="col-md-6">
+                          <p>Pectab</p>
+                          <textarea ng-model="pocCrtl.AtbPrinterPectab" style="width: 100%;"
+                                    rows="5"></textarea>
+                      </div>
+                      <div class="col-md-6">
+                          <p>Value</p>
+                          <textarea ng-model="pocCrtl.AtbPrinterValue" style="width: 100%;"
+                                    rows="5"></textarea>
+                      </div>
+                      <div class="col-md-12">
+                          <button class="btn btn-sm btn-info" ng-click="pocCrtl.AtbPrinterLoad()">Load Pectab
+                          </button>
+                          <button class="btn btn-sm btn-info" ng-click="pocCrtl.AtbPrinterData()">Print
+                          </button>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <div class="row">
+          <div class="col-md-12">
+              <div class="card-amount">
+                  <h4>BagTag</h4>
+                  <div class="actions">
+                      <button class="btn btn-sm btn-primary" ng-click="pocCrtl.enableBagtagPrinter()">Enable
+                      </button>
+                      <button class="btn btn-sm btn-danger" ng-click="pocCrtl.disableBagtagPrinter()">Disable
+                      </button>
+                      <button class="btn btn-sm btn-success" ng-click="pocCrtl.printBagtagPrinter()">Print Example
+                      </button>
+                      <button class="btn btn-sm btn-warning" ng-click="pocCrtl.printBagtagClear()">Clear Terminal
+                      </button>
+                  </div>
+                  <div class="terminal">
+                      <p *ngFor="let item of consoleBarcodeReader">> {{item}}</p>
+                  </div>
+                  <div class="row">
+                      <div class="col-md-6">
+                          <p>Pectab</p>
+                          <textarea ng-model="pocCrtl.BagtagPrinterPectab" id="" style="width: 100%;"
+                              rows="5"></textarea>
+                      </div>
+                      <div class="col-md-6">
+                          <p>Value</p>
+                          <textarea ng-model="pocCrtl.BagtagPrinterValue" id="" style="width: 100%;"
+                              rows="5"></textarea>
+                      </div>
+                      <div class="col-md-12">
+                          <button class="btn btn-sm btn-info" ng-click="pocCrtl.loadBagtagPrinter()">Load Pectab
+                          </button>
+                          <button class="btn btn-sm btn-info" ng-click="pocCrtl.printBagtagPrinterCustom()">Print
+                          </button>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+      </div>
+  </div>
+</div>

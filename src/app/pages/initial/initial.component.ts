@@ -14,6 +14,7 @@ import { GlobalsService } from '@services/globals.service';
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {ScanpassportModalComponent} from "@modals/scanpassport-modal/scanpassport-modal.component";
 import {SelectModalComponent} from "@modals/select-modal/select-modal.component";
+import { cussService } from '@app/services/cuss.service';
 
 @Component({
   selector: 'app-initial',
@@ -46,7 +47,8 @@ export class InitialComponent implements OnInit, OnDestroy {
     private apiServ: ApiService,
     private activeRoute: ActivatedRoute,
     private global: GlobalsService,
-    private modalService: NgbModal
+    private modalService: NgbModal,
+    private cussService: cussService
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
