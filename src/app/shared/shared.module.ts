@@ -1,8 +1,6 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {CommonModule, NgOptimizedImage} from '@angular/common';
 import { NavbarComponent } from '@components/navbar/navbar.component';
-//import { MatButtonModule } from '@angular/material/button';
-//import { MatKeyboardModule } from 'angular-onscreen-material-keyboard';
 import { ButtonComponent } from '@components/button/button.component';
 import { AmStatusbarComponent } from '@components/am-statusbar/am-statusbar.component';
 import { ChooseLanguageComponent } from '@components/choose-language/choose-language.component';
@@ -30,12 +28,12 @@ import { AMPMPipe, LoyaltyProgramsPipe } from '@pipes/loyalty-programs.pipe';
 import { AmShowVideoComponent } from './components/am-show-video/am-show-video.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AmScrollComponent } from '@components/am-scroll/am-scroll.component';
-import { AmCounterComponent } from './components/am-bags-table-components/am-counter/am-counter.component';
+import { AmCounterComponent } from '@components/am-bags-table-components/am-counter/am-counter.component';
 import { AmBagsBannerComponent } from '@components/am-bags-banner/am-bags-banner.component';
-import { AmBagsTableComponent } from './components/am-bags-table-components/am-bags-table/am-bags-table.component';
-import { AmBagsPassengerComponent } from './components/am-bags-table-components/am-bags-passenger/am-bags-passenger.component';
-import { AlertPremierDisclaimerComponent } from './modals/alert-premier-disclaimer/alert-premier-disclaimer.component';
-import { ConfirmPremierDislaimerComponent } from './modals/confirm-premier-dislaimer/confirm-premier-dislaimer.component';
+import { AmBagsTableComponent } from '@components/am-bags-table-components/am-bags-table/am-bags-table.component';
+import { AmBagsPassengerComponent } from '@components/am-bags-table-components/am-bags-passenger/am-bags-passenger.component';
+import { AlertPremierDisclaimerComponent } from '@modals/alert-premier-disclaimer/alert-premier-disclaimer.component';
+import { ConfirmPremierDislaimerComponent } from '@modals/confirm-premier-dislaimer/confirm-premier-dislaimer.component';
 import {ScanpassportModalComponent} from "@modals/scanpassport-modal/scanpassport-modal.component";
 import { SelectModalComponent } from './modals/select-modal/select-modal.component';
 import { AmPaxTitleComponent } from './components/am-pax-title/am-pax-title.component';
@@ -89,6 +87,7 @@ import { AmBagRedeemedComponent } from './components/am-bags-table-components/am
     PhoneInputComponent,
     AmPaxTitleComponent,
     IconFormCorrectComponent,
+    IconFormCorrectComponent,
     SelectModalComponent,
     AmBagsPaymentComponent,
     AmBagsFooterCountBagsComponent,
@@ -104,9 +103,6 @@ import { AmBagRedeemedComponent } from './components/am-bags-table-components/am
         AmStatusbarComponent,
         ChooseLanguageComponent,
         ClockComponent,
-        //MatButtonModule,
-        //MatKeyboardModule,
-        ChooseLanguageComponent,
         ButtonLanguagesComponent,
         FinderpnrModalComponent,
         TranslateModule,
@@ -140,15 +136,16 @@ import { AmBagRedeemedComponent } from './components/am-bags-table-components/am
         IconFormCorrectComponent,
         AmImageComponent,
         AMPMPipe,
-        NgbModule
+        NgbModule,
+        NgOptimizedImage
     ],
   imports: [
     TranslateModule,
     CommonModule,
-    //RouterModule,
     FormsModule,
     ReactiveFormsModule,
-    NgbModule
+    NgbModule,
+    NgOptimizedImage
   ]
 })
 export class SharedModule { }
