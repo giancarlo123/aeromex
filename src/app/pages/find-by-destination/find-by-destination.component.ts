@@ -8,14 +8,18 @@ import { ApiService } from '@services/api.service';
 import { GlobalsService } from '@services/globals.service';
 import { MessagesService } from '@services/messages.service';
 import { AmKeyboardService } from '@components/am-keyboard/am-keyboard.service';
+import {SharedModule} from "@shared/shared.module";
+import {CommonModule} from "@angular/common";
 import { Reservation } from '@app/models/reservation.model';
 import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE } from '@app/enums';
 import { Segment } from '@app/models/cart/segment.model';
 
 @Component({
+  standalone: true,
   selector: 'app-find-by-destination',
   templateUrl: './find-by-destination.component.html',
-  styleUrls: ['./find-by-destination.component.scss']
+  styleUrls: ['./find-by-destination.component.scss'],
+  imports: [SharedModule, CommonModule]
 })
 export class FindByDestinationComponent implements OnInit {
   destinationFromGroup: UntypedFormGroup = new UntypedFormGroup({

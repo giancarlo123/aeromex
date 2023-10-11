@@ -1,11 +1,10 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {ActivatedRoute, Params, Router} from '@angular/router';
+import {Params, Router} from '@angular/router';
 import {ImagesCmsService} from '@services/images-cms.service';
 import {TranslateService} from "@ngx-translate/core";
 import {environment} from "@env/environment";
 import {ChangeLangService} from "@services/change-lang.service";
 import {Subscription} from "rxjs";
-import {LangCmsService} from "@services/lang-cms.service";
 import { AmKeyboardService } from '@shared/components/am-keyboard/am-keyboard.service';
 import { ErrorInt, KioskProfileInt } from '@interfaces/';
 import { KioskProfileModel } from '@models/kiosk-profile.model';
@@ -14,11 +13,19 @@ import { GlobalsService } from '@services/globals.service';
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {ScanpassportModalComponent} from "@modals/scanpassport-modal/scanpassport-modal.component";
 import {SelectModalComponent} from "@modals/select-modal/select-modal.component";
+import { cussService } from '@app/services/cuss.service';
+import {SharedModule} from "@shared/shared.module";
+import {CommonModule} from "@angular/common";
 
 @Component({
+  standalone: true,
   selector: 'app-initial',
   templateUrl: './initial.component.html',
-  styleUrls: ['./initial.component.scss']
+  styleUrls: ['./initial.component.scss'],
+  imports: [
+    SharedModule,
+    CommonModule
+  ]
 })
 export class InitialComponent implements OnInit, OnDestroy {
   changeLangSub: Subscription;
@@ -40,13 +47,12 @@ export class InitialComponent implements OnInit, OnDestroy {
     private router: Router,
     private imagesServ: ImagesCmsService,
     private translate: TranslateService,
-    private langService: LangCmsService,
     private changeLangServ: ChangeLangService,
     private keyboardServ: AmKeyboardService,
     private apiServ: ApiService,
-    private activeRoute: ActivatedRoute,
     private global: GlobalsService,
-    private modalService: NgbModal
+    private modalService: NgbModal,
+    private cussService: cussService
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
@@ -57,7 +63,6 @@ export class InitialComponent implements OnInit, OnDestroy {
     this.global.clearAll()
     this.keyboardServ.destroy();
     this.cmsSuscribe = this.imagesServ.connectCms().subscribe( res => {
-      //bconsole.log('[responseCMS]: ', res);
       const value = res.upsellmodal[0].upsell;
       this.title = value.title;
       this.subtitle = value.textBenefit3;
@@ -74,7 +79,8 @@ export class InitialComponent implements OnInit, OnDestroy {
 
   }
   onClick(): void{
-    this.router.navigate(['languages']);
+    this.router.navigate(['pnr-lookup']);
+    this.translate.use('es-MX');
   }
 
   ngOnDestroy() {
@@ -108,18 +114,6 @@ export class InitialComponent implements OnInit, OnDestroy {
     }
     this.getKioskProfile(KioskID);
   }
-
-  showModal() {
-
-    const modalRef = this.modalService.open(SelectModalComponent, {
-      size: 'xl',
-      fullscreen: true,
-      centered: true,
-      keyboard: false,
-      backdrop: true,
-    })
-  }
-
   async getSomthing() {
     const choose = "test";
     const response = await  new Promise((resolve, reject) => {
