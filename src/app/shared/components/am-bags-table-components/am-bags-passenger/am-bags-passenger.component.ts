@@ -1,5 +1,6 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {FARES_FAMILY} from "@app/enums";
+import { Passenger } from '@app/models';
 
 @Component({
   selector: 'am-bags-passenger',
@@ -9,7 +10,7 @@ import {FARES_FAMILY} from "@app/enums";
 export class AmBagsPassengerComponent implements OnInit {
 
   @Input() fareFamily: string;
-  @Input() passenger: string;
+  @Input() passenger: Passenger;
 
   image = '';
   text: string;
@@ -20,7 +21,7 @@ export class AmBagsPassengerComponent implements OnInit {
   }
 
   ngOnInit(): void {
-
+    
   }
 
 }

@@ -1,30 +1,38 @@
 import { Component, ElementRef, OnChanges, OnInit, ViewChild } from '@angular/core';
 import { UntypedFormArray, UntypedFormBuilder, FormControl, UntypedFormGroup } from '@angular/forms';
-import { ActivatedRouteSnapshot, Router } from '@angular/router';
+import {Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { BookedTravelerInt } from '@interfaces/';
 import { BagsModalComponent } from '@modals/bags-modal/bags-modal.component';
 import { GlobalsService } from '@services/globals.service';
 import { MessagesService } from '@services/messages.service';
-import { UpgradePremierModalComponent } from 'src/app/shared/modals/upgrade-premier-modal/upgrade-premier-modal.component';
 import { Passenger } from '@app/models/passenger.model';
 import { Segment } from '@app/models/cart/segment.model';
+import {SharedModule} from "@shared/shared.module";
+import {CommonModule} from "@angular/common";
+import { Reservation } from '@app/models';
 
 @Component({
+  standalone: true,
   selector: 'app-choose-passagers',
   templateUrl: './choose-passagers.component.html',
-  styleUrls: ['./choose-passagers.component.scss']
+  styleUrls: ['./choose-passagers.component.scss'],
+  imports: [
+    SharedModule,
+    CommonModule
+  ]
 })
 export class ChoosePassagersComponent implements OnInit {
-  passengers: Array<Passenger> = [];
-  formPassengers: UntypedFormGroup;
   continue: boolean;
-  isDisable: boolean;
-  selectedTrip: Segment;
   fareFamily: string = '';
+  formPassengers: UntypedFormGroup;
+  isDisable: boolean;
+  passengers: Array<Passenger> = [];
+  pnr: Reservation[];
+  selectedTrip: Segment;
   text1 :string = '';
   text2 :string = '';
   @ViewChild('selectAll') checkAll: ElementRef;
+
   constructor(
     private modalService: NgbModal,
     private router: Router,
@@ -34,7 +42,9 @@ export class ChoosePassagersComponent implements OnInit {
   ) {
     this.passengers = global.getPassengers();
     this.selectedTrip = global.getSelectedTrip();
-    console.log(this.passengers, ' Passengersss', this.selectedTrip)
+    this.pnr = global.getPNRLookup();
+
+    console.log(' Passengersss', this.passengers, this.selectedTrip, this.pnr);
   }
 
   ngOnInit(): void {

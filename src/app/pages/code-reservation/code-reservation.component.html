@@ -57,7 +57,7 @@
     <div class="d-flex flex-row py-5 px-80px justify-content-around">
       <button class="am-card card-size d-flex flex-row justify-content-around align-items-center" (click)="onFindByDestination()">
         <div >
-          <img src="../../../assets/images/iconWorld.svg">
+          <img ngSrc="assets/images/iconWorld.svg" width="55" height="55" alt="Buscar por destino">
         </div>
         <div class="mr-4">
           <p class="fs-22px">{{ 'searchByDestination' | translate }}</p>
@@ -67,7 +67,7 @@
 
       <button class="am-card card-size d-flex flex-row justify-content-around align-items-center" (click)="onScanDoctos('passport')">
         <div>
-          <img src="../../../assets/images/iconPassport.svg">
+          <img ngSrc="assets/images/iconPassport.svg" height="55" width="55" alt="Escanear pasaporte">
         </div>
         <div class="mr-4">
           <p class="fs-22px">{{ 'searchByPassport' | translate }}</p>
@@ -77,7 +77,7 @@
 
       <button class="am-card card-size d-flex flex-row justify-content-around align-items-center" (click)="onScanDoctos('boardingPass')">
         <div>
-          <img src="../../../assets/images/iconPassBording.svg">
+          <img ngSrc="assets/images/iconPassBording.svg" height="56" width="55" alt="Escanear boardinpass">
         </div>
         <div class="mr-4">
           <p class="fs-22px">{{ 'userBoardingPass' | translate }}</p>

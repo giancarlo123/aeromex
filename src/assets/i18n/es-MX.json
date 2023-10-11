@@ -262,16 +262,34 @@
         "bags32Kg": "de 32kg",
         "bagsPayment": "Pagados",
         "price": "Precio"
+      },
+      "footer-extas":{
+        "redeem": "Algunos pasajeros cuentan con una maleta sin costo de 25 kg. Redímelas ahora."
       }
     },
     "bags-payment":{
       "bags20Kg": "20 KG",
       "bags25Kg": "25 KG",
       "bags32Kg": "32 KG"
+    },
+    "bag-redeem":{
+      "redeem": "Redimir",
+      "redeemed": "Redimido"
+    },
+    "bag-status":{
+      "none": "---",
+      "include": "Incluida",
+      "paid": "Pagado",
+      "redeemedAplied": "Remidido"
     }
   },
   "modalPremierDisclaimer": {
-    "title": "A continuación podrás agregar tu equipaje incluido de 32 kg",
+    "addluggagee": {
+      "title": "¿Deseas agregar más equipaje de 25 kg?"
+    },
+    "withoutluggagee": {
+      "title": "A continuación podrás agregar tu equipaje incluido de 32 kg"
+    },
     "button": "ENTENDIDO",
     "prePaid": {
       "subTitle": "Podrás agregar tu equipaje prepagado en el siguiente paso."

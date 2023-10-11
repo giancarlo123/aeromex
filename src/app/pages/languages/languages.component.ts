@@ -4,11 +4,14 @@ import {ChangeLangService} from "@services/change-lang.service";
 import {TranslateService} from "@ngx-translate/core";
 import {Subscription} from "rxjs";
 import { GlobalsService } from '@services/globals.service';
+import {SharedModule} from "@shared/shared.module";
 
 @Component({
+  standalone: true,
   selector: 'app-languages',
   templateUrl: './languages.component.html',
-  styleUrls: ['./languages.component.scss']
+  styleUrls: ['./languages.component.scss'],
+  imports: [SharedModule]
 })
 export class LanguagesComponent implements OnInit, OnDestroy {
   changeLangSub: Subscription;

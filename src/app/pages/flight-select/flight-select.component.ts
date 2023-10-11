@@ -9,11 +9,18 @@ import { environment } from '@env/environment';
 import { AirportsInt, BookedSegmentInt, ErrorInt, PNRLookupInt } from '../../interfaces'
 import { Reservation } from '@app/models/reservation.model';
 import { Segment } from '@app/models/cart/segment.model';
+import {SharedModule} from "@shared/shared.module";
+import {CommonModule} from "@angular/common";
 
 @Component({
+  standalone: true,
   selector: 'app-flight-select',
   templateUrl: './flight-select.component.html',
-  styleUrls: ['./flight-select.component.scss']
+  styleUrls: ['./flight-select.component.scss'],
+  imports: [
+    SharedModule,
+    CommonModule
+  ]
 })
 export class FlightSelectComponent implements OnInit {
 

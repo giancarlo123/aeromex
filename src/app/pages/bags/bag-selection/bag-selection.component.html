@@ -4,21 +4,19 @@
   [showShortIcon]="true"
   [showStartOver]="true"
 ></app-navbar>
+
 <div class="am-content text-am-white">
   <div class="row">
     <div class="col-md-12">
       <p class="fs-52px">
-        {{
-          (isPremier ? "bagsSelection.titlePremier" : "bagsSelection.title")
-            | translate
-        }}
+        {{ "bagsSelection.title" | translate }}
       </p>
     </div>
   </div>
 
-  <div class="row justify-content-between">
-    <div class="col-md-8">
-      <ul>
+  <div class="row justify-content-between mb-4">
+    <div class="col-md-8 d-flex align-items-center">
+      <ul class="mb-0">
         <li class="fs-22px">{{ "bagsSelection.subtitle" | translate }}</li>
       </ul>
     </div>
@@ -26,7 +24,6 @@
       <app-button
         height="63px"
         text="VER POLÍTICA DE EQUIPAJE"
-        text="touchScreen"
         theme="transparent"
         width="340px"
       ></app-button>
@@ -37,9 +34,8 @@
     <div class="col-md-12">
       <am-bags-banner
         class="mb-4"
-        [fareFamily]="'AMPLUS'"
-        [hasBags20Kg]="false"
-        *ngIf="!isPremier"
+        [fareFamily]="fareFamily"
+        [hasBags20Kg]="hasBags20Kg"
       ></am-bags-banner>
     </div>
   </div>
@@ -47,14 +43,29 @@
   <div class="row">
     <div class="col-md-12 mt-4">
       <am-bags-table
-        [hasBags20Kg]= "true"
-        [hasBags32Kg]="true"
-        [hasBagPayment]="true"
-        [passengers]="passengers"
+        (updateBags)= "onUpdateBags($event)"
+        [extraBags]= "extraBags"
+        [hasBags20Kg]= "hasBags20Kg"
+        [hasBags25Kg]= "true"
+        [hasBags32Kg]= "hasBags32Kg"
+        [hasRedeeme]= "hasRedeeme"
+        [passengers]= "passengerSelected"
       >
       </am-bags-table>
     </div>
   </div>
 
 </div>
-<app-am-footer [showContinue]="true" (back)="onBack()" [showBack]="true"> </app-am-footer>
+<app-am-footer
+(back)="onBack()"
+(continue)="onContinue()"
+[currencyCode]="currencyCodeBags"
+[showBack]="true"
+[showContinue]="true"
+[isDisbaleContinue]="!hasBagsSelected"
+[showTotal]="bagsToPay"
+textContinue="CONTINUAR"
+[totalFooter]="totalAmountBags"
+textOnBack= "REGRESAR"
+>
+</app-am-footer>

@@ -4,6 +4,7 @@
   width: 100%;
 
   .AmBagsTable-content{
+    min-height: 290px;
     overflow: hidden;
     position: relative;
     width: 100%;
@@ -13,6 +14,7 @@
       display: flex;
       gap: 32px;
       height: 50px;
+      justify-content: space-between;
       width: 100%;
 
       .th{
@@ -69,6 +71,7 @@
         gap: 32px;
         height: 85px;
         margin-bottom: 15px;
+        justify-content: space-between;
         width: 100%;
 
         &:last-child{
@@ -107,6 +110,7 @@
     display: flex;
     gap: 32px;
     height: 85px;
+    justify-content: space-between;
     margin-top: 20px;
     width: 100%;
 
@@ -139,6 +143,11 @@
       gap: 15px;
       height: 100%;
       width: 100%;
+    }
+    .status-global{
+      span{
+        text-transform: uppercase;
+      }
     }
   }
 }

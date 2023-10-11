@@ -2,7 +2,7 @@
 <header class="AMNavbar_header bg-am-medium-blue text-am-white d-flex flex-column">
   <nav>
     <div class="divs-am-row">
-      <div class="border-am-right pe-4" routerLink="/">
+      <div class="border-am-right pe-4 position-relative" routerLink="/" [ngClass]="{'AMNavbar_icon--short': showShortIcon,'AMNavbar_icon--full': !showShortIcon}">
         <img [src]="logoURL" alt="aeromexico">
       </div>
       <div class="mx-2">

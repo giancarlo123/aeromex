@@ -1,5 +1,7 @@
-import {Component, Input, OnInit} from '@angular/core';
-import {BagsWeight, FARES_FAMILY} from "@app/enums";
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {BagsWeight, FARES_FAMILY, StatusBag} from "@app/enums";
+import { BagAncillarieInt, BagPassangerInt, ExtrasBagsAncillarieInt } from '@app/interfaces';
+import { Passenger } from '@app/models';
 
 @Component({
   selector: 'am-bags-table',
@@ -9,48 +11,98 @@ import {BagsWeight, FARES_FAMILY} from "@app/enums";
 export class AmBagsTableComponent implements OnInit {
 
    // #region Vars input
-   @Input() hasBags20Kg: boolean;
-   @Input() hasBags25Kg: boolean;
-   @Input() hasBags32Kg: boolean;
-   @Input() hasBagPayment: boolean;
+   @Input() extraBags: BagAncillarieInt[]; //requerido
    @Input() fareFamily: string;
-   @Input() passengers:[];
+   @Input() hasBagPayment: boolean = false;
+   @Input() hasBags20Kg: boolean = false;
+   @Input() hasBags25Kg: boolean = false;
+   @Input() hasBags32Kg: boolean = false;
+   @Input() hasRedeeme: boolean = false;
+   @Input() passengers: Passenger[];
+   @Input() set setViewPremier(value: boolean) {
+    this.isViewPremier = value;
+    if (this.isViewPremier) {
+      this.getStatusGlobalBags();
+    }
+   }
+
+   @Output() updateBags: EventEmitter<any> = new EventEmitter();
   // #endregion Vars input
 
   BagsWeight = BagsWeight; //Enumeracion para usar en el html
+  currencyCodeBags: string;
+  isViewPremier: boolean = false;
+  StatusBag = StatusBag; //Enumeracion para usar en el html
+  statusGlobalBags: StatusBag;
+  totalAmountBags: number = 0;
 
   constructor() {
   }
 
   ngOnInit(): void {
-
+    this.initPage();
   }
 
   // #region Functions internals
-  initComponents(){
-    switch (this.fareFamily) {
-      case FARES_FAMILY.BASIC:
-      case FARES_FAMILY.CLASSIC:
-        break
-      case FARES_FAMILY.AMPLUS:
-        break
-      case FARES_FAMILY.PREMIER:
-        break;
-    }
+  initPage(){
+    this.getStatusGlobalBags();
   }
+
+  getStatusGlobalBags(){
+    //get status bags
+    const statusPassangers = this.passengers.map(x => { return x.getStatusBagColumn(this.isViewPremier) });
+    const bagsReeemedAplied = statusPassangers.find(x => x == StatusBag.REDEEMED_APPLIED);
+    const bagsInclude = statusPassangers.find(x => x == StatusBag.INCLUDE);
+    const bagsPaid = statusPassangers.find(x => x == StatusBag.PAID);
+    const bagsToPay = statusPassangers.find(x => x == StatusBag.TO_PAY);
+
+    if(bagsToPay) {
+      this.statusGlobalBags = StatusBag.TO_PAY;
+    }else if (bagsPaid) {
+      this.statusGlobalBags = StatusBag.PAID;
+    }else if (bagsReeemedAplied) {
+      this.statusGlobalBags = StatusBag.REDEEMED_APPLIED;
+    }else if(bagsInclude)
+      this.statusGlobalBags = StatusBag.INCLUDE;
+    else
+      this.statusGlobalBags = StatusBag.NONE
+    //get total seats
+    this.totalAmountBags = 0;
+    if(this.statusGlobalBags == StatusBag.TO_PAY) {
+      this.passengers.map(x=> {
+        const bags = x.bagStack.filter(bag=> bag.statusBag == StatusBag.TO_PAY);
+        bags?.map(x=> {
+          this.totalAmountBags += x.currency?.total || 0;
+          this.currencyCodeBags = x.currency?.currencyCode || ''
+        })
+      });
+    }
+
+    this.updateBags.emit({
+      totalAmountBags : this.totalAmountBags,
+      currencyCodeBags: this.currencyCodeBags
+    });
+  }
+
+  //Función que permite tener el tota de maletas seleccionadas por tipo de peso
+  totalBagsForWeight(bagWeight: BagsWeight){
+    let total = 0;
+
+    this.passengers.map(passenger => {
+      total += passenger.bagStack.filter(bag=> bag.bagWeight == bagWeight && bag.selected)?.length || 0
+    });
+
+    return total;
+  }
+
   // #endregion Functions internals
 
   // #region Events
-  onChangeBags20Kg(){
-
+  onRedeemed(event){
+    console.log(event)
   }
-
-  onChangeBags25Kg(){
-
-  }
-
-  onChangeBags32Kg(){
-
+  handleCountBags($event){
+    this.getStatusGlobalBags();
   }
   // #endregion Events
 

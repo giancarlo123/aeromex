@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { BagsWeight } from '@app/enums';
 import { PnrLookUpMapper } from '@app/mappers';
 import { Segment } from '@app/models/cart/segment.model';
 import { Passenger } from '@app/models/passenger.model';
@@ -118,10 +119,13 @@ export class GlobalsService {
     if (this.selectedTrip) {
       return this.selectedTrip;
     }
-    const sessionSelectedTrip = sessionStorage.getItem('selectedTrip') || '';
-    const sessionTrip = sessionSelectedTrip ? JSON.parse(sessionSelectedTrip) : {};
-    this.selectedTrip = sessionTrip;
-    return sessionTrip;
+    let segmentSelectedTrip = sessionStorage.getItem('selectedTrip') || '';
+    this.selectedTrip = new Segment();
+    if(segmentSelectedTrip){
+      segmentSelectedTrip = JSON.parse(segmentSelectedTrip);
+      Object.assign(this.selectedTrip,segmentSelectedTrip)
+    }
+    return this.selectedTrip;
   }
 
   setPassengers(passengers: Array<Passenger>): void {
@@ -135,11 +139,15 @@ export class GlobalsService {
     if (this.passengersTrip.length > 0) {
       return this.passengersTrip;
     }
-
-    const sessionPassengerTrip = sessionStorage.getItem('passengers') || '';
-    const sessionTrip = sessionPassengerTrip ? JSON.parse(sessionPassengerTrip) : [];
-    this.passengersTrip = sessionTrip;
-    return sessionTrip;
+    let sessionPassengerTrip = sessionStorage.getItem('passengers') || '';
+    sessionPassengerTrip = sessionPassengerTrip ? JSON.parse(sessionPassengerTrip) : [];
+    this.passengersTrip = [];
+    for(let passenger of sessionPassengerTrip){
+      let passenger_ = new Passenger();
+      Object.assign(passenger_,passenger)
+      this.passengersTrip.push(passenger_);
+    }
+    return this.passengersTrip;
   }
 
   setPassengerSelected(passenger: Passenger) {
@@ -225,11 +233,11 @@ export class GlobalsService {
   }
 
   hasPremierBags() {
-    const passengers = this.getPassengers();
+    const passengers: Passenger[] = this.getPassengers();
     const reservation = this.getReservation();
     let existsPremierBags = undefined;
     if (reservation.flightSummary.fareFamily === 'PREMIER') {
-      existsPremierBags = passengers.find(x => x.numBagsDroppedOff < x.freeCheckedBagAllowance);
+      existsPremierBags = passengers.find(x => x.bagStack.find(y => y.bagWeight == BagsWeight._32KG && !y.used));
     }
     return existsPremierBags ? true : false;
   }

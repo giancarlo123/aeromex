@@ -18,14 +18,14 @@ export class ApiInterceptor implements HttpInterceptor {
       .set('pos','kiosk')
       .set('store','MX')
       .set('overrideTsa','true')
-      .set('overrideDocv','false')
-      .set('kioskId','ATOMEXK01')
+      .set('overrideDocv','true')
+      .set('kioskId','ATOMEXK02')
       .set('uiVersion','4.5.19-109')
       .set('location','MEX')
       .set('currency','MXN')
       .set('paymentEnabled','true')
-      .set('premiereUpgrade','false')
-      .set('volunteerOffer','false')
+      //.set('premiereUpgrade','false')
+      //  .set('volunteerOffer','false')
     });
   }
 
