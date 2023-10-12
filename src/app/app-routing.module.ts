@@ -32,7 +32,7 @@ const routes: Routes = [
   },
   {
     path: 'choose-passagers',
-    loadChildren: () => import('./pages/choose-passagers/choose-passagers.component').then(m => m.ChoosePassagersComponent)
+    loadComponent: () => import('./pages/choose-passagers/choose-passagers.component').then(m => m.ChoosePassagersComponent)
   },
   {
     path: 'frequent-flyer',
