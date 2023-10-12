@@ -1,7 +1,7 @@
 // const { TraceLevels, deviceIds } = window;
 //import { appLog } from '../utils/Logger.js';
 //import { getOOSManager, getDeviceManager } from '../cuss.js';
-import config from "../utils/config.js";
+import {config} from "../utils/config";
 let transferInfo = null;
 export function appMgrOnChange(change) {
     console.warn('[appMgrOnChange]: ', change);
@@ -9,11 +9,12 @@ export function appMgrOnChange(change) {
 }
 
 export function appMgrOnActive() {
-    appLog('appMgrOnActive() called ..., going to main screen');
+    // appLog('appMgrOnActive() called ..., going to main screen');
     sessionStorage.setItem('appMgrOnActive', 'true');
 }
 
 export function appMgrOnEvent(event) {
+
     console.warn('appMgrOnEvent() is called from client: ' + event.key + ' ' + event.value);
     console.info('appMgrOnEvent() is called from client: ' + event.key + ', value ' + event.value);
     if (event.key === 'notificationText') {

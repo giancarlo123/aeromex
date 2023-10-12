@@ -11,12 +11,11 @@ import { KioskProfileModel } from '@models/kiosk-profile.model';
 import { ApiService } from '@services/api.service';
 import { GlobalsService } from '@services/globals.service';
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
-import {ScanpassportModalComponent} from "@modals/scanpassport-modal/scanpassport-modal.component";
-import {SelectModalComponent} from "@modals/select-modal/select-modal.component";
-import { cussService } from '@app/services/cuss.service';
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
-
+import {BarcodeDeviceService} from "@services/barcode-device.service";
+import { unsubscribe } from '@utils/index'
+import {MessagesService} from "@services/messages.service";
 @Component({
   standalone: true,
   selector: 'app-initial',
@@ -42,7 +41,7 @@ export class InitialComponent implements OnInit, OnDestroy {
   languages: Array<string> = environment.languages;
   interval: any;
   cmsSuscribe: Subscription;
-
+  subs: Subscription[] = [];
   constructor(
     private router: Router,
     private imagesServ: ImagesCmsService,
@@ -52,8 +51,11 @@ export class InitialComponent implements OnInit, OnDestroy {
     private apiServ: ApiService,
     private global: GlobalsService,
     private modalService: NgbModal,
-    private cussService: cussService
+    private messages: MessagesService,
+    private barcodeServ: BarcodeDeviceService,
+
   ) {
+    this.barcodeServ.enable();
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
     }) */
@@ -62,18 +64,25 @@ export class InitialComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.global.clearAll()
     this.keyboardServ.destroy();
-    this.cmsSuscribe = this.imagesServ.connectCms().subscribe( res => {
+    const cmsSuscribe = this.imagesServ.connectCms().subscribe( res => {
       const value = res.upsellmodal[0].upsell;
       this.title = value.title;
       this.subtitle = value.textBenefit3;
       this.subtitle2 = value.textBenefit2;
     });
+    this.subs.push(cmsSuscribe)
 
-    this.changeLangSub = this.changeLangServ.changeLang().subscribe(res=>{
+
+    const changeLangSub = this.changeLangServ.changeLang().subscribe(res=>{
       if ( res ) {
         this.translate.use( res );
       }
+    });
+    this.subs.push(changeLangSub);
+    const barcodeSub = this.barcodeServ.listen().subscribe({
+      next: this.barcodeRead
     })
+    this.subs.push(barcodeSub);
     this. getSomthing();
     // this.getId(params)
 
@@ -85,8 +94,8 @@ export class InitialComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.translate.use('es-MX');
-    this.changeLangSub.unsubscribe();
-    this.cmsSuscribe.unsubscribe();
+    this.barcodeServ.disable();
+    unsubscribe(this.subs);
   }
 
   getKioskProfile(id: string) {
@@ -127,5 +136,15 @@ export class InitialComponent implements OnInit, OnDestroy {
     console.log("[response]", response);
     return response;
   };
+
+  private barcodeRead(pnr) {
+    if (pnr && pnr.length == 6) {
+      console.log(pnr)
+      this.messages.infoMessage('a perror', pnr);
+      // dataStore.setScannedPnr(barcode);
+      // $location.path("/itineraryLookupOptions");
+      //startCheckin();
+    }
+  }
 }
 
