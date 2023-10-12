@@ -14,7 +14,8 @@ export const environment = {
     'ja-JP',
     'ko-KR',
     'zh-CN'
-  ]
+  ],
+  isAM: true,
 };
 /*
  * For easier debugging in development mode, you can import the following file

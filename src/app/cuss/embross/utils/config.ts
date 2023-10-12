@@ -1,4 +1,4 @@
-const config = {
+export const config = {
   appLogs: [],
   appLink_port: 8800,
   requiredDevices: [],
@@ -57,7 +57,19 @@ const config = {
   kioskAvailable: [['ALERT', 'GREEN']],
   // timeoutPopup: [['ALERT', 'BLUE']],
   kioskInUse: [['ALERT', 'WHITE']],
-  lightsTest: [['ALERT', 'APP_PATTERN1']]
+  lightsTest: [['ALERT', 'APP_PATTERN1']],
+  passportData: '',
+  barcodeData: '',
+  cardData: '',
+  boardingPassResources: [],
+  boardingPassPrintStream: [],
+  bagtagPrintResources: [],
+  bagtagPrintStream: [],
+  epCMD: '',
+  photoIx: 0,
+  logMaxPCIElementLength: 0,
+  kioskType: 0,
+  etsInfo: 0,
 };
 
 //config.isCUSSRequired = false
@@ -78,5 +90,3 @@ config.bagtagPrintResources = [];
 config.bagtagPrintStream = [];
 config.epCMD = '#BHSTIMER=C3000';
 config.photoIx = 0;
-
-export default config;

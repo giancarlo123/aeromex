@@ -1,9 +1,9 @@
 // import * as embrossDeviceManager from '../embross-device-manager';
-import config from '../utils/config.js';
-const { TraceLevels, ApplicationState, VBDModeStatus } = window;
+import {config} from '@cuss/embross/utils/config';
+import { TraceLevels, ApplicationState, DeviceManager } from '@cuss/embross-device-manager';
 
 export default class OosManager {
-    devMgr
+    devMgr: DeviceManager;
     isDevicesOK
     isHostOK
     inService
@@ -13,10 +13,10 @@ export default class OosManager {
     isHeartbeatRequired
     heartbeatUrl
     noWebsocket
-    constructor(devMgr, checkDeviceInterval, checkDeviceIntervalActive, isHeartbeatRequired = false) {
+    constructor(devMgr: DeviceManager, checkDeviceInterval: number, checkDeviceIntervalActive: number, isHeartbeatRequired = false) {
         this.devMgr = devMgr;
         this.isDevicesOK = false;
-        this.isHostOK = isHeartbeatRequired ? false : true;
+        this.isHostOK = !isHeartbeatRequired;
         this.inService = false;
         this.isHeartbeatRequired = isHeartbeatRequired;
         this.appState = this.devMgr.getAppManager().currentState;
@@ -120,6 +120,7 @@ export default class OosManager {
      */
     completeTransaction = (forceUnavailable) => {
         // const { TraceLevels } = embrossDeviceManager
+
         this.devMgr.dmLog(TraceLevels.LOG_SYSTEM, 'OOS.completeTransaction start forceUnavailable: ' + forceUnavailable);
         if (this.noWebsocket === true) {
             this.devMgr.dmLog(TraceLevels.LOG_SYSTEM, 'OOS.completeTransaction exit: noWebsocket === true');
@@ -164,6 +165,6 @@ export default class OosManager {
                 }
             }
             // appMan.unavailable();
-        };
+        }
     }
 }

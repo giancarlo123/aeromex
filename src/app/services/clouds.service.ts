@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 @Injectable({
   providedIn: 'root'
 })
-export class cloudsService {
+export class CloudsService {
   spinnerCount = 0;
   SHOW_CLOUDS = "SHOW_CLOUDS";
   HIDE_CLOUDS = "HIDE_CLOUDS";

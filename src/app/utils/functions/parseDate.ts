@@ -1,4 +1,5 @@
 import * as moment from 'moment';
+import {Subscription} from "rxjs";
 
 function parseDate(day: number, month: number, year: number): string {
   const pDate = moment(`${day}-${month}-${year}`, 'DD-MM-YYYY');
@@ -48,9 +49,20 @@ function abbreviateString(string, maxLength) {
     return stringArr.join('-');
   }
 
+function validatePNR(pnr) {
+  const value = pnr.toUpperCase().replaceAll(' ','');
+  const regex = new RegExp('^[A-Z0-9]{6}$');
+  return regex.test(value);
+}
+function unsubscribe (subs: Subscription[]) {
+  subs.map((sub) =>  sub.unsubscribe());
+}
+
 export {
   parseDate,
   abbreviateString,
   shortenFfName,
-  getUniqueId
+  getUniqueId,
+  validatePNR,
+  unsubscribe
 }

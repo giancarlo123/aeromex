@@ -7,6 +7,7 @@ import { LocalDataService } from '@services/local-data.service';
 import { Airports, LoyaltyPrograms } from '@models/index';
 import { AirportsService } from '@services/airports.service';
 import { ApiService } from './services/api.service';
+import {CussService} from "@services/cuss.service";
 
 @Component({
   selector: 'app-root',
@@ -20,7 +21,8 @@ export class AppComponent implements OnInit{
       private imageService: ImagesCmsService,
       private localServ: LocalDataService,
       private airportServ: AirportsService,
-      private apiServ: ApiService
+      private apiServ: ApiService,
+      cussServ: CussService
   ) {
     translate.use('es-MX');
     this.loadAirports();
@@ -29,6 +31,7 @@ export class AppComponent implements OnInit{
     this.getBagsRules();
     if (this.localServ.countries) {
       this.loadCountries();
+      cussServ.connect();
     }
 
   }
