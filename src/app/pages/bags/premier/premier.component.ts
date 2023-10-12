@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {AlertPremierDisclaimerComponent} from "@modals/alert-premier-disclaimer/alert-premier-disclaimer.component";
-import {ConfirmPremierDislaimerComponent} from "@modals/confirm-premier-dislaimer/confirm-premier-dislaimer.component";
+// import {ConfirmPremierDislaimerComponent} from "@modals/confirm-premier-dislaimer/confirm-premier-dislaimer.component";
 import { Passenger, Reservation } from '@app/models';
 import { Router } from '@angular/router';
 import { GlobalsService } from '@app/services/globals.service';
@@ -24,7 +24,6 @@ export class PremierComponent implements OnInit {
   passengerSelected: Passenger[];
   reservation: Reservation;
   showBags25Kg: boolean = false;
-  showBannerPremier: boolean = false;
   totalAmountBags: number = 0;
 
   constructor(
