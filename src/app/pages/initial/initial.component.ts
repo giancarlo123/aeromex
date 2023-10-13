@@ -6,7 +6,7 @@ import {environment} from "@env/environment";
 import {ChangeLangService} from "@services/change-lang.service";
 import {Subscription} from "rxjs";
 import { AmKeyboardService } from '@shared/components/am-keyboard/am-keyboard.service';
-import { ErrorInt, KioskProfileInt } from '@interfaces/';
+import {ErrorInt, KioskProfileInt, PassportInfoInt} from '@interfaces/';
 import { KioskProfileModel } from '@models/kiosk-profile.model';
 import { ApiService } from '@services/api.service';
 import { GlobalsService } from '@services/globals.service';
@@ -16,6 +16,8 @@ import {CommonModule} from "@angular/common";
 import {BarcodeDeviceService} from "@services/barcode-device.service";
 import { unsubscribe } from '@utils/index'
 import {MessagesService} from "@services/messages.service";
+import {PassportReaderDeviceService} from "@services/passport-reader-device.service";
+import {TypesErrors} from "@enums/errors.enum";
 @Component({
   standalone: true,
   selector: 'app-initial',
@@ -53,9 +55,11 @@ export class InitialComponent implements OnInit, OnDestroy {
     private modalService: NgbModal,
     private messages: MessagesService,
     private barcodeServ: BarcodeDeviceService,
+    private passportReaderServ: PassportReaderDeviceService
 
   ) {
     this.barcodeServ.enable();
+    passportReaderServ.enable();
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
     }) */
@@ -83,12 +87,23 @@ export class InitialComponent implements OnInit, OnDestroy {
       next: this.barcodeRead
     })
     this.subs.push(barcodeSub);
+
+    const passportSub = this.passportReaderServ.listen().subscribe(
+      {
+        next: this.passportReader,
+        error: (err) => {
+          this.messages.errorMessage({title: 'Errror', text: err.toString(), typesError: TypesErrors.PP_SCAN_FAIL})
+        }
+    });
+    this.subs.push(passportSub);
     this. getSomthing();
     // this.getId(params)
 
   }
   onClick(): void{
-    this.router.navigate(['pnr-lookup']);
+    this.router.navigate(['pnr-lookup'], {
+      queryParamsHandling: "preserve"
+    });
     this.translate.use('es-MX');
   }
 
@@ -145,6 +160,9 @@ export class InitialComponent implements OnInit, OnDestroy {
       // $location.path("/itineraryLookupOptions");
       //startCheckin();
     }
+  }
+  private passportReader(data: PassportInfoInt) {
+    this.messages.infoMessage('aperro', data.toString())
   }
 }
 

@@ -8,6 +8,7 @@ import { Airports, LoyaltyPrograms } from '@models/index';
 import { AirportsService } from '@services/airports.service';
 import { ApiService } from './services/api.service';
 import {CussService} from "@services/cuss.service";
+import {ActivatedRoute} from "@angular/router";
 
 @Component({
   selector: 'app-root',
@@ -22,7 +23,8 @@ export class AppComponent implements OnInit{
       private localServ: LocalDataService,
       private airportServ: AirportsService,
       private apiServ: ApiService,
-      cussServ: CussService
+      cussServ: CussService,
+      private activateRoute: ActivatedRoute,
   ) {
     translate.use('es-MX');
     this.loadAirports();
@@ -33,6 +35,13 @@ export class AppComponent implements OnInit{
       this.loadCountries();
       cussServ.connect();
     }
+    const route = this.activateRoute.snapshot.queryParamMap;
+    console.log("[ROUTE]: ", route);
+    this.activateRoute.queryParamMap.subscribe({
+      next: (x) =>{
+        console.log("[ROUTE2]: ", x)
+      }
+    })
 
   }
 
