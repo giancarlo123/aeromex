@@ -19,7 +19,7 @@ export class ImagesCmsService {
   }
 
   connectCms(): Observable<any> {
-    return this.httpClient.get(`${this.urlCms}/?q=api/v1/modal-branded-fares`);
+    return this.httpClient.get(`${this.urlCms}/api/v1/modal-branded-fares`);
   }
 
   getDestinations(): Observable<Array<DestinationModel>>{
