@@ -5,6 +5,7 @@ import { BookedTravelerInt } from '@interfaces/';
 import { LoyaltyPrograms, LoyaltyProgramsModel } from '@models/index';
 import { GlobalsService } from '@services/globals.service';
 import { AmKeyboardService } from '@components/am-keyboard/am-keyboard.service';
+import { Passenger } from '@app/models/passenger.model';
 
 @Component({
   selector: 'app-frequent-flyer-detail',
@@ -12,7 +13,7 @@ import { AmKeyboardService } from '@components/am-keyboard/am-keyboard.service';
   styleUrls: ['./frequent-flyer-detail.component.scss']
 })
 export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
-  data: BookedTravelerInt | null ;
+  data: Passenger | null ;
   formGroup: UntypedFormGroup;
   loyaltyProgram: LoyaltyProgramsModel;
   constructor(

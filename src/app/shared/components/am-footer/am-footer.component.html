@@ -4,7 +4,8 @@
         'justify-content-end': flow === flowType.PRINT_TAG && !showBack,
         'AmFooter-adapterCart': showTotal,
         'AmFooter-onlyBack': showTotal && !showContinue,
-        'AmFooter-threeButton': showBack && showContinue && showOptionalButton
+        'AmFooter-threeButton': showBack && showContinue && showOptionalButton,
+        'AmFooter-borderTop': borderTop
     }">
     <button class="am-button am-button-ligth" (click)="onBack()" *ngIf="showBack"
         [ngClass]="{
@@ -13,7 +14,7 @@
             'AmFooter-changeSizeWeight': weightBag,
             'AmFooter-changeSizeTotal': showTotal
         }">
-        {{ textOnBack }}
+        {{ textOnBack | translate }}
     </button>
     <div class="AmFooter-stepBags" *ngIf="weightBag">
         <span class="fs-24px">
@@ -27,7 +28,7 @@
             'AmFooter-changeSizeWeight': weightBag,
             'AmFooter-changeSizeTotal': showTotal
         }">
-        {{ textOptionalButton }}
+        {{ textOptionalButton | translate }}
     </button>
     <button class="am-button am-button-red" (click)="onContinue()" [disabled]="isDisbaleContinue" *ngIf="showContinue"
         [ngClass]="{
@@ -35,7 +36,7 @@
             'AmFooter-changeSizeTotal': showTotal,
             'AmFooter-positionRight': flow === flowType.PRINT_TAG && !showBack
         }">
-        {{ textContinue }}
+        {{ textContinue | translate }}
     </button>
     <button class="am-button am-button-red" (click)="onAddToCar()" *ngIf="showAddToCar">
         ADD TO CAR
@@ -46,10 +47,10 @@
                 <b>{{ 'Total' }}</b>
             </div>
             <div class="fs-42px fw-medium lh-45px">
-                <b>${{ totalFooter }}</b>
+                <b>{{ totalFooter | currency:'':'symbol':'0.0' }}</b>
             </div>
             <div class="AmFooter-alignBottom fs-24px fw-light-x lh-28px">
-                {{ 'USD' }}
+                {{ currencyCode }}
             </div>
         </span>
         <div class="fs-18px">

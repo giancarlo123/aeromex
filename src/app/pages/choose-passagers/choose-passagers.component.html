@@ -2,45 +2,44 @@
 <!-- appAmInactive -->
 <section class="am-section py-5 px-70px">
   <div class="my-4">
-    <p class="fs-52px">Toque los pasajeros para seleccionarlos</p>
+    <p class="fs-52px" (click)="open()">Toque los pasajeros para seleccionarlos</p>
   </div>
   <div class="fs-24px  am-checkAll-wrapper">
     <p class="fs-30px">Tarifa</p>
     <div class="d-flex flex-row ">
       <div class="d-flex flex-row ml-5 image-size">
         <div class="am-title"><img class="am-image-title" src="../../../assets/images/BasicaNomal.svg"
-            srcset="../../../assets/images/BasicaNomal.svg"><span class="am-text-title">Basica</span> </div>
+            srcset="../../../assets/images/BasicaNomal.svg"><span class="am-text-title">{{fareFamily}}</span> </div>
       </div>
 
       <div class="d-flex flex-row ml-5 text-formart am-subtitle">
         <div class="d-flex flex-column text-am-white">
           <div class="am-title"><img class="am-image-subtitle" src="../../../assets/images/Group_1569.svg"
-              srcset="../../../assets/images/Group_1569.svg"><span class="am-text-subtitle">Artículo personal y equipaje
-              de mano de</span> </div>
+              srcset="../../../assets/images/Group_1569.svg"><span class="am-text-subtitle">{{text1}}</span> </div>
           <div class="am-title"><img class="am-image-subtitle" src="../../../assets/images/Seat_Selection.svg"
-              srcset="../../../assets/images/Seat_Selection.svg"><span class="am-text-subtitle">Selección de siento
-              regular con costo</span> </div>
+              srcset="../../../assets/images/Seat_Selection.svg"><span class="am-text-subtitle">{{text2}}</span> </div>
         </div>
       </div>
     </div>
   </div>
   <div class="am-passengers">
     <form class="scroll row">
-      <div *ngFor="let passaenger of passengers; let i = index" class=" am-message-info-init">
-        <div *ngIf="passaenger.checkinStatus" class="am-passanger-checkin " >
-          <label class="checkin-child">
+      <div *ngFor="let passanger of passengers; let i = index" class=" am-message-info-init" [ngClass]="{'am-message-info-init-ckeck': passanger.isSelectedToCheckin ==true}">
+        <div *ngIf="passanger.checkinStatus" class="am-passanger-checkin" >
+          <label class="checkin-child" *ngIf="passanger.checkinStatus == true" >
             Check-in Completo
           </label>
         </div>
         <label class="am-checkbox-wrapper">
-          <input type="checkbox" class="mx-3" class="am-checkbox" [(ngModel)]="passaenger.isSelectedToCheckin"
-            name="passengers" (click)="validateCheck()" />
+          <input type="checkbox" class="mx-3" class="am-checkbox" [(ngModel)]="passanger.isSelectedToCheckin"
+            name="passengers" (click)="validateCheck(passanger)" />
           <span class="am-checkbox-icon"></span>
           <div class="am-label">
             <div class="fs-32px">
-              <div class="am-information-club">Club Premier 98522222</div>
-              <p [ngClass]="{'m-0': passaenger.frequentFlyerNumber && passaenger.frequentFlyerProgram}">
-                {{ passaenger.displayName }} <span class="am-child" *ngIf="passaenger.infant"> +1 <img
+              <div class="am-information-club" *ngIf="passanger.frequentFlyerNumber && passanger.frequentFlyerProgram">{{passanger.frequentFlyerProgram || 'Club Premier'}} {{passanger.frequentFlyerNumber|| '98522222'}}  </div>
+              <!--  -->
+              <p class="fs-32px" [ngClass]="{'m-0': passanger.frequentFlyerNumber && passanger.frequentFlyerProgram}" >
+                {{ passanger.displayName }} <span class="am-child" *ngIf="passanger.infant"> +1 <img
                     src="../../../assets/images/child.svg" alt="Child" srcset="../../../assets/images/child.svg"></span>
               </p>
               <div class="am-information">
@@ -53,9 +52,9 @@
                     class="am-text">Asiento regular incluido</span> </div>
               </div>
             </div>
-            <div *ngIf="passaenger.frequentFlyerNumber && passaenger.frequentFlyerProgram">
-              <p class="fs-18px text-am-light-gray">{{ passaenger.frequentFlyerProgram | loyaltyPrograms }}: {{
-                passaenger.frequentFlyerNumber }}</p>
+            <div *ngIf="passanger.frequentFlyerNumber && passanger.frequentFlyerProgram">
+              <p class="fs-18px text-am-light-gray">{{ passanger.frequentFlyerProgram | loyaltyPrograms }}: {{
+                passanger.frequentFlyerNumber }}</p>
 
             </div>
           </div>
@@ -67,4 +66,4 @@
   </div>
 </section>
 <app-am-bar-frecuent (add)="onAdd()"></app-am-bar-frecuent>
-<app-am-footer [showBack]="true" [showContinue]="true" (continue)="openModal()" (back)="onBack()"></app-am-footer>
+<app-am-footer [showBack]="true" [showContinue]="continue" [isDisbaleContinue]="isDisable" (continue)="openModal()" (back)="onBack()"></app-am-footer>

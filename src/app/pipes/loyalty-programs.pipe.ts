@@ -12,7 +12,19 @@ export class LoyaltyProgramsPipe implements PipeTransform {
   }
 
   searchLoyaltyProgram() {
-
   }
 
+}
+
+@Pipe({
+  name: 'AMPM'
+})
+export class AMPMPipe implements PipeTransform {
+  transform(value: string): string {
+    if(value){
+      return Number(value?.substring(0,2)) > 11 ?  `${value} PM`: `${value} AM`;
+    }else{
+      return value
+    }
+  }
 }

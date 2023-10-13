@@ -25,6 +25,7 @@
     flex: 1 0 0;
     align-self: stretch;
     flex-direction: column;
+    transition: all 0.2s ease-in-out;
 
     .image_card {
       display: flex;
@@ -39,11 +40,16 @@
         display: flex;
         justify-content: center;
         align-items: center;
+        transition: all 0.2s ease-in;
       }
     }
   }
   .card_active {
     transform: scale(1.08, 1.12);
+
+    .circle_card{
+      transform: scale(1.3);
+    }
   }
 }
 

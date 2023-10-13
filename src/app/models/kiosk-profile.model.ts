@@ -1,8 +1,8 @@
-import { ValueInt, KioskProfileInt } from "@interfaces/";
+import { ItemKioskProfileInt, KioskProfileInt } from "@interfaces/";
 
 export class KioskProfileModel implements KioskProfileInt {
     id: string;
-    _collection: ValueInt[];
+    _collection: ItemKioskProfileInt[];
 
     constructor (profile: KioskProfileInt | null = null) {
         if (profile) {

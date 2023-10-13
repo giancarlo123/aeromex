@@ -4,31 +4,35 @@ import { RouterModule, Routes } from '@angular/router';
 const routes: Routes = [
   {
     path: '',
-    loadChildren: () => import('./pages/initial/initial.module').then(m => m.InitialModule)
+    loadComponent: () => import('./pages/initial/initial.component').then(m => m.InitialComponent)
   },
   {
     path: 'languages',
-    loadChildren: () => import('./pages/languages/languages.module').then(m => m.LanguagesModule)
+    loadComponent: () => import('./pages/languages/languages.component').then(m => m.LanguagesComponent)
   },
   {
     path: 'pnr-lookup',
-    loadChildren: () => import('./pages/code-reservation/code-reservation.module').then(m => m.CodeReservationModule)
+    loadComponent: () => import('./pages/code-reservation/code-reservation.component').then(m => m.CodeReservationComponent)
   },
   {
     path: 'find-destination',
-    loadChildren: () => import('./pages/find-by-destination/find-by-destination.module').then(m => m.FindByDestinationModule)
+    loadComponent: () => import('./pages/find-by-destination/find-by-destination.component').then(m => m.FindByDestinationComponent)
   },
   {
     path: 'scan-documents/:type',
-    loadChildren: () => import('./pages/scan-documents/scan-documents.module').then(m => m.ScanDocumentsModule)
+    loadComponent: () => import('./pages/scan-documents/scan-documents.component').then(m => m.ScanDocumentsComponent)
   },
   {
     path: 'flight-info',
-    loadChildren: () => import('./pages/flight-info/flight-info.module').then(m => m.FlightInfoModule)
+    loadComponent: () => import('./pages/flight-info/flight-info.component').then(m => m.FlightInfoComponent)
+  },
+  {
+    path: 'flight-select',
+    loadComponent: () => import('./pages/flight-select/flight-select.component').then(m => m.FlightSelectComponent)
   },
   {
     path: 'choose-passagers',
-    loadChildren: () => import('./pages/choose-passagers/choose-passagers.module').then(m => m.ChoosePassagersModule)
+    loadComponent: () => import('./pages/choose-passagers/choose-passagers.component').then(m => m.ChoosePassagersComponent)
   },
   {
     path: 'frequent-flyer',
@@ -48,7 +52,7 @@ const routes: Routes = [
   },
   {
     path: 'menuPassengerSelection',
-    loadChildren: () => import('./pages/menu-passenger-selection/menu-passenger-selection.module').then(m => m.MenuPassengerSelectionModule)
+    loadComponent: () => import('./pages/menu-passenger-selection/menu-passenger-selection.component').then(m => m.MenuPassengerSelectionComponent)
   },
   {
     path: 'review-bags',

@@ -6,6 +6,7 @@ import { BookedTravelerInt } from '@interfaces/*';
 import { GlobalsService } from '@services/globals.service';
 import { MessagesService } from '@services/messages.service';
 import { ScanpassportModalComponent } from '@modals/scanpassport-modal/scanpassport-modal.component';
+import { Passenger } from '@app/models/passenger.model';
 
 @Component({
   selector: 'app-scan-passport',
@@ -16,7 +17,7 @@ export class ScanpassportComponent implements OnInit {
 
   @ViewChild('selectAll') checkAll: ElementRef;
   formPassengers: UntypedFormGroup;
-  passengers: Array<BookedTravelerInt> = [];
+  passengers: Array<Passenger> = [];
 
   constructor(
     private modalService: NgbModal,
@@ -47,7 +48,7 @@ export class ScanpassportComponent implements OnInit {
   onSelectedAll() {
 
     if ( this.passengers.length > 0){
-      this.passengers.forEach( (passenger: BookedTravelerInt) => {
+      this.passengers.forEach( (passenger: Passenger) => {
         passenger.isSelectedToCheckin = !passenger.isSelectedToCheckin;
       });
     }
@@ -66,7 +67,7 @@ export class ScanpassportComponent implements OnInit {
       this.router.navigate(['/frequent-flyer']);
     }
     else {
-      this.messages.errorMessage('Cuidado', 'Debe seleccionar una pasajero');
+      this.messages.errorMessage({title:'Cuidado', text:'Debe seleccionar una pasajero'});
     }
 
   }
@@ -80,7 +81,7 @@ export class ScanpassportComponent implements OnInit {
   validateCheck(): void {
     // this.passengers[index].isSelectedToCheckin = this.passengersArray.controls[index].value; // se comenta por uso de ReactiveForms
     setTimeout(() => {
-      const selected =  this.passengers.some((element: BookedTravelerInt) => {
+      const selected =  this.passengers.some((element: Passenger) => {
         return element.isSelectedToCheckin === false;
       });
       this.setCheckedAll(selected)

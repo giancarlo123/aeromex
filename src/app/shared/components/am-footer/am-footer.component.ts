@@ -7,6 +7,7 @@ import { FLOW_FOOTER } from '@enums/index'
   styleUrls: ['./am-footer.component.scss']
 })
 export class AmFooterComponent implements OnInit {
+  @Input() borderTop = false;
   @Input() flow = "";
   @Input() isDisbaleContinue = false;
   @Input() showAddToCar = false;
@@ -20,6 +21,7 @@ export class AmFooterComponent implements OnInit {
   @Input() themeDark = false;
   @Input() weightBag = false;
   @Input() totalFooter = 0;
+  @Input() currencyCode: string = 'MXN';
 
   @Output() private addToCar: EventEmitter<any>;
   @Output() private back: EventEmitter<any>;
@@ -58,7 +60,7 @@ export class AmFooterComponent implements OnInit {
   onOptional() {
     this.optinalButton.emit();
   }
-  
+
   onReviewCart(): void {
     this.reviewCart.emit();
   }

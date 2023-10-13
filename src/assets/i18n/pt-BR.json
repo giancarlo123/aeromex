@@ -28,6 +28,8 @@
   "close": "Fechar",
 
   "privacyPolicy": "Política de Privacidade",
+  "goBack": "VOLTAR",
+  "iAgree": "CONCORDO",
 
   "importantInfo": {
     "agree": "Ao continuar, você reconhece ter lido e compreendido as declarações acima.",
@@ -192,5 +194,18 @@
     "personalItems" : "Objetos pessoais",
     "additionalItems" : "Objetos adicionais",
     "infants" : "Viajando com crianças"
+  },
+
+  "errors":{
+    "pnrLookup":{
+      "reservationPnrNotFound":{
+        "title": "Reserva não encontrada",
+        "text": "Prezado cliente, \nO número de reserva digitado é incorreto, lembre-se que é um código de 6 letras. Também pode escanear seu cartão de embarque o identificar seu destino para poder acessar a sua reserva"
+      },
+      "reservationNoFound":{
+        "title": "Reserva não encontrada",
+        "text": "Estimado cliente,\nA nossa prioridade é prestar-lhe o melhor serviço. Para continuar com o processo, verifique se as informações fornecidas estão corretas e tente novamente, ou imprima seu cartão de informações e dirija-se aos nossos balcões"
+      }
+    }
   }
 }

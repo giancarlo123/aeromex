@@ -27,6 +27,8 @@
   "close": "Fermer",
 
   "privacyPolicy": "Politique de confidentialité",
+  "goBack": "RETOUR",
+  "iAgree": "J'ACCEPTE",
 
   "importantInfo": {
     "agree": "En poursuivant votre navigation, vous confirmez avoir lu et compris les déclarations énoncées ci-dessus.",
@@ -191,5 +193,18 @@
     "personalItems" : "Objets personnels",
     "additionalItems" : "Objets additionnels",
     "infants" : "Voyage avec un bébé"
+  },
+
+  "errors":{
+    "pnrLookup":{
+      "reservationPnrNotFound":{
+        "title": "La réservation n'apparaît pas",
+        "text": "Cher client, \nLe numéro de réservation que vous avez saisi est incorrect, souvenez-vous qu'il est composé de 6 lettres. Vous pouvez également scanner votre carte d'embarquement ou bien faire une recherche par destination afin d’accéder à votre réservation"
+      },
+      "reservationNoFound":{
+        "title": "La réservation n'apparaît pas",
+        "text": "Cher client,\nNotre priorité est de vous offrir le meilleur service. Pour continuer avec la démarche, merci de vérifier que vos données sont correctes et réessayer, ou bien imprimer votre carte d'information et vous présenter à nos guichets"
+      }
+    }
   }
 }

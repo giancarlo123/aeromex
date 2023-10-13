@@ -8,8 +8,8 @@
     <span>{{ 'menuPassengerSelection.title' | translate }}</span>
   </div>
   <div class="AMMenuPassengerSelecction-content_cards d-flex justify-content-center align-items-center flex-nowrap">
-    <div class="AMMenuPassengerSelecction_card" (click)="onSelectOpcionclic(1)"
-         [ngClass]="{'card_active': optionSelected === 1}"
+    <div class="AMMenuPassengerSelecction_card" (click)="onSelectOpcionclic(OPTIONS_MENU.PRINTING_BOARDING_PASS)"
+         [ngClass]="{'card_active': optionSelected === OPTIONS_MENU.PRINTING_BOARDING_PASS}"
     >
       <div class="image_card">
         <div class="circle_card">
@@ -23,8 +23,8 @@
       </div>
     </div>
     <div class="AMMenuPassengerSelecction_card"
-         (click)="onSelectOpcionclic(2)"
-         [ngClass]="{'card_active': optionSelected === 2}"
+         (click)="onSelectOpcionclic(OPTIONS_MENU.SELECTION_SEAT)"
+         [ngClass]="{'card_active': optionSelected === OPTIONS_MENU.SELECTION_SEAT}"
     >
       <div class="image_card">
         <div class="circle_card">
@@ -38,8 +38,8 @@
       </div>
     </div>
     <div class="AMMenuPassengerSelecction_card"
-         (click)="onSelectOpcionclic(3)"
-         [ngClass]="{'card_active': optionSelected === 3}"
+         (click)="onSelectOpcionclic(OPTIONS_MENU.SELECTION_BAGS)"
+         [ngClass]="{'card_active': optionSelected === OPTIONS_MENU.SELECTION_BAGS}"
     >
       <div class="image_card">
         <div class="circle_card">
@@ -53,21 +53,21 @@
       </div>
     </div>
   </div>
-  <div class="AMMenuPassengerSelecction_flyInfo_container">
+  <div class="AMMenuPassengerSelecction_flyInfo_container" *ngIf="reservation?.segments?.length == 1">
     <div class="AMMenuPassengerSelecction_flyInfo_leg flex-grow-1">
       <div class="d-flex">
         <div class="fs-32px">
-          06:00 AM
+          {{reservation?.segments[0]?.departureTime | AMPM}}
         </div>
         <div class="d-flex mx-2">
           <img src="assets/images/lineOneSegment.svg" width="100%">
         </div>
-        <div class="fs-32px">09:25 AM</div>
+        <div class="fs-32px">{{reservation?.segments[0]?.arrivalTime | AMPM}}</div>
       </div>
       <div class="d-flex fs-32px fw-light">
-        <div>MEX</div>
+        <div>{{reservation?.segments[0]?.departureAirport}}</div>
         <div style="width: 438px"></div>
-        <div>MTY</div>
+        <div>{{reservation?.segments[0]?.arrivalAirport}}</div>
       </div>
     </div>
     <div class="AMMenuPassengerSelecction_flyInfo_numberfly mx-5">
@@ -75,7 +75,7 @@
         {{ 'menuPassengerSelection.flyTitle' | translate }}
       </div>
       <div class="fs-32px text-center text-am-white">
-        AM 0918
+        {{reservation?.segments[0]?.flightNumber}}
       </div>
     </div>
     <div class="separator"></div>
@@ -84,7 +84,7 @@
         {{ 'menuPassengerSelection.boarding' | translate }}
       </div>
       <div class="fs-32px text-center text-am-white">
-        05:40 AM
+        {{reservation?.segments[0]?.boardingTime}}
       </div>
     </div>
   </div>
@@ -92,5 +92,6 @@
 <app-am-footer
   [showContinue]="true"
   [showBack]="true"
+  (continue)="onContinue()" (back)="onBack()"
   [isDisbaleContinue]="!optionSelected"
 ></app-am-footer>

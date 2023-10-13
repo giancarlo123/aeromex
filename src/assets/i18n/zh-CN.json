@@ -25,6 +25,8 @@
     "title": "您想做什么？"
   },
   "close": "关闭",
+  "goBack": "返回",
+  "iAgree": "我同意",
 
   "privacyPolicy": "隐私政策",
 
@@ -191,5 +193,18 @@
     "personalItems" : "个人物品",
     "additionalItems" : "追加物品",
     "infants" : "携带幼儿的旅行"
+  },
+
+  "errors":{
+    "pnrLookup":{
+      "reservationPnrNotFound":{
+        "title": "找不到预约",
+        "text": "各位乘客，\n您输入的预定号码不正确。预定号码由6个字母组成，您也可以通过扫描登机牌上的二维码或通过搜索目的地的方式进入您的预定页面。"
+      },
+      "reservationNoFound":{
+        "title": "找不到预约",
+        "text": "各位乘客：\n乘客至上是我们的服务宗旨，请核实所提供信息是否正确后，再继续办理；或打印信息凭条后到柜台办理。"
+      }
+    }
   }
 }

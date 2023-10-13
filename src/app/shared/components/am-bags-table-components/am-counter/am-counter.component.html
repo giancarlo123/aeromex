@@ -1,0 +1,14 @@
+<div class="AmCounter-content">
+  <button
+    (click)="onMinus()"
+    class="btn btn-light">
+    <span>-</span>
+  </button>
+  <div class="fs-22px">{{ count }}</div>
+  <button
+    [disabled]="!enablePlus"
+    (click)="onPlus()"
+    class="btn btn-light">
+    <span>+</span>
+  </button>
+</div>

@@ -1,39 +1,38 @@
-import {FlightSummary} from "@models/flight-summary.model";
-import {Passenger} from "@models/passenger.model";
-import {BookedLegInt, BookedTravelerCollectionInt} from "@interfaces/*";
-import {Segment} from "@models/cart/segment.model";
+import { FlightSummary } from "@models/flight-summary.model";
+import { Passenger } from "@models/passenger.model";
+import { BookedLegInt, BookedTravelerCollectionInt, Carts, PNRLookupInt, SegmentInt } from "@interfaces/*";
+import { Segment } from "@models/cart/segment.model";
+import { CHECKIN_STATUS } from "@app/enums";
 
 export class Reservation {
-  private _pnr: string;
-  private _flightSummary: FlightSummary;
-  private _segments: Segment[];
-  private _passengers: Passenger[];
-  constructor(pnrCode: string, cart: BookedTravelerCollectionInt, leg: BookedLegInt, kioskLocation: string) {
-    this._pnr = pnrCode;
-    this._flightSummary = new FlightSummary(cart, leg, kioskLocation);
-  }
-  get pnr(): string {
-    return this._pnr;
-  }
-  set flightSummary(summary: FlightSummary) {
-    this._flightSummary = summary;
-  }
+   apiCart: any;
+   checkinStatus: CHECKIN_STATUS;
+   autoCheckin: string;
+   corporateRecognition: any;
+   flightItineraryType: any;
+   flightSummary: FlightSummary;
+   isStandByBooking: any;
+   kioskStartTime: any;
+   passengers: Passenger[];
+   paxOnStandByList: any;
+   pnr: string;
+   pnrCode: any;
+   segments: Segment[];
+   showAttestation: boolean;
+   standByListPaxLimit: any;
+   toHavana: boolean;
 
-  get flightSummary(): FlightSummary {
-    return this._flightSummary;
-  }
-
-  set segments(segments: Segment[]) {
-    this._segments = segments;
-  }
-  get segments(): Segment[] {
-    return this._segments;
-  }
-
-  set passngers(passengers: Passenger[]) {
-    this._passengers = passengers;
-  }
-  get passengers(): Passenger[] {
-    return this._passengers;
+  constructor(data?:{pnrCode: string, cart: BookedTravelerCollectionInt, leg: BookedLegInt, kioskLocation: string}) {
+    if(data){
+      const {pnrCode,cart,leg,kioskLocation} = data;
+      this.flightSummary = new FlightSummary(cart, leg, kioskLocation);
+      this.kioskStartTime = new Date();
+      this.paxOnStandByList = leg.paxOnStandByList;
+      this.pnr = pnrCode;
+      this.showAttestation = cart.showAttestation;
+      this.standByListPaxLimit = leg.standByListPaxLimit;
+      this.toHavana = cart.toHavana;
+      this.checkinStatus = leg.checkinStatus;
+    }
   }
 }

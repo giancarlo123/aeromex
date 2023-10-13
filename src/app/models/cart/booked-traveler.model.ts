@@ -16,7 +16,7 @@ export class BookedTraveler {
     this._id = passenger.id;
     this._isSelectedToCheckin = passenger.checkinSelected;
 
-    if (passenger.overBooking) {
+    if (passenger.isOverBookingEligible) {
       //pendiente
       //this._overBookingInfo = OverBookingInfo.build(passenger);
     } else {
@@ -100,20 +100,20 @@ export class BookedTraveler {
     // take new one
     this._isSelectedToCheckin = bookedTraveler.isSelectedToCheckin;
     if (bookedTraveler.ancillaries != null) {
-      //pendiente this._ancillaries.merge(bookedTraveler.ancillaries);
+     this._ancillaries.merge(bookedTraveler.ancillaries);
     }
     if (bookedTraveler.segmentChoices != null) {
       this._segmentChoices.merge(bookedTraveler.segmentChoices);
     }
-  };
+  }
 
   clearPremiereUpgrade() {
-    //pendiente this._ancillaries.clearPremiereUpgrade();
-  };
+   this._ancillaries.clearPremiereUpgrade();
+  }
 
   clearSeats() {
     this._segmentChoices.clearSeats();
-  };
+  }
 
   /**
    * Clears a seat for the matching segment
@@ -121,13 +121,13 @@ export class BookedTraveler {
    */
   clearSeat(segmentCode) {
     this._segmentChoices.clearSeat(segmentCode);
-  };
+  }
 
   clearEmpty() {
     if (!this._ancillaries) {
       this._ancillaries = null;
     } else {
-      // pendiente this._ancillaries.prepareForCall();
+      this._ancillaries.prepareForCall();
     }
     if (this._segmentChoices == null || this._segmentChoices.isEmpty()) {
       this._segmentChoices = null;
@@ -136,7 +136,7 @@ export class BookedTraveler {
 
   clearAncillaries() {
     this._ancillaries = null;
-  };
+  }
 
   getSeatBalance() {
     return this._segmentChoices.getSeatBalance();
@@ -147,7 +147,7 @@ export class BookedTraveler {
       return false;
     }
 
-    var segmentChoice = this._segmentChoices.findSegmentChoice(segmentCode);
+    let segmentChoice = this._segmentChoices.findSegmentChoice(segmentCode);
 
     // segment the seat has currency, thus payment is due
     return segmentChoice ? segmentChoice.seat.currency != null : false;

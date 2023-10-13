@@ -1,7 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {AlertPremierDisclaimerComponent} from "@modals/alert-premier-disclaimer/alert-premier-disclaimer.component";
-import {ConfirmPremierDislaimerComponent} from "@modals/confirm-premier-dislaimer/confirm-premier-dislaimer.component";
+// import {ConfirmPremierDislaimerComponent} from "@modals/confirm-premier-dislaimer/confirm-premier-dislaimer.component";
+import { Passenger, Reservation } from '@app/models';
+import { Router } from '@angular/router';
+import { GlobalsService } from '@app/services/globals.service';
+import { TranslateService } from '@ngx-translate/core';
+import { BagsWeight, StatusBag } from '@app/enums';
+import { ApiService } from '@app/services/api.service';
+import { BagAncillarieInt } from '@app/interfaces';
 
 @Component({
   selector: 'app-premier',
@@ -9,45 +16,162 @@ import {ConfirmPremierDislaimerComponent} from "@modals/confirm-premier-dislaime
   styleUrls: ['./premier.component.scss']
 })
 export class PremierComponent implements OnInit {
+  //#region Vars
+  bagsToPay: boolean = false;
+  currencyCodeBags: string = 'MXN';
+  extraBags: BagAncillarieInt[]=[];
+  language: string = '';
+  passengerSelected: Passenger[];
+  reservation: Reservation;
+  showBags25Kg: boolean = false;
+  totalAmountBags: number = 0;
 
-  showFooter: boolean= true;
-  constructor(private modalService: NgbModal,) { }
+  constructor(
+    private modalService: NgbModal,
+    private _router: Router,
+    private _globalService: GlobalsService,
+    private _traslateService: TranslateService,
+    private _apiService: ApiService
+    ) { }
+  //#endregion Vars
 
   ngOnInit(): void {
-    this.openModalPremierDisclaimer();
+    this.initPage();
+    this.openModalPremierDisclaimer(false);
   }
 
-  onContinue(){
-    this.openModalPremierConfirm();
+   //#region Functions internals
+
+   initPage() {
+    this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
+    this.passengerSelected = this._globalService.getPassengers();
+    this.language = this._traslateService.currentLang;
+    this.getAncillaries();
   }
 
-  onBack(){
-
+  get hasBags32Kg(){
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._32KG && !bag.used));
+    return existsBags ? true : false;
   }
 
-  openModalPremierDisclaimer(): void {
+  get existsBagsNotSelected(){
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._32KG && !bag.selected && !bag.used));
+    return existsBags ? true : false;
+  }
+  
+  get countBagsSelected(){
+    const existsBags = this.passengerSelected.filter(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._32KG && bag.selected && !bag.used));
+    return existsBags?.length || 0;
+  }
 
-    const modalRef = this.modalService.open( AlertPremierDisclaimerComponent,
+  get hasBags25KgNoPaid(){
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._25KG && !bag.used && !bag.redeemed && !bag.paid));
+    return existsBags ? true : false;
+  }
+
+  get hasBags25KgPrePaid(){
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._25KG && !bag.used && !bag.redeemed && bag.paid));
+    return existsBags ? true : false;
+  }
+  
+  get hasBags20Kg(){
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._20KG && !bag.used));
+    return existsBags ? true : false;
+  }
+
+  get hasRedeeme(){
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.statusBag == StatusBag.REDEEMED || bag.statusBag == StatusBag.REDEEMED_APPLIED));
+    return existsBags ? true: false;
+  }
+
+  getTotalBagsgSelected(bagWeight: BagsWeight) {
+    let totalBags = 0;
+    this.passengerSelected.map((passenger) => {
+      totalBags += passenger.bagStack.filter((bag) => bag.bagWeight == bagWeight && bag.selected)?.length || 0;
+    });
+
+    return totalBags;
+  }
+
+  //#endregion Functions internals
+
+  //#region Apis
+
+  getAncillaries(){
+    const cartId = this.reservation.apiCart.cartId;
+
+    this._apiService.getAncillaries(cartId).subscribe((res) => {
+      this.extraBags = res.extraBags;
+    });
+  }
+  //#endregion Apis
+
+  //#region Events
+
+  onUpdateBags(data:any){
+    this.totalAmountBags = data?.totalAmountBags || 0;
+    this.currencyCodeBags = data?.currencyCodeBags;
+    this.bagsToPay = this.totalAmountBags > 0;
+  }
+
+  onBack() {
+    this._router.navigate(['/menuPassengerSelection']);
+  }
+
+  onContinue() {
+    if (this.existsBagsNotSelected) {
+      this._globalService.setPassengers(this.passengerSelected);
+      this._router.navigate(['/review-bags/luggageWeighing']);
+    } else if (this.showBags25Kg && this.hasBags25KgNoPaid) {
+      this._router.navigate(['/payment/paymentSelect']);
+    } else if (!this.showBags25Kg) {
+      this.openModalPremierDisclaimer(!this.existsBagsNotSelected);
+    } else {
+      this._router.navigate(['/review-bags/luggageWeighing']);
+    }
+  }
+
+  openModalPremierDisclaimer(typeModal): void {
+    const modalRef = this.modalService.open(AlertPremierDisclaimerComponent,
         {
           centered: true,
           size: 'lg',
           backdrop : 'static',
-          keyboard : false
-        });
-    modalRef.componentInstance.hasPrePaidBags = false;
+          keyboard : false,
+          windowClass: 'Premier-modal'
+        }
+    );
 
+    modalRef.componentInstance.options = {
+      buyMoreBags: typeModal,
+      hasPrePaidBags: this.hasBags25KgPrePaid,
+      totalBags32: this.getTotalBagsgSelected(BagsWeight._32KG)
+    };
+
+    if (typeModal) {
+      modalRef.result
+        .then((res)=>{
+          console.log('es si');
+
+          if (res?.buyMore) {
+            this.showBags25Kg = true;
+          }else {
+            this._router.navigate(['/review-bags/luggageWeighing']);
+          }
+        });
+    }
   }
 
-  openModalPremierConfirm() {
-    const modalRef = this.modalService.open( ConfirmPremierDislaimerComponent,
+  /* openModalPremierConfirm() {
+    const modalRef = this.modalService.open(ConfirmPremierDislaimerComponent,
       {
         centered: true,
         size: 'lg',
         backdrop : 'static',
         keyboard : false
       });
-    modalRef.result
-      .then(()=>{console.log('es si')})
-      .catch(()=>{console.log('es no')})
-  }
+
+    
+  } */
+  //#endregion Events
 }

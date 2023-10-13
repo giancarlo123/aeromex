@@ -4,44 +4,55 @@
   [showStartOver]="true"
 ></app-navbar>
 <div>
-  <div class="container p-4 mt-4">
+  <div class="container p-4">
+    <div class="bag-header mb-3">
+      <span class="fs-52px" *ngIf="!showBags25Kg">
+        Equipaje incluido en tu tarifa de 32 kg
+      </span>
+      <span class="fs-52px" *ngIf="showBags25Kg">
+        Agrega tu equipaje extra
+      </span>
+      <div class="d-flex justify-content-between align-items-center my-3">
+        <span class="fs-22px">
+          Maletas cuyas dimensiones no rebasen los 55 cm x 40 cm x 25 cm
+        </span>
+        <button class="bag-btn-policy-baggage">
+          VER POLÍTICA DE EQUIPAJE
+        </button>
+      </div>
+      <div class="bag-banner" *ngIf="!showBags25Kg">
+        <img src="../../../../assets/images/basgIconBannerPremier.svg" alt="" />
+        <span class="fs-22px">
+          Aquí podrás documentar tus <b>2 piezas de equipaje de 32 kg</b> para cada pasajero sin costo. Si lo deseas al continuar podrás añadir más equipaje de 25 kg.
+        </span>
+      </div>
+    </div>
     <div class="row">
-      <div class="col-md-12">
-        <div class="bag-table">
-          <div class="table-content">
-            <div class="table-header">
-              <div class="th">PASAJEROS</div>
-              <div class="th">maleta de 20kg</div>
-              <div class="th">maleta de 25kg</div>
-              <div class="th">precio</div>
-            </div>
-            <div class="table-body">
-              <div *ngFor="let item of [1, 2, 3]" class="tr">
-                <div class="td">
-                  <p class="mb-0">Angelica Romero</p>
-                  <p class="mb-1">Aeroméxico Rewards: 123456789011</p>
-                </div>
-                <div class="td">col - {{ item }}</div>
-                <div class="td">col - {{ item }}</div>
-                <div class="td">col - {{ item }}</div>
-              </div>
-            </div>
-          </div>
-          <div class="table-footer">
-            <div class="tf">Total de maletas</div>
-            <div *ngFor="let item of [1, 2, 3]" class="tf">
-              col - {{ item }}
-            </div>
-          </div>
-        </div>
+      <div class="col-md-12 mt-4">
+        <am-bags-table
+        (updateBags)= "onUpdateBags($event)"
+        [extraBags]= "extraBags"
+        [hasBags25Kg]= "showBags25Kg"
+        [hasBags32Kg]= "!showBags25Kg"
+        [hasRedeeme]="showBags25Kg && hasRedeeme"
+        [setViewPremier]="showBags25Kg"
+        [passengers]= "passengerSelected"
+        >
+        </am-bags-table>
       </div>
     </div>
   </div>
 </div>
 <app-am-footer
-  [showBack]="true"
-  [showContinue]="true"
-  (continue)="onContinue()"
-  (back)="onBack()"
+(continue)="onContinue()"
+(back)="onBack()"
+[currencyCode]="currencyCodeBags"
+[showBack]="true"
+[showContinue]="true"
+[showTotal]="bagsToPay"
+textContinue="CONTINUAR"
+[isDisbaleContinue]="countBagsSelected == 0"
+[totalFooter]="totalAmountBags"
+textOnBack= "REGRESAR"
 >
 </app-am-footer>

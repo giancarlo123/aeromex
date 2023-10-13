@@ -10,6 +10,7 @@ import {CountriesInt} from "@app/interfaces/";
 export class LocalDataService {
   url: string = "../../assets/data/resources";
   countries: CountriesInt[] = [];
+  bagRules:any = [];
   constructor(private http: HttpClient) { }
 
   getLoyaltyPrograms( ): Observable<Array<LoyaltyProgramsModel>> {
@@ -20,5 +21,9 @@ export class LocalDataService {
 
   getCountries( ): Observable<Array<CountriesInt>> {
     return this.http.get<CountriesInt[]>(`${ this.url }/countries.json`, {});
+  }
+
+  getBagsRules( ): Observable<Array<any>> {
+    return this.http.get<any[]>(`${ this.url }/bagRules.json`, {});
   }
 }

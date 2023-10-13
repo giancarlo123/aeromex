@@ -1,0 +1,112 @@
+import { BookedLegInt, BookedTravelerCollectionInt, PNRCollectionInt, PNRLookupInt } from "@app/interfaces";
+import { CartPNRUpdate } from "@app/models/cart/cart-pnr-update.model";
+import { Segment } from "@app/models/cart/segment.model";
+import { Passenger } from "@app/models/passenger.model";
+import { Reservation } from "@app/models/reservation.model";
+
+export class PnrLookUpMapper {
+
+  private static reservations: Reservation[];
+
+  constructor() { }
+
+  static pnrBuild(pnrLookUp: PNRCollectionInt) {
+    this.reservations = [];
+    let reservation: Reservation;
+    if (pnrLookUp) {
+      let carts = pnrLookUp.carts;
+      let legs = pnrLookUp.legs;
+      let kioskLocation = 'MEX'//dataStore.getLocation();
+
+      if (carts._collection.length > 0) {
+        carts._collection.forEach(cart => {
+          const bookedLeg = legs._collection.find(x => x.segments.legCode == cart.legCode);
+          if (bookedLeg) {
+            reservation = new Reservation({pnrCode: pnrLookUp.pnr, cart, leg: bookedLeg, kioskLocation});
+            reservation.autoCheckin = pnrLookUp.autoCheckin;
+            reservation.flightItineraryType = pnrLookUp.flightItineraryType;
+            if (pnrLookUp.corporateRecognition) {
+              reservation.corporateRecognition = pnrLookUp.corporateRecognition;
+            }
+            reservation.segments = this.buildFlightSegments(cart, bookedLeg);
+            reservation.passengers = this.buildPassengers(cart);
+            reservation.apiCart = new CartPNRUpdate({ reservation, apiCart: cart });
+            reservation.isStandByBooking = this.isStandByBooking(reservation);
+            this.reservations.push(reservation)
+            /*
+            passengerAnalysis(reservation);
+            pnr.push(reservation);
+            isSkyPriority(reservation);
+            addDocsRequired(reservation);
+            */
+          }
+        });
+      } else {
+        // if no cart available
+        const leg = legs._collection[0];
+        let cart: any = {
+          legCode: leg.segments.legCode,
+          _meta: {
+            cartId: ''
+          },
+        };
+        reservation = new Reservation({pnrCode: pnrLookUp.pnr, cart, leg, kioskLocation});
+        reservation.passengers = [];//[{ ineligibleReasons: [] }];
+        reservation.segments = this.buildFlightSegments(cart, leg);
+        this.reservations.push(reservation);
+      }
+
+      /*
+      if (collection[0].overBooking) {
+        for (let pnrIndex = 0; pnrIndex < pnr.length; pnrIndex++) {
+          let pnrItem = pnr[pnrIndex];
+          pnrItem.overBooking = collection[0].overBooking;
+        }
+      }
+
+      let analyticDataSuccess = {};
+      analyticDataSuccess[analytics.LOOKUP_METHOD] = analytics.LOOKUP_BY_PNR;
+      analyticDataSuccess[analytics.SEARCH_STATUS] = analytics.SEARCH_SUCCESS;
+      analytics.pushEvent(analytics.FIND_RESERVATION, analyticDataSuccess);
+      deferred.resolve(pnr);*/
+
+    }
+    return this.reservations;
+  }
+
+  private static buildFlightSegments(cart: BookedTravelerCollectionInt, leg: BookedLegInt) {
+    let segments: Segment[] = [];
+    leg.segments?._collection?.forEach(segment => {
+      segments.push(new Segment({cart, segment:segment.segment}));
+    })
+    return segments;
+  }
+
+  private static buildPassengers(cart:BookedTravelerCollectionInt) {
+    let passengers: Passenger[] = [];
+    let travelerInfo = cart.travelerInfo;
+    if (travelerInfo && travelerInfo._collection && travelerInfo._collection.length > 0) {
+      for (let passIndex = 0; passIndex < travelerInfo._collection.length; passIndex++) {
+        let passengerInfo = travelerInfo._collection[passIndex];
+        passengerInfo.legCode = cart.legCode;
+        let passenger  = new Passenger(passengerInfo);
+        passengers.push(passenger);
+      }
+    }
+    return passengers;
+  }
+
+  private static isStandByBooking(reservation) {
+    let passengers = reservation.passengers;
+    // find if any of the passenger is of type E
+    for (let index = 0; index < passengers.length; index++) {
+      let passenger = passengers[index];
+      if (passenger.passengerType === 'E') {
+        //Show Standby notice
+        return true;
+      }
+    }
+    return false;
+  }
+
+}

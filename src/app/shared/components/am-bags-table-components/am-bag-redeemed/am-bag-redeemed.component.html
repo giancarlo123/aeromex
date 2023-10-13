@@ -1,0 +1,9 @@
+<button
+(click)="onRedeemed()"
+class="btn btn-redeemed"
+[ngClass]="{'active': active}"
+>
+  <img class="icon" [src]="image">
+  <span>{{label | translate}}</span>
+</button>
+

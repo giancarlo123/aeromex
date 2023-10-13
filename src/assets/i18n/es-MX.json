@@ -3,6 +3,15 @@
   "textBaggege": "Una maleta adicional en todos tus viajes",
   "textBaggege2": "Con tu tarjeta Sántander Aeroméxico recibe este y más beneficios.",
   "textBaggege3": "Solicita en aeromexico.com/santander",
+  "textBaggegeM": "Más viajes, más bonos de puntos",
+  "textBaggegeM2": "Obtén hasta 50% más de Puntos Aeroméxico Rewards en tus viajes de los próximos 4 meses.",
+  "textBaggegeM3": "Más información en aeromexico-rewards/bono-puntos-rewards",
+  "textBaggegeQ": "¡Que nada te sorprenda!",
+  "textBaggegeQ2": "Disfruta la tranquilidad de que tú y tu familia viajen protegidos con el seguro de Aeroméxico y Chubb.",
+  "textBaggegeQ3": "Conoce más en segurodeviajesaeromexico.com",
+  "textBaggegeO": "Obtén 9,600 Puntos Aeroméxico Rewards",
+  "textBaggegeO2": "Con tu tarjeta Tarjetas American Express® Aeroméxico recibe este y más beneficios.",
+  "textBaggegeO3": "Solicita en aeromexico.com/american-express-aeromexico",
   "getBordeginPass": "Obtenga su pase de abordar",
   "chooseLanguage": "Selecciona tu idioma",
   "findReservation": "Busquemos tu reservación",
@@ -22,7 +31,10 @@
   "ticketNumber": "Número de boleto",
   "space": "Espacio",
   "close": "Cerrar",
+  "goBack": "REGRESAR",
+  "iAgree": "SÍ, ESTOY DE ACUERDO",
   "privacyPolicy": "Política de privacidad",
+
   "importantInfo": {
     "agree": "Al continuar esta aceptando que leyó y entendió lo arriba mencionado.",
     "bagHeader": "Tu equipaje no debe contener",
@@ -200,6 +212,23 @@
     "flyTitle": "Vuelo",
     "boarding": "Abordaje"
   },
+  "seatReview": {
+    "continue_save_time": "Presiona CONTINUAR para ahorrar tiempo. Nosotros seleccionaremos el asiento por ti",
+    "review_your_seats": "Revisa tus asientos",
+    "select_seats": "Seleccionar asientos",
+    "titlePassengers": "Pasajeros",
+    "titlePrice": "Precio",
+    "withoutSeat": "Sin asiento",
+    "optionBtnSelection": "Seleccionar",
+    "yourSeatSelection": "Tu elección asientos",
+    "paid": "Pagado",
+    "assigned": "Asignado",
+    "selection": "SELECCIONAR",
+    "unavailable": "No disponible",
+    "payment_is_due_on_seats_review": "Se debe pagar por algunos asientos. Por favor revisa."
+  },
+
+
   "bagsSelection": {
     "title": "Revisa tu equipaje documentado",
     "titlePremier": "Agrega tu equipaje extra",
@@ -233,11 +262,34 @@
         "bags32Kg": "de 32kg",
         "bagsPayment": "Pagados",
         "price": "Precio"
+      },
+      "footer-extas":{
+        "redeem": "Algunos pasajeros cuentan con una maleta sin costo de 25 kg. Redímelas ahora."
       }
+    },
+    "bags-payment":{
+      "bags20Kg": "20 KG",
+      "bags25Kg": "25 KG",
+      "bags32Kg": "32 KG"
+    },
+    "bag-redeem":{
+      "redeem": "Redimir",
+      "redeemed": "Redimido"
+    },
+    "bag-status":{
+      "none": "---",
+      "include": "Incluida",
+      "paid": "Pagado",
+      "redeemedAplied": "Remidido"
     }
   },
   "modalPremierDisclaimer": {
-    "title": "A continuación podrás agregar tu equipaje incluido de 32 kg",
+    "addluggagee": {
+      "title": "¿Deseas agregar más equipaje de 25 kg?"
+    },
+    "withoutluggagee": {
+      "title": "A continuación podrás agregar tu equipaje incluido de 32 kg"
+    },
     "button": "ENTENDIDO",
     "prePaid": {
       "subTitle": "Podrás agregar tu equipaje prepagado en el siguiente paso."
@@ -291,5 +343,18 @@
       "subtitle": "Ingresa el país de residencia",
       "notice": "Selecciona abajo el país de residencia"
     }
+  },
+  "errors":{
+    "pnrLookup":{
+      "reservationPnrNotFound":{
+        "title": "Reservación no encontrada",
+        "text": "Estimado cliente, \nEl número de reservación ingresado es incorrecto, recuerda que consta de 6 letras. También puedes escanear tu pase de abordar o buscar tu destino para poder ingresar a tu reservación."
+      },
+      "reservationNoFound":{
+        "title": "Reservación no encontrada",
+        "text": "Estimado cliente, \nNuestra prioridad es brindarte el mejor servicio. \nPara continuar con el proceso por favor verifica que la información proporcionada sea correcta e intenta nuevamente o imprime tu tarjeta informativa y dirígete a nuestros mostradores."
+      }
+    }
   }
+
 }

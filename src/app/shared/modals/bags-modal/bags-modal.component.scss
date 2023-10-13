@@ -1,0 +1,78 @@
+@import 'variables';
+
+.am-close-div {
+  position: relative;
+  left: 285px;
+}
+
+.margin-title {
+  margin-left: 250px;
+  margin-top: 30px;
+  color: #004990;
+}
+
+.am-content {
+  margin-top: -50px;
+  display: flex;
+  align-items: center;
+}
+
+.am-footer {
+  align-items: center;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  height: 100px;
+  left: 100px;
+  padding: 0 80px;
+  position: absolute;
+  margin-bottom: 10px;
+}
+
+.am-space {
+  color: #004990;
+}
+
+.am-theme-blue {
+  background: $blue-dark;
+}
+
+.am-button-red {
+  color: white;
+  background: $red;
+}
+
+.am-button {
+  border-radius: 100px;
+  font-size: 24px;
+  height: 80px;
+  width: 347px;
+  max-width: 540px;
+  min-width: 364px;
+  border: none;
+}
+
+.am-button-ligth {
+  background: $white;
+  color: $blue-light;
+  border: 1px solid $grey-with-background;
+  box-sizing: border-box;
+}
+
+.am-image-subtitle {
+  height: 160px;
+  width: 160px;
+  border-radius: 50%;
+  color: $white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.am-text {
+  text-align: center;
+}
+
+.am-content-items {
+  text-align: center;
+  width: 650px;
+  margin-left: 220px;
+}

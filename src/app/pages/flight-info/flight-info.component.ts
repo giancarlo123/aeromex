@@ -7,20 +7,34 @@ import { GlobalsService } from '@services/globals.service';
 import { MessagesService } from '@services/messages.service';
 import { environment } from '@env/environment';
 import { AirportsInt, BookedSegmentInt, ErrorInt, PNRLookupInt } from '../../interfaces'
+import { Reservation } from '@app/models/reservation.model';
+import { Segment } from '@app/models/cart/segment.model';
+import {SharedModule} from "@shared/shared.module";
+import {CommonModule} from "@angular/common";
 
 @Component({
+  standalone: true,
   selector: 'app-flight-info',
   templateUrl: './flight-info.component.html',
-  styleUrls: ['./flight-info.component.scss']
+  styleUrls: ['./flight-info.component.scss'],
+  imports: [
+    CommonModule,
+    SharedModule,
+  ]
 })
 export class FlightInfoComponent implements OnInit {
   showFooter = false;
-  selectedTrip: BookedSegmentInt;
+  selectedTrip: Segment;
   language: string = '';
   airportsList: Array<AirportsInt> = [];
   titleDest = '';
   status = '';
   flight = '';
+  multiple = true;
+  nameImage=''
+  isChecked = false;
+  isCheckedd = false;
+  passengersList:any;
   @ViewChild('imageRef ', {static: false}) imageRef : ElementRef;
   constructor(
     private router: Router,
@@ -30,6 +44,7 @@ export class FlightInfoComponent implements OnInit {
     private messages: MessagesService,
     ) {
       // obtenemos el trip seleccionado
+      // console.log(global.getSelectedTrip(), 'global.getSelectedTrip();')
       this.selectedTrip = global.getSelectedTrip();
       // obtenemos lenguaje
       this.language = traslateService.currentLang;
@@ -40,22 +55,23 @@ export class FlightInfoComponent implements OnInit {
           airportsResponse = res as Array<AirportsInt>;
         },
         (error: ErrorInt) => {
-          this.messages.errorMessage(`Code: ${ error.error.code }`, error.error.msg);
+          this.messages.errorMessage({title:`Code: ${ error.error.code }`, text: error.error.msg});
         },
         () => {
           this.airportsList = airportsResponse as Array<AirportsInt>;
           let arrival = this.airportsList.find((airport: AirportsInt) => {
-            return airport.code === this.selectedTrip.segment.arrivalAirport;
+            return airport.code === this.selectedTrip.arrivalAirport;
           });
           if (arrival){
             this.titleDest = arrival.es_MX;
+            this.nameImage = arrival.code+'_large'
             let foudDestination = Destinations.findDestination(arrival.code);
-            this.loadImage(foudDestination);
+             this.loadImage(foudDestination);
           }
         });
-      this.status = this.selectedTrip.segment.flightStatus.replace('_', ' ')
-      this.flight = `${ this.selectedTrip.segment.operatingCarrier } ${ this.selectedTrip.segment.marketingFlightCode}`
-      this.selectedTrip.segment.estimatedArrivalTime;
+      this.status = this.selectedTrip.flightStatus.replace('_', ' ')
+      this.flight = `${ this.selectedTrip.flightNumber}`
+      // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
 
       // this.selectedTrip.segment.stops.length > 0
       setTimeout(() => {
@@ -78,7 +94,7 @@ export class FlightInfoComponent implements OnInit {
   }
 
   getDateAbording() {
-    const { boardingTime } = this.selectedTrip.segment;
+    const { boardingTime } = this.selectedTrip;
     const abording = new Date();
     let  dateAbording = '';
     let arrayDAbording: Array<string> = [];
@@ -91,8 +107,9 @@ export class FlightInfoComponent implements OnInit {
     return abording;
   }
 
-  getPassengers(pnrLookUp: PNRLookupInt) {
-    const passengers = pnrLookUp._collection[0].carts._collection[0].travelerInfo._collection;
+  getPassengers(pnrLookUp: Reservation[]) {
+    const passengers = pnrLookUp[0].passengers;
+    this.passengersList = passengers;
     this.global.setPassengers(passengers);
   }
 
@@ -101,5 +118,9 @@ export class FlightInfoComponent implements OnInit {
     if(this.imageRef){
       this.imageRef.nativeElement.src = `${ environment.cmsUrl }/${ image }`;
     }
+  }
+
+  toggleChecked(){
+
   }
 }

@@ -6,6 +6,8 @@ import { Destinations } from '@models/destinations.model';
 import { LocalDataService } from '@services/local-data.service';
 import { Airports, LoyaltyPrograms } from '@models/index';
 import { AirportsService } from '@services/airports.service';
+import { ApiService } from './services/api.service';
+import {CussService} from "@services/cuss.service";
 
 @Component({
   selector: 'app-root',
@@ -18,14 +20,18 @@ export class AppComponent implements OnInit{
       translate: TranslateService,
       private imageService: ImagesCmsService,
       private localServ: LocalDataService,
-      private airportServ: AirportsService
+      private airportServ: AirportsService,
+      private apiServ: ApiService,
+      cussServ: CussService
   ) {
     translate.use('es-MX');
     this.loadAirports();
     this.loadDestinations();
     this.loadLoyaltyPrograms();
+    this.getBagsRules();
     if (this.localServ.countries) {
       this.loadCountries();
+      cussServ.connect();
     }
 
   }
@@ -86,5 +92,19 @@ export class AppComponent implements OnInit{
       }
     )
   }
-  ngOnInit(): void { }
+
+  getBagsRules() {
+    this.localServ.getBagsRules().subscribe(
+      {
+        next: (bagRules) => {
+          this.localServ.bagRules = bagRules;
+        },
+        error: () => {}
+      }
+    )
+  }
+
+  ngOnInit(): void {
+    this.apiServ.getKioskProfile().subscribe((res) => console.log('res profile ', res));
+  }
 }
