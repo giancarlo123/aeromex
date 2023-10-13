@@ -12,13 +12,14 @@ import { SharedModule } from '@shared/shared.module';
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
 import { TranslateHttpLoader } from "@ngx-translate/http-loader";
 import { ApiInterceptor } from './security/api.interceptor';
+import {HashLocationStrategy, LocationStrategy} from "@angular/common";
 export function createTranslateLoader(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
 
 @NgModule({
     declarations: [
-        AppComponent
+        AppComponent,
     ],
     imports: [
         BrowserModule,
@@ -41,7 +42,8 @@ export function createTranslateLoader(http: HttpClient) {
         )
     ],
     providers: [
-      { provide: HTTP_INTERCEPTORS, useClass: ApiInterceptor, multi: true }
+      { provide: HTTP_INTERCEPTORS, useClass: ApiInterceptor, multi: true },
+      { provide: LocationStrategy, useClass: HashLocationStrategy }
     ],
     bootstrap: [AppComponent],
     exports: []

@@ -21,7 +21,10 @@ export class BarcodeDeviceService implements DeviceInt{
   }
 
   disable(): void {
-    this.device.disable()
+    if (this.device) {
+      this.device.disable()
+      this.device.OnDeviceEvent = null;
+    }
   }
   enable(): void {
     if (this.device) {
@@ -63,6 +66,7 @@ export class BarcodeDeviceService implements DeviceInt{
 
         break;
       case 'barcodeRemoved':
+        this.listen$.complete();
         this.cloudServ.hideClouds();
         break;
       case 'statusChange':
