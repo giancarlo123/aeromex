@@ -125,7 +125,11 @@ export class PremierComponent implements OnInit {
     } else if (this.showBags25Kg && this.hasBags25KgNoPaid) {
       this._router.navigate(['/payment/paymentSelect']);
     } else if (!this.showBags25Kg) {
-      this.openModalPremierDisclaimer(!this.existsBagsNotSelected);
+      if (!this.hasBags25KgPrePaid) {
+        this.openModalPremierDisclaimer(!this.existsBagsNotSelected);
+      } else {
+        this.showBags25Kg = true;
+      }
     } else {
       this._router.navigate(['/review-bags/luggageWeighing']);
     }

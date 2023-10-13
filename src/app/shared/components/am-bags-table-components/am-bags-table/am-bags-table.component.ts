@@ -13,7 +13,7 @@ export class AmBagsTableComponent implements OnInit {
    // #region Vars input
    @Input() extraBags: BagAncillarieInt[]; //requerido
    @Input() fareFamily: string;
-   @Input() hasBagPayment: boolean = false;
+   @Input() hasBagPayment: boolean = true;
    @Input() hasBags20Kg: boolean = false;
    @Input() hasBags25Kg: boolean = false;
    @Input() hasBags32Kg: boolean = false;
@@ -29,6 +29,9 @@ export class AmBagsTableComponent implements OnInit {
    @Output() updateBags: EventEmitter<any> = new EventEmitter();
   // #endregion Vars input
 
+  bags20KGPaid:BagPassangerInt[] = [];
+  bags25KGPaid:BagPassangerInt[] = [];
+  bags32KGPaid:BagPassangerInt[] = [];
   BagsWeight = BagsWeight; //Enumeracion para usar en el html
   currencyCodeBags: string;
   isViewPremier: boolean = false;
@@ -46,6 +49,7 @@ export class AmBagsTableComponent implements OnInit {
   // #region Functions internals
   initPage(){
     this.getStatusGlobalBags();
+    this.getBagsPrePaid();
   }
 
   getStatusGlobalBags(){
@@ -93,6 +97,14 @@ export class AmBagsTableComponent implements OnInit {
     });
 
     return total;
+  }
+
+  getBagsPrePaid() {
+    this.passengers.forEach((passenger) => {
+      this.bags20KGPaid = passenger.bagsPrePaid(BagsWeight._20KG);
+      this.bags25KGPaid = passenger.bagsPrePaid(BagsWeight._25KG);
+      this.bags32KGPaid = passenger.bagsPrePaid(BagsWeight._32KG);
+    });
   }
 
   // #endregion Functions internals
