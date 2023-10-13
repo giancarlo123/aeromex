@@ -29,9 +29,9 @@ export class AmBagsTableComponent implements OnInit {
    @Output() updateBags: EventEmitter<any> = new EventEmitter();
   // #endregion Vars input
 
-  bags20KGPaid:BagPassangerInt[] = [];
-  bags25KGPaid:BagPassangerInt[] = [];
-  bags32KGPaid:BagPassangerInt[] = [];
+  bags20KGPaid:BagPassangerInt[];
+  bags25KGPaid:BagPassangerInt[];
+  bags32KGPaid:BagPassangerInt[];
   BagsWeight = BagsWeight; //Enumeracion para usar en el html
   currencyCodeBags: string;
   isViewPremier: boolean = false;
@@ -50,6 +50,10 @@ export class AmBagsTableComponent implements OnInit {
   initPage(){
     this.getStatusGlobalBags();
     this.getBagsPrePaid();
+
+    console.log('Passengers ', this.passengers);
+    console.log('values Bags ', this.bags20KGPaid, this.bags25KGPaid, this.bags32KGPaid);
+    
   }
 
   getStatusGlobalBags(){
@@ -100,10 +104,16 @@ export class AmBagsTableComponent implements OnInit {
   }
 
   getBagsPrePaid() {
-    this.passengers.forEach((passenger) => {
-      this.bags20KGPaid = passenger.bagsPrePaid(BagsWeight._20KG);
-      this.bags25KGPaid = passenger.bagsPrePaid(BagsWeight._25KG);
-      this.bags32KGPaid = passenger.bagsPrePaid(BagsWeight._32KG);
+    this.bags20KGPaid = [];
+    this.bags25KGPaid = [];
+    this.bags32KGPaid = [];
+
+    this.passengers.forEach((passenger, index) => {
+      console.log(`pasajero ${index}`, passenger);
+      
+      this.bags20KGPaid.push(...passenger.bagsPrePaid(BagsWeight._20KG));
+      this.bags25KGPaid.push(...passenger.bagsPrePaid(BagsWeight._25KG));
+      this.bags32KGPaid.push(...passenger.bagsPrePaid(BagsWeight._32KG));
     });
   }
 
