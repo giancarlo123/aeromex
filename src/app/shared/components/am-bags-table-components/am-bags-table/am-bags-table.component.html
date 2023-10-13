@@ -6,7 +6,10 @@
         {{ "bagsSelection.table.headers.passenger" | translate }}
       </div>
       <div *ngIf="hasRedeeme" class="th"></div><!-- beneficio -->
-      <div *ngIf="hasBagPayment && hasBags32Kg" class="th">
+      <div
+        class="th"
+        *ngIf="!isViewPremier && (bags20KGPaid?.length > 0 || bags25KGPaid?.length > 0 || bags32KGPaid?.length > 0)"
+      >
         <span>{{ "bagsSelection.table.headers.bagsPayment" | translate }}</span>
       </div>
       <div *ngIf="hasBags32Kg" class="th">
@@ -38,8 +41,15 @@
             (onRedeeme)="onRedeemed($event)"
           ></am-bag-redeemed>
         </div>
-        <div *ngIf="hasBagPayment && hasBags32Kg" class="td">
-          <am-bags-payment></am-bags-payment>
+        <div
+          class="td"
+          *ngIf="!isViewPremier && (bags20KGPaid?.length > 0 || bags25KGPaid?.length > 0 || bags32KGPaid?.length > 0)"
+        >
+          <am-bags-payment
+            [bags20kg]="item.bagsPrePaid(BagsWeight._20KG)"
+            [bags25kg]="item.bagsPrePaid(BagsWeight._25KG)"
+            [bags32kg]="item.bagsPrePaid(BagsWeight._32KG)"
+          ></am-bags-payment>
         </div>
         <div *ngIf="hasBags32Kg" class="td">
           <am-counter
@@ -115,10 +125,19 @@
       ></am-bags-footer-count-bags>
     </div>
     <div class="tf status-global" [ngSwitch]="statusGlobalBags">
-      <span *ngSwitchCase="StatusBag.NONE">{{'bagsSelection.bag-status.none' | translate}}</span>
-      <span *ngSwitchCase="StatusBag.INCLUDE">{{'bagsSelection.bag-status.include' | translate}}</span>
-      <span *ngSwitchCase="StatusBag.PAID"><img src="./assets/images/bags/icon-bag-check.svg" alt="">{{'bagsSelection.bag-status.paid' | translate}}</span>
-      <span *ngSwitchCase="StatusBag.REDEEMED_APPLIED">{{'bagsSelection.bag-status.redeemedAplied' | translate}}</span>
+      <span *ngSwitchCase="StatusBag.NONE">
+        {{'bagsSelection.bag-status.none' | translate}}
+      </span>
+      <span *ngSwitchCase="StatusBag.INCLUDE">
+        {{'bagsSelection.bag-status.include' | translate}}
+      </span>
+      <span class="d-flex gap-1" *ngSwitchCase="StatusBag.PAID">
+        <img src="./assets/images/bags/icon-bag-check.svg" alt="">
+        {{'bagsSelection.bag-status.paid' | translate}}
+      </span>
+      <span *ngSwitchCase="StatusBag.REDEEMED_APPLIED">
+        {{'bagsSelection.bag-status.redeemedAplied' | translate}}
+      </span>
       <div *ngSwitchCase="StatusBag.TO_PAY">
         <strong>{{totalAmountBags | currency:'':'symbol':'0.0'}} </strong>
         <span>{{currencyCodeBags}}</span>

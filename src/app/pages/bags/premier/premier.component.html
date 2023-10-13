@@ -44,15 +44,15 @@
   </div>
 </div>
 <app-am-footer
-(continue)="onContinue()"
-(back)="onBack()"
-[currencyCode]="currencyCodeBags"
-[showBack]="true"
-[showContinue]="true"
-[showTotal]="bagsToPay"
-textContinue="CONTINUAR"
-[isDisbaleContinue]="countBagsSelected == 0"
-[totalFooter]="totalAmountBags"
-textOnBack= "REGRESAR"
+  (continue)="onContinue()"
+  (back)="onBack()"
+  [currencyCode]="currencyCodeBags"
+  [showBack]="true"
+  [showContinue]="true"
+  [showTotal]="bagsToPay"
+  [textContinue]="!showBags25Kg && !hasBags25KgPrePaid ? 'CONTINUAR O AGREGAR MÁS EQUIPAJE' : !showBags25Kg && hasBags25KgPrePaid ? 'CONTINUAR A MALETAS PREPAGADAS' : 'CONTINUAR'"
+  [isDisbaleContinue]="countBagsSelected == 0"
+  [totalFooter]="totalAmountBags"
+  textOnBack= "REGRESAR"
 >
 </app-am-footer>
