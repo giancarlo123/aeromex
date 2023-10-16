@@ -10,7 +10,7 @@ import {
 import OosManager from '@cuss/embross/devices/oosManager';
 import { getKeyByValue } from '@cuss/embross/utils/helper';
 import { CloudsService } from './clouds.service'
-import { cussGlobalsService } from './cusssGlobals.service'
+import { CussGlobalsService } from './cusssGlobals.service'
 
 @Injectable({
   providedIn: 'root'
@@ -27,7 +27,7 @@ export class CussService {
   statusOnDevices = new DeviceStatus();
   seatMap = null;
 //   private $parsedbardCode: Subject<any> = new Subject<any>();
-  constructor(private clouds: CloudsService, private cussGlobal: cussGlobalsService) {
+  constructor(private clouds: CloudsService, private cussGlobal: CussGlobalsService) {
   }
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
