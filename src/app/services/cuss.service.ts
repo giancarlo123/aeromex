@@ -11,7 +11,6 @@ import OosManager from '@cuss/embross/devices/oosManager';
 import { getKeyByValue } from '@cuss/embross/utils/helper';
 import { CloudsService } from './clouds.service'
 import { CussGlobalsService } from './cusssGlobals.service'
-import { BarcodeDeviceService } from './barcode-device.service';
 
 @Injectable({
   providedIn: 'root'
@@ -28,7 +27,7 @@ export class CussService {
   statusOnDevices = new DeviceStatus();
   seatMap = null;
 //   private $parsedbardCode: Subject<any> = new Subject<any>();
-  constructor(private clouds: CloudsService, private cussGlobal: CussGlobalsService, private barcodeDeviceService:BarcodeDeviceService) {
+  constructor(private clouds: CloudsService, private cussGlobal: CussGlobalsService) {
   }
   connect() {
 
@@ -39,7 +38,7 @@ export class CussService {
     this.devMgr.addDevices(deviceIds.PASSPORT_READER, this.passportReaderOnEvent, this.isDeviceRequired(deviceIds.PASSPORT_READER));
 
     // setup barcodeReader
-    this.devMgr.addDevices(deviceIds.BARCODE_READER, this.barcodeDeviceService.enable(), this.isDeviceRequired(deviceIds.BARCODE_READER));
+    this.devMgr.addDevices(deviceIds.BARCODE_READER, () => {}, this.isDeviceRequired(deviceIds.BARCODE_READER));
     // setup ATBPrinter
 
     this.devMgr.addDevices(deviceIds.ATB_PRINTER, this.ticketOnEvent, this.isDeviceRequired(deviceIds.ATB_PRINTER));
