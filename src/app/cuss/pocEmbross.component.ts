@@ -1,7 +1,7 @@
 import { Component, OnInit,Input } from '@angular/core';
-import { cussService } from '../services/cuss.service';
-import { cloudsService } from '../services/clouds.service';
-import { cussGlobalsService  } from '../services/cusssGlobals.service';
+import { CussService } from '../services/cuss.service';
+import { CloudsService } from '../services/clouds.service';
+import { CussGlobalsService  } from '../services/cusssGlobals.service';
 
 @Component({
   selector: 'app-select-seat',
@@ -11,9 +11,9 @@ import { cussGlobalsService  } from '../services/cusssGlobals.service';
 export class pocEmbrossComponent {
   @Input()  $apply: Function;
   constructor(
-    private cuss: cussService, 
-    private clouds: cloudsService,
-    private cussGlobal:cussGlobalsService
+    private cuss: CussService, 
+    private clouds: CloudsService,
+    private cussGlobal: CussGlobalsService
      ) {
     this.preparePage();
   }
