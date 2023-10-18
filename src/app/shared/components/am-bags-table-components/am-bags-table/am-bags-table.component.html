@@ -84,7 +84,7 @@
         <div class="td">
           <am-bag-status
           [currencyCode]= "item.getCurrencyCodeBagsToPay"
-          [statusBag]="item.getStatusBagColumn(isViewPremier)"
+          [statusBag]="getStatusBagColumnPassenger(item)"
           [totalAmount]="item.getTotalAmountBagColumn"
           >
         </am-bag-status>

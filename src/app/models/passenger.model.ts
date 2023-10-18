@@ -488,7 +488,25 @@ export class Passenger {
     this.bagStack.push(bag);
   }
 
-  public getStatusBagColumn(isViewPremier: boolean = false){
+  public getStatusBagColumn(){
+    const bagsReeemedAplied = this.bagStack.find(x => x.statusBag == StatusBag.REDEEMED_APPLIED && !x.used && x.selected);
+    const bagsToPay = this.bagStack.find(x => x.statusBag == StatusBag.TO_PAY && !x.used && x.selected);
+    const bagsInclude = this.bagStack.find(x => x.statusBag == StatusBag.INCLUDE && !x.used && x.selected);
+    const bagsPaid = this.bagStack.find(x => x.statusBag == StatusBag.PAID && !x.used && x.selected);
+
+    if(bagsToPay) {
+      return StatusBag.TO_PAY;
+    }else if (bagsPaid) {
+      return StatusBag.PAID;
+    }else if (bagsReeemedAplied) {
+      return StatusBag.REDEEMED_APPLIED;
+    }else if(bagsInclude)
+      return StatusBag.INCLUDE;
+    else
+      return StatusBag.NONE
+  }
+
+  public getStatusBagColumnPremier(isViewPremier: boolean = false){
     const bagsReeemedAplied = this.bagStack.find(x => x.statusBag == StatusBag.REDEEMED_APPLIED && !x.used && x.selected);
     const bagsToPay = this.bagStack.find(x => x.statusBag == StatusBag.TO_PAY && !x.used && x.selected);
     let bagsInclude, bagsPaid;
