@@ -64,7 +64,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
           class: 'BookedTraveler',
         },
         id: x.id,
-        isSelectedToCheckin: false,
+        isSelectedToCheckin: true,
         ancillaries: null,
         segmentChoices: null,
       }
