@@ -124,6 +124,10 @@ export class AmBagsTableComponent implements OnInit {
     }
   }
 
+  get isReviewBags(){
+    return !this.isViewPremier && (this.bags20KGPaid?.length > 0 || this.bags25KGPaid?.length > 0 || this.bags32KGPaid?.length > 0) && this.isPremier
+  }
+
   // #endregion Functions internals
 
   // #region Events
