@@ -292,19 +292,6 @@
     "title": "Añade peso a tu equipaje de mano",
     "subtitle1": "Puedes llevar hasta 1 equipaje de mano por pasajero",
     "subtitle2": "Peso máximo: 10 kg / 22.05 lb",
-    "banner": {
-      "classic": {
-        "normal": "Adquiere aquí tu <b>equipaje de 25 kg</b>. Recuerda que el equipaje de mano no podrá ser documentado.",
-        "with20kg": "Adquiere aquí <b>tu equipaje de 25 kg</b>. Recuerda que el equipaje de mano no podrá ser documentado.<br>Las maletas de 20 kg solo se pueden adquirir en nuestros canales digitales"
-      },
-      "amplus": {
-        "normal": "Aquí podrás documentar tu <b>piezas de equipaje de 25 kg</b> para cada pasajero sin costo.<br>Si lo deseas puedes añadir más equipaje de 25 kg.",
-        "with20kg": "Aquí podrás documentar <b>tu piezas de equipaje de 25 kg</b> para cada pasajero sin costo.<br>Puedes añadir más equipaje de 25 kg. Maletas de 20 kg solo se pueden adquirir en web o en app."
-      },
-      "premier": {
-        "normal": "Aquí podrás documentar tus <b>2 piezas de equipaje de 32 kg</b> para cada pasajero sin costo. <br>Si lo deseas al continuar podrás añadir más equipaje de 25 kg."
-      }
-    },
     "table": {
       "headers": {
         "passenger": "Pasajero",

@@ -27,6 +27,7 @@ export class BagSelectionComponent implements OnInit {
    bagsToPay: boolean = false;
    totalAmountBags: number = 0;
    currencyCodeBags: string = 'MXN';
+   loading:boolean = false;
    //#endregion Vars
 
    constructor(
@@ -84,11 +85,16 @@ export class BagSelectionComponent implements OnInit {
   //#region Apis
 
   getAncillaries(){
+    this.loading= true;
     const cartId = this.reservation.apiCart.cartId;
-    this._apiService.getAncillaries(cartId).subscribe((res) => {
-      this.extraBags = res.extraBags;
-      const extraBags20KG = res.extraBags20KG;
-      const extraWeight = res.extraWeight;
+    this._apiService.getAncillaries(cartId).subscribe({
+      next: (res) => {
+        this.extraBags = res.extraBags;
+        const extraBags20KG = res.extraBags20KG;
+        const extraWeight = res.extraWeight;
+      },
+      complete: ()=>{ this.loading= false;},
+      error: (error)=>{}
     });
   }
   //#endregion Apis
