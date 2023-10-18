@@ -8,7 +8,7 @@
       <div *ngIf="hasRedeeme" class="th"></div><!-- beneficio -->
       <div
         class="th"
-        *ngIf="!isViewPremier && (bags20KGPaid?.length > 0 || bags25KGPaid?.length > 0 || bags32KGPaid?.length > 0)"
+        *ngIf="!isViewPremier && (bags20KGPaid?.length > 0 || bags25KGPaid?.length > 0 || bags32KGPaid?.length > 0) && isPremier"
       >
         <span>{{ "bagsSelection.table.headers.bagsPayment" | translate }}</span>
       </div>
@@ -43,7 +43,7 @@
         </div>
         <div
           class="td"
-          *ngIf="!isViewPremier && (bags20KGPaid?.length > 0 || bags25KGPaid?.length > 0 || bags32KGPaid?.length > 0)"
+          *ngIf="!isViewPremier && (bags20KGPaid?.length > 0 || bags25KGPaid?.length > 0 || bags32KGPaid?.length > 0) && isPremier"
         >
           <am-bags-payment
             [bags20kg]="item.bagsPrePaid(BagsWeight._20KG)"

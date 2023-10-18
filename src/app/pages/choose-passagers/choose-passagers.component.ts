@@ -43,8 +43,6 @@ export class ChoosePassagersComponent implements OnInit {
     this.passengers = global.getPassengers();
     this.selectedTrip = global.getSelectedTrip();
     this.pnr = global.getPNRLookup();
-
-    console.log(' Passengersss', this.passengers, this.selectedTrip, this.pnr);
   }
 
   ngOnInit(): void {
@@ -82,7 +80,6 @@ export class ChoosePassagersComponent implements OnInit {
         passangerList.push(element)
       }
     });
-    console.log(passangerList, 'passangerListpassangerListpassangerList')
     this.global.setPassengers(passangerList);
     this.router.navigate(['/menuPassengerSelection']);
   }

@@ -27,6 +27,7 @@ export class BagSelectionComponent implements OnInit {
    bagsToPay: boolean = false;
    totalAmountBags: number = 0;
    currencyCodeBags: string = 'MXN';
+   loading:boolean = false;
    //#endregion Vars
 
    constructor(
@@ -74,17 +75,26 @@ export class BagSelectionComponent implements OnInit {
     return existsBags ? true: false;
   }
 
+  get hasBagsCarryon(){
+    const existsBags = this.passengerSelected.find(x=> x.bagStackCarryon.find(bag=> bag.selected));
+    return existsBags ? true: false;
+  }
+
   //#endregion Functions internals
 
   //#region Apis
 
   getAncillaries(){
+    this.loading= true;
     const cartId = this.reservation.apiCart.cartId;
-    this._apiService.getAncillaries(cartId).subscribe((res) => {
-      this.extraBags = res.extraBags;
-      const extraBags20KG = res.extraBags20KG;
-      const extraWeight = res.extraWeight;
-      console.log('ancillaries ', res);
+    this._apiService.getAncillaries(cartId).subscribe({
+      next: (res) => {
+        this.extraBags = res.extraBags;
+        const extraBags20KG = res.extraBags20KG;
+        const extraWeight = res.extraWeight;
+      },
+      complete: ()=>{ this.loading= false;},
+      error: (error)=>{}
     });
   }
   //#endregion Apis
@@ -105,6 +115,8 @@ export class BagSelectionComponent implements OnInit {
       this._router.navigate(['/payment/paymentSelect']);
     }else if(this.hasBagsSelected){
       this._router.navigate(['/review-bags/luggageWeighing']);
+    }else if(this.hasBagsCarryon){
+      this._router.navigate(['/review-bags/bagSelectionCarryon']);
     }
   }
   //#endregion Events

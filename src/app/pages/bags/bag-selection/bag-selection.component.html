@@ -50,19 +50,21 @@
         [hasBags32Kg]= "hasBags32Kg"
         [hasRedeeme]= "hasRedeeme"
         [passengers]= "passengerSelected"
+        [isPremier]="false"
       >
       </am-bags-table>
     </div>
   </div>
 
 </div>
+<app-am-loading *ngIf="loading"></app-am-loading>
 <app-am-footer
 (back)="onBack()"
 (continue)="onContinue()"
 [currencyCode]="currencyCodeBags"
 [showBack]="true"
 [showContinue]="true"
-[isDisbaleContinue]="!hasBagsSelected"
+[isDisbaleContinue]="!hasBagsSelected && !hasBagsCarryon"
 [showTotal]="bagsToPay"
 textContinue="CONTINUAR"
 [totalFooter]="totalAmountBags"

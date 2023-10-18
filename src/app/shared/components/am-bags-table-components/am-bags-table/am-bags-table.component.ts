@@ -19,6 +19,7 @@ export class AmBagsTableComponent implements OnInit {
    @Input() hasBags32Kg: boolean = false;
    @Input() hasRedeeme: boolean = false;
    @Input() passengers: Passenger[];
+   @Input() isPremier:boolean = false;
    @Input() set setViewPremier(value: boolean) {
     this.isViewPremier = value;
     if (this.isViewPremier) {
@@ -50,10 +51,8 @@ export class AmBagsTableComponent implements OnInit {
   initPage(){
     this.getStatusGlobalBags();
     this.getBagsPrePaid();
-
     console.log('Passengers ', this.passengers);
     console.log('values Bags ', this.bags20KGPaid, this.bags25KGPaid, this.bags32KGPaid);
-    
   }
 
   getStatusGlobalBags(){
@@ -110,7 +109,7 @@ export class AmBagsTableComponent implements OnInit {
 
     this.passengers.forEach((passenger, index) => {
       console.log(`pasajero ${index}`, passenger);
-      
+
       this.bags20KGPaid.push(...passenger.bagsPrePaid(BagsWeight._20KG));
       this.bags25KGPaid.push(...passenger.bagsPrePaid(BagsWeight._25KG));
       this.bags32KGPaid.push(...passenger.bagsPrePaid(BagsWeight._32KG));

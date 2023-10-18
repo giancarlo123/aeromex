@@ -1,0 +1,33 @@
+@import 'variables';
+
+.am-bag-add-content{
+
+  .am-bag-add{
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .am-bag-paid{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    img{
+      height: 24px;
+      width: 24px;
+    }
+
+    .am-bag-paid-status{
+      font-size: 22px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 22px;
+      letter-spacing: 0.28px;
+      text-transform: uppercase;
+    }
+
+  }
+}
