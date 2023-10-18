@@ -11,6 +11,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { BagSelectionComponent } from './bag-selection/bag-selection.component';
 import { BagsDropOffResultComponent } from './bags-drop-off-result/bags-drop-off-result.component';
 import { PremierComponent } from './premier/premier.component';
+import { BagSelectionCarryonComponent } from './bag-selection-carryon/bag-selection-carryon.component';
 
 
 @NgModule({
@@ -23,7 +24,8 @@ import { PremierComponent } from './premier/premier.component';
     PrintBagTagComponent,
     BagSelectionComponent,
     BagsDropOffResultComponent,
-    PremierComponent
+    PremierComponent,
+    BagSelectionCarryonComponent
   ],
   imports: [
     CommonModule,

@@ -74,6 +74,11 @@ export class BagSelectionComponent implements OnInit {
     return existsBags ? true: false;
   }
 
+  get hasBagsCarryon(){
+    const existsBags = this.passengerSelected.find(x=> x.bagStackCarryon.find(bag=> bag.selected));
+    return existsBags ? true: false;
+  }
+
   //#endregion Functions internals
 
   //#region Apis
@@ -84,7 +89,6 @@ export class BagSelectionComponent implements OnInit {
       this.extraBags = res.extraBags;
       const extraBags20KG = res.extraBags20KG;
       const extraWeight = res.extraWeight;
-      console.log('ancillaries ', res);
     });
   }
   //#endregion Apis
@@ -105,6 +109,8 @@ export class BagSelectionComponent implements OnInit {
       this._router.navigate(['/payment/paymentSelect']);
     }else if(this.hasBagsSelected){
       this._router.navigate(['/review-bags/luggageWeighing']);
+    }else if(this.hasBagsCarryon){
+      this._router.navigate(['/review-bags/bagSelectionCarryon']);
     }
   }
   //#endregion Events

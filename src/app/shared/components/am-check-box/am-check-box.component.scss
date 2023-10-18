@@ -1,0 +1,23 @@
+@import 'variables';
+.am-check-box{
+  background-color:$white;
+  border-radius: 5px;
+  display: flex;
+  height: 35px;
+  width: 35px;
+  transition: all 0.3s ease-in-out;
+
+  img{
+    height: 20px;
+    margin: auto;
+    width: 20px;
+  }
+
+  &.active{
+    background-color: $green;
+  }
+
+  &.disabled{
+    background-color: $grey-light;
+  }
+}

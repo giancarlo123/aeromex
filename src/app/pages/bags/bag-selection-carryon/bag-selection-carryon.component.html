@@ -1,0 +1,58 @@
+<app-navbar
+  [status]="75"
+  [showLanguagesButton]="false"
+  [showShortIcon]="true"
+  [showStartOver]="true"
+></app-navbar>
+
+<div class="am-content text-am-white">
+  <div class="row">
+    <div class="col-md-12">
+      <p class="fs-52px">
+        {{ "bagsSelectionCarryon.title" | translate }}
+      </p>
+    </div>
+  </div>
+
+  <div class="row justify-content-between mb-5">
+    <div class="col-md-8 d-flex align-items-center">
+      <ul class="mb-0">
+        <li class="fs-22px">{{ "bagsSelectionCarryon.subtitle1" | translate }}</li>
+        <li class="fs-22px">{{ "bagsSelectionCarryon.subtitle2" | translate }}</li>
+      </ul>
+    </div>
+    <div class="col-md-auto">
+      <app-button
+        height="63px"
+        text="VER POLÍTICA DE EQUIPAJE"
+        theme="transparent"
+        width="340px"
+      ></app-button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12 mt-4">
+      <am-bags-table-carryon
+        (updateBags)= "onUpdateBags($event)"
+        [passengers]= "passengerSelected"
+        [extraBagsCarryon]="extraBagsCarryon"
+      >
+      </am-bags-table-carryon>
+    </div>
+  </div>
+
+</div>
+<app-am-footer
+(back)="onBack()"
+(continue)="onContinue()"
+[currencyCode]="currencyCodeBags"
+[showBack]="true"
+[showContinue]="true"
+[isDisbaleContinue]="!hasBagsSelected"
+[showTotal]="bagsToPay"
+textContinue="CONTINUAR"
+[totalFooter]="totalAmountBags"
+textOnBack= "REGRESAR"
+>
+</app-am-footer>

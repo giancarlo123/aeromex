@@ -7,6 +7,7 @@ import { PrintBagTagComponent } from './print-bag-tag/print-bag-tag.component';
 import {BagSelectionComponent} from "pages/bags/bag-selection/bag-selection.component";
 import {BagsDropOffResultComponent} from "pages/bags/bags-drop-off-result/bags-drop-off-result.component";
 import { PremierComponent } from './premier/premier.component';
+import { BagSelectionCarryonComponent } from './bag-selection-carryon/bag-selection-carryon.component';
 
 const routes: Routes = [
   {
@@ -32,11 +33,14 @@ const routes: Routes = [
   {
     path: 'bagsDropOffResult',
     component: BagsDropOffResultComponent
-  }
-  ,
+  },
   {
     path: 'bagsPremier',
     component: PremierComponent
+  },
+  {
+    path: 'bagSelectionCarryon',
+    component: BagSelectionCarryonComponent
   }
 ];
 
