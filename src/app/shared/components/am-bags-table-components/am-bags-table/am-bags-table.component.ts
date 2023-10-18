@@ -57,7 +57,7 @@ export class AmBagsTableComponent implements OnInit {
 
   getStatusGlobalBags(){
     //get status bags
-    const statusPassangers = this.passengers.map(x => { return x.getStatusBagColumn(this.isViewPremier) });
+    const statusPassangers = this.passengers.map(x => { return this.getStatusBagColumnPassenger(x)});
     const bagsReeemedAplied = statusPassangers.find(x => x == StatusBag.REDEEMED_APPLIED);
     const bagsInclude = statusPassangers.find(x => x == StatusBag.INCLUDE);
     const bagsPaid = statusPassangers.find(x => x == StatusBag.PAID);
@@ -114,6 +114,18 @@ export class AmBagsTableComponent implements OnInit {
       this.bags25KGPaid.push(...passenger.bagsPrePaid(BagsWeight._25KG));
       this.bags32KGPaid.push(...passenger.bagsPrePaid(BagsWeight._32KG));
     });
+  }
+
+  getStatusBagColumnPassenger(passenger:Passenger){
+    if(this.isPremier){
+      return passenger.getStatusBagColumnPremier(this.isViewPremier);
+    }else{
+      return passenger.getStatusBagColumn();
+    }
+  }
+
+  get isReviewBags(){
+    return !this.isViewPremier && (this.bags20KGPaid?.length > 0 || this.bags25KGPaid?.length > 0 || this.bags32KGPaid?.length > 0) && this.isPremier
   }
 
   // #endregion Functions internals
