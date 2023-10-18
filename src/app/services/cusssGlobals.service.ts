@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 @Injectable({
   providedIn: 'root'
 })
-export class cussGlobalsService {
+export class CussGlobalsService {
   disableContinueButtonPayment = false;
   constructor() {}
 
