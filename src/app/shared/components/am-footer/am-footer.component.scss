@@ -35,8 +35,9 @@
 }
 
 .AmFooter-alignBottom {
-  bottom: -6px;
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
 .AmFooter-reviewCart {
