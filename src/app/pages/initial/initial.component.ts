@@ -13,11 +13,11 @@ import { GlobalsService } from '@services/globals.service';
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
-import {BarcodeDeviceService} from "@services/barcode-device.service";
 import { unsubscribe } from '@utils/index'
 import {MessagesService} from "@services/messages.service";
-import {PassportReaderDeviceService} from "@services/passport-reader-device.service";
+import {PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService} from "@services/devices/";
 import {TypesErrors} from "@enums/errors.enum";
+import { BagtagprinterDeviceService } from '@app/services/devices/bagtagprinter-device.service';
 @Component({
   standalone: true,
   selector: 'app-initial',
@@ -55,8 +55,9 @@ export class InitialComponent implements OnInit, OnDestroy {
     private modalService: NgbModal,
     private messages: MessagesService,
     private barcodeServ: BarcodeDeviceService,
-    private passportReaderServ: PassportReaderDeviceService
-
+    private passportReaderServ: PassportReaderDeviceService,
+    private atbPrinter: ATBPrinterDeviceService,
+    private bagTagPrinter: BagtagprinterDeviceService
   ) {
     this.barcodeServ.enable();
     passportReaderServ.enable();
