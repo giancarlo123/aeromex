@@ -2,11 +2,6 @@ import { Injectable } from '@angular/core';
 import {config} from '@cuss/embross/utils/config';
 import { getDataOperation, xml2json } from '@cuss/embross/utils/helper';
 import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '@cuss/embross-device-manager'
-import {
-  appMgrOnChange,
-  appMgrOnActive,
-  appMgrOnEvent,
-} from '@cuss/embross/devices/callbacks';
 import OosManager from '@cuss/embross/devices/oosManager';
 import { getKeyByValue } from '@cuss/embross/utils/helper';
 import { CloudsService } from './clouds.service'
@@ -16,23 +11,26 @@ import { CussGlobalsService } from './cusssGlobals.service'
   providedIn: 'root'
 })
 export class CussService {
-  private devMgr: DeviceManager;
+  devMgr: DeviceManager;
+  transferInfo = null;
   KioskID = null;
   specialCountryCodeMapping = {
     "D": "DE"
   };
 
-  private oosMgr: any = {};
+  oosMgr: any = {};
   errorsTypes = ['DECLINED', 'FAILURE', 'CANCEL'];
   statusOnDevices = new DeviceStatus();
   seatMap = null;
-//   private $parsedbardCode: Subject<any> = new Subject<any>();
-  constructor(private clouds: CloudsService, private cussGlobal: CussGlobalsService) {
+//   $parsedbardCode: Subject<any> = new Subject<any>();
+  constructor(
+    private clouds: CloudsService,
+    private cussGlobal: CussGlobalsService) {
   }
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
     // setup application manager
-    this.devMgr.setAppManager(appMgrOnChange, appMgrOnActive, appMgrOnEvent);
+    this.devMgr.setAppManager(this.appMgrOnChange, this.appMgrOnActive, this.appMgrOnEvent);
     // add passport to device manager
 
     this.devMgr.addDevices(deviceIds.PASSPORT_READER, () =>{}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
@@ -41,15 +39,15 @@ export class CussService {
     this.devMgr.addDevices(deviceIds.BARCODE_READER, () => {}, this.isDeviceRequired(deviceIds.BARCODE_READER));
     // setup ATBPrinter
 
-    this.devMgr.addDevices(deviceIds.ATB_PRINTER, () => {}, this.isDeviceRequired(deviceIds.ATB_PRINTER));
+    // this.devMgr.addDevices(deviceIds.ATB_PRINTER, () => {}, this.isDeviceRequired(deviceIds.ATB_PRINTER));
     // setup BagtagPrinter
 
 
-    this.devMgr.addDevices(deviceIds.BAGTAG_PRINTER, () => {}, this.isDeviceRequired(deviceIds.BAGTAG_PRINTER));
+    // this.devMgr.addDevices(deviceIds.BAGTAG_PRINTER, () => {}, this.isDeviceRequired(deviceIds.BAGTAG_PRINTER));
 
-    this.devMgr.addDevices(deviceIds.BAGGAGE_SCALE, () => {}, this.isDeviceRequired(deviceIds.BAGGAGE_SCALE));
+    // this.devMgr.addDevices(deviceIds.BAGGAGE_SCALE, () => {}, this.isDeviceRequired(deviceIds.BAGGAGE_SCALE));
 
-    this.devMgr.addDevices(deviceIds.PAYMENT, () => {}, this.isDeviceRequired(deviceIds.PAYMENT));
+    // this.devMgr.addDevices(deviceIds.PAYMENT, () => {}, this.isDeviceRequired(deviceIds.PAYMENT));
     // setup cussAccessibility
     //this.devMgr.addDevices(deviceIds.CUSS_ACCESSIBILITY, accessibilityOnEvent, isDeviceRequired(deviceIds.CUSS_ACCESSIBILITY));
     this.devMgr.onConnected = this.OnConnected;
@@ -66,7 +64,7 @@ export class CussService {
     this.devMgr.connect();
   }
 
-  private appMgrOnChange(change) {
+  appMgrOnChange(change) {
     const { key, value } = change;
     console.log('[appMgrOnChange]', change);
     if (key == "kioskId") {
@@ -82,9 +80,9 @@ export class CussService {
     }
   }
 
-  private OnConnected() {
+  OnConnected() {
     console.log("[CONNECTED_DEVMANG]", this.getDeviceManager());
-    
+
     if (this.getDeviceManager().setLogger('appManager', true)) {
       // default log file
       this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'DeviceManager opened');
@@ -102,7 +100,7 @@ export class CussService {
     this.oosMgr.start();
   }
 
-  private OnSocketOpened(restarting) {
+  OnSocketOpened(restarting) {
     console.log("[restarting]", restarting);
     if (restarting) {
       this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened - restarting');
@@ -111,20 +109,55 @@ export class CussService {
     }
   }
 
-  private isDeviceRequired(deviceId) {
+  isDeviceRequired(deviceId) {
     let deviceName = getKeyByValue(deviceIds, deviceId);
     let ret = config.requiredDevices.indexOf(deviceName) === -1 ? false : true;
     console.info('isDeviceRequired:: deviceName:' + deviceName + ', value:' + ret);
     return ret;
   }
 
-  private onActive(evt) {
+  onActive(evt) {
     this.devMgr.sendLogMsg(TraceLevels.LOG_TRACE, 'deviceName - main evt: ' + evt.key + ' ' + evt.value);
     // continue notification if active is true
 
     console.log("[onActive]: ", evt);
     if (evt.value) {
-      appMgrOnActive();
+      this.appMgrOnActive();
+    }
+  }
+  appMgrOnActive() {
+    // appLog('appMgrOnActive() called ..., going to main screen');
+    sessionStorage.setItem('appMgrOnActive', 'true');
+  }
+
+  appMgrOnEvent(event) {
+
+    console.warn('appMgrOnEvent() is called from client: ' + event.key + ' ' + event.value);
+    console.info('appMgrOnEvent() is called from client: ' + event.key + ', value ' + event.value);
+    if (event.key === 'notificationText') {
+      console.log('notificationText: event.value', event.value);
+      console.info(event.value);
+      if (event.value.indexOf('TRANSFER_INFO') >= 0) {
+        let params = event.value.split('=');
+        console.log('split event.value:', params);
+        console.info('event.value:', params);
+        try {
+          this.transferInfo = JSON.parse(params[1]);
+        } catch (error) {
+          console.log('Cannot parse string:', params[1], this.transferInfo);
+          console.info('Cannot parse string:', params[1], this.transferInfo);
+        }
+        console.log('transferInfo:', this.transferInfo);
+        console.info('transferInfo:', this.transferInfo);
+      }
+    }
+    if (event.key === 'getConfig') {
+      console.log('received kiosk type:', event.value);
+      console.info('received kiosk type:', event.value);
+      let res = event.value.split(',');
+      if (res.length === 2 && res[0] === 'KIOSK_TYPE') {
+        config.kioskType = res[1];
+      }
     }
   }
 
