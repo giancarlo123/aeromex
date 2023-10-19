@@ -6,6 +6,7 @@ import OosManager from '@cuss/embross/devices/oosManager';
 import { getKeyByValue } from '@cuss/embross/utils/helper';
 import { CloudsService } from './clouds.service'
 import { CussGlobalsService } from './cusssGlobals.service'
+import {BehaviorSubject, Observable, Subject} from "rxjs";
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +14,8 @@ import { CussGlobalsService } from './cusssGlobals.service'
 export class CussService {
   devMgr: DeviceManager;
   transferInfo = null;
-  KioskID = null;
+  KioskID$ = new BehaviorSubject<any>('0')
+  _KioskID = null;
   specialCountryCodeMapping = {
     "D": "DE"
   };
@@ -70,16 +72,21 @@ export class CussService {
     if (key == "kioskId") {
       if (value) {
         console.log('***********[kioskId]: ', value, change, "*****************");
+        this.KioskID$.next(value)
         this.KioskID = value;
       }
     }
-    if (this.KioskID) {
-      if (this.cussGlobal.onInitKiosk() !== undefined) {
-        this.cussGlobal.onInitKiosk();
-      }
-    }
+  }
+  set KioskID(KioskId) {
+    this._KioskID = KioskId;
   }
 
+  get KioskID () {
+    return this._KioskID
+  }
+  getKioskInfo(): Observable<string> {
+    return this.KioskID$.asObservable();
+  }
   OnConnected() {
     console.log("[CONNECTED_DEVMANG]", this.getDeviceManager());
     console.log('[this]', this);

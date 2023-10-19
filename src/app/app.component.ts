@@ -15,15 +15,16 @@ import {ActivatedRoute} from "@angular/router";
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
-export class AppComponent implements OnInit{
+export class AppComponent implements OnInit {
   title = 'kioskos';
+  isReady = false;
   constructor(
       translate: TranslateService,
       private imageService: ImagesCmsService,
       private localServ: LocalDataService,
       private airportServ: AirportsService,
       private apiServ: ApiService,
-      cussServ: CussService,
+      private cussServ: CussService,
       private activateRoute: ActivatedRoute,
   ) {
     translate.use('es-MX');
@@ -33,61 +34,79 @@ export class AppComponent implements OnInit{
     this.getBagsRules();
     if (this.localServ.countries) {
       this.loadCountries();
-      cussServ.connect();
-    }
-    const route = this.activateRoute.snapshot.queryParamMap;
-    console.log("[ROUTE]: ", route);
-    this.activateRoute.queryParamMap.subscribe({
-      next: (x) =>{
-        console.log("[ROUTE2]: ", x)
-      }
-    })
 
+    }
+  }
+  ngOnInit(): void {
+    this.activateRoute.queryParams.subscribe({
+      next: (params) =>{
+        const KioskID = params.KioskID;
+        console.log("[ROUTE2]: ", params);
+        if (KioskID){
+          console.log("[KioskID]: ", KioskID);
+          this.isReady = true;
+        }
+        else {
+          this.cussServ.connect();
+          let id = this.findKioksID();
+          console.log('[id]: ', id)
+          if (id){
+            this.getKioskProfile(id);
+            this.isReady = true;
+
+          }
+        }
+      }
+    });
   }
 
   loadLoyaltyPrograms() {
     let response: any;
 
-    this.localServ.getLoyaltyPrograms().subscribe(
-      res => {
-        response = res;
-      },
-      (error: ErrorInt) => {
-        console.warn(error);
-      },
-      () => {
+    this.localServ.getLoyaltyPrograms().subscribe({
+      next: res=>
+    {
+      response = res;
+    }
+  ,
+    error: (error: ErrorInt) => {
+      console.warn(error);
+    },
+      complete: () => {
         LoyaltyPrograms.setloyaltyProgram(response);
       }
-    );
+  });
   }
 
   loadDestinations() {
     let response: any;
 
-    this.imageService.getDestinations().subscribe(
-      res => {
+    this.imageService.getDestinations().subscribe({
+      next: res => {
         response = res;
       },
-      (error: ErrorInt) => {
+      error: (error: ErrorInt) => {
         console.warn(error);
       },
-      () => {
+      complete: () => {
         Destinations.setDestinations(response);
       }
-    );
+    })
   }
 
   loadAirports() {
     let response: any;
 
-    this.airportServ.loadAirports().subscribe(res => {
-      response = res;
-    },
-    (error: ErrorInt) => {
+    this.airportServ.loadAirports().subscribe({
+      next:(res)=> {
+        response = res;
+        },
+    error: (error: ErrorInt) => {
       console.warn(error);
     },
-    () => {
-      Airports.setAirports(response);
+      complete: () => {
+        Airports.setAirports(response);
+      }
     });
   }
 
@@ -113,7 +132,17 @@ export class AppComponent implements OnInit{
     )
   }
 
-  ngOnInit(): void {
-    this.apiServ.getKioskProfile().subscribe((res) => console.log('res profile ', res));
+  getKioskProfile(KioskID) {
+    this.apiServ.getKioskProfile().subscribe({
+      next: (res) => console.log('res profile ', res),
+      error: err => {},
+      complete: () => {}
+    });
   }
+
+  async findKioksID() {
+    return await  this.cussServ.getKioskInfo();
+
+  }
+
 }
