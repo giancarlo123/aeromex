@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { TranslateService } from "@ngx-translate/core";
 import { ImagesCmsService } from '@services/images-cms.service';
 import { ErrorInt } from '@interfaces/';
@@ -38,28 +38,30 @@ export class AppComponent implements OnInit {
     }
   }
   ngOnInit(): void {
+    let intent = 0;
     this.activateRoute.queryParams.subscribe({
-      next: (params) =>{
+      next:  (params) => {
         const KioskID = params.KioskID;
         console.log("[ROUTE2]: ", params);
-        if (KioskID){
+        if (KioskID && intent > 0){
           console.log("[KioskID]: ", KioskID);
           this.isReady = true;
         }
         else {
+          if (intent > 0)
           this.cussServ.connect();
-          let id = this.findKioksID();
-          console.log('[id]: ', id)
-          if (id){
-            this.getKioskProfile(id);
-            this.isReady = true;
-
-          }
+          this.findKioksID();
+        
         }
+        intent++;
       }
     });
   }
+  // ngOnInit(): void {
+    
+  // }
 
+  
   loadLoyaltyPrograms() {
     let response: any;
 
@@ -140,8 +142,15 @@ export class AppComponent implements OnInit {
     });
   }
 
-  async findKioksID() {
-    return await  this.cussServ.getKioskInfo();
+  findKioksID() {
+    this.cussServ.getKioskInfo().subscribe({
+      next: (id )=> {console.log('[id]: ', id)
+      if (id){
+        this.getKioskProfile(id);
+        this.isReady = true;
+
+      }}
+    });
 
   }
 

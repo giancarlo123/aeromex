@@ -84,9 +84,11 @@ export class CussService {
   get KioskID () {
     return this._KioskID
   }
+
   getKioskInfo(): Observable<string> {
     return this.KioskID$.asObservable();
   }
+
   OnConnected() {
     console.log("[CONNECTED_DEVMANG]", this.getDeviceManager());
     console.log('[this]', this);

@@ -18,7 +18,9 @@ export class PassportReaderDeviceService implements DeviceInt{
     private cussServ: CussService,
     private clouds: CloudsService
   ) {
-    this.device = cussServ.getDeviceManager().getDevice(deviceIds.PASSPORT_READER);
+    if (cussServ.getDeviceManager()){
+      this.device = cussServ.getDeviceManager().getDevice(deviceIds.PASSPORT_READER);
+    }
   }
 
   disable(): void {
