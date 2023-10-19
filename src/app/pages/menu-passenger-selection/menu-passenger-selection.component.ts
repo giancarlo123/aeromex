@@ -51,9 +51,8 @@ export class MenuPassengerSelectionComponent implements OnInit {
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
     this.passengerSelected = this._globalService.getPassengers();
     this.language = this._traslateService.currentLang;
-    console.log('[pnrLookUp]', pnrLookUp)
+    //console.log('[pnrLookUp]', pnrLookUp)
     console.log('[reservation]', this.reservation)
-    console.log('[reservation]', this.reservation.pnr)
     //this.language = this._traslateService.currentLang;
   }
 
@@ -64,7 +63,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
           class: 'BookedTraveler',
         },
         id: x.id,
-        isSelectedToCheckin: false,
+        isSelectedToCheckin: true,
         ancillaries: null,
         segmentChoices: null,
       }

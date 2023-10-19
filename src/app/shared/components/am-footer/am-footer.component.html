@@ -43,14 +43,12 @@
     </button>
     <div class="am-price" *ngIf="showTotal">
         <span class="AmFooter-textTotal">
-            <div class="AmFooter-alignBottom fs-20px fw-medium lh-24px">
-                <b>{{ 'Total' }}</b>
-            </div>
             <div class="fs-42px fw-medium lh-45px">
                 <b>{{ totalFooter | currency:'':'symbol':'0.0' }}</b>
             </div>
-            <div class="AmFooter-alignBottom fs-24px fw-light-x lh-28px">
-                {{ currencyCode }}
+            <div class="AmFooter-alignBottom">
+                <b class="fs-16px fw-medium lh-20px">{{ 'Total' }}</b>
+                <span class="fs-24px fw-light-x lh-24px">{{ currencyCode }}</span>
             </div>
         </span>
         <div class="fs-18px">

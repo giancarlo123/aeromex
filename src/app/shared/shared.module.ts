@@ -45,6 +45,11 @@ import { AmBagStatusComponent } from './components/am-bags-table-components/am-b
 import { AmImageComponent } from './components/am-image/am-image.component';
 import { BagsModalComponent } from './modals/bags-modal/bags-modal.component';
 import { AmBagRedeemedComponent } from './components/am-bags-table-components/am-bag-redeemed/am-bag-redeemed.component';
+import { AmBagsTableCarryonComponent } from './components/am-bags-table-components/am-bags-table-carryon/bag-selection-carryon.component';
+import { AmBagDetailCarryonComponent } from './components/am-bags-table-components/am-bag-detail-carryon/am-bag-detail-carryon.component';
+import { AmBagPriceCarryonComponent } from './components/am-bags-table-components/am-bag-price-carryon/am-bag-price-carryon.component';
+import { AmBagAddCarryonComponent } from './components/am-bags-table-components/am-bag-add-carryon/am-bag-add-carryon.component';
+import { AmCheckBoxComponent } from './components/am-check-box/am-check-box.component';
 
 
 
@@ -96,6 +101,11 @@ import { AmBagRedeemedComponent } from './components/am-bags-table-components/am
     AmImageComponent,
     BagsModalComponent,
     AMPMPipe,
+    AmBagsTableCarryonComponent,
+    AmBagDetailCarryonComponent,
+    AmBagPriceCarryonComponent,
+    AmBagAddCarryonComponent,
+    AmCheckBoxComponent
   ],
     exports: [
         NavbarComponent,
@@ -137,7 +147,12 @@ import { AmBagRedeemedComponent } from './components/am-bags-table-components/am
         AmImageComponent,
         AMPMPipe,
         NgbModule,
-        NgOptimizedImage
+        NgOptimizedImage,
+        AmBagsTableCarryonComponent,
+        AmBagDetailCarryonComponent,
+        AmBagPriceCarryonComponent,
+        AmBagAddCarryonComponent,
+        AmCheckBoxComponent
     ],
   imports: [
     TranslateModule,

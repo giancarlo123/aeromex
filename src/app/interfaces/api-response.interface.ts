@@ -77,6 +77,7 @@ export interface AncillariesInt {
 export interface AncillaryInt {
   commercialName: string;
   emdConsummedAtIssuance: string;
+  carryOn?:any;
   extraBags?: any;
   extraBags20KG?: any;
   extraWeight?: any;

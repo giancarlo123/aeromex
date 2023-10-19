@@ -19,6 +19,7 @@ export class AmBagsTableComponent implements OnInit {
    @Input() hasBags32Kg: boolean = false;
    @Input() hasRedeeme: boolean = false;
    @Input() passengers: Passenger[];
+   @Input() isPremier:boolean = false;
    @Input() set setViewPremier(value: boolean) {
     this.isViewPremier = value;
     if (this.isViewPremier) {
@@ -50,15 +51,13 @@ export class AmBagsTableComponent implements OnInit {
   initPage(){
     this.getStatusGlobalBags();
     this.getBagsPrePaid();
-
     console.log('Passengers ', this.passengers);
     console.log('values Bags ', this.bags20KGPaid, this.bags25KGPaid, this.bags32KGPaid);
-    
   }
 
   getStatusGlobalBags(){
     //get status bags
-    const statusPassangers = this.passengers.map(x => { return x.getStatusBagColumn(this.isViewPremier) });
+    const statusPassangers = this.passengers.map(x => { return this.getStatusBagColumnPassenger(x)});
     const bagsReeemedAplied = statusPassangers.find(x => x == StatusBag.REDEEMED_APPLIED);
     const bagsInclude = statusPassangers.find(x => x == StatusBag.INCLUDE);
     const bagsPaid = statusPassangers.find(x => x == StatusBag.PAID);
@@ -110,11 +109,23 @@ export class AmBagsTableComponent implements OnInit {
 
     this.passengers.forEach((passenger, index) => {
       console.log(`pasajero ${index}`, passenger);
-      
+
       this.bags20KGPaid.push(...passenger.bagsPrePaid(BagsWeight._20KG));
       this.bags25KGPaid.push(...passenger.bagsPrePaid(BagsWeight._25KG));
       this.bags32KGPaid.push(...passenger.bagsPrePaid(BagsWeight._32KG));
     });
+  }
+
+  getStatusBagColumnPassenger(passenger:Passenger){
+    if(this.isPremier){
+      return passenger.getStatusBagColumnPremier(this.isViewPremier);
+    }else{
+      return passenger.getStatusBagColumn();
+    }
+  }
+
+  get isReviewBags(){
+    return !this.isViewPremier && (this.bags20KGPaid?.length > 0 || this.bags25KGPaid?.length > 0 || this.bags32KGPaid?.length > 0) && this.isPremier
   }
 
   // #endregion Functions internals
