@@ -9,10 +9,10 @@ import {CloudsService} from "@services/clouds.service";
 @Injectable({
   providedIn: 'root'
 })
-export class BarcodeDeviceService implements DeviceInt{
+export class BarcodeDeviceService implements DeviceInt {
 
   device: Device;
-  listen$: Subject<any> = new Subject<any>()
+  listen$: Subject<any> = new Subject<any>();
   constructor(
     private cussService: CussService,
     private cloudServ: CloudsService
@@ -28,7 +28,7 @@ export class BarcodeDeviceService implements DeviceInt{
   }
   enable(): void {
     if (this.device) {
-      this.device.OnDeviceEvent = this.barcodeCallback;
+      this.device.OnDeviceEvent = this.callback;
       this.device.enable()
     }
   }
@@ -37,7 +37,7 @@ export class BarcodeDeviceService implements DeviceInt{
     return this.listen$.asObservable();
   }
 
-  private barcodeCallback(event) {
+  private callback(event) {
     console.log("[BARCODE_CALLBACK]: ", event);
     switch (event.key) {
       case 'barcodeInserted':

@@ -12,31 +12,36 @@ export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
   listen$: Subject<any>;
   timeout: number = 10000;
   constructor(private cussService: CussService) {
-    this.device = cussService.getDeviceManager().getDevice(deviceIds.ATB_PRINTER);
+    if (cussService.getDeviceManager()){
+      this.device = cussService.getDeviceManager().getDevice(deviceIds.ATB_PRINTER);
+    }
   }
   load(pectab: string): void;
   load(pectab: string[]): void;
   load(pectab: unknown): void {
-   if (typeof pectab === 'string') {
-    this.device.loadPECTAB(pectab);
-   }
-   else {
-    this.device.loadPECTABArray(pectab, 0);
-   }
+    if (this.device)
+      if (typeof pectab === 'string') {
+        this?.device.loadPECTAB(pectab);
+      }
+      else {
+        this?.device.loadPECTABArray(pectab, 0);
+      }
   }
   print(data: string): void;
   print(data: string[]): void;
   print(data: unknown): void {
-    if (typeof data === 'string') {
-      this.device.print(data, this.timeout);
-    }
-    else {
-      this.device.printArray(data, this.timeout);
-    }
+    if(this.device)
+      if (typeof data === 'string') {
+        this.device?.print(data, this.timeout);
+      }
+      else {
+        this.device?.printArray(data, this.timeout);
+      }
   }
   disable(): void {
-    this.device.OnDeviceEvent = null;
-    this.device.disable();
+    if (this.device)
+      this.device.OnDeviceEvent = null;
+      this.device.disable();
   }
   listen(): Observable<any> {
     return this.listen$.asObservable();
@@ -44,8 +49,9 @@ export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
   
   //#region AtbPrinter
   enable(): void {
-    this.device.OnDeviceEvent = this.callback;
-    this.device.enable()
+    if (this.device)
+      this.device.OnDeviceEvent = this.callback;
+      this.device.enable()
   }
 
   isOK(): boolean {

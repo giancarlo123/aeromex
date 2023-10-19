@@ -10,24 +10,30 @@ import { CussService } from '../cuss.service';
 })
 export class ScaleDeviceService implements DeviceInt{
   device: Device;
-  listen$: Subject<any>;
+  listen$: Subject<number>;
 
   constructor(private cussService: CussService) { 
-    this.device = cussService.getDeviceManager().getDevice(deviceIds.BAGGAGE_SCALE);
+    if (cussService.getDeviceManager()){
+      this.device = cussService.getDeviceManager().getDevice(deviceIds.BAGGAGE_SCALE);
+    }
    }
  
    enable(): void {
-    this.device.OnDeviceEvent = this.callback;
-    this.device.bagtagPrinter.enable();
+    if (this.device) {
+      this.device.OnDeviceEvent = this.callback;
+      this.device.bagtagPrinter.enable();
+    }
   }
 
   disable(): void {
-    this.device.OnDeviceEvent = null;
-    this.device.disable();
+    if (this.device) {
+      this.device.OnDeviceEvent = null;
+      this.device.disable();
+    }
   }
 
-  listen(): Observable<any> {
-    throw new Error('Method not implemented.');
+  listen(): Observable<number> {
+    return this.listen$.asObservable()
   }
 
   callback(event: any): void {
