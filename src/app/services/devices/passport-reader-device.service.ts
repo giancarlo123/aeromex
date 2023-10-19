@@ -30,7 +30,7 @@ export class PassportReaderDeviceService implements DeviceInt{
 
   enable(): void {
     if (this.device) {
-      this.device.OnDeviceEvent = this.passportReaderCallback;
+      this.device.OnDeviceEvent = this.callback;
       this.device.enable()
     }
   }
@@ -62,7 +62,7 @@ export class PassportReaderDeviceService implements DeviceInt{
     return this.listen$.asObservable();
   }
 
-  private passportReaderCallback(event) {
+  callback(event) {
     console.log('Scanner [EVENT_PASSPORT]', event);
     switch (event.key) {
       case 'statusIsOK':
