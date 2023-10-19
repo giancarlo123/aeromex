@@ -17,7 +17,9 @@ export class BarcodeDeviceService implements DeviceInt{
     private cussService: CussService,
     private cloudServ: CloudsService
   ) {
-    this.device = cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER)
+    console.log("[deviceMNG]", cussService.getDeviceManager());
+    if (cussService.getDeviceManager()){
+    this.device = cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER)}
   }
 
   disable(): void {

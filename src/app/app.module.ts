@@ -7,8 +7,6 @@ import { AppComponent } from './app.component';
 import { FormsModule} from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedModule } from '@shared/shared.module';
-//import { MatButtonModule } from '@angular/material/button';
-//import { MatKeyboardModule } from 'angular-onscreen-material-keyboard';
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
 import { TranslateHttpLoader } from "@ngx-translate/http-loader";
 import { ApiInterceptor } from './security/api.interceptor';
@@ -27,8 +25,6 @@ export function createTranslateLoader(http: HttpClient) {
         BrowserAnimationsModule,
         FormsModule,
         HttpClientModule,
-        //MatButtonModule,
-        //MatKeyboardModule,
         SharedModule,
         TranslateModule.forRoot(
             {
@@ -43,7 +39,7 @@ export function createTranslateLoader(http: HttpClient) {
     ],
     providers: [
       { provide: HTTP_INTERCEPTORS, useClass: ApiInterceptor, multi: true },
-      { provide: LocationStrategy, useClass: HashLocationStrategy }
+      { provide: LocationStrategy, useClass: HashLocationStrategy}
     ],
     bootstrap: [AppComponent],
     exports: []
