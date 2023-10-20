@@ -59,14 +59,14 @@ export class InitialComponent implements OnInit, OnDestroy {
     private atbPrinter: ATBPrinterDeviceService,
     private bagTagPrinter: BagtagprinterDeviceService
   ) {
-    this.barcodeServ.enable();
-    passportReaderServ.enable();
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
     }) */
   }
 
   ngOnInit(): void {
+    this.barcodeServ.enable();
+    this.passportReaderServ.enable();
     this.global.clearAll()
     this.keyboardServ.destroy();
     const cmsSuscribe = this.imagesServ.connectCms().subscribe( res => {

@@ -45,23 +45,19 @@ export class AppComponent implements OnInit {
         console.log("[ROUTE2]: ", params);
         if (KioskID && intent > 0){
           console.log("[KioskID]: ", KioskID);
+          this.cussServ.KioskID = KioskID;
           this.isReady = true;
         }
         else {
-          if (intent > 0)
           this.cussServ.connect();
           this.findKioksID();
-        
+
         }
         intent++;
       }
     });
   }
-  // ngOnInit(): void {
-    
-  // }
 
-  
   loadLoyaltyPrograms() {
     let response: any;
 

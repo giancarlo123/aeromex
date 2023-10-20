@@ -14,7 +14,7 @@ import {BehaviorSubject, Observable, Subject} from "rxjs";
 export class CussService {
   devMgr: DeviceManager;
   transferInfo = null;
-  KioskID$ = new BehaviorSubject<any>('0')
+  KioskID$ = new Subject<any>();
   _KioskID = null;
   specialCountryCodeMapping = {
     "D": "DE"
@@ -90,32 +90,35 @@ export class CussService {
   }
 
   OnConnected() {
-    console.log("[CONNECTED_DEVMANG]", this.getDeviceManager());
-    console.log('[this]', this);
+    if (this.getDeviceManager()) {
+      console.log("[CONNECTED_DEVMANG]", this.getDeviceManager());
+      console.log('[this]', this);
 
-    if (this.getDeviceManager().setLogger('appManager', true)) {
-      // default log file
-      this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'DeviceManager opened');
-      this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, '***** Application version: ' + this.getVersion());
-      this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, '***** Application build date: ' + this.getBuildDate());
-    } else {
-      console.log('appManager log not initialized!!!');
+      if (this.getDeviceManager().setLogger('appManager', true)) {
+        // default log file
+        this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'DeviceManager opened');
+        this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, '***** Application version: ' + this.getVersion());
+        this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, '***** Application build date: ' + this.getBuildDate());
+      } else {
+        console.log('appManager log not initialized!!!');
 
+      }
+      // send version
+      this.getDeviceManager().appManager.sendVersion(this.getVersion(), true);
+      /** config values from websupport.property **/
+      this.getDeviceManager().appManager.getConfig('KIOSK_TYPE');
+      this.getDeviceManager().appManager.getConfig('SMGR_STATION_IN_ID');
+      this.oosMgr.start();
     }
-    // send version
-    this.getDeviceManager().appManager.sendVersion(this.getVersion(), true);
-    /** config values from websupport.property **/
-    this.getDeviceManager().appManager.getConfig('KIOSK_TYPE');
-    this.getDeviceManager().appManager.getConfig('SMGR_STATION_IN_ID');
-    this.oosMgr.start();
   }
 
   OnSocketOpened(restarting) {
-    console.log("[restarting]", restarting);
-    if (restarting) {
-      this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened - restarting');
-    } else {
-      this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened');
+    if(this.getDeviceManager()) {
+      if (restarting) {
+        this.getDeviceManager()?.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened - restarting');
+      } else {
+        this.getDeviceManager()?.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened');
+      }
     }
   }
 
