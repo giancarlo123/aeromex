@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
 import {config} from '@cuss/embross/utils/config';
 import { getDataOperation, xml2json } from '@cuss/embross/utils/helper';
-import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '@cuss/embross-device-manager'
+import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '../cuss/embross-device-manager'
 import OosManager from '@cuss/embross/devices/oosManager';
 import { getKeyByValue } from '@cuss/embross/utils/helper';
 import { CloudsService } from './clouds.service'
 import { CussGlobalsService } from './cusssGlobals.service'
-import {BehaviorSubject, Observable, Subject} from "rxjs";
+import { Observable, Subject } from "rxjs";
 
 @Injectable({
   providedIn: 'root'
