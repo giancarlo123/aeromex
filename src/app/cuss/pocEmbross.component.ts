@@ -6,7 +6,7 @@ import {SharedModule} from "@shared/shared.module";
 import {BagtagprinterDeviceService} from "@services/devices/bagtagprinter-device.service";
 import {Subscription} from "rxjs";
 import {unsubscribe} from "@app/utils";
-import {NgClass} from "@angular/common";
+import {CommonModule, NgClass} from "@angular/common";
 
 @Component({
   standalone: true,
@@ -15,7 +15,8 @@ import {NgClass} from "@angular/common";
   styleUrls: ['./pocEmbross.component.scss'],
   imports: [
     SharedModule,
-    NgClass
+    NgClass,
+    CommonModule
   ]
 })
 export class pocEmbrossComponent implements OnDestroy{

@@ -74,6 +74,7 @@ export class CussService {
         console.log('***********[kioskId]: ', value, change, "*****************");
         this.KioskID$.next(value)
         this.KioskID = value;
+        this.clouds.hideClouds()
       }
     }
   }
@@ -91,6 +92,7 @@ export class CussService {
 
   OnConnected() {
     if (this.getDeviceManager()) {
+      this.clouds.showClouds()
       console.log("[CONNECTED_DEVMANG]", this.getDeviceManager());
       console.log('[this]', this);
 
