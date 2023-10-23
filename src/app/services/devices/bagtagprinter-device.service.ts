@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { DeviceInt, DevicePrinterInt } from '@app/interfaces';
-import { Device, DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '@cuss/embross-device-manager'
+import { Device,deviceIds } from '@cuss/embross-device-manager'
 import { Subject, Observable } from 'rxjs';
 import { CussService } from '../cuss.service';
 
