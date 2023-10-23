@@ -206,12 +206,16 @@ export class CussService {
   }
 
   getAppManager(): AppManager {
-    return this.getDeviceManager().getAppManager();
+    return this.getDeviceManager()?.getAppManager();
   }
 
   /*global VERSION*/
   getVersion() {
-    return "100";
+    return this.getDeviceManager()?.getVersion();
+  }
+
+  isConnect() {
+    return this.getDeviceManager()?.isConnected();
   }
 
   /*global BUILD_DATE*/

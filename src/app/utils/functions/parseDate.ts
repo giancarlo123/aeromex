@@ -58,7 +58,10 @@ function validatePNR(pnr) {
   return regex.test(value);
 }
 function unsubscribe (subs: Subscription[]) {
-  subs.map((sub) =>  sub.unsubscribe());
+  subs.map((sub) => {
+    if (sub)
+      sub.unsubscribe()
+  });
 }
 
 function parsePassportInfo(track1, track2) {

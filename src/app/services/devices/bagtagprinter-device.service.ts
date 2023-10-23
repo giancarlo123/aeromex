@@ -17,11 +17,11 @@ export class BagtagprinterDeviceService implements DeviceInt,DevicePrinterInt{
       this.device = cussService.getDeviceManager().getDevice(deviceIds.BAGTAG_PRINTER);
     }
    }
-  
+
   enable(): void {
     if (this.device)
       this.device.OnDeviceEvent = this.callback;
-      this.device.bagtagPrinter.enable();
+      this.device.enable();
   }
 
   disable(): void {
