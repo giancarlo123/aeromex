@@ -68,6 +68,10 @@ const routes: Routes = [
     loadChildren: () => import('./pages/pax/pax.module').then(m => m.PaxModule)
   },
   {
+    path: 'cuss',
+    loadComponent: () => import('./cuss/pocEmbross.component').then(m => m.pocEmbrossComponent)
+  },
+  {
     path: '**',
     redirectTo: ''
   }
