@@ -1,6 +1,6 @@
 import {Component, OnDestroy} from '@angular/core';
-import { CussService } from '../services/cuss.service';
-import { CloudsService } from '../services/clouds.service';
+import { CussService } from '@services/cuss.service';
+import { CloudsService } from '@services/clouds.service';
 import {ATBPrinterDeviceService, BarcodeDeviceService, PassportReaderDeviceService} from "@services/devices";
 import {SharedModule} from "@shared/shared.module";
 import {BagtagprinterDeviceService} from "@services/devices/bagtagprinter-device.service";

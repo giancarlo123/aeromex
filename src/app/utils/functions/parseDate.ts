@@ -12,7 +12,7 @@ function parseDate(day: number, month: number, year: number): string {
   return sDate[0];
 }
 
-function abbreviateString(string, maxLength) {
+function abbreviateString(string: string, maxLength: number) {
   if (string == null || maxLength == null) {
       return string;
   }
@@ -138,7 +138,7 @@ function parsePassportInfo(track1, track2) {
     //
     let expirationDate = track2.substring(21, 27);
 
-    let fullExpYearStr = currentYearPartialStr + expirationDate.substr(0, 2);
+    const fullExpYearStr = currentYearPartialStr + expirationDate.substr(0, 2);
 
     passportInfo.expirationDateYear = fullExpYearStr;
 
