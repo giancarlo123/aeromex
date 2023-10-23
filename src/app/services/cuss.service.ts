@@ -124,7 +124,7 @@ export class CussService {
 
   isDeviceRequired(deviceId) {
     let deviceName = getKeyByValue(deviceIds, deviceId);
-    let ret = config.requiredDevices.indexOf(deviceName) === -1 ? false : true;
+    let ret = config.requiredDevices.indexOf(deviceName) > -1;
     console.info('isDeviceRequired:: deviceName:' + deviceName + ', value:' + ret);
     return ret;
   }
@@ -345,9 +345,10 @@ export class CussService {
             // console.log(TraceLevels.LOG_TRACE, 'Event: getTransactionResult() is called')
             // callbackLogs = 'Event: getTransactionResult() is called'
             // this.getTransactionResult();
-            if (this.cussGlobal.getTransactionResult(event, true) !== undefined) {
+
+            /*if (this.cussGlobal.getTransactionResult(event, true) !== undefined) {
               this.cussGlobal.getTransactionResult(event, true);
-            }
+            }*/
             break;
           default:
         }
@@ -383,9 +384,9 @@ export class CussService {
           console.log('[RESPONSE_DECLINED_OR_FAILURE]', response);
           response.message = PaymentResponse.PaymentResult;
         }
-        if (this.cussGlobal.getDataResult(event, response.success, response) !== undefined) {
+        /*if (this.cussGlobal.getDataResult(event, response.success, response) !== undefined) {
           this.cussGlobal.getDataResult(event, response.success, response);
-        }
+        }*/
         break;
       case 'keyPressed':
         console.log(TraceLevels.LOG_EXT_TRACE, 'Event:  keyPressed', event.value);
@@ -438,9 +439,9 @@ export class CussService {
           weight = dataRead.baggageData.dimension.load.weight / 1000;
           weight = Math.floor(weight);
         }
-        if (this.cussGlobal.baggageReadInternal(weight) !== undefined) {
+        /*if (this.cussGlobal.baggageReadInternal(weight) !== undefined) {
           this.cussGlobal.baggageReadInternal(weight);
-        }
+        }*/
         console.log(TraceLevels.LOG_EXT_TRACE, 'Event:  baggageAbsent', event.key);
         break;
       case 'statusChange':

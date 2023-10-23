@@ -1,4 +1,4 @@
-import {Component, OnInit, Input, OnDestroy} from '@angular/core';
+import {Component, OnDestroy} from '@angular/core';
 import { CussService } from '../services/cuss.service';
 import { CloudsService } from '../services/clouds.service';
 import {ATBPrinterDeviceService, BarcodeDeviceService, PassportReaderDeviceService} from "@services/devices";
@@ -144,13 +144,6 @@ export class pocEmbrossComponent implements OnDestroy{
     }
   }
 
-  callbackAtbPrinter(event) {
-    /* if (event.key === 'ticketPrinted') {
-        const offerReturn = this.cuss.getAtbTicket().offer(20000);
-        console.log("[offerReturn]: ", offerReturn);
-    }
-    this.printConsoleScope(event, this.consoleAtbPrinter); */
-  }
   //#endregion AtbPrinter
 
 
