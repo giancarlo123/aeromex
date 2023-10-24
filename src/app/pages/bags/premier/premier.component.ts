@@ -65,17 +65,17 @@ export class PremierComponent implements OnInit {
   }
 
   get hasBags25KgNoPaid(){
-    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._25KG && !bag.used && !bag.redeemed && !bag.paid));
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._25KG && !bag.used && !bag.redeemed && bag.statusBag == StatusBag.TO_PAY));
     return existsBags ? true : false;
   }
 
   get hasBags25KgPrePaid(){
-    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._25KG && !bag.used && !bag.redeemed && bag.paid));
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._25KG && !bag.used && !bag.redeemed && bag.statusBag == StatusBag.PAID));
     return existsBags ? true : false;
   }
   
   get hasBags20Kg(){
-    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._20KG && !bag.used));
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._20KG && !bag.used && bag.statusBag == StatusBag.PAID));
     return existsBags ? true : false;
   }
 
@@ -125,10 +125,10 @@ export class PremierComponent implements OnInit {
     } else if (this.showBags25Kg && this.hasBags25KgNoPaid) {
       this._router.navigate(['/payment/paymentSelect']);
     } else if (!this.showBags25Kg) {
-      if (!this.hasBags25KgPrePaid) {
-        this.openModalPremierDisclaimer(!this.existsBagsNotSelected);
-      } else {
+      if (this.hasBags25KgPrePaid || this.hasBags20Kg) {
         this.showBags25Kg = true;
+      } else {
+        this.openModalPremierDisclaimer(!this.existsBagsNotSelected);
       }
     } else {
       this._router.navigate(['/review-bags/luggageWeighing']);
@@ -148,7 +148,7 @@ export class PremierComponent implements OnInit {
 
     modalRef.componentInstance.options = {
       buyMoreBags: typeModal,
-      hasPrePaidBags: this.hasBags25KgPrePaid,
+      hasPrePaidBags: this.hasBags25KgPrePaid || this.hasBags20Kg,
       totalBags32: this.getTotalBagsgSelected(BagsWeight._32KG)
     };
 
