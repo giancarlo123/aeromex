@@ -1,0 +1,11 @@
+@import "variables";
+
+.AmBagsFooterResume {
+    align-items: center;
+    display: flex;
+    gap: 5px;
+}
+
+.AmBagsFooterResume-text {
+    color: $white-3xfade;
+}
