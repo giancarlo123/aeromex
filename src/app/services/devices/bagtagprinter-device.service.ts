@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { DeviceInt, DevicePrinterInt } from '@app/interfaces';
-import { Device, DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '@cuss/embross-device-manager'
+import { Device,deviceIds } from '@cuss/embross-device-manager'
 import { Subject, Observable } from 'rxjs';
 import { CussService } from '../cuss.service';
 
@@ -17,11 +17,11 @@ export class BagtagprinterDeviceService implements DeviceInt,DevicePrinterInt{
       this.device = cussService.getDeviceManager().getDevice(deviceIds.BAGTAG_PRINTER);
     }
    }
-  
+
   enable(): void {
     if (this.device)
       this.device.OnDeviceEvent = this.callback;
-      this.device.bagtagPrinter.enable();
+      this.device.enable();
   }
 
   disable(): void {
