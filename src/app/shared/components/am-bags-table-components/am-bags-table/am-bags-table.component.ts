@@ -2,6 +2,8 @@ import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {BagsWeight, FARES_FAMILY, StatusBag} from "@app/enums";
 import { BagAncillarieInt, BagPassangerInt, ExtrasBagsAncillarieInt } from '@app/interfaces';
 import { Passenger } from '@app/models';
+import { Bags20kgOnlyWebAppModalComponent } from '@app/shared/modals/bags-20kg-only-web-app-modal/bags-20kg-only-web-app-modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'am-bags-table',
@@ -40,7 +42,7 @@ export class AmBagsTableComponent implements OnInit {
   statusGlobalBags: StatusBag;
   totalAmountBags: number = 0;
 
-  constructor() {
+  constructor(private modalService: NgbModal) {
   }
 
   ngOnInit(): void {
@@ -136,6 +138,18 @@ export class AmBagsTableComponent implements OnInit {
   }
   handleCountBags($event){
     this.getStatusGlobalBags();
+  }
+
+  handleOpenModal20kg() {
+    this.modalService.open(Bags20kgOnlyWebAppModalComponent,
+      {
+        centered: true,
+        size: 'lg',
+        backdrop : 'static',
+        keyboard : false,
+        windowClass: 'Bags20kgOnlyWebAppModal-content'
+      }
+    );
   }
   // #endregion Events
 

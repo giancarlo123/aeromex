@@ -66,6 +66,7 @@
             (handleCount)="handleCountBags($event)"
             (minus)="item.onMinusBag($event, BagsWeight._20KG)"
             (plus)="item.onPlus20kg($event)"
+            (onPlusLimit)="handleOpenModal20kg()"
             [count]="item.bags20Kg"
             [enablePlus]="item.availableBagsAdd(BagsWeight._20KG)"
           >
