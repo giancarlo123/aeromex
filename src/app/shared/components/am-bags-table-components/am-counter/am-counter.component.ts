@@ -7,20 +7,26 @@ import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 })
 export class AmCounterComponent implements OnInit {
 
-  @Output() plus: EventEmitter<any> = new EventEmitter<any>();
-  @Output() minus: EventEmitter<any> = new EventEmitter<any>();
-  @Output() handleCount: EventEmitter<any> = new EventEmitter<any>();
   @Input() count = 0;
   @Input() enablePlus: boolean = false;
+  @Output() handleCount: EventEmitter<any> = new EventEmitter<any>();
+  @Output() minus: EventEmitter<any> = new EventEmitter<any>();
+  @Output() onPlusLimit: EventEmitter<any> = new EventEmitter<any>();
+  @Output() plus: EventEmitter<any> = new EventEmitter<any>();
+
   constructor() { }
 
   ngOnInit(): void {
   }
 
   onPlus() {
-    this.count++;
-    this.plus.emit(this.count);
-    this.handleCount.emit(this.count);
+    if (this.enablePlus) {
+      this.count++;
+      this.plus.emit(this.count);
+      this.handleCount.emit(this.count);
+    } else {
+      this.onPlusLimit.emit(true);
+    }
   }
 
   onMinus() {
