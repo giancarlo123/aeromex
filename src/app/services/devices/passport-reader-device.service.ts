@@ -24,6 +24,8 @@ export class PassportReaderDeviceService implements DeviceInt{
   }
 
   disable(): void {
+    console.log('esta disable el passport Reader');
+    
     if (this.device) {
       this.device.disable()
       this.device.OnDeviceEvent = null;
@@ -31,6 +33,7 @@ export class PassportReaderDeviceService implements DeviceInt{
   }
 
   enable(): void {
+    console.log('esta ok el passport Reader');
     if (this.device) {
       this.device.OnDeviceEvent = this.callback;
       this.device.enable()
