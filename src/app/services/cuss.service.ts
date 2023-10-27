@@ -5,7 +5,6 @@ import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '..
 import OosManager from '@cuss/embross/devices/oosManager';
 import { getKeyByValue } from '@cuss/embross/utils/helper';
 import { CloudsService } from './clouds.service'
-import { CussGlobalsService } from './cusssGlobals.service'
 import { Observable, Subject } from "rxjs";
 
 @Injectable({
@@ -26,8 +25,8 @@ export class CussService {
   seatMap = null;
 //   $parsedbardCode: Subject<any> = new Subject<any>();
   constructor(
-    private clouds: CloudsService,
-    private cussGlobal: CussGlobalsService) {
+    private clouds: CloudsService) {
+      this.connect();
   }
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
@@ -323,7 +322,6 @@ export class CussService {
           // when the amount has been set by the application
           case 'STATE_READY, STATE_WAITING':
             console.log(TraceLevels.LOG_TRACE, 'Event: STATE_READY, STATE_WAITING is received');
-            this.cussGlobal.disableContinueButtonPayment = false;
             // console.log(TraceLevels.LOG_TRACE, 'Event: startTransaction() is called')
             // callbackLogs = 'Event: startTransaction() is called'
             // this.startTransaction();
