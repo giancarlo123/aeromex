@@ -237,6 +237,7 @@
     "titlePremier": "Equipaje incluido en tu tarifa de 32 kg",
     "addBagsExtra": "Agrega tu equipaje extra",
     "subtitle": "Maletas cuyas dimensiones no rebasen los 158 cm lineales ",
+    "buttonPolicyBags": "VER POLÍTICA DE EQUIPAJE",
     "banner": {
       "classic": {
         "normal": "Adquiere aquí tu <b>equipaje de 25 kg</b>. Recuerda que el equipaje de mano no podrá ser documentado.",
@@ -341,6 +342,9 @@
     "yes": "SI, COMPRAR MÁS EQUIPAJE",
     "total": "Total de maletas a documentar",
     "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> DE 32KG</span>"
+  },
+  "modal20KgOnlyWeb": {
+    "message": "Equipaje de 20 kg sólo está disponible en el sitio web de Aeroméxico y en la app."
   },
   "scanPassportInfo": {
     "infoPass": "Información de",
