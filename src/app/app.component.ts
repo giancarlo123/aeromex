@@ -135,6 +135,7 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   findKioksID() {
+    alert('[alert]:');
     this.cussServ.getKioskInfo().subscribe({
       next: (id )=> {
         console.log('[id]: ', id)

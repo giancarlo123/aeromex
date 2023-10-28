@@ -26,7 +26,6 @@ export class CussService {
 //   $parsedbardCode: Subject<any> = new Subject<any>();
   constructor(
     private clouds: CloudsService) {
-      this.connect();
   }
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
@@ -73,7 +72,7 @@ export class CussService {
         console.log('***********[kioskId]: ', value, change, "*****************");
         this.KioskID$.next(value)
         this.KioskID = value;
-        this.clouds.hideClouds()
+        this.clouds.hideClouds();
       }
     }
   }
