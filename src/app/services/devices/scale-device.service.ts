@@ -10,14 +10,14 @@ import { CussService } from '../cuss.service';
 })
 export class ScaleDeviceService implements DeviceInt{
   device: Device;
-  listen$: Subject<number>;
+  listen$: Subject<number> = new Subject<number>();
 
-  constructor(private cussService: CussService) { 
+  constructor(private cussService: CussService) {
     if (cussService.getDeviceManager()){
       this.device = cussService.getDeviceManager().getDevice(deviceIds.BAGGAGE_SCALE);
     }
    }
- 
+
    enable(): void {
     if (this.device) {
       this.device.OnDeviceEvent = this.callback;
