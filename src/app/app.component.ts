@@ -51,8 +51,17 @@ export class AppComponent implements OnInit, OnDestroy {
     }
     else {
       this.cussServ.connect();
-      this.findKioksID();
     }
+
+    this.cussServ.KioskIdS.subscribe({
+      next: (id )=> {
+        console.log('[id]: ', id)
+        if (id){
+          this.getKioskProfile(id);
+          this.isReady = true;
+
+        }}
+    });
   }
 
   loadLoyaltyPrograms() {
@@ -134,20 +143,6 @@ export class AppComponent implements OnInit, OnDestroy {
       complete: () => {}
     });
   }
-
-  findKioksID() {
-    this.cussServ.getKioskInfo().subscribe({
-      next: (id )=> {
-        console.log('[id]: ', id)
-      if (id){
-        this.getKioskProfile(id);
-        this.isReady = true;
-
-      }}
-    });
-
-  }
-
   getKioskIDByURL(): string {
     const url = window.location.href;
     const params = url.split("?")

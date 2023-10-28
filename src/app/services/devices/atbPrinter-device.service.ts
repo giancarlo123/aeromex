@@ -9,7 +9,7 @@ import { Subject, Observable } from 'rxjs';
 
 export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
   device;
-  listen$: Subject<any>;
+  listen$: Subject<any> = new Subject();
   timeout: number = 10000;
   constructor(private cussService: CussService) {
     if (cussService.getDeviceManager()){
@@ -46,7 +46,7 @@ export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
   listen(): Observable<any> {
     return this.listen$.asObservable();
   }
-  
+
   //#region AtbPrinter
   enable(): void {
     if (this.device)
@@ -76,7 +76,7 @@ export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
             break;
         case 'ticketPrinted':
             console.log('[ticketPrinted]', event);
-            
+
             this.listen$.next({succes: true, message: "se imprimio"});
             break;
         case 'ticketPrintingComplete':

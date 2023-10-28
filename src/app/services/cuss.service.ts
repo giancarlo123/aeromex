@@ -5,7 +5,7 @@ import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '..
 import OosManager from '@cuss/embross/devices/oosManager';
 import { getKeyByValue } from '@cuss/embross/utils/helper';
 import { CloudsService } from './clouds.service'
-import { Observable, Subject } from "rxjs";
+import {BehaviorSubject, Observable, retry, Subject} from "rxjs";
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +13,7 @@ import { Observable, Subject } from "rxjs";
 export class CussService {
   devMgr: DeviceManager;
   transferInfo = null;
-  KioskID$ = new Subject<any>();
+  KioskID$: BehaviorSubject<any> = new BehaviorSubject<any>('ATOMEX');
   _KioskID = null;
   specialCountryCodeMapping = {
     "D": "DE"
@@ -70,14 +70,20 @@ export class CussService {
     if (key == "kioskId") {
       if (value) {
         console.log('***********[kioskId]: ', value, change, "*****************");
-        this.KioskID$.next(value)
         this.KioskID = value;
-        this.clouds.hideClouds();
+        // this.clouds.hideClouds();
       }
     }
   }
+
+  get KioskIdS() {
+    return this.KioskID$.asObservable().pipe(
+      retry(3)
+    );
+  }
   set KioskID(KioskId) {
     this._KioskID = KioskId;
+    this.KioskID$.next(KioskId);
   }
 
   get KioskID () {
