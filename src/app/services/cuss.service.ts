@@ -79,6 +79,7 @@ export class CussService {
     return this.KioskID$.asObservable();
   }
   set KioskID(KioskId) {
+    console.log("[setID]: ", KioskId )
     this._KioskID = KioskId;
     this.KioskID$.next(KioskId);
   }
