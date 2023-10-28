@@ -36,7 +36,6 @@ export class AppComponent implements OnInit, OnDestroy {
       this.loadCountries();
 
     }
-    alert('[alert]:');
   }
 
   ngOnDestroy(): void {
