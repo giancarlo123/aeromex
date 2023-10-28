@@ -23,12 +23,14 @@ export class BarcodeDeviceService implements DeviceInt{
   }
 
   disable(): void {
+    console.log('esta disable el barcode Reader');
     if (this.device) {
       this.device.disable()
       this.device.OnDeviceEvent = null;
     }
   }
   enable(): void {
+    console.log('esta ok el barcode Reader');
     if (this.device) {
       this.device.OnDeviceEvent = this.callback;
       this.device.enable()
