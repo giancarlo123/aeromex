@@ -36,6 +36,7 @@ export class AppComponent implements OnInit, OnDestroy {
       this.loadCountries();
 
     }
+    alert('[alert]:');
   }
 
   ngOnDestroy(): void {
@@ -135,7 +136,6 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   findKioksID() {
-    alert('[alert]:');
     this.cussServ.getKioskInfo().subscribe({
       next: (id )=> {
         console.log('[id]: ', id)
