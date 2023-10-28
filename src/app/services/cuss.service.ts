@@ -13,7 +13,7 @@ import {BehaviorSubject, Observable, retry, Subject} from "rxjs";
 export class CussService {
   devMgr: DeviceManager;
   transferInfo = null;
-  KioskID$: BehaviorSubject<any> = new BehaviorSubject<any>('ATOMEX');
+  KioskID$: Subject<any> = new Subject<any>();
   _KioskID = null;
   specialCountryCodeMapping = {
     "D": "DE"
@@ -23,7 +23,6 @@ export class CussService {
   errorsTypes = ['DECLINED', 'FAILURE', 'CANCEL'];
   statusOnDevices = new DeviceStatus();
   seatMap = null;
-//   $parsedbardCode: Subject<any> = new Subject<any>();
   constructor(
     private clouds: CloudsService) {
   }
@@ -77,9 +76,7 @@ export class CussService {
   }
 
   get KioskIdS() {
-    return this.KioskID$.asObservable().pipe(
-      retry(3)
-    );
+    return this.KioskID$.asObservable();
   }
   set KioskID(KioskId) {
     this._KioskID = KioskId;
