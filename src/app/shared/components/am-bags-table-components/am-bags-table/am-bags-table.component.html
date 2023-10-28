@@ -66,6 +66,7 @@
             (handleCount)="handleCountBags($event)"
             (minus)="item.onMinusBag($event, BagsWeight._20KG)"
             (plus)="item.onPlus20kg($event)"
+            (onPlusLimit)="handleOpenModal20kg()"
             [count]="item.bags20Kg"
             [enablePlus]="item.availableBagsAdd(BagsWeight._20KG)"
           >
@@ -104,13 +105,16 @@
       </div>
     </div>
     <div *ngIf="hasRedeeme" class="tf"></div><!-- beneficio -->
-    <div *ngIf="isReviewBags" class="tf"></div>
+    <div *ngIf="isReviewBags" class="tf">
+      <am-bags-footer-resume
+        [totalBags]="(this.bags20KGPaid?.length + this.bags25KGPaid?.length + this.bags32KGPaid?.length)"
+      ></am-bags-footer-resume>
+    </div>
     <div *ngIf="hasBags32Kg" class="tf">
       <am-bags-footer-count-bags
         [bagWeight]="BagsWeight._32KG"
         [count]="totalBagsForWeight(BagsWeight._32KG)"
-      >
-      </am-bags-footer-count-bags>
+      ></am-bags-footer-count-bags>
     </div>
     <div *ngIf="hasBags20Kg" class="tf">
       <am-bags-footer-count-bags

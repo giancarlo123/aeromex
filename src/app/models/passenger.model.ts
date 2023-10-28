@@ -405,8 +405,10 @@ export class Passenger {
   //Función que se usa al momento de aumentar una maleta en el contador de la columna de 20kg
   public onPlus20kg(count: number){
     const bags = this.bagStack.filter(x=> x.bagWeight == BagsWeight._20KG && !x.used);
+
     bags.map((x,index)=> {if(index < count){x.selected = true}});
-    if(count > bags.length){
+
+    if(count > bags.length) {
       this.addBagToPay(BagsWeight._20KG);
     }
     //console.log('bagStack',this.bagStack)

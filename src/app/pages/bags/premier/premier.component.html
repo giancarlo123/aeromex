@@ -17,7 +17,7 @@
           {{ 'bagsSelection.bagMaximumWeight' | translate }}
         </span>
         <button class="bag-btn-policy-baggage">
-          VER POLÍTICA DE EQUIPAJE
+          {{ 'bagsSelection.buttonPolicyBags' | translate }}
         </button>
       </div>
       <div class="bag-banner" *ngIf="!showBags25Kg">
@@ -28,14 +28,15 @@
     <div class="row">
       <div class="col-md-12 mt-4">
         <am-bags-table
-        (updateBags)= "onUpdateBags($event)"
-        [extraBags]= "extraBags"
-        [hasBags25Kg]= "showBags25Kg"
-        [hasBags32Kg]= "!showBags25Kg"
+        (updateBags)="onUpdateBags($event)"
+        [extraBags]="extraBags"
+        [hasBags20Kg]="showBags25Kg && hasBags20Kg"
+        [hasBags25Kg]="showBags25Kg"
+        [hasBags32Kg]="!showBags25Kg"
         [hasRedeeme]="showBags25Kg && hasRedeeme"
         [setViewPremier]="showBags25Kg"
-        [passengers]= "passengerSelected"
-        [isPremier] = true
+        [passengers]="passengerSelected"
+        [isPremier]="true"
         >
         </am-bags-table>
       </div>
@@ -49,7 +50,7 @@
   [showBack]="true"
   [showContinue]="true"
   [showTotal]="bagsToPay"
-  [textContinue]="!showBags25Kg && !hasBags25KgPrePaid ? 'continueOrAddBags' : !showBags25Kg && hasBags25KgPrePaid ? 'continueToBagsPrePaid' : 'continue'"
+  [textContinue]="(!showBags25Kg && !hasBags25KgPrePaid && !hasBags20Kg) ? 'continueOrAddBags' : (!showBags25Kg && (hasBags25KgPrePaid || hasBags20Kg)) ? 'continueToBagsPrePaid' : 'continue'"
   [isDisbaleContinue]="countBagsSelected == 0"
   [totalFooter]="totalAmountBags"
   textOnBack= "goBack"

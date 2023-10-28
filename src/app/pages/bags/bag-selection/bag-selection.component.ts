@@ -34,7 +34,7 @@ export class BagSelectionComponent implements OnInit {
      private _router: Router,
      private _globalService: GlobalsService,
      private _traslateService: TranslateService,
-     private _apiService: ApiService
+     private _apiService: ApiService,
    ) { }
 
    ngOnInit(){
