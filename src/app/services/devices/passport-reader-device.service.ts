@@ -19,6 +19,7 @@ export class PassportReaderDeviceService implements DeviceInt{
   ) {
     if (cussServ.getDeviceManager()){
       this.device = cussServ.getDeviceManager().getDevice(deviceIds.PASSPORT_READER);
+      console.log('[PassportReaderDevice]',this.device);
     }
   }
 
