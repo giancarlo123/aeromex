@@ -47,8 +47,9 @@ export class ChoosePassagersComponent implements OnInit {
 
   ngOnInit(): void {
     this.continue = true;
-    this.isDisable = true;
+    this.isDisable = false;
     this.selectedTrip.fareFamily
+    this.updateContinueButton();
     switch (this.selectedTrip.fareFamily) {
       case 'PREMIER':
         this.fareFamily = 'Premier';
@@ -73,6 +74,16 @@ export class ChoosePassagersComponent implements OnInit {
     }
   }
 
+  get hasPassengerToCheckIn(){
+    let passengersSelect = this.passengers.find((selected) => selected.isSelectedToCheckin == true && !selected.checkinStatus);
+    return passengersSelect ? true : false;
+  }
+
+  get hasPassengerSelected(){
+    let passengersSelect = this.passengers.find((selected) => selected.isEligibleToCheckin == true);
+    return passengersSelect ? true : false;
+  }
+
   openModal(): void {
     let passangerList = []
     this.passengers.forEach(element => {
@@ -81,7 +92,11 @@ export class ChoosePassagersComponent implements OnInit {
       }
     });
     this.global.setPassengers(passangerList);
-    this.router.navigate(['/menuPassengerSelection']);
+    if(this.hasPassengerToCheckIn){
+      this.router.navigate(['/information']);
+    }else{
+      this.router.navigate(['/menuPassengerSelection']);
+    }
   }
 
   open(): void {
@@ -96,13 +111,9 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   onSelectedAll() {
-
-    if (this.passengers.length > 0) {
-      this.passengers.forEach((passenger: Passenger) => {
-        passenger.isSelectedToCheckin = !passenger.isSelectedToCheckin;
-      });
-    }
-
+    this.passengers.forEach((passenger: Passenger) => {
+      passenger.isSelectedToCheckin = !passenger.isSelectedToCheckin;
+    });
   }
 
   onBack() {
@@ -113,7 +124,7 @@ export class ChoosePassagersComponent implements OnInit {
     this.global.setPassengers(this.passengers);
     let selected = this.passengers.find((selected) => selected.isSelectedToCheckin === true);
     if (selected) {
-      this.router.navigate(['/frequent-flyer']);
+        this.router.navigate(['/frequent-flyer']);
     }
     else {
       this.messages.errorMessage({ title: 'Cuidado', text: 'Debe seleccionar una pasajero' });
@@ -129,14 +140,6 @@ export class ChoosePassagersComponent implements OnInit {
 
   validateCheck(event): void {
     console.log('dentro de aquí', event, event.id, event.displayName)
-    // this.passengers[index].isSelectedToCheckin = this.passengersArray.controls[index].value; // se comenta por uso de ReactiveForms
-    // setTimeout(() => {
-    //   const selected = this.passengers.some((element: Passenger) => {
-    //     return element.isSelectedToCheckin === false;
-    //   });
-    //   this.setCheckedAll(selected)
-    // }, 20);
-
     this.passengerSelected(event.id)
   }
 
@@ -150,6 +153,7 @@ export class ChoosePassagersComponent implements OnInit {
 
   passengerSelected(id) {
     this.passengers.forEach(element => {
+      debugger
       if (element.id == id) {
         if (element.isEligibleToCheckin == true) {
           element.isEligibleToCheckin = false

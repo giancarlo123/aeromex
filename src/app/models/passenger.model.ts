@@ -397,6 +397,11 @@ export class Passenger {
     return this.bagStack.find(x=> x.statusBag == StatusBag.REDEEMED_APPLIED) ? true : false;
   }
 
+  //Función que permite obtener el total de las maletas redimidas
+  public get hasRedeeme(){
+    return this.bagStack.find(x=> x.statusBag == StatusBag.REDEEMED) ? true : false;
+  }
+
   //Función que permite obtener el total de las maletas prepagadas
   public bagsPrePaid(bagWeight: BagsWeight){
     return this.bagStack.filter(x=> x.statusBag == StatusBag.PAID && x.bagWeight == bagWeight);

@@ -64,7 +64,7 @@
 [currencyCode]="currencyCodeBags"
 [showBack]="true"
 [showContinue]="true"
-[isDisbaleContinue]="!hasBagsSelected && !hasBagsCarryon"
+[isDisbaleContinue]="!hasBagsSelected || !hasBagsCarryon"
 [showTotal]="bagsToPay"
 textContinue="CONTINUAR"
 [totalFooter]="totalAmountBags"

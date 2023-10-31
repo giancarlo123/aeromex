@@ -80,6 +80,11 @@ export class BagSelectionComponent implements OnInit {
     return existsBags ? true: false;
   }
 
+  get hasPassengerToCheckIn(){
+    let passengersSelect = this.passengerSelected.find(x => x.isSelectedToCheckin == true && !x.checkinStatus);
+    return passengersSelect ? true : false;
+  }
+
   //#endregion Functions internals
 
   //#region Apis
@@ -113,6 +118,8 @@ export class BagSelectionComponent implements OnInit {
   onContinue(){
     if(this.bagsToPay){
       this._router.navigate(['/payment/paymentSelect']);
+    }else if(this.hasPassengerToCheckIn){
+      alert('check')
     }else if(this.hasBagsSelected){
       this._router.navigate(['/review-bags/luggageWeighing']);
     }else if(this.hasBagsCarryon){

@@ -129,6 +129,7 @@ export class ReviewSeatsComponent implements OnInit {
       });
     }
   }
+
   //#endregion Functions internals
 
   //#region Apis
@@ -147,5 +148,9 @@ export class ReviewSeatsComponent implements OnInit {
 
   onReviewCart() {
     this._router.navigate(['/payment/paymentSelect']);
+  }
+
+  onContinue(){
+    this._router.navigate(['/review-bags/bagSelection']);
   }
 }

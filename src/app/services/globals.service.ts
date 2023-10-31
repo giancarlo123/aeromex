@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
-import { BagsWeight } from '@app/enums';
+import { BagsWeight, StatusBag } from '@app/enums';
 import { PnrLookUpMapper } from '@app/mappers';
 import { Segment } from '@app/models/cart/segment.model';
 import { Passenger } from '@app/models/passenger.model';
 import { Reservation } from '@app/models/reservation.model';
-import { LanguagesInt, PNRCollectionInt } from '@interfaces/';
+import { BagPassangerInt, LanguagesInt, PNRCollectionInt } from '@interfaces/';
 import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
@@ -56,6 +56,7 @@ export class GlobalsService {
 
   reservation: Reservation | null = null;
   selectedSegment: Segment | null = null;
+  stackBagsToPay: BagPassangerInt[];
 
   constructor(
     private _traslateService: TranslateService,
@@ -150,12 +151,13 @@ export class GlobalsService {
     return this.passengersTrip;
   }
 
-  setPassengerSelected(passenger: Passenger) {
-    this.passengerSelected = passenger;
-  }
-
-  getPassengerSelected() {
-    return this.passengerSelected
+  getStackBagsToPay(){
+    this.stackBagsToPay = [];
+    this.passengersTrip.map(x=>{
+      this.stackBagsToPay.push(...x.bagStack.filter(y=> y.statusBag == StatusBag.TO_PAY))
+    });
+    console.log('[bagsToPay]',this.stackBagsToPay)
+    return this.stackBagsToPay;
   }
 
   setOverbookingFlow(yesNo) {
