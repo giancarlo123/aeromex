@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { CussService } from '../cuss.service';
-import { deviceIds } from '@cuss/embross-device-manager'
+import { deviceIds,Device } from '@cuss/embross-device-manager'
 import { DeviceInt,DevicePrinterInt } from "@app/interfaces/device.interface";
 import { Subject, Observable } from 'rxjs';
 @Injectable({
@@ -8,7 +8,7 @@ import { Subject, Observable } from 'rxjs';
 })
 
 export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
-  device;
+  device: Device;
   listen$: Subject<any> = new Subject();
   timeout: number = 10000;
   constructor(private cussService: CussService) {
