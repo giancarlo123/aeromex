@@ -172,7 +172,7 @@ export class pocEmbrossComponent implements OnDestroy{
     let template = this.BagtagPrinterPectab;
     //template = JSON.parse(template);
     this.consoleBagtagPrinter.push(JSON.stringify({ key: '[READ_TEXTAREA_BAGTAG_PECTAB]', value: 'true' }));
-    this.bagtagPrinterServ.load([template]);
+    this.bagtagPrinterServ.load(template);
   }
 
   printBagtagPrinterCustom() {
