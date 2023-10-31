@@ -58,7 +58,7 @@ export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
     return this.device.isDeviceOk && this.device.deviceStatus != 305;
   }
   callback(event) {
-    console.log("[event_ticket]: ", event.key);
+    console.log("[ATB_CALLBACK]: ", event);
     switch (event.key) {
         case 'statusIsOK':
             console.log('[statusIsOK]', event);

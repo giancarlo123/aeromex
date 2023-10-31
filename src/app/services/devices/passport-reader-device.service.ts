@@ -67,7 +67,7 @@ export class PassportReaderDeviceService implements DeviceInt{
   }
 
   callback(event) {
-    console.log('Scanner [EVENT_PASSPORT]', event);
+    console.log('[PASSPORT_CALLBACK]', event);
     switch (event.key) {
       case 'statusIsOK':
         /*if (this.cussGlobal.passportIsOK(event) !== undefined) {

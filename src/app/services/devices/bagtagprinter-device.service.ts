@@ -37,7 +37,7 @@ export class BagtagprinterDeviceService implements DeviceInt,DevicePrinterInt{
     return this.listen$.asObservable()
   }
   callback(event: any): void {
-    console.log("[event_bagtag]: ", event.key);
+    console.log("[BAGTAG_CALLBACK]: ", event);
     switch (event.key) {
       case 'statusIsOK':
         console.log('[statusIsOK]', event);
