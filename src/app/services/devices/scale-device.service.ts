@@ -37,6 +37,8 @@ export class ScaleDeviceService implements DeviceInt{
   }
 
   callback(event: any): void {
+    console.log("[SCALE_CALLBACK]", event);
+    
     switch (event.key) {
       case 'statusResponse':
         // console.log(TraceLevels.LOG_EXT_TRACE, 'Event:  statusResponse, value: ' + event.value);
