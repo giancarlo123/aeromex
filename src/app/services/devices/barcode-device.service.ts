@@ -14,8 +14,7 @@ export class BarcodeDeviceService implements DeviceInt{
   device: Device;
   listen$: Subject<any> = new Subject<any>()
   constructor(
-    private cussService: CussService,
-    private cloudServ: CloudsService
+    private cussService: CussService
   ) {
     console.log("[deviceMNG]", cussService.getDeviceManager());
     if (cussService.getDeviceManager()){
@@ -45,7 +44,7 @@ export class BarcodeDeviceService implements DeviceInt{
     console.log("[BARCODE_CALLBACK]: ", event);
     switch (event.key) {
       case 'barcodeInserted':
-        this.cloudServ.showClouds();
+        // this.cloudServ.showClouds();
         break;
       case 'parsedBarcodeData':
         let pnr = null;
@@ -61,7 +60,7 @@ export class BarcodeDeviceService implements DeviceInt{
             }
           }
         }
-        if (isValid) {
+        if (this.listen$ !== undefined) {
           this.listen$.next(pnr);
         }
         else{
@@ -71,7 +70,7 @@ export class BarcodeDeviceService implements DeviceInt{
         break;
       case 'barcodeRemoved':
         this.listen$.complete();
-        this.cloudServ.hideClouds();
+        // this.cloudServ.hideClouds();
         break;
       case 'statusChange':
         if (event.value[0] > 300 && event.value[0] < 310) {

@@ -4,7 +4,7 @@ import { getDataOperation, xml2json } from '@cuss/embross/utils/helper';
 import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '../cuss/embross-device-manager'
 import OosManager from '@cuss/embross/devices/oosManager';
 import { getKeyByValue } from '@cuss/embross/utils/helper';
-import { CloudsService } from './clouds.service'
+// import { CloudsService } from './clouds.service'
 import {BehaviorSubject, Observable, retry, Subject} from "rxjs";
 
 @Injectable({
@@ -23,8 +23,7 @@ export class CussService {
   errorsTypes = ['DECLINED', 'FAILURE', 'CANCEL'];
   statusOnDevices = new DeviceStatus();
   seatMap = null;
-  constructor(
-    private clouds: CloudsService) {
+  constructor() {
   }
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
@@ -94,7 +93,7 @@ export class CussService {
 
   OnConnected() {
     if (this.getDeviceManager()) {
-      this.clouds.showClouds()
+      // this.clouds.showClouds()
       console.log("[CONNECTED_DEVMANG]", this.getDeviceManager());
       console.log('[this]', this);
 
