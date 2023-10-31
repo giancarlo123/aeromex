@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import {DeviceInt} from "@app/interfaces/device.interface";
 import {Observable, Subject} from "rxjs";
 import {CussService} from "@services/cuss.service";
-import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '@cuss/embross-device-manager'
-import {CloudsService} from "@services/clouds.service";
+import { Device, DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '@cuss/embross-device-manager'
+// import {CloudsService} from "@services/clouds.service";
 import { parsePassportInfo } from '@utils/index'
 import {PassportInfoInt} from "@interfaces/*";
 
@@ -11,12 +11,11 @@ import {PassportInfoInt} from "@interfaces/*";
   providedIn: 'root'
 })
 export class PassportReaderDeviceService implements DeviceInt{
-  device;
+  device: Device;
   listen$: Subject<any> = new Subject<any>();
 
   constructor(
-    private cussServ: CussService,
-    private clouds: CloudsService
+    private cussServ: CussService
   ) {
     if (cussServ.getDeviceManager()){
       this.device = cussServ.getDeviceManager().getDevice(deviceIds.PASSPORT_READER);
@@ -91,7 +90,7 @@ export class PassportReaderDeviceService implements DeviceInt{
         /*if (this.cussGlobal.passportInserted() !== undefined) {
           this.cussGlobal.passportInserted();
         }*/
-        this.clouds.showClouds()
+        // this.clouds.showClouds()
         break;
       case 'passportRead':
         /*if (this.cussGlobal.passportRead() !== undefined) {
@@ -123,7 +122,7 @@ export class PassportReaderDeviceService implements DeviceInt{
         /*if (this.cussGlobal.passportRemoved() !== undefined) {
           this.cussGlobal.passportRemoved();
         }*/
-        this.clouds.hideClouds();
+        // this.clouds.hideClouds();
         this.listen$.complete();
         break;
       case 'statusChange':
