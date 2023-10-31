@@ -80,8 +80,8 @@ export class CussService {
   }
   set KioskID(KioskId) {
     console.log("[setID]: ", KioskId )
-    this._KioskID = KioskId;
     this.KioskID$.next(KioskId);
+    this._KioskID = KioskId;
   }
 
   get KioskID () {

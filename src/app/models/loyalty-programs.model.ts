@@ -26,6 +26,19 @@ export class LoyaltyPrograms {
 
     }
 
+  static findByCode(code: string): LoyaltyProgramsModel {
+    if(this.getloyaltyProgram().length === 0){
+      return new LoyaltyProgramsModel();
+    }
+    const found: LoyaltyProgramsModel =  this.getloyaltyProgram().find(
+      (res: LoyaltyProgramsModel) =>  {
+        return res.id === code
+      })!;
+    return found;
+
+
+  }
+
     static setloyaltyProgram(loyaltyProgram: LoyaltyProgramsModel[]) {
         this.loyaltyProgram = loyaltyProgram;
     }

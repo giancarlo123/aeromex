@@ -36,6 +36,16 @@ export class AppComponent implements OnInit, OnDestroy {
       this.loadCountries();
 
     }
+
+    this.cussServ.KioskIdS.subscribe({
+      next: (id )=> {
+        console.log('[id]: ', id)
+        if (id){
+          this.getKioskProfile(id);
+          this.isReady = true;
+
+        }}
+    });
   }
 
   ngOnDestroy(): void {
@@ -52,15 +62,6 @@ export class AppComponent implements OnInit, OnDestroy {
       this.cussServ.connect();
     }
 
-    this.cussServ.KioskIdS.subscribe({
-      next: (id )=> {
-        console.log('[id]: ', id)
-        if (id){
-          this.getKioskProfile(id);
-          this.isReady = true;
-
-        }}
-    });
   }
 
   loadLoyaltyPrograms() {
