@@ -12,7 +12,7 @@ import {CloudsService} from "@services/clouds.service";
 export class BarcodeDeviceService implements DeviceInt{
 
   device: Device;
-  listen$: Subject<any> = new Subject<any>()
+  listen$: Subject<any> = new Subject();
   constructor(
     private cussService: CussService
   ) {
