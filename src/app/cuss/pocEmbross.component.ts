@@ -40,10 +40,13 @@ export class pocEmbrossComponent implements OnDestroy{
     private atbPrinterServ: ATBPrinterDeviceService,
     private bagtagPrinterServ: BagtagprinterDeviceService,
   ) {
+    console.log('Se inica POC emBROSS');
+    
   }
 
   onConnect() {
     if (!this.cuss.isConnect()) {
+      console.log('Se inica POC emBROSS Y EL CONNECT');
       this.cuss.connect();
     }
   }
