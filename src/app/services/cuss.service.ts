@@ -13,7 +13,7 @@ import {BehaviorSubject, Observable, retry, Subject} from "rxjs";
 export class CussService {
   devMgr: DeviceManager;
   transferInfo = null;
-  KioskID$: Subject<any> = new Subject<any>();
+  KioskID$: BehaviorSubject<any> = new BehaviorSubject<any>('ATOMEX');
   _KioskID = null;
   specialCountryCodeMapping = {
     "D": "DE"
@@ -69,25 +69,21 @@ export class CussService {
     if (key == "kioskId") {
       if (value) {
         console.log('***********[kioskId]: ', value, change, "*****************");
-        this.KioskID$.next(value)
         this.KioskID = value;
-
         // this.clouds.hideClouds();
       }
     }
   }
 
-  // get KioskIdS() {
-  //   return this.KioskID$.asObservable();
-  // }
-  // set KioskID(KioskId) {
-  //   console.log("[setID]: ", KioskId )
-  //   this.KioskID$.next(KioskId);
-  //   this._KioskID = KioskId;
-  // }
+  get KioskIdS() {
+    return this.KioskID$.asObservable();
+  }
   set KioskID(KioskId) {
+    console.log("[setID]: ", KioskId )
+    this.KioskID$.next(KioskId);
     this._KioskID = KioskId;
   }
+
   get KioskID () {
     return this._KioskID
   }
@@ -99,6 +95,8 @@ export class CussService {
   OnConnected() {
     if (this.getDeviceManager()) {
       // this.clouds.showClouds()
+
+
       if (this.getDeviceManager().setLogger('appManager', true)) {
         // default log file
         this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'DeviceManager opened');
