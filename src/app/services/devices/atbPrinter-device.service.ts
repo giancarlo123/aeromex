@@ -9,7 +9,7 @@ import { Subject, Observable } from 'rxjs';
 
 export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
   device: Device;
-  listen$: Subject<any> = new Subject();
+  listen$: Subject<any> = new Subject<any>();
   timeout: number = 10000;
   constructor(private cussService: CussService) {
     if (cussService.getDeviceManager()){

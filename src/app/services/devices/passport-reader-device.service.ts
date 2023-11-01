@@ -12,7 +12,7 @@ import {PassportInfoInt} from "@interfaces/*";
 })
 export class PassportReaderDeviceService implements DeviceInt{
   device: Device;
-  listen$: Subject<any> = new Subject();
+  listen$: Subject<any> = new Subject<any>();
 
   constructor(
     private cussServ: CussService
