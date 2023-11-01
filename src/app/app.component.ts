@@ -32,7 +32,8 @@ export class AppComponent implements OnInit, OnDestroy {
     this.loadDestinations();
     this.loadLoyaltyPrograms();
     this.getBagsRules();
-    this.cussServ.connect();
+    // this.cussServ.connect();
+    console.log('constructor');
     if (this.localServ.countries) {
       this.loadCountries();
 
@@ -59,9 +60,11 @@ export class AppComponent implements OnInit, OnDestroy {
       this.getKioskProfile(KioskId);
       this.isReady = true;
     }
-    // else {
-    //   this.cussServ.connect();
-    // }
+    else {
+      console.log('ngOnInit');
+      
+      this.cussServ.connect();
+    }
 
   }
 
