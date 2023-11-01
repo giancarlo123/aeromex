@@ -32,21 +32,21 @@ export class AppComponent implements OnInit, OnDestroy {
     this.loadDestinations();
     this.loadLoyaltyPrograms();
     this.getBagsRules();
-   this.cussServ.connect();
+  //  this.cussServ.connect();
     if (this.localServ.countries) {
       this.loadCountries();
 
     }
 
-    this.cussServ.KioskIdS.subscribe({
-      next: (id )=> {
-        console.log('[id]: ', id)
-        if (id){
-          this.getKioskProfile(id);
-          this.isReady = true;
+    // this.cussServ.KioskIdS.subscribe({
+    //   next: (id )=> {
+    //     console.log('[id]: ', id)
+    //     if (id){
+    //       this.getKioskProfile(id);
+    //       this.isReady = true;
 
-        }}
-    });
+    //     }}
+    // });
   }
 
   ngOnDestroy(): void {
@@ -59,11 +59,10 @@ export class AppComponent implements OnInit, OnDestroy {
       this.getKioskProfile(KioskId);
       this.isReady = true;
     }
-    // else {
-    //   console.log('ngOnInit');
-      
-    //   this.cussServ.connect();
-    // }
+    else {
+      this.cussServ.connect();
+      this.findKioksID();
+    }
 
   }
 
@@ -146,6 +145,20 @@ export class AppComponent implements OnInit, OnDestroy {
       complete: () => {}
     });
   }
+
+  findKioksID() {
+    this.cussServ.getKioskInfo().subscribe({
+      next: (id )=> {
+        console.log('[id]: ', id)
+      if (id){
+        this.getKioskProfile(id);
+        this.isReady = true;
+
+      }}
+    });
+
+  }
+
   getKioskIDByURL(): string {
     const url = window.location.href;
     const params = url.split("?")
