@@ -10,7 +10,7 @@ import { CussService } from '../cuss.service';
 })
 export class ScaleDeviceService implements DeviceInt{
   device: Device;
-  listen$: Subject<number> = new Subject();
+  listen$: Subject<number> = new Subject<number>();
 
   constructor(private cussService: CussService) {
     if (cussService.getDeviceManager()){

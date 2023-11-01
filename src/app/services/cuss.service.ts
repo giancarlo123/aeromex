@@ -13,7 +13,7 @@ import {BehaviorSubject, Observable, retry, Subject} from "rxjs";
 export class CussService {
   devMgr: DeviceManager;
   transferInfo = null;
-  KioskID$: Subject<any> = new Subject();
+  KioskID$: Subject<any> = new Subject<any>();
   _KioskID = null;
   specialCountryCodeMapping = {
     "D": "DE"
@@ -24,6 +24,7 @@ export class CussService {
   statusOnDevices = new DeviceStatus();
   seatMap = null;
   constructor() {
+    this.connect();
   }
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
