@@ -38,16 +38,17 @@ export class AppComponent implements OnInit, OnDestroy {
 
     }
 
-    // this.cussServ.KioskIdS.subscribe({
-    //   next: (id )=> {
-    //     console.log('[id]: ', id)
-    //     if (id){
-    //       this.getKioskProfile(id);
-    //       this.isReady = true;
+    this.cussServ.KioskIdS.subscribe({
+      next: (id )=> {
+        console.log('[id]: ', id)
+        if (id){
+          this.getKioskProfile(id);
+          this.isReady = true;
 
-    //     }}
-    // });
+        }}
+    });
   }
+  
 
   ngOnDestroy(): void {
         throw new Error('Method not implemented.');
@@ -63,7 +64,7 @@ export class AppComponent implements OnInit, OnDestroy {
     }
     else {
       this.cussServ.connect();
-      this.findKioksID();
+      // this.findKioksID();
     }
 
   }
@@ -148,18 +149,18 @@ export class AppComponent implements OnInit, OnDestroy {
     });
   }
 
-  findKioksID() {
-    this.cussServ.getKioskInfo().subscribe({
-      next: (id )=> {
-        console.log('[id]: ', id)
-      if (id){
-        this.getKioskProfile(id);
-        this.isReady = true;
+  // findKioksID() {
+  //   this.cussServ.getKioskInfo().subscribe({
+  //     next: (id )=> {
+  //       console.log('[id]: ', id)
+  //     if (id){
+  //       this.getKioskProfile(id);
+  //       this.isReady = true;
 
-      }}
-    });
+  //     }}
+  //   });
 
-  }
+  // }
 
   getKioskIDByURL(): string {
     const url = window.location.href;
