@@ -219,6 +219,8 @@ export class CussService {
   }
 
   isConnect() {
+    console.log('Se inicia el isconnect en cus service');
+    
     return this.getDeviceManager()?.isConnected();
   }
 
