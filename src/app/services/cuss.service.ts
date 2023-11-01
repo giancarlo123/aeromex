@@ -28,7 +28,7 @@ export class CussService {
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
     // setup application manager
-    this.devMgr.setAppManager(this.appMgrOnChange, this.appMgrOnActive, this.appMgrOnEvent);
+    this.devMgr.setAppManager(this.appMgrOnChange.bind(this), this.appMgrOnActive.bind(this), this.appMgrOnEvent.bind(this));
     // add passport to device manager
 
     this.devMgr.addDevices(deviceIds.PASSPORT_READER, () => {}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
@@ -69,21 +69,25 @@ export class CussService {
     if (key == "kioskId") {
       if (value) {
         console.log('***********[kioskId]: ', value, change, "*****************");
+        this.KioskID$.next(value)
         this.KioskID = value;
+
         // this.clouds.hideClouds();
       }
     }
   }
 
-  get KioskIdS() {
-    return this.KioskID$.asObservable();
-  }
+  // get KioskIdS() {
+  //   return this.KioskID$.asObservable();
+  // }
+  // set KioskID(KioskId) {
+  //   console.log("[setID]: ", KioskId )
+  //   this.KioskID$.next(KioskId);
+  //   this._KioskID = KioskId;
+  // }
   set KioskID(KioskId) {
-    console.log("[setID]: ", KioskId )
-    this.KioskID$.next(KioskId);
     this._KioskID = KioskId;
   }
-
   get KioskID () {
     return this._KioskID
   }
