@@ -28,7 +28,7 @@ export class CussService {
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
     // setup application manager
-    this.devMgr.setAppManager(this.appMgrOnChange.bind(this), this.appMgrOnActive.bind(this), this.appMgrOnEvent.bind(this));
+    this.devMgr.setAppManager(this.appMgrOnChange, this.appMgrOnActive, this.appMgrOnEvent);
     // add passport to device manager
 
     this.devMgr.addDevices(deviceIds.PASSPORT_READER, () => {}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
@@ -95,9 +95,6 @@ export class CussService {
   OnConnected() {
     if (this.getDeviceManager()) {
       // this.clouds.showClouds()
-      console.log("[CONNECTED_DEVMANG]", this.getDeviceManager());
-      console.log('[this]', this);
-
       if (this.getDeviceManager().setLogger('appManager', true)) {
         // default log file
         this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'DeviceManager opened');
