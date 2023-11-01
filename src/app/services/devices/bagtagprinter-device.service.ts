@@ -9,7 +9,7 @@ import { CussService } from '../cuss.service';
 })
 export class BagtagprinterDeviceService implements DeviceInt,DevicePrinterInt{
   device: Device;
-  listen$: Subject<any> = new Subject<any>();
+  listen$: Subject<any> = new Subject();
   timeout = 10000;
 
   constructor(private cussService: CussService) {

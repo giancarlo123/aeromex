@@ -13,7 +13,7 @@ import {BehaviorSubject, Observable, retry, Subject} from "rxjs";
 export class CussService {
   devMgr: DeviceManager;
   transferInfo = null;
-  KioskID$: BehaviorSubject<any> = new BehaviorSubject<any>('ATOMEX');
+  KioskID$: Subject<any> = new Subject();
   _KioskID = null;
   specialCountryCodeMapping = {
     "D": "DE"
