@@ -6,6 +6,7 @@ import OosManager from '@cuss/embross/devices/oosManager';
 import { getKeyByValue } from '@cuss/embross/utils/helper';
 // import { CloudsService } from './clouds.service'
 import {BehaviorSubject, Observable, retry, Subject} from "rxjs";
+import { CloudsService } from './clouds.service';
 
 @Injectable({
   providedIn: 'root'
@@ -23,8 +24,8 @@ export class CussService {
   errorsTypes = ['DECLINED', 'FAILURE', 'CANCEL'];
   statusOnDevices = new DeviceStatus();
   seatMap = null;
-  constructor() {
-    this.connect();
+  constructor(private clouds: CloudsService) {
+
   }
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
@@ -71,7 +72,7 @@ export class CussService {
       if (value) {
         console.log('***********[kioskId]: ', value, change, "*****************");
         this.KioskID = value;
-        // this.clouds.hideClouds();
+        this.clouds.hideClouds();
       }
     }
   }
@@ -95,7 +96,7 @@ export class CussService {
 
   OnConnected() {
     if (this.getDeviceManager()) {
-      // this.clouds.showClouds()
+       this.clouds.showClouds()
 
 
       if (this.getDeviceManager().setLogger('appManager', true)) {
@@ -218,9 +219,7 @@ export class CussService {
     return this.getDeviceManager()?.getVersion();
   }
 
-  isConnect() {
-    console.log('Se inicia el isconnect en cus service');
-    
+  isConnect() {  
     return this.getDeviceManager()?.isConnected();
   }
 
