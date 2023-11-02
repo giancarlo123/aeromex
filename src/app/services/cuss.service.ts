@@ -30,7 +30,7 @@ export class CussService {
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
     // setup application manager
-    this.devMgr.setAppManager(this.appMgrOnChange.bind(this), this.appMgrOnActive.bind(this), this.appMgrOnEvent.bind(this));
+    this.devMgr.setAppManager(this.appMgrOnChange, this.appMgrOnActive, this.appMgrOnEvent);
     // add passport to device manager
 
     this.devMgr.addDevices(deviceIds.PASSPORT_READER, () => {}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
@@ -51,9 +51,9 @@ export class CussService {
     // setup cussAccessibility
     //this.devMgr.addDevices(deviceIds.CUSS_ACCESSIBILITY, accessibilityOnEvent, isDeviceRequired(deviceIds.CUSS_ACCESSIBILITY));
     
-    this.devMgr.onConnected = this.OnConnected.bind(this);
-    this.devMgr.appManager.onSocketOpened = this.OnSocketOpened.bind(this);
-    this.devMgr.appManager.onActive = this.onActive.bind(this);
+    this.devMgr.onConnected = this.OnConnected;
+    this.devMgr.appManager.onSocketOpened = this.OnSocketOpened;
+    this.devMgr.appManager.onActive = this.onActive;
     this.devMgr.setMaxTraceLevel(TraceLevels.LOG_EXT_TRACE); // should be overwritten later by value from ETS config
 
     this.oosMgr = new OosManager(
