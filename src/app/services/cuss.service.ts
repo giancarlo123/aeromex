@@ -24,13 +24,13 @@ export class CussService {
   errorsTypes = ['DECLINED', 'FAILURE', 'CANCEL'];
   statusOnDevices = new DeviceStatus();
   seatMap = null;
-  constructor(private clouds: CloudsService) {
+  constructor() {
 
   }
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
     // setup application manager
-    this.devMgr.setAppManager(this.appMgrOnChange, this.appMgrOnActive, this.appMgrOnEvent);
+    this.devMgr.setAppManager(this.appMgrOnChange.bind(this), this.appMgrOnActive.bind(this), this.appMgrOnEvent.bind(this));
     // add passport to device manager
 
     this.devMgr.addDevices(deviceIds.PASSPORT_READER, () => {}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
@@ -51,9 +51,9 @@ export class CussService {
     // setup cussAccessibility
     //this.devMgr.addDevices(deviceIds.CUSS_ACCESSIBILITY, accessibilityOnEvent, isDeviceRequired(deviceIds.CUSS_ACCESSIBILITY));
     
-    this.devMgr.onConnected = this.OnConnected;
-    this.devMgr.appManager.onSocketOpened = this.OnSocketOpened;
-    this.devMgr.appManager.onActive = this.onActive;
+    this.devMgr.onConnected = this.OnConnected.bind(this);
+    this.devMgr.appManager.onSocketOpened = this.OnSocketOpened.bind(this);
+    this.devMgr.appManager.onActive = this.onActive.bind(this);
     this.devMgr.setMaxTraceLevel(TraceLevels.LOG_EXT_TRACE); // should be overwritten later by value from ETS config
 
     this.oosMgr = new OosManager(
@@ -71,20 +71,19 @@ export class CussService {
     if (key == "kioskId") {
       if (value) {
         console.log('***********[kioskId]: ', value, change, "*****************");
+        this.KioskID$.next(value);
         this.KioskID = value;
-        this.clouds.hideClouds();
+        // this.clouds.hideClouds();
       }
     }
   }
-
-  get KioskIdS() {
-    return this.KioskID$.asObservable();
-  }
   set KioskID(KioskId) {
-    console.log("[setID]: ", KioskId )
-    this.KioskID$.next(KioskId);
+    
     this._KioskID = KioskId;
   }
+
+ 
+
 
   get KioskID () {
     return this._KioskID
@@ -96,7 +95,7 @@ export class CussService {
 
   OnConnected() {
     if (this.getDeviceManager()) {
-       this.clouds.showClouds()
+      //  this.clouds.showClouds()
 
 
       if (this.getDeviceManager().setLogger('appManager', true)) {
