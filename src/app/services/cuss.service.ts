@@ -71,20 +71,20 @@ export class CussService {
     if (key == "kioskId") {
       if (value) {
         console.log('***********[kioskId]: ', value, change, "*****************");
-        this.KioskID$.next(value);
         this.KioskID = value;
         // this.clouds.hideClouds();
       }
     }
   }
+
   set KioskID(KioskId) {
-    
+    console.log("[setID]: ", KioskId )
+    this.KioskID$.next(KioskId);
     this._KioskID = KioskId;
   }
-
- 
-
-
+  get KioskIdS() {
+    return this.KioskID$.asObservable();
+  }
   get KioskID () {
     return this._KioskID
   }
