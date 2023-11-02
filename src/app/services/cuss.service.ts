@@ -119,9 +119,9 @@ export class CussService {
   OnSocketOpened(restarting) {
     if(this.getDeviceManager()) {
       if (restarting) {
-        this.getDeviceManager()?.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened - restarting');
+        this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened - restarting');
       } else {
-        this.getDeviceManager()?.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened');
+        this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened');
       }
     }
   }
@@ -210,16 +210,18 @@ export class CussService {
   }
 
   getAppManager(): AppManager {
-    return this.getDeviceManager()?.getAppManager();
+    return this.getDeviceManager().getAppManager();
   }
 
   /*global VERSION*/
   getVersion() {
-    return this.getDeviceManager()?.getVersion();
+    return this.getDeviceManager().getVersion();
   }
 
   isConnect() {  
-    return this.getDeviceManager()?.isConnected();
+    console.log('holaa isConnect', this.getDeviceManager().isConnected());
+    
+    return this.getDeviceManager().isConnected();
   }
 
   /*global BUILD_DATE*/
