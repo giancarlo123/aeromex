@@ -1,12 +1,10 @@
 import { Injectable } from '@angular/core';
 import {config} from '@cuss/embross/utils/config';
-import { getDataOperation, xml2json } from '@cuss/embross/utils/helper';
+import { getDataOperation, xml2json,getKeyByValue } from '@cuss/embross/utils/helper';
 import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '../cuss/embross-device-manager'
 import OosManager from '@cuss/embross/devices/oosManager';
-import { getKeyByValue } from '@cuss/embross/utils/helper';
-// import { CloudsService } from './clouds.service'
-import {BehaviorSubject, Observable, retry, Subject} from "rxjs";
-import { CloudsService } from './clouds.service';
+import { CloudsService } from './clouds.service'
+import { Observable, Subject } from "rxjs";
 
 @Injectable({
   providedIn: 'root'
@@ -24,8 +22,9 @@ export class CussService {
   errorsTypes = ['DECLINED', 'FAILURE', 'CANCEL'];
   statusOnDevices = new DeviceStatus();
   seatMap = null;
-  constructor() {
-
+//   $parsedbardCode: Subject<any> = new Subject<any>();
+  constructor(
+    private clouds: CloudsService) {
   }
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
@@ -33,7 +32,7 @@ export class CussService {
     this.devMgr.setAppManager(this.appMgrOnChange.bind(this), this.appMgrOnActive.bind(this), this.appMgrOnEvent.bind(this));
     // add passport to device manager
 
-    this.devMgr.addDevices(deviceIds.PASSPORT_READER, () => {}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
+    this.devMgr.addDevices(deviceIds.PASSPORT_READER, () =>{}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
 
     // setup barcodeReader
     this.devMgr.addDevices(deviceIds.BARCODE_READER, () => {}, this.isDeviceRequired(deviceIds.BARCODE_READER));
@@ -47,10 +46,9 @@ export class CussService {
 
     this.devMgr.addDevices(deviceIds.BAGGAGE_SCALE, () => {}, this.isDeviceRequired(deviceIds.BAGGAGE_SCALE));
 
-    // this.devMgr.addDevices(deviceIds.PAYMENT, (event) => console.log, this.isDeviceRequired(deviceIds.PAYMENT));
+    // this.devMgr.addDevices(deviceIds.PAYMENT, () => {}, this.isDeviceRequired(deviceIds.PAYMENT));
     // setup cussAccessibility
     //this.devMgr.addDevices(deviceIds.CUSS_ACCESSIBILITY, accessibilityOnEvent, isDeviceRequired(deviceIds.CUSS_ACCESSIBILITY));
-    
     this.devMgr.onConnected = this.OnConnected.bind(this);
     this.devMgr.appManager.onSocketOpened = this.OnSocketOpened.bind(this);
     this.devMgr.appManager.onActive = this.onActive.bind(this);
@@ -72,19 +70,20 @@ export class CussService {
       if (value) {
         console.log('***********[kioskId]: ', value, change, "*****************");
         this.KioskID = value;
-        // this.clouds.hideClouds();
+        this.clouds.hideClouds();
       }
     }
   }
-
   set KioskID(KioskId) {
     console.log("[setID]: ", KioskId )
     this.KioskID$.next(KioskId);
     this._KioskID = KioskId;
   }
+
   get KioskIdS() {
     return this.KioskID$.asObservable();
   }
+
   get KioskID () {
     return this._KioskID
   }
@@ -95,8 +94,9 @@ export class CussService {
 
   OnConnected() {
     if (this.getDeviceManager()) {
-      //  this.clouds.showClouds()
-
+      this.clouds.showClouds()
+      console.log("[CONNECTED_DEVMANG]", this.getDeviceManager());
+      console.log('[this]', this);
 
       if (this.getDeviceManager().setLogger('appManager', true)) {
         // default log file
@@ -119,9 +119,9 @@ export class CussService {
   OnSocketOpened(restarting) {
     if(this.getDeviceManager()) {
       if (restarting) {
-        this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened - restarting');
+        this.getDeviceManager()?.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened - restarting');
       } else {
-        this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened');
+        this.getDeviceManager()?.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened');
       }
     }
   }
@@ -210,18 +210,16 @@ export class CussService {
   }
 
   getAppManager(): AppManager {
-    return this.getDeviceManager().getAppManager();
+    return this.getDeviceManager()?.getAppManager();
   }
 
   /*global VERSION*/
   getVersion() {
-    return this.getDeviceManager().getVersion();
+    return this.getDeviceManager()?.getVersion();
   }
 
-  isConnect() {  
-    console.log('holaa isConnect', this.getDeviceManager().isConnected());
-    
-    return this.getDeviceManager().isConnected();
+  isConnect() {
+    return this.getDeviceManager()?.isConnected();
   }
 
   /*global BUILD_DATE*/

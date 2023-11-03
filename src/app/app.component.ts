@@ -38,17 +38,17 @@ export class AppComponent implements OnInit, OnDestroy {
 
     }
 
-    // this.cussServ.KioskIdS.subscribe({
+    this.cussServ.KioskIdS.subscribe({
 
       
-    //   next: (id )=> {
-    //     console.log('[id]: ', id)
-    //     if (id){
-    //       this.getKioskProfile(id);
-    //       this.isReady = true;
+      next: (id )=> {
+        console.log('[id]: ', id)
+        if (id){
+          this.getKioskProfile(id);
+          this.isReady = true;
 
-    //     }}
-    // });
+        }}
+    });
   }
   
 
@@ -66,7 +66,7 @@ export class AppComponent implements OnInit, OnDestroy {
     }
     else {
       this.cussServ.connect();
-      this.findKioksID();
+      // this.findKioksID();
     }
 
   }
