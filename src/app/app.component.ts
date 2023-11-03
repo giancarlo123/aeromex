@@ -56,7 +56,6 @@ export class AppComponent implements OnInit, OnDestroy {
         throw new Error('Method not implemented.');
     }
   ngOnInit(): void {
-    console.log('[Se inicio la app]*****');
     
     const KioskId = this.getKioskIDByURL();
     if(KioskId){

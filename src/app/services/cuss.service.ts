@@ -29,7 +29,7 @@ export class CussService {
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
     // setup application manager
-    this.devMgr.setAppManager(this.appMgrOnChange.bind(this), this.appMgrOnActive.bind(this), this.appMgrOnEvent.bind(this));
+    this.devMgr.setAppManager(this.appMgrOnChange, this.appMgrOnActive, this.appMgrOnEvent);
     // add passport to device manager
 
     this.devMgr.addDevices(deviceIds.PASSPORT_READER, () =>{}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
@@ -66,6 +66,7 @@ export class CussService {
   appMgrOnChange(change) {
     const { key, value } = change;
     console.log('[appMgrOnChange]', change);
+    console.log('[value]', value);
     if (key == "kioskId") {
       if (value) {
         console.log('***********[kioskId]: ', value, change, "*****************");
