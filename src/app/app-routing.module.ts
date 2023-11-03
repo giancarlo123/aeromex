@@ -69,7 +69,7 @@ const routes: Routes = [
   },
   {
     path: 'cuss',
-    loadComponent: () => import('./cuss/pocEmbross.component').then(m => m.pocEmbrossComponent)
+    loadComponent: () => import('./cuss/pocEmbross.component').then(m => m.EmbrossComponent)
   },
   {
     path: '**',
