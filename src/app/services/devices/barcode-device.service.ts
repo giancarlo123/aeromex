@@ -17,21 +17,20 @@ export class BarcodeDeviceService implements DeviceInt{
     private cussService: CussService,
     private cloudServ: CloudsService
   ) {
-    console.log("[deviceMNG]", cussService.getDeviceManager());
-    if (cussService.getDeviceManager()){
+    if (cussService.getDeviceManager() !== undefined ){
     this.device = cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER)}
   }
 
   disable(): void {
-    console.log('esta disable el barcode Reader');
-    if (this.device) {
+    if (this.device !== undefined ) {
+      console.log('esta disable el barcode Reader');
       this.device.disable()
       this.device.OnDeviceEvent = null;
     }
   }
   enable(): void {
-    console.log('esta ok el barcode Reader');
-    if (this.device) {
+    if (this.device !== undefined ) {
+      console.log('esta ok el barcode Reader');
       this.device.OnDeviceEvent = this.callback;
       this.device.enable()
     }

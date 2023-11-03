@@ -13,13 +13,13 @@ export class BagtagprinterDeviceService implements DeviceInt,DevicePrinterInt{
   timeout = 10000;
 
   constructor(private cussService: CussService) {
-    if (cussService.getDeviceManager()){
+    if (cussService.getDeviceManager() !== undefined ){
       this.device = cussService.getDeviceManager().getDevice(deviceIds.BAGTAG_PRINTER);
     }
    }
 
   enable(): void {
-    if (this.device) {
+    if (this.device !== undefined ) {
       console.log('esta ok el Bag Tag',this.device);
       this.device.OnDeviceEvent = this.callback;
       this.device.enable();
@@ -27,7 +27,7 @@ export class BagtagprinterDeviceService implements DeviceInt,DevicePrinterInt{
   }
 
   disable(): void {
-    if (this.device) {
+    if (this.device !== undefined ) {
       this.device.OnDeviceEvent = null;
       this.device.disable();
     }
