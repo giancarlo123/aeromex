@@ -3,6 +3,7 @@ import {config} from '@cuss/embross/utils/config';
 import { getDataOperation, xml2json,getKeyByValue } from '@cuss/embross/utils/helper';
 import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '../cuss/embross-device-manager'
 import OosManager from '@cuss/embross/devices/oosManager';
+import { CloudsService } from './clouds.service'
 import { Observable, Subject } from "rxjs";
 
 @Injectable({
@@ -47,9 +48,9 @@ export class CussService {
     // this.devMgr.addDevices(deviceIds.PAYMENT, () => {}, this.isDeviceRequired(deviceIds.PAYMENT));
     // setup cussAccessibility
     //this.devMgr.addDevices(deviceIds.CUSS_ACCESSIBILITY, accessibilityOnEvent, isDeviceRequired(deviceIds.CUSS_ACCESSIBILITY));
-    this.devMgr.onConnected = this.OnConnected;
-    this.devMgr.appManager.onSocketOpened = this.OnSocketOpened;
-    this.devMgr.appManager.onActive = this.onActive;
+    this.devMgr.onConnected = this.OnConnected.bind(this);
+    this.devMgr.appManager.onSocketOpened = this.OnSocketOpened.bind(this);
+    this.devMgr.appManager.onActive = this.onActive.bind(this);
     this.devMgr.setMaxTraceLevel(TraceLevels.LOG_EXT_TRACE); // should be overwritten later by value from ETS config
 
     this.oosMgr = new OosManager(
