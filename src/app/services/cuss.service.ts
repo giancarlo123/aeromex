@@ -48,9 +48,9 @@ export class CussService {
     // this.devMgr.addDevices(deviceIds.PAYMENT, () => {}, this.isDeviceRequired(deviceIds.PAYMENT));
     // setup cussAccessibility
     //this.devMgr.addDevices(deviceIds.CUSS_ACCESSIBILITY, accessibilityOnEvent, isDeviceRequired(deviceIds.CUSS_ACCESSIBILITY));
-    this.devMgr.onConnected = this.OnConnected.bind(this);
-    this.devMgr.appManager.onSocketOpened = this.OnSocketOpened.bind(this);
-    this.devMgr.appManager.onActive = this.onActive.bind(this);
+    this.devMgr.onConnected = this.OnConnected;
+    this.devMgr.appManager.onSocketOpened = this.OnSocketOpened;
+    this.devMgr.appManager.onActive = this.onActive;
     this.devMgr.setMaxTraceLevel(TraceLevels.LOG_EXT_TRACE); // should be overwritten later by value from ETS config
 
     this.oosMgr = new OosManager(
@@ -91,7 +91,7 @@ export class CussService {
     return this.KioskID$.asObservable();
   }
 
-  OnConnected() {
+   OnConnected = () => {
     if (this.getDeviceManager()) {
       console.log("[CONNECTED_DEVMANG]", this.getDeviceManager());
       console.log('[this]', this);
@@ -114,7 +114,7 @@ export class CussService {
     }
   }
 
-  OnSocketOpened(restarting) {
+  OnSocketOpened = (restarting) => {
     if(this.getDeviceManager()) {
       if (restarting) {
         this.getDeviceManager()?.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened - restarting');
