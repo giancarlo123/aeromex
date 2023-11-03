@@ -19,7 +19,7 @@ import {CommonModule, NgClass} from "@angular/common";
     CommonModule
   ]
 })
-export class pocEmbrossComponent implements OnDestroy{
+export class EmbrossComponent implements OnDestroy{
   consoleBarcodeReader = [];
   consolePassportReader = [];
   consoleAtbPrinter = [];
@@ -40,12 +40,10 @@ export class pocEmbrossComponent implements OnDestroy{
     private atbPrinterServ: ATBPrinterDeviceService,
     private bagtagPrinterServ: BagtagprinterDeviceService,
   ) {
-    console.log('Se inica POC emBROSS CMABIO  ***',this.cuss.isConnect());
   }
 
   onConnect() {
     if (!this.cuss.isConnect()) {
-      console.log('Se inica POC emBROSS Y EL CONNECT');
       this.cuss.connect();
     }
   }
