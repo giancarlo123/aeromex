@@ -3,7 +3,6 @@ import {config} from '@cuss/embross/utils/config';
 import { getDataOperation, xml2json,getKeyByValue } from '@cuss/embross/utils/helper';
 import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '../cuss/embross-device-manager'
 import OosManager from '@cuss/embross/devices/oosManager';
-import { CloudsService } from './clouds.service'
 import { Observable, Subject } from "rxjs";
 
 @Injectable({
@@ -23,8 +22,7 @@ export class CussService {
   statusOnDevices = new DeviceStatus();
   seatMap = null;
 //   $parsedbardCode: Subject<any> = new Subject<any>();
-  constructor(
-    private clouds: CloudsService) {
+  constructor() {
   }
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
@@ -49,9 +47,9 @@ export class CussService {
     // this.devMgr.addDevices(deviceIds.PAYMENT, () => {}, this.isDeviceRequired(deviceIds.PAYMENT));
     // setup cussAccessibility
     //this.devMgr.addDevices(deviceIds.CUSS_ACCESSIBILITY, accessibilityOnEvent, isDeviceRequired(deviceIds.CUSS_ACCESSIBILITY));
-    this.devMgr.onConnected = this.OnConnected.bind(this);
-    this.devMgr.appManager.onSocketOpened = this.OnSocketOpened.bind(this);
-    this.devMgr.appManager.onActive = this.onActive.bind(this);
+    this.devMgr.onConnected = this.OnConnected;
+    this.devMgr.appManager.onSocketOpened = this.OnSocketOpened;
+    this.devMgr.appManager.onActive = this.onActive;
     this.devMgr.setMaxTraceLevel(TraceLevels.LOG_EXT_TRACE); // should be overwritten later by value from ETS config
 
     this.oosMgr = new OosManager(
@@ -71,7 +69,6 @@ export class CussService {
       if (value) {
         console.log('***********[kioskId]: ', value, change, "*****************");
         this.KioskID = value;
-        this.clouds.hideClouds();
       }
     }
   }
@@ -95,7 +92,6 @@ export class CussService {
 
   OnConnected() {
     if (this.getDeviceManager()) {
-      this.clouds.showClouds()
       console.log("[CONNECTED_DEVMANG]", this.getDeviceManager());
       console.log('[this]', this);
 
