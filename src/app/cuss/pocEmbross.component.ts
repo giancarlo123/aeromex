@@ -40,20 +40,17 @@ export class EmbrossComponent implements OnDestroy{
     private atbPrinterServ: ATBPrinterDeviceService,
     private bagtagPrinterServ: BagtagprinterDeviceService,
   ) {
+    console.log('se inicia el PocEMbross');
+    
     this.cuss.connect();
   }
 
   onConnect() {
-    
     if (!this.cuss.isConnect()) {
       this.cuss.connect();
     }
   }
-  ngOnChanges() {
-    
-    
-    this.onConnect();
-  }
+
   printConsoleScope(data, console) {
     console.push(data);
   }
