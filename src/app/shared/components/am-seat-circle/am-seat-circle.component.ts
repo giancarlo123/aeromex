@@ -31,15 +31,15 @@ export class AmSeatCircleComponent implements OnInit {
       path: '../../../../assets/images/Vector3.svg'
     },
   ];
-  
+
   constructor() { }
 
   ngOnInit(): void {
+    // console.log('namenamenamename',this.name)
   }
 
   asignateClass() {
     let nameClass = '';
-
     switch(this.classType) {
       case 'PREMIER':
           nameClass = 'bg-class-premier';

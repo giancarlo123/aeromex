@@ -29,6 +29,7 @@ export class SelectSeatComponent implements OnInit {
     /* const cartId = this.global.getPNRLookup()._collection[0].carts._collection[0]._meta.cartId;
     this.setSiteMap(cartId);
     this.passengers = global.getPassengers(); */
+    // this.setSiteMap(cartId);
     this.showDiv = false;
     this.navTab = false;
     this.footerTab = false;
@@ -36,8 +37,8 @@ export class SelectSeatComponent implements OnInit {
 
   ngOnInit(): void {
     console.log(this.passengers);
-
     this.seatsServ.getSeatMap("2568a96d-98c7-433b-aecf-92d1109da20d").subscribe( response => console.log('seatMap -> ', response));
+    this.setAirplane('738')
   }
 
   onExit() {

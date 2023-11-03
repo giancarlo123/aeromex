@@ -19,18 +19,19 @@ export class AmRowSeatComponent implements OnInit {
     this.getSeats();
 
     const { sectionStyle } = this.seatDiv
-
-    Object.entries( sectionStyle).forEach( (entrie) => {
-      const [ key, value] = entrie;
-      if(value !== '') {
-        this.styles+= `${key}: ${value};`
+    console.log('rowsOfBlockrowsOfBlock', this.rowsOfBlock)
+    Object.entries(sectionStyle).forEach((entrie) => {
+      const [key, value] = entrie;
+      if (value !== '') {
+        this.styles += `${key}: ${value};`
       }
     });
   }
 
 
-  getSeats(){
+  getSeats() {
     this.divs = this.seatDiv.seatDivs;
+    // console.log('getSeatsgetSeats')
     const { rowStart, rowEnd } = this.divs[0];
     const seats = [];
     let rs = rowStart
@@ -40,7 +41,7 @@ export class AmRowSeatComponent implements OnInit {
         // let seat = ''
         let sections = []
         for (const col of block.columns) {
-          sections.push( `${ col }${rowStart}`);
+          sections.push(`${col}${rowStart}`);
           rs++;
         }
         row.push(sections);
@@ -48,7 +49,7 @@ export class AmRowSeatComponent implements OnInit {
       seats.push(row)
     }
     // console.log('[seats]', seats);
-
+    console.log(seats, ' dsjhfgjsfhjfd')
     this.rowsOfBlock = seats;
   }
 }
