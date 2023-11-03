@@ -12,7 +12,7 @@ export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
   listen$: Subject<any> = new Subject<any>();
   timeout: number = 10000;
   constructor(private cussService: CussService) {
-    if (cussService.getDeviceManager()){
+    if (cussService.getDeviceManager() !== undefined){
       this.device = cussService.getDeviceManager().getDevice(deviceIds.ATB_PRINTER);
     }
   }
@@ -39,7 +39,7 @@ export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
       }
   }
   disable(): void {
-    if (this.device)
+    if (this.device !== undefined)
       this.device.OnDeviceEvent = null;
       this.device.disable();
   }
@@ -49,7 +49,7 @@ export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
 
   //#region AtbPrinter
   enable(): void {
-    if (this.device)
+    if (this.device !== undefined)
       this.device.OnDeviceEvent = this.callback;
       this.device.enable()
   }

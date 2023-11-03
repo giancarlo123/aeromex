@@ -13,20 +13,20 @@ export class ScaleDeviceService implements DeviceInt{
   listen$: Subject<number> = new Subject<number>();
 
   constructor(private cussService: CussService) {
-    if (cussService.getDeviceManager()){
+    if (cussService.getDeviceManager() !== undefined ){
       this.device = cussService.getDeviceManager().getDevice(deviceIds.BAGGAGE_SCALE);
     }
    }
 
    enable(): void {
-    if (this.device) {
+    if (this.device !== undefined ) {
       this.device.OnDeviceEvent = this.callback;
       this.device.bagtagPrinter.enable();
     }
   }
 
   disable(): void {
-    if (this.device) {
+    if (this.device !== undefined ) {
       this.device.OnDeviceEvent = null;
       this.device.disable();
     }
