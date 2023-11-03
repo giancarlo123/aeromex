@@ -4,7 +4,7 @@ import { CloudsService } from '@services/clouds.service';
 import {ATBPrinterDeviceService, BarcodeDeviceService, PassportReaderDeviceService} from "@services/devices";
 import {SharedModule} from "@shared/shared.module";
 import {BagtagprinterDeviceService} from "@services/devices/bagtagprinter-device.service";
-import {Subscription, map} from "rxjs";
+import {Subscription} from "rxjs";
 import {unsubscribe} from "@app/utils";
 import {CommonModule, NgClass} from "@angular/common";
 
@@ -55,9 +55,7 @@ export class EmbrossComponent implements OnDestroy{
   enableBarcodeReader() {
     this.barcodeSer.enable();
     this.consoleBarcodeReader.push(JSON.stringify({ key: 'enable', value: 'success' }));
-    this.subBarcode = this.barcodeSer.listen()
-    .pipe(map((res:any) => JSON.stringify(res)))
-    .subscribe({
+    this.subBarcode = this.barcodeSer.listen().subscribe({
       next: this.consoleBarcodeReader.push,
       error: this.consoleBarcodeReader.push
     })
@@ -81,9 +79,7 @@ export class EmbrossComponent implements OnDestroy{
     this.passportSer.enable();
     // $rootScope.passportIsOK = passportIsOK;
     this.consolePassportReader.push(JSON.stringify({ key: 'enable', value: 'success' }));
-    this.subPasspor = this.passportSer.listen()
-    .pipe(map((res:any) => JSON.stringify(res)))
-    .subscribe({
+    this.subPasspor = this.passportSer.listen().subscribe({
       next: this.consolePassportReader.push,
       error: this.consolePassportReader.push
     })
@@ -120,9 +116,7 @@ export class EmbrossComponent implements OnDestroy{
   enableAtbPrinter() {
     this.atbPrinterServ.enable();
     this.consoleAtbPrinter.push(JSON.stringify({ key: 'enable', value: 'success' }));
-    this.subATBPrin = this.atbPrinterServ.listen()
-    .pipe(map((res:any) => JSON.stringify(res)))
-    .subscribe({
+    this.subATBPrin = this.atbPrinterServ.listen().subscribe({
       next: this.consoleAtbPrinter.push,
       error: this.consoleAtbPrinter.push
     })
@@ -158,9 +152,7 @@ export class EmbrossComponent implements OnDestroy{
   enableBagtagPrinter() {
     this.bagtagPrinterServ.enable();
     this.consoleBagtagPrinter.push(JSON.stringify({ key: 'enable', value: 'success' }));
-    this.subBagTagP = this.bagtagPrinterServ.listen()
-    .pipe(map((res:any) => JSON.stringify(res)))
-    .subscribe({
+    this.subBagTagP = this.bagtagPrinterServ.listen().subscribe({
       next: this.consoleBagtagPrinter.push,
       error: this.consoleBagtagPrinter.push
     })
@@ -180,7 +172,7 @@ export class EmbrossComponent implements OnDestroy{
     let template = this.BagtagPrinterPectab;
     //template = JSON.parse(template);
     this.consoleBagtagPrinter.push(JSON.stringify({ key: '[READ_TEXTAREA_BAGTAG_PECTAB]', value: 'true' }));
-    this.bagtagPrinterServ.load(template);
+    this.bagtagPrinterServ.load([template]);
   }
 
   printBagtagPrinterCustom() {
