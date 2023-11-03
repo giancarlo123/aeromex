@@ -5,8 +5,11 @@
       <div class="th">
         {{ "bagsSelection.table.headers.passenger" | translate }}
       </div>
-      <div *ngIf="hasRedeeme" class="th">beneficio</div>
-      <div *ngIf="hasBagPayment && hasBags32Kg" class="th">
+      <div *ngIf="hasRedeeme" class="th"></div><!-- beneficio -->
+      <div
+        class="th"
+        *ngIf="isReviewBags"
+      >
         <span>{{ "bagsSelection.table.headers.bagsPayment" | translate }}</span>
       </div>
       <div *ngIf="hasBags32Kg" class="th">
@@ -27,7 +30,7 @@
     <div class="AmBagsTable-body">
       <div *ngFor="let item of passengers" class="tr">
         <div class="td">
-          <am-bags-passenger
+          <am-bags-passenger class="w-100"
             [passenger]="item"
           >
           </am-bags-passenger>
@@ -38,8 +41,15 @@
             (onRedeeme)="onRedeemed($event)"
           ></am-bag-redeemed>
         </div>
-        <div *ngIf="hasBagPayment && hasBags32Kg" class="td">
-          <am-bags-payment></am-bags-payment>
+        <div
+          class="td"
+          *ngIf="isReviewBags"
+        >
+          <am-bags-payment
+            [bags20kg]="item.bagsPrePaid(BagsWeight._20KG)"
+            [bags25kg]="item.bagsPrePaid(BagsWeight._25KG)"
+            [bags32kg]="item.bagsPrePaid(BagsWeight._32KG)"
+          ></am-bags-payment>
         </div>
         <div *ngIf="hasBags32Kg" class="td">
           <am-counter
@@ -56,6 +66,7 @@
             (handleCount)="handleCountBags($event)"
             (minus)="item.onMinusBag($event, BagsWeight._20KG)"
             (plus)="item.onPlus20kg($event)"
+            (onPlusLimit)="handleOpenModal20kg()"
             [count]="item.bags20Kg"
             [enablePlus]="item.availableBagsAdd(BagsWeight._20KG)"
           >
@@ -74,7 +85,7 @@
         <div class="td">
           <am-bag-status
           [currencyCode]= "item.getCurrencyCodeBagsToPay"
-          [statusBag]="item.getStatusBagColumn(isViewPremier)"
+          [statusBag]="getStatusBagColumnPassenger(item)"
           [totalAmount]="item.getTotalAmountBagColumn"
           >
         </am-bag-status>
@@ -93,14 +104,17 @@
         <span>{{ "bagsSelection.table.footer.passenger" | translate }}</span>
       </div>
     </div>
-    <div *ngIf="hasRedeeme" class="tf"></div>
-    <div *ngIf="hasBagPayment && hasBags32Kg" class="tf"></div>
+    <div *ngIf="hasRedeeme" class="tf"></div><!-- beneficio -->
+    <div *ngIf="isReviewBags" class="tf">
+      <am-bags-footer-resume
+        [totalBags]="(this.bags20KGPaid?.length + this.bags25KGPaid?.length + this.bags32KGPaid?.length)"
+      ></am-bags-footer-resume>
+    </div>
     <div *ngIf="hasBags32Kg" class="tf">
       <am-bags-footer-count-bags
         [bagWeight]="BagsWeight._32KG"
         [count]="totalBagsForWeight(BagsWeight._32KG)"
-      >
-      </am-bags-footer-count-bags>
+      ></am-bags-footer-count-bags>
     </div>
     <div *ngIf="hasBags20Kg" class="tf">
       <am-bags-footer-count-bags
@@ -114,12 +128,28 @@
         [count]="totalBagsForWeight(BagsWeight._25KG)"
       ></am-bags-footer-count-bags>
     </div>
-    <div class="tf" [ngSwitch]="statusGlobalBags">
-      <span *ngSwitchCase="StatusBag.NONE"></span>
-      <span *ngSwitchCase="StatusBag.INCLUDE">INCLUDE</span>
-      <span *ngSwitchCase="StatusBag.REDEEMED_APPLIED">REDEEMED_APPLIED</span>
-      <span *ngSwitchCase="StatusBag.PAID">PAID</span>
-      <span *ngSwitchCase="StatusBag.TO_PAY">{{totalAmountBags | currency:'':'symbol':'0.0'}} {{currencyCodeBags}}</span>
+    <div class="tf status-global" [ngSwitch]="statusGlobalBags">
+      <span *ngSwitchCase="StatusBag.NONE">
+        {{'bagsSelection.bag-status.none' | translate}}
+      </span>
+      <span *ngSwitchCase="StatusBag.INCLUDE">
+        {{'bagsSelection.bag-status.include' | translate}}
+      </span>
+      <span class="d-flex gap-1" *ngSwitchCase="StatusBag.PAID">
+        <img src="./assets/images/bags/icon-bag-check.svg" alt="">
+        {{'bagsSelection.bag-status.paid' | translate}}
+      </span>
+      <span *ngSwitchCase="StatusBag.REDEEMED_APPLIED">
+        {{'bagsSelection.bag-status.redeemedAplied' | translate}}
+      </span>
+      <div *ngSwitchCase="StatusBag.TO_PAY">
+        <strong>{{totalAmountBags | currency:'':'symbol':'0.0'}} </strong>
+        <span>{{currencyCodeBags}}</span>
+      </div>
     </div>
+  </div>
+  <div class="mt-2 d-flex gap-2 " *ngIf="hasRedeeme">
+    <img src="./assets/images/bags/icon-bag-gift-success.svg" alt="">
+    <span>{{'bagsSelection.table.footer-extas.redeem' | translate}}</span>
   </div>
 </div>

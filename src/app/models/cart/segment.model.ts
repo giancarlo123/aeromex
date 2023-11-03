@@ -37,35 +37,38 @@ export class Segment {
   boardingTime: string;
   stops: any[];
 
-  constructor(cart: BookedTravelerCollectionInt, segment: SegmentInt) {
-    this.aircraftType = segment.aircraftType;
-    this.arrivalAirport = segment.arrivalAirport;
-    this.arrivalTime = this.getTime(segment.arrivalDateTime);
-    this.checkinStatus = segment.checkinStatus;
-    this.departureAirport = segment.departureAirport;
-    this.departureDateTime = segment.departureDateTime;
-    this.departureTime = this.getTime(segment.departureDateTime);
-    this.fareBasisCode = segment.fareBasisCode;
-    this.fareFamily = segment.fareFamily;
-    this.flightNumber = segment.marketingCarrier + " " + segment.marketingFlightCode;
-    this.flightStatus = segment.flightStatus;
-    this.layoverToNextSegmentsInMinutes = segment.layoverToNextSegmentsInMinutes;
-    this.segmentCode = segment.segmentCode;
-    this.operatingCarrier = segment.operatingCarrier;
-    this.estimatedArrivalTime = segment.estimatedArrivalTime;
-    this.estimatedDepartureTime = segment.estimatedDepartureTime;
-    this.boardingTime = segment.boardingTime;
-    this.stops = segment.stops;
-    if (this.layoverToNextSegmentsInMinutes && this.layoverToNextSegmentsInMinutes > 0) {
-      this.layoverHours = Math.floor(this.layoverToNextSegmentsInHours);
-      this.layoverMinutes = Number(this.layoverToNextSegmentsInMinutes) % 60;
-      this.layoverToNextSegmentsInHours = Number((this.layoverToNextSegmentsInMinutes / 60).toFixed(2));
-    }
+  constructor(data?:{cart: BookedTravelerCollectionInt, segment: SegmentInt}) {
+    if(data){
+      const {cart,segment} = data;
+      this.aircraftType = segment.aircraftType;
+      this.arrivalAirport = segment.arrivalAirport;
+      this.arrivalTime = this.getTime(segment.arrivalDateTime);
+      this.checkinStatus = segment.checkinStatus;
+      this.departureAirport = segment.departureAirport;
+      this.departureDateTime = segment.departureDateTime;
+      this.departureTime = this.getTime(segment.departureDateTime);
+      this.fareBasisCode = segment.fareBasisCode;
+      this.fareFamily = segment.fareFamily;
+      this.flightNumber = segment.marketingCarrier + " " + segment.marketingFlightCode;
+      this.flightStatus = segment.flightStatus;
+      this.layoverToNextSegmentsInMinutes = segment.layoverToNextSegmentsInMinutes;
+      this.segmentCode = segment.segmentCode;
+      this.operatingCarrier = segment.operatingCarrier;
+      this.estimatedArrivalTime = segment.estimatedArrivalTime;
+      this.estimatedDepartureTime = segment.estimatedDepartureTime;
+      this.boardingTime = segment.boardingTime;
+      this.stops = segment.stops;
+      if (this.layoverToNextSegmentsInMinutes && this.layoverToNextSegmentsInMinutes > 0) {
+        this.layoverHours = Math.floor(this.layoverToNextSegmentsInHours);
+        this.layoverMinutes = Number(this.layoverToNextSegmentsInMinutes) % 60;
+        this.layoverToNextSegmentsInHours = Number((this.layoverToNextSegmentsInMinutes / 60).toFixed(2));
+      }
 
-    this.arrivalCityName = ""; //dataStore.getCityName(this.arrivalAirport);
-    this.departureCityName = ""; //dataStore.getCityName(this.departureAirport);
-    this.isPremierAvailable = segment.isPremierAvailable;
-    this.premiereUpgrade = this.buildPremiereUpgrade(cart, this.segmentCode, this.isPremierAvailable);
+      this.arrivalCityName = ""; //dataStore.getCityName(this.arrivalAirport);
+      this.departureCityName = ""; //dataStore.getCityName(this.departureAirport);
+      this.isPremierAvailable = segment.isPremierAvailable;
+      this.premiereUpgrade = this.buildPremiereUpgrade(cart, this.segmentCode, this.isPremierAvailable);
+    }
   }
 
   hasPremiereUpgradeOffer() {

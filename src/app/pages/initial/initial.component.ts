@@ -1,24 +1,32 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {ActivatedRoute, Params, Router} from '@angular/router';
+import {Params, Router} from '@angular/router';
 import {ImagesCmsService} from '@services/images-cms.service';
 import {TranslateService} from "@ngx-translate/core";
 import {environment} from "@env/environment";
 import {ChangeLangService} from "@services/change-lang.service";
 import {Subscription} from "rxjs";
-import {LangCmsService} from "@services/lang-cms.service";
 import { AmKeyboardService } from '@shared/components/am-keyboard/am-keyboard.service';
-import { ErrorInt, KioskProfileInt } from '@interfaces/';
+import {ErrorInt, KioskProfileInt, PassportInfoInt} from '@interfaces/';
 import { KioskProfileModel } from '@models/kiosk-profile.model';
 import { ApiService } from '@services/api.service';
 import { GlobalsService } from '@services/globals.service';
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
-import {ScanpassportModalComponent} from "@modals/scanpassport-modal/scanpassport-modal.component";
-import {SelectModalComponent} from "@modals/select-modal/select-modal.component";
-
+import {SharedModule} from "@shared/shared.module";
+import {CommonModule} from "@angular/common";
+import { unsubscribe } from '@utils/index'
+import {MessagesService} from "@services/messages.service";
+import {PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService} from "@services/devices/";
+import {TypesErrors} from "@enums/errors.enum";
+import { BagtagprinterDeviceService } from '@app/services/devices/bagtagprinter-device.service';
 @Component({
+  standalone: true,
   selector: 'app-initial',
   templateUrl: './initial.component.html',
-  styleUrls: ['./initial.component.scss']
+  styleUrls: ['./initial.component.scss'],
+  imports: [
+    SharedModule,
+    CommonModule
+  ]
 })
 export class InitialComponent implements OnInit, OnDestroy {
   changeLangSub: Subscription;
@@ -35,18 +43,21 @@ export class InitialComponent implements OnInit, OnDestroy {
   languages: Array<string> = environment.languages;
   interval: any;
   cmsSuscribe: Subscription;
-
+  subs: Subscription[] = [];
   constructor(
     private router: Router,
     private imagesServ: ImagesCmsService,
     private translate: TranslateService,
-    private langService: LangCmsService,
     private changeLangServ: ChangeLangService,
     private keyboardServ: AmKeyboardService,
     private apiServ: ApiService,
-    private activeRoute: ActivatedRoute,
     private global: GlobalsService,
-    private modalService: NgbModal
+    private modalService: NgbModal,
+    private messages: MessagesService,
+    private barcodeServ: BarcodeDeviceService,
+    private passportReaderServ: PassportReaderDeviceService,
+    private atbPrinter: ATBPrinterDeviceService,
+    private bagTagPrinter: BagtagprinterDeviceService
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
@@ -54,33 +65,53 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.barcodeServ.enable();
+    this.passportReaderServ.enable();
     this.global.clearAll()
     this.keyboardServ.destroy();
-    this.cmsSuscribe = this.imagesServ.connectCms().subscribe( res => {
-      //bconsole.log('[responseCMS]: ', res);
+    const cmsSuscribe = this.imagesServ.connectCms().subscribe( res => {
       const value = res.upsellmodal[0].upsell;
       this.title = value.title;
       this.subtitle = value.textBenefit3;
       this.subtitle2 = value.textBenefit2;
     });
+    this.subs.push(cmsSuscribe)
 
-    this.changeLangSub = this.changeLangServ.changeLang().subscribe(res=>{
+
+    const changeLangSub = this.changeLangServ.changeLang().subscribe(res=>{
       if ( res ) {
         this.translate.use( res );
       }
+    });
+    this.subs.push(changeLangSub);
+    const barcodeSub = this.barcodeServ.listen().subscribe({
+      next: this.barcodeRead
     })
+    this.subs.push(barcodeSub);
+
+    const passportSub = this.passportReaderServ.listen().subscribe(
+      {
+        next: this.passportReader,
+        error: (err) => {
+          this.messages.errorMessage({title: 'Errror', text: err.toString(), typesError: TypesErrors.PP_SCAN_FAIL})
+        }
+    });
+    this.subs.push(passportSub);
     this. getSomthing();
     // this.getId(params)
 
   }
   onClick(): void{
-    this.router.navigate(['languages']);
+    this.router.navigate(['pnr-lookup'], {
+      queryParamsHandling: "preserve"
+    });
+    this.translate.use('es-MX');
   }
 
   ngOnDestroy() {
     this.translate.use('es-MX');
-    this.changeLangSub.unsubscribe();
-    this.cmsSuscribe.unsubscribe();
+    this.barcodeServ.disable();
+    unsubscribe(this.subs);
   }
 
   getKioskProfile(id: string) {
@@ -108,18 +139,6 @@ export class InitialComponent implements OnInit, OnDestroy {
     }
     this.getKioskProfile(KioskID);
   }
-
-  showModal() {
-
-    const modalRef = this.modalService.open(SelectModalComponent, {
-      size: 'xl',
-      fullscreen: true,
-      centered: true,
-      keyboard: false,
-      backdrop: true,
-    })
-  }
-
   async getSomthing() {
     const choose = "test";
     const response = await  new Promise((resolve, reject) => {
@@ -133,5 +152,18 @@ export class InitialComponent implements OnInit, OnDestroy {
     console.log("[response]", response);
     return response;
   };
+
+  private barcodeRead(pnr) {
+    if (pnr && pnr.length == 6) {
+      console.log(pnr)
+      this.messages.infoMessage('a perror', pnr);
+      // dataStore.setScannedPnr(barcode);
+      // $location.path("/itineraryLookupOptions");
+      //startCheckin();
+    }
+  }
+  private passportReader(data: PassportInfoInt) {
+    this.messages.infoMessage('aperro', data.toString())
+  }
 }
 

@@ -16,11 +16,15 @@ import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE } from '@app/enums';
 import { Segment } from '@app/models/cart/segment.model';
 import { CodesError, TypesErrors } from '@app/enums/errors.enum';
 import { TranslateService } from '@ngx-translate/core';
+import {SharedModule} from "@shared/shared.module";
+import {CommonModule} from "@angular/common";
 
 @Component({
+  standalone: true,
   selector: 'app-code-reservation',
   templateUrl: './code-reservation.component.html',
-  styleUrls: ['./code-reservation.component.scss']
+  styleUrls: ['./code-reservation.component.scss'],
+  imports: [SharedModule, CommonModule]
 })
 export class CodeReservationComponent implements OnInit, OnDestroy {
 

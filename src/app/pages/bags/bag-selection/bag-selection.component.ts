@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { BagsWeight, StatusBag } from '@app/enums';
+import { BagsWeight, FARES_FAMILY, StatusBag } from '@app/enums';
 import { BagAncillarieInt } from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
@@ -22,16 +22,19 @@ export class BagSelectionComponent implements OnInit {
    passengerSelected: Passenger[];
    extraBags: BagAncillarieInt[]=[];
 
+   FARES_FAMILY = FARES_FAMILY;
+   fareFamily:FARES_FAMILY;
    bagsToPay: boolean = false;
    totalAmountBags: number = 0;
    currencyCodeBags: string = 'MXN';
+   loading:boolean = false;
    //#endregion Vars
 
    constructor(
      private _router: Router,
      private _globalService: GlobalsService,
      private _traslateService: TranslateService,
-     private _apiService: ApiService
+     private _apiService: ApiService,
    ) { }
 
    ngOnInit(){
@@ -42,11 +45,15 @@ export class BagSelectionComponent implements OnInit {
 
    initPage() {
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
+    this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
     this.passengerSelected = this._globalService.getPassengers();
     this.language = this._traslateService.currentLang;
     this.getAncillaries();
   }
 
+  getStateGlobal(){
+
+  }
 
   get hasBags20Kg(){
     const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._20KG));
@@ -63,17 +70,31 @@ export class BagSelectionComponent implements OnInit {
     return existsBags ? true: false;
   }
 
+  get hasBagsSelected(){
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.selected));
+    return existsBags ? true: false;
+  }
+
+  get hasBagsCarryon(){
+    const existsBags = this.passengerSelected.find(x=> x.bagStackCarryon.find(bag=> bag.selected));
+    return existsBags ? true: false;
+  }
+
   //#endregion Functions internals
 
   //#region Apis
 
   getAncillaries(){
+    this.loading= true;
     const cartId = this.reservation.apiCart.cartId;
-    this._apiService.getAncillaries(cartId).subscribe((res) => {
-      this.extraBags = res.extraBags;
-      const extraBags20KG = res.extraBags20KG;
-      const extraWeight = res.extraWeight;
-      console.log('ancillaries ', res);
+    this._apiService.getAncillaries(cartId).subscribe({
+      next: (res) => {
+        this.extraBags = res.extraBags;
+        const extraBags20KG = res.extraBags20KG;
+        const extraWeight = res.extraWeight;
+      },
+      complete: ()=>{ this.loading= false;},
+      error: (error)=>{}
     });
   }
   //#endregion Apis
@@ -83,11 +104,20 @@ export class BagSelectionComponent implements OnInit {
     this.totalAmountBags = data?.totalAmountBags || 0;
     this.currencyCodeBags = data?.currencyCodeBags;
     this.bagsToPay = this.totalAmountBags > 0
-
   }
 
   onBack(){
     this._router.navigate(['/menuPassengerSelection']);
+  }
+
+  onContinue(){
+    if(this.bagsToPay){
+      this._router.navigate(['/payment/paymentSelect']);
+    }else if(this.hasBagsSelected){
+      this._router.navigate(['/review-bags/luggageWeighing']);
+    }else if(this.hasBagsCarryon){
+      this._router.navigate(['/review-bags/bagSelectionCarryon']);
+    }
   }
   //#endregion Events
 }

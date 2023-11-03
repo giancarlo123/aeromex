@@ -6,34 +6,37 @@
 <div>
   <div class="container p-4">
     <div class="bag-header mb-3">
-      <span class="fs-52px">
-        Equipaje incluido en tu tarifa de 32 kg
+      <span class="fs-52px" *ngIf="!showBags25Kg">
+        {{ 'bagsSelection.titlePremier' | translate }}
+      </span>
+      <span class="fs-52px" *ngIf="showBags25Kg">
+        {{ 'bagsSelection.addBagsExtra' | translate }}
       </span>
       <div class="d-flex justify-content-between align-items-center my-3">
         <span class="fs-22px">
-          Maletas cuyas dimensiones no rebasen los 55 cm x 40 cm x 25 cm
+          {{ 'bagsSelection.bagMaximumWeight' | translate }}
         </span>
         <button class="bag-btn-policy-baggage">
-          VER POLÍTICA DE EQUIPAJE
+          {{ 'bagsSelection.buttonPolicyBags' | translate }}
         </button>
       </div>
-      <div class="bag-banner" *ngIf="showBannerPremier">
+      <div class="bag-banner" *ngIf="!showBags25Kg">
         <img src="../../../../assets/images/basgIconBannerPremier.svg" alt="" />
-        <span class="fs-22px">
-          Aquí podrás documentar tus <b>2 piezas de equipaje de 32 kg</b> para cada pasajero sin costo. Si lo deseas al continuar podrás añadir más equipaje de 25 kg.
-        </span>
+        <span class="fs-22px" [innerHTML]="'bagsSelection.banner.premier.normal' | translate"></span>
       </div>
     </div>
     <div class="row">
       <div class="col-md-12 mt-4">
         <am-bags-table
-        (updateBags)= "onUpdateBags($event)"
-        [extraBags]= "extraBags"
-        [hasBags25Kg]= "showBags25Kg"
-        [hasBags32Kg]= "!showBags25Kg"
+        (updateBags)="onUpdateBags($event)"
+        [extraBags]="extraBags"
+        [hasBags20Kg]="showBags25Kg && hasBags20Kg"
+        [hasBags25Kg]="showBags25Kg"
+        [hasBags32Kg]="!showBags25Kg"
         [hasRedeeme]="showBags25Kg && hasRedeeme"
         [setViewPremier]="showBags25Kg"
-        [passengers]= "passengerSelected"
+        [passengers]="passengerSelected"
+        [isPremier]="true"
         >
         </am-bags-table>
       </div>
@@ -41,15 +44,15 @@
   </div>
 </div>
 <app-am-footer
-(continue)="onContinue()"
-(back)="onBack()"
-[currencyCode]="currencyCodeBags"
-[showBack]="true"
-[showContinue]="true"
-[showTotal]="bagsToPay"
-textContinue="CONTINUAR"
-[isDisbaleContinue]="countBagsSelected == 0"
-[totalFooter]="totalAmountBags"
-textOnBack= "REGRESAR"
+  (continue)="onContinue()"
+  (back)="onBack()"
+  [currencyCode]="currencyCodeBags"
+  [showBack]="true"
+  [showContinue]="true"
+  [showTotal]="bagsToPay"
+  [textContinue]="(!showBags25Kg && !hasBags25KgPrePaid && !hasBags20Kg) ? 'continueOrAddBags' : (!showBags25Kg && (hasBags25KgPrePaid || hasBags20Kg)) ? 'continueToBagsPrePaid' : 'continue'"
+  [isDisbaleContinue]="countBagsSelected == 0"
+  [totalFooter]="totalAmountBags"
+  textOnBack= "goBack"
 >
 </app-am-footer>

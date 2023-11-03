@@ -34,6 +34,9 @@
   "goBack": "REGRESAR",
   "iAgree": "SÍ, ESTOY DE ACUERDO",
   "privacyPolicy": "Política de privacidad",
+  "continue": "CONTINUAR",
+  "continueOrAddBags": "CONTINUAR O AGREGAR MÁS EQUIPAJE",
+  "continueToBagsPrePaid": "CONTINUAR A MALETAS PREPAGADAS",
 
   "importantInfo": {
     "agree": "Al continuar esta aceptando que leyó y entendió lo arriba mencionado.",
@@ -231,8 +234,10 @@
 
   "bagsSelection": {
     "title": "Revisa tu equipaje documentado",
-    "titlePremier": "Agrega tu equipaje extra",
+    "titlePremier": "Equipaje incluido en tu tarifa de 32 kg",
+    "addBagsExtra": "Agrega tu equipaje extra",
     "subtitle": "Maletas cuyas dimensiones no rebasen los 158 cm lineales ",
+    "buttonPolicyBags": "VER POLÍTICA DE EQUIPAJE",
     "banner": {
       "classic": {
         "normal": "Adquiere aquí tu <b>equipaje de 25 kg</b>. Recuerda que el equipaje de mano no podrá ser documentado.",
@@ -262,6 +267,9 @@
         "bags32Kg": "de 32kg",
         "bagsPayment": "Pagados",
         "price": "Precio"
+      },
+      "footer-extas":{
+        "redeem": "Algunos pasajeros cuentan con una maleta sin costo de 25 kg. Redímelas ahora."
       }
     },
     "bags-payment":{
@@ -272,6 +280,44 @@
     "bag-redeem":{
       "redeem": "Redimir",
       "redeemed": "Redimido"
+    },
+    "bag-status":{
+      "none": "---",
+      "include": "Incluida",
+      "paid": "Pagado",
+      "redeemedAplied": "Remidido"
+    },
+    "bagMaximumWeight": "Maletas cuyas dimensiones no rebasen los 55 cm x 40 cm x 25 cm"
+  },
+  "bagsSelectionCarryon": {
+    "title": "Añade peso a tu equipaje de mano",
+    "subtitle1": "Puedes llevar hasta 1 equipaje de mano por pasajero",
+    "subtitle2": "Peso máximo: 10 kg / 22.05 lb",
+    "table": {
+      "headers": {
+        "passenger": "Pasajero",
+        "detail": "Equipaje de mano",
+        "price": "Precio",
+        "bagsAddExtra": "AÑADE PESO ADICIONAL"
+      },
+      "footer": {
+        "passenger": "Equipaje de mano total",
+        "price": "Precio"
+      },
+      "footer-extas":{
+        "redeem": "Algunos pasajeros cuentan con una maleta sin costo de 25 kg. Redímelas ahora."
+      }
+    },
+    "detail-bags-weight":{
+      "bags10Kg": "maleta de 10kg",
+      "bags15Kg": "maleta de 15kg"
+    },
+    "bag-status":{
+      "none": "---",
+      "include": "Incluida",
+      "document": "Documentada",
+      "paid": "Pagado",
+      "redeemedAplied": "Remidido"
     }
   },
   "modalPremierDisclaimer": {
@@ -296,6 +342,9 @@
     "yes": "SI, COMPRAR MÁS EQUIPAJE",
     "total": "Total de maletas a documentar",
     "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> DE 32KG</span>"
+  },
+  "modal20KgOnlyWeb": {
+    "message": "Equipaje de 20 kg sólo está disponible en el sitio web de Aeroméxico y en la app."
   },
   "scanPassportInfo": {
     "infoPass": "Información de",

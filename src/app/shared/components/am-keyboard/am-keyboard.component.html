@@ -26,7 +26,7 @@
     </div>
     <div class="keyboard-select d-flex flex-column justify-content-center align-items-center w-100" *ngIf="nameList">
         <ul class="am-select">
-            <li *ngFor="let item of keyBoard" (click)="onSelectItem( item )">{{ item.name }}</li>
+            <li *ngFor="let item of optionsList; let i = index" (click)="onSelectItem( item, i )" [ngClass]="{'selected': item.selected}">{{ item.description }}</li>
         </ul>
 
     </div>

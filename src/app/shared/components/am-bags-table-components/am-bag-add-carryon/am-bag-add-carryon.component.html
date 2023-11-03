@@ -1,0 +1,24 @@
+<div class="am-bag-add-content">
+ <div class="am-bag-add" *ngIf="statusBag != StatusBag.PAID">
+    <app-am-check-box [check]="statusBag == StatusBag.TO_PAY ? true: false" (handleCheck)="onHandleCheck($event)"></app-am-check-box>
+    <span>Añadir +5kg </span>
+  </div>
+  <div class="am-bag-paid" *ngIf="statusBag == StatusBag.PAID">
+    <img src="./assets/images/bags/icon-bag-check.svg">
+    <span class="am-bag-paid-status">PAGADO</span>
+  </div>
+</div>
+
+
+<!-- para el review
+<div class="am-bag-add-content">
+  <div class="am-bag-add">
+     <app-am-check-box [check]="false" (handleCheck)="onHandleCheck($event)"></app-am-check-box>
+     <span>Añadir +5kg </span>
+   </div>
+   <div class="am-bag-paid">
+     <img src="./assets/images/bags/icon-bag-check.svg">
+     <span class="am-bag-paid-status">PAGADO</span>
+   </div>
+ </div> -->
+

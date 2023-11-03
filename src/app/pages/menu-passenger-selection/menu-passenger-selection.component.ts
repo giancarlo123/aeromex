@@ -8,11 +8,18 @@ import { ApiService } from '@app/services/api.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { SeatsService } from '@app/services/seats.service';
 import { TranslateService } from '@ngx-translate/core';
+import {SharedModule} from "@shared/shared.module";
+import {CommonModule} from "@angular/common";
 
 @Component({
+  standalone: true,
   selector: 'app-menu-passenger-selection',
   templateUrl: './menu-passenger-selection.component.html',
-  styleUrls: ['./menu-passenger-selection.component.scss']
+  styleUrls: ['./menu-passenger-selection.component.scss'],
+  imports: [
+    SharedModule,
+    CommonModule
+  ]
 })
 export class MenuPassengerSelectionComponent implements OnInit {
 
@@ -44,9 +51,8 @@ export class MenuPassengerSelectionComponent implements OnInit {
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
     this.passengerSelected = this._globalService.getPassengers();
     this.language = this._traslateService.currentLang;
-    console.log('[pnrLookUp]', pnrLookUp)
+    //console.log('[pnrLookUp]', pnrLookUp)
     console.log('[reservation]', this.reservation)
-    console.log('[reservation]', this.reservation.pnr)
     //this.language = this._traslateService.currentLang;
   }
 
@@ -57,7 +63,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
           class: 'BookedTraveler',
         },
         id: x.id,
-        isSelectedToCheckin: false,
+        isSelectedToCheckin: true,
         ancillaries: null,
         segmentChoices: null,
       }

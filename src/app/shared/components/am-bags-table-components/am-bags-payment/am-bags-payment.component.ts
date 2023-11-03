@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { BagPassangerInt } from '@app/interfaces';
 
 @Component({
   selector: 'am-bags-payment',
@@ -7,9 +8,9 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class AmBagsPaymentComponent implements OnInit {
 
-  @Input() countBags20kg:number = 0;
-  @Input() countBags25kg:number = 0;
-  @Input() countBags32kg:number = 0;
+  @Input() bags20kg:BagPassangerInt[] = [];
+  @Input() bags25kg:BagPassangerInt[] = [];
+  @Input() bags32kg:BagPassangerInt[] = [];
 
   listBagsPayments: any[];
 
@@ -22,15 +23,16 @@ export class AmBagsPaymentComponent implements OnInit {
 
   init(){
     this.listBagsPayments = [];
-    if(this.countBags20kg){
-      this.listBagsPayments.push({count: this.countBags20kg, label: 'bagsSelection.bags-payment.bags20Kg'});
+
+    if(this.bags20kg?.length > 0){
+      this.listBagsPayments.push({count: this.bags20kg?.length, label: 'bagsSelection.bags-payment.bags20Kg'});
     }
-    if(this.countBags25kg){
-      this.listBagsPayments.push({count: this.countBags25kg, label: 'bagsSelection.bags-payment.bags25Kg'});
+    if(this.bags25kg?.length > 0){
+      this.listBagsPayments.push({count: this.bags25kg?.length, label: 'bagsSelection.bags-payment.bags25Kg'});
     }
-    if(this.countBags32kg){
-      this.listBagsPayments.push({count: this.countBags32kg, label: 'bagsSelection.bags-payment.bags32Kg'});
+    if(this.bags32kg?.length > 0){
+      this.listBagsPayments.push({count: this.bags32kg?.length, label: 'bagsSelection.bags-payment.bags32Kg'});
     }
-    console.log(this.listBagsPayments)
+    console.log(this.listBagsPayments);
   }
 }
