@@ -18,13 +18,15 @@ export class PassportReaderDeviceService implements DeviceInt{
     private cussServ: CussService,
     private clouds: CloudsService
   ) {
-    if (cussServ.getDeviceManager() !== undefined ){
+    if (cussServ.getDeviceManager()){
       this.device = cussServ.getDeviceManager().getDevice(deviceIds.PASSPORT_READER);
     }
   }
 
   disable(): void {
-    if (this.device !== undefined) {
+    
+    
+    if (this.device) {
       console.log('esta disable el passport Reader');
       this.device.disable()
       this.device.OnDeviceEvent = null;
@@ -32,7 +34,7 @@ export class PassportReaderDeviceService implements DeviceInt{
   }
 
   enable(): void {
-    if (this.device !== undefined) {
+    if (this.device) {
       console.log('esta ok el passport Reader');
       this.device.OnDeviceEvent = this.callback;
       this.device.enable()
