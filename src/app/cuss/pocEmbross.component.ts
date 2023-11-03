@@ -1,4 +1,4 @@
-import {Component, OnDestroy} from '@angular/core';
+import {Component,OnDestroy} from '@angular/core';
 import { CussService } from '@services/cuss.service';
 import { CloudsService } from '@services/clouds.service';
 import {ATBPrinterDeviceService, BarcodeDeviceService, PassportReaderDeviceService} from "@services/devices";
@@ -40,12 +40,19 @@ export class EmbrossComponent implements OnDestroy{
     private atbPrinterServ: ATBPrinterDeviceService,
     private bagtagPrinterServ: BagtagprinterDeviceService,
   ) {
+    this.cuss.connect();
   }
 
   onConnect() {
+    
     if (!this.cuss.isConnect()) {
       this.cuss.connect();
     }
+  }
+  ngOnChanges() {
+    
+    
+    this.onConnect();
   }
   printConsoleScope(data, console) {
     console.push(data);
