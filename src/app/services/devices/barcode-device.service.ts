@@ -5,37 +5,34 @@ import { deviceIds, Device } from '@cuss/embross-device-manager'
 import { validatePNR } from '@utils/index'
 import {Observable, Subject} from "rxjs";
 import {CloudsService} from "@services/clouds.service";
-
+declare var device: Device;
 @Injectable({
   providedIn: 'root'
 })
 export class BarcodeDeviceService implements DeviceInt{
 
-  device: Device;
+ 
   listen$: Subject<any> = new Subject<any>()
   constructor(
     private cussService: CussService,
     private cloudServ: CloudsService
   ) {
-  
+    if (cussService.getDeviceManager()){
+    device = cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER)}
   }
 
   disable(): void {
-    if (this.device) {
+    if (device) {
       console.log('esta disable el barcode Reader');
-      this.device.disable()
-      this.device.OnDeviceEvent = null;
+      device.disable()
+      device.OnDeviceEvent = null;
     }
   }
   enable(): void {
-    if (this.cussService.getDeviceManager()){
-      this.device = this.cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER)}
-      console.log('DEVICE::',this.device);
-      
-    if (this.device) {
+    if (device) {
       console.log('esta ok el barcode Reader');
-      this.device.OnDeviceEvent = this.callback;
-      this.device.enable()
+      device.OnDeviceEvent = this.callback;
+      device.enable()
     }
   }
 
