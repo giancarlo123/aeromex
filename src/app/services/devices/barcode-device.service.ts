@@ -29,14 +29,18 @@ export class BarcodeDeviceService implements DeviceInt{
     }
   }
   enable(): void {
-    if (!this.device){
-      this.device = this.device.getDeviceManager().getDevice(deviceIds.BARCODE_READER)
-    }
-    console.log('[THis device]:',this.device);
-    if (this.device) {
-      console.log('esta ok el barcode Reader');
-      this.device.OnDeviceEvent = this.callback;
-      this.device.enable()
+    try{
+      if (!this.device){
+        this.device = this.device.getDeviceManager().getDevice(deviceIds.BARCODE_READER)
+      }
+      console.log('[THis device]:',this.device);
+      if (this.device) {
+        console.log('esta ok el barcode Reader');
+        this.device.OnDeviceEvent = this.callback;
+        this.device.enable()
+      }
+    }catch(error){
+      console.error('[enable]',error)
     }
   }
 
