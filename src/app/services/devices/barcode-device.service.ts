@@ -64,7 +64,10 @@ export class BarcodeDeviceService implements DeviceInt{
           this.listen$.next(pnr);
         }
         else{
-          this.listen$.error({message: 'error man'});
+          if(this.listen$ !== undefined){
+            this.listen$.error({message: 'error man'});
+          }
+          
         }
 
         break;

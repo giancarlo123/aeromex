@@ -40,7 +40,7 @@ export class EmbrossComponent implements OnDestroy{
     private atbPrinterServ: ATBPrinterDeviceService,
     private bagtagPrinterServ: BagtagprinterDeviceService,
   ) {
-    console.log('se inicia el PocEMbross P');
+    console.log('se inicia el PocEMbross LO');
   }
 
   onConnect() {
