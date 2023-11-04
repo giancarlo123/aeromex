@@ -31,10 +31,11 @@ export class CussService {
     this.devMgr.setAppManager(this.appMgrOnChange, this.appMgrOnActive, this.appMgrOnEvent);
     // add passport to device manager
 
-    this.devMgr.addDevices(deviceIds.PASSPORT_READER, () =>{}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
+    this.devMgr.addDevices(deviceIds.PASSPORT_READER, (event) => {console.log('[event: passportReader]',event);
+    }, this.isDeviceRequired(deviceIds.PASSPORT_READER));
 
     // setup barcodeReader
-    this.devMgr.addDevices(deviceIds.BARCODE_READER, () => {}, this.isDeviceRequired(deviceIds.BARCODE_READER));
+    this.devMgr.addDevices(deviceIds.BARCODE_READER, (event) => {console.log('[event: BarcodReader]',event);} , this.isDeviceRequired(deviceIds.BARCODE_READER));
     // setup ATBPrinter
 
     // this.devMgr.addDevices(deviceIds.ATB_PRINTER, () => {}, this.isDeviceRequired(deviceIds.ATB_PRINTER));
