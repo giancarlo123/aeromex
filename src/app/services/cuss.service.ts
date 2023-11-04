@@ -10,7 +10,7 @@ import { Observable, Subject } from "rxjs";
   providedIn: 'root'
 })
 export class CussService {
-  devMgr: DeviceManager;
+  devMgr = new DeviceManager('127.0.0.1', 8800, false);
   transferInfo = null;
   KioskID$: Subject<any> = new Subject<any>();
   _KioskID = null;
@@ -26,9 +26,9 @@ export class CussService {
   constructor() {
   }
   connect() {
-    this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
+
     // setup application manager
-    this.devMgr.setAppManager(this.appMgrOnChange, this.appMgrOnActive, this.appMgrOnEvent);
+    this.devMgr.setAppManager(this.appMgrOnChange.bind(this), this.appMgrOnActive, this.appMgrOnEvent);
     // add passport to device manager
 
     this.devMgr.addDevices(deviceIds.PASSPORT_READER, (event) => {console.log('[event: passportReader]',event);
