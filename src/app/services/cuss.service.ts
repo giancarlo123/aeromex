@@ -37,13 +37,13 @@ export class CussService {
     this.devMgr.addDevices(deviceIds.BARCODE_READER, () => {}, this.isDeviceRequired(deviceIds.BARCODE_READER));
     // setup ATBPrinter
 
-    this.devMgr.addDevices(deviceIds.ATB_PRINTER, () => {}, this.isDeviceRequired(deviceIds.ATB_PRINTER));
-    // setup BagtagPrinter
+    // this.devMgr.addDevices(deviceIds.ATB_PRINTER, () => {}, this.isDeviceRequired(deviceIds.ATB_PRINTER));
+    // // setup BagtagPrinter
 
 
-    this.devMgr.addDevices(deviceIds.BAGTAG_PRINTER, () => {}, this.isDeviceRequired(deviceIds.BAGTAG_PRINTER));
+    // this.devMgr.addDevices(deviceIds.BAGTAG_PRINTER, () => {}, this.isDeviceRequired(deviceIds.BAGTAG_PRINTER));
 
-    this.devMgr.addDevices(deviceIds.BAGGAGE_SCALE, () => {}, this.isDeviceRequired(deviceIds.BAGGAGE_SCALE));
+    // this.devMgr.addDevices(deviceIds.BAGGAGE_SCALE, () => {}, this.isDeviceRequired(deviceIds.BAGGAGE_SCALE));
 
     // this.devMgr.addDevices(deviceIds.PAYMENT, () => {}, this.isDeviceRequired(deviceIds.PAYMENT));
     // setup cussAccessibility
@@ -67,34 +67,34 @@ export class CussService {
     console.log('[appMgrOnChange]', change);
     console.log('[value]', value);
     if (key == "kioskId") {
-      if (value) {
-        this.KioskID$.next(value)
+      if (value !== undefined) {
+        // this.KioskID$.next(value)
         console.log('***********[kioskId]: ', value, change, "*****************");
         this.KioskID = value;
       }
     }
   }
-  set KioskID(KioskId) {
-    this._KioskID = KioskId;
-  }
-
-  get KioskID () {
-    return this._KioskID
-  }
-
   // set KioskID(KioskId) {
-  //   console.log("[setID]: ", KioskId )
-  //   this.KioskID$.next(KioskId);
   //   this._KioskID = KioskId;
-  // }
-
-  // get KioskIdS() {
-  //   return this.KioskID$.asObservable();
   // }
 
   // get KioskID () {
   //   return this._KioskID
   // }
+
+  set KioskID(KioskId) {
+    console.log("[setID]: ", KioskId )
+    this.KioskID$.next(KioskId);
+    this._KioskID = KioskId;
+  }
+
+  get KioskIdS() {
+    return this.KioskID$.asObservable();
+  }
+
+  get KioskID () {
+    return this._KioskID
+  }
 
   getKioskInfo(): Observable<string> {
     return this.KioskID$.asObservable();

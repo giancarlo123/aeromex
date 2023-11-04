@@ -32,23 +32,23 @@ export class AppComponent implements OnInit, OnDestroy {
     this.loadDestinations();
     this.loadLoyaltyPrograms();
     this.getBagsRules();
-  //  this.cussServ.connect();
+   this.cussServ.connect();
     if (this.localServ.countries) {
       this.loadCountries();
 
     }
 
-    // this.cussServ.KioskIdS.subscribe({
+    this.cussServ.KioskIdS.subscribe({
 
       
-    //   next: (id )=> {
-    //     console.log('[id]: ', id)
-    //     if (id){
-    //       this.getKioskProfile(id);
-    //       this.isReady = true;
+      next: (id )=> {
+        console.log('[id]: ', id)
+        if (id){
+          this.getKioskProfile(id);
+          this.isReady = true;
 
-    //     }}
-    // });
+        }}
+    });
   }
   
 
@@ -63,8 +63,8 @@ export class AppComponent implements OnInit, OnDestroy {
         this.isReady = true;
       }
       else {
-        this.cussServ.connect();
-        this.findKioksID();
+        // this.cussServ.connect();
+        // this.findKioksID();
       }
     }
 
@@ -148,18 +148,18 @@ export class AppComponent implements OnInit, OnDestroy {
     });
   }
 
-  findKioksID() {
-    this.cussServ.getKioskInfo().subscribe({
-      next: (id )=> {
-        console.log('[id]: ', id)
-      if (id){
-        this.getKioskProfile(id);
-        this.isReady = true;
+  // findKioksID() {
+  //   this.cussServ.getKioskInfo().subscribe({
+  //     next: (id )=> {
+  //       console.log('[id]: ', id)
+  //     if (id){
+  //       this.getKioskProfile(id);
+  //       this.isReady = true;
 
-      }}
-    });
+  //     }}
+  //   });
 
-  }
+  // }
 
   getKioskIDByURL(): string {
     const url = window.location.href;
