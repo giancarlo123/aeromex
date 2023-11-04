@@ -5,6 +5,7 @@ import { deviceIds, Device } from '@cuss/embross-device-manager'
 import { validatePNR } from '@utils/index'
 import {Observable, Subject} from "rxjs";
 import {CloudsService} from "@services/clouds.service";
+import {Subscription} from "rxjs";
 
 @Injectable({
   providedIn: 'root'
@@ -13,12 +14,14 @@ export class BarcodeDeviceService implements DeviceInt{
 
   device: Device;
   listen$: Subject<any> = new Subject<any>()
+  sub: Subscription;
+
   constructor(
-    private cussService: CussService,
-    private cloudServ: CloudsService
+    private cussService: CussService
   ) {
     if (cussService.getDeviceManager()){
-    this.device = cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER)}
+      this.device = cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER);
+    }
   }
 
   disable(): void {
@@ -28,8 +31,21 @@ export class BarcodeDeviceService implements DeviceInt{
       this.device.OnDeviceEvent = null;
     }
   }
+
   enable(): void {
-    try{
+    if(!this.sub){
+      this.sub = this.cussService.KioskIdS.subscribe({
+        next: (id )=> {
+        console.log('[id]: ', id)
+        if (id && this.device){
+          this.device.OnDeviceEvent = this.callback;
+          this.device.enable()
+          console.log('esta ok el barcode Reader');
+        }}
+      });
+    }
+    
+    /*try{
       if (!this.device){
         this.device = this.device.getDeviceManager().getDevice(deviceIds.BARCODE_READER)
       }
@@ -41,7 +57,7 @@ export class BarcodeDeviceService implements DeviceInt{
       }
     }catch(error){
       console.error('[enable]',error)
-    }
+    }*/
   }
 
   listen(): Observable<any> {
@@ -52,7 +68,7 @@ export class BarcodeDeviceService implements DeviceInt{
     console.log("[BARCODE_CALLBACK]: ", event);
     switch (event.key) {
       case 'barcodeInserted':
-        this.cloudServ.showClouds();
+        // this.cloudServ.showClouds();
         break;
       case 'parsedBarcodeData':
         let pnr = null;
@@ -81,7 +97,7 @@ export class BarcodeDeviceService implements DeviceInt{
         break;
       case 'barcodeRemoved':
         this.listen$.complete();
-        this.cloudServ.hideClouds();
+        // this.cloudServ.hideClouds();
         break;
       case 'statusChange':
         if (event.value[0] > 300 && event.value[0] < 310) {
