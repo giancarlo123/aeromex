@@ -38,37 +38,35 @@ export class AppComponent implements OnInit, OnDestroy {
 
     }
 
-    this.cussServ.KioskIdS.subscribe({
+    // this.cussServ.KioskIdS.subscribe({
 
       
-      next: (id )=> {
-        console.log('[id]: ', id)
-        if (id){
-          this.getKioskProfile(id);
-          this.isReady = true;
+    //   next: (id )=> {
+    //     console.log('[id]: ', id)
+    //     if (id){
+    //       this.getKioskProfile(id);
+    //       this.isReady = true;
 
-        }}
-    });
+    //     }}
+    // });
   }
   
 
   ngOnDestroy(): void {
         throw new Error('Method not implemented.');
     }
-  ngOnInit(): void {
-    
-    const KioskId = this.getKioskIDByURL();
-    if(KioskId){
-      this.cussServ.KioskID = KioskId;
-      this.getKioskProfile(KioskId);
-      this.isReady = true;
+    ngOnInit(): void {
+      const KioskId = this.getKioskIDByURL();
+      if(KioskId){
+        this.cussServ.KioskID = KioskId;
+        this.getKioskProfile(KioskId);
+        this.isReady = true;
+      }
+      else {
+        this.cussServ.connect();
+        this.findKioksID();
+      }
     }
-    else {
-      this.cussServ.connect();
-      // this.findKioksID();
-    }
-
-  }
 
   loadLoyaltyPrograms() {
     let response: any;

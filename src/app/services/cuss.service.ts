@@ -68,24 +68,33 @@ export class CussService {
     console.log('[value]', value);
     if (key == "kioskId") {
       if (value) {
+        this.KioskID$.next(value)
         console.log('***********[kioskId]: ', value, change, "*****************");
         this.KioskID = value;
       }
     }
   }
   set KioskID(KioskId) {
-    console.log("[setID]: ", KioskId )
-    this.KioskID$.next(KioskId);
     this._KioskID = KioskId;
-  }
-
-  get KioskIdS() {
-    return this.KioskID$.asObservable();
   }
 
   get KioskID () {
     return this._KioskID
   }
+
+  // set KioskID(KioskId) {
+  //   console.log("[setID]: ", KioskId )
+  //   this.KioskID$.next(KioskId);
+  //   this._KioskID = KioskId;
+  // }
+
+  // get KioskIdS() {
+  //   return this.KioskID$.asObservable();
+  // }
+
+  // get KioskID () {
+  //   return this._KioskID
+  // }
 
   getKioskInfo(): Observable<string> {
     return this.KioskID$.asObservable();
