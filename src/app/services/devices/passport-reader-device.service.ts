@@ -11,7 +11,7 @@ import {PassportInfoInt} from "@interfaces/*";
   providedIn: 'root'
 })
 export class PassportReaderDeviceService implements DeviceInt{
-  device;
+  device: Device;
   listen$: Subject<any> = new Subject<any>();
 
   constructor(
