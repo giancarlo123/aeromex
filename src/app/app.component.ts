@@ -38,8 +38,6 @@ export class AppComponent implements OnInit, OnDestroy {
     }
 
     this.cussServ.KioskIdS.subscribe({
-
-      
       next: (id )=> {
         console.log('[id]: ', id)
         if (id){

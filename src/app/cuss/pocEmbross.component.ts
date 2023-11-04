@@ -32,10 +32,11 @@ export class EmbrossComponent implements OnDestroy{
   subPasspor: Subscription;
   subATBPrin: Subscription;
   subBagTagP: Subscription;
+  barcodeSer: BarcodeDeviceService;
   constructor(
     private cuss: CussService,
     private clouds: CloudsService,
-    private barcodeSer: BarcodeDeviceService,
+    // private barcodeSer: BarcodeDeviceService,
     private passportSer: PassportReaderDeviceService,
     private atbPrinterServ: ATBPrinterDeviceService,
     private bagtagPrinterServ: BagtagprinterDeviceService,
@@ -46,6 +47,9 @@ export class EmbrossComponent implements OnDestroy{
   onConnect() {
     if (!this.cuss.isConnect()) {
       this.cuss.connect();
+      setTimeout(()=> {
+        this.barcodeSer = new BarcodeDeviceService(this.cuss);
+      }, 1000)
     }
   }
 
@@ -55,20 +59,22 @@ export class EmbrossComponent implements OnDestroy{
 
   //#region BarcodeReader
   enableBarcodeReader() {
-    this.barcodeSer.enable();
-    this.consoleBarcodeReader.push(JSON.stringify({ key: 'enable', value: 'success' }));
-    this.subBarcode = this.barcodeSer.listen()
-    .pipe(map((res:any) => JSON.stringify(res)))
-    .subscribe({
-      next: this.consoleBarcodeReader.push,
-      error: this.consoleBarcodeReader.push
-    })
+    if(this.barcodeSer)
+      this.barcodeSer.enable();
+      this.consoleBarcodeReader.push(JSON.stringify({ key: 'enable', value: 'success' }));
+      this.subBarcode = this.barcodeSer.listen()
+      .pipe(map((res:any) => JSON.stringify(res)))
+      .subscribe({
+        next: this.consoleBarcodeReader.push,
+        error: this.consoleBarcodeReader.push
+      })
   }
 
   disableBarcodeReader() {
-    this.barcodeSer.disable();
-    this.consoleBarcodeReader.push(JSON.stringify({ key: 'disable', value: 'success' }));
-    this.subBarcode.unsubscribe()
+    if (this.barcodeSer)
+      this.barcodeSer.disable();
+      this.consoleBarcodeReader.push(JSON.stringify({ key: 'disable', value: 'success' }));
+      this.subBarcode.unsubscribe()
   }
 
   readBarcodeReader() {
