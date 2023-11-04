@@ -32,11 +32,11 @@ export class EmbrossComponent implements OnDestroy{
   subPasspor: Subscription;
   subATBPrin: Subscription;
   subBagTagP: Subscription;
-  barcodeSer: BarcodeDeviceService;
+  //barcodeSer: BarcodeDeviceService;
   constructor(
     private cuss: CussService,
     private clouds: CloudsService,
-    // private barcodeSer: BarcodeDeviceService,
+    private barcodeSer: BarcodeDeviceService,
     private passportSer: PassportReaderDeviceService,
     private atbPrinterServ: ATBPrinterDeviceService,
     private bagtagPrinterServ: BagtagprinterDeviceService,
@@ -47,9 +47,9 @@ export class EmbrossComponent implements OnDestroy{
   onConnect() {
     if (!this.cuss.isConnect()) {
       this.cuss.connect();
-      setTimeout(()=> {
+      /*setTimeout(()=> {
         this.barcodeSer = new BarcodeDeviceService(this.cuss);
-      }, 1000)
+      }, 1000)*/
     }
   }
 
