@@ -2,7 +2,7 @@
   "name": "jgomezl/viajamos-solas",
   "description": "kioskos-v2.0",
   "type": "project",
-  "version": "0.4.9O",
+  "version": "0.4.9K",
   "autoload": {
     "psr-4": {
       "Jgomezl\\ViajamosSolas\\": "src/"
