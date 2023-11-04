@@ -32,7 +32,6 @@ export class AppComponent implements OnInit, OnDestroy {
     this.loadDestinations();
     this.loadLoyaltyPrograms();
     this.getBagsRules();
-   this.cussServ.connect();
     if (this.localServ.countries) {
       this.loadCountries();
 
@@ -53,20 +52,21 @@ export class AppComponent implements OnInit, OnDestroy {
   
 
   ngOnDestroy(): void {
-        throw new Error('Method not implemented.');
+      throw new Error('Method not implemented.');
+  }
+  ngOnInit(): void {
+    this.cussServ.connect();
+    const KioskId = this.getKioskIDByURL();
+    if(KioskId){
+      this.cussServ.KioskID = KioskId;
+      this.getKioskProfile(KioskId);
+      this.isReady = true;
     }
-    ngOnInit(): void {
-      const KioskId = this.getKioskIDByURL();
-      if(KioskId){
-        this.cussServ.KioskID = KioskId;
-        this.getKioskProfile(KioskId);
-        this.isReady = true;
-      }
-      else {
-        // this.cussServ.connect();
-        // this.findKioksID();
-      }
+    else {
+      // this.cussServ.connect();
+      // this.findKioksID();
     }
+  }
 
   loadLoyaltyPrograms() {
     let response: any;
