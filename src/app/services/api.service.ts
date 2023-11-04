@@ -179,7 +179,9 @@ export class ApiService {
       .get<AncillariesInt>(`${this.url}/ancillaries`, { params })
       .pipe(
         map((res) => {
-          return AncillariesMapper.getAncillaries(res);
+          const ancillaries =  AncillariesMapper.getAncillaries(res);
+          this._globalService.setAncillaries(ancillaries);
+          return ancillaries;
         })
       );
   }

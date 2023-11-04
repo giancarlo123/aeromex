@@ -66,9 +66,6 @@ export class ContactInformationComponent implements OnInit {
                     legCode: "MEX_AM_0332_2023-08-23",
                     quantity: 2,
                     ancillary: {
-                      _meta: {
-                        class: "Ancillary"
-                      },
                       bookingIndicator: "01",
                       bookingSource: null,
                       commercialName: "1ST BAG UP TO 55LB 25KG",

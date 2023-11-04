@@ -1,0 +1,20 @@
+<app-navbar
+  [showLanguagesButton]="false"
+  [showSkyPriority]="false"
+  [status]="80"
+  [showStartOver]="true"
+  >
+</app-navbar>
+<div class="AMPayment--wrapper">
+  <div class="AMPayment--status">
+    <am-status-payment type="success" title="Transacción aprobada" message="Puedes remover tu tarjeta"></am-status-payment>
+  </div>
+</div>
+<!-- <app-am-footer
+  [showBack]="true"
+  [showContinue]="false"
+  [showTotal]="true"
+  textOnBack="REGRESAR"
+  [totalFooter]="this.cart?.total"
+  [currencyCode]="this.cart?.currencyCode"
+></app-am-footer> -->

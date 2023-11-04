@@ -481,6 +481,7 @@ export class Passenger {
       emdConsummedAtIssuance: '',
       legCode: '',
       quantity: 1,
+      order: extraBags.order,
       used: false,
       groupCode: GROUP_CODE.BAGS,
       selected: true,

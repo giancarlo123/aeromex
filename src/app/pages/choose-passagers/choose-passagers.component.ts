@@ -153,7 +153,6 @@ export class ChoosePassagersComponent implements OnInit {
 
   passengerSelected(id) {
     this.passengers.forEach(element => {
-      debugger
       if (element.id == id) {
         if (element.isEligibleToCheckin == true) {
           element.isEligibleToCheckin = false

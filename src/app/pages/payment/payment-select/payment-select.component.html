@@ -1,9 +1,9 @@
 <app-navbar
-  [showStartOver]="false"
-  [showShortIcon]="true"
   [showLanguagesButton]="false"
   [showSkyPriority]="false"
-  [status]="80">
+  [status]="80"
+  [showStartOver]="true"
+  >
 </app-navbar>
 <div class="AMPaymenSelect_container text-am-white">
   <div class="AMPaymenSelect_options"> <!--Inicia opciones pago -->
@@ -32,9 +32,9 @@
   <div class="AMPaymenSelect_cart bg-blue-cart"> <!--Inicia carrito -->
     <p class="fs-32px">Tu Carrito</p>
     <div class="AMPaymenSelect_items">
-      <div class="AMPaymenSelect_item fs-22px" *ngFor="let item of items">
+      <div class="AMPaymenSelect_item fs-22px" *ngFor="let item of cart?.items">
         <div>{{ item.quantity }} {{ item.type }}</div>
-        <div>{{ item.subtotal }}<span class="fw-ultra-light fs-14px ms-1">{{ currencyCode }}</span></div>
+        <div>{{ item.subtotal | currency }}<span class="fw-ultra-light fs-14px ms-1">{{ item.currencyCode }}</span></div>
       </div>
     </div>
     <div class="AMPaymenSelect_edit">
@@ -45,8 +45,10 @@
   </div>
 </div>
 <app-am-footer
-  [flow]="flowFooter.PAYMENT"
   [showBack]="true"
   [showContinue]="false"
   [showTotal]="true"
+  textOnBack="REGRESAR"
+  [totalFooter]="this.cart?.total"
+  [currencyCode]="this.cart?.currencyCode"
 ></app-am-footer>
