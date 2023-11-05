@@ -3,13 +3,14 @@ import {config} from '@cuss/embross/utils/config';
 import { getDataOperation, xml2json,getKeyByValue } from '@cuss/embross/utils/helper';
 import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '../cuss/embross-device-manager'
 import OosManager from '@cuss/embross/devices/oosManager';
+import { CloudsService } from './clouds.service'
 import { Observable, Subject } from "rxjs";
 
 @Injectable({
   providedIn: 'root'
 })
 export class CussService {
-  devMgr: DeviceManager;
+  devMgr = new DeviceManager('127.0.0.1', 8800, false);
   transferInfo = null;
   KioskID$: Subject<any> = new Subject<any>();
   _KioskID = null;
@@ -25,24 +26,25 @@ export class CussService {
   constructor() {
   }
   connect() {
-    this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
+
     // setup application manager
-    this.devMgr.setAppManager(this.appMgrOnChange, this.appMgrOnActive, this.appMgrOnEvent);
+    this.devMgr.setAppManager(this.appMgrOnChange.bind(this), this.appMgrOnActive, this.appMgrOnEvent);
     // add passport to device manager
 
-    this.devMgr.addDevices(deviceIds.PASSPORT_READER, () =>{}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
+    this.devMgr.addDevices(deviceIds.PASSPORT_READER, (event) => {console.log('[event: passportReader]',event);
+    }, this.isDeviceRequired(deviceIds.PASSPORT_READER));
 
     // setup barcodeReader
-    this.devMgr.addDevices(deviceIds.BARCODE_READER, () => {}, this.isDeviceRequired(deviceIds.BARCODE_READER));
+    this.devMgr.addDevices(deviceIds.BARCODE_READER, (event) => {console.log('[event: BarcodReader]',event);} , this.isDeviceRequired(deviceIds.BARCODE_READER));
     // setup ATBPrinter
 
-    this.devMgr.addDevices(deviceIds.ATB_PRINTER, () => {}, this.isDeviceRequired(deviceIds.ATB_PRINTER));
-    // setup BagtagPrinter
+    // this.devMgr.addDevices(deviceIds.ATB_PRINTER, () => {}, this.isDeviceRequired(deviceIds.ATB_PRINTER));
+    // // setup BagtagPrinter
 
 
-    this.devMgr.addDevices(deviceIds.BAGTAG_PRINTER, () => {}, this.isDeviceRequired(deviceIds.BAGTAG_PRINTER));
+    // this.devMgr.addDevices(deviceIds.BAGTAG_PRINTER, () => {}, this.isDeviceRequired(deviceIds.BAGTAG_PRINTER));
 
-    this.devMgr.addDevices(deviceIds.BAGGAGE_SCALE, () => {}, this.isDeviceRequired(deviceIds.BAGGAGE_SCALE));
+    // this.devMgr.addDevices(deviceIds.BAGGAGE_SCALE, () => {}, this.isDeviceRequired(deviceIds.BAGGAGE_SCALE));
 
     // this.devMgr.addDevices(deviceIds.PAYMENT, () => {}, this.isDeviceRequired(deviceIds.PAYMENT));
     // setup cussAccessibility
@@ -66,12 +68,21 @@ export class CussService {
     console.log('[appMgrOnChange]', change);
     console.log('[value]', value);
     if (key == "kioskId") {
-      if (value) {
+      if (value !== undefined) {
+        // this.KioskID$.next(value)
         console.log('***********[kioskId]: ', value, change, "*****************");
         this.KioskID = value;
       }
     }
   }
+  // set KioskID(KioskId) {
+  //   this._KioskID = KioskId;
+  // }
+
+  // get KioskID () {
+  //   return this._KioskID
+  // }
+
   set KioskID(KioskId) {
     console.log("[setID]: ", KioskId )
     this.KioskID$.next(KioskId);
@@ -90,7 +101,7 @@ export class CussService {
     return this.KioskID$.asObservable();
   }
 
-  OnConnected() {
+   OnConnected = () => {
     if (this.getDeviceManager()) {
       console.log("[CONNECTED_DEVMANG]", this.getDeviceManager());
       console.log('[this]', this);
@@ -113,7 +124,7 @@ export class CussService {
     }
   }
 
-  OnSocketOpened(restarting) {
+  OnSocketOpened = (restarting) => {
     if(this.getDeviceManager()) {
       if (restarting) {
         this.getDeviceManager()?.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened - restarting');
