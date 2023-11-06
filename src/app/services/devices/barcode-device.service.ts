@@ -33,6 +33,8 @@ export class BarcodeDeviceService implements DeviceInt{
   }
 
   enable(): void {
+    console.log('this device', this.device);
+    
     if(!this.sub){
       this.sub = this.cussService.KioskIdS.subscribe({
         next: (id )=> {
