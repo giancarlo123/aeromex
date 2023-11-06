@@ -53,7 +53,7 @@ export class AppComponent implements OnInit, OnDestroy {
       throw new Error('Method not implemented.');
   }
   ngOnInit(): void {
-    this.cussServ.connect();
+    // this.cussServ.connect();
     const KioskId = this.getKioskIDByURL();
     if(KioskId){
       this.cussServ.KioskID = KioskId;
