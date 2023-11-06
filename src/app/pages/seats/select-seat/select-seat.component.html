@@ -71,9 +71,9 @@
       <!-- <app-am-seat-circle classType="EXIT"></app-am-seat-circle>
       <app-am-seat-circle name="A2" classType="PREMIER"></app-am-seat-circle>
       <app-am-seat-circle name="A3" classType="PLUS"></app-am-seat-circle> -->
-      <!-- <div *ngIf="seatMap" class="text-am-dark-gray fs-18px am-name-airplane">
-        {{ seatMap.name }} -->
-      <!-- </div> -->
+       <div *ngIf="seatMap" class="text-am-dark-gray fs-18px am-name-airplane">
+        {{ seatMap.name }}
+      </div>
 
       <app-booking-class-boxes [id]="'premier'" [amClass]="'premier'">
 
@@ -129,8 +129,8 @@
           </tr>
         </thead>
         <tbody class="am-table-body am-scroll">
-          <tr class="am-table-row">
-            <td class="am-table-column fs-18px"><span>{{passengers[1].displayName}}</span></td>
+          <tr class="am-table-row" *ngFor="let passanger of passengers">
+            <td class="am-table-column fs-18px"><span>{{passanger.displayName}}</span></td>
             <td class="am-table-column fs-18px opacity-50">5F Window</td>
             <td class="am-table-column fs-18px opacity-50">AM Plus</td>
             <td class="am-table-column fs-18px opacity-50">
@@ -143,7 +143,7 @@
             </td>
 
           </tr>
-          <tr class="am-table-row">
+          <!-- <tr class="am-table-row">
             <td class="am-table-column fs-18px"><span>MARJORIE SIMPSON</span></td>
             <td class="am-table-column fs-18px opacity-50">14F Window</td>
             <td class="am-table-column fs-18px opacity-50">Preferred</td>
@@ -162,7 +162,7 @@
             <td class="am-table-column fs-18px opacity-50" colspan="2">14F Window</td>
 
 
-          </tr>
+          </tr> -->
         </tbody>
       </table>
 

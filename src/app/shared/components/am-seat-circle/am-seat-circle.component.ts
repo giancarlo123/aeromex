@@ -47,7 +47,7 @@ export class AmSeatCircleComponent implements OnInit {
 
   ngOnInit(): void {
     // console.log(this.index )
-    console.log(this.seatMap[0].seatMap[this.name])
+    console.log(this.passengers)
     if (this.seatMap[0].seatMap[this.name] && this.seatMap[0].seatMap[this.name].choice.currency && this.seatMap[0].seatMap[this.name].choice.currency.base) {
       this.cost = this.seatMap[0].seatMap[this.name].choice.currency.base
     } else {
