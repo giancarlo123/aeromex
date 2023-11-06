@@ -11,6 +11,7 @@ export class AmRowSeatComponent implements OnInit {
   divs: SeatDivsInt[] = [];
   styles = '';
   rowsOfBlock: Array<any> = [];
+  @Input() index
   constructor() {
   }
 
@@ -19,7 +20,6 @@ export class AmRowSeatComponent implements OnInit {
     this.getSeats();
 
     const { sectionStyle } = this.seatDiv
-    console.log('rowsOfBlockrowsOfBlock', this.rowsOfBlock)
     Object.entries(sectionStyle).forEach((entrie) => {
       const [key, value] = entrie;
       if (value !== '') {

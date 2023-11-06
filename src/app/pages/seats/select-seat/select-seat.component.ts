@@ -39,6 +39,7 @@ export class SelectSeatComponent implements OnInit {
   }
 
   ngOnInit(): void {
+
     // this.seatsServ.getSeatMap("2568a96d-98c7-433b-aecf-92d1109da20d").subscribe( response => console.log('seatMap -> ', response));
     // this.setAirplane('738')
   }
