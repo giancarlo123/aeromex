@@ -35,21 +35,22 @@ export class AmRowSeatComponent implements OnInit {
     const { rowStart, rowEnd } = this.divs[0];
     const seats = [];
     let rs = rowStart
-    for (let index = 0; index < rowEnd; index++) {
+    for (let index = rowStart; index <= rowEnd; index++) {
       let row = [];
       for (const block of this.divs) {
+
         // let seat = ''
         let sections = []
         for (const col of block.columns) {
-          sections.push(`${col}${rowStart}`);
-          rs++;
+          sections.push(`${rs}${col}`);
         }
         row.push(sections);
       }
+      rs++;
       seats.push(row)
     }
     // console.log('[seats]', seats);
-    console.log(seats, ' dsjhfgjsfhjfd')
+
     this.rowsOfBlock = seats;
   }
 }

@@ -5,6 +5,7 @@ import { GlobalsService } from '@services/globals.service';
 import { MessagesService } from '@services/messages.service';
 import { SeatsService } from '@services/seats.service';
 import { BookedTravelerInt } from '@interfaces/*';
+import { Passenger } from '@app/models/passenger.model';
 
 @Component({
   selector: 'app-select-seat',
@@ -12,33 +13,34 @@ import { BookedTravelerInt } from '@interfaces/*';
   styleUrls: ['./select-seat.component.scss']
 })
 export class SelectSeatComponent implements OnInit {
-  passengers: Array<BookedTravelerInt> = [];
+  // passengers: Array<BookedTravelerInt> = [];
   airplaneMap: null | SeatmapCollectionInt = null;
   seatMap: null | SeatAirplanes;
   mapDiv: null | HTMLElement;
   showDiv: boolean;
   navTab: boolean;
   footerTab: boolean;
-
+  passengers: Array<Passenger> = [];
   constructor(
     private router: Router,
     private seatsServ: SeatsService,
     private global: GlobalsService,
     private messages: MessagesService,
   ) {
-    /* const cartId = this.global.getPNRLookup()._collection[0].carts._collection[0]._meta.cartId;
-    this.setSiteMap(cartId);
-    this.passengers = global.getPassengers(); */
+     const cartId = this.global.getPNRLookup()[0].flightSummary.cartId;    this.setSiteMap(cartId);
+    this.passengers = global.getPassengers();
+   /* this.passengers = global.getPassengers(); */
     // this.setSiteMap(cartId);
+    // console.log('this.global.getPNRLookup()',this.global.getPNRLookup())
     this.showDiv = false;
     this.navTab = false;
     this.footerTab = false;
+    this.setSiteMap(cartId);
   }
 
   ngOnInit(): void {
-    console.log(this.passengers);
-    this.seatsServ.getSeatMap("2568a96d-98c7-433b-aecf-92d1109da20d").subscribe( response => console.log('seatMap -> ', response));
-    this.setAirplane('738')
+    // this.seatsServ.getSeatMap("2568a96d-98c7-433b-aecf-92d1109da20d").subscribe( response => console.log('seatMap -> ', response));
+    // this.setAirplane('738')
   }
 
   onExit() {
@@ -51,11 +53,10 @@ export class SelectSeatComponent implements OnInit {
       (rest) => { resp = rest},
       (error: ErrorInt) => this.messages.errorMessage({title:`Code: ${error.error.code}`,text:error.error.msg}),
       () => {
-        console.log('resp ', resp);
-
-        /* let airplane = resp._collection[0].segment.aircraftType;
-        this.airplaneMap = resp;
-        this.setAirplane(airplane); */
+        this.global.setSeatMap(resp);
+        let airplane = resp[0].segment.aircraftType;
+        airplane = this.airplaneMap = this.seatsServ.aircraftTypeMap(airplane)
+        this.setAirplane(airplane);
         // ._collection[0].segment.aircraftType
       }
     );

@@ -1,15 +1,61 @@
 @import 'variables';
 
-.am-seat {
+.am-seat-premier {
   align-items: center;
   background: #fff;
   border: 1px solid purple;
   border-radius: 50%;
   display: flex;
   justify-content: center;
-  height: 30px;
-  width: 30px;
+  height: 41px;
+  width: 41px;
 }
+
+.am-seat-plus {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #007dc3;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  height: 41px;
+  width: 41px;
+}
+
+.am-seat-preferent {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #48a83e;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  height: 41px;
+  width: 41px;
+}
+
+.am-seat-clasicc {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #0b2343;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  height: 41px;
+  width: 41px;
+}
+
+
+button:focus:not(:focus-visible) {
+  align-items: center;
+  background: red;
+  border: 1px solid #0b2343;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  height: 41px;
+  width: 41px;
+}
+
 
 ::ng-deep .bg-class-premier {
   background: $purple;
@@ -37,6 +83,14 @@
 
 ::ng-deep .bg-class-exit {
   background: $teal;
+
+  .popover-arrow::after, ::before {
+    border-bottom-color: $teal !important;
+  }
+}
+
+::ng-deep .bg-class-classic {
+  background: #0b2343;
 
   .popover-arrow::after, ::before {
     border-bottom-color: $teal !important;

@@ -1,5 +1,6 @@
 import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
-
+import { GlobalsService } from '@services/globals.service';
+import { SeatMapsInt } from '@interfaces/*';
 @Component({
   selector: 'app-am-seat-circle',
   templateUrl: './am-seat-circle.component.html',
@@ -8,7 +9,10 @@ import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 export class AmSeatCircleComponent implements OnInit {
   @Input() name = 'A1';
   @Input() classType = 'PREMIER';
-
+  seatMap: any
+  class = 0
+  type = ''
+  cost = 0
   @ViewChild('popover-body', { static: true, read: ElementRef }) popover: ElementRef<HTMLElement>;
 
   benefits = [
@@ -32,29 +36,41 @@ export class AmSeatCircleComponent implements OnInit {
     },
   ];
 
-  constructor() { }
+  constructor(private global: GlobalsService,) {
+    this.seatMap = this.global.getSeatMap();
+  }
 
   ngOnInit(): void {
-    // console.log('namenamenamename',this.name)
+    console.log(' this.seatMap*************** ', this.seatMap[0].seatMap[this.name])
+    if (this.seatMap[0].seatMap[this.name] && this.seatMap[0].seatMap[this.name].choice.currency && this.seatMap[0].seatMap[this.name].choice.currency.base) {
+      this.cost = this.seatMap[0].seatMap[this.name].choice.currency.base
+    } else {
+      this.cost = 0
+    }
   }
 
   asignateClass() {
     let nameClass = '';
-    switch(this.classType) {
-      case 'PREMIER':
-          nameClass = 'bg-class-premier';
+    switch (this.seatMap[0].seatMap[this.name].section) {
+      case 1:
+        nameClass = 'bg-class-premier';
+        this.class = 1
         break;
-      case 'PLUS':
-          nameClass = 'bg-class-plus';
+      case 2:
+        nameClass = 'bg-class-plus';
+        this.class = 2
         break;
-      case 'PREF':
-          nameClass = 'bg-class-pref';
+      case 3:
+        nameClass = 'bg-class-pref';
+        this.class = 3
         break;
-      case 'EXIT':
-          nameClass = 'bg-class-exit';
+      case 5:
+        nameClass = 'bg-class-exit';
+        this.class = 5
         break;
-      default:
-          nameClass = 'bg-class-classic';
+      case 4:
+        nameClass = 'bg-class-classic';
+        this.class = 4
     }
 
     return nameClass;
