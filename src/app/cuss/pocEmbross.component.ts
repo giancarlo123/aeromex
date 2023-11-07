@@ -41,16 +41,17 @@ export class EmbrossComponent implements OnDestroy{
     private atbPrinterServ: ATBPrinterDeviceService,
     private bagtagPrinterServ: BagtagprinterDeviceService,
   ) {
+    this.cuss.connect();
     console.log('se inicia el PocEMbross 06');
   }
 
   onConnect() {
-    // if (!this.cuss.isConnect()) {
-    //   this.cuss.connect();
-    //   /*setTimeout(()=> {
-    //     this.barcodeSer = new BarcodeDeviceService(this.cuss);
-    //   }, 1000)*/
-    // }
+    if (!this.cuss.isConnect()) {
+      this.cuss.connect();
+      /*setTimeout(()=> {
+        this.barcodeSer = new BarcodeDeviceService(this.cuss);
+      }, 1000)*/
+    }
   }
 
   printConsoleScope(data, console) {
