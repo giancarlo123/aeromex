@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import {config} from '@cuss/embross/utils/config';
-import { getDataOperation, xml2json,getKeyByValue } from '@cuss/embross/utils/helper';
+import { getDataOperation, xml2json } from '@cuss/embross/utils/helper';
 import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '../cuss/embross-device-manager'
 import OosManager from '@cuss/embross/devices/oosManager';
+import { getKeyByValue } from '@cuss/embross/utils/helper';
 import { CloudsService } from './clouds.service'
 import { Observable, Subject } from "rxjs";
 
@@ -10,9 +11,9 @@ import { Observable, Subject } from "rxjs";
   providedIn: 'root'
 })
 export class CussService {
-  devMgr = new DeviceManager('127.0.0.1', 8800, false);
+  devMgr: DeviceManager;
   transferInfo = null;
-  KioskID$: Subject<any> = new Subject<any>();
+  KioskID$ = new Subject<any>();
   _KioskID = null;
   specialCountryCodeMapping = {
     "D": "DE"
@@ -23,19 +24,20 @@ export class CussService {
   statusOnDevices = new DeviceStatus();
   seatMap = null;
 //   $parsedbardCode: Subject<any> = new Subject<any>();
-  constructor() {
+  constructor(
+    private clouds: CloudsService) {
+      this.connect();
   }
   connect() {
-console.log('devMgr',this.devMgr);
-
+    this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
     // setup application manager
     this.devMgr.setAppManager(this.appMgrOnChange.bind(this), this.appMgrOnActive, this.appMgrOnEvent);
     // add passport to device manager
 
-    this.devMgr.addDevices(deviceIds.PASSPORT_READER, () => {}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
+    this.devMgr.addDevices(deviceIds.PASSPORT_READER, () =>{}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
 
     // setup barcodeReader
-    this.devMgr.addDevices(deviceIds.BARCODE_READER, () => {} , this.isDeviceRequired(deviceIds.BARCODE_READER));
+    this.devMgr.addDevices(deviceIds.BARCODE_READER, () => {}, this.isDeviceRequired(deviceIds.BARCODE_READER));
     // setup ATBPrinter
 
     this.devMgr.addDevices(deviceIds.ATB_PRINTER, () => {}, this.isDeviceRequired(deviceIds.ATB_PRINTER));
@@ -44,7 +46,7 @@ console.log('devMgr',this.devMgr);
 
     this.devMgr.addDevices(deviceIds.BAGTAG_PRINTER, () => {}, this.isDeviceRequired(deviceIds.BAGTAG_PRINTER));
 
-    // this.devMgr.addDevices(deviceIds.BAGGAGE_SCALE, () => {}, this.isDeviceRequired(deviceIds.BAGGAGE_SCALE));
+    this.devMgr.addDevices(deviceIds.BAGGAGE_SCALE, () => {}, this.isDeviceRequired(deviceIds.BAGGAGE_SCALE));
 
     // this.devMgr.addDevices(deviceIds.PAYMENT, () => {}, this.isDeviceRequired(deviceIds.PAYMENT));
     // setup cussAccessibility
@@ -66,31 +68,17 @@ console.log('devMgr',this.devMgr);
   appMgrOnChange(change) {
     const { key, value } = change;
     console.log('[appMgrOnChange]', change);
-    console.log('[value]', value);
     if (key == "kioskId") {
       if (value) {
-        // this.KioskID$.next(value)
-        console.log('***********[kioskId]: ', value, "*****************");
+        console.log('***********[kioskId]: ', value, change, "*****************");
+        this.KioskID$.next(value)
         this.KioskID = value;
+        this.clouds.hideClouds()
       }
     }
   }
-  // set KioskID(KioskId) {
-  //   this._KioskID = KioskId;
-  // }
-
-  // get KioskID () {
-  //   return this._KioskID
-  // }
-
   set KioskID(KioskId) {
-    console.log("[setID]: ", KioskId )
-    this.KioskID$.next(KioskId);
     this._KioskID = KioskId;
-  }
-
-  get KioskIdS() {
-    return this.KioskID$.asObservable();
   }
 
   get KioskID () {
@@ -101,13 +89,13 @@ console.log('devMgr',this.devMgr);
     return this.KioskID$.asObservable();
   }
 
-   OnConnected = () => {
-    console.log('[getDeviceManager]',this.getDeviceManager());
-    
+  OnConnected = () =>{
     if (this.getDeviceManager()) {
+      this.clouds.showClouds()
+      console.log("[CONNECTED_DEVMANG]", this.getDeviceManager());
+      console.log('[this]', this);
 
       if (this.getDeviceManager().setLogger('appManager', true)) {
-        console.log('paso el getDeviceManager');
         // default log file
         this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'DeviceManager opened');
         this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, '***** Application version: ' + this.getVersion());
@@ -126,8 +114,6 @@ console.log('devMgr',this.devMgr);
   }
 
   OnSocketOpened = (restarting) => {
-    console.log('restarting',restarting);
-    
     if(this.getDeviceManager()) {
       if (restarting) {
         this.getDeviceManager()?.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened - restarting');
@@ -144,8 +130,7 @@ console.log('devMgr',this.devMgr);
     return ret;
   }
 
-  onActive = (evt) => {
-    console.log('onActive');
+  onActive(evt) {
     this.devMgr.sendLogMsg(TraceLevels.LOG_TRACE, 'deviceName - main evt: ' + evt.key + ' ' + evt.value);
     // continue notification if active is true
 
@@ -156,12 +141,10 @@ console.log('devMgr',this.devMgr);
   }
   appMgrOnActive() {
     // appLog('appMgrOnActive() called ..., going to main screen');
-    console.log('appMgrOnActive');
     sessionStorage.setItem('appMgrOnActive', 'true');
   }
 
   appMgrOnEvent(event) {
-console.log('appMgrOnEvent',event);
 
     console.warn('appMgrOnEvent() is called from client: ' + event.key + ' ' + event.value);
     console.info('appMgrOnEvent() is called from client: ' + event.key + ', value ' + event.value);
@@ -229,8 +212,6 @@ console.log('appMgrOnEvent',event);
 
   /*global VERSION*/
   getVersion() {
-    console.log('getVersion',this.getDeviceManager()?.getVersion());
-    
     return this.getDeviceManager()?.getVersion();
   }
 
