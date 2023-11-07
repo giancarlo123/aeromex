@@ -5,7 +5,7 @@ import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '..
 import OosManager from '@cuss/embross/devices/oosManager';
 import { getKeyByValue } from '@cuss/embross/utils/helper';
 import { CloudsService } from './clouds.service'
-import { Observable, Subject } from "rxjs";
+import { Observable, Subject,BehaviorSubject } from "rxjs";
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +13,7 @@ import { Observable, Subject } from "rxjs";
 export class CussService {
   devMgr: DeviceManager;
   transferInfo = null;
-  KioskID$ = new Subject<any>();
+  KioskID$ = new BehaviorSubject<any>('10')
   _KioskID = null;
   specialCountryCodeMapping = {
     "D": "DE"
