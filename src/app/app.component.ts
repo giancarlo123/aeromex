@@ -36,37 +36,22 @@ export class AppComponent implements OnInit, OnDestroy {
       this.loadCountries();
 
     }
-
-    // this.cussServ.KioskIdS.subscribe({
-    //   next: (id )=> {
-    //     console.log('[KioskId]',id);
-    //     console.log('[id]: ', id)
-    //     if (id){
-    //       this.getKioskProfile(id);
-    //       this.isReady = true;
-
-    //     }}
-    // });
   }
-  
 
   ngOnDestroy(): void {
-      throw new Error('Method not implemented.');
-  }
+        throw new Error('Method not implemented.');
+    }
   ngOnInit(): void {
-    // this.findKioksID();
     const KioskId = this.getKioskIDByURL();
     if(KioskId){
-      console.log('[KioskId]',KioskId);
       this.cussServ.KioskID = KioskId;
       this.getKioskProfile(KioskId);
-      this.cussServ.connect();
       this.isReady = true;
     }
-    // else {
-    //   this.cussServ.connect();
-      
-    // }
+    else {
+      this.cussServ.connect();
+      this.findKioksID();
+    }
   }
 
   loadLoyaltyPrograms() {
@@ -150,8 +135,6 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   findKioksID() {
-    console.log('gola');
-    
     this.cussServ.getKioskInfo().subscribe({
       next: (id )=> {
         console.log('[id]: ', id)
