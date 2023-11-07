@@ -49,10 +49,10 @@ export class AppComponent implements OnInit, OnDestroy {
       this.getKioskProfile(KioskId);
       this.isReady = true;
     }
-    else {
-      this.cussServ.connect();
-      this.findKioksID();
-    }
+    // else {
+    //   this.cussServ.connect();
+    //   this.findKioksID();
+    // }
   }
 
   loadLoyaltyPrograms() {
