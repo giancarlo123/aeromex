@@ -18,6 +18,7 @@ import {MessagesService} from "@services/messages.service";
 import {PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService} from "@services/devices/";
 import {TypesErrors} from "@enums/errors.enum";
 import { BagtagprinterDeviceService } from '@app/services/devices/bagtagprinter-device.service';
+import { CussService } from '@app/services/cuss.service';
 @Component({
   standalone: true,
   selector: 'app-initial',
