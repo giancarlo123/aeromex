@@ -71,7 +71,7 @@ export class CussService {
     if (key == "kioskId") {
       if (value) {
         console.log('***********[kioskId]: ', value, change, "*****************");
-        this.KioskID$.next(value)
+        // this.KioskID$.next(value)
         this.KioskID = value;
         this.clouds.hideClouds()
       }
@@ -82,7 +82,10 @@ export class CussService {
   }
 
   get KioskID () {
-    return this._KioskID
+    if(this._KioskID !== undefined || this._KioskID !== null){
+      return this._KioskID
+    }
+   
   }
 
   getKioskInfo(): Observable<string> {
