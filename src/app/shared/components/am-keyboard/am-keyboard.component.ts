@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { LoyaltyPrograms, LoyaltyProgramsModel, KeyModel } from '@models/index';
 import {AmKeyboardService} from "@components/am-keyboard/am-keyboard.service";
+import {ListInt} from "@interfaces/*";
 
 @Component({
   selector: 'app-am-keyboard',
@@ -31,7 +32,9 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
     [ '7', '8', '9'],
     [ 'ABC', '0', '\tr']
   ];
-  keyBoard: Array<Array<KeyModel>> | Array<any> = [];
+  keyBoard: Array<Array<KeyModel>> = [];
+
+  optionsList: Array<any> = [];
   constructor(
     private keboardServ: AmKeyboardService
   ) {}
@@ -108,7 +111,7 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
 
   loadKeyboard() {
     if (this.nameList)
-      this.keyBoard = this.getList(this.nameList);
+      this.optionsList = this.getList(this.nameList);
     else
       this.keyBoard = this.type === 'text'? this.loadTextKeyboard() : this.loadNumberKeyboard();
   }
@@ -137,7 +140,7 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
     return aux;
   }
 
-  getList(nameList: string): Array<any> {
+  getList(nameList: string): Array<ListInt> {
     let list: Array<any> = [];
     switch (nameList) {
       case 'loyaltyPrograms':
@@ -147,12 +150,18 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
       default:
         break;
     }
-    return list;
+    return list.map((item, index: number) => ({value: item.id, description: item.name, selected: index === 0} ));
   }
-  onSelectItem (item: any) {
+  onSelectItem (item: ListInt, index: number) {
+    console.log("[ITEM]: ", item)
     switch (this.nameList) {
       case 'loyaltyPrograms':
-        this.currentFormCtr.setValue((item as LoyaltyProgramsModel).name);
+        const findPrev = this.optionsList.find((opt:ListInt, i: number) => opt.selected === true && index !== i  );
+        if (findPrev) {
+          findPrev.selected = false
+        }
+        item.selected = true;
+        this.currentFormCtr.setValue(item.description);
 
         break;
 

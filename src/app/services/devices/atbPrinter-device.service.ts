@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { CussService } from '../cuss.service';
-import { deviceIds } from '@cuss/embross-device-manager'
+import { deviceIds,Device } from '@cuss/embross-device-manager'
 import { DeviceInt,DevicePrinterInt } from "@app/interfaces/device.interface";
 import { Subject, Observable } from 'rxjs';
 @Injectable({
@@ -8,8 +8,8 @@ import { Subject, Observable } from 'rxjs';
 })
 
 export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
-  device;
-  listen$: Subject<any> = new Subject();
+  device: Device;
+  listen$: Subject<any> = new Subject<any>();
   timeout: number = 10000;
   constructor(private cussService: CussService) {
     if (cussService.getDeviceManager()){
@@ -58,7 +58,7 @@ export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
     return this.device.isDeviceOk && this.device.deviceStatus != 305;
   }
   callback(event) {
-    console.log("[event_ticket]: ", event.key);
+    console.log("[ATB_CALLBACK]: ", event);
     switch (event.key) {
         case 'statusIsOK':
             console.log('[statusIsOK]', event);

@@ -1,4 +1,4 @@
-@import "src/assets/theme/variables";
+@import "variables";
 .am-keyboard {
   align-items: center;
   display: flex;
@@ -36,16 +36,26 @@
 .am-select {
   overflow-y: scroll;
   height: 100%;
+  width: 100%;
+  ::-webkit-scrollbar {
+    display: none;
+  }
 }
 .am-select li {
-  border-top: solid 1px #ddd;
-  border-bottom: solid 1px #ddd;
-  color: #002B5C;
+  color: $grey-dark;
   font-size: 42px;
   height: 60px;
   list-style: none;
   margin: 0;
   padding: 0;
   text-align: center;
-  width: 868px;
+  width: 90%;
+}
+
+.selected {
+  border-top: solid 1px #ddd;
+  border-bottom: solid 1px #ddd;
+  color: $am-blue !important;
+  font-size: 48px;
+  transform: scale(1.2);
 }

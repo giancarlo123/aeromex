@@ -5,7 +5,7 @@ import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '..
 import OosManager from '@cuss/embross/devices/oosManager';
 import { getKeyByValue } from '@cuss/embross/utils/helper';
 import { CloudsService } from './clouds.service'
-import {BehaviorSubject, Observable, retry, Subject} from "rxjs";
+import { Observable, Subject } from "rxjs";
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +13,7 @@ import {BehaviorSubject, Observable, retry, Subject} from "rxjs";
 export class CussService {
   devMgr: DeviceManager;
   transferInfo = null;
-  KioskID$: Subject<any> = new Subject<any>();
+  KioskID$ = new Subject<any>();
   _KioskID = null;
   specialCountryCodeMapping = {
     "D": "DE"
@@ -23,13 +23,15 @@ export class CussService {
   errorsTypes = ['DECLINED', 'FAILURE', 'CANCEL'];
   statusOnDevices = new DeviceStatus();
   seatMap = null;
+//   $parsedbardCode: Subject<any> = new Subject<any>();
   constructor(
     private clouds: CloudsService) {
+      // this.connect();
   }
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
     // setup application manager
-    this.devMgr.setAppManager(this.appMgrOnChange, this.appMgrOnActive, this.appMgrOnEvent);
+    this.devMgr.setAppManager(this.appMgrOnChange.bind(this), this.appMgrOnActive, this.appMgrOnEvent);
     // add passport to device manager
 
     this.devMgr.addDevices(deviceIds.PASSPORT_READER, () =>{}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
@@ -69,19 +71,14 @@ export class CussService {
     if (key == "kioskId") {
       if (value) {
         console.log('***********[kioskId]: ', value, change, "*****************");
+        this.KioskID$.next(value)
         this.KioskID = value;
-        // this.clouds.hideClouds();
+        this.clouds.hideClouds()
       }
     }
   }
-
-  get KioskIdS() {
-    return this.KioskID$.asObservable();
-  }
   set KioskID(KioskId) {
-    console.log("[setID]: ", KioskId )
     this._KioskID = KioskId;
-    this.KioskID$.next(KioskId);
   }
 
   get KioskID () {
@@ -92,7 +89,7 @@ export class CussService {
     return this.KioskID$.asObservable();
   }
 
-  OnConnected() {
+  OnConnected = () =>{
     if (this.getDeviceManager()) {
       this.clouds.showClouds()
       console.log("[CONNECTED_DEVMANG]", this.getDeviceManager());
@@ -116,7 +113,7 @@ export class CussService {
     }
   }
 
-  OnSocketOpened(restarting) {
+  OnSocketOpened = (restarting) => {
     if(this.getDeviceManager()) {
       if (restarting) {
         this.getDeviceManager()?.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened - restarting');

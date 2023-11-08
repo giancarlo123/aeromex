@@ -9,7 +9,7 @@ import { CussService } from '../cuss.service';
 })
 export class BagtagprinterDeviceService implements DeviceInt,DevicePrinterInt{
   device: Device;
-  listen$: Subject<any> = new Subject<any>();
+  listen$: Subject<any> = new Subject();
   timeout = 10000;
 
   constructor(private cussService: CussService) {
@@ -19,22 +19,25 @@ export class BagtagprinterDeviceService implements DeviceInt,DevicePrinterInt{
    }
 
   enable(): void {
-    if (this.device)
+    if (this.device) {
+      console.log('esta ok el Bag Tag',this.device);
       this.device.OnDeviceEvent = this.callback;
       this.device.enable();
+    }
   }
 
   disable(): void {
-    if (this.device)
+    if (this.device) {
       this.device.OnDeviceEvent = null;
       this.device.disable();
+    }
   }
 
   listen(): Observable<any> {
     return this.listen$.asObservable()
   }
   callback(event: any): void {
-    console.log("[event_bagtag]: ", event.key);
+    console.log("[BAGTAG_CALLBACK]: ", event);
     switch (event.key) {
       case 'statusIsOK':
         console.log('[statusIsOK]', event);
