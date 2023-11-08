@@ -41,13 +41,13 @@ export class EmbrossComponent implements OnDestroy{
     private atbPrinterServ: ATBPrinterDeviceService,
     private bagtagPrinterServ: BagtagprinterDeviceService,
   ) {
-    this.cuss.connect();
-    console.log('se inicia el PocEMbross 06');
+    //this.cuss.connect();
   }
 
   onConnect() {
     if (!this.cuss.isConnect()) {
       this.cuss.connect();
+      console.log('se inicia el PocEMbross 06');
       /*setTimeout(()=> {
         this.barcodeSer = new BarcodeDeviceService(this.cuss);
       }, 1000)*/
@@ -79,7 +79,7 @@ export class EmbrossComponent implements OnDestroy{
   }
 
   readBarcodeReader() {
-    // this.cuss.BarcodeReader().read();
+    this.barcodeSer.read();
     // this.consoleBarcodeReader.push({ key: 'init read', value: 'success' });
   }
   //#endregion BarcodeReader
