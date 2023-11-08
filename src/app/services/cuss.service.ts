@@ -26,7 +26,6 @@ export class CussService {
 //   $parsedbardCode: Subject<any> = new Subject<any>();
   constructor(
     private clouds: CloudsService) {
-      // this.connect();
   }
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
@@ -37,7 +36,7 @@ export class CussService {
     this.devMgr.addDevices(deviceIds.PASSPORT_READER, () =>{}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
 
     // setup barcodeReader
-    this.devMgr.addDevices(deviceIds.BARCODE_READER, () => {}, this.isDeviceRequired(deviceIds.BARCODE_READER));
+    this.devMgr.addDevices(deviceIds.BARCODE_READER,this.barcodeCallback, this.isDeviceRequired(deviceIds.BARCODE_READER));
     // setup ATBPrinter
 
     this.devMgr.addDevices(deviceIds.ATB_PRINTER, () => {}, this.isDeviceRequired(deviceIds.ATB_PRINTER));
@@ -71,7 +70,7 @@ export class CussService {
     if (key == "kioskId") {
       if (value) {
         console.log('***********[kioskId]: ', value, change, "*****************");
-        this.KioskID$.next(value)
+        // this.KioskID$.next(value)
         this.KioskID = value;
         this.clouds.hideClouds()
       }
@@ -82,7 +81,10 @@ export class CussService {
   }
 
   get KioskID () {
-    return this._KioskID
+    if(this._KioskID !== undefined || this._KioskID !== null){
+      return this._KioskID
+    }
+   
   }
 
   getKioskInfo(): Observable<string> {
@@ -238,6 +240,15 @@ export class CussService {
     let fMin = min < 10 ? '0' + min : min;
     let fSec = second < 10 ? '0' + second : second;
     return year + '-' + fMonth + '-' + fDay + '  ' + fHour + ':' + fMin + ':' + fSec;
+  }
+
+  enableDevice(deviceIds:any){
+    const device = this.getDeviceManager().getDevice(deviceIds);
+    device.enable();
+  }
+
+  barcodeCallback(event) {
+    console.log('[barcodeCallback] - >',event);
   }
 
 //#region Payment
