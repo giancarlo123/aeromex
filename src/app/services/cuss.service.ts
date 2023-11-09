@@ -5,7 +5,7 @@ import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '..
 import OosManager from '@cuss/embross/devices/oosManager';
 import { getKeyByValue } from '@cuss/embross/utils/helper';
 import { CloudsService } from './clouds.service'
-import { Observable, Subject } from "rxjs";
+import {BehaviorSubject, Observable, retry, Subject} from "rxjs";
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +13,7 @@ import { Observable, Subject } from "rxjs";
 export class CussService {
   devMgr: DeviceManager;
   transferInfo = null;
-  KioskID$ = new Subject<any>();
+  KioskID$: Subject<any> = new Subject<any>();
   _KioskID = null;
   specialCountryCodeMapping = {
     "D": "DE"
@@ -23,29 +23,28 @@ export class CussService {
   errorsTypes = ['DECLINED', 'FAILURE', 'CANCEL'];
   statusOnDevices = new DeviceStatus();
   seatMap = null;
-//   $parsedbardCode: Subject<any> = new Subject<any>();
   constructor(
     private clouds: CloudsService) {
   }
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
     // setup application manager
-    this.devMgr.setAppManager(this.appMgrOnChange.bind(this), this.appMgrOnActive, this.appMgrOnEvent);
+    this.devMgr.setAppManager(this.appMgrOnChange, this.appMgrOnActive, this.appMgrOnEvent);
     // add passport to device manager
 
     this.devMgr.addDevices(deviceIds.PASSPORT_READER, () =>{}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
 
     // setup barcodeReader
-    this.devMgr.addDevices(deviceIds.BARCODE_READER,this.barcodeCallback, this.isDeviceRequired(deviceIds.BARCODE_READER));
+    this.devMgr.addDevices(deviceIds.BARCODE_READER, () => {}, this.isDeviceRequired(deviceIds.BARCODE_READER));
     // setup ATBPrinter
 
-    this.devMgr.addDevices(deviceIds.ATB_PRINTER, () => {}, this.isDeviceRequired(deviceIds.ATB_PRINTER));
-    // setup BagtagPrinter
+    // this.devMgr.addDevices(deviceIds.ATB_PRINTER, () => {}, this.isDeviceRequired(deviceIds.ATB_PRINTER));
+    // // setup BagtagPrinter
 
 
-    this.devMgr.addDevices(deviceIds.BAGTAG_PRINTER, () => {}, this.isDeviceRequired(deviceIds.BAGTAG_PRINTER));
+    // this.devMgr.addDevices(deviceIds.BAGTAG_PRINTER, () => {}, this.isDeviceRequired(deviceIds.BAGTAG_PRINTER));
 
-    this.devMgr.addDevices(deviceIds.BAGGAGE_SCALE, () => {}, this.isDeviceRequired(deviceIds.BAGGAGE_SCALE));
+    // this.devMgr.addDevices(deviceIds.BAGGAGE_SCALE, () => {}, this.isDeviceRequired(deviceIds.BAGGAGE_SCALE));
 
     // this.devMgr.addDevices(deviceIds.PAYMENT, () => {}, this.isDeviceRequired(deviceIds.PAYMENT));
     // setup cussAccessibility
@@ -70,28 +69,30 @@ export class CussService {
     if (key == "kioskId") {
       if (value) {
         console.log('***********[kioskId]: ', value, change, "*****************");
-        // this.KioskID$.next(value)
         this.KioskID = value;
-        this.clouds.hideClouds()
+        // this.clouds.hideClouds();
       }
     }
   }
+
+  get KioskIdS() {
+    return this.KioskID$.asObservable();
+  }
   set KioskID(KioskId) {
+    console.log("[setID]: ", KioskId )
     this._KioskID = KioskId;
+    this.KioskID$.next(KioskId);
   }
 
   get KioskID () {
-    if(this._KioskID !== undefined || this._KioskID !== null){
-      return this._KioskID
-    }
-   
+    return this._KioskID
   }
 
   getKioskInfo(): Observable<string> {
     return this.KioskID$.asObservable();
   }
 
-  OnConnected = () =>{
+  OnConnected() {
     if (this.getDeviceManager()) {
       this.clouds.showClouds()
       console.log("[CONNECTED_DEVMANG]", this.getDeviceManager());
@@ -115,7 +116,7 @@ export class CussService {
     }
   }
 
-  OnSocketOpened = (restarting) => {
+  OnSocketOpened(restarting) {
     if(this.getDeviceManager()) {
       if (restarting) {
         this.getDeviceManager()?.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened - restarting');
@@ -240,15 +241,6 @@ export class CussService {
     let fMin = min < 10 ? '0' + min : min;
     let fSec = second < 10 ? '0' + second : second;
     return year + '-' + fMonth + '-' + fDay + '  ' + fHour + ':' + fMin + ':' + fSec;
-  }
-
-  enableDevice(deviceIds:any){
-    const device = this.getDeviceManager().getDevice(deviceIds);
-    device.enable();
-  }
-
-  barcodeCallback(event) {
-    console.log('[barcodeCallback] - >',event);
   }
 
 //#region Payment
