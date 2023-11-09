@@ -40,9 +40,10 @@ export class AppComponent implements OnInit, OnDestroy {
       const KioskID = params.KioskID;
       if(KioskID !== undefined) {
         this.cussServ.KioskID = KioskID;
-        this.cussServ.connect();
+       
       }
 })
+this.cussServ.connect();
   }
 
   ngOnDestroy(): void {
