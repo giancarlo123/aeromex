@@ -79,7 +79,7 @@ export class CussService {
     return this.KioskID$.asObservable();
   }
   set KioskID(KioskId) {
-    console.log("[setID]: ", KioskId )
+    console.log("[set KioskID]: ", KioskId )
     this._KioskID = KioskId;
     this.KioskID$.next(KioskId);
   }
@@ -95,8 +95,8 @@ export class CussService {
   OnConnected  = () => {
     if (this.getDeviceManager()) {
       this.clouds.showClouds()
-      console.log("[CONNECTED_DEVMANG]", this.getDeviceManager());
-      console.log('[this]', this);
+      console.log("[OnConnected - CONNECTED_DEVMANG]", this.getDeviceManager());
+      console.log('[OnConnected - this]', this);
 
       if (this.getDeviceManager().setLogger('appManager', true)) {
         // default log file
@@ -105,7 +105,6 @@ export class CussService {
         this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, '***** Application build date: ' + this.getBuildDate());
       } else {
         console.log('appManager log not initialized!!!');
-
       }
       // send version
       this.getDeviceManager().appManager.sendVersion(this.getVersion(), true);
@@ -136,7 +135,6 @@ export class CussService {
   onActive(evt) {
     this.devMgr.sendLogMsg(TraceLevels.LOG_TRACE, 'deviceName - main evt: ' + evt.key + ' ' + evt.value);
     // continue notification if active is true
-
     console.log("[onActive]: ", evt);
     if (evt.value) {
       this.appMgrOnActive();

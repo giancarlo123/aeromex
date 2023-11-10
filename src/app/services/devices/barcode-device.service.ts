@@ -1,15 +1,15 @@
 import { Injectable } from '@angular/core';
-import {CussService} from "@services/cuss.service";
-import {DeviceInt} from "@app/interfaces/device.interface";
+import { CussService } from "@services/cuss.service";
+import { DeviceInt } from "@app/interfaces/device.interface";
 import { deviceIds, Device } from '@cuss/embross-device-manager'
 import { validatePNR } from '@utils/index'
-import {Observable, Subject} from "rxjs";
-import {CloudsService} from "@services/clouds.service";
+import { Observable, Subject } from "rxjs";
+import { CloudsService } from "@services/clouds.service";
 
 @Injectable({
   providedIn: 'root'
 })
-export class BarcodeDeviceService implements DeviceInt{
+export class BarcodeDeviceService implements DeviceInt {
 
   device: Device;
   listen$: Subject<any> = new Subject<any>()
@@ -17,9 +17,7 @@ export class BarcodeDeviceService implements DeviceInt{
     private cussService: CussService,
     private cloudServ: CloudsService
   ) {
-    console.log("[deviceMNG]", cussService.getDeviceManager());
-    if (cussService.getDeviceManager()){
-    this.device = cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER)}
+
   }
 
   disable(): void {
@@ -30,10 +28,13 @@ export class BarcodeDeviceService implements DeviceInt{
     }
   }
   enable(): void {
-    console.log('esta ok el barcode Reader');
-    if (this.device) {
-      this.device.OnDeviceEvent = this.callback;
-      this.device.enable()
+    if (this.cussService.getDeviceManager()) {
+      this.device = this.cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER)
+      if (this.device) {
+        console.log('esta ok el barcode Reader');
+        this.device.enable();
+        this.device.OnDeviceEvent = this.callback;
+      }
     }
   }
 
@@ -52,11 +53,11 @@ export class BarcodeDeviceService implements DeviceInt{
         let isValid = false;
         const response = event.value;
         const data = JSON.parse(response);
-        if(data && data.legs) {
+        if (data && data.legs) {
           const { legs } = data;
           if (legs && legs.length > 0 && legs[0].pnr) {
             if (validatePNR(legs[0].pnr)) {
-              pnr = legs[0].pnr.toUpperCase().replaceAll(' ','');
+              pnr = legs[0].pnr.toUpperCase().replaceAll(' ', '');
               isValid = true;
             }
           }
@@ -64,8 +65,8 @@ export class BarcodeDeviceService implements DeviceInt{
         if (isValid) {
           this.listen$.next(pnr);
         }
-        else{
-          this.listen$.error({message: 'error man'});
+        else {
+          this.listen$.error({ message: 'error man' });
         }
 
         break;
