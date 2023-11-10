@@ -3,5 +3,8 @@
   display: flex;
   height: calc(100vh - 101px);
   justify-content: center;
-  width: 1vw;
+  left: 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
 }

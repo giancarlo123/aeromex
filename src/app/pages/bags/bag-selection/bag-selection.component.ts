@@ -55,6 +55,10 @@ export class BagSelectionComponent implements OnInit {
 
   }
 
+  get textContinue(){
+    return this.bagsToPay ? 'CONTINUAR' : (this.hasPassengerToCheckIn ? 'CHECK-IN' : 'CONTINUAR')
+  }
+
   get hasBags20Kg(){
     const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._20KG));
     return existsBags ? true: false;
@@ -80,6 +84,18 @@ export class BagSelectionComponent implements OnInit {
     return existsBags ? true: false;
   }
 
+  get hasPassengerToCheckIn(){
+    let passengersSelect = this.passengerSelected.find(x => x.isSelectedToCheckin == true && !x.checkinStatus);
+    return passengersSelect ? true : false;
+  }
+
+  get isDisableContinue(){
+    //Si hay un pasajero con check-in
+    return !this.hasPassengerToCheckIn &&
+    //Si no hay pasajeros con checkin, evalua que por lo menos exista una maleta seleccionada o ya sea que el siguiente paso sea carryon
+    (this.hasPassengerToCheckIn && (!this.hasBagsSelected || !this.hasBagsCarryon))
+  }
+
   //#endregion Functions internals
 
   //#region Apis
@@ -92,6 +108,17 @@ export class BagSelectionComponent implements OnInit {
         this.extraBags = res.extraBags;
         const extraBags20KG = res.extraBags20KG;
         const extraWeight = res.extraWeight;
+      },
+      complete: ()=>{ this.loading= false;},
+      error: (error)=>{}
+    });
+  }
+
+  checkIn(){
+    this._apiService.checkin(this.reservation.flightSummary.cartId,null,null,null,null).subscribe({
+      next: (res) => {
+        console.log('[response checlak - in]',res)
+        this._router.navigate(['/printingBoardinPasses']);
       },
       complete: ()=>{ this.loading= false;},
       error: (error)=>{}
@@ -113,6 +140,8 @@ export class BagSelectionComponent implements OnInit {
   onContinue(){
     if(this.bagsToPay){
       this._router.navigate(['/payment/paymentSelect']);
+    }else if(this.hasPassengerToCheckIn){
+      this.checkIn();
     }else if(this.hasBagsSelected){
       this._router.navigate(['/review-bags/luggageWeighing']);
     }else if(this.hasBagsCarryon){
