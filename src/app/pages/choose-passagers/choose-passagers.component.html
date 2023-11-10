@@ -23,8 +23,8 @@
     </div>
   </div>
   <div class="am-passengers">
-    <form class="scroll row">
-      <div *ngFor="let passanger of passengers; let i = index" class=" am-message-info-init" [ngClass]="{'am-message-info-init-ckeck': passanger.isSelectedToCheckin ==true}">
+    <form class="scroll">
+      <div *ngFor="let passanger of passengers; let i = index" class="am-message-info-init" [ngClass]="{'am-message-info-init-ckeck': passanger.isSelectedToCheckin ==true}">
         <div *ngIf="passanger.checkinStatus" class="am-passanger-checkin" >
           <label class="checkin-child" *ngIf="passanger.checkinStatus == true" >
             Check-in Completo
@@ -38,7 +38,7 @@
             <div class="fs-32px">
               <div class="am-information-club" *ngIf="passanger.frequentFlyerNumber && passanger.frequentFlyerProgram">{{passanger.frequentFlyerProgram || 'Club Premier'}} {{passanger.frequentFlyerNumber|| '98522222'}}  </div>
               <!--  -->
-              <p class="fs-32px" [ngClass]="{'m-0': passanger.frequentFlyerNumber && passanger.frequentFlyerProgram}" >
+              <p class="name fs-32px" [ngClass]="{'m-0': passanger.frequentFlyerNumber && passanger.frequentFlyerProgram}" >
                 {{ passanger.displayName }} <span class="am-child" *ngIf="passanger.infant"> +1 <img
                     src="../../../assets/images/child.svg" alt="Child" srcset="../../../assets/images/child.svg"></span>
               </p>
@@ -66,4 +66,7 @@
   </div>
 </section>
 <app-am-bar-frecuent (add)="onAdd()"></app-am-bar-frecuent>
-<app-am-footer [showBack]="true" [showContinue]="continue" [isDisbaleContinue]="isDisable" (continue)="openModal()" (back)="onBack()"></app-am-footer>
+<app-am-footer [showBack]="true"
+[showContinue]="continue"
+[isDisbaleContinue]="isDisable"
+ (continue)="openModal()" (back)="onBack()"></app-am-footer>

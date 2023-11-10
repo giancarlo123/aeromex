@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
-import { BagsWeight } from '@app/enums';
+import { BagsWeight, StatusBag } from '@app/enums';
 import { PnrLookUpMapper } from '@app/mappers';
 import { Segment } from '@app/models/cart/segment.model';
 import { Passenger } from '@app/models/passenger.model';
 import { Reservation } from '@app/models/reservation.model';
-import { LanguagesInt, PNRCollectionInt } from '@interfaces/';
+import { AncillariesCartInt, AncillaryCardInt, BagPassangerInt, BookedCartInt, CartRequestPNRInt, ExtrasBagsAncillarieInt, LanguagesInt, PNRCollectionInt } from '@interfaces/';
 import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
@@ -56,6 +56,9 @@ export class GlobalsService {
 
   reservation: Reservation | null = null;
   selectedSegment: Segment | null = null;
+  stackBagsToPay: BagPassangerInt[];
+  cart: any;
+  ancillaries:ExtrasBagsAncillarieInt;
 
   constructor(
     private _traslateService: TranslateService,
@@ -150,12 +153,14 @@ export class GlobalsService {
     return this.passengersTrip;
   }
 
-  setPassengerSelected(passenger: Passenger) {
-    this.passengerSelected = passenger;
+  //set boardingPass
+  setBoardingPassPrinter(boardingPassPrinter) { //agregar el tipo de interfaz
+    sessionStorage.setItem('boardingPassPrinter', JSON.stringify(boardingPassPrinter));
   }
 
-  getPassengerSelected() {
-    return this.passengerSelected
+  getBoardingPassPrinter() { //agregar el tipo de interfaz
+    const boardingPass =  sessionStorage.getItem('boardingPassPrinter');
+    return boardingPass ? JSON.parse(boardingPass) : undefined;
   }
 
   setOverbookingFlow(yesNo) {
@@ -251,5 +256,127 @@ export class GlobalsService {
       passengerIds: passengerIds
   };
   }
+
+  //#region Cart
+
+  setAncillaries(ancillaries: ExtrasBagsAncillarieInt){
+    this.ancillaries = ancillaries;
+    sessionStorage.setItem('ancillaries', JSON.stringify(ancillaries));
+  }
+
+  getAncillaries(){
+    if (this.ancillaries) { return this.ancillaries; }
+    let ancillariesStorage = sessionStorage.getItem('ancillaries');
+    this.ancillaries = {}
+    if (ancillariesStorage) {
+      ancillariesStorage = JSON.parse(ancillariesStorage);
+      Object.assign(this.ancillaries, ancillariesStorage);
+    }
+    return this.ancillaries;
+  }
+
+  getCart(){
+    this.cart = {items: [],total: 0};
+    const bagsToPay = this.getStackBagsToPay();
+    if(bagsToPay?.length > 0){
+      let total =0;
+      this.cart.currencyCode = bagsToPay[0].currency.currencyCode;
+      bagsToPay.map(x=> {return total +=x.currency.total});
+      this.cart.items.push({
+        type: 'Maleta extra',
+        quantity: bagsToPay.length,
+        subtotal: total,
+        currencyCode: this.cart.currencyCode
+      })
+    }
+    this.cart.items.map(x=> this.cart.total += x.subtotal);
+    return this.cart;
+  }
+
+  buildCardPnr(): CartRequestPNRInt {
+    const bookedCartInts = this.getPassengers()?.filter(x => x.checkinStatus).map(x => {
+      const bookedCartInt: BookedCartInt = {
+        _meta: {
+          class: 'BookedTraveler',
+        },
+        id: x.id,
+        isSelectedToCheckin: true,
+        ancillaries: null,
+        segmentChoices: null,
+      }
+      x.checkinSelected = true;
+      return bookedCartInt;
+    });
+
+    let postData: CartRequestPNRInt = {
+      cartId: null,//this.reservation.flightSummary.cartId,
+      travelerInfo: {
+        _collection: bookedCartInts,
+        _meta: { class: 'BookedTravelerCollection' }
+      },
+      _meta: { class: 'CartPNRUpdate' }
+    };
+    return postData;
+  }
+
+  buildCardBags(): CartRequestPNRInt {
+    const bookedCartInts = this.getPassengers().map(x => {
+      const bags25kgToPay = x.bagStack.filter(x=> x.bagWeight == BagsWeight._25KG && x.statusBag == StatusBag.TO_PAY);
+      let {extraBags} = this.getAncillaries();
+      let ancillaries: AncillariesCartInt={_meta:{class: 'BookedTravelerAncillaryCollection'} ,_collection: []};
+      for(let extra of extraBags){
+        const bagToPay = bags25kgToPay.find(x=> x.order == extra.order && x.bagWeight == BagsWeight._25KG && x.statusBag == StatusBag.TO_PAY);
+        const ancillariesCartInt: AncillaryCardInt = {
+          _meta: {class:'TravelerAncillary'},
+          legCode: '',
+          quantity: bagToPay ? 1 : 0,
+          ancillary: extra,
+        };
+        ancillaries._collection.push(ancillariesCartInt);
+      }
+      const bookedCartInt: BookedCartInt = {
+        _meta: {
+          class: 'BookedTraveler',
+        },
+        id: x.id,
+        isSelectedToCheckin: true,//revisar
+        ancillaries: ancillaries,
+        segmentChoices: null,
+      }
+      return bookedCartInt;
+    });
+
+    let postData: CartRequestPNRInt = {
+      cartId: null,//this.reservation.flightSummary.cartId,
+      travelerInfo: {
+        _collection: bookedCartInts,
+        _meta: { class: 'BookedTravelerCollection' }
+      },
+      _meta: { class: 'CartPNRUpdate' }
+    };
+    return postData;
+  }
+
+  removeBagsToCart(){
+    this.removeStackBagsToPay();
+    return this.getCart();
+  }
+
+  getStackBagsToPay(){
+    this.stackBagsToPay = [];
+    this.getPassengers().map(x=>{
+      this.stackBagsToPay.push(...x.bagStack.filter(y=> y.statusBag == StatusBag.TO_PAY))
+    });
+    return this.stackBagsToPay;
+  }
+
+  removeStackBagsToPay(){
+    this.stackBagsToPay = [];
+    this.getPassengers().map(x=>{
+      x.bagStack = x.bagStack.filter(y=> y.statusBag != StatusBag.TO_PAY)
+    });
+  }
+
+  //#endregion Cart
 
 }

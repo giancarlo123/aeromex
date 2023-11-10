@@ -84,6 +84,7 @@ export interface AncillaryInt {
   groupCode: GROUP_CODE;
   legCode: string;
   quantity: number;
+  order?:number;
   redeemed?: boolean;
   rficSubcode: string;
   type: string;

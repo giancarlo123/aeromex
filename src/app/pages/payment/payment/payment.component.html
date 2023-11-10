@@ -1,0 +1,21 @@
+<app-navbar
+  [showLanguagesButton]="false"
+  [showSkyPriority]="false"
+  [status]="80"
+  [showStartOver]="true"
+  >
+</app-navbar>
+<div class="AMPayment--wrapper">
+  <div class="AMPayment--content">
+    <am-show-video [fileName]="fileVideo"></am-show-video>
+    <p class="fs-52px text-am-white"> Por favor, inserta tu tarjeta y sigue las instrucciones</p>
+  </div>
+</div>
+<app-am-footer
+  [showBack]="true"
+  [showContinue]="false"
+  [showTotal]="true"
+  textOnBack="REGRESAR"
+  [totalFooter]="this.cart?.total"
+  [currencyCode]="this.cart?.currencyCode"
+></app-am-footer>
