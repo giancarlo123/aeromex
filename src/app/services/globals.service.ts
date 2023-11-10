@@ -153,6 +153,16 @@ export class GlobalsService {
     return this.passengersTrip;
   }
 
+  //set boardingPass
+  setBoardingPassPrinter(boardingPassPrinter) { //agregar el tipo de interfaz
+    sessionStorage.setItem('boardingPassPrinter', JSON.stringify(boardingPassPrinter));
+  }
+
+  getBoardingPassPrinter() { //agregar el tipo de interfaz
+    const boardingPass =  sessionStorage.getItem('boardingPassPrinter');
+    return boardingPass ? JSON.parse(boardingPass) : undefined;
+  }
+
   setOverbookingFlow(yesNo) {
     sessionStorage.setItem('overBookingFlow', JSON.stringify(yesNo));
   }
