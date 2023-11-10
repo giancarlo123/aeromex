@@ -10,6 +10,9 @@ import { ApiService } from './services/api.service';
 import {CussService} from "@services/cuss.service";
 import {CloudsService} from "@services/clouds.service";
 import {ActivatedRoute} from "@angular/router";
+import { DeviceManager,deviceIds } from '@cuss/embross-device-manager';
+
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -18,6 +21,7 @@ import {ActivatedRoute} from "@angular/router";
 export class AppComponent implements OnInit, OnDestroy {
   title = 'kioskos';
   isReady = false;
+  devMgr = new DeviceManager('127.0.0.1', 8800, false);
   constructor(
       translate: TranslateService,
       private imageService: ImagesCmsService,
@@ -36,14 +40,15 @@ export class AppComponent implements OnInit, OnDestroy {
       this.loadCountries();
 
     }
-    this.activatedRoute.queryParams.subscribe(params => {
-      const KioskID = params.KioskID;
-      if(KioskID !== undefined) {
-        this.cussServ.KioskID = KioskID;
+    this.prepareCuss();
+//     this.activatedRoute.queryParams.subscribe(params => {
+//       const KioskID = params.KioskID;
+//       if(KioskID !== undefined) {
+//         this.cussServ.KioskID = KioskID;
        
-      }
-})
-this.cussServ.connect();
+//       }
+// })
+// this.cussServ.connect();
   }
 
   ngOnDestroy(): void {
@@ -166,6 +171,35 @@ this.cussServ.connect();
       return map.set(elemnt[0], elemnt[1]);
     }) : [];
     return multipleParams && multipleParams.length > 0? multipleParams[0].get('KioskID') : null;
+  }
+
+  prepareCuss() {
+    this.devMgr.setAppManager(() =>{}, () =>{}, this.appMgrOnEvent);
+// add passport to device manager 
+    this.devMgr.addDevices(deviceIds.PASSPORT_READER, () => {}, true) 
+    this.devMgr.onConnected = this.OnConnected;
+    console.log('se inicia el embross');
+    
+   this.devMgr.connect()
+
+  }
+
+  OnConnected  = () => {
+    if (this.devMgr) {
+     
+      // send version
+      this.devMgr.appManager.sendVersion(this.devMgr.getVersion(), true);
+      /** config values from websupport.property **/
+      this.devMgr.appManager.getConfig('KIOSK_TYPE');
+      this.devMgr.appManager.getConfig('SMGR_STATION_IN_ID');
+    }
+  }
+
+  appMgrOnEvent(event) {
+
+    console.warn('appMgrOnEvent() is called from client: ' + event.key + ' ' + event.value);
+    console.info('appMgrOnEvent() is called from client: ' + event.key + ', value ' + event.value);
+  
   }
 
 }

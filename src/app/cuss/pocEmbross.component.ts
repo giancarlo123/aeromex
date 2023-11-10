@@ -43,14 +43,14 @@ export class EmbrossComponent implements OnDestroy{
   ) {
   }
 
-  onConnect() {
-    if (!this.cuss.isConnect()) {
-      this.cuss.connect();
-      /*setTimeout(()=> {
-        this.barcodeSer = new BarcodeDeviceService(this.cuss);
-      }, 1000)*/
-    }
-  }
+  // onConnect() {
+  //   if (!this.cuss.isConnect()) {
+  //     this.cuss.connect();
+  //     /*setTimeout(()=> {
+  //       this.barcodeSer = new BarcodeDeviceService(this.cuss);
+  //     }, 1000)*/
+  //   }
+  // }
 
   printConsoleScope(data, console) {
     console.push(data);
