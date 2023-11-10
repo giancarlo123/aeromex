@@ -84,8 +84,8 @@ export class EmbrossComponent implements OnDestroy {
   }
 
   readBarcodeReader() {
-    // this.cuss.BarcodeReader().read();
-    // this.consoleBarcodeReader.push({ key: 'init read', value: 'success' });
+    this.barcodeSer.read();
+    this.consoleBarcodeReader.push(JSON.stringify({ key: 'init read', value: 'success' }));
   }
   //#endregion BarcodeReader
 
