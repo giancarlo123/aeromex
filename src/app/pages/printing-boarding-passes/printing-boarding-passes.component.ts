@@ -1,4 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { BagsWeight, FARES_FAMILY, StatusBag } from '@app/enums';
+import { BagAncillarieInt } from '@app/interfaces';
+import { Passenger, Reservation } from '@app/models';
+import { ApiService } from '@app/services/api.service';
+import { GlobalsService } from '@app/services/globals.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-printing-boarding-passes',
@@ -6,13 +13,148 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./printing-boarding-passes.component.scss']
 })
 export class PrintingBoardingPassesComponent implements OnInit {
-  showHeader = false
-  constructor() { }
 
-  ngOnInit(): void {
-    setTimeout(() => {
-      this.showHeader = true
-    },10000)
+
+  //#region Vars
+  showHeader = false
+  language: string = '';
+  reservation: Reservation;
+  passengerSelected: Passenger[];
+  extraBags: BagAncillarieInt[] = [];
+
+  FARES_FAMILY = FARES_FAMILY;
+  fareFamily: FARES_FAMILY;
+  bagsToPay: boolean = false;
+  totalAmountBags: number = 0;
+  currencyCodeBags: string = 'MXN';
+  loading: boolean = false;
+  dataBoardingPass:any;
+  //#endregion Vars
+
+  constructor(
+    private _router: Router,
+    private _globalService: GlobalsService,
+    private _traslateService: TranslateService,
+    private _apiService: ApiService,
+  ) { }
+
+  ngOnInit() {
+    this.initPage();
   }
 
+  //#region Functions internals
+
+  initPage() {
+    this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
+    this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
+    this.passengerSelected = this._globalService.getPassengers();
+    this.language = this._traslateService.currentLang;
+    this.dataBoardingPass = this._globalService.getBoardingPassPrinter();
+    console.log('[dataBoardingPass]',this.dataBoardingPass);
+    this.getAncillaries();
+    setTimeout(() => {
+      this.showHeader = true
+    }, 10000)
+  }
+
+  getStateGlobal() {
+
+  }
+
+  get textContinue() {
+    return this.bagsToPay ? 'CONTINUAR' : (this.hasPassengerToCheckIn ? 'CHECK-IN' : 'CONTINUAR')
+  }
+
+  get hasBags20Kg() {
+    const existsBags = this.passengerSelected.find(x => x.bagStack.find(bag => bag.bagWeight == BagsWeight._20KG));
+    return existsBags ? true : false;
+  }
+
+  get hasBags32Kg() {
+    const existsBags = this.passengerSelected.find(x => x.bagStack.find(bag => bag.bagWeight == BagsWeight._32KG));
+    return existsBags ? true : false;
+  }
+
+  get hasRedeeme() {
+    const existsBags = this.passengerSelected.find(x => x.bagStack.find(bag => bag.statusBag == StatusBag.REDEEMED || bag.statusBag == StatusBag.REDEEMED_APPLIED));
+    return existsBags ? true : false;
+  }
+
+  get hasBagsSelected() {
+    const existsBags = this.passengerSelected.find(x => x.bagStack.find(bag => bag.selected));
+    return existsBags ? true : false;
+  }
+
+  get hasBagsCarryon() {
+    const existsBags = this.passengerSelected.find(x => x.bagStackCarryon.find(bag => bag.selected));
+    return existsBags ? true : false;
+  }
+
+  get hasPassengerToCheckIn() {
+    let passengersSelect = this.passengerSelected.find(x => x.isSelectedToCheckin == true && !x.checkinStatus);
+    return passengersSelect ? true : false;
+  }
+
+  get isDisableContinue() {
+    //Si hay un pasajero con check-in
+    return !this.hasPassengerToCheckIn &&
+      //Si no hay pasajeros con checkin, evalua que por lo menos exista una maleta seleccionada o ya sea que el siguiente paso sea carryon
+      (this.hasPassengerToCheckIn && (!this.hasBagsSelected || !this.hasBagsCarryon))
+  }
+
+  //#endregion Functions internals
+
+  //#region Apis
+
+  getAncillaries() {
+    this.loading = true;
+    const cartId = this.reservation.apiCart.cartId;
+    this._apiService.getAncillaries(cartId).subscribe({
+      next: (res) => {
+        this.extraBags = res.extraBags;
+        const extraBags20KG = res.extraBags20KG;
+        const extraWeight = res.extraWeight;
+      },
+      complete: () => { this.loading = false; },
+      error: (error) => { }
+    });
+  }
+
+  checkIn() {
+    this._apiService.checkin(this.reservation.flightSummary.cartId, null, null, null, null).subscribe({
+      next: (res) => {
+        this._globalService.setBoardingPassPrinter(res);
+        this._router.navigate(['/printingBoardinPasses']);
+      },
+      complete: () => { this.loading = false; },
+      error: (error) => { }
+    });
+  }
+  //#endregion Apis
+
+  //#region Events
+  onUpdateBags(data: any) {
+    this.totalAmountBags = data?.totalAmountBags || 0;
+    this.currencyCodeBags = data?.currencyCodeBags;
+    this.bagsToPay = this.totalAmountBags > 0
+  }
+
+  onBack() {
+    this._router.navigate(['/menuPassengerSelection']);
+  }
+
+  onContinue() {
+    if (this.bagsToPay) {
+      this._router.navigate(['/payment/paymentSelect']);
+    } else if (this.hasPassengerToCheckIn) {
+      this.checkIn();
+    } else if (this.hasBagsSelected) {
+      this._router.navigate(['/review-bags/luggageWeighing']);
+    } else if (this.hasBagsCarryon) {
+      this._router.navigate(['/review-bags/bagSelectionCarryon']);
+    }
+  }
+  //#endregion Events
+
 }
+

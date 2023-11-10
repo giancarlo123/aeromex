@@ -127,3 +127,9 @@
   position: absolute;
   width: 1180px;
 }
+
+.name{
+  width: 100%;
+  text-wrap: nowrap;
+  text-overflow: ellipsis;
+}

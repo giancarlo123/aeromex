@@ -52,6 +52,7 @@ import { AmBagAddCarryonComponent } from './components/am-bags-table-components/
 import { AmCheckBoxComponent } from './components/am-check-box/am-check-box.component';
 import { AmBagsFooterResumeComponent } from './components/am-bags-table-components/am-bags-footer-resume/am-bags-footer-resume.component';
 import { Bags20kgOnlyWebAppModalComponent } from './modals/bags-20kg-only-web-app-modal/bags-20kg-only-web-app-modal.component';
+import { AmStatusPaymentComponent } from './components/am-status-payment/am-status-payment.component';
 
 
 @NgModule({
@@ -108,7 +109,8 @@ import { Bags20kgOnlyWebAppModalComponent } from './modals/bags-20kg-only-web-ap
     AmBagAddCarryonComponent,
     AmCheckBoxComponent,
     AmBagsFooterResumeComponent,
-    Bags20kgOnlyWebAppModalComponent
+    Bags20kgOnlyWebAppModalComponent,
+    AmStatusPaymentComponent
   ],
     exports: [
         NavbarComponent,
@@ -157,7 +159,8 @@ import { Bags20kgOnlyWebAppModalComponent } from './modals/bags-20kg-only-web-ap
         AmBagAddCarryonComponent,
         AmCheckBoxComponent,
         AmBagsFooterResumeComponent,
-        Bags20kgOnlyWebAppModalComponent
+        Bags20kgOnlyWebAppModalComponent,
+        AmStatusPaymentComponent
     ],
   imports: [
     TranslateModule,
