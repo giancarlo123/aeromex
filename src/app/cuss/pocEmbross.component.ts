@@ -1,10 +1,10 @@
-import {Component, OnDestroy} from '@angular/core';
+import {Component,OnDestroy} from '@angular/core';
 import { CussService } from '@services/cuss.service';
 import { CloudsService } from '@services/clouds.service';
 import {ATBPrinterDeviceService, BarcodeDeviceService, PassportReaderDeviceService} from "@services/devices";
 import {SharedModule} from "@shared/shared.module";
 import {BagtagprinterDeviceService} from "@services/devices/bagtagprinter-device.service";
-import {Subscription} from "rxjs";
+import {Subscription, map} from "rxjs";
 import {unsubscribe} from "@app/utils";
 import {CommonModule, NgClass} from "@angular/common";
 
@@ -19,7 +19,7 @@ import {CommonModule, NgClass} from "@angular/common";
     CommonModule
   ]
 })
-export class pocEmbrossComponent implements OnDestroy{
+export class EmbrossComponent implements OnDestroy{
   consoleBarcodeReader = [];
   consolePassportReader = [];
   consoleAtbPrinter = [];
@@ -32,6 +32,7 @@ export class pocEmbrossComponent implements OnDestroy{
   subPasspor: Subscription;
   subATBPrin: Subscription;
   subBagTagP: Subscription;
+  //barcodeSer: BarcodeDeviceService;
   constructor(
     private cuss: CussService,
     private clouds: CloudsService,
@@ -40,31 +41,41 @@ export class pocEmbrossComponent implements OnDestroy{
     private atbPrinterServ: ATBPrinterDeviceService,
     private bagtagPrinterServ: BagtagprinterDeviceService,
   ) {
+    this.cuss.connect();
+    console.log('se inicia el PocEMbross 06');
   }
 
   onConnect() {
     if (!this.cuss.isConnect()) {
       this.cuss.connect();
+      /*setTimeout(()=> {
+        this.barcodeSer = new BarcodeDeviceService(this.cuss);
+      }, 1000)*/
     }
   }
+
   printConsoleScope(data, console) {
     console.push(data);
   }
 
   //#region BarcodeReader
   enableBarcodeReader() {
-    this.barcodeSer.enable();
-    this.consoleBarcodeReader.push(JSON.stringify({ key: 'enable', value: 'success' }));
-    this.subBarcode = this.barcodeSer.listen().subscribe({
-      next: this.consoleBarcodeReader.push,
-      error: this.consoleBarcodeReader.push
-    })
+    if(this.barcodeSer)
+      this.barcodeSer.enable();
+      this.consoleBarcodeReader.push(JSON.stringify({ key: 'enable', value: 'success' }));
+      this.subBarcode = this.barcodeSer.listen()
+      .pipe(map((res:any) => JSON.stringify(res)))
+      .subscribe({
+        next: this.consoleBarcodeReader.push,
+        error: this.consoleBarcodeReader.push
+      })
   }
 
   disableBarcodeReader() {
-    this.barcodeSer.disable();
-    this.consoleBarcodeReader.push(JSON.stringify({ key: 'disable', value: 'success' }));
-    this.subBarcode.unsubscribe()
+    if (this.barcodeSer)
+      this.barcodeSer.disable();
+      this.consoleBarcodeReader.push(JSON.stringify({ key: 'disable', value: 'success' }));
+      this.subBarcode.unsubscribe()
   }
 
   readBarcodeReader() {
@@ -79,7 +90,9 @@ export class pocEmbrossComponent implements OnDestroy{
     this.passportSer.enable();
     // $rootScope.passportIsOK = passportIsOK;
     this.consolePassportReader.push(JSON.stringify({ key: 'enable', value: 'success' }));
-    this.subPasspor = this.passportSer.listen().subscribe({
+    this.subPasspor = this.passportSer.listen()
+    .pipe(map((res:any) => JSON.stringify(res)))
+    .subscribe({
       next: this.consolePassportReader.push,
       error: this.consolePassportReader.push
     })
@@ -116,7 +129,9 @@ export class pocEmbrossComponent implements OnDestroy{
   enableAtbPrinter() {
     this.atbPrinterServ.enable();
     this.consoleAtbPrinter.push(JSON.stringify({ key: 'enable', value: 'success' }));
-    this.subATBPrin = this.atbPrinterServ.listen().subscribe({
+    this.subATBPrin = this.atbPrinterServ.listen()
+    .pipe(map((res:any) => JSON.stringify(res)))
+    .subscribe({
       next: this.consoleAtbPrinter.push,
       error: this.consoleAtbPrinter.push
     })
@@ -152,7 +167,9 @@ export class pocEmbrossComponent implements OnDestroy{
   enableBagtagPrinter() {
     this.bagtagPrinterServ.enable();
     this.consoleBagtagPrinter.push(JSON.stringify({ key: 'enable', value: 'success' }));
-    this.subBagTagP = this.bagtagPrinterServ.listen().subscribe({
+    this.subBagTagP = this.bagtagPrinterServ.listen()
+    .pipe(map((res:any) => JSON.stringify(res)))
+    .subscribe({
       next: this.consoleBagtagPrinter.push,
       error: this.consoleBagtagPrinter.push
     })
@@ -172,7 +189,7 @@ export class pocEmbrossComponent implements OnDestroy{
     let template = this.BagtagPrinterPectab;
     //template = JSON.parse(template);
     this.consoleBagtagPrinter.push(JSON.stringify({ key: '[READ_TEXTAREA_BAGTAG_PECTAB]', value: 'true' }));
-    this.bagtagPrinterServ.load([template]);
+    this.bagtagPrinterServ.load(template);
   }
 
   printBagtagPrinterCustom() {
