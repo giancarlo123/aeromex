@@ -130,6 +130,10 @@ export class ReviewSeatsComponent implements OnInit {
     }
   }
 
+  get hasPassengerToCheckIn(){
+    let passengersSelect = this.passengers.find((selected) => selected.isSelectedToCheckin == true && !selected.checkinStatus);
+    return passengersSelect ? true : false;
+  }
   //#endregion Functions internals
 
   //#region Apis
@@ -139,7 +143,11 @@ export class ReviewSeatsComponent implements OnInit {
   //#region Events
 
   onBack() {
-    this._router.navigate(['/menuPassengerSelection']);
+    if(this.hasPassengerToCheckIn){
+      this._router.navigate(['/choose-passagers']);
+    }else{
+      this._router.navigate(['/menuPassengerSelection']);
+    }
   }
 
   onSelect() {

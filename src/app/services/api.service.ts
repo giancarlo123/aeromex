@@ -137,7 +137,6 @@ export class ApiService {
       currency: 'MXN',
       paymentEnabled: 'true',
     };
-
     const body: any = {
       _meta: {
         class: 'PurchaseOrder',
@@ -147,12 +146,10 @@ export class ApiService {
       paymentInfo: paymentAmount,
       authorizationResult: authResponse,
     };
-
     const params = new HttpParams({ fromObject: p });
-
     return this.http.post<any>(`${this.url}/po`, body, { params }).pipe(
       map((res) => {
-        return new PassengerMapper().checkIn(res);
+        return new PassengerMapper().checkIn(res,this._globalService.getPNRLookup());
       })
     );
   }

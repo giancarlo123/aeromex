@@ -57,6 +57,7 @@
   </div>
 
 </div>
+
 <app-am-loading *ngIf="loading"></app-am-loading>
 <app-am-footer
 (back)="onBack()"
@@ -64,9 +65,9 @@
 [currencyCode]="currencyCodeBags"
 [showBack]="true"
 [showContinue]="true"
-[isDisbaleContinue]="!hasBagsSelected || !hasBagsCarryon"
+[isDisbaleContinue]="isDisableContinue"
 [showTotal]="bagsToPay"
-textContinue="CONTINUAR"
+[textContinue]="textContinue"
 [totalFooter]="totalAmountBags"
 textOnBack= "REGRESAR"
 >
