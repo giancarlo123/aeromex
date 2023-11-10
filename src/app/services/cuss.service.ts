@@ -26,10 +26,11 @@ export class CussService {
   constructor(
     private clouds: CloudsService) {
   }
+
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
     // setup application manager
-    this.devMgr.setAppManager(this.appMgrOnChange.bind(this), this.appMgrOnActive, this.appMgrOnEvent);
+    this.devMgr.setAppManager(this.appMgrOnChange, this.appMgrOnActive, this.appMgrOnEvent);
     // add passport to device manager
 
     this.devMgr.addDevices(deviceIds.PASSPORT_READER, () =>{}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
@@ -66,13 +67,13 @@ export class CussService {
   appMgrOnChange(change) {
     const { key, value } = change;
     console.log('[appMgrOnChange]', change);
-    if (key == "kioskId") {
+    /*if (key == "kioskId") {
       if (value) {
         console.log('***********[kioskId]: ', value, change, "*****************");
         this.KioskID = value;
         // this.clouds.hideClouds();
       }
-    }
+    }*/
   }
 
   get KioskIdS() {

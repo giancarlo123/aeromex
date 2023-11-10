@@ -21,20 +21,28 @@ export class BarcodeDeviceService implements DeviceInt {
   }
 
   disable(): void {
-    console.log('esta disable el barcode Reader');
+    console.log('[esta disable el barcode Reader]');
     if (this.device) {
-      this.device.disable()
       this.device.OnDeviceEvent = null;
+      this.device.disable()
     }
   }
   enable(): void {
-    if (this.cussService.getDeviceManager()) {
-      this.device = this.cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER)
+    const deviceManager = this.cussService.getDeviceManager();
+    if (deviceManager) {
+      this.device = deviceManager.getDevice(deviceIds.BARCODE_READER);
       if (this.device) {
-        console.log('esta ok el barcode Reader');
-        this.device.enable();
+        console.log('[esta ok el barcode Reader]', this.device);
         this.device.OnDeviceEvent = this.callback;
+        this.device.enable();
       }
+    }
+  }
+
+  read(): void {
+    if (this.device) {
+        console.log('se habilita la lectura del scanner');
+        this.device.read();
     }
   }
 
@@ -75,8 +83,9 @@ export class BarcodeDeviceService implements DeviceInt {
         this.cloudServ.hideClouds();
         break;
       case 'statusChange':
+        console.log('[statusChange - barcode]',event)
         if (event.value[0] > 300 && event.value[0] < 310) {
-          this.cussService.getOOSManager().completeTransaction(true);
+          //this.cussService.getOOSManager().completeTransaction(true);
         }
         break;
     }
