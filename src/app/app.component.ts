@@ -24,7 +24,7 @@ export class AppComponent implements OnInit, OnDestroy {
       private localServ: LocalDataService,
       private airportServ: AirportsService,
       private apiServ: ApiService,
-      private cussServ: CussService,
+      //private cussServ: CussService,
       private activatedRoute: ActivatedRoute,
   ) {
     translate.use('es-MX');
@@ -36,21 +36,21 @@ export class AppComponent implements OnInit, OnDestroy {
       this.loadCountries();
 
     }
-    this.activatedRoute.queryParams.subscribe(params => {
+    /*this.activatedRoute.queryParams.subscribe(params => {
       const KioskID = params.KioskID;
       if(KioskID !== undefined) {
         this.cussServ.KioskID = KioskID;
-       
+
       }
-})
-this.cussServ.connect();
+    })*/
+    //this.cussServ.connect();
   }
 
   ngOnDestroy(): void {
         throw new Error('Method not implemented.');
     }
   ngOnInit(): void {
-   
+
     // const KioskId = this.getKioskIDByURL();
     // if(KioskId){
     //   this.cussServ.KioskID = KioskId;
