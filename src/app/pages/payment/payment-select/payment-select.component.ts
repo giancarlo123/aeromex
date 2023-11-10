@@ -64,5 +64,13 @@ export class PaymentSelectComponent implements OnInit {
   onEditCart() {
     this._router.navigate(['/payment/editCart']);
   }
+
+  onBack(){
+    this._router.navigate(['/review-bags/bagSelection']);
+  }
+
+  onContinuar(){
+    this._router.navigate(['/payment/payment']);
+  }
   //#endregion Events
 }

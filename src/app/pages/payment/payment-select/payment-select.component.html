@@ -46,7 +46,9 @@
 </div>
 <app-am-footer
   [showBack]="true"
-  [showContinue]="false"
+  [showContinue]="true"
+  (continue)="onContinuar()"
+  (back)="onBack()"
   [showTotal]="true"
   textOnBack="REGRESAR"
   [totalFooter]="this.cart?.total"

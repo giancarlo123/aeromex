@@ -41,7 +41,9 @@ export class PaymentComponent implements OnInit {
     this.passengerSelected = this._globalService.getPassengers();
     this.language = this._traslateService.currentLang;
     this.cart = this._globalService.getCart();
-    this.cartPnrUpdate(this._globalService.buildCardBags());
+    setTimeout(()=>{
+      this._router.navigate(['/payment/payment-success']);
+    }, 2000);
   }
 
   sendBagsToCart() {
@@ -99,13 +101,13 @@ export class PaymentComponent implements OnInit {
   //#endregion Functions internals
 
   //#region Apis
-  cartPnrUpdate(postData: CartRequestPNRInt) {
+  /*cartPnrUpdate(postData: CartRequestPNRInt) {
     this._seatService.cartPnrUpdate(this.reservation.flightSummary.cartId, postData).subscribe({
       next: (response) => {},
       error(error: any) {},
       complete: () => { },
     })
-  }
+  }*/
   //#endregion Apis
 
   //#region Events

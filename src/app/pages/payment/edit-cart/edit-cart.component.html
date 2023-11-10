@@ -39,9 +39,10 @@
   </button>
 </div>
 <app-am-footer
-  (back)="onBack()"
-  [flow]="flowFooter.PAYMENT"
   [showBack]="true"
   [showContinue]="false"
-  [showTotal]="true">
-</app-am-footer>
+  [showTotal]="true"
+  textOnBack="REGRESAR"
+  [totalFooter]="this.cart?.total"
+  [currencyCode]="this.cart?.currencyCode"
+></app-am-footer>
