@@ -1,130 +1,130 @@
 <div id="poc-cuss">
-  <div class="container">
-
-      <div class="row">
-          <div class="col-md-4">
-              <h3 style="color: #000;">TEST-CUSS</h3>
-          </div>
+    <div class="container">
+  
+        <div class="row">
+            <div class="col-md-4">
+                <h3 style="color: #000;">TEST-CUSS</h3>
+            </div>
+        </div>
+      <div>
+        <button class="btn mx-1 btn-secondary" [ngClass]="{'btn-success': isConnect()}" (click)="onConnect()">Connect</button>
       </div>
-    <div>
-      <button class="btn mx-1 btn-secondary" [ngClass]="{'btn-success': isConnect()}" (click)="onConnect()">Connect</button>
+  
+  
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card-amount">
+                    <h4>BARCODE READER</h4>
+                    <div class="actions">
+                        <button class="btn mx-1 btn-sm btn-primary" (click)="enableBarcodeReader()">Enable
+                        </button>
+                        <button class="btn mx-1 btn-sm btn-danger" (click)="disableBarcodeReader()">Disable
+                        </button>
+                        <button class="btn mx-1 btn-sm btn-info" (click)="readBarcodeReader()">Read
+                        </button>
+                    </div>
+                    <div class="terminal">
+                        <p *ngFor="let item of consoleBarcodeReader">> {{item}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card-amount">
+                    <h4>PASSPORT READER</h4>
+                    <div class="actions">
+                        <button class="btn mx-1 btn-sm btn-primary" (click)="enablePassportReader()">Enable
+                        </button>
+                        <button class="btn mx-1 btn-sm btn-danger" (click)="disablePassportReader()">Disable
+                        </button>
+                        <button class="btn mx-1 btn-sm btn-info" (click)="readPassportReader()">Read
+                        </button>
+                        <button class="btn mx-1 btn-sm btn-info" (click)="emulateReadPassportReader()">Emulate
+                            read
+                        </button>
+                    </div>
+                    <div class="terminal">
+                        <p *ngFor="let item of consolePassportReader">> {{item}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card-amount">
+                    <h4>Atb Printer</h4>
+                    <div class="actions">
+                        <button class="btn mx-1 btn-sm btn-primary" (click)="enableAtbPrinter()">Enable
+                        </button>
+                        <button class="btn mx-1 btn-sm btn-danger" (click)="disableAtbPrinter()">Disable
+                        </button>
+                        <button class="btn mx-1 btn-sm btn-warning" (click)="isOKAtbPrinter()">Is Ok?
+                        </button>
+                        <button class="btn mx-1 btn-sm btn-success" (click)="printAtbPrinter()">Print
+                        </button>
+                    </div>
+                    <div class="terminal">
+                        <p *ngFor="let item of consoleAtbPrinter">> {{item}}</p>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p>Pectab</p>
+                            <textarea  [(ngModel)]="AtbPrinterPectab" style="width: 100%;"
+                                      rows="5"></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <p>Value</p>
+                            <textarea [(ngModel)]="AtbPrinterValue" style="width: 100%;"
+                                      rows="5"></textarea>
+                        </div>
+                        <div class="col-md-12">
+                            <button class="btn mx-1 btn-sm btn-info" (click)="AtbPrinterLoad()">Load Pectab
+                            </button>
+                            <button class="btn mx-1 btn-sm btn-info" (click)="AtbPrinterData()">Print
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card-amount">
+                    <h4>BagTag</h4>
+                    <div class="actions">
+                        <button class="btn mx-1 btn-sm btn-primary" (click)="enableBagtagPrinter()">Enable
+                        </button>
+                        <button class="btn mx-1 btn-sm btn-danger" (click)="disableBagtagPrinter()">Disable
+                        </button>
+                        <button class="btn mx-1 btn-sm btn-success" (click)="printBagtagPrinter()">Print Example
+                        </button>
+                        <button class="btn mx-1 btn-sm btn-warning" (click)="printBagtagClear()">Clear Terminal
+                        </button>
+                    </div>
+                    <div class="terminal">
+                        <p *ngFor="let item of consoleBagtagPrinter">> {{item}}</p>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p>Pectab</p>
+                            <textarea [(ngModel)]="BagtagPrinterPectab" style="width: 100%;"
+                                rows="5"></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <p>Value</p>
+                            <textarea [(ngModel)]="BagtagPrinterValue" style="width: 100%;"
+                                rows="5"></textarea>
+                        </div>
+                        <div class="col-md-12">
+                            <button class="btn mx-1 btn-sm btn-info" (click)="loadBagtagPrinter()">Load Pectab
+                            </button>
+                            <button class="btn mx-1 btn-sm btn-info" (click)="printBagtagPrinterCustom()">Print
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+  
+        </div>
     </div>
-
-
-      <div class="row mt-4">
-          <div class="col-md-6">
-              <div class="card-amount">
-                  <h4>BARCODE READER</h4>
-                  <div class="actions">
-                      <button class="btn mx-1 btn-sm btn-primary" (click)="enableBarcodeReader()">Enable
-                      </button>
-                      <button class="btn mx-1 btn-sm btn-danger" (click)="disableBarcodeReader()">Disable
-                      </button>
-                      <button class="btn mx-1 btn-sm btn-info" (click)="readBarcodeReader()">Read
-                      </button>
-                  </div>
-                  <div class="terminal">
-                      <p *ngFor="let item of consoleBarcodeReader">> {{item}}</p>
-                  </div>
-              </div>
-          </div>
-          <div class="col-md-6">
-              <div class="card-amount">
-                  <h4>PASSPORT READER</h4>
-                  <div class="actions">
-                      <button class="btn mx-1 btn-sm btn-primary" (click)="enablePassportReader()">Enable
-                      </button>
-                      <button class="btn mx-1 btn-sm btn-danger" (click)="disablePassportReader()">Disable
-                      </button>
-                      <button class="btn mx-1 btn-sm btn-info" (click)="readPassportReader()">Read
-                      </button>
-                      <button class="btn mx-1 btn-sm btn-info" (click)="emulateReadPassportReader()">Emulate
-                          read
-                      </button>
-                  </div>
-                  <div class="terminal">
-                      <p *ngFor="let item of consolePassportReader">> {{item}}</p>
-                  </div>
-              </div>
-          </div>
-      </div>
-      <hr>
-      <div class="row">
-          <div class="col-md-12">
-              <div class="card-amount">
-                  <h4>Atb Printer</h4>
-                  <div class="actions">
-                      <button class="btn mx-1 btn-sm btn-primary" (click)="enableAtbPrinter()">Enable
-                      </button>
-                      <button class="btn mx-1 btn-sm btn-danger" (click)="disableAtbPrinter()">Disable
-                      </button>
-                      <button class="btn mx-1 btn-sm btn-warning" (click)="isOKAtbPrinter()">Is Ok?
-                      </button>
-                      <button class="btn mx-1 btn-sm btn-success" (click)="printAtbPrinter()">Print
-                      </button>
-                  </div>
-                  <div class="terminal">
-                      <p *ngFor="let item of consoleAtbPrinter">> {{item}}</p>
-                  </div>
-                  <div class="row">
-                      <div class="col-md-6">
-                          <p>Pectab</p>
-                          <textarea  [(ngModel)]="AtbPrinterPectab" style="width: 100%;"
-                                    rows="5"></textarea>
-                      </div>
-                      <div class="col-md-6">
-                          <p>Value</p>
-                          <textarea [(ngModel)]="AtbPrinterValue" style="width: 100%;"
-                                    rows="5"></textarea>
-                      </div>
-                      <div class="col-md-12">
-                          <button class="btn mx-1 btn-sm btn-info" (click)="AtbPrinterLoad()">Load Pectab
-                          </button>
-                          <button class="btn mx-1 btn-sm btn-info" (click)="AtbPrinterData()">Print
-                          </button>
-                      </div>
-                  </div>
-              </div>
-          </div>
-      </div>
-      <div class="row mt-4">
-          <div class="col-md-12">
-              <div class="card-amount">
-                  <h4>BagTag</h4>
-                  <div class="actions">
-                      <button class="btn mx-1 btn-sm btn-primary" (click)="enableBagtagPrinter()">Enable
-                      </button>
-                      <button class="btn mx-1 btn-sm btn-danger" (click)="disableBagtagPrinter()">Disable
-                      </button>
-                      <button class="btn mx-1 btn-sm btn-success" (click)="printBagtagPrinter()">Print Example
-                      </button>
-                      <button class="btn mx-1 btn-sm btn-warning" (click)="printBagtagClear()">Clear Terminal
-                      </button>
-                  </div>
-                  <div class="terminal">
-                      <p *ngFor="let item of consoleBagtagPrinter">> {{item}}</p>
-                  </div>
-                  <div class="row">
-                      <div class="col-md-6">
-                          <p>Pectab</p>
-                          <textarea [(ngModel)]="BagtagPrinterPectab" style="width: 100%;"
-                              rows="5"></textarea>
-                      </div>
-                      <div class="col-md-6">
-                          <p>Value</p>
-                          <textarea [(ngModel)]="BagtagPrinterValue" style="width: 100%;"
-                              rows="5"></textarea>
-                      </div>
-                      <div class="col-md-12">
-                          <button class="btn mx-1 btn-sm btn-info" (click)="loadBagtagPrinter()">Load Pectab
-                          </button>
-                          <button class="btn mx-1 btn-sm btn-info" (click)="printBagtagPrinterCustom()">Print
-                          </button>
-                      </div>
-                  </div>
-              </div>
-          </div>
-
-      </div>
   </div>
-</div>
