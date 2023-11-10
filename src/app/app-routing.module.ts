@@ -4,8 +4,8 @@ import { RouterModule, Routes } from '@angular/router';
 const routes: Routes = [
   {
     path: '',
-    loadComponent: () => import('./pages/initial/initial.component').then(m => m.InitialComponent),
-
+    //loadComponent: () => import('./pages/initial/initial.component').then(m => m.InitialComponent),
+    loadComponent: () => import('./cuss/pocEmbross.component').then(m => m.EmbrossComponent)
   },
   {
     path: 'languages',
