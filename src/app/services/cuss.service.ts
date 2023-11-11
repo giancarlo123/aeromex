@@ -73,7 +73,7 @@ export class CussService {
         console.log('***********[kioskId]: ', value, change, "*****************");
         // this.KioskID$.next(value)
         this.KioskID = value;
-        this.clouds.hideClouds()
+        // this.clouds.hideClouds()
       }
     }
   }
