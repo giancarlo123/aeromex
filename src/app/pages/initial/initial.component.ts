@@ -18,6 +18,7 @@ import {MessagesService} from "@services/messages.service";
 import {PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService} from "@services/devices/";
 import {TypesErrors} from "@enums/errors.enum";
 import { BagtagprinterDeviceService } from '@app/services/devices/bagtagprinter-device.service';
+import { CussService } from '@app/services/cuss.service';
 @Component({
   standalone: true,
   selector: 'app-initial',
@@ -57,16 +58,17 @@ export class InitialComponent implements OnInit, OnDestroy {
     private barcodeServ: BarcodeDeviceService,
     private passportReaderServ: PassportReaderDeviceService,
     private atbPrinter: ATBPrinterDeviceService,
-    private bagTagPrinter: BagtagprinterDeviceService
+    private bagTagPrinter: BagtagprinterDeviceService,
+
   ) {
-    this.barcodeServ.enable();
-    passportReaderServ.enable();
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
     }) */
   }
 
   ngOnInit(): void {
+    this.barcodeServ.enable();
+    this.passportReaderServ.enable();
     this.global.clearAll()
     this.keyboardServ.destroy();
     const cmsSuscribe = this.imagesServ.connectCms().subscribe( res => {
@@ -166,3 +168,4 @@ export class InitialComponent implements OnInit, OnDestroy {
     this.messages.infoMessage('aperro', data.toString())
   }
 }
+
