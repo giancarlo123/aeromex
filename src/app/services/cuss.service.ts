@@ -69,7 +69,7 @@ export class CussService {
     const { key, value } = change;
     console.log('[appMgrOnChange]', change);
     if (key == "kioskId") {
-      if (value ) {
+      if (value && value !== undefined) {
         console.log('***********[kioskId]: ', value, change, "*****************");
         this.KioskID$.next(value)
         this.KioskID = value;
