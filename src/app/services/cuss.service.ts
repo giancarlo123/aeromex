@@ -69,9 +69,9 @@ export class CussService {
     const { key, value } = change;
     console.log('[appMgrOnChange]', change);
     if (key == "kioskId") {
-      if (value) {
+      if (value ) {
         console.log('***********[kioskId]: ', value, change, "*****************");
-        this.KioskID$.next(value)
+        // this.KioskID$.next(value)
         this.KioskID = value;
         this.clouds.hideClouds()
       }
