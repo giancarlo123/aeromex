@@ -267,6 +267,6 @@ export class EmbrossComponent implements OnDestroy {
   }
 
   isConnect() {
-    return this.cuss.isConnect();
+    return this.cuss?.isConnect();
   }
 }
