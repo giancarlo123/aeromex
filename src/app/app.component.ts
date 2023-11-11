@@ -9,7 +9,7 @@ import { AirportsService } from '@services/airports.service';
 import { ApiService } from './services/api.service';
 import {CussService} from "@services/cuss.service";
 import {CloudsService} from "@services/clouds.service";
-import {ActivatedRoute} from "@angular/router";
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -24,8 +24,8 @@ export class AppComponent implements OnInit, OnDestroy {
       private localServ: LocalDataService,
       private airportServ: AirportsService,
       private apiServ: ApiService,
-      //private cussServ: CussService,
-      private activatedRoute: ActivatedRoute,
+      private cussServ: CussService,
+      private clouds: CloudsService
   ) {
     translate.use('es-MX');
     this.loadAirports();
@@ -36,31 +36,22 @@ export class AppComponent implements OnInit, OnDestroy {
       this.loadCountries();
 
     }
-    /*this.activatedRoute.queryParams.subscribe(params => {
-      const KioskID = params.KioskID;
-      if(KioskID !== undefined) {
-        this.cussServ.KioskID = KioskID;
-
-      }
-    })*/
-    //this.cussServ.connect();
   }
 
   ngOnDestroy(): void {
         throw new Error('Method not implemented.');
     }
   ngOnInit(): void {
-
-    // const KioskId = this.getKioskIDByURL();
-    // if(KioskId){
-    //   this.cussServ.KioskID = KioskId;
-    //   this.getKioskProfile(KioskId);
-    //   this.isReady = true;
-    // }
-    // else {
-    //   this.cussServ.connect();
-    //   this.findKioksID();
-    // }
+    const KioskId = this.getKioskIDByURL();
+    if(KioskId){
+      this.cussServ.KioskID = KioskId;
+      this.getKioskProfile(KioskId);
+      this.isReady = true;
+    }
+    else {
+      this.cussServ.connect();
+      this.findKioksID();
+    }
   }
 
   loadLoyaltyPrograms() {
@@ -143,18 +134,18 @@ export class AppComponent implements OnInit, OnDestroy {
     });
   }
 
-  // findKioksID() {
-  //   this.cussServ.getKioskInfo().subscribe({
-  //     next: (id )=> {
-  //       console.log('[id]: ', id)
-  //     if (id){
-  //       this.getKioskProfile(id);
-  //       this.isReady = true;
+  findKioksID() {
+    this.cussServ.getKioskInfo().subscribe({
+      next: (id )=> {
+        console.log('[id]: ', id)
+      if (id){
+        this.getKioskProfile(id);
+        this.isReady = true;
 
-  //     }}
-  //   });
+      }}
+    });
 
-  // }
+  }
 
   getKioskIDByURL(): string {
     const url = window.location.href;

@@ -5,17 +5,15 @@ import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '..
 import OosManager from '@cuss/embross/devices/oosManager';
 import { getKeyByValue } from '@cuss/embross/utils/helper';
 import { CloudsService } from './clouds.service'
-import {BehaviorSubject, Observable, retry, Subject} from "rxjs";
+import { Observable, Subject } from "rxjs";
 
-/*
 @Injectable({
   providedIn: 'root'
-})*/
-
+})
 export class CussService {
   devMgr: DeviceManager;
   transferInfo = null;
-  KioskID$: Subject<any> = new Subject<any>();
+  KioskID$ = new Subject<any>();
   _KioskID = null;
   specialCountryCodeMapping = {
     "D": "DE"
@@ -25,11 +23,11 @@ export class CussService {
   errorsTypes = ['DECLINED', 'FAILURE', 'CANCEL'];
   statusOnDevices = new DeviceStatus();
   seatMap = null;
-  constructor()
-  {
-    this.connect();
+//   $parsedbardCode: Subject<any> = new Subject<any>();
+  constructor(
+    private clouds: CloudsService) {
+      this.connect();
   }
-
   connect() {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
     // setup application manager
@@ -42,13 +40,13 @@ export class CussService {
     this.devMgr.addDevices(deviceIds.BARCODE_READER, () => {}, this.isDeviceRequired(deviceIds.BARCODE_READER));
     // setup ATBPrinter
 
-    this.devMgr.addDevices(deviceIds.ATB_PRINTER, () => {}, this.isDeviceRequired(deviceIds.ATB_PRINTER));
-    // setup BagtagPrinter
+    // this.devMgr.addDevices(deviceIds.ATB_PRINTER, () => {}, this.isDeviceRequired(deviceIds.ATB_PRINTER));
+    // // setup BagtagPrinter
 
 
-    this.devMgr.addDevices(deviceIds.BAGTAG_PRINTER, () => {}, this.isDeviceRequired(deviceIds.BAGTAG_PRINTER));
+    // this.devMgr.addDevices(deviceIds.BAGTAG_PRINTER, () => {}, this.isDeviceRequired(deviceIds.BAGTAG_PRINTER));
 
-    this.devMgr.addDevices(deviceIds.BAGGAGE_SCALE, () => {}, this.isDeviceRequired(deviceIds.BAGGAGE_SCALE));
+    // this.devMgr.addDevices(deviceIds.BAGGAGE_SCALE, () => {}, this.isDeviceRequired(deviceIds.BAGGAGE_SCALE));
 
     // this.devMgr.addDevices(deviceIds.PAYMENT, () => {}, this.isDeviceRequired(deviceIds.PAYMENT));
     // setup cussAccessibility
@@ -70,22 +68,17 @@ export class CussService {
   appMgrOnChange(change) {
     const { key, value } = change;
     console.log('[appMgrOnChange]', change);
-    /*if (key == "kioskId") {
+    if (key == "kioskId") {
       if (value) {
         console.log('***********[kioskId]: ', value, change, "*****************");
+        this.KioskID$.next(value)
         this.KioskID = value;
-        // this.clouds.hideClouds();
+        this.clouds.hideClouds()
       }
-    }*/
-  }
-
-  get KioskIdS() {
-    return this.KioskID$.asObservable();
+    }
   }
   set KioskID(KioskId) {
-    console.log("[set KioskID]: ", KioskId )
     this._KioskID = KioskId;
-    this.KioskID$.next(KioskId);
   }
 
   get KioskID () {
@@ -96,12 +89,9 @@ export class CussService {
     return this.KioskID$.asObservable();
   }
 
-  OnConnected  = () => {
+  OnConnected = () => {
     if (this.getDeviceManager()) {
-      //this.clouds.showClouds()
-      console.log("[OnConnected - CONNECTED_DEVMANG]", this.getDeviceManager());
-      console.log('[OnConnected - this]', this);
-
+      this.clouds.showClouds()
       if (this.getDeviceManager().setLogger('appManager', true)) {
         // default log file
         this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'DeviceManager opened');
@@ -109,6 +99,7 @@ export class CussService {
         this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, '***** Application build date: ' + this.getBuildDate());
       } else {
         console.log('appManager log not initialized!!!');
+
       }
       // send version
       this.getDeviceManager().appManager.sendVersion(this.getVersion(), true);
@@ -119,7 +110,8 @@ export class CussService {
     }
   }
 
-  OnSocketOpened  = (restarting) =>  {
+  OnSocketOpened = (restarting) => {
+    console.log("[restarting]", restarting);
     if(this.getDeviceManager()) {
       if (restarting) {
         this.getDeviceManager()?.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened - restarting');
@@ -139,6 +131,7 @@ export class CussService {
   onActive(evt) {
     this.devMgr.sendLogMsg(TraceLevels.LOG_TRACE, 'deviceName - main evt: ' + evt.key + ' ' + evt.value);
     // continue notification if active is true
+
     console.log("[onActive]: ", evt);
     if (evt.value) {
       this.appMgrOnActive();
@@ -409,7 +402,7 @@ export class CussService {
     }
   }
 
-  //#region Scale
+//#region Scale
   CarryOn = () => {
     const carryon = this.getDeviceManager().getDevice(deviceIds.CARRY_ON);
     return {
@@ -459,5 +452,5 @@ export class CussService {
         break;
     }
   }
-  //#endregion Scale
+
 }
