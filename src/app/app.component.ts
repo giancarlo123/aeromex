@@ -36,22 +36,23 @@ export class AppComponent implements OnInit, OnDestroy {
       this.loadCountries();
 
     }
+    this.cussServ.connect();
   }
 
   ngOnDestroy(): void {
         throw new Error('Method not implemented.');
     }
   ngOnInit(): void {
-    const KioskId = this.getKioskIDByURL();
-    if(KioskId){
-      this.cussServ.KioskID = KioskId;
-      this.getKioskProfile(KioskId);
-      this.isReady = true;
-    }
-    else {
-      this.cussServ.connect();
-      this.findKioksID();
-    }
+    // const KioskId = this.getKioskIDByURL();
+    // if(KioskId){
+    //   this.cussServ.KioskID = KioskId;
+    //   this.getKioskProfile(KioskId);
+    //   this.isReady = true;
+    // }
+    // else {
+     
+    //   this.findKioksID();
+    // }
   }
 
   loadLoyaltyPrograms() {
@@ -134,18 +135,18 @@ export class AppComponent implements OnInit, OnDestroy {
     });
   }
 
-  findKioksID() {
-    this.cussServ.getKioskInfo().subscribe({
-      next: (id )=> {
-        console.log('[id]: ', id)
-      if (id){
-        this.getKioskProfile(id);
-        this.isReady = true;
+  // findKioksID() {
+  //   this.cussServ.getKioskInfo().subscribe({
+  //     next: (id )=> {
+  //       console.log('[id]: ', id)
+  //     if (id){
+  //       this.getKioskProfile(id);
+  //       this.isReady = true;
 
-      }}
-    });
+  //     }}
+  //   });
 
-  }
+  // }
 
   getKioskIDByURL(): string {
     const url = window.location.href;
