@@ -10,14 +10,15 @@ import { CloudsService } from "@services/clouds.service";
   providedIn: 'root'
 })
 export class BarcodeDeviceService implements DeviceInt {
-
   device: Device;
   listen$: Subject<any> = new Subject<any>()
+  cussService: CussService;
+
   constructor(
-    private cussService: CussService,
+    //private cussService: CussService,
     private cloudServ: CloudsService
   ) {
-
+    this.cussService = new CussService();
   }
 
   disable(): void {
