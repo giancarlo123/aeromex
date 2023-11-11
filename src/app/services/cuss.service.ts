@@ -11,9 +11,9 @@ import { Observable, Subject,BehaviorSubject } from "rxjs";
   providedIn: 'root'
 })
 export class CussService {
-  devMgr = new DeviceManager('127.0.0.1', 8800, false,'YYZ');
+  devMgr = new DeviceManager('127.0.0.1', 8800, false);
   transferInfo = null;
-  KioskID$ = new BehaviorSubject<any>('0')
+  // KioskID$ = new BehaviorSubject<any>('0')
   _KioskID = null;
   specialCountryCodeMapping = {
     "D": "DE"
@@ -69,30 +69,30 @@ export class CussService {
   appMgrOnChange(change) {
     const { key, value } = change;
     console.log('[appMgrOnChange]', change);
-    if (key == "kioskId") {
-      if (value) {
-        console.log('***********[kioskId]: ', value, change, "*****************");
-        console.log('Valude',value);
-        console.log('this.KioskID$',this.KioskID$);
+    // if (key == "kioskId") {
+    //   if (value) {
+    //     console.log('***********[kioskId]: ', value, change, "*****************");
+    //     console.log('Valude',value);
+    //     console.log('this.KioskID$',this.KioskID$);
         
         
-        // this.KioskID$.next(value)
-        this.KioskID = value;
-        // this.clouds.hideClouds()
-      }
-    }
+    //     // this.KioskID$.next(value)
+    //     this.KioskID = value;
+    //     // this.clouds.hideClouds()
+    //   }
+    // }
   }
-  set KioskID(KioskId) {
-    this._KioskID = KioskId;
-  }
+  // set KioskID(KioskId) {
+  //   this._KioskID = KioskId;
+  // }
 
-  get KioskID () {
-    return this._KioskID
-  }
+  // get KioskID () {
+  //   return this._KioskID
+  // }
 
-  getKioskInfo(): Observable<string> {
-    return this.KioskID$.asObservable();
-  }
+  // getKioskInfo(): Observable<string> {
+  //   return this.KioskID$.asObservable();
+  // }
 
   OnConnected = () => {
     if (this.getDeviceManager()) {
