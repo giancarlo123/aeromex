@@ -11,7 +11,7 @@ import { Observable, Subject,BehaviorSubject } from "rxjs";
   providedIn: 'root'
 })
 export class CussService {
-  devMgr: DeviceManager;
+  devMgr = new DeviceManager('127.0.0.1', 8800, false);
   transferInfo = null;
   KioskID$ = new BehaviorSubject<any>('0')
   _KioskID = null;
@@ -29,7 +29,8 @@ export class CussService {
       this.connect();
   }
   connect() {
-    this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
+    console.log('this.devMgr',this.devMgr);
+    
     // setup application manager
     this.devMgr.setAppManager(this.appMgrOnChange, this.appMgrOnActive, this.appMgrOnEvent);
     // add passport to device manager
@@ -69,9 +70,9 @@ export class CussService {
     const { key, value } = change;
     console.log('[appMgrOnChange]', change);
     if (key == "kioskId") {
-      if (value && value !== undefined) {
+      if (value) {
         console.log('***********[kioskId]: ', value, change, "*****************");
-        this.KioskID$.next(value)
+        // this.KioskID$.next(value)
         this.KioskID = value;
         // this.clouds.hideClouds()
       }
