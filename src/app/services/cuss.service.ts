@@ -11,7 +11,7 @@ import { Observable, Subject,BehaviorSubject } from "rxjs";
   providedIn: 'root'
 })
 export class CussService {
-  devMgr = new DeviceManager('127.0.0.1', 8800, false);
+  devMgr = new DeviceManager('127.0.0.1', 8800, false,'YYZ');
   transferInfo = null;
   KioskID$ = new BehaviorSubject<any>('0')
   _KioskID = null;
@@ -72,6 +72,10 @@ export class CussService {
     if (key == "kioskId") {
       if (value) {
         console.log('***********[kioskId]: ', value, change, "*****************");
+        console.log('Valude',value);
+        console.log('this.KioskID$',this.KioskID$);
+        
+        
         // this.KioskID$.next(value)
         this.KioskID = value;
         // this.clouds.hideClouds()
