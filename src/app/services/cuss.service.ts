@@ -7,9 +7,11 @@ import { getKeyByValue } from '@cuss/embross/utils/helper';
 import { CloudsService } from './clouds.service'
 import {BehaviorSubject, Observable, retry, Subject} from "rxjs";
 
+/*
 @Injectable({
   providedIn: 'root'
-})
+})*/
+
 export class CussService {
   devMgr: DeviceManager;
   transferInfo = null;
@@ -23,8 +25,9 @@ export class CussService {
   errorsTypes = ['DECLINED', 'FAILURE', 'CANCEL'];
   statusOnDevices = new DeviceStatus();
   seatMap = null;
-  constructor(
-    private clouds: CloudsService) {
+  constructor()
+  {
+    this.connect();
   }
 
   connect() {
@@ -95,7 +98,7 @@ export class CussService {
 
   OnConnected  = () => {
     if (this.getDeviceManager()) {
-      this.clouds.showClouds()
+      //this.clouds.showClouds()
       console.log("[OnConnected - CONNECTED_DEVMANG]", this.getDeviceManager());
       console.log('[OnConnected - this]', this);
 
@@ -406,7 +409,7 @@ export class CussService {
     }
   }
 
-//#region Scale
+  //#region Scale
   CarryOn = () => {
     const carryon = this.getDeviceManager().getDevice(deviceIds.CARRY_ON);
     return {
@@ -456,5 +459,5 @@ export class CussService {
         break;
     }
   }
-
+  //#endregion Scale
 }

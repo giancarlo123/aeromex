@@ -37,8 +37,10 @@ export class EmbrossComponent implements OnDestroy {
   atbPrinterServ: any;
   bagtagPrinterServ: any;
   //barcodeSer: BarcodeDeviceService;
+  cuss: CussService;
+
   constructor(
-    private cuss: CussService,
+    //private cuss: CussService,
     private clouds: CloudsService,
     private barcodeSer: BarcodeDeviceService
   ) //private passportSer: PassportReaderDeviceService,
