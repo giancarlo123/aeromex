@@ -64,6 +64,14 @@ const routes: Routes = [
     loadChildren: () => import('./pages/printing-boarding-passes/printing-boarding-passes.module').then(m => m.PrintingBoardingPassesModule)
   },
   {
+    path: 'printingBoardinPasses2',
+    loadChildren: () => import('./pages/printing-boarding-passes2/printing-boarding-passes2.module').then(m => m.PrintingBoardingPassesModule2)
+  },
+  {
+    path: 'printingBoardinPasses3',
+    loadChildren: () => import('./pages/printing-boarding-passes3/printing-boarding-passes3.module').then(m => m.PrintingBoardingPassesModule3)
+  },
+  {
     path: 'pax',
     loadChildren: () => import('./pages/pax/pax.module').then(m => m.PaxModule)
   },
