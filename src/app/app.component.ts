@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { TranslateService } from "@ngx-translate/core";
 import { ImagesCmsService } from '@services/images-cms.service';
 import { ErrorInt } from '@interfaces/';
@@ -8,14 +8,14 @@ import { Airports, LoyaltyPrograms } from '@models/index';
 import { AirportsService } from '@services/airports.service';
 import { ApiService } from './services/api.service';
 import {CussService} from "@services/cuss.service";
-import {ActivatedRoute} from "@angular/router";
+import {CloudsService} from "@services/clouds.service";
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements OnInit, OnDestroy {
   title = 'kioskos';
   isReady = false;
   constructor(
@@ -24,8 +24,8 @@ export class AppComponent implements OnInit {
       private localServ: LocalDataService,
       private airportServ: AirportsService,
       private apiServ: ApiService,
-      //  private cussServ: CussService,
-      private activateRoute: ActivatedRoute,
+      private cussServ: CussService,
+      private clouds: CloudsService
   ) {
     translate.use('es-MX');
     this.loadAirports();
@@ -37,25 +37,21 @@ export class AppComponent implements OnInit {
 
     }
   }
-  ngOnInit(): void {
-    // let intent = 0;
-    // this.activateRoute.queryParams.subscribe({
-    //   next:  (params) => {
-    //     const KioskID = params.KioskID;
-    //     console.log("[ROUTE2]: ", params);
-    //     if (KioskID && intent > 0){
-    //       console.log("[KioskID]: ", KioskID);
-    //       // this.cussServ.KioskID = KioskID;
-    //       this.isReady = true;
-    //     }
-    //     else {
-    //       // this.cussServ.connect();
-    //       // this.findKioksID();
 
-    //     }
-    //     intent++;
-    //   }
-    // });
+  ngOnDestroy(): void {
+        throw new Error('Method not implemented.');
+    }
+  ngOnInit(): void {
+    const KioskId = this.getKioskIDByURL();
+    if(KioskId){
+      this.cussServ.KioskID = KioskId;
+      this.getKioskProfile(KioskId);
+      this.isReady = true;
+    }
+    else {
+      this.cussServ.connect();
+      this.findKioksID();
+    }
   }
 
   loadLoyaltyPrograms() {
@@ -131,23 +127,36 @@ export class AppComponent implements OnInit {
   }
 
   getKioskProfile(KioskID) {
-    this.apiServ.getKioskProfile().subscribe({
+    this.apiServ.getKioskProfile(KioskID).subscribe({
       next: (res) => console.log('res profile ', res),
       error: err => {},
       complete: () => {}
     });
   }
 
-  // findKioksID() {
-  //   this.cussServ.getKioskInfo().subscribe({
-  //     next: (id )=> {console.log('[id]: ', id)
-  //     if (id){
-  //       this.getKioskProfile(id);
-  //       this.isReady = true;
+  findKioksID() {
+    alert('[alert]:');
+    this.cussServ.getKioskInfo().subscribe({
+      next: (id )=> {
+        console.log('[id]: ', id)
+      if (id){
+        this.getKioskProfile(id);
+        this.isReady = true;
 
-  //     }}
-  //   });
+      }}
+    });
 
-  // }
+  }
+
+  getKioskIDByURL(): string {
+    const url = window.location.href;
+    const params = url.split("?")
+    let multipleParams  = params && params.length > 1 ? params[1].split("&").map(value => {
+      const elemnt = value.split("=");
+      const map = new Map();
+      return map.set(elemnt[0], elemnt[1]);
+    }) : [];
+    return multipleParams && multipleParams.length > 0? multipleParams[0].get('KioskID') : null;
+  }
 
 }
