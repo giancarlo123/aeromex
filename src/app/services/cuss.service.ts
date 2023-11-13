@@ -33,7 +33,7 @@ export class CussService {
     this.devMgr.setAppManager(this.appMgrOnChange, this.appMgrOnActive, this.appMgrOnEvent);
     // add passport to device manager
 
-    // this.devMgr.addDevices(deviceIds.PASSPORT_READER, () =>{}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
+    this.devMgr.addDevices(deviceIds.PASSPORT_READER, () =>{}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
 
     // setup barcodeReader
     this.devMgr.addDevices(deviceIds.BARCODE_READER, () => {}, this.isDeviceRequired(deviceIds.BARCODE_READER));
@@ -61,8 +61,6 @@ export class CussService {
       config.platformConfig.checkDeviceIntervalActive,
       false
     );
-    console.log('[desde el conect',this.getDeviceManager());
-    
     this.devMgr.connect();
   }
 
@@ -70,11 +68,11 @@ export class CussService {
     const { key, value } = change;
     console.log('[appMgrOnChange]', change);
     if (key == "kioskId") {
-      if (value) {
+      if (value ) {
         console.log('***********[kioskId]: ', value, change, "*****************");
-        this.KioskID$.next(value)
+        // this.KioskID$.next(value)
         this.KioskID = value;
-        this.clouds.hideClouds();
+        // this.clouds.hideClouds()
       }
     }
   }
@@ -93,9 +91,6 @@ export class CussService {
   OnConnected = () => {
     if (this.getDeviceManager()) {
       this.clouds.showClouds()
-      console.log("[CONNECTED_DEVMANG]", this.getDeviceManager());
-      console.log('[this]', this);
-
       if (this.getDeviceManager().setLogger('appManager', true)) {
         // default log file
         this.getDeviceManager().sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'DeviceManager opened');
@@ -115,6 +110,7 @@ export class CussService {
   }
 
   OnSocketOpened = (restarting) => {
+    console.log("[restarting]", restarting);
     if(this.getDeviceManager()) {
       if (restarting) {
         this.getDeviceManager()?.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened - restarting');
@@ -200,10 +196,7 @@ export class CussService {
   }
 
   getDeviceManager(): DeviceManager {
-    if(this.devMgr) {
-      return this.devMgr;
-    }
-    
+    return this.devMgr;
   }
 
   getOOSManager(): OosManager {
