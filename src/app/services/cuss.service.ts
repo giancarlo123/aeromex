@@ -32,21 +32,21 @@ export class CussService {
     this.devMgr = new DeviceManager('127.0.0.1', 8800, false);
     // setup application manager
     this.devMgr.setAppManager(this.appMgrOnChange, this.appMgrOnActive, this.appMgrOnEvent);
-    // add passport to device manager
+    // // add passport to device manager
 
-    this.devMgr.addDevices(deviceIds.PASSPORT_READER, () =>{}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
+    // this.devMgr.addDevices(deviceIds.PASSPORT_READER, () =>{}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
 
     // setup barcodeReader
-    this.devMgr.addDevices(deviceIds.BARCODE_READER, () => {}, this.isDeviceRequired(deviceIds.BARCODE_READER));
+    this.devMgr.addDevices(deviceIds.BARCODE_READER, this.barcodeCallback, this.isDeviceRequired(deviceIds.BARCODE_READER));
     // setup ATBPrinter
 
-    this.devMgr.addDevices(deviceIds.ATB_PRINTER, () => {}, this.isDeviceRequired(deviceIds.ATB_PRINTER));
-    // setup BagtagPrinter
+    // this.devMgr.addDevices(deviceIds.ATB_PRINTER, () => {}, this.isDeviceRequired(deviceIds.ATB_PRINTER));
+    // // setup BagtagPrinter
 
 
-    this.devMgr.addDevices(deviceIds.BAGTAG_PRINTER, () => {}, this.isDeviceRequired(deviceIds.BAGTAG_PRINTER));
+    // this.devMgr.addDevices(deviceIds.BAGTAG_PRINTER, () => {}, this.isDeviceRequired(deviceIds.BAGTAG_PRINTER));
 
-    this.devMgr.addDevices(deviceIds.BAGGAGE_SCALE, () => {}, this.isDeviceRequired(deviceIds.BAGGAGE_SCALE));
+    // this.devMgr.addDevices(deviceIds.BAGGAGE_SCALE, () => {}, this.isDeviceRequired(deviceIds.BAGGAGE_SCALE));
 
     // this.devMgr.addDevices(deviceIds.PAYMENT, () => {}, this.isDeviceRequired(deviceIds.PAYMENT));
     // setup cussAccessibility
@@ -186,6 +186,61 @@ export class CussService {
       document.getElementById('root')
     ) */
   }
+
+   barcodeCallback = (event) => {
+    console.log("[BARCODE_CALLBACK]: ", event);
+    switch (event.key) {
+        case 'barcodeInserted':
+            // clouds.showClouds();
+            break;
+            case 'parsedBarcodeData':
+                let pnr = null;
+                const response = event.value;
+                const data = JSON.parse(response);
+                if(data && data.legs) {
+                    const { legs } = data;
+                    if (legs && legs.length > 0 && legs[0].pnr) {
+                        // if (validatePNR(legs[0].pnr)) {
+                        //     pnr = legs[0].pnr.toUpperCase().replaceAll(' ','');
+                        // }
+                    }
+                }
+                // if (angular.isDefined($rootScope.parsedBarcodeData)) {
+                //     $rootScope.parsedBarcodeData(event, pnr);
+                //     clouds.hideClouds();
+                // }
+                break;
+        case 'barcodeRemoved':
+            // clouds.hideClouds();
+            break;
+        case 'statusChange':
+            if (event.value[0] > 300 && event.value[0] < 310) {
+                // getOOSManager().completeTransaction(true);
+            }
+            break;
+    }
+
+}
+
+BarcodeReader = () => {
+  const barcodeReader = this.getDeviceManager().getDevice(deviceIds.BARCODE_READER);
+
+  return {
+      enable: () => {
+          console.info('Enable barcode reader.');
+          barcodeReader.enable();
+      },
+      disable: () => {
+          console.info('disable barcode reader.');
+          // barcodeReader.OnDeviceEvent = null;
+          barcodeReader.disable();
+      },
+      read: () => {
+          barcodeReader.read();
+      },
+      device: barcodeReader
+  };
+};
 
   isResponseInService(json) {
     this.devMgr.sendLogMsg(
