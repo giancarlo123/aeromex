@@ -18,7 +18,6 @@ import {MessagesService} from "@services/messages.service";
 import {PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService} from "@services/devices/";
 import {TypesErrors} from "@enums/errors.enum";
 import { BagtagprinterDeviceService } from '@app/services/devices/bagtagprinter-device.service';
-import { CussService } from '@app/services/cuss.service';
 @Component({
   standalone: true,
   selector: 'app-initial',
@@ -55,12 +54,10 @@ export class InitialComponent implements OnInit, OnDestroy {
     private global: GlobalsService,
     private modalService: NgbModal,
     private messages: MessagesService,
-    // private barcodeServ: BarcodeDeviceService,
-    // private passportReaderServ: PassportReaderDeviceService,
-    private cussService: CussService,
-    // private atbPrinter: ATBPrinterDeviceService,
-    // private bagTagPrinter: BagtagprinterDeviceService,
-
+    private barcodeServ: BarcodeDeviceService,
+    private passportReaderServ: PassportReaderDeviceService,
+    private atbPrinter: ATBPrinterDeviceService,
+    private bagTagPrinter: BagtagprinterDeviceService
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
@@ -68,8 +65,8 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.cussService.BarcodeReader().enable();
-    // this.passportReaderServ.enable();
+    this.barcodeServ.enable();
+    this.passportReaderServ.enable();
     this.global.clearAll()
     this.keyboardServ.destroy();
     const cmsSuscribe = this.imagesServ.connectCms().subscribe( res => {
@@ -87,19 +84,19 @@ export class InitialComponent implements OnInit, OnDestroy {
       }
     });
     this.subs.push(changeLangSub);
-    // const barcodeSub = this.barcodeServ.listen().subscribe({
-    //   next: this.barcodeRead
-    // })
-    // this.subs.push(barcodeSub);
+    const barcodeSub = this.barcodeServ.listen().subscribe({
+      next: this.barcodeRead
+    })
+    this.subs.push(barcodeSub);
 
-    // const passportSub = this.passportReaderServ.listen().subscribe(
-    //   {
-    //     next: this.passportReader,
-    //     error: (err) => {
-    //       this.messages.errorMessage({title: 'Errror', text: err.toString(), typesError: TypesErrors.PP_SCAN_FAIL})
-    //     }
-    // });
-    // this.subs.push(passportSub);
+    const passportSub = this.passportReaderServ.listen().subscribe(
+      {
+        next: this.passportReader,
+        error: (err) => {
+          this.messages.errorMessage({title: 'Errror', text: err.toString(), typesError: TypesErrors.PP_SCAN_FAIL})
+        }
+    });
+    this.subs.push(passportSub);
     this. getSomthing();
     // this.getId(params)
 
@@ -113,7 +110,7 @@ export class InitialComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.translate.use('es-MX');
-    // this.barcodeServ.disable();
+    this.barcodeServ.disable();
     unsubscribe(this.subs);
   }
 
@@ -169,4 +166,3 @@ export class InitialComponent implements OnInit, OnDestroy {
     this.messages.infoMessage('aperro', data.toString())
   }
 }
-
