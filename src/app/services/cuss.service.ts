@@ -88,7 +88,7 @@ export class CussService {
     return this.KioskID$.asObservable();
   }
 
-  OnConnected() {
+  OnConnected = () => {
     if (this.getDeviceManager()) {
       this.clouds.showClouds()
       console.log("[CONNECTED_DEVMANG]", this.getDeviceManager());
@@ -112,7 +112,7 @@ export class CussService {
     }
   }
 
-  OnSocketOpened(restarting) {
+  OnSocketOpened = (restarting) => {
     if(this.getDeviceManager()) {
       if (restarting) {
         this.getDeviceManager()?.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened - restarting');
