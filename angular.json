@@ -29,7 +29,8 @@
             "allowedCommonJsDependencies": [
               "sweetalert2",
               "moment",
-              "./src/app/utils/functions/parseDate.ts"
+              "./src/app/utils/functions/parseDate.ts",
+              "src/app/cuss/embross-device-manager.js"
             ],
             "stylePreprocessorOptions": {
               "includePaths": [
@@ -50,12 +51,12 @@
             "scripts": [
               "node_modules/@popperjs/core/dist/umd/popper.js",
               "node_modules/bootstrap/dist/js/bootstrap.js",
-              "src/assets/fonts/fontawesome/js/all.js"
+              "src/assets/fonts/fontawesome/js/all.js",
+              "src/app/cuss/embross-device-manager.js"
             ]
           },
           "configurations": {
             "production": {
-              "sourceMap": true,
               "budgets": [
                 {
                   "type": "initial",
