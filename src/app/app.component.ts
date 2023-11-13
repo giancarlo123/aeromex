@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { TranslateService } from "@ngx-translate/core";
 import { ImagesCmsService } from '@services/images-cms.service';
 import { ErrorInt } from '@interfaces/';
@@ -8,14 +8,14 @@ import { Airports, LoyaltyPrograms } from '@models/index';
 import { AirportsService } from '@services/airports.service';
 import { ApiService } from './services/api.service';
 import {CussService} from "@services/cuss.service";
-import {CloudsService} from "@services/clouds.service";
 import {ActivatedRoute} from "@angular/router";
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
-export class AppComponent implements OnInit, OnDestroy {
+export class AppComponent implements OnInit {
   title = 'kioskos';
   isReady = false;
   constructor(
@@ -24,8 +24,8 @@ export class AppComponent implements OnInit, OnDestroy {
       private localServ: LocalDataService,
       private airportServ: AirportsService,
       private apiServ: ApiService,
-      private cussServ: CussService,
-      private activatedRoute: ActivatedRoute,
+      //  private cussServ: CussService,
+      private activateRoute: ActivatedRoute,
   ) {
     translate.use('es-MX');
     this.loadAirports();
@@ -36,31 +36,26 @@ export class AppComponent implements OnInit, OnDestroy {
       this.loadCountries();
 
     }
-    this.activatedRoute.queryParams.subscribe(params => {
-      const KioskID = params.KioskID;
-      if(KioskID !== undefined) {
-        this.cussServ.KioskID = KioskID;
-       
-      }
-})
-this.cussServ.connect();
   }
-
-  ngOnDestroy(): void {
-        throw new Error('Method not implemented.');
-    }
   ngOnInit(): void {
-   
-    // const KioskId = this.getKioskIDByURL();
-    // if(KioskId){
-    //   this.cussServ.KioskID = KioskId;
-    //   this.getKioskProfile(KioskId);
-    //   this.isReady = true;
-    // }
-    // else {
-    //   this.cussServ.connect();
-    //   this.findKioksID();
-    // }
+    // let intent = 0;
+    // this.activateRoute.queryParams.subscribe({
+    //   next:  (params) => {
+    //     const KioskID = params.KioskID;
+    //     console.log("[ROUTE2]: ", params);
+    //     if (KioskID && intent > 0){
+    //       console.log("[KioskID]: ", KioskID);
+    //       // this.cussServ.KioskID = KioskID;
+    //       this.isReady = true;
+    //     }
+    //     else {
+    //       // this.cussServ.connect();
+    //       // this.findKioksID();
+
+    //     }
+    //     intent++;
+    //   }
+    // });
   }
 
   loadLoyaltyPrograms() {
@@ -136,7 +131,7 @@ this.cussServ.connect();
   }
 
   getKioskProfile(KioskID) {
-    this.apiServ.getKioskProfile(KioskID).subscribe({
+    this.apiServ.getKioskProfile().subscribe({
       next: (res) => console.log('res profile ', res),
       error: err => {},
       complete: () => {}
@@ -145,8 +140,7 @@ this.cussServ.connect();
 
   // findKioksID() {
   //   this.cussServ.getKioskInfo().subscribe({
-  //     next: (id )=> {
-  //       console.log('[id]: ', id)
+  //     next: (id )=> {console.log('[id]: ', id)
   //     if (id){
   //       this.getKioskProfile(id);
   //       this.isReady = true;
@@ -155,16 +149,5 @@ this.cussServ.connect();
   //   });
 
   // }
-
-  getKioskIDByURL(): string {
-    const url = window.location.href;
-    const params = url.split("?")
-    let multipleParams  = params && params.length > 1 ? params[1].split("&").map(value => {
-      const elemnt = value.split("=");
-      const map = new Map();
-      return map.set(elemnt[0], elemnt[1]);
-    }) : [];
-    return multipleParams && multipleParams.length > 0? multipleParams[0].get('KioskID') : null;
-  }
 
 }
