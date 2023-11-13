@@ -18,8 +18,8 @@ export class BarcodeDeviceService implements DeviceInt{
     private cloudServ: CloudsService
   ) {
     console.log("[deviceMNG]", cussService.getDeviceManager());
-    if (cussService.getDeviceManager()){
-    this.device = cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER)}
+    // if (cussService.getDeviceManager()){
+    // this.device = cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER)}
   }
 
   disable(): void {
@@ -31,7 +31,8 @@ export class BarcodeDeviceService implements DeviceInt{
   }
   enable(): void {
     console.log('esta ok el barcode Reader');
-    if (this.device) {
+    if (this.cussService.getDeviceManager()) {
+      this.device = this.cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER)
       this.device.OnDeviceEvent = this.callback;
       this.device.enable()
     }
