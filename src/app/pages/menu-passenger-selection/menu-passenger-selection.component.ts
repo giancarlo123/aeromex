@@ -56,31 +56,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
     //this.language = this._traslateService.currentLang;
   }
 
-  buildCardPnr(): CartRequestPNRInt {
-    const bookedCartInts = this.passengerSelected.filter(x => x.checkinStatus).map(x => {
-      const bookedCartInt: BookedCartInt = {
-        _meta: {
-          class: 'BookedTraveler',
-        },
-        id: x.id,
-        isSelectedToCheckin: true,
-        ancillaries: null,
-        segmentChoices: null,
-      }
-      x.checkinSelected = true;
-      return bookedCartInt;
-    });
 
-    let postData: CartRequestPNRInt = {
-      cartId: null,//this.reservation.flightSummary.cartId,
-      travelerInfo: {
-        _collection: bookedCartInts,
-        _meta: { class: 'BookedTravelerCollection' }
-      },
-      _meta: { class: 'CartPNRUpdate' }
-    };
-    return postData;
-  }
 
   toBoardingPasses() {
     this.toBoardingPassesSuccess({});
@@ -94,7 +70,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
   }
 
   toSeats() {
-    this.cartPnrUpdate(this.buildCardPnr());
+    this.cartPnrUpdate(this._globalService.buildCardPnr());
   }
 
   toBags() {
@@ -110,7 +86,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
     else {
         updateCartSelectedForCheckin().then(baggageDropOff, updateSelectedForCheckinFailure);
     }*/
-    this.cartPnrUpdate(this.buildCardPnr());
+    this.cartPnrUpdate(this._globalService.buildCardPnr());
   }
 
   toBoardingPassesSuccess(response){

@@ -1,0 +1,15 @@
+.AMPayment{
+
+  &--wrapper {
+    height: calc(100vh - 225px);
+    width: 100%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &--status{
+    width: 50%;
+  }
+}

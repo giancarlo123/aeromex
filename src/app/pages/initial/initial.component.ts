@@ -18,6 +18,7 @@ import {MessagesService} from "@services/messages.service";
 import {PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService} from "@services/devices/";
 import {TypesErrors} from "@enums/errors.enum";
 import { BagtagprinterDeviceService } from '@app/services/devices/bagtagprinter-device.service';
+import { CussService } from '@app/services/cuss.service';
 @Component({
   standalone: true,
   selector: 'app-initial',
@@ -56,8 +57,9 @@ export class InitialComponent implements OnInit, OnDestroy {
     private messages: MessagesService,
     private barcodeServ: BarcodeDeviceService,
     private passportReaderServ: PassportReaderDeviceService,
-    private atbPrinter: ATBPrinterDeviceService,
-    private bagTagPrinter: BagtagprinterDeviceService
+    // private atbPrinter: ATBPrinterDeviceService,
+    // private bagTagPrinter: BagtagprinterDeviceService,
+
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );

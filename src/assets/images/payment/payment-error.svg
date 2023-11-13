@@ -1,0 +1,15 @@
+<svg width="301" height="300" viewBox="0 0 301 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="150.5" cy="150" r="150" fill="#007CC2"/>
+<path d="M162.914 175.535H197.91" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M221.75 192.17C221.75 196.711 218.098 200.363 213.606 200.363H87.3944C82.9027 200.363 79.25 196.711 79.25 192.17V109.444C79.25 104.903 82.9027 101.25 87.3944 101.25H213.606C218.098 101.25 221.75 104.903 221.75 109.444V192.17Z" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M221.75 121.043H79.25V145.723H221.75V121.043Z" stroke="white" stroke-width="6" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<g clip-path="url(#clip0_3001_57793)">
+<circle cx="255" cy="255" r="45" fill="#E91B2F"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M275.25 241.5L261.75 255L275.25 268.5L268.5 275.25L255 261.75L241.5 275.25L234.75 268.5L248.25 255L234.75 241.5L241.5 234.75L255 248.25L268.5 234.75L275.25 241.5Z" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_3001_57793">
+<rect width="90" height="90" fill="white" transform="translate(210 210)"/>
+</clipPath>
+</defs>
+</svg>

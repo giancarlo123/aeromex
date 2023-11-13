@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import {DeviceInt} from "@app/interfaces/device.interface";
 import {Observable, Subject} from "rxjs";
 import {CussService} from "@services/cuss.service";
-import { Device, DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '@cuss/embross-device-manager'
+import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '@cuss/embross-device-manager'
 import {CloudsService} from "@services/clouds.service";
 import { parsePassportInfo } from '@utils/index'
 import {PassportInfoInt} from "@interfaces/*";
@@ -11,7 +11,7 @@ import {PassportInfoInt} from "@interfaces/*";
   providedIn: 'root'
 })
 export class PassportReaderDeviceService implements DeviceInt{
-  device: Device;
+  device;
   listen$: Subject<any> = new Subject<any>();
 
   constructor(
@@ -24,10 +24,7 @@ export class PassportReaderDeviceService implements DeviceInt{
   }
 
   disable(): void {
-    
-    
     if (this.device) {
-      console.log('esta disable el passport Reader');
       this.device.disable()
       this.device.OnDeviceEvent = null;
     }
@@ -35,7 +32,6 @@ export class PassportReaderDeviceService implements DeviceInt{
 
   enable(): void {
     if (this.device) {
-      console.log('esta ok el passport Reader');
       this.device.OnDeviceEvent = this.callback;
       this.device.enable()
     }
@@ -69,7 +65,7 @@ export class PassportReaderDeviceService implements DeviceInt{
   }
 
   callback(event) {
-    console.log('[PASSPORT_CALLBACK]', event);
+    console.log('Scanner [EVENT_PASSPORT]', event);
     switch (event.key) {
       case 'statusIsOK':
         /*if (this.cussGlobal.passportIsOK(event) !== undefined) {
@@ -86,16 +82,13 @@ export class PassportReaderDeviceService implements DeviceInt{
         /*if (this.cussGlobal.passportDataError() !== undefined) {
           this.cussGlobal.passportDataError();
         }*/
-        if(this.listen$ !== undefined){
-          this.listen$.error({error: 'dataError', event});
-        }
-        
+        this.listen$.error({error: 'dataError', event});
         break;
       case 'passportInserted':
         /*if (this.cussGlobal.passportInserted() !== undefined) {
           this.cussGlobal.passportInserted();
         }*/
-         this.clouds.showClouds()
+        this.clouds.showClouds()
         break;
       case 'passportRead':
         /*if (this.cussGlobal.passportRead() !== undefined) {
@@ -118,10 +111,7 @@ export class PassportReaderDeviceService implements DeviceInt{
         } else {
           console.warn('Scanned Passport is empty, try again...');
         }
-        if(this.listen$ !== undefined){ 
-          this.listen$.next(response)
-        }
-        
+        this.listen$.next(response)
         /*if (this.cussGlobal.passportReadInternal(response) !== undefined) {
           this.cussGlobal.passportReadInternal(response);
         }*/
@@ -130,11 +120,8 @@ export class PassportReaderDeviceService implements DeviceInt{
         /*if (this.cussGlobal.passportRemoved() !== undefined) {
           this.cussGlobal.passportRemoved();
         }*/
-         this.clouds.hideClouds();
-         if(this.listen$ !== undefined){ 
-          this.listen$.complete();
-         }
-       
+        this.clouds.hideClouds();
+        this.listen$.complete();
         break;
       case 'statusChange':
         if (event.value[0] > 300 && event.value[0] < 310) {

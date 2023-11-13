@@ -1,4 +1,5 @@
 import { CurrencyValueInt, Meta, Warnings } from "./api-response.interface";
+import { BagAncillarieInt } from "./bag.interface";
 
 export interface SeatInfo {
 
@@ -27,14 +28,15 @@ export interface BookedCartInt {
 
   export interface AncillariesCartInt {
     _meta: Meta;
-    _collection: AncillaryCompleteInt[];
+    _collection: AncillaryCardInt[];
 }
 
   export interface AncillaryCardInt {
     _meta: Meta;
     legCode: string;
     quantity: number;
-    type: string;
+    type?: string;
+    ancillary?: BagAncillarieInt
   }
 
   export interface AncillaryCompleteInt {

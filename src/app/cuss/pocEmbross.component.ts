@@ -1,10 +1,10 @@
-import {Component,OnDestroy} from '@angular/core';
+import {Component, OnDestroy} from '@angular/core';
 import { CussService } from '@services/cuss.service';
 import { CloudsService } from '@services/clouds.service';
 import {ATBPrinterDeviceService, BarcodeDeviceService, PassportReaderDeviceService} from "@services/devices";
 import {SharedModule} from "@shared/shared.module";
 import {BagtagprinterDeviceService} from "@services/devices/bagtagprinter-device.service";
-import {Subscription, map} from "rxjs";
+import {Subscription} from "rxjs";
 import {unsubscribe} from "@app/utils";
 import {CommonModule, NgClass} from "@angular/common";
 
@@ -32,7 +32,6 @@ export class EmbrossComponent implements OnDestroy{
   subPasspor: Subscription;
   subATBPrin: Subscription;
   subBagTagP: Subscription;
-  //barcodeSer: BarcodeDeviceService;
   constructor(
     private cuss: CussService,
     private clouds: CloudsService,
@@ -41,40 +40,31 @@ export class EmbrossComponent implements OnDestroy{
     private atbPrinterServ: ATBPrinterDeviceService,
     private bagtagPrinterServ: BagtagprinterDeviceService,
   ) {
-    console.log('se inicia el PocEMbross PK');
   }
 
   onConnect() {
     if (!this.cuss.isConnect()) {
       this.cuss.connect();
-      /*setTimeout(()=> {
-        this.barcodeSer = new BarcodeDeviceService(this.cuss);
-      }, 1000)*/
     }
   }
-
   printConsoleScope(data, console) {
     console.push(data);
   }
 
   //#region BarcodeReader
   enableBarcodeReader() {
-    if(this.barcodeSer)
-      this.barcodeSer.enable();
-      this.consoleBarcodeReader.push(JSON.stringify({ key: 'enable', value: 'success' }));
-      this.subBarcode = this.barcodeSer.listen()
-      .pipe(map((res:any) => JSON.stringify(res)))
-      .subscribe({
-        next: this.consoleBarcodeReader.push,
-        error: this.consoleBarcodeReader.push
-      })
+    this.barcodeSer.enable();
+    this.consoleBarcodeReader.push({ key: 'enable', value: 'success' });
+    this.subBarcode = this.barcodeSer.listen().subscribe({
+      next: this.consoleBarcodeReader.push,
+      error: this.consoleBarcodeReader.push
+    })
   }
 
   disableBarcodeReader() {
-    if (this.barcodeSer)
-      this.barcodeSer.disable();
-      this.consoleBarcodeReader.push(JSON.stringify({ key: 'disable', value: 'success' }));
-      this.subBarcode.unsubscribe()
+    this.barcodeSer.disable();
+    this.consoleBarcodeReader.push({ key: 'disable', value: 'success' });
+    this.subBarcode.unsubscribe()
   }
 
   readBarcodeReader() {
@@ -88,10 +78,8 @@ export class EmbrossComponent implements OnDestroy{
   enablePassportReader() {
     this.passportSer.enable();
     // $rootScope.passportIsOK = passportIsOK;
-    this.consolePassportReader.push(JSON.stringify({ key: 'enable', value: 'success' }));
-    this.subPasspor = this.passportSer.listen()
-    .pipe(map((res:any) => JSON.stringify(res)))
-    .subscribe({
+    this.consolePassportReader.push({ key: 'enable', value: 'success' });
+    this.subPasspor = this.passportSer.listen().subscribe({
       next: this.consolePassportReader.push,
       error: this.consolePassportReader.push
     })
@@ -99,7 +87,7 @@ export class EmbrossComponent implements OnDestroy{
 
   disablePassportReader() {
     this.passportSer.disable();
-    this.consolePassportReader.push(JSON.stringify({ key: 'disable', value: 'success' }));
+    this.consolePassportReader.push({ key: 'disable', value: 'success' });
     this.subPasspor.unsubscribe()
   }
 
@@ -114,7 +102,7 @@ export class EmbrossComponent implements OnDestroy{
       "value": "P<MEXGOMEZ<CARDENAS<<ROBERTO<<<<<<<<<<<<<<<<_@G067868070MEX6610296M2104278<<<<<<<<<<<<<<00_@"
     }
     const response = this.passportSer.getData(dataRead.value);
-    this.consolePassportReader.push(JSON.stringify({ key: 'cast read value', value: response }));
+    this.consolePassportReader.push({ key: 'cast read value', value: response });
   }
 
 
@@ -127,10 +115,8 @@ export class EmbrossComponent implements OnDestroy{
   //#region AtbPrinter
   enableAtbPrinter() {
     this.atbPrinterServ.enable();
-    this.consoleAtbPrinter.push(JSON.stringify({ key: 'enable', value: 'success' }));
-    this.subATBPrin = this.atbPrinterServ.listen()
-    .pipe(map((res:any) => JSON.stringify(res)))
-    .subscribe({
+    this.consoleAtbPrinter.push({ key: 'enable', value: 'success' });
+    this.subATBPrin = this.atbPrinterServ.listen().subscribe({
       next: this.consoleAtbPrinter.push,
       error: this.consoleAtbPrinter.push
     })
@@ -138,7 +124,7 @@ export class EmbrossComponent implements OnDestroy{
 
   disableAtbPrinter() {
     this.atbPrinterServ.disable();
-    this.consoleAtbPrinter.push(JSON.stringify({ key: 'disable', value: 'success' }));
+    this.consoleAtbPrinter.push({ key: 'disable', value: 'success' });
     this.subATBPrin.unsubscribe()
   }
 
@@ -165,10 +151,8 @@ export class EmbrossComponent implements OnDestroy{
   //#region BagtagPrinter
   enableBagtagPrinter() {
     this.bagtagPrinterServ.enable();
-    this.consoleBagtagPrinter.push(JSON.stringify({ key: 'enable', value: 'success' }));
-    this.subBagTagP = this.bagtagPrinterServ.listen()
-    .pipe(map((res:any) => JSON.stringify(res)))
-    .subscribe({
+    this.consoleBagtagPrinter.push({ key: 'enable', value: 'success' });
+    this.subBagTagP = this.bagtagPrinterServ.listen().subscribe({
       next: this.consoleBagtagPrinter.push,
       error: this.consoleBagtagPrinter.push
     })
@@ -176,7 +160,7 @@ export class EmbrossComponent implements OnDestroy{
 
   disableBagtagPrinter() {
     this.bagtagPrinterServ.disable();
-    this.consoleBagtagPrinter.push(JSON.stringify({ key: 'disable', value: 'success' }));
+    this.consoleBagtagPrinter.push({ key: 'disable', value: 'success' });
     this.subBagTagP.unsubscribe();
   }
 
@@ -187,14 +171,14 @@ export class EmbrossComponent implements OnDestroy{
   loadBagtagPrinter() {
     let template = this.BagtagPrinterPectab;
     //template = JSON.parse(template);
-    this.consoleBagtagPrinter.push(JSON.stringify({ key: '[READ_TEXTAREA_BAGTAG_PECTAB]', value: 'true' }));
-    this.bagtagPrinterServ.load(template);
+    this.consoleBagtagPrinter.push({ key: '[READ_TEXTAREA_BAGTAG_PECTAB]', value: 'true' });
+    this.bagtagPrinterServ.load([template]);
   }
 
   printBagtagPrinterCustom() {
     try {
       const value = this.BagtagPrinterValue;
-      this.consoleBagtagPrinter.push(JSON.stringify({ key: '[SEND_PRINTER_BAGTAG]', value: 'true' }));
+      this.consoleBagtagPrinter.push({ key: '[SEND_PRINTER_BAGTAG]', value: 'true' });
       this.bagtagPrinterServ.print(value);
     } catch (error) {
       this.consoleBagtagPrinter.push(error);

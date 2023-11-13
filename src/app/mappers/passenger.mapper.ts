@@ -1,18 +1,15 @@
 import { inject } from "@angular/core";
 import { CheckInResultInt } from "@app/interfaces/passenger.interface";
+import { Reservation } from "@app/models";
 import { GlobalsService } from "@app/services/globals.service";
 
 export class PassengerMapper {
 
-  private checkinResult: CheckInResultInt;
-  private globalServ = inject(GlobalsService);
-
+  private checkinResult: CheckInResultInt = {};
   constructor() {}
 
-  checkIn(response: any) {
-
-    const pnrLookUp = this.globalServ.getPNRLookup();
-    const reservation = pnrLookUp[0];
+  checkIn(response: any,reservations: Reservation[]) {
+    const reservation = reservations[0]
 
     if (response._warnings && response._warnings._collection && response._warnings._collection.length &&
       response._warnings._collection.length > 0) {
@@ -21,11 +18,11 @@ export class PassengerMapper {
       }
     }
 
-    this.checkinResult.mustOfferOverbooking = response.mustOfferOverbooking ? true : false;
+    this.checkinResult.mustOfferOverbooking = response.mustOfferOverbooking;
+    this.checkinResult.boardingPasses = []
 
     let checkedInCarts = response.checkedInCarts._collection;
     if (checkedInCarts && checkedInCarts.length && checkedInCarts.length > 0) {
-
       // Payment info if any
       for (let cartIndex = 0; cartIndex < checkedInCarts.length; cartIndex++) {
         let checkedInCart = checkedInCarts[cartIndex];
@@ -96,13 +93,13 @@ export class PassengerMapper {
       }
     }
 
-    if (response.data.dailyForecasts) {
+    if (response.dailyForecasts) {
       this.checkinResult.weatherInfo = {};
-      this.checkinResult.weatherInfo.unit = response.data.dailyForecasts.Temperature.Minimum.Unit;
-      this.checkinResult.weatherInfo.minTemp = response.data.dailyForecasts.Temperature.Minimum.Value;
-      this.checkinResult.weatherInfo.maxTemp = response.data.dailyForecasts.Temperature.Maximum.Value;
-      this.checkinResult.weatherInfo.dayIcon = response.data.dailyForecasts.Day.Icon;
-      this.checkinResult.weatherInfo.nightIcon = response.data.dailyForecasts.Night.Icon;
+      this.checkinResult.weatherInfo.unit = response.dailyForecasts.Temperature.Minimum.Unit;
+      this.checkinResult.weatherInfo.minTemp = response.dailyForecasts.Temperature.Minimum.Value;
+      this.checkinResult.weatherInfo.maxTemp = response.dailyForecasts.Temperature.Maximum.Value;
+      this.checkinResult.weatherInfo.dayIcon = response.dailyForecasts.Day.Icon;
+      this.checkinResult.weatherInfo.nightIcon = response.dailyForecasts.Night.Icon;
     }
 
     return this.checkinResult;

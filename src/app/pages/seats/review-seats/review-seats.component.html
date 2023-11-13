@@ -42,7 +42,7 @@
             style="margin-bottom: 12px;">
                 <div class="am-table-columns-description d-flex justify-content-start align-items-center fs-24px">
                     <div class="d-flex flex-column">
-                        <div>{{ passenger.displayName }}</div>
+                        <div class="name">{{ passenger.displayName }}</div>
                         <div class="fs-16px" *ngIf="passenger.frequentFlyerProgram ">
                             {{ 'Frecuent Flyer' }}: {{passenger.frequentFlyerProgramDisplayName}} : {{passenger.frequentFlyerNumber}}
                         </div>
@@ -112,6 +112,7 @@
 </div>
 <app-am-footer
     (back)="onBack()"
+    (continue)="onContinue()"
     [showBack]="true"
     [showContinue]="true"
     [showTotal]="totalSeatsPassengers > 0"
