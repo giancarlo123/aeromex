@@ -25,7 +25,7 @@ export interface SeatmapInt {
 }
 
 export interface SeatMapsInt {
-    seatMap: any[]
+    seatMap: any
     seatSelectionFee?: any;
     seatSummary: SeatSummaryInt;
     sections: {

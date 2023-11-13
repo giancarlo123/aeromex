@@ -46,6 +46,9 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    console.log('dentro de aqui')
+    this.validateCheck(null);
+    this.updateContinueButton();
     this.continue = true;
     this.isDisable = false;
     this.selectedTrip.fareFamily
@@ -139,8 +142,18 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   validateCheck(event): void {
-    console.log('dentro de aquí', event, event.id, event.displayName)
-    this.passengerSelected(event.id)
+    if (event == null) {
+      setTimeout(() => {
+        const selected = this.passengers.some((element: Passenger) => {
+          return element.isSelectedToCheckin === false;
+        });
+        this.setCheckedAll(selected)
+      }, 20);
+    } else {
+      console.log('dentro de aquí', event, event.id, event.displayName)
+      this.passengerSelected(event.id)
+    }
+    //  this.passengers[index].isSelectedToCheckin = this.passengersArray.controls[index].value; // se comenta por uso de ReactiveForms
   }
 
   setCheckedAll(selected: boolean): void {
@@ -201,8 +214,8 @@ export class ChoosePassagersComponent implements OnInit {
       this.isDisable = true
     } else {
       this.isDisable = false
-      // setCheckinText(false);
     }
+
   }
 
 }
