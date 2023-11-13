@@ -33,19 +33,19 @@ export class CussService {
     this.devMgr.setAppManager(this.appMgrOnChange, this.appMgrOnActive, this.appMgrOnEvent);
     // add passport to device manager
 
-    this.devMgr.addDevices(deviceIds.PASSPORT_READER, () =>{}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
+    // this.devMgr.addDevices(deviceIds.PASSPORT_READER, () =>{}, this.isDeviceRequired(deviceIds.PASSPORT_READER));
 
     // setup barcodeReader
     this.devMgr.addDevices(deviceIds.BARCODE_READER, () => {}, this.isDeviceRequired(deviceIds.BARCODE_READER));
     // setup ATBPrinter
 
-    this.devMgr.addDevices(deviceIds.ATB_PRINTER, () => {}, this.isDeviceRequired(deviceIds.ATB_PRINTER));
-    // setup BagtagPrinter
+    // this.devMgr.addDevices(deviceIds.ATB_PRINTER, () => {}, this.isDeviceRequired(deviceIds.ATB_PRINTER));
+    // // setup BagtagPrinter
 
 
-    this.devMgr.addDevices(deviceIds.BAGTAG_PRINTER, () => {}, this.isDeviceRequired(deviceIds.BAGTAG_PRINTER));
+    // this.devMgr.addDevices(deviceIds.BAGTAG_PRINTER, () => {}, this.isDeviceRequired(deviceIds.BAGTAG_PRINTER));
 
-    this.devMgr.addDevices(deviceIds.BAGGAGE_SCALE, () => {}, this.isDeviceRequired(deviceIds.BAGGAGE_SCALE));
+    // this.devMgr.addDevices(deviceIds.BAGGAGE_SCALE, () => {}, this.isDeviceRequired(deviceIds.BAGGAGE_SCALE));
 
     // this.devMgr.addDevices(deviceIds.PAYMENT, () => {}, this.isDeviceRequired(deviceIds.PAYMENT));
     // setup cussAccessibility
@@ -61,6 +61,8 @@ export class CussService {
       config.platformConfig.checkDeviceIntervalActive,
       false
     );
+    console.log('[desde el conect',this.getDeviceManager());
+    
     this.devMgr.connect();
   }
 
@@ -198,7 +200,10 @@ export class CussService {
   }
 
   getDeviceManager(): DeviceManager {
-    return this.devMgr;
+    if(this.devMgr) {
+      return this.devMgr;
+    }
+    
   }
 
   getOOSManager(): OosManager {
