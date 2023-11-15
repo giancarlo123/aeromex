@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { DeviceInt, DevicePrinterInt } from '@app/interfaces';
 import { Subject, Observable } from 'rxjs';
 import { Device,deviceIds,TraceLevels } from '@cuss/embross-device-manager'
-import { xml2json } from '@cuss/embross/utils/helper';
+import { xml2json } from '@app/cuss/embross/utils/ahelper';
 import { CussService } from '../cuss.service';
 
 @Injectable({

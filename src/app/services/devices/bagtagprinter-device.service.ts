@@ -19,6 +19,10 @@ export class BagtagprinterDeviceService implements DeviceInt,DevicePrinterInt{
    }
 
   enable(): void {
+    console.log('[Bag tag - device]',this.device)
+    if (!this.device){
+      this.device = this.cussService.getDeviceManager().getDevice(deviceIds.BAGTAG_PRINTER);
+    }
     if (this.device) {
       console.log('esta ok el Bag Tag',this.device);
       this.device.OnDeviceEvent = this.callback;
