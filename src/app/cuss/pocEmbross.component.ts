@@ -44,7 +44,7 @@ export class EmbrossComponent implements OnDestroy{
 
   onConnect() {
     if (!this.cuss.isConnect()) {
-      this.cuss.connect();
+      // this.cuss.connect();
     }
   }
   printConsoleScope(data, console) {
@@ -54,16 +54,16 @@ export class EmbrossComponent implements OnDestroy{
   //#region BarcodeReader
   enableBarcodeReader() {
     this.barcodeSer.enable();
-    this.consoleBarcodeReader.push({ key: 'enable', value: 'success' });
+    this.consoleBarcodeReader.push('{ key: "enable", value: "success" }');
     this.subBarcode = this.barcodeSer.listen().subscribe({
-      next: this.consoleBarcodeReader.push,
-      error: this.consoleBarcodeReader.push
+      next: (res )=> {this.consoleBarcodeReader.push(JSON.stringify(res))},
+      error: error => {this.consoleBarcodeReader.push(JSON.stringify(error))}
     })
   }
 
   disableBarcodeReader() {
     this.barcodeSer.disable();
-    this.consoleBarcodeReader.push({ key: 'disable', value: 'success' });
+    this.consoleBarcodeReader.push("{ key: 'disable', value: 'success' }");
     this.subBarcode.unsubscribe()
   }
 
@@ -78,16 +78,16 @@ export class EmbrossComponent implements OnDestroy{
   enablePassportReader() {
     this.passportSer.enable();
     // $rootScope.passportIsOK = passportIsOK;
-    this.consolePassportReader.push({ key: 'enable', value: 'success' });
+    this.consolePassportReader.push("{ key: 'enable', value: 'success' }");
     this.subPasspor = this.passportSer.listen().subscribe({
-      next: this.consolePassportReader.push,
-      error: this.consolePassportReader.push
+      next: (res)=>{ this.consolePassportReader.push(JSON.stringify(res))},
+      error: (error)=>{ this.consolePassportReader.push(JSON.stringify(error))},
     })
   }
 
   disablePassportReader() {
     this.passportSer.disable();
-    this.consolePassportReader.push({ key: 'disable', value: 'success' });
+    this.consolePassportReader.push("{ key: 'disable', value: 'success' }");
     this.subPasspor.unsubscribe()
   }
 
@@ -102,7 +102,7 @@ export class EmbrossComponent implements OnDestroy{
       "value": "P<MEXGOMEZ<CARDENAS<<ROBERTO<<<<<<<<<<<<<<<<_@G067868070MEX6610296M2104278<<<<<<<<<<<<<<00_@"
     }
     const response = this.passportSer.getData(dataRead.value);
-    this.consolePassportReader.push({ key: 'cast read value', value: response });
+    this.consolePassportReader.push(`{ key: 'cast read value', value: ${response} }`);
   }
 
 
@@ -115,16 +115,16 @@ export class EmbrossComponent implements OnDestroy{
   //#region AtbPrinter
   enableAtbPrinter() {
     this.atbPrinterServ.enable();
-    this.consoleAtbPrinter.push({ key: 'enable', value: 'success' });
+    this.consoleAtbPrinter.push("{ key: 'enable', value: 'success' }");
     this.subATBPrin = this.atbPrinterServ.listen().subscribe({
-      next: this.consoleAtbPrinter.push,
-      error: this.consoleAtbPrinter.push
+      next: res =>{ this.consoleAtbPrinter.push(JSON.stringify( res))},
+      error: err => {this.consoleAtbPrinter.push(JSON.stringify( err))},
     })
   }
 
   disableAtbPrinter() {
     this.atbPrinterServ.disable();
-    this.consoleAtbPrinter.push({ key: 'disable', value: 'success' });
+    this.consoleAtbPrinter.push("{ key: 'disable', value: 'success' }");
     this.subATBPrin.unsubscribe()
   }
 
@@ -151,16 +151,16 @@ export class EmbrossComponent implements OnDestroy{
   //#region BagtagPrinter
   enableBagtagPrinter() {
     this.bagtagPrinterServ.enable();
-    this.consoleBagtagPrinter.push({ key: 'enable', value: 'success' });
+    this.consoleBagtagPrinter.push("{ key: 'enable', value: 'success' }");
     this.subBagTagP = this.bagtagPrinterServ.listen().subscribe({
-      next: this.consoleBagtagPrinter.push,
-      error: this.consoleBagtagPrinter.push
+      next: (res)=>{ this.consoleBagtagPrinter.push(JSON.stringify(res))},
+      error: (error)=>{ this.consoleBagtagPrinter.push(JSON.stringify(error))},
     })
   }
 
   disableBagtagPrinter() {
     this.bagtagPrinterServ.disable();
-    this.consoleBagtagPrinter.push({ key: 'disable', value: 'success' });
+    this.consoleBagtagPrinter.push("{ key: 'disable', value: 'success' }");
     this.subBagTagP.unsubscribe();
   }
 
@@ -171,14 +171,14 @@ export class EmbrossComponent implements OnDestroy{
   loadBagtagPrinter() {
     let template = this.BagtagPrinterPectab;
     //template = JSON.parse(template);
-    this.consoleBagtagPrinter.push({ key: '[READ_TEXTAREA_BAGTAG_PECTAB]', value: 'true' });
+    this.consoleBagtagPrinter.push("{ key: '[READ_TEXTAREA_BAGTAG_PECTAB]', value: 'true' }");
     this.bagtagPrinterServ.load([template]);
   }
 
   printBagtagPrinterCustom() {
     try {
       const value = this.BagtagPrinterValue;
-      this.consoleBagtagPrinter.push({ key: '[SEND_PRINTER_BAGTAG]', value: 'true' });
+      this.consoleBagtagPrinter.push("{ key: '[SEND_PRINTER_BAGTAG]', value: 'true' }");
       this.bagtagPrinterServ.print(value);
     } catch (error) {
       this.consoleBagtagPrinter.push(error);
