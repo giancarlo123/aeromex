@@ -1,6 +1,6 @@
 //import { appLog } from './Logger.js'
 import { deviceIds } from '@cuss/embross-device-manager';
-import { config } from './config'
+import { config } from './aconfig'
 export function maskPCI(value, deviceId = -1) {
   if (config.logToConsole) {
     return value;

@@ -30,7 +30,8 @@
               "sweetalert2",
               "moment",
               "./src/app/utils/functions/parseDate.ts",
-              "src/app/cuss/embross-device-manager.js"
+              "src/app/cuss/embross-device-manager.js",
+              "./src/app/cuss/embross/cuss-service.js"
             ],
             "stylePreprocessorOptions": {
               "includePaths": [

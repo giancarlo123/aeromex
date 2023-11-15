@@ -39,7 +39,7 @@ export function createTranslateLoader(http: HttpClient) {
     ],
     providers: [
       { provide: HTTP_INTERCEPTORS, useClass: ApiInterceptor, multi: true },
-      { provide: LocationStrategy, useClass: HashLocationStrategy}
+      // { provide: LocationStrategy, useClass: HashLocationStrategy}
     ],
     bootstrap: [AppComponent],
     exports: []
