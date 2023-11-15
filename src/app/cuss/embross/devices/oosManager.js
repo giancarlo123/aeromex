@@ -14,6 +14,8 @@ export default class OosManager {
     heartbeatUrl
     noWebsocket
     constructor(devMgr, checkDeviceInterval, checkDeviceIntervalActive, isHeartbeatRequired = false) {
+        console.log("[[[[[[[checkDeviceIntervalActive]]]]]]]", checkDeviceIntervalActive);
+        console.log("[[[[[[[checkDeviceInterval]]]]]]]", checkDeviceInterval);
         this.devMgr = devMgr;
         this.isDevicesOK = false;
         this.isHostOK = !isHeartbeatRequired;
@@ -27,7 +29,7 @@ export default class OosManager {
     }
 
     statusChangeListener = (deviceId, event) => {
-        // console.log('statusChangeListener for device id:', deviceId, ', event:', JSON.stringify(event));
+        console.log('statusChangeListener for device id:', deviceId, ', event:', JSON.stringify(event));
         this.appState = this.devMgr.getAppManager().currentState;
         if (event.key === 'statusIsOK') {
             if (this.devMgr.areAllRequiredDevicesOK(false)) {
@@ -83,12 +85,13 @@ export default class OosManager {
 
     checkDevices = () => {
         const devices = this.devMgr.devices;
-        this.devMgr.getAppManager().getCurrentState(false, !config.isCUSSRequired);
-        for (let i = 0; i < devices.length; i++) {
-            console.log('checkDevices for device id:', devices[i].deviceId);
-            devices[i].statusIsOK(false);
+        const state = this.devMgr.getAppManager().getCurrentState(false, !config.isCUSSRequired);
+    
+        for (const device of devices) {
+            device.statusIsOK(false);
         }
         const appState = this.devMgr.getAppManager().currentState;
+        console.log('[[CheckDvices]]: ', devices,"[[state]]" ,state, "[[appState]]", appState, "[[[states]]]", ApplicationState);
         if (this.isHeartbeatRequired) {
             if (this.heartbeatUrl !== '') {
                 // heartbeat(this.heartbeatUrl, this.onHeartbeatSuccess, this.onHeartbeatFail)
@@ -98,6 +101,7 @@ export default class OosManager {
         }
         const intervalValue =
             appState === ApplicationState.ACTIVE ? this.checkDeviceIntervalActive : this.checkDeviceInterval;
+        console.log('[intervalValue]',intervalValue)
         setTimeout(() => {
             this.checkDevices();
         }, intervalValue * 1000);
@@ -107,6 +111,7 @@ export default class OosManager {
         // add statusChangeListener to each required device
         let devices = this.devMgr.devices;
         for (let i = 0; i < devices.length; i++) {
+            console.log('[addListener to ]',devices[i]);
             devices[i].addListener(devices[i].deviceId, this.statusChangeListener);
         }
         this.devMgr.getAppManager().getCurrentState(false, !config.isCUSSRequired);
