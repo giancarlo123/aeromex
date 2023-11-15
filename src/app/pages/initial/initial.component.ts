@@ -18,8 +18,6 @@ import {MessagesService} from "@services/messages.service";
 import {PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService} from "@services/devices/";
 import {TypesErrors} from "@enums/errors.enum";
 import { BagtagprinterDeviceService } from '@app/services/devices/bagtagprinter-device.service';
-import { CussService } from '@app/cuss/embross/cuss-service';
-
 
 @Component({
   standalone: true,
@@ -69,8 +67,6 @@ export class InitialComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     console.log('[Ready Initial component]');
-    CussService().ConnetDevMrg();
-    
     //this.barcodeServ.enable();
     //this.passportReaderServ.enable();
     this.global.clearAll()
