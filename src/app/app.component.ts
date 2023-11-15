@@ -7,9 +7,9 @@ import { LocalDataService } from '@services/local-data.service';
 import { Airports, LoyaltyPrograms } from '@models/index';
 import { AirportsService } from '@services/airports.service';
 import { ApiService } from './services/api.service';
-import {CussService} from "@services/cuss.service";
 import {CloudsService} from "@services/clouds.service";
 import { BarcodeDeviceService } from './services/devices';
+import { CussService } from '@app/cuss/embross/cuss-service';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -27,6 +27,8 @@ export class AppComponent implements OnInit, OnDestroy {
       //private cussServ: CussService,
       private clouds: CloudsService,
   ) {
+    
+    CussService().ConnetDevMrg();
     translate.use('es-MX');
     this.loadAirports();
     this.loadDestinations();

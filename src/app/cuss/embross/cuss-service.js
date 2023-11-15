@@ -34,23 +34,25 @@ export const CussService = ()=>{
     }
     
     function OnConnected() {
+        console.info("[[Connected]]", devMgr)
         if (devMgr) {
         // clouds.showClous()
-        if (devMgr.setLogger('appManager', true)) {
-            // default log file
-            devMgr.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'DeviceManager opened');
-            devMgr.sendLogMsg(TraceLevels.LOG_EXT_TRACE, '***** Application version: ' + getVersion());
-            devMgr.sendLogMsg(TraceLevels.LOG_EXT_TRACE, '***** Application build date: ' + getBuildDate());
-        } else {
-            console.log('appManager log not initialized!!!');
-    
-        }
-        // send version
-        devMgr.appManager.sendVersion(getVersion(), true);
-        /** config values from websupport.property **/
-        devMgr.appManager.getConfig('KIOSK_TYPE');
-        devMgr.appManager.getConfig('SMGR_STATION_IN_ID');
-        oosMgr.start();
+            if (devMgr.setLogger('appManager', true)) {
+                
+                console.log(TraceLevels.LOG_EXT_TRACE, 'DeviceManager opened');// default log file
+                devMgr.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'DeviceManager opened');
+                devMgr.sendLogMsg(TraceLevels.LOG_EXT_TRACE, '***** Application version: ' + getVersion());
+                devMgr.sendLogMsg(TraceLevels.LOG_EXT_TRACE, '***** Application build date: ' + getBuildDate());
+            } else {
+                console.log('appManager log not initialized!!!');
+        
+            }
+            // send version
+            devMgr.appManager.sendVersion(getVersion(), true);
+            /** config values from websupport.property **/
+            devMgr.appManager.getConfig('KIOSK_TYPE');
+            devMgr.appManager.getConfig('SMGR_STATION_IN_ID');
+            oosMgr.start();
         }
     }
     
@@ -58,9 +60,9 @@ export const CussService = ()=>{
         console.log("[restarting]", restarting);
         if(devMgr) {
             if (restarting) {
-            devMgr?.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened - restarting');
+                devMgr.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened - restarting');
             } else {
-            devMgr?.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened');
+                devMgr.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'OnSocketOpened');
             }
         }
     }
@@ -79,7 +81,7 @@ export const CussService = ()=>{
         console.log('[appMgrOnChange]', change);
         if (key == "kioskId") {
             if (value ) {
-                console.log('***********[kioskId]: ', value, change, "*****************");     
+                console.log('***********[kioskId]: ', value, change, "*****************");
                 if (!BarcodeReader_) {
                     BarcodeReader_ = BarcodeReader();
                     BarcodeReader_.enable();
