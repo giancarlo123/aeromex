@@ -80,23 +80,23 @@ export const CussService = ()=>{
         if (key == "kioskId") {
             if (value ) {
                 console.log('***********[kioskId]: ', value, change, "*****************");     
+                if (!BarcodeReader_) {
+                    BarcodeReader_ = BarcodeReader();
+                    BarcodeReader_.enable();
+                }
+                if (!PassportReader_) {
+                    PassportReader_ = PassportReader();
+                    PassportReader_.enable();
+                }
+                if (!BagtagPrinter_) {
+                    BagtagPrinter_ = BagtagPrinter();
+                    BagtagPrinter_.enable();
+                }
+                if (!AtbPrinter_) {
+                    AtbPrinter_ = AtbPrinter();
+                    AtbPrinter_.enable();
+                }
             }
-        }
-        if (!BarcodeReader_) {
-            BarcodeReader_ = BarcodeReader();
-            BarcodeReader_.enable();
-        }
-        if (!PassportReader_) {
-            PassportReader_ = PassportReader();
-            PassportReader_.enable();
-        }
-        if (!BagtagPrinter_) {
-            BagtagPrinter_ = BagtagPrinter();
-            BagtagPrinter_.enable();
-        }
-        if (!AtbPrinter_) {
-            AtbPrinter_ = AtbPrinter();
-            AtbPrinter_.enable();
         }
     }
     
