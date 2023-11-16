@@ -4,21 +4,21 @@ import config from './utils/config';
 let devMgr = new DeviceManager('127.0.0.1', 8800, false);
 window.devMgr = devMgr;
 
-export const CussService = ()=>{
+export const CussService = ()=>{ // <-- quitar esto
     
-    var oosMgr;
+    let oosMgr;
     let BarcodeReader_;
     let PassportReader_;
     let BagtagPrinter_;
     let AtbPrinter_;
 
     function ConnetDevMrg (){
-        console.log('********devMgr**************',devMgr);
+        console.log('******** devMgr **************',devMgr);
         devMgr.setAppManager(appMgrOnChange, appMgrOnActive, appMgrOnEvent);
-        devMgr.addDevices(deviceIds.BARCODE_READER,barcodeCallback,isDeviceRequired(deviceIds.BARCODE_READER));
-        devMgr.addDevices(deviceIds.PASSPORT_READER,(event)=>{console.log('[CALLBACK- PASSPORT_READER]', event)},isDeviceRequired(deviceIds.PASSPORT_READER));
-        devMgr.addDevices(deviceIds.BAGTAG_PRINTER,(event)=>{console.log('[CALLBACK- BAGTAG_PRINTER]', event)},isDeviceRequired(deviceIds.BAGTAG_PRINTER));
-        devMgr.addDevices(deviceIds.ATB_PRINTER,(event)=>{console.log('[CALLBACK- ATB_PRINTER]', event)},isDeviceRequired(deviceIds.ATB_PRINTER));
+        devMgr.addDevices(deviceIds.BARCODE_READER,callbackDevice,isDeviceRequired(deviceIds.BARCODE_READER));
+        devMgr.addDevices(deviceIds.PASSPORT_READER,callbackDevice,isDeviceRequired(deviceIds.PASSPORT_READER));
+        devMgr.addDevices(deviceIds.BAGTAG_PRINTER,callbackDevice, event,isDeviceRequired(deviceIds.BAGTAG_PRINTER));
+        devMgr.addDevices(deviceIds.ATB_PRINTER,callbackDevice,isDeviceRequired(deviceIds.ATB_PRINTER));
         devMgr.onConnected = OnConnected;
         devMgr.appManager.onSocketOpened = OnSocketOpened;
         devMgr.appManager.onActive = onActive;
@@ -31,6 +31,11 @@ export const CussService = ()=>{
           false
         );
         devMgr.connect();
+    }
+    function callbackDevice(event) {
+        if (event.key === 'statusChange' && event.value[0] > 300 && event.value[0] < 310) {
+            oosMgr.completeTransaction(true)
+        }
     }
     
     function OnConnected() {
@@ -195,7 +200,7 @@ export const CussService = ()=>{
                 break;
             case 'statusChange':
                 if (event.value[0] > 300 && event.value[0] < 310) {
-                    // getOOSManager().completeTransaction(true);
+                    oosMgr.completeTransaction(true);
                 }
                 break;
         }
