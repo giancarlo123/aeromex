@@ -71,6 +71,7 @@ function cussService()  {
             if (value) {
                 console.log('***********[kioskId]: ', value, change, "*****************");
                 //$rootScope.KioskID = value;   
+                BarcodeReader().enable();
             }
         }
         /*if ($rootScope.KioskID) {
@@ -122,7 +123,6 @@ function cussService()  {
         if (evt.value) {
             appMgrOnActive();
         }
-        BarcodeReader().enable();
     }
 
     function onInService() {
