@@ -9,7 +9,8 @@ import { AirportsService } from '@services/airports.service';
 import { ApiService } from './services/api.service';
 import {CloudsService} from "@services/clouds.service";
 import { BarcodeDeviceService } from './services/devices';
-import { CussService } from '@app/cuss/embross/cuss-service';
+//import { CussService } from '@app/cuss/embross/cuss-service';
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -28,7 +29,7 @@ export class AppComponent implements OnInit, OnDestroy {
       private clouds: CloudsService,
   ) {
     
-    CussService().ConnetDevMrg();
+    //CussService().ConnetDevMrg();
     translate.use('es-MX');
     this.loadAirports();
     this.loadDestinations();
