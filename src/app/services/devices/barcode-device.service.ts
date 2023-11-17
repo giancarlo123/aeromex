@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import {CussService} from "@services/cuss.service";
 import {DeviceInt} from "@app/interfaces/device.interface";
-import { deviceIds, Device } from '@cuss/embross-device-manager'
+import { deviceIds, Device } from 'src/embross-device-manager'
 import { validatePNR } from '@utils/index'
 import {Observable, Subject} from "rxjs";
 import {CloudsService} from "@services/clouds.service";

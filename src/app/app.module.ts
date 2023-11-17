@@ -11,6 +11,7 @@ import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
 import { TranslateHttpLoader } from "@ngx-translate/http-loader";
 import { ApiInterceptor } from './security/api.interceptor';
 import {HashLocationStrategy, LocationStrategy} from "@angular/common";
+
 export function createTranslateLoader(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }

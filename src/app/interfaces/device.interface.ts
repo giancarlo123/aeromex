@@ -1,5 +1,5 @@
 import {Observable, Subject} from "rxjs";
-import { Device } from '@cuss/embross-device-manager'
+import { Device } from 'src/embross-device-manager'
 export type CallbackEnable = ( ) => void;
 export interface DeviceInt {
   device: Device;

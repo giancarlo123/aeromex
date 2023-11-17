@@ -1,6 +1,6 @@
 import {CussService} from "@services/cuss.service";
 import {DeviceInt} from "@app/interfaces/device.interface";
-import { deviceIds, Device ,DeviceManager} from '@cuss/embross-device-manager'
+import { deviceIds, Device ,DeviceManager} from 'src/embross-device-manager'
 import { validatePNR } from '@utils/index'
 import {Observable, Subject} from "rxjs";
 
