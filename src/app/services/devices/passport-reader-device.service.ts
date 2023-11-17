@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import {DeviceInt} from "@app/interfaces/device.interface";
 import {Observable, Subject} from "rxjs";
 import {CussService} from "@services/cuss.service";
-import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '@cuss/embross-device-manager'
+import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from 'src/embross-device-manager'
 import {CloudsService} from "@services/clouds.service";
 import { parsePassportInfo } from '@utils/index'
 import {PassportInfoInt} from "@interfaces/*";
