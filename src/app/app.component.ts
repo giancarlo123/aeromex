@@ -9,7 +9,8 @@ import { AirportsService } from '@services/airports.service';
 import { ApiService } from './services/api.service';
 import {CloudsService} from "@services/clouds.service";
 import { BarcodeDeviceService } from './services/devices';
-//import { CussService } from '@app/cuss/embross/cuss-service';
+import { CussService } from '@services/cuss.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -20,13 +21,14 @@ export class AppComponent implements OnInit, OnDestroy {
   title = 'kioskos';
   isReady = false;
   constructor(
+      private cussServ: CussService,
       translate: TranslateService,
       private imageService: ImagesCmsService,
       private localServ: LocalDataService,
       private airportServ: AirportsService,
       private apiServ: ApiService,
-      //private cussServ: CussService,
       private clouds: CloudsService,
+      private router: Router
   ) {
     
     //CussService().ConnetDevMrg();
@@ -39,6 +41,10 @@ export class AppComponent implements OnInit, OnDestroy {
       this.loadCountries();
 
     }
+    setTimeout(() => {
+      this.isReady = true
+      this.router.navigate(['/cuss']);
+    }, 2* 1000);
     /*this.cussServ.getKioskInfo().subscribe(res=>{
       if(res ) {
         this.isReady = true

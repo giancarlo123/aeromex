@@ -1,6 +1,6 @@
 // import * as embrossDeviceManager from '../embross-device-manager';
 import {config} from '@app/cuss/embross/utils/aconfig';
-import { TraceLevels, ApplicationState, DeviceManager } from '@cuss/embross-device-manager';
+import { TraceLevels, ApplicationState, DeviceManager } from 'src/embross-device-manager';
 
 export default class OosManager {
     devMgr: DeviceManager;
@@ -14,6 +14,8 @@ export default class OosManager {
     heartbeatUrl
     noWebsocket
     constructor(devMgr: DeviceManager, checkDeviceInterval: number, checkDeviceIntervalActive: number, isHeartbeatRequired = false) {
+        console.log('[devMgrOSS]',devMgr);
+        
         this.devMgr = devMgr;
         this.isDevicesOK = false;
         this.isHostOK = !isHeartbeatRequired;
@@ -28,10 +30,13 @@ export default class OosManager {
 
     statusChangeListener = (deviceId, event) => {
         // console.log('statusChangeListener for device id:', deviceId, ', event:', JSON.stringify(event));
+        //debugger;
+        this.devMgr.getAppManager().setState(4)
         this.appState = this.devMgr.getAppManager().currentState;
         if (event.key === 'statusIsOK') {
             if (this.devMgr.areAllRequiredDevicesOK(false)) {
                 this.isDevicesOK = true;
+                this.devMgr.getAppManager().Active = true;
             } else {
                 this.isDevicesOK = false;
             }
