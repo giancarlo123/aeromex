@@ -36,7 +36,6 @@ export default class OosManager {
         if (event.key === 'statusIsOK') {
             if (this.devMgr.areAllRequiredDevicesOK(false)) {
                 this.isDevicesOK = true;
-                this.devMgr.getAppManager().Active = true;
             } else {
                 this.isDevicesOK = false;
             }
