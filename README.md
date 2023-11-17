@@ -1,8 +1,13 @@
 
 
-#am-ui-kiosk-v2
+# am-ui-kiosk-v2
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 13.3.3.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.0.0.
+
+# Pre requisites
+* NodeJS +16
+* NPM  +9
+* Angular +13  
 
 ## Development server
 
