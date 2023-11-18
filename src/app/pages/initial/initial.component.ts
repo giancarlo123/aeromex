@@ -18,6 +18,8 @@ import {MessagesService} from "@services/messages.service";
 import {PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService} from "@services/devices/";
 import {TypesErrors} from "@enums/errors.enum";
 import { BagtagprinterDeviceService } from '@app/services/devices/bagtagprinter-device.service';
+import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE } from '@app/enums';
+import { Segment } from '@app/models/cart/segment.model';
 
 @Component({
   standalone: true,
@@ -55,7 +57,7 @@ export class InitialComponent implements OnInit, OnDestroy {
     private global: GlobalsService,
     private modalService: NgbModal,
     private messages: MessagesService,
-    //private barcodeServ: BarcodeDeviceService,
+    private barcodeServ: BarcodeDeviceService,
     //private passportReaderServ: PassportReaderDeviceService,
     //private atbPrinter: ATBPrinterDeviceService,
     //private bagTagPrinter: BagtagprinterDeviceService
@@ -67,7 +69,7 @@ export class InitialComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     console.log('[Ready Initial component]');
-    //this.barcodeServ.enable();
+    this.barcodeServ.enable();
     //this.passportReaderServ.enable();
     this.global.clearAll()
     this.keyboardServ.destroy();
@@ -87,12 +89,12 @@ export class InitialComponent implements OnInit, OnDestroy {
     });
     this.subs.push(changeLangSub);
     
-    /*const barcodeSub = this.barcodeServ.listen().subscribe({
-      next: this.barcodeRead
+  const barcodeSub = this.barcodeServ.listen().subscribe({
+      next: (pnr) => { this.barcodeRead(pnr)}
     })
     this.subs.push(barcodeSub);
 
-    const passportSub = this.passportReaderServ.listen().subscribe(
+    /*const passportSub = this.passportReaderServ.listen().subscribe(
       {
         next: this.passportReader,
         error: (err) => {
@@ -101,6 +103,7 @@ export class InitialComponent implements OnInit, OnDestroy {
     });
     this.subs.push(passportSub);
     */
+
     this. getSomthing();
     // this.getId(params)
 
@@ -156,12 +159,46 @@ export class InitialComponent implements OnInit, OnDestroy {
   };
 
   private barcodeRead(pnr) {
+    debugger;
+        
     if (pnr && pnr.length == 6) {
       console.log(pnr)
-      this.messages.infoMessage('a perror', pnr);
-      // dataStore.setScannedPnr(barcode);
-      // $location.path("/itineraryLookupOptions");
-      //startCheckin();
+      this.apiServ.lookupPNR(pnr).subscribe({
+        next: (res) => {
+          let lookup = res;
+          this.global.setPNRLookUp(res);
+          const reservation = lookup[0];
+          const { flightItineraryType } = reservation;
+          switch (flightItineraryType) {
+            case FLIGHT_ITINERARY_TYPE.ONEWAY:
+              this.global.setReservation(reservation);
+              let trip: any = lookup[0].segments[0];
+              this.global.setSelectedTrip(trip);
+              if (reservation.passengers[0].isChild) {
+                this.router.navigate(['/noticeChild']);
+              } else {
+                this.router.navigate(['/flight-info']);
+              }
+              break;
+            case FLIGHT_ITINERARY_TYPE.ROUNDTRIP: case FLIGHT_ITINERARY_TYPE.MULTICITY:
+              let tripSelected: Segment | null;
+              //busqueda de reservaciones abiertas
+              const openTrips = lookup.filter(x => x.checkinStatus === CHECKIN_STATUS.OPEN);
+              tripSelected = openTrips?.reverse()[0].segments[0];
+              this.global.setSelectedTrip(tripSelected);
+              if (openTrips?.length > 1) {
+                this.router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
+              } else {
+                if (reservation.passengers[0].isChild) {
+                  this.router.navigate(['/noticeChild']);
+                } else {
+                  this.router.navigate(['/flight-info']);
+                }
+              }
+              break;
+          }
+        }
+      })
     }
   }
   private passportReader(data: PassportInfoInt) {

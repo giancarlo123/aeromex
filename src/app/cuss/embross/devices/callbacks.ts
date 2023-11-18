@@ -1,7 +1,7 @@
 // const { TraceLevels, deviceIds } = window;
 //import { appLog } from '../utils/Logger.js';
 //import { getOOSManager, getDeviceManager } from '../cuss.js';
-import {config} from "../utils/aconfig";
+import {config} from "../utils/config";
 let transferInfo = null;
 export function appMgrOnChange(change) {
     console.warn('[appMgrOnChange]: ', change);

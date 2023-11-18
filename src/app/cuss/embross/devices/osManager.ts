@@ -1,5 +1,5 @@
 // import * as embrossDeviceManager from '../embross-device-manager';
-import {config} from '@app/cuss/embross/utils/aconfig';
+import {config} from '@app/cuss/embross/utils/config';
 import { TraceLevels, ApplicationState, DeviceManager } from 'src/embross-device-manager';
 
 export default class OosManager {
