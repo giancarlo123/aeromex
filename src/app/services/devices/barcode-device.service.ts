@@ -1,10 +1,9 @@
 import { Injectable } from '@angular/core';
 import {CussService} from "@services/cuss.service";
-import {DeviceInt} from "@app/interfaces/device.interface";
+import {DeviceInt, DeviceReponseInt} from "@app/interfaces/device.interface";
 import { deviceIds, Device } from 'src/embross-device-manager'
 import { validatePNR } from '@utils/index'
 import {Observable, Subject} from "rxjs";
-import {CloudsService} from "@services/clouds.service";
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +13,7 @@ export class BarcodeDeviceService implements DeviceInt{
   device: Device;
   listen$: Subject<any> = new Subject<any>()
   constructor(
-    private cussService: CussService
+    private cussService: CussService,
     // private cloudServ: CloudsService
   ) {
     if (cussService.getDeviceManager()){
@@ -48,13 +47,9 @@ export class BarcodeDeviceService implements DeviceInt{
     return this.listen$.asObservable();
   }
 
-  callback = (event) => {
+  callback = (event: DeviceReponseInt) => {
     console.log("[BARCODE_CALLBACK]: ", event);
-    this.listen$.next(event);
     switch (event.key) {
-      case 'barcodeInserted':
-        // this.cloudServ.showClouds();
-        break;
       case 'parsedBarcodeData':
         let pnr = null;
         let isValid = false;
@@ -79,12 +74,6 @@ export class BarcodeDeviceService implements DeviceInt{
         break;
       case 'barcodeRemoved':
         this.listen$.complete();
-        // this.cloudServ.hideClouds();
-        break;
-      case 'statusChange':
-        if (event.value[0] > 300 && event.value[0] < 310) {
-          this.cussService.getOOSManager().completeTransaction(true);
-        }
         break;
     }
 

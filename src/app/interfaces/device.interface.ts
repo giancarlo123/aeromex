@@ -11,8 +11,13 @@ export interface DeviceInt {
 }
 
 export interface DevicePrinterInt {
-load(pectab: string): void
-print(data: string): void
-load(pectab: string[]): void
-print(data: string[]): void
+  load(pectab: string): void
+  print(data: string): void
+  load(pectab: string[]): void
+  print(data: string[]): void
+}
+
+export interface DeviceReponseInt {
+  key: string;
+  value: string;
 }
