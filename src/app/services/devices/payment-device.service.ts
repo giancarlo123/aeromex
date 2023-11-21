@@ -17,10 +17,10 @@ export class PaymentDeviceService implements DeviceInt{
     if (cussServ.getDeviceManager()){
       this.device = cussServ.getDeviceManager().getDevice(deviceIds.PAYMENT);
     }
-   
+
   }
   enable(name: string, KioskId: string, pnr: string, amount: string): void {
-    
+
     /*if (!this.device) {
       this.device = this.cussServ.getDeviceManager().getDevice(deviceIds.PAYMENT);
     }*/
@@ -151,22 +151,22 @@ export class PaymentDeviceService implements DeviceInt{
   setAmount = (name, KioskID, PNR, amount) => {
     const reference = this.getReference(name, KioskID, PNR);
     console.log('[PAYMENT_AMOUNT]', reference, amount, this );
-    
+
     // amount = 1;
     this.device.set('OPCODE', reference.substring(0, 27));
     this.device.set('AMOUNT', amount);
   }
-  getReference = (name, KioskID, PNR) => {
-    var nameLen = name.length;
-    var nameOwner = name && name.length > 0 ? name.substring(0, nameLen > 10 ? 10 : nameLen).toUpperCase() : "";
-    var today = new Date();
-    var format = today.toISOString();
-    var dateReference = format.replace(/[-:T]/g, "");
-    var dateSplit = dateReference.split(".");
-    const sanitzeKiosko = KioskID.replace(/[-\\/:]/g, '');
-    const KioskLen = sanitzeKiosko.length;
+  getReference = (name: string, KioskID: string, pnr: string) => {
+    const nameLen = name.length;
+    const nameOwner = name && name.length > 0 ? name.substring(0, nameLen > 10 ? 10 : nameLen).toUpperCase() : "";
+    const today = new Date();
+    const format = today.toISOString();
+    const dateReference = format.replace(/[-:T]/g, "");
+    const dateSplit = dateReference.split(".");
+    const sanitizeKiosk = KioskID.replace(/[-\\/:]/g, '');
+    const KioskLen = sanitizeKiosk.length;
 
-    const KioskIDSub = sanitzeKiosko.substring(0, KioskLen > 10 ? 10 : KioskLen);
-    return `${nameOwner}${KioskIDSub}${PNR}${dateSplit[0]}`;
+    const KioskIDSub = sanitizeKiosk.substring(0, KioskLen > 10 ? 10 : KioskLen);
+    return `${nameOwner}${KioskIDSub}${pnr}${dateSplit[0]}`;
   }
 }

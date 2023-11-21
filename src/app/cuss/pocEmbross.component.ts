@@ -242,7 +242,7 @@ export class EmbrossComponent implements OnDestroy{
   }
 
   PaymentEnable() {
-    this.paymentServ.enable('Test',this.cuss.KioskID, 'EEEEEE', "10");
+    this.paymentServ.enable('Jesus',this.cuss.KioskID, 'EEEEEE', "1");
     this.consolePayment.push(`{PaymentEnable}`)
     this.subPayment = this.paymentServ.listen().subscribe({
       next:res => {
