@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import { DeviceInt, DevicePrinterInt } from '@app/interfaces';
 import { Subject, Observable } from 'rxjs';
 import { Device,deviceIds,TraceLevels } from 'src/embross-device-manager'
-import { xml2json } from '@app/cuss/embross/utils/ahelper';
 import { CussService } from '../cuss.service';
+import {xml2json} from "@cuss/embross/utils/helper";
 
 @Injectable({
   providedIn: 'root'
@@ -38,7 +38,7 @@ export class ScaleDeviceService implements DeviceInt{
 
   callback(event: any): void {
     console.log("[SCALE_CALLBACK]", event);
-    
+
     switch (event.key) {
       case 'statusResponse':
         // console.log(TraceLevels.LOG_EXT_TRACE, 'Event:  statusResponse, value: ' + event.value);

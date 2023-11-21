@@ -20,7 +20,7 @@ export class AppComponent implements OnInit, OnDestroy {
   title = 'kioskos';
   isReady = false;
   constructor(
-    
+
       private cussServ: CussService,
       translate: TranslateService,
       private imageService: ImagesCmsService,
@@ -31,7 +31,13 @@ export class AppComponent implements OnInit, OnDestroy {
       private router: Router
   ) {
     const idByURL = this.getKioskIDByURL();
-    idByURL? this.getKioskProfile(idByURL): this.findKioksID();
+    if(idByURL) {
+      this.getKioskProfile(idByURL)
+      this.isReady = true;
+    }
+    else {
+      this.findKioksID()
+    };
     translate.use('es-MX');
     this.loadAirports();
     this.loadDestinations();
@@ -149,6 +155,8 @@ export class AppComponent implements OnInit, OnDestroy {
       const map = new Map();
       return map.set(elemnt[0], elemnt[1]);
     }) : [];
+
+    console.log("[MULTIPLEPARAMS]", multipleParams);
     return multipleParams && multipleParams.length > 0? multipleParams[0].get('KioskID') : null;
   }
 

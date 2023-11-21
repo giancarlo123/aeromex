@@ -1,6 +1,6 @@
 <div id="poc-cuss">
     <div class="container">
-  
+
         <div class="row">
             <div class="col-md-4">
                 <h3 style="color: #000;">TEST-CUSS</h3>
@@ -9,8 +9,8 @@
       <div>
         <button class="btn mx-1 btn-secondary" [ngClass]="{'btn-success': isConnect()}" (click)="onConnect()">Connect</button>
       </div>
-  
-  
+
+
         <div class="row mt-4">
             <div class="col-md-6">
                 <div class="card-amount">
@@ -124,7 +124,50 @@
                     </div>
                 </div>
             </div>
-  
+
         </div>
+
+      <div class="row mt-4">
+        <div class="col-md-12">
+          <div class="card-amount">
+            <h4>Scale</h4>
+            <div class="actions">
+              <button class="btn mx-1 btn-sm btn-primary" (click)="ScaleEnable()">Enable
+              </button>
+              <button class="btn mx-1 btn-sm btn-danger" (click)="ScaleDisable()">Disable
+              </button>
+            </div>
+            <div class="terminal">
+              <p *ngFor="let item of consoleBagtagPrinter">> {{item}}</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="row mt-4">
+        <div class="col-md-12">
+          <div class="card-amount">
+            <h4>Payment</h4>
+            <div class="actions">
+              <button class="btn mx-1 btn-sm btn-primary" (click)="PaymentEnable()" [disabled]="paymentStartTransaction || transactionResult">Enable
+              </button>
+              <button class="btn mx-1 btn-sm btn-danger" (click)="PaymentDisable()" [disabled]="paymentStartTransaction || transactionResult">Disable
+              </button>
+              <button class="btn mx-1 btn-sm btn-info" (click)="payment.startTransaction()" [disabled]="!paymentStartTransaction">startTransaction
+              </button>
+              <button class="btn mx-1 btn-sm btn-check" (click)="payment.getTransactionResult()" [disabled]="!transactionResult">getTransactionResult
+              </button>
+              <button class="btn mx-1 btn-sm btn-dark" (click)="payment.cancelTransaction()" [disabled]="!paymentStartTransaction || !transactionResult">cancelTransaction
+              </button>
+              <button class="btn mx-1 btn-sm btn-outline-warning" (click)="payment.clearTransactionData()" [disabled]="!paymentStartTransaction || !transactionResult">clearTransactionData
+              </button>
+            </div>
+            <div class="terminal">
+              <p *ngFor="let item of consoleBagtagPrinter">> {{item}}</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
   </div>
