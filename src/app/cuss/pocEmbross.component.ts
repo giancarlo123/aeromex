@@ -232,7 +232,7 @@ export class EmbrossComponent implements OnDestroy{
     this.consoleScale.push(`{Se habilito correctamente}`)
     this.subScale = this.scaleServ.listen().subscribe({
       next: (weight: number) => {
-        this.consoleScale.push(`{weight: ${weight}`)
+        this.consoleScale.push(`{weight: ${weight}}`)
       }
     })
   }
@@ -242,7 +242,7 @@ export class EmbrossComponent implements OnDestroy{
   }
 
   PaymentEnable() {
-    this.paymentServ.enable('Test',this.cuss.KioskID, 'EEEEEE', 1);
+    this.paymentServ.enable('Test',this.cuss.KioskID, 'EEEEEE', "10");
     this.consolePayment.push(`{PaymentEnable}`)
     this.subPayment = this.paymentServ.listen().subscribe({
       next:res => {

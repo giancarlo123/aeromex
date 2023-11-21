@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import {DeviceInt} from "@interfaces/*";
-import {Observable, Subject} from "rxjs";
+import {Observable, BehaviorSubject} from "rxjs";
 import {CussService} from "@services/cuss.service";
 import { Device, deviceIds, TraceLevels } from 'src/embross-device-manager'
 import {getDataOperation, xml2json} from "@cuss/embross/utils/helper";
@@ -11,18 +11,24 @@ import {getDataOperation, xml2json} from "@cuss/embross/utils/helper";
 export class PaymentDeviceService implements DeviceInt{
 
   device: Device;
-  listen$: Subject<any>;
+  listen$: BehaviorSubject<any> = new BehaviorSubject(null);
   errorTypes: Array<string> = ['DECLINED', 'FAILURE', 'CANCEL'];
   constructor(private cussServ: CussService) {
-    this.device = cussServ.getDeviceManager().getDevice(deviceIds.PAYMENT);
-  }
-  enable(name: string, KioskId: string, pnr: string, amount: number): void {
-    if (!this.device) {
-      this.device = this.cussServ.getDeviceManager().getDevice(deviceIds.PAYMENT);
+    if (cussServ.getDeviceManager()){
+      this.device = cussServ.getDeviceManager().getDevice(deviceIds.PAYMENT);
     }
-    this.device.OnDeviceEvent = this.callback;
-    this.device.enable();
-    this.setAmount(name, KioskId, pnr, amount)
+   
+  }
+  enable(name: string, KioskId: string, pnr: string, amount: string): void {
+    
+    /*if (!this.device) {
+      this.device = this.cussServ.getDeviceManager().getDevice(deviceIds.PAYMENT);
+    }*/
+    if (this.device) {
+      this.device.OnDeviceEvent = this.callback;
+      this.device.enable();
+      this.setAmount(name, KioskId, pnr, amount);
+    }
   }
 
   disable(): void {
@@ -44,7 +50,7 @@ export class PaymentDeviceService implements DeviceInt{
     this.device.clearTransactionData();
   }
 
-  callback(event: any): void {
+  callback = (event: any) => {
     console.warn("################ [PAYMENT] ###############", event);
     switch (event.key) {
       case 'stateChanged':
@@ -142,13 +148,15 @@ export class PaymentDeviceService implements DeviceInt{
   listen(): Observable<any> {
     return this.listen$.asObservable();
   }
-  setAmount(name, KioskID, PNR, amount) {
+  setAmount = (name, KioskID, PNR, amount) => {
     const reference = this.getReference(name, KioskID, PNR);
+    console.log('[PAYMENT_AMOUNT]', reference, amount, this );
+    
     // amount = 1;
-    this.device.set('OPCODE', reference);
+    this.device.set('OPCODE', reference.substring(0, 27));
     this.device.set('AMOUNT', amount);
   }
-  getReference(name, KioskID, PNR) {
+  getReference = (name, KioskID, PNR) => {
     var nameLen = name.length;
     var nameOwner = name && name.length > 0 ? name.substring(0, nameLen > 10 ? 10 : nameLen).toUpperCase() : "";
     var today = new Date();

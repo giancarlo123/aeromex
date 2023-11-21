@@ -21,7 +21,7 @@ export class ScaleDeviceService implements DeviceInt{
    enable(): void {
     if (this.device) {
       this.device.OnDeviceEvent = this.callback;
-      this.device.bagtagPrinter.enable();
+      this.device.enable();
     }
   }
 
@@ -36,7 +36,7 @@ export class ScaleDeviceService implements DeviceInt{
     return this.listen$.asObservable()
   }
 
-  callback(event: any): void {
+  callback = (event: any) => {
     console.log("[SCALE_CALLBACK]", event);
 
     switch (event.key) {

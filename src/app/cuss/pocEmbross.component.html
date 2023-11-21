@@ -138,7 +138,7 @@
               </button>
             </div>
             <div class="terminal">
-              <p *ngFor="let item of consoleBagtagPrinter">> {{item}}</p>
+              <p *ngFor="let item of consoleScale">> {{item}}</p>
             </div>
           </div>
         </div>
@@ -155,15 +155,15 @@
               </button>
               <button class="btn mx-1 btn-sm btn-info" (click)="payment.startTransaction()" [disabled]="!paymentStartTransaction">startTransaction
               </button>
-              <button class="btn mx-1 btn-sm btn-check" (click)="payment.getTransactionResult()" [disabled]="!transactionResult">getTransactionResult
+              <button class="btn mx-1 btn-sm btn-warning" (click)="payment.getTransactionResult()" [disabled]="!transactionResult">getTransactionResult
               </button>
               <button class="btn mx-1 btn-sm btn-dark" (click)="payment.cancelTransaction()" [disabled]="!paymentStartTransaction || !transactionResult">cancelTransaction
               </button>
-              <button class="btn mx-1 btn-sm btn-outline-warning" (click)="payment.clearTransactionData()" [disabled]="!paymentStartTransaction || !transactionResult">clearTransactionData
+              <button class="btn mx-1 btn-sm btn-light" (click)="payment.clearTransactionData()" [disabled]="!paymentStartTransaction || !transactionResult">clearTransactionData
               </button>
             </div>
             <div class="terminal">
-              <p *ngFor="let item of consoleBagtagPrinter">> {{item}}</p>
+              <p *ngFor="let item of consolePayment">> {{item}}</p>
             </div>
           </div>
         </div>
