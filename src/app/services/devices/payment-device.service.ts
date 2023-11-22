@@ -103,13 +103,14 @@ export class PaymentDeviceService implements DeviceInt{
           message: null
         };
         const { SALE } = getDataOperation(xmlResponse);
-
+        console.log("[SALE]", SALE);
+        
         const xmlNode = new DOMParser().parseFromString(xmlResponse, 'text/xml');
         const dataRead = JSON.parse(xml2json(xmlNode));
         console.log('[Data_Read_JSON]', dataRead);
         const { PaymentResponse } = dataRead;
         if (PaymentResponse && PaymentResponse.PaymentResult) {
-          response.success = this.errorTypes.includes(PaymentResponse.PaymentResult)
+          response.success = !this.errorTypes.includes(PaymentResponse.PaymentResult)
         }
 
         if (response.success) {
@@ -127,17 +128,16 @@ export class PaymentDeviceService implements DeviceInt{
           response.message = PaymentResponse.PaymentResult;
           this.listen$.error(response)
         }
+
+        setTimeout(() => {
+          this.listen$.complete();
+        }, 3000);
         break;
       case 'keyPressed':
         console.log(TraceLevels.LOG_EXT_TRACE, 'Event:  keyPressed', event.value);
         break;
       case 'messageChanged':
         console.log(TraceLevels.LOG_EXT_TRACE, 'Event:  messageChanged', JSON.stringify(event));
-        break;
-      case 'statusChange':
-        if (event.value[0] > 300 && event.value[0] < 310) {
-          //getOOSManager().completeTransaction(true);
-        }
         break;
       default:
         console.log(TraceLevels.LOG_EXT_TRACE, 'Other payment Event: ' + event.key);

@@ -258,9 +258,12 @@ export class EmbrossComponent implements OnDestroy{
       },
       error: error => {
         this.consolePayment.push(JSON.stringify(error));
+        this.paymentStartTransaction = false;
+        this.transactionResult = false;
       },
       complete: () => {
-
+        this.paymentStartTransaction = false;
+        this.transactionResult = false;
       }
     })
   }
