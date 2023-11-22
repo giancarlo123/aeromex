@@ -20,10 +20,6 @@ export class PaymentDeviceService implements DeviceInt{
 
   }
   enable(name: string, KioskId: string, pnr: string, amount: string): void {
-
-    /*if (!this.device) {
-      this.device = this.cussServ.getDeviceManager().getDevice(deviceIds.PAYMENT);
-    }*/
     if (this.device) {
       this.device.OnDeviceEvent = this.callback;
       this.device.enable();
