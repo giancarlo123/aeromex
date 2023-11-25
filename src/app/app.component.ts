@@ -6,11 +6,8 @@ import { Destinations } from '@models/destinations.model';
 import { LocalDataService } from '@services/local-data.service';
 import { Airports, LoyaltyPrograms } from '@models/index';
 import { AirportsService } from '@services/airports.service';
-import { ApiService } from './services/api.service';
-import {CloudsService} from "@services/clouds.service";
-import { BarcodeDeviceService } from './services/devices';
+import { ApiService } from '@services/api.service';
 import { CussService } from '@services/cuss.service';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -21,17 +18,22 @@ export class AppComponent implements OnInit, OnDestroy {
   title = 'kioskos';
   isReady = false;
   constructor(
+
       private cussServ: CussService,
       translate: TranslateService,
       private imageService: ImagesCmsService,
       private localServ: LocalDataService,
       private airportServ: AirportsService,
-      private apiServ: ApiService,
-      private clouds: CloudsService,
-      private router: Router
+      private apiServ: ApiService
   ) {
-    
-    //CussService().ConnetDevMrg();
+    const idByURL = this.getKioskIDByURL();
+    if(idByURL) {
+      this.getKioskProfile(idByURL)
+      this.isReady = true;
+    }
+    else {
+      this.findKioksID()
+    }
     translate.use('es-MX');
     this.loadAirports();
     this.loadDestinations();
@@ -39,26 +41,15 @@ export class AppComponent implements OnInit, OnDestroy {
     this.getBagsRules();
     if (this.localServ.countries) {
       this.loadCountries();
-
     }
-    setTimeout(() => {
-      this.isReady = true
-      this.router.navigate(['/cuss']);
-    }, 2* 1000);
-    /*this.cussServ.getKioskInfo().subscribe(res=>{
-      if(res ) {
-        this.isReady = true
-      }
-    });
-    this.cussServ.connect();
-    */
   }
 
   ngOnDestroy(): void {
-        throw new Error('Method not implemented.');
-    }
+    throw new Error('Method not implemented.');
+  }
+
   ngOnInit(): void {
-  
+
   }
 
   loadLoyaltyPrograms() {
@@ -133,25 +124,23 @@ export class AppComponent implements OnInit, OnDestroy {
     )
   }
 
-  getKioskProfile(KioskID) {
+  getKioskProfile(KioskID: string) {
     this.apiServ.getKioskProfile(KioskID).subscribe({
       next: (res) => console.log('res profile ', res),
-      error: err => {},
+      error: err => {
+        console.error(err) },
       complete: () => {}
     });
   }
 
   findKioksID() {
-    /*this.cussServ.getKioskInfo().subscribe({
+    this.cussServ.getKioskInfo().subscribe({
       next: (id )=> {
-        console.log('[id]: ', id)
-      if (id){
-        this.getKioskProfile(id);
-        this.isReady = true;
-
-      }}
+        if (id){
+          this.getKioskProfile(id);
+          this.isReady = true;
+        }}
     });
-    */
   }
 
   getKioskIDByURL(): string {

@@ -1,12 +1,18 @@
 import {Component, OnDestroy} from '@angular/core';
 import { CussService } from '@services/cuss.service';
 import { CloudsService } from '@services/clouds.service';
-import {ATBPrinterDeviceService, BarcodeDeviceService, PassportReaderDeviceService} from "@services/devices";
+import {
+  ATBPrinterDeviceService,
+  BarcodeDeviceService,
+  PassportReaderDeviceService,
+  PaymentDeviceService
+} from "@services/devices";
 import {SharedModule} from "@shared/shared.module";
 import {BagtagprinterDeviceService} from "@services/devices/bagtagprinter-device.service";
 import {Subscription} from "rxjs";
 import {unsubscribe} from "@app/utils";
 import {CommonModule, NgClass} from "@angular/common";
+import {ScaleDeviceService} from "@services/devices/scale-device.service";
 
 @Component({
   standalone: true,
@@ -24,6 +30,8 @@ export class EmbrossComponent implements OnDestroy{
   consolePassportReader = [];
   consoleAtbPrinter = [];
   consoleBagtagPrinter = [];
+  consoleScale: string[] = [];
+  consolePayment: string[] = [];
   BagtagPrinterPectab = '';
   BagtagPrinterValue = '';
   AtbPrinterPectab = '';
@@ -32,6 +40,11 @@ export class EmbrossComponent implements OnDestroy{
   subPasspor: Subscription;
   subATBPrin: Subscription;
   subBagTagP: Subscription;
+  subScale: Subscription;
+  subPayment: Subscription;
+
+  paymentStartTransaction = false;
+  transactionResult = false;
   constructor(
     private cuss: CussService,
     private clouds: CloudsService,
@@ -39,6 +52,8 @@ export class EmbrossComponent implements OnDestroy{
     private passportSer: PassportReaderDeviceService,
     private atbPrinterServ: ATBPrinterDeviceService,
     private bagtagPrinterServ: BagtagprinterDeviceService,
+    private scaleServ: ScaleDeviceService,
+    private paymentServ: PaymentDeviceService
   ) {
   }
 
@@ -212,8 +227,58 @@ export class EmbrossComponent implements OnDestroy{
     this.atbPrinterServ.print(this.AtbPrinterValue);
   }
 
+  ScaleEnable() {
+    this.scaleServ.enable()
+    this.consoleScale.push(`{Se habilito correctamente}`)
+    this.subScale = this.scaleServ.listen().subscribe({
+      next: (weight: number) => {
+        this.consoleScale.push(`{weight: ${weight}}`)
+      }
+    })
+  }
+  ScaleDisable() {
+    this.scaleServ.disable()
+    this.subScale.unsubscribe()
+  }
+
+  PaymentEnable() {
+    this.paymentServ.enable('Jesus',this.cuss.KioskID, 'EEEEEE', "1");
+    this.consolePayment.push(`{PaymentEnable}`)
+    this.subPayment = this.paymentServ.listen().subscribe({
+      next:res => {
+        this.consolePayment.push(JSON.stringify(res));
+        if(res?.action === 'startTransaction') {
+          this.paymentStartTransaction = true
+          this.transactionResult = false
+        }
+        if(res?.action === 'getTransactionResult') {
+          this.paymentStartTransaction = false
+          this.transactionResult = true
+        }
+      },
+      error: error => {
+        this.consolePayment.push(JSON.stringify(error));
+        this.paymentStartTransaction = false;
+        this.transactionResult = false;
+      },
+      complete: () => {
+        this.paymentStartTransaction = false;
+        this.transactionResult = false;
+      }
+    })
+  }
+
+  get payment() {
+    return this.paymentServ;
+  }
+
+  PaymentDisable() {
+    this.paymentServ.disable();
+    this.subPayment.unsubscribe()
+  }
+
   ngOnDestroy(): void {
-    const allSubs = [this.subBarcode, this.subPasspor, this.subBagTagP, this.subATBPrin]
+    const allSubs = [this.subBarcode, this.subPasspor, this.subBagTagP, this.subATBPrin, this.subScale, this.subPayment]
     unsubscribe(allSubs)
   }
 
