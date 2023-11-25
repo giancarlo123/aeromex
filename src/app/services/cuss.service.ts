@@ -1,12 +1,9 @@
 import { Injectable } from '@angular/core';
-import {config} from '@app/cuss/embross/utils/aconfig';
-import { getDataOperation, xml2json } from '@app/cuss/embross/utils/ahelper';
+import {config} from '@app/cuss/embross/utils/config';
+import { getDataOperation, xml2json, getKeyByValue } from '@app/cuss/embross/utils/helper';
 import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from '../../embross-device-manager'
 import OosManager from '@app/cuss/embross/devices/osManager';
-import { getKeyByValue } from '@app/cuss/embross/utils/ahelper';
-import { CloudsService } from './clouds.service'
-import { Observable, Subject } from "rxjs";
-import { BarcodeDeviceModel } from './devices/barcode-device.model';
+import { Observable, Subject, BehaviorSubject } from "rxjs";
 
 let devMgr:any = new DeviceManager('127.0.0.1', 8800, false);
 (window as any).devMgr = devMgr
@@ -18,7 +15,7 @@ let ossManager: OosManager;
 export class CussService {
   //devMgr: DeviceManager = new DeviceManager('127.0.0.1', 8800, false);
   transferInfo = null;
-  KioskID$ = new Subject<any>();
+  KioskID$ = new BehaviorSubject<string>(null);
   _KioskID = null;
   specialCountryCodeMapping = {
     "D": "DE"
@@ -32,12 +29,8 @@ export class CussService {
 
   // devMgr:any = (window as any).devMgr;
   $parsedbardCode: Subject<any> = new Subject<any>();
-  //Barcode
-  deviceBarcode: BarcodeDeviceModel;
 
   constructor(
-    // private clouds: CloudsService
-    
     ) {
       console.log('[DEVICE]:');
       
@@ -110,15 +103,14 @@ export class CussService {
   }
 
 
-  appMgrOnChange= (change) =>{
+  appMgrOnChange = (change) => {
     const { key, value } = change;
-    console.log('[appMgrOnChange]', change);
+    console.log('[appMgrOnChange]', change, "[Quien es this]", this);
     if (key == "kioskId") {
       if (value ) {
         console.log('***********[kioskId]: ', value, change, "*****************");
-        //this.KioskID$.next(value)
-        // this.KioskID = value;
-        // this.clouds.hideClouds()
+        this.KioskID$.next(value);
+        this.KioskID = value;
       }
     }
   }
@@ -129,6 +121,11 @@ export class CussService {
 
   get KioskID () {
     return this._KioskID
+  }
+
+  set NextKisoksId(kisokId) {
+    this.KioskID$.next(kisokId);
+    this.KioskID = kisokId;
   }
 
   getKioskInfo(): Observable<string> {

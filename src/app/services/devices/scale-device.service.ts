@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
-import { DeviceInt, DevicePrinterInt } from '@app/interfaces';
+import { DeviceInt } from '@app/interfaces';
 import { Subject, Observable } from 'rxjs';
 import { Device,deviceIds,TraceLevels } from 'src/embross-device-manager'
-import { xml2json } from '@app/cuss/embross/utils/ahelper';
 import { CussService } from '../cuss.service';
+import {xml2json} from "@cuss/embross/utils/helper";
 
 @Injectable({
   providedIn: 'root'
@@ -21,7 +21,7 @@ export class ScaleDeviceService implements DeviceInt{
    enable(): void {
     if (this.device) {
       this.device.OnDeviceEvent = this.callback;
-      this.device.bagtagPrinter.enable();
+      this.device.enable();
     }
   }
 
@@ -36,9 +36,9 @@ export class ScaleDeviceService implements DeviceInt{
     return this.listen$.asObservable()
   }
 
-  callback(event: any): void {
+  callback = (event: any) => {
     console.log("[SCALE_CALLBACK]", event);
-    
+
     switch (event.key) {
       case 'statusResponse':
         // console.log(TraceLevels.LOG_EXT_TRACE, 'Event:  statusResponse, value: ' + event.value);
