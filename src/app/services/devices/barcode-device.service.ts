@@ -1,10 +1,9 @@
 import { Injectable } from '@angular/core';
 import {CussService} from "@services/cuss.service";
-import {DeviceInt} from "@app/interfaces/device.interface";
-import { deviceIds, Device } from '@cuss/embross-device-manager'
+import {DeviceInt, DeviceReponseInt} from "@app/interfaces/device.interface";
+import { deviceIds, Device } from 'src/embross-device-manager'
 import { validatePNR } from '@utils/index'
 import {Observable, Subject} from "rxjs";
-import {CloudsService} from "@services/clouds.service";
 
 @Injectable({
   providedIn: 'root'
@@ -15,25 +14,32 @@ export class BarcodeDeviceService implements DeviceInt{
   listen$: Subject<any> = new Subject<any>()
   constructor(
     private cussService: CussService,
-    private cloudServ: CloudsService
+    // private cloudServ: CloudsService
   ) {
-    console.log("[deviceMNG]", cussService.getDeviceManager());
     if (cussService.getDeviceManager()){
-    this.device = cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER)}
+      this.device = cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER)
+    }
   }
 
   disable(): void {
-    console.log('esta disable el barcode Reader');
     if (this.device) {
       this.device.disable()
       this.device.OnDeviceEvent = null;
     }
   }
   enable(): void {
-    console.log('esta ok el barcode Reader');
+    if (this.cussService.getDeviceManager()){
+      this.device = this.cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER)
+    }
+    console.log('[device - Barcode]', this.device)
     if (this.device) {
-      this.device.OnDeviceEvent = this.callback;
-      this.device.enable()
+      try{
+        this.device.OnDeviceEvent = this.callback;
+        this.device.enable()
+        console.log('[enable-barcode]',this.device);
+      }catch(error){
+        console.error('[Error enable barcode]',error);
+      }
     }
   }
 
@@ -41,12 +47,9 @@ export class BarcodeDeviceService implements DeviceInt{
     return this.listen$.asObservable();
   }
 
-  callback(event) {
+  callback = (event: DeviceReponseInt) => {
     console.log("[BARCODE_CALLBACK]: ", event);
     switch (event.key) {
-      case 'barcodeInserted':
-        this.cloudServ.showClouds();
-        break;
       case 'parsedBarcodeData':
         let pnr = null;
         let isValid = false;
@@ -71,12 +74,6 @@ export class BarcodeDeviceService implements DeviceInt{
         break;
       case 'barcodeRemoved':
         this.listen$.complete();
-        this.cloudServ.hideClouds();
-        break;
-      case 'statusChange':
-        if (event.value[0] > 300 && event.value[0] < 310) {
-          this.cussService.getOOSManager().completeTransaction(true);
-        }
         break;
     }
 

@@ -6,10 +6,9 @@ import { Destinations } from '@models/destinations.model';
 import { LocalDataService } from '@services/local-data.service';
 import { Airports, LoyaltyPrograms } from '@models/index';
 import { AirportsService } from '@services/airports.service';
-import { ApiService } from './services/api.service';
-import {CussService} from "@services/cuss.service";
-import {CloudsService} from "@services/clouds.service";
-import {ActivatedRoute} from "@angular/router";
+import { ApiService } from '@services/api.service';
+import { CussService } from '@services/cuss.service';
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -19,14 +18,22 @@ export class AppComponent implements OnInit, OnDestroy {
   title = 'kioskos';
   isReady = false;
   constructor(
+
+      private cussServ: CussService,
       translate: TranslateService,
       private imageService: ImagesCmsService,
       private localServ: LocalDataService,
       private airportServ: AirportsService,
-      private apiServ: ApiService,
-      private cussServ: CussService,
-      private activatedRoute: ActivatedRoute,
+      private apiServ: ApiService
   ) {
+    const idByURL = this.getKioskIDByURL();
+    if(idByURL) {
+      this.getKioskProfile(idByURL)
+      this.isReady = true;
+    }
+    else {
+      this.findKioksID()
+    }
     translate.use('es-MX');
     this.loadAirports();
     this.loadDestinations();
@@ -34,34 +41,15 @@ export class AppComponent implements OnInit, OnDestroy {
     this.getBagsRules();
     if (this.localServ.countries) {
       this.loadCountries();
-
     }
-    this.activatedRoute.queryParams.subscribe(params => {
-      const KioskID = params.KioskID;
-      if(KioskID !== undefined) {
-        this.cussServ.KioskID = KioskID;
-       
-      }
-})
-this.cussServ.connect();
   }
 
   ngOnDestroy(): void {
-        throw new Error('Method not implemented.');
-    }
+    throw new Error('Method not implemented.');
+  }
+
   ngOnInit(): void {
-   console.log('Se inicia despliegue 09/11');
-   
-    // const KioskId = this.getKioskIDByURL();
-    // if(KioskId){
-    //   this.cussServ.KioskID = KioskId;
-    //   this.getKioskProfile(KioskId);
-    //   this.isReady = true;
-    // }
-    // else {
-    //   this.cussServ.connect();
-    //   this.findKioksID();
-    // }
+
   }
 
   loadLoyaltyPrograms() {
@@ -136,26 +124,24 @@ this.cussServ.connect();
     )
   }
 
-  getKioskProfile(KioskID) {
+  getKioskProfile(KioskID: string) {
     this.apiServ.getKioskProfile(KioskID).subscribe({
       next: (res) => console.log('res profile ', res),
-      error: err => {},
+      error: err => {
+        console.error(err) },
       complete: () => {}
     });
   }
 
-  // findKioksID() {
-  //   this.cussServ.getKioskInfo().subscribe({
-  //     next: (id )=> {
-  //       console.log('[id]: ', id)
-  //     if (id){
-  //       this.getKioskProfile(id);
-  //       this.isReady = true;
-
-  //     }}
-  //   });
-
-  // }
+  findKioksID() {
+    this.cussServ.getKioskInfo().subscribe({
+      next: (id )=> {
+        if (id){
+          this.getKioskProfile(id);
+          this.isReady = true;
+        }}
+    });
+  }
 
   getKioskIDByURL(): string {
     const url = window.location.href;
@@ -169,3 +155,4 @@ this.cussServ.connect();
   }
 
 }
+

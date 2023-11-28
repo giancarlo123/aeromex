@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import {DeviceInt} from "@app/interfaces/device.interface";
 import {Observable, Subject} from "rxjs";
 import {CussService} from "@services/cuss.service";
-import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager,Device } from '@cuss/embross-device-manager'
+import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from 'src/embross-device-manager'
 import {CloudsService} from "@services/clouds.service";
 import { parsePassportInfo } from '@utils/index'
 import {PassportInfoInt} from "@interfaces/*";
@@ -11,7 +11,7 @@ import {PassportInfoInt} from "@interfaces/*";
   providedIn: 'root'
 })
 export class PassportReaderDeviceService implements DeviceInt{
-  device: Device;
+  device;
   listen$: Subject<any> = new Subject<any>();
 
   constructor(
@@ -24,8 +24,6 @@ export class PassportReaderDeviceService implements DeviceInt{
   }
 
   disable(): void {
-    console.log('esta disable el passport Reader');
-    
     if (this.device) {
       this.device.disable()
       this.device.OnDeviceEvent = null;
@@ -33,7 +31,6 @@ export class PassportReaderDeviceService implements DeviceInt{
   }
 
   enable(): void {
-    console.log('esta ok el passport Reader');
     if (this.device) {
       this.device.OnDeviceEvent = this.callback;
       this.device.enable()

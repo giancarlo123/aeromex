@@ -2,7 +2,7 @@
     <div class="am-popover text-am-white">
         <div class="am-popover-header">
             <div class="am-popover-selectionFor fs-18px text-am-white">
-                Selection for Homero
+                {{passengers[0].displayName}}
             </div>
             <div class="am-popover-close">
                 <img alt="" class="am-popover-close" src="../../../../assets/images/closeSlim.svg" />
@@ -10,10 +10,10 @@
         </div>
         <div class="am-popover-body">
             <div class="am-popover-seat fs-32px">
-                {{ name }} Window
+                {{ name }}
             </div>
             <div class="am-popover-class fs-18px opacity-60">
-                AM Plus seat
+              <span> Asientos {{type}} </span>
             </div>
         </div>
         <div class="am-popover-footer">
@@ -24,12 +24,12 @@
             </div>
             <div class="am-popover-button">
                 <button class="am-button text-am-white rounded-pill fs-20px bg-red border-0">
-                    $160
+                    {{cost | currency}}
                 </button>
             </div>
         </div>
     </div>
 </ng-template>
-<button type="button" class="am-seat btn btn-outline-secondary" [popoverClass]="asignateClass()" [ngbPopover]="popContent">
+<button type="button" class="am-seat btn btn-outline-secondary" [popoverClass]="asignateClass()" [ngbPopover]="popContent" [ngClass]="{ 'am-seat-premier': class == 1, 'am-seat-plus':class == 2, 'am-seat-preferent': class == 3, 'am-seat-clasicc': class ==4 ,'am-seat-disable': status == 2&& class!=1 ,'am-seat-disable-premier': status == 2&& class==1 }"  [disabled]="status == 2">
 	{{ name }}
 </button>

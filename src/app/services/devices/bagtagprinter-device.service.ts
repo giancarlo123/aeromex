@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { DeviceInt, DevicePrinterInt } from '@app/interfaces';
-import { Device,deviceIds } from '@cuss/embross-device-manager'
+import { Device,deviceIds } from 'src/embross-device-manager'
 import { Subject, Observable } from 'rxjs';
 import { CussService } from '../cuss.service';
 
@@ -16,6 +16,28 @@ export class BagtagprinterDeviceService implements DeviceInt,DevicePrinterInt{
     if (cussService.getDeviceManager()){
       this.device = cussService.getDeviceManager().getDevice(deviceIds.BAGTAG_PRINTER);
     }
+   }
+   load(pectab: string): void;
+   load(pectab: string[]): void;
+   load(pectab: unknown): void {
+     if (this.device)
+       if (typeof pectab === 'string') {
+         this?.device.loadPECTAB(pectab);
+       }
+       else {
+         this?.device.loadPECTABArray(pectab, 0);
+       }
+   }
+   print(data: string): void;
+   print(data: string[]): void;
+   print(data: unknown): void {
+     if(this.device)
+       if (typeof data === 'string') {
+         this.device?.print(data, this.timeout);
+       }
+       else {
+         this.device?.printArray(data, this.timeout);
+       }
    }
 
   enable(): void {
@@ -41,9 +63,6 @@ export class BagtagprinterDeviceService implements DeviceInt,DevicePrinterInt{
     switch (event.key) {
       case 'statusIsOK':
         console.log('[statusIsOK]', event);
-        /*if (this.cussGlobal.statusBagTagIsOK() !== undefined) {
-          this.cussGlobal.statusBagTagIsOK();
-        }*/
         break;
       case 'pectabLoaded':
       case 'pectabLoadingComplete':
@@ -56,17 +75,11 @@ export class BagtagprinterDeviceService implements DeviceInt,DevicePrinterInt{
           break;
       case 'bagtagPrintingComplete':
         console.log('[bagtagPrintingComplete]', event);
-        /*if (this.cussGlobal.bagtagPrintingComplete() !== undefined) {
-          this.cussGlobal.bagtagPrintingComplete();
-        }*/
         this.listen$.complete();
         break;
       case 'bagtagFailed':
         console.log('[bagtagFailed]', event);
         this.listen$.error({error: true, messabe: 'bagtagFailed'});
-        /*if (this.cussGlobal.bagtagFailed() !== undefined) {
-          this.cussGlobal.bagtagFailed();
-        }*/
         break;
       case 'statusChange':
         if (event.value[0] > 300 && event.value[0] < 310) {
@@ -77,27 +90,5 @@ export class BagtagprinterDeviceService implements DeviceInt,DevicePrinterInt{
         console.log('[callbackBagtag_async]', event);
         break;
     }
-  }
-  load(pectab: string): void;
-  load(pectab: string[]): void;
-  load(pectab: unknown): void {
-    if (this.device)
-      if (typeof pectab === 'string') {
-        this.device.loadPECTAB(pectab);
-      }
-      else {
-        this.device.loadPECTABArray(pectab, 0);
-      }
-  }
-  print(data: string): void;
-  print(data: string[]): void;
-  print(data: unknown): void {
-    if (this.device)
-      if (typeof data === 'string') {
-        this.device.print(data, this.timeout);
-      }
-      else {
-        this.device.printArray(data, this.timeout);
-      }
   }
 }

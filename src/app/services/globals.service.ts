@@ -377,6 +377,16 @@ export class GlobalsService {
     });
   }
 
+  setSeatMap(obj) {
+    sessionStorage.setItem('SeatMap', JSON.stringify(obj));
+  }
+
+  getSeatMap() {
+    const SeatMap = sessionStorage.getItem('SeatMap');
+
+    return SeatMap ? JSON.parse(SeatMap) : {};
+  }
+
   //#endregion Cart
 
 }

@@ -1,18 +1,23 @@
 import {Observable, Subject} from "rxjs";
-import { Device } from '@cuss/embross-device-manager'
+import { Device } from 'src/embross-device-manager'
 export type CallbackEnable = ( ) => void;
 export interface DeviceInt {
-  readonly device: Device;
-  readonly listen$: Subject<any>;
-  enable(): void
+  device: Device;
+  listen$: Subject<any>;
+  enable(...args:any[]): void
   disable(): void
   listen(): Observable<any>;
   callback(event: any): void;
 }
 
 export interface DevicePrinterInt {
-load(pectab: string): void
-print(data: string): void
-load(pectab: string[]): void
-print(data: string[]): void
+  load(pectab: string): void
+  print(data: string): void
+  load(pectab: string[]): void
+  print(data: string[]): void
+}
+
+export interface DeviceReponseInt {
+  key: string;
+  value: string;
 }
