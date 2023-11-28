@@ -1,23 +1,20 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {Params, Router} from '@angular/router';
+import {Router} from '@angular/router';
 import {ImagesCmsService} from '@services/images-cms.service';
 import {TranslateService} from "@ngx-translate/core";
 import {environment} from "@env/environment";
 import {ChangeLangService} from "@services/change-lang.service";
 import {Subscription} from "rxjs";
 import { AmKeyboardService } from '@shared/components/am-keyboard/am-keyboard.service';
-import {ErrorInt, KioskProfileInt, PassportInfoInt} from '@interfaces/';
-import { KioskProfileModel } from '@models/kiosk-profile.model';
+import {PassportInfoInt} from '@interfaces/index';
 import { ApiService } from '@services/api.service';
 import { GlobalsService } from '@services/globals.service';
-import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import { unsubscribe } from '@utils/index'
 import {MessagesService} from "@services/messages.service";
-import {PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService} from "@services/devices/";
+import {PassportReaderDeviceService, BarcodeDeviceService} from "@services/devices/";
 import {TypesErrors} from "@enums/errors.enum";
-import { BagtagprinterDeviceService } from '@app/services/devices/bagtagprinter-device.service';
 import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE } from '@app/enums';
 import { Segment } from '@app/models/cart/segment.model';
 
@@ -55,12 +52,9 @@ export class InitialComponent implements OnInit, OnDestroy {
     private keyboardServ: AmKeyboardService,
     private apiServ: ApiService,
     private global: GlobalsService,
-    private modalService: NgbModal,
     private messages: MessagesService,
     private barcodeServ: BarcodeDeviceService,
-    //private passportReaderServ: PassportReaderDeviceService,
-    //private atbPrinter: ATBPrinterDeviceService,
-    //private bagTagPrinter: BagtagprinterDeviceService
+    private passportReaderServ: PassportReaderDeviceService,
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
@@ -68,9 +62,8 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    console.log('[Ready Initial component]');
     this.barcodeServ.enable();
-    //this.passportReaderServ.enable();
+    this.passportReaderServ.enable();
     this.global.clearAll()
     this.keyboardServ.destroy();
     const cmsSuscribe = this.imagesServ.connectCms().subscribe( res => {
@@ -88,13 +81,13 @@ export class InitialComponent implements OnInit, OnDestroy {
       }
     });
     this.subs.push(changeLangSub);
-    
+
   const barcodeSub = this.barcodeServ.listen().subscribe({
       next: (pnr) => { this.barcodeRead(pnr)}
     })
     this.subs.push(barcodeSub);
 
-    /*const passportSub = this.passportReaderServ.listen().subscribe(
+    const passportSub = this.passportReaderServ.listen().subscribe(
       {
         next: this.passportReader,
         error: (err) => {
@@ -102,9 +95,9 @@ export class InitialComponent implements OnInit, OnDestroy {
         }
     });
     this.subs.push(passportSub);
-    */
 
-    this. getSomthing();
+
+    // this. getSomthing();
     // this.getId(params)
 
   }
@@ -115,11 +108,12 @@ export class InitialComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.translate.use('es-MX');
-    //this.barcodeServ.disable();
+    this.barcodeServ.disable();
+    this.passportReaderServ.disable();
     unsubscribe(this.subs);
   }
 
-  getKioskProfile(id: string) {
+  /*getKioskProfile(id: string) {
     let kioskProfile: KioskProfileInt;
     this.apiServ.getKioskProfile(id).subscribe(
       res => kioskProfile = res,
@@ -133,9 +127,9 @@ export class InitialComponent implements OnInit, OnDestroy {
 
       }
     )
-  }
+  }*/
 
-  getId(params: Params) {
+  /*getId(params: Params) {
     let KioskID = 'ATOMEXK01';
     if( params){
       if(Object.prototype.hasOwnProperty.call(params,'KioskID')) {
@@ -143,8 +137,8 @@ export class InitialComponent implements OnInit, OnDestroy {
       }
     }
     this.getKioskProfile(KioskID);
-  }
-  async getSomthing() {
+  }*/
+  /*async getSomthing() {
     const choose = "test";
     const response = await  new Promise((resolve, reject) => {
       if (choose) {
@@ -156,11 +150,9 @@ export class InitialComponent implements OnInit, OnDestroy {
     })
     console.log("[response]", response);
     return response;
-  };
+  };*/
 
   private barcodeRead(pnr) {
-    debugger;
-        
     if (pnr && pnr.length == 6) {
       console.log(pnr)
       this.apiServ.lookupPNR(pnr).subscribe({
