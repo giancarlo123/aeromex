@@ -6,3 +6,4 @@ export * from './loyalty-programs.model';
 export * from './passenger.model';
 export * from './reservation.model';
 export * from './value-clock-model.model';
+export * from './flight-summary.model'

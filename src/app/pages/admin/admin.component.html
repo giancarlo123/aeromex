@@ -1,0 +1,39 @@
+<app-navbar
+  [status]="75"
+  [showLanguagesButton]="false"
+  [showShortIcon]="true"
+  [showStartOver]="true"
+></app-navbar>
+<div class="AMAdminComponent p-5 text-am-white">
+  <h1>Kiosk Settings</h1>
+
+  <form >
+    <div class="row">
+      <div class="col-auto label">
+        <label for="exampleFormControlInput1" class="form-label fs-32px">LOCATION</label>
+      </div>
+      <div class="col-auto  w-50">
+       <input type="email" class="form-control w-50 ms-5" id="exampleFormControlInput1" placeholder="name@example.com">
+      </div>
+    </div>
+    <div class="row my-4">
+      <div class="col-auto">
+        <label class="form-check-label fs-32px" for="flexSwitchCheckDefault">SHOWIROPS</label>
+      </div>
+      <div class="col-auto form-check form-switch">
+        <input class="form-check-input ms-5" type="checkbox" role="switch" id="flexSwitchCheckDefault">
+      </div>
+
+    </div>
+  </form>
+</div>
+<app-am-footer
+  (back)="onBack()"
+  (continue)="onContinue()"
+  [showBack]="true"
+  [showContinue]="true"
+  [isDisbaleContinue]="isDisbaleContinue"
+  textContinue="GUARDAR"
+  textOnBack= "REGRESAR"
+>
+</app-am-footer>
