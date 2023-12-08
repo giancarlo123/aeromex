@@ -16,8 +16,12 @@ export class BarcodeDeviceService implements DeviceInt{
     private cussService: CussService,
     // private cloudServ: CloudsService
   ) {
-    if (cussService.getDeviceManager()){
-      this.device = cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER)
+    this.setDevice();
+  }
+
+  private setDevice(){
+    if (this.cussService.getDeviceManager()){
+      this.device = this.cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER)
     }
   }
 
@@ -27,11 +31,9 @@ export class BarcodeDeviceService implements DeviceInt{
       this.device.OnDeviceEvent = null;
     }
   }
+
   enable(): void {
-    if (this.cussService.getDeviceManager()){
-      this.device = this.cussService.getDeviceManager().getDevice(deviceIds.BARCODE_READER)
-    }
-    console.log('[device - Barcode]', this.device)
+    this.setDevice();
     if (this.device) {
       try{
         this.device.OnDeviceEvent = this.callback;

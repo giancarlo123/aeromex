@@ -36,10 +36,12 @@ export class PassportReaderDeviceService implements DeviceInt{
       this.device.enable()
     }
   }
+
   read() {
     console.log('Scanner Read')
     this.device.read();
   }
+
   getData(value): PassportInfoInt | undefined {
     console.log('Scanner getData' , value)
     let data;
