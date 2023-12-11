@@ -8,10 +8,11 @@ import { SharedModule } from '@app/shared/shared.module';
 import { BagTagPrintingConfirmComponent } from './bag-tag-printing-confirm/bag-tag-printing-confirm.component';
 import { PrintBagTagComponent } from './print-bag-tag/print-bag-tag.component';
 import { TranslateModule } from '@ngx-translate/core';
-import { BagSelectionComponent } from './bag-selection/bag-selection.component';
 import { BagsDropOffResultComponent } from './bags-drop-off-result/bags-drop-off-result.component';
 import { PremierComponent } from './premier/premier.component';
 import { BagSelectionCarryonComponent } from './bag-selection-carryon/bag-selection-carryon.component';
+import { LuggageWeighingCarryOnComponent } from './luggage-weighing-carryon/luggage-weighing-carryon.component';
+import { BagSelectionComponent } from './bag-selection/bag-selection.component';
 
 
 @NgModule({
@@ -25,7 +26,8 @@ import { BagSelectionCarryonComponent } from './bag-selection-carryon/bag-select
     BagSelectionComponent,
     BagsDropOffResultComponent,
     PremierComponent,
-    BagSelectionCarryonComponent
+    BagSelectionCarryonComponent,
+    LuggageWeighingCarryOnComponent
   ],
   imports: [
     CommonModule,
