@@ -55,8 +55,9 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
   ngOnInit() {
     this.initPage();
     this._scaleService.listen().subscribe( {
-      next: (response) => {
-        console.log('response scale LISTEN ', response);
+      next: (respWeight) => {
+        console.log('respWeight scale LISTEN ', respWeight);
+        this.weight = respWeight;
       }
     });
   }
