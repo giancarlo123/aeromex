@@ -79,6 +79,8 @@ export class BagSelectionCarryonComponent implements OnInit {
     this.totalAmountBags = data?.totalAmountBags || 0;
     this.currencyCodeBags = data?.currencyCodeBags;
     this.bagsToPay = this.totalAmountBags > 0
+
+    console.log('totalAmountBags ', this.totalAmountBags);
   }
 
   onBack(){
@@ -89,7 +91,7 @@ export class BagSelectionCarryonComponent implements OnInit {
     if(this.bagsToPay){
       this._router.navigate(['/payment/paymentSelect']);
     }else if(this.hasBagsSelected){
-      this._router.navigate(['/review-bags/luggageWeighing']);
+      this._router.navigate(['/review-bags/luggageWeighingCarryOn']);
     }
   }
   //#endregion Events
