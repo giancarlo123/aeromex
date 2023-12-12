@@ -1,0 +1,69 @@
+<app-navbar
+    [showShortIcon]="true"
+    [showStartOver]="true"
+></app-navbar>
+<div class="LuggageWeighingCarryOn d-flex flex-column text-center">
+    <div class="LuggageWeighingCarryOn-header row w-100">
+        <span class="LuggageWeighingCarryOn-title fs-72px">
+            Equipaje de mano de <b>{{currentPassenger?.firstName}}</b>
+        </span>
+        <span class="LuggageWeighingCarryOn-subtitle fs-25px" *ngIf="!(limitWeight == 15 && weight > limitWeight)">
+            Maletas de mano con o sin ruedas cuyas dimensiones no rebasen los 55 cm x 40 cm x 25 cm
+        </span>
+        <div class="LuggageWeighingCarryOn-subtitleDocument" *ngIf="limitWeight == 15 && weight > limitWeight">
+            <span class="fs-28px">
+                Será necesario que documentes tu equipaje
+            </span>
+        </div>
+    </div>
+    <div class="LuggageWeighingCarryOn-contentWeight row w-100">
+        <div class="LuggageWeighingCarryOn-weightBag">
+            <div class="LuggageWeighingCarryOn-weightCircle" [ngClass]="{ 'LuggageWeighingCarryOn-weightCircle--active': weight > limitWeight }">
+                <div class="fs-142px">{{ weight }}</div>
+                <div class="fs-52px">KG</div>
+            </div>
+            <img alt="redBag" class="LuggageWeighingCarryOn-redBag" src="../../../../assets/images/yellowBag.svg" />
+        </div>
+    </div>
+    <div class="LuggageWeighingCarryOn-descriptionBag row w-100">
+        <span class="LuggageWeighingCarryOn-textDescription" *ngIf="weight <= limitWeight">
+            <span class="fs-28px">
+                Peso máximo de
+            </span>
+            <span class="fs-28px">
+                <b>{{maxWeight}}</b>
+            </span>
+        </span>
+        <span class="LuggageWeighingCarryOn-textDescription">
+            <span class="fs-28px">
+                <div [innerHTML]="'LuggageWeighingCarryOn.overweight' | translate:{ weightExt: (weight - 15) }"
+                    *ngIf="limitWeight == 15 && weight > limitWeight"></div>
+            </span>
+            <span class="fs-28px">
+                <div [innerHTML]="'LuggageWeighingCarryOn.extraCost' | translate:{ cost: costValue, symbol: '$' }"
+                    *ngIf="limitWeight == 15 && weight > limitWeight"></div>
+                <div [innerHTML]="'LuggageWeighingCarryOn.oneSentence' | translate:{ weightExt: (weight - 10), cost: costValue, symbol: '$' }"
+                    *ngIf="limitWeight == 10 && weight > limitWeight"></div>
+            </span>
+        </span>
+    </div>
+</div>
+<button class="am-close" (click)="handleAddWeight()">
+    <span class="mx-2">
+        Ingresar peso
+    </span>
+</button>
+<app-am-footer
+    (back)="onBack()"
+    (continue)="onContinue()"
+    [isDisbaleContinue]="weight <= 0 ? true : false"
+    [showBack]="true"
+    [showContinue]="true"
+    [textContinue]="weight > limitWeight ? 'PAGAR' : 'CONTINUAR'"
+    textOnBack="REGRESAR"
+    [weightBag]="!(weight > limitWeight)"
+    [totalWeigthBag]="totalWeigthBag"
+    [showTotal]="weight > limitWeight"
+    [totalFooter]="cost"
+    [currentNumberWeightBag] = "currentNumberWeightBag"
+></app-am-footer>
