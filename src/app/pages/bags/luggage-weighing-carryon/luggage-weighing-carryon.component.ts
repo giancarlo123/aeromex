@@ -18,6 +18,7 @@ import { error } from 'console';
 export class LuggageWeighingCarryOnComponent implements OnInit {
   weight = 0;
   cost = 1200;
+  limitWeight = 0;
   costFormat = formatCurrency(this.cost, this.locale, 'MXN');
   costLength = this.costFormat.length;
 
@@ -56,7 +57,6 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
     this.initPage();
     this._scaleService.listen().subscribe( {
       next: (respWeight) => {
-        console.log('respWeight scale LISTEN ', respWeight);
         this.weight = respWeight;
       }
     });
@@ -83,17 +83,14 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
   }
 
   enableScale() {
-    console.log('-------->>  ENABLE SCALE');
     this._scaleService.enable();
   }
 
   disableScale() {
-    console.log('-------->>  DISABLE SCALE');
     this._scaleService.disable();
   }
 
   handleAddWeight() {
-    console.log('click int peso');
     let intWeight = prompt("Ingresa el peso del equipaje");
     this.weight = parseInt(intWeight);
   }
@@ -131,9 +128,11 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
   get maxWeight(){
     if (this.currentBag.bagWeight == BagsWeight._10KG) {
       const lbs = 10 * 2.205;
+      this.limitWeight = 10;
       return `10 KG / ${Math.trunc(lbs)} LB`;
     } else if (this.currentBag.bagWeight == BagsWeight._15KG) {
       const lbs = 15 * 2.205;
+      this.limitWeight = 15;
       return `15 KG / ${Math.trunc(lbs)} LB`;
     }
     return `0 KG / 0 LB`;
@@ -184,15 +183,16 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
   }
 
   onContinue() {
-    /*if(this.bagsToPay){
+    if(this.weight > this.limitWeight){
       this._router.navigate(['/payment/paymentSelect']);
-    }else if(this.hasPassengerToCheckIn){
+    }
+    /* else if(this.hasPassengerToCheckIn){
       this.checkIn();
     }else if(this.hasBagsSelected){
       this._router.navigate(['/review-bags/luggageWeighing']);
     }else if(this.hasBagsCarryon){
       this._router.navigate(['/review-bags/bagSelectionCarryon']);
-    }*/
+    } */
   }
   //#endregion Events
 

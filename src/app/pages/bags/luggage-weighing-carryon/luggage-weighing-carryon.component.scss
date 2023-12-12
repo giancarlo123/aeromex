@@ -1,12 +1,26 @@
+@import 'variables';
+
 .LuggageWeighingCarryOn-header {
     color: #FFF;
     margin-top: 46px;
+    display: flex;
+    justify-content: center;
 }
 
 .LuggageWeighingCarryOn-contentWeight {
     display: flex;
     justify-content: center;
     margin-top: 60px;
+}
+
+.LuggageWeighingCarryOn-subtitleDocument {
+    align-items: center;
+    background: $blue-shadow;
+    border-radius: 4px;
+    display: flex;
+    height: 52px;
+    justify-content: center;
+    width: 604px;
 }
 
 .LuggageWeighingCarryOn-weightBag {
@@ -53,6 +67,13 @@
 }
 
 :host ::ng-deep .LuggageWeighingCarryOn-tagYellow {
+    background-color: #FECB2F;
+    border-radius: 5px;
+    color: #004990;
+    padding: 4px 5px;
+}
+
+:host ::ng-deep .LuggageWeighingCarryOn-tagYellow2 {
     background-color: #FECB2F;
     border-radius: 5px;
     color: #004990;
