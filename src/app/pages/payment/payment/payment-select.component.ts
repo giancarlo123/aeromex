@@ -6,6 +6,7 @@ import { GlobalsService } from '@app/services/globals.service';
 import { SeatsService } from '@app/services/seats.service';
 import { FLOW_FOOTER, StatusBag } from '@enums/index';
 import { TranslateService } from '@ngx-translate/core';
+import {PaymentDeviceService} from "@services/devices";
 
 @Component({
   selector: 'app-payment',
@@ -28,10 +29,31 @@ export class PaymentComponent implements OnInit {
     private _globalService: GlobalsService,
     private _traslateService: TranslateService,
     private _seatService: SeatsService,
+    private paymentDevice: PaymentDeviceService
   ) {}
 
   ngOnInit(): void {
     this.initPage();
+    this.paymentDevice.listen().subscribe({
+      next: value => {
+        console.log("[[[[ PAyment ]]]]", value);
+        switch (value?.action) {
+          case 'getTransactionResult':
+            this.paymentDevice.getTransactionResult();
+            break;
+          case 'approved':
+            console.log("[DATA]", value.data);
+            this._router.navigate(['/payment/payment-success'])
+            break;
+        }
+      },
+      error: err => {
+        this._router.navigate(['/payment/payment-error'])
+      },
+      complete: () => {
+
+      }
+    })
   }
 
   //#region Functions internals
@@ -41,9 +63,6 @@ export class PaymentComponent implements OnInit {
     this.passengerSelected = this._globalService.getPassengers();
     this.language = this._traslateService.currentLang;
     this.cart = this._globalService.getCart();
-    setTimeout(()=>{
-      this._router.navigate(['/payment/payment-success']);
-    }, 2000);
   }
 
   sendBagsToCart() {

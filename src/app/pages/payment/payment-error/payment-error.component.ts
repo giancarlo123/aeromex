@@ -53,6 +53,11 @@ export class PaymentErrorComponent implements OnInit {
    //#endregion Apis
 
    //#region Events
-
+  onContinue() {
+    this._router.navigate(['/payment/paymentSelect']);
+  }
+  onBack() {
+    this._router.navigate(['/review-bags/bagSelection']);
+  }
    //#endregion Events
  }
