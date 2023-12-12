@@ -204,6 +204,11 @@
     "overweight": "Tu equipaje documentado está <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> sobre el límite",
     "extraCost": "Es necesario cubrir el costo de un equipaje documentado: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>"
   },
+  "LuggageWeighingCarryOn": {
+    "overweight": "Tu equipaje de mano está <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> sobre el límite",
+    "extraCost": "Es necesario cubrir el costo de un equipaje documentado: <span class='LuggageWeighingCarryOn-tagYellow'>{{symbol}}{{cost}}</span>",
+    "oneSentence": "Tu maleta tiene <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> de sobre-peso, tiene un costo <span class='LuggageWeighing-tagYellow2'>{{symbol}}{{cost}}</span>"
+  },
   "home": {
     "getBordeginPass": "Obtenga su pase de abordar"
   },
