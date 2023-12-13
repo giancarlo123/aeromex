@@ -53,10 +53,14 @@ function abbreviateString(string: string, maxLength: number) {
   }
 
 function validatePNR(pnr) {
-  const value = pnr.toUpperCase().replaceAll(' ','');
-  const regex = new RegExp('^[A-Z0-9]{6}$');
-  return regex.test(value);
+  const regexPNR = new RegExp(/^[A-Z]{6}$/);
+  const regTicket = new RegExp(/^[0-9]{13}$/);
+  if (pnr && (regexPNR.test(pnr.toUpperCase()) || regTicket.test(pnr))) {
+    return true;
+  }
+  return false;
 }
+
 function unsubscribe (subs: Subscription[]) {
   subs.map((sub) => {
     if (sub)

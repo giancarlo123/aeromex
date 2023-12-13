@@ -18,7 +18,7 @@
     </button>
     <div class="AmFooter-stepBags" *ngIf="weightBag">
         <span class="fs-24px">
-            MALETA 1 DE 3
+            MALETA {{currentNumberWeightBag}} DE {{totalWeigthBag}}
         </span>
     </div>
     <button class="am-button am-button-ligth" (click)="onOptional()" *ngIf="showOptionalButton"

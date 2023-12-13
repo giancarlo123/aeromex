@@ -20,6 +20,8 @@ export class AmFooterComponent implements OnInit {
   @Input() textOptionalButton = 'CHANGE SEATS';
   @Input() themeDark = false;
   @Input() weightBag = false;
+  @Input() totalWeigthBag = 1;
+  @Input() currentNumberWeightBag = 1;
   @Input() totalFooter = 0;
   @Input() currencyCode: string = 'MXN';
 
