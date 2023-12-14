@@ -53,7 +53,8 @@ import { AmCheckBoxComponent } from './components/am-check-box/am-check-box.comp
 import { AmBagsFooterResumeComponent } from './components/am-bags-table-components/am-bags-footer-resume/am-bags-footer-resume.component';
 import { Bags20kgOnlyWebAppModalComponent } from './modals/bags-20kg-only-web-app-modal/bags-20kg-only-web-app-modal.component';
 import { AmStatusPaymentComponent } from './components/am-status-payment/am-status-payment.component';
-import { BagsConnectionComponent } from './modals/bags-connection/bags-connection.component'
+import { modalRefactorComponent } from './modals/modal-refactor/modal-refactor.component';
+import { ModalWarningComponent } from './modals/modal-warning/modal-warning.component'
 
 @NgModule({
   declarations: [
@@ -110,8 +111,9 @@ import { BagsConnectionComponent } from './modals/bags-connection/bags-connectio
     AmCheckBoxComponent,
     AmBagsFooterResumeComponent,
     Bags20kgOnlyWebAppModalComponent,
-    BagsConnectionComponent,
-    AmStatusPaymentComponent
+    modalRefactorComponent,
+    AmStatusPaymentComponent,
+    ModalWarningComponent
   ],
     exports: [
         NavbarComponent,
@@ -161,7 +163,8 @@ import { BagsConnectionComponent } from './modals/bags-connection/bags-connectio
         AmCheckBoxComponent,
         AmBagsFooterResumeComponent,
         Bags20kgOnlyWebAppModalComponent,
-        BagsConnectionComponent,
+        modalRefactorComponent,
+        ModalWarningComponent,
         AmStatusPaymentComponent
     ],
   imports: [

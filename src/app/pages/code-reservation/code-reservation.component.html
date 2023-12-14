@@ -3,6 +3,51 @@
 <!-- div pricipal de la sección -->
 <!-- <form class="w-100 mx-auto d-flex justify-content-center "> -->
 <div class="d-flex flex-column justify-content-center text-am-white" *ngIf="!loading" [appAmInactive]="inactiveTimer.MD">
+  <!-- <app-modal-refactor
+  [image]="'../../../assets/images/bags/bags-connection.svg'" 
+  [size]="'lg'"
+  [backGroundColor]="'am-blue'"
+  > -->
+   <!-- [actionButton1]="myCallbackFunction" -->
+    <!-- <p body class="am-text fs-52px textAlingBagsConecction">Tienes <span class="brackets">2</span> maletas documentadas</p>
+    <div body class="secondText">
+      <div>
+    <p class="fs-28px" style="margin-bottom: 0;">Si no deseas agregar una maleta adicional a la documentada, <span style="font-weight: bold;">imprime tu comprobante</span>, </p>
+  </div>
+  <div>
+      <p class="fs-28px">de lo contrario da clic en Continuar.</p>
+    </div>
+    </div>
+    <div footer class="btnsModalConnection">
+      <button class="am-button am-button-ligth">IMPRIMIR COMPROBANTE</button>
+      <button class="am-button am-button-red">CONTINUAR</button>
+    </div> -->
+  <!-- </app-modal-refactor> -->
+  <app-modal-warning
+  [backGroundColor]="'am-light'"
+  [size]="'lg'">
+  <div body>
+<div style="font-size: 14px; font-weight: 500; color: rgba(11, 35, 67, 1);">
+  <p>Error 08911</p>
+</div>
+<div style="font-size: 54px;  color: rgba(11, 35, 67, 1);">
+  <h1>¡Lo sentimos! </h1>
+</div>
+<div style="font-size: 24px; font-weight: 500; color: rgba(11, 35, 67, 1);">
+  <p>Se ha encontrado más de una reserva con el mismo nombre. Realiza tu búsqueda con alguno de los siguientes criterios:</p>
+</div>
+  </div>
+
+  <div footer style="display: flex; flex-direction: column; align-items: center;">
+    <div  >
+    <button style="padding: 0px 24px;border-radius: 100px; color: white;  background: rgba(0, 124, 194, 1);
+    ; font-size: 24px; width: 250px; height: 70px;">Buscar de nuevo</button>
+  </div>
+  <div style="font-size: 14px; font-weight: 500; color: rgba(11, 35, 67, 1); margin-top: 30px;">
+    <p>206003</p>
+  </div>
+  </div>
+  </app-modal-warning>
   <p class="text-center fs-62px margin-title" *ngIf="!isFocusInput">
     {{ 'findReservation' | translate}}
   </p>
@@ -87,6 +132,7 @@
     </div>
   </div>
 </div>
+
 <app-am-loading *ngIf="loading"></app-am-loading>
 <app-am-footer
   (back)="onBack()"

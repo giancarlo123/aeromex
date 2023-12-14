@@ -1,0 +1,15 @@
+<ng-container *ngIf="showModal">
+  <div class="modal">
+    <div class="modal-content--{{size}}">
+      <div class="modal-container {{backGroundColor}}">
+        <div class="modal-close" (click)="closeModal()">
+          <img src="../../../../assets/images/CloseMenu.svg" alt="close">
+        </div>
+        <div class="modal-subContainer">
+          <ng-content select="[body]"></ng-content>
+        </div>
+        <ng-content select="[footer]"></ng-content>
+      </div>
+    </div>
+  </div>
+</ng-container>

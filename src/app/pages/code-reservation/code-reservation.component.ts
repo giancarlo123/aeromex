@@ -81,6 +81,9 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
         keyboard: false
       });
   }
+  // myCallbackFunction = (): void => {
+  //   console.log('hola');
+  //   }
 
   showClear(): boolean {
     let validate = true;

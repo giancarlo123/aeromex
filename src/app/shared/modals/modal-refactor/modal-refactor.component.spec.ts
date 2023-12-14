@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { BagsConnectionComponent } from './bags-connection.component';
+import { modalRefactorComponent } from './modal-refactor.component';
 
 describe('BagsConnectionComponent', () => {
-  let component: BagsConnectionComponent;
-  let fixture: ComponentFixture<BagsConnectionComponent>;
+  let component: modalRefactorComponent;
+  let fixture: ComponentFixture<modalRefactorComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ BagsConnectionComponent ]
+      declarations: [ modalRefactorComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(BagsConnectionComponent);
+    fixture = TestBed.createComponent(modalRefactorComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
