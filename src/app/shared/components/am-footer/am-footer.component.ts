@@ -13,9 +13,11 @@ export class AmFooterComponent implements OnInit {
   @Input() showAddToCar = false;
   @Input() showBack = false;
   @Input() showContinue = false;
+  @Input() showFinish = false;
   @Input() showOptionalButton = false;
   @Input() showTotal = false;
   @Input() textContinue = 'CONTINUE';
+  @Input() textFinish = 'TERMINAR';
   @Input() textOnBack = 'GO BACK';
   @Input() textOptionalButton = 'CHANGE SEATS';
   @Input() themeDark = false;
@@ -30,6 +32,7 @@ export class AmFooterComponent implements OnInit {
   @Output() private continue: EventEmitter<any>;
   @Output() private optinalButton: EventEmitter<any>;
   @Output() private reviewCart: EventEmitter<any>;
+  @Output() private finish: EventEmitter<any>;
 
   flowType = FLOW_FOOTER;
 
@@ -41,6 +44,7 @@ export class AmFooterComponent implements OnInit {
     this.continue = new EventEmitter();
     this.optinalButton = new EventEmitter();
     this.reviewCart = new EventEmitter();
+    this.finish = new EventEmitter();
   }
 
   ngOnInit(): void {
@@ -65,6 +69,10 @@ export class AmFooterComponent implements OnInit {
 
   onReviewCart(): void {
     this.reviewCart.emit();
+  }
+
+  onFinish(): void {
+    this.finish.emit();
   }
 
 }

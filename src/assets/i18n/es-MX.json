@@ -400,6 +400,19 @@
         "text": "Estimado cliente, \nNuestra prioridad es brindarte el mejor servicio. \nPara continuar con el proceso por favor verifica que la información proporcionada sea correcta e intenta nuevamente o imprime tu tarjeta informativa y dirígete a nuestros mostradores."
       }
     }
+  },
+  "childNotice": {
+   "checkinMessage": "CHECK-IN SOLO EN MOSTRADOR",
+   "checkinTitle": "Por favor, realiza tu Check-in en mostradores",
+   "checkinSubTitlet01": "Para reservaciones con",
+   "checkinSubTitlet02": "menores viajando solos",
+   "checkinSubTitlet03": "deberás presentarte en mostrador con la documentación requerida.",
+   "point1": "Identificación oficial o pasaporte del padre o tutor",
+   "point2": "Acta de nacimiento o identificación escolar del menor para vuelos nacionales",
+   "point3": "Formato de salida de menores (SAM) o documento notariado para viajes internacionales",
+   "point4": "Pasaporte del menor para vuelos internacionales",
+   "vuelo": "vuelo",
+   "abordaje": "abordaje"
   }
 
 }

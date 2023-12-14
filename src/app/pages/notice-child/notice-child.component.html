@@ -1,0 +1,88 @@
+<app-navbar [showLanguagesButton]="false"></app-navbar>
+
+<div class="container p-4 mt-4 notice-child">
+  <div class="row">
+    <div class="col-md-4">
+      <img style="width: 326px; height: 326px;" [src]="imageChild" alt="Child">
+    </div>
+
+    <div class="col-md-8">
+      <div class="d-flex notice-child-exclamation">
+        <div>
+          <img class="notice-child-exclamation-img" src="assets/images/exclamation-child.png" alt="exclamation">
+        </div>
+        <div class="notice-child-exclamation-text">
+          {{ "childNotice.checkinMessage" | translate }}
+        </div>
+      </div>
+      <div class="notice-child-title">
+        {{"childNotice.checkinTitle" | translate}}
+      </div>
+
+      <div class="notice-child-subTitle">
+        {{"childNotice.checkinSubTitlet01" | translate}}&nbsp;
+        <b>{{"childNotice.checkinSubTitlet02" | translate}}</b>&nbsp;
+        {{"childNotice.checkinSubTitlet03" | translate}}
+      </div>
+
+      <div class="notice-child-points">
+        <div class="notice-child-points-checkPoint d-flex" *ngFor="let point of arrayPoints">
+          <div>
+            <img class="notice-child-points-img" src="assets/images/check_child.png" alt="check">
+          </div>
+          <div [ngClass]="point === 'childNotice.point2' ? 'notice-child-points-textW' : 'notice-child-points-text'">
+            <span>
+              {{ point | translate}}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="notice-child-bottom">
+  <div class="notice-child-bottom-section1">
+    <div class="notice-child-bottom-section1-leg">
+      <span class="notice-child-bottom-section1-startTime">
+        06:00
+        <span class="notice-child-bottom-section1-startTime--time">AM</span>
+      </span>
+      <span class="notice-child-bottom-section1-iata">MEX</span>
+    </div>
+    <div class="notice-child-bottom-section1-imgSeparator">
+      <img src="assets/images/lineSeparator.png" alt="separator">
+    </div>
+    <div class="notice-child-bottom-section1-leg">
+      <span class="notice-child-bottom-section1-startTime">
+        09:25
+        <span class="notice-child-bottom-section1-startTime--time">AM</span>
+      </span>
+      <span class="notice-child-bottom-section1-iata">MTY</span>
+    </div>
+  </div>
+  <div class="notice-child-bottom-section2">
+    <div class="notice-child-bottom-section2-numberFlight">
+      <span class="notice-child-bottom-section2-flight">
+        {{ "childNotice.vuelo" | translate }}
+      </span>
+      <div>
+        <span class="notice-child-bottom-section2-numberFlight--serie">AM</span>
+        <span>0918</span>
+      </div>
+    </div>
+    <div class="notice-child-bottom-section2-separator"></div>
+    <div class="notice-child-bottom-section2-numberFlight">
+      <span class="notice-child-bottom-section2-flight">
+        {{ "childNotice.abordaje" | translate }}
+      </span>
+      <span>05:40 <span>AM</span></span>
+    </div>
+  </div>
+</div>
+
+<app-am-footer
+ (finish)="onFinish()"
+ [showFinish]="true"
+ textFinish="TERMINAR" >
+</app-am-footer>

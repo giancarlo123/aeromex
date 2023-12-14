@@ -16,6 +16,10 @@ const routes: Routes = [
     loadComponent: () => import('./pages/code-reservation/code-reservation.component').then(m => m.CodeReservationComponent)
   },
   {
+    path: 'notice-child',
+    loadChildren: () => import('./pages/notice-child/notice-child.module').then(m => m.NoticeChildModule)
+  },
+  {
     path: 'find-destination',
     loadComponent: () => import('./pages/find-by-destination/find-by-destination.component').then(m => m.FindByDestinationComponent)
   },
