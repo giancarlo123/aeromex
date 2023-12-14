@@ -107,7 +107,7 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
   }
 
   successReadPassport(passportInfo:PassportInfoInt) {
-    console.log('[Información de pasaporte]',passportInfo)
+    /*console.log('[Información de pasaporte]',passportInfo)
     const firstName = passportInfo.firstName;
     const lastName = passportInfo.lastName
     if (this.validateNames()) {
@@ -134,11 +134,11 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
         vm.destFieldForErrorCard = airportCode;
         dataService.lookupReservationByDestination(airportCode, vm.firstName,
             vm.lastName, dataStore.getLocation()).then(reservationLookupSuccess, reservationLookupFailure);
-    }
+    }*/
   }
 
   validateNames() {
-    if (vm.firstName == null || vm.firstName == "") {
+    /*if (vm.firstName == null || vm.firstName == "") {
         return false;
     }
 
@@ -147,7 +147,7 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     }
 
     // Validations Passed!
-    return true;
+    return true;*/
   }
 
   successLookUpPnr(lookUp:any) {

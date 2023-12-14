@@ -88,7 +88,7 @@ export class InitialComponent implements OnInit, OnDestroy {
       }
     });
     this.subs.push(changeLangSub);
-    
+
   const barcodeSub = this.barcodeServ.listen().subscribe({
       next: (pnr) => { this.barcodeRead(pnr)}
     })
@@ -160,7 +160,7 @@ export class InitialComponent implements OnInit, OnDestroy {
 
   private barcodeRead(pnr) {
     debugger;
-        
+
     if (pnr && pnr.length == 6) {
       console.log(pnr)
       this.apiServ.lookupPNR(pnr).subscribe({
@@ -175,7 +175,7 @@ export class InitialComponent implements OnInit, OnDestroy {
               let trip: any = lookup[0].segments[0];
               this.global.setSelectedTrip(trip);
               if (reservation.passengers[0].isChild) {
-                this.router.navigate(['/noticeChild']);
+                this.router.navigate(['notice-child']);
               } else {
                 this.router.navigate(['/flight-info']);
               }
@@ -190,7 +190,7 @@ export class InitialComponent implements OnInit, OnDestroy {
                 this.router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
               } else {
                 if (reservation.passengers[0].isChild) {
-                  this.router.navigate(['/noticeChild']);
+                  this.router.navigate(['notice-child']);
                 } else {
                   this.router.navigate(['/flight-info']);
                 }

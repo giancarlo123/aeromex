@@ -120,7 +120,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
             let trip: any = this.lookup[0].segments[0];
             this.global.setSelectedTrip(trip);
             if (reservation.passengers[0].isChild) {
-              this.router.navigate(['/noticeChild']);
+              this.router.navigate(['notice-child']);
             } else {
               this.router.navigate(['/flight-info']);
             }
@@ -135,7 +135,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
               this.router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
             } else {
               if (reservation.passengers[0].isChild) {
-                this.router.navigate(['/noticeChild']);
+                this.router.navigate(['notice-child']);
               } else {
                 this.router.navigate(['/flight-info']);
               }
