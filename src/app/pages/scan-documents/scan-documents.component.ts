@@ -75,22 +75,26 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
   initDevice() {
     this._barcodeServ.enable();
     this._passportReaderServ.enable();
+    if(this.typeDocument = DocumentTypeScan.BOARDING_PASS){
+      const barcodeSub = this._barcodeServ.listen().subscribe({
+        next: (pnr) => { this.successReadPnr(pnr) },
+        error: (err) => {
+          this._messages.errorMessage({ title: 'Errror', text: err.toString(), typesError: TypesErrors.PP_SCAN_FAIL })
+        }
+      })
+      this.subs.push(barcodeSub);
+    }
 
-    const barcodeSub = this._barcodeServ.listen().subscribe({
-      next: (pnr) => { this.successReadPnr(pnr) },
-      error: (err) => {
-        this._messages.errorMessage({ title: 'Errror', text: err.toString(), typesError: TypesErrors.PP_SCAN_FAIL })
-      }
-    })
+    if(this.typeDocument = DocumentTypeScan.BOARDING_PASS){
+      const passportSub = this._passportReaderServ.listen().subscribe({
+        next: (passportInfo:PassportInfoInt) => { this.successReadPassport(passportInfo) },
+        error: (err) => {
+          this._messages.errorMessage({ title: 'Errror', text: err.toString(), typesError: TypesErrors.PP_SCAN_FAIL })
+        }
+      });
+    }
 
-    /* const passportSub = this._passportReaderServ.listen().subscribe({
-      next: (passportInfo:PassportInfoInt) => { this.successReadPassport(passportInfo) },
-      error: (err) => {
-        this._messages.errorMessage({ title: 'Errror', text: err.toString(), typesError: TypesErrors.PP_SCAN_FAIL })
-      }
-    }); */
 
-    this.subs.push(barcodeSub);
     //this.subs.push(passportSub);
   }
 
@@ -102,13 +106,11 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     }
   }
 
-  /* successReadPassport(passportInfo:PassportInfoInt) {
+  successReadPassport(passportInfo:PassportInfoInt) {
     console.log('[Información de pasaporte]',passportInfo)
-
-
-    vm.firstName = passportInfo.firstName;
-    vm.lastName = passportInfo.lastName
-    if (!validateNames()) {
+    const firstName = passportInfo.firstName;
+    const lastName = passportInfo.lastName
+    if (this.validateNames()) {
       this._messages.errorMessage({typesError: TypesErrors.RESERVATION_NOT_FOUND});
       return;
     }
@@ -133,7 +135,20 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
         dataService.lookupReservationByDestination(airportCode, vm.firstName,
             vm.lastName, dataStore.getLocation()).then(reservationLookupSuccess, reservationLookupFailure);
     }
-  } */
+  }
+
+  validateNames() {
+    if (vm.firstName == null || vm.firstName == "") {
+        return false;
+    }
+
+    if (vm.lastName == null || vm.lastName == "") {
+        return false;
+    }
+
+    // Validations Passed!
+    return true;
+  }
 
   successLookUpPnr(lookUp:any) {
     this._globalService.setPNRLookUp(lookUp);
