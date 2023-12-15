@@ -1,0 +1,12 @@
+import { Injectable } from '@angular/core';
+import {AdminModel} from "@models/admin.model";
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AdminService {
+  admin: AdminModel = new AdminModel();
+  constructor() {
+  }
+
+}

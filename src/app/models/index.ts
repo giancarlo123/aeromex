@@ -1,3 +1,4 @@
+export * from './admin.model'
 export * from './airports.model';
 export * from './destinations.model';
 export * from './keyModel.model';

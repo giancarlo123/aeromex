@@ -2,23 +2,34 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '@env/environment';
-import { AncillariesInt, ExtrasBagsAncillarieInt, KioskProfileInt, PNRLookupInt } from '@interfaces/';
+import {
+  AdminDataInt,
+  AdminResponseInt,
+  AncillariesInt, BoardingPassInt,
+  ExtrasBagsAncillarieInt,
+  KioskProfileInt,
+  PNRLookupInt
+} from '@interfaces/';
 import { map } from 'rxjs/operators';
 import { Reservation } from '@app/models/reservation.model';
 import { CartPNRUpdate } from '@app/models/cart/cart-pnr-update.model';
 import { Segment } from '@app/models/cart/segment.model';
-import { PnrLookUpMapper } from '@app/mappers';
+import {AdminMapper, PnrLookUpMapper} from '@app/mappers';
 import { PassengerMapper } from '@app/mappers/passenger.mapper';
 import { CheckInResultInt } from '@app/interfaces/passenger.interface';
 import { ProfileMapper } from '@app/mappers/profile.mapper';
 import { AncillariesMapper } from '@app/mappers/ancillaries.mapper';
 import { GlobalsService } from './globals.service';
+import {AdminModel} from "@app/models";
+import {Admin} from "@app/enums";
+import { CartMapper } from '@app/mappers/cart.mapper';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ApiService {
   url = `${environment.urlApi}`;
+  mapperAdmin = new AdminMapper();
   kioskProfile: KioskProfileInt;
   constructor(
     private http: HttpClient,
@@ -67,7 +78,7 @@ export class ApiService {
     );
   }
 
-  getKioskProfile(kioskId: string = 'ATOMEXK01'): Observable<KioskProfileInt> {
+  getKioskProfile(kioskId: string = 'ATOMEXK01'): Observable<AdminModel> {
     const timeOfRequest = new Date().getTime().toString();
     const p = {
       timeOfRequest,
@@ -88,8 +99,41 @@ export class ApiService {
     const params = new HttpParams({ fromObject: p });
 
     return this.http
-      .get<KioskProfileInt>(`${this.url}/kiosk-profile`, { params })
-      .pipe(map((res: KioskProfileInt) => res as KioskProfileInt));
+      .get<AdminResponseInt>(`${this.url}/kiosk-profile`, { params })
+      .pipe(
+        map((res: AdminResponseInt) => this.mapperAdmin.mapDTOModel(res)),
+        map((data: AdminDataInt) => {
+          const admin = new AdminModel();
+          admin.maletas25KG = data.maletas25KG;
+          admin.location = data[Admin.LOCATION];
+          admin.store = admin[Admin.STORE];
+          admin.country = admin[Admin.COUNTRY];
+          admin.currency = admin[Admin.CURRENCY];
+          admin.currencyCode = admin[Admin.CURRENCYCODE];
+          admin.defaultLanguage = admin[Admin.DEFAULT_LANGUAGE];
+          admin.HomeMessage_en = admin[Admin.HOMEMESSAGE_EN];
+          admin.HomeMessage_es = admin[Admin.HOMEMESSAGE_ES];
+          //
+          admin.amPlusSell = this.mapperAdmin.determinateValue(admin[Admin.AM_PLUS_UPSELL]);
+          admin.bagTag = admin[Admin.BAGTAG]
+          admin.tsa = this.mapperAdmin.determinateValue(data[Admin.TSA]);
+          admin.DOCV = this.mapperAdmin.determinateValue(data[Admin.DOCV]);
+          admin.payment = this.mapperAdmin.determinateValue(data[Admin.PAYMENT]);
+          admin.paymentAndWheihtTest = this.mapperAdmin.determinateValue(data[Admin.PAYMENT_AND_WHEIHT_TEST]);
+          admin.scale = this.mapperAdmin.determinateValue(data[Admin.SCALE]);
+          admin.showUSPerson = this.mapperAdmin.determinateValue(data[Admin.SHOW_USPERSON]);
+          admin.noPassportScanner = this.mapperAdmin.determinateValue(data[Admin.NO_PASSPORT_SCANNER]);
+          admin.showOverbookingVolunteerOffer = this.mapperAdmin.determinateValue(data[Admin.SHOW_OVER_BOOKING_VOLUNTEER_OFFER]);
+          admin.showIrops = this.mapperAdmin.determinateValue(data[Admin.SHOW_IROPS]);
+          admin.waitForAgent = this.mapperAdmin.determinateValue(data[Admin.WAIT_FOR_AGENT]);
+          admin.disableSeatMap =this.mapperAdmin.determinateValue(data[Admin.DISABLE_SEAT_MAP]);
+          admin.handleOverweightBag = this.mapperAdmin.determinateValue(data[Admin.HANDLE_OVER_WEIGHT_BAG]);
+          admin.internationalRoutes = this.mapperAdmin.determinateValue(data[Admin.INTERNATIONAL_ROUTES]);
+          admin.outOfService = this.mapperAdmin.determinateValue(data[Admin.OUT_OF_SERVICE]);
+          admin.showPremiereOffer = this.mapperAdmin.determinateValue(data[Admin.SHOW_PREMIERE_OFFER]);
+          return admin;
+        }),
+      );
   }
 
   reprintBoardingPasses(parameters: {
@@ -98,20 +142,23 @@ export class ApiService {
     legCode: string;
     passengerIds: string[];
   }): Observable<any> {
-    const { pnrCode, language, legCode } = parameters;
+    const { pnrCode, language, legCode, passengerIds } = parameters;
     let paxId = '';
-    for (let id of parameters.passengerIds) {
-      paxId += `&paxId${id}`;
-    }
-    //parameters += '&paxId=' + input.passengerIds[0];
+    let paramsConcat = '';
     const params = new HttpParams({
-      fromObject: { language: language.toUpperCase(), legCode, paxId },
+      fromObject: { language: language.toUpperCase(), legCode }
     });
+    for (let id of passengerIds) {
+      paxId += `&paxId=${id}`;
+    }
+    console.log('[PARAMS]: ', params.toString())
+    paramsConcat = params.toString() + paxId;
     return this.http
-      .get<any>(`${this.url}/boarding-passes/${pnrCode}`, { params })
+      .get<any>(`${this.url}/boarding-passes/${pnrCode}?${paramsConcat}`)
       .pipe(
-        map((res) => {
+        map((res: BoardingPassInt) => {
           console.log('[response -> reprintBoardingPasses]', res);
+          return PnrLookUpMapper.mapBoardinPass(res);
         })
       );
   }
@@ -181,5 +228,26 @@ export class ApiService {
           return ancillaries;
         })
       );
+  }
+
+  updateCartInfo(resevation: Reservation) {
+    const cartId = resevation.flightSummary.cartId;const timeOfRequest = new Date().getTime().toString();
+    const p = {
+      timeOfRequest,
+      pos: 'kiosk',
+      store: 'mx',
+      overrideTsa: 'true',
+      overrideDocv: 'true',
+      uiVersion: 'E1.6.3-956',
+      location: 'MEX',
+      currency: 'MXN',
+      paymentEnabled: 'true',
+      languageUI: 'es_MX',
+      //premiereUpgrade: 'false',
+      //volunteerOffer: 'false',
+      cartId,
+    };
+
+    return this.http.put(`${this.url}/carts/${cartId}`,CartMapper.mapPasengerToRequest(resevation), {params: p})
   }
 }

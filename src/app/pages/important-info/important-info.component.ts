@@ -74,7 +74,7 @@ export class ImportantInfoComponent implements OnInit {
   onContinue() {
     this.router.navigate(['/seat']);
 
-    this.apiServ.checkin(this.cartId).subscribe({
+    /*this.apiServ.checkin(this.cartId).subscribe({
       next: (res) => {
         console.log('res checkin ', res);
 
@@ -87,9 +87,9 @@ export class ImportantInfoComponent implements OnInit {
         if (res.issuedBagTags && res.issuedBagTags.length > 0) {
           this.globalServ.setCurrentBagTag(res.issuedBagTags[0]);
         }
-    
+
       }
-    });
+    });*/
   }
 
   onViewPrivacy() {
