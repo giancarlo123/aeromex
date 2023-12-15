@@ -100,7 +100,7 @@ export class PaymentDeviceService implements DeviceInt{
         };
         const { SALE } = getDataOperation(xmlResponse);
         console.log("[SALE]", SALE);
-        
+
         const xmlNode = new DOMParser().parseFromString(xmlResponse, 'text/xml');
         const dataRead = JSON.parse(xml2json(xmlNode));
         console.log('[Data_Read_JSON]', dataRead);
@@ -117,7 +117,7 @@ export class PaymentDeviceService implements DeviceInt{
             SALE.dateOperation = `${SALE.TDATE} ${SALE.THOUR}`;
             response.approved = SALE;
           }
-          this.listen$.next(response.approved)
+          this.listen$.next({event, action: 'approved',data: response.approved})
         }
         else {
           console.log('[RESPONSE_DECLINED_OR_FAILURE]', response);

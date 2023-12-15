@@ -1,0 +1,81 @@
+@import 'variables';
+
+.LuggageWeighingCarryOn-header {
+    color: #FFF;
+    margin-top: 46px;
+    display: flex;
+    justify-content: center;
+}
+
+.LuggageWeighingCarryOn-contentWeight {
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+}
+
+.LuggageWeighingCarryOn-subtitleDocument {
+    align-items: center;
+    background: $blue-shadow;
+    border-radius: 4px;
+    display: flex;
+    height: 52px;
+    justify-content: center;
+    width: 604px;
+}
+
+.LuggageWeighingCarryOn-weightBag {
+    height: 350px;
+    padding: 0;
+    position: relative;
+    width: 350px;
+}
+
+.LuggageWeighingCarryOn-weightCircle {
+    align-items: center;
+    background-color: #FFF;
+    border-radius: 50%;
+    color: #004990;
+    display: flex;
+    flex-direction: column;
+    height: 350px;
+    justify-content: center;
+    width: 350px;
+
+    &--active {
+        background-color: #FECB2F;
+    }
+}
+
+.LuggageWeighingCarryOn-yellowBag {
+    bottom: 0;
+    position: absolute;
+    right: -60px;
+}
+
+.LuggageWeighingCarryOn-descriptionBag {
+    align-self: center;
+    color: #FFF;
+    display: flex;
+    margin-top: 36px;
+}
+
+.LuggageWeighingCarryOn-textDescription {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+:host ::ng-deep .LuggageWeighingCarryOn-tagYellow {
+    background-color: #FECB2F;
+    border-radius: 5px;
+    color: #004990;
+    padding: 4px 5px;
+}
+
+:host ::ng-deep .LuggageWeighingCarryOn-tagYellow2 {
+    background-color: #FECB2F;
+    border-radius: 5px;
+    color: #004990;
+    padding: 4px 5px;
+}

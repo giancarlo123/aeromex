@@ -76,6 +76,10 @@ const routes: Routes = [
     loadChildren: () => import('./pages/pax/pax.module').then(m => m.PaxModule)
   },
   {
+    path: 'admin',
+    loadComponent: () => import('./pages/admin/admin.component').then(m => m.AdminComponent)
+  },
+  {
     path: 'cuss',
     loadComponent: () => import('./cuss/pocEmbross.component').then(m => m.EmbrossComponent)
   },

@@ -15,9 +15,11 @@
 </div>
 <app-am-footer
   [showBack]="true"
-  [showContinue]="false"
-  [showTotal]="true"
+  [showContinue]="true"
+  [showTotal]="false"
   textOnBack="REGRESAR"
-  [totalFooter]="this.cart?.total"
-  [currencyCode]="this.cart?.currencyCode"
+  [textContinue]="'Volver a Intentar'"
+  (back)="onBack()"
+  (continue)="onContinue()"
+
 ></app-am-footer>

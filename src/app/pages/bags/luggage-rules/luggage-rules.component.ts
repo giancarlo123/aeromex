@@ -21,13 +21,13 @@ export class LuggageRulesComponent implements OnInit {
   constructor(private router: Router, private localServ: LocalDataService, private apiService: ApiService
     , private global: GlobalsService, private traslateService: TranslateService,) {
     this.selectedTrip = this.global.getReservation();
-    this.apiService.getKioskProfile().subscribe((res) =>
+    /*this.apiService.getKioskProfile().subscribe((res) =>
       res._collection.forEach(element => {
         if (element.name == 'Location') {
           this.location = element;
         }
       })
-    )
+    )*/
 
   }
 
