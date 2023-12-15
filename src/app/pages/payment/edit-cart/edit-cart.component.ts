@@ -71,6 +71,10 @@ export class EditCartComponent implements OnInit {
         this.cart = this._globalService.removeBagsToCart();
         this.cartPnrUpdate(this._globalService.buildCardBags());
       break;
+      case "Sobre-peso":
+        this.cart = this._globalService.removeStackBagsCarryOnExtraWeight();
+        this.cartPnrUpdate(this._globalService.buildCarryOnExraWeight());
+      break;
     }
     if(this.cart.items?.length == 0){
       this._router.navigate(['review-bags/bagSelection']);
