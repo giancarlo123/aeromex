@@ -8,7 +8,7 @@ import { ApiService } from '@app/services/api.service';
 import { ScaleDeviceService } from '@app/services/devices/scale-device.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { TranslateService } from '@ngx-translate/core';
-import { error } from 'console';
+// import { error } from 'console';
 
 @Component({
   selector: 'app-luggage-weighing-carryon',
@@ -16,28 +16,29 @@ import { error } from 'console';
   styleUrls: ['./luggage-weighing-carryon.component.scss']
 })
 export class LuggageWeighingCarryOnComponent implements OnInit {
-  weight = 0;
-  cost = 1200;
-  limitWeight = 0;
-  costFormat = formatCurrency(this.cost, this.locale, 'MXN');
-  costLength = this.costFormat.length;
-
-  currencyCode = this.costFormat.substring(0, 3);
-  costNumber = this.costFormat.substring(3, this.costLength);
-  costValue = `${this.costNumber} ${this.currencyCode}`;
-
   //#region Vars
+  weight = 0;
+  cost = 0;
+  costValue = '';
+  limitWeight = 0;
 
   language: string = '';
   reservation: Reservation;
   passengerSelected: Passenger[];
-  extraBags: BagAncillarieInt[] = [];
 
-  FARES_FAMILY = FARES_FAMILY;
+  extraBags: BagAncillarieInt[] = [];
+  extraBags20KG: BagAncillarieInt[] = [];
+  extraBagsCarryon: BagAncillarieInt[]=[];
+
+  routeExtraWeight = '';
+
+  /* countBags20KG: number = 0;
+  countBags25KG: number = 0; */
+
   fareFamily: FARES_FAMILY;
-  bagsToPay: boolean = false;
+  /* bagsToPay: boolean = false;
   totalAmountBags: number = 0;
-  currencyCodeBags: string = 'MXN';
+  currencyCodeBags: string = 'MXN'; */
   currentNumberWeightBag = 1;
   currentPassenger: Passenger;
   currentBag: BagPassangerInt;
@@ -53,11 +54,13 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
     private _scaleService: ScaleDeviceService
   ) { }
 
+  //#region Functions internals
   ngOnInit() {
     this.initPage();
     this._scaleService.listen().subscribe( {
       next: (respWeight) => {
         this.weight = respWeight;
+        this.readWeight(this.weight);
       }
     });
   }
@@ -66,10 +69,8 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
     this.disableScale();
   }
 
-  //#region Functions internals
-
   initPage() {
-    this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
+    this.reservation = this._globalService.getReservation();// pnrLookUp[0];
     this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
     this.passengerSelected = this._globalService.getPassengers();
     this.language = this._traslateService.currentLang;
@@ -77,9 +78,49 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
   }
 
   getInitBag() {
+    this.getAncillaries();
     this.getCurrentPassenger();
     this.getCurrentBag();
     this.enableScale();
+  }
+  //#endregion Functions internals
+
+  //#region Apis
+  getAncillaries() {
+    this.loading= true;
+    const cartId = this.reservation.apiCart.cartId;
+
+    this._apiService.getAncillaries(cartId).subscribe({
+      next: (res) => {
+        console.log('response --> ', res);
+        
+        this.extraBags = res.extraBags;
+        this.extraBags20KG = res.extraBags20KG;
+        this.extraBagsCarryon = res.carryOn;
+      },
+      complete: () => { this.loading = false },
+      error: (error)=>{}
+    });
+  }
+
+  /* checkIn() {
+    this._apiService.checkin(this.reservation.flightSummary.cartId, null, null, null, null).subscribe({
+      next: (res) => {
+        this._globalService.setBoardingPassPrinter(res);
+        this._router.navigate(['/printingBoardinPasses']);
+      },
+      complete: () => { this.loading = false; },
+      error: (error) => { }
+    });
+  } */
+  //#endregion Apis
+
+  getCurrentPassenger() {
+    this.currentPassenger = this.passengerSelected.filter(x => x.bagStackCarryon.find(bag => bag.selected))[this.currentNumberWeightBag - 1];
+  }
+
+  getCurrentBag() {
+    this.currentBag = this.currentPassenger.bagStackCarryon.find(bag => bag.selected);
   }
 
   enableScale() {
@@ -90,109 +131,167 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
     this._scaleService.disable();
   }
 
-  handleAddWeight() {
-    let intWeight = prompt("Ingresa el peso del equipaje");
-    this.weight = parseInt(intWeight);
+  /* get hasBags20Kg() {
+    this.passengerSelected.forEach(x => x.bagStack.forEach(bag => bag.bagWeight == BagsWeight._20KG ? this.countBags20KG += 1 : this.countBags20KG += 0));
+
+    return this.countBags20KG > 0;
   }
 
-  get hasBags10Kg() {
-    const existsBags = this.passengerSelected.find(x => x.bagStackCarryon.find(bag => bag.bagWeight == BagsWeight._10KG));
-    return existsBags ? true : false;
-  }
+  get hasBags25Kg() {
+    this.passengerSelected.forEach(x => x.bagStack.forEach(bag => bag.bagWeight == BagsWeight._25KG ? this.countBags25KG += 1 : this.countBags25KG += 0));
 
-  get hasBags15Kg() {
-    const existsBags = this.passengerSelected.find(x => x.bagStackCarryon.find(bag => bag.bagWeight == BagsWeight._15KG));
-    return existsBags ? true : false;
-  }
+    return this.countBags25KG > 0;
+  } */
 
   get totalWeigthBag() {
     let total = 0;
-    this.passengerSelected.map(x => {
+    this.passengerSelected.forEach(x => {
       total += x.bagStackCarryon.filter(bag => bag.selected)?.length
     });
     
     return total;
   }
 
-  getCurrentPassenger() {
-    this.currentPassenger = this.passengerSelected.find(x => x.bagStackCarryon.find(bag => bag.selected));
-    console.log('passengerSelected ', this.passengerSelected);
-  }
-
-  getCurrentBag() {
-    this.currentBag = this.currentPassenger.bagStackCarryon.find(bag => bag.selected);
-    console.log('[currentBag]', this.currentBag)
-  }
-
-  // Se queda
-  get maxWeight(){
+  get maxWeight() {
     if (this.currentBag.bagWeight == BagsWeight._10KG) {
       const lbs = 10 * 2.205;
+      
       this.limitWeight = 10;
+      
       return `10 KG / ${Math.trunc(lbs)} LB`;
     } else if (this.currentBag.bagWeight == BagsWeight._15KG) {
       const lbs = 15 * 2.205;
+
       this.limitWeight = 15;
+      
       return `15 KG / ${Math.trunc(lbs)} LB`;
     }
+    
     return `0 KG / 0 LB`;
   }
 
-
-  //#endregion Functions internals
-
-  //#region Apis
-
-  /*getAncillaries(){
-    this.loading= true;
-    const cartId = this.reservation.apiCart.cartId;
-    this._apiService.getAncillaries(cartId).subscribe({
-      next: (res) => {
-        this.extraBags = res.extraBags;
-        const extraBags20KG = res.extraBags20KG;
-        const extraWeight = res.extraWeight;
-      },
-      complete: ()=>{ this.loading= false;},
-      error: (error)=>{}
-    });
-  }*/
-
-  checkIn() {
-    this._apiService.checkin(this.reservation.flightSummary.cartId, null, null, null, null).subscribe({
-      next: (res) => {
-        this._globalService.setBoardingPassPrinter(res);
-        this._router.navigate(['/printingBoardinPasses']);
-      },
-      complete: () => { this.loading = false; },
-      error: (error) => { }
-    });
-  }
-  //#endregion Apis
-
   //#region Events
-  onUpdateBags(data: any) {
+  handleAddWeight() {
+    let intWeight = prompt("Ingresa el peso del equipaje");
+    this.weight = parseInt(intWeight);
+
+    this.readWeight(this.weight);
+  }
+
+  readWeight(weight) {
+    if (weight > this.limitWeight) {
+      this.compareBags();
+      this.cost = this.currentBag?.currency?.total;
+
+      const costFormat = formatCurrency(this.cost, this.locale, 'MXN');
+      const costLength = costFormat.length;
+
+      const currencyCode = costFormat.substring(0, 3);
+      const costNumber = costFormat.substring(3, costLength);
+
+      this.costValue = `${costNumber} ${currencyCode}`;
+    }
+  }
+
+  /*
+    - Maleta 10KG:
+      + Si el peso de la maleta es mayor de 10KG se debe tomar el precio de CarryOn.
+      + Si el peso de la maleta es mayor de 15KG aunque sea de 10KG se debe tomar el precio de extraBag.
+        * Se debe tomar el precio de la siguiente maleta en caso de que tenga compradas ya.
+    - Maleta 15KG:
+      + Si el peso de la maleta es mayor de 15KG se debe tomar el precio de extraBag.
+        * Se debe tomar el precio de la siguiente maleta en caso de que tenga compradas ya de 20kg o 25kg.
+  */
+  /* 
+    A la maleta seleccionada, debo agregarle un identificador cuando tenga sobrePeso
+    y las caracteristicas del mismo
+  */
+  compareBags() {
+    if (this.weight > this.limitWeight) {
+      const fareFamily: any = this.reservation?.flightSummary?.fareFamily || '';
+      const bagStack = this.currentPassenger?.bagStack || [];
+
+      console.log('bagStack ', bagStack, 'fareFamily ', fareFamily, 'FARES_FAMILY ', FARES_FAMILY.AMPLUS);
+      const bagsPaidorRedem = bagStack.filter(b => b.statusBag != StatusBag.INCLUDE);
+      console.log('bagsPaidorRedem ', bagsPaidorRedem);
+
+      if (this.weight > 10 && this.weight <= 15) {
+        this.currentBag.currency = this.extraBagsCarryon[0].currency;
+        this.routeExtraWeight = '/payment/paymentSelect';
+      }
+
+      if (fareFamily == FARES_FAMILY.BASIC || fareFamily == FARES_FAMILY.CLASSIC) {
+        console.log('*********** BASIC CLASSIC **********');
+
+        if (this.weight > 15 && this.weight <= 20) {
+          console.log('Comprar de 20KG ', this.extraBags20KG);
+          this.currentBag.currency = bagStack?.length > 0 ? this.extraBags20KG[bagStack.length].currency : this.extraBags20KG[0].currency;
+          this.routeExtraWeight = '/review-bags/bagSelection';
+        }
+        else if (this.weight > 20) {
+          console.log('Comprar de 25KG ', this.extraBags);
+          this.currentBag.currency = bagStack?.length > 0 ? this.extraBags[bagStack.length].currency : this.extraBags[0].currency;
+          this.routeExtraWeight = '/review-bags/bagSelection';
+        }
+      }
+      else {
+        console.log('*********** AMPLUS - PREMIER **********');
+        
+        if (this.weight > 15 && this.weight <= 20) {
+          console.log('Comprar de 20KG ', this.extraBags20KG);
+          this.currentBag.currency = bagsPaidorRedem?.length > 0 ? this.extraBags20KG[bagsPaidorRedem.length - 1].currency : this.extraBags20KG[0].currency;
+          this.routeExtraWeight = '/review-bags/bagSelection';
+        }
+        else if (this.weight > 20) {
+          console.log('Comprar de 25KG ', this.extraBags);
+          this.currentBag.currency = bagsPaidorRedem?.length > 0 ? this.extraBags[bagsPaidorRedem.length - 1].currency : this.extraBags[0].currency;
+          this.routeExtraWeight = '/review-bags/bagSelection';
+        }
+      }
+    }
+  }
+
+  /* onUpdateBags(data: any) {
     this.totalAmountBags = data?.totalAmountBags || 0;
     this.currencyCodeBags = data?.currencyCodeBags;
     this.bagsToPay = this.totalAmountBags > 0;
+  } */
 
+  saveExtraWeightGoPay() {
+    this.currentBag.isExtraWeight = true;
+    this.currentBag.weightBag = this.weight;
+    this.currentBag.weightDifference = this.weight - this.limitWeight;
 
+    this.compareBags();
+  }
+
+  saveBagCarryOn() {
+    this.currentBag.isExtraWeight = false;
+    this.currentBag.weightBag = this.weight;
+    this.currentBag.used = true;
+
+    this.currentNumberWeightBag += 1;
+    this.getCurrentPassenger();
+    this.getCurrentBag();
+    this.weight = 0;
   }
 
   onBack() {
-    this._router.navigate(['/menuPassengerSelection']);
+    this._router.navigate(['/review-bags/bagSelectionCarryon']);
   }
 
   onContinue() {
-    if(this.weight > this.limitWeight){
-      this._router.navigate(['/payment/paymentSelect']);
+    if (this.weight == 0) {
+      console.log('Sin equipaje de mano');
+      this.saveBagCarryOn();
+    } else if(this.weight > this.limitWeight){
+      /* this.saveExtraWeightGoPay();
+      this._router.navigate(['/payment/paymentSelect']); */
+      this._router.navigate([this.routeExtraWeight]);
+    } else {
+      console.log('Click en continuar');
+      this.saveBagCarryOn();
     }
-    /* else if(this.hasPassengerToCheckIn){
-      this.checkIn();
-    }else if(this.hasBagsSelected){
-      this._router.navigate(['/review-bags/luggageWeighing']);
-    }else if(this.hasBagsCarryon){
-      this._router.navigate(['/review-bags/bagSelectionCarryon']);
-    } */
   }
   //#endregion Events
 

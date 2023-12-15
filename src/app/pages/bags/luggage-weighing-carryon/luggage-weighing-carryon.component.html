@@ -7,10 +7,10 @@
         <span class="LuggageWeighingCarryOn-title fs-72px">
             Equipaje de mano de <b>{{currentPassenger?.firstName}}</b>
         </span>
-        <span class="LuggageWeighingCarryOn-subtitle fs-25px" *ngIf="!(limitWeight == 15 && weight > limitWeight)">
+        <span class="LuggageWeighingCarryOn-subtitle fs-25px" *ngIf="!((limitWeight == 15 && weight > limitWeight) || (limitWeight == 10 && weight > 15))">
             Maletas de mano con o sin ruedas cuyas dimensiones no rebasen los 55 cm x 40 cm x 25 cm
         </span>
-        <div class="LuggageWeighingCarryOn-subtitleDocument" *ngIf="limitWeight == 15 && weight > limitWeight">
+        <div class="LuggageWeighingCarryOn-subtitleDocument" *ngIf="((limitWeight == 15 && weight > limitWeight) || (limitWeight == 10 && weight > 15))">
             <span class="fs-28px">
                 Será necesario que documentes tu equipaje
             </span>
@@ -22,7 +22,7 @@
                 <div class="fs-142px">{{ weight }}</div>
                 <div class="fs-52px">KG</div>
             </div>
-            <img alt="redBag" class="LuggageWeighingCarryOn-redBag" src="../../../../assets/images/yellowBag.svg" />
+            <img alt="yellowBag" class="LuggageWeighingCarryOn-yellowBag" src="../../../../assets/images/yellowBag.svg" />
         </div>
     </div>
     <div class="LuggageWeighingCarryOn-descriptionBag row w-100">
@@ -56,14 +56,13 @@
 <app-am-footer
     (back)="onBack()"
     (continue)="onContinue()"
-    [isDisbaleContinue]="weight <= 0 ? true : false"
     [showBack]="true"
     [showContinue]="true"
-    [textContinue]="weight > limitWeight ? 'PAGAR' : 'CONTINUAR'"
+    [textContinue]="weight == 0 ? 'SIN EQUIPAJE DE MANO' : weight > limitWeight ? 'CONTINUAR' : 'CONTINUAR'"
     textOnBack="REGRESAR"
     [weightBag]="!(weight > limitWeight)"
     [totalWeigthBag]="totalWeigthBag"
     [showTotal]="weight > limitWeight"
     [totalFooter]="cost"
-    [currentNumberWeightBag] = "currentNumberWeightBag"
+    [currentNumberWeightBag]="currentNumberWeightBag"
 ></app-am-footer>

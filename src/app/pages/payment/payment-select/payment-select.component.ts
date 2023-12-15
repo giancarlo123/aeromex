@@ -22,6 +22,7 @@ export class PaymentSelectComponent implements OnInit {
   firstPassenger: Passenger;
   isEnableContinue = false;
   cart: any;
+  bagsCarryOnExtraWeight: any;
 
   flowFooter = FLOW_FOOTER;
 
@@ -50,7 +51,11 @@ export class PaymentSelectComponent implements OnInit {
     this.passengerSelected = this._globalService.getPassengers();
     this.language = this._traslateService.currentLang;
     this.cart = this._globalService.getCart();
+    console.log('cart ', this.cart);
+    this.bagsCarryOnExtraWeight = this._globalService.getStackBagsCarryOnExtraWeight();
+    console.log('bagsCarryOnExtraWeight ', this.bagsCarryOnExtraWeight);
     this.cartPnrUpdate(this._globalService.buildCardBags());
+    this.cartPnrUpdate(this._globalService.buildCarryOnExraWeight());
     const name = this.firstPassenger.lastName
     this.paymentDevice.enable(
       name,

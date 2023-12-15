@@ -12,6 +12,9 @@ export interface BagPassangerInt extends AncillaryInt {
   bagWeight: BagsWeight;
   paid: boolean;
   statusBag: StatusBag;
+  isExtraWeight?: boolean;
+  weightDifference?: number;
+  weightBag?: number;
 }
 
 export interface ExtrasBagsAncillarieInt{
