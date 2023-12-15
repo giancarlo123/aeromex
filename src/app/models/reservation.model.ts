@@ -1,4 +1,4 @@
-import { FlightSummary } from "@models/flight-summary.model";
+import { FlightSummary } from "@models/index";
 import { Passenger } from "@models/passenger.model";
 import { BookedLegInt, BookedTravelerCollectionInt, Carts, PNRLookupInt, SegmentInt } from "@interfaces/*";
 import { Segment } from "@models/cart/segment.model";

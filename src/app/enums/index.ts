@@ -1,3 +1,4 @@
+export * from './admin.enum'
 export * from './legs-status.enum';
 export * from './passengers-status.enum';
 export * from './bags.enum';
