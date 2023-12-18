@@ -26,7 +26,7 @@
                             <i class="fas fa-search fa-2x"></i>
                         </button>
                     </div>
-                    
+
                     <button
                         class="am-button-clear am-destination-position animate__animated animate__fadeIn"
                         [hidden]="pnrValue.length == 0"
@@ -38,13 +38,13 @@
                         {{ selectedAirport.es_MX }} <span style="font-weight: 800;">{{selectedAirport.code}}</span>
                     </div>
                 </div>
-                
-              
+
+
             </div>
             <div class="am-results my-3" *ngIf="airportsFinder.length > 0 && isSelectAirport === false">
                 <button type="button"
-                class="am-airport text-nowrap animate__animated animate__zoomIn" 
-                *ngFor="let airport of airportsFinder | slice:0:3 " 
+                class="am-airport text-nowrap animate__animated animate__zoomIn"
+                *ngFor="let airport of airportsFinder | slice:0:3 "
                 (click)="onSelectAirport( airport )">
                     <b>{{ airport.es_MX + '   '   }}</b> <span>&nbsp; {{ airport.code  }}</span>
                 </button>
@@ -57,8 +57,8 @@
                             appAmKeyboard
                             [currentFormGroup]="destinationFromGroup"
                             formControlName="firstName"
-                            type="text" 
-                            class="form-control input-height am-width-input am-upper-case" 
+                            type="text"
+                            class="form-control input-height am-width-input am-upper-case"
                             id="firstName"
                             name="firstName"
                             autocomplete="off"
@@ -66,7 +66,7 @@
 
                         <button
                             class="am-button-clear am-right-clear animate__animated animate__fadeIn"
-                            *ngIf="firstNameValue.length > 0" 
+                            *ngIf="firstNameValue.length > 0"
                             (click)="firstNameValue=''"
                         >
                             <i class="fa fa-times" aria-hidden="true"></i>
@@ -100,4 +100,4 @@
         </form>
       </div>
 </section>
-<app-am-footer [showBack]="true" [showContinue]="true" (continue)="onLookupPNR()" (back)="onBack()"></app-am-footer>
+<app-am-footer [showBack]="true" [showContinue]="true" (continue)="lookupPNR()" (back)="onBack()"></app-am-footer>

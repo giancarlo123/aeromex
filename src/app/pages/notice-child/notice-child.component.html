@@ -45,20 +45,24 @@
   <div class="notice-child-bottom-section1">
     <div class="notice-child-bottom-section1-leg">
       <span class="notice-child-bottom-section1-startTime">
-        06:00
-        <span class="notice-child-bottom-section1-startTime--time">AM</span>
+        {{reservation?.segments[0]?.departureTime | AMPM}}
+        <!--<span class="notice-child-bottom-section1-startTime--time">AM</span>-->
       </span>
-      <span class="notice-child-bottom-section1-iata">MEX</span>
+      <span class="notice-child-bottom-section1-iata">
+        {{reservation?.segments[0]?.departureAirport}}
+      </span>
     </div>
     <div class="notice-child-bottom-section1-imgSeparator">
       <img src="assets/images/lineSeparator.png" alt="separator">
     </div>
     <div class="notice-child-bottom-section1-leg">
       <span class="notice-child-bottom-section1-startTime">
-        09:25
-        <span class="notice-child-bottom-section1-startTime--time">AM</span>
+        {{reservation?.segments[0]?.arrivalTime | AMPM}}
+        <!--<span class="notice-child-bottom-section1-startTime--time">AM</span>-->
       </span>
-      <span class="notice-child-bottom-section1-iata">MTY</span>
+      <span class="notice-child-bottom-section1-iata">
+        {{reservation?.segments[0]?.arrivalAirport}}
+      </span>
     </div>
   </div>
   <div class="notice-child-bottom-section2">
@@ -67,8 +71,10 @@
         {{ "childNotice.vuelo" | translate }}
       </span>
       <div>
-        <span class="notice-child-bottom-section2-numberFlight--serie">AM</span>
-        <span>0918</span>
+        <!--<span class="notice-child-bottom-section2-numberFlight--serie">AM</span>-->
+        <span>
+          {{reservation?.segments[0]?.flightNumber}}
+        </span>
       </div>
     </div>
     <div class="notice-child-bottom-section2-separator"></div>
@@ -76,7 +82,7 @@
       <span class="notice-child-bottom-section2-flight">
         {{ "childNotice.abordaje" | translate }}
       </span>
-      <span>05:40 <span>AM</span></span>
+      <span> {{reservation?.segments[0]?.boardingTime}}</span>
     </div>
   </div>
 </div>

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { GlobalsService } from '@services/globals.service';
 import { Router } from '@angular/router';
+import { Reservation } from '@app/models';
 
 @Component({
   selector: 'app-notice-child',
@@ -11,16 +12,29 @@ export class NoticeChildComponent implements OnInit{
   imageChild: any = 'assets/images/Child.png';
   arrayPoints: string[] = ["childNotice.point1","childNotice.point2","childNotice.point3","childNotice.point4"]
 
-  constructor( 
+
+  //#region Vars
+  reservation: Reservation;
+  //#endregion Vars
+
+  constructor(
     private router: Router,
-    private global: GlobalsService
+    private _globalService: GlobalsService,
     ) { }
 
   ngOnInit(): void {
+    this.initPage()
   }
 
+  initPage() {
+    const pnrLookUp = this._globalService.getPNRLookup();
+    this.reservation = this._globalService.getReservation();
+    console.log('[reservation]', this.reservation)
+  }
+
+
   onFinish() {
-    this.global.clearAll();
+    this._globalService.clearAll();
     this.router.navigate(['/home'])
   }
 }

@@ -30,12 +30,6 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
   language: string = '';
   subs: Subscription[] = [];
 
-  /*reservation: Reservation;
-  passengerSelected: Passenger[];
-  extraBags: BagAncillarieInt[] = [];
-
-  FARES_FAMILY = FARES_FAMILY;
-  fareFamily: FARES_FAMILY;*/
   loading: boolean = false;
   //#endregion Vars
 
@@ -45,7 +39,6 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     private _barcodeServ: BarcodeDeviceService,
     private _passportReaderServ: PassportReaderDeviceService,
     private _messages: MessagesService,
-
     private _globalService: GlobalsService,
     private _traslateService: TranslateService,
     private _apiService: ApiService
@@ -58,7 +51,7 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-     unsubscribe(this.subs);
+    unsubscribe(this.subs);
   }
 
   //#region Functions internals
@@ -75,9 +68,9 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
   initDevice() {
     this._barcodeServ.enable();
     this._passportReaderServ.enable();
-    if(this.typeDocument = DocumentTypeScan.BOARDING_PASS){
+    if (this.typeDocument = DocumentTypeScan.BOARDING_PASS) {
       const barcodeSub = this._barcodeServ.listen().subscribe({
-        next: (pnr) => { this.successReadPnr(pnr) },
+        next: (pnr) => { this.successReadBarcode(pnr) },
         error: (err) => {
           this._messages.errorMessage({ title: 'Errror', text: err.toString(), typesError: TypesErrors.PP_SCAN_FAIL })
         }
@@ -85,94 +78,71 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
       this.subs.push(barcodeSub);
     }
 
-    if(this.typeDocument = DocumentTypeScan.BOARDING_PASS){
+    if (this.typeDocument = DocumentTypeScan.PASSPORT) {
       const passportSub = this._passportReaderServ.listen().subscribe({
-        next: (passportInfo:PassportInfoInt) => { this.successReadPassport(passportInfo) },
+        next: (passportInfo) => { this.successReadPassport(passportInfo) },
         error: (err) => {
           this._messages.errorMessage({ title: 'Errror', text: err.toString(), typesError: TypesErrors.PP_SCAN_FAIL })
         }
       });
+      this.subs.push(passportSub);
     }
 
-
-    //this.subs.push(passportSub);
   }
 
-  successReadPnr(pnr) {
+  successReadBarcode(pnr) {
+    console.log('[Lectura de barcode]',pnr)
     if (validatePNR(pnr)) {
       this.lookupPNR(pnr);
     } else {
-      //this._messages.errorMessage(dataService.RESERVATION_ERROR_CODE);
+      //this._messages.errorMessage({ typesError: TypesErrors.RESERVATION_ERROR_CODE});
     }
   }
 
-  successReadPassport(passportInfo:PassportInfoInt) {
-    /*console.log('[Información de pasaporte]',passportInfo)
+  successReadPassport(passportInfo: PassportInfoInt) {
+    console.log('[Información de pasaporte]', passportInfo)
     const firstName = passportInfo.firstName;
     const lastName = passportInfo.lastName
-    if (this.validateNames()) {
-      this._messages.errorMessage({typesError: TypesErrors.RESERVATION_NOT_FOUND});
+    if (!firstName || !lastName) {
+      this._messages.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
       return;
-    }
-    var destination = vm.destination;
-    if (destination == "") {
-        destination = vm.destName + " " + vm.destCode;
-    }
-    // Check to see if destination is flight number or airport code
-    dataStore.setSelectedDestination(destination);
-
-    var flightNumberPattern = /^\d+$/;
-    if (flightNumberPattern.test(destination)) {
-        vm.flightFieldForErrorCard = destination;
-        dataService.lookupReservationByFlightNumber(destination, vm.firstName,
-            vm.lastName, dataStore.getLocation()).then(reservationLookupSuccess, reservationLookupFailure);
     } else {
-        // Strip everything of the destination except for the last three characters to just get the airport code
-        var airportCode = null;
-        if (destination != null)
-            airportCode = destination.substr(destination.length - 3, 3);
-        vm.destFieldForErrorCard = airportCode;
-        dataService.lookupReservationByDestination(airportCode, vm.firstName,
-            vm.lastName, dataStore.getLocation()).then(reservationLookupSuccess, reservationLookupFailure);
-    }*/
+      this._globalService.setDataPassportInfoToPnrLookUp(passportInfo);
+      this._router.navigate(['/find-destination']);
+    }
   }
 
-  validateNames() {
-    /*if (vm.firstName == null || vm.firstName == "") {
-        return false;
-    }
-
-    if (vm.lastName == null || vm.lastName == "") {
-        return false;
-    }
-
-    // Validations Passed!
-    return true;*/
-  }
-
-  successLookUpPnr(lookUp:any) {
+  successLookUpPnr(lookUp: any) {
     this._globalService.setPNRLookUp(lookUp);
-    const PNRCollection = lookUp[0];
-    const { flightItineraryType } = PNRCollection;
-    if (flightItineraryType === FLIGHT_ITINERARY_TYPE.ONEWAY) {
-      let trip: any = lookUp[0].segments[0];
-      this._globalService.setSelectedTrip(trip);
-      this._router.navigate(['/flight-info']);
-    }
-    else {
-      if (flightItineraryType === FLIGHT_ITINERARY_TYPE.ROUNDTRIP) {
-        let trips = lookUp;
-        let tripSelected: null | Segment = null
-        for (const trip of trips) {
-          if (trip.checkinStatus === CHECKIN_STATUS.OPEN) {
-            tripSelected = trip.segments[0];
-          }
-        }
-        if (tripSelected) {
-          this._globalService.setSelectedTrip(tripSelected);
+    const reservation = lookUp[0];
+    const { flightItineraryType } = reservation;
+    switch (flightItineraryType) {
+      case FLIGHT_ITINERARY_TYPE.ONEWAY:
+        this._globalService.setReservation(reservation);
+        let trip: any = lookUp[0].segments[0];
+        this._globalService.setSelectedTrip(trip);
+        if (reservation.passengers[0].isChild) {
+          this._router.navigate(['notice-child']);
+        } else {
           this._router.navigate(['/flight-info']);
         }
-      }
+        break;
+      case FLIGHT_ITINERARY_TYPE.ROUNDTRIP: case FLIGHT_ITINERARY_TYPE.MULTICITY:
+        let tripSelected: Segment | null;
+        //busqueda de reservaciones abiertas
+        const openTrips = lookUp.filter(x => x.checkinStatus === CHECKIN_STATUS.OPEN);
+        tripSelected = openTrips?.reverse()[0].segments[0];
+        this._globalService.setSelectedTrip(tripSelected);
+        if (openTrips?.length > 1) {
+          this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
+        } else {
+          if (reservation.passengers[0].isChild) {
+            this._router.navigate(['notice-child']);
+          } else {
+            this._router.navigate(['/flight-info']);
+          }
+        }
+        break;
     }
     this._barcodeServ.disable();
   }

@@ -4,7 +4,7 @@ import { PnrLookUpMapper } from '@app/mappers';
 import { Segment } from '@app/models/cart/segment.model';
 import { Passenger } from '@app/models/passenger.model';
 import { Reservation } from '@app/models/reservation.model';
-import { AncillariesCartInt, AncillaryCardInt, BagPassangerInt, BookedCartInt, CartRequestPNRInt, ExtrasBagsAncillarieInt, LanguagesInt, PNRCollectionInt } from '@interfaces/';
+import { AncillariesCartInt, AncillaryCardInt, BagPassangerInt, BookedCartInt, CartRequestPNRInt, ExtrasBagsAncillarieInt, LanguagesInt, PNRCollectionInt, PassportInfoInt } from '@interfaces/';
 import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
@@ -53,6 +53,7 @@ export class GlobalsService {
   selectedTrip: Segment | null = null;
   passengersTrip: Array<Passenger> = [];
   passengerSelected: Passenger | null = null;
+  passportInfoToPnrLookUp: PassportInfoInt;
 
   reservation: Reservation | null = null;
   selectedSegment: Segment | null = null;
@@ -64,6 +65,7 @@ export class GlobalsService {
     private _traslateService: TranslateService,
   ) { }
 
+  //#region LookUp
   setPNRLookUpApi(pnrLookUpApi: PNRCollectionInt) {
     if (pnrLookUpApi || Object.keys(pnrLookUpApi).length > 0) {
       this.pnrLookUpApi = pnrLookUpApi;
@@ -130,6 +132,20 @@ export class GlobalsService {
     }
     return this.selectedTrip;
   }
+
+  setDataPassportInfoToPnrLookUp(passportInfo: PassportInfoInt){
+    this.passportInfoToPnrLookUp = passportInfo;
+  }
+
+  getDataPassportInfoToPnrLookUp(){
+    return this.passportInfoToPnrLookUp;
+  }
+
+  clearDataPassportInfoToPnrLookUp(){
+    this.passportInfoToPnrLookUp = undefined;
+  }
+
+  //#endregion LookUp
 
   setPassengers(passengers: Array<Passenger>): void {
     if (passengers || Object.keys(passengers).length > 0) {
@@ -200,6 +216,7 @@ export class GlobalsService {
     this.clearPNRLookUp();
     this.clearSelectTrip();
     this.clearPassengers();
+    this.clearDataPassportInfoToPnrLookUp();
   }
 
   abbreviateString(string, maxLength) {
