@@ -239,12 +239,12 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
 
         if (this.weight > 15 && this.weight <= 20) {
           console.log('Comprar de 20KG ', this.extraBags20KG);
-          this.currentBag.currency = bagsPaidorRedem?.length > 0 ? this.extraBags20KG[bagsPaidorRedem.length - 1].currency : this.extraBags20KG[0].currency;
+          this.currentBag.currency = bagsPaidorRedem?.length > 0 ? this.extraBags20KG[bagsPaidorRedem.length].currency : this.extraBags20KG[0].currency;
           this.routeExtraWeight = '/review-bags/bagSelection';
         }
         else if (this.weight > 20) {
           console.log('Comprar de 25KG ', this.extraBags);
-          this.currentBag.currency = bagsPaidorRedem?.length > 0 ? this.extraBags[bagsPaidorRedem.length - 1].currency : this.extraBags[0].currency;
+          this.currentBag.currency = bagsPaidorRedem?.length > 0 ? this.extraBags[bagsPaidorRedem.length].currency : this.extraBags[0].currency;
           this.routeExtraWeight = '/review-bags/bagSelection';
         }
       }
