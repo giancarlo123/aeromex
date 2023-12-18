@@ -269,11 +269,15 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
     this.currentBag.isExtraWeight = false;
     this.currentBag.weightBag = this.weight;
     this.currentBag.used = true;
-
-    this.currentNumberWeightBag += 1;
-    this.getCurrentPassenger();
-    this.getCurrentBag();
-    this.weight = 0;
+    
+    if (this.currentNumberWeightBag < this.passengerSelected?.length) {
+      this.currentNumberWeightBag += 1;
+      this.getCurrentPassenger();
+      this.getCurrentBag();
+      this.weight = 0;
+    } else {
+      console.log('Ultimo pasajero');
+    }
   }
 
   onBack() {
