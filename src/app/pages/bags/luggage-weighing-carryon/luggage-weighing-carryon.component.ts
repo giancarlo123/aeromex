@@ -93,7 +93,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
     this._apiService.getAncillaries(cartId).subscribe({
       next: (res) => {
         console.log('response --> ', res);
-        
+
         this.extraBags = res.extraBags;
         this.extraBags20KG = res.extraBags20KG;
         this.extraBagsCarryon = res.carryOn;
@@ -148,25 +148,25 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
     this.passengerSelected.forEach(x => {
       total += x.bagStackCarryon.filter(bag => bag.selected)?.length
     });
-    
+
     return total;
   }
 
   get maxWeight() {
     if (this.currentBag.bagWeight == BagsWeight._10KG) {
       const lbs = 10 * 2.205;
-      
+
       this.limitWeight = 10;
-      
+
       return `10 KG / ${Math.trunc(lbs)} LB`;
     } else if (this.currentBag.bagWeight == BagsWeight._15KG) {
       const lbs = 15 * 2.205;
 
       this.limitWeight = 15;
-      
+
       return `15 KG / ${Math.trunc(lbs)} LB`;
     }
-    
+
     return `0 KG / 0 LB`;
   }
 
@@ -202,7 +202,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
       + Si el peso de la maleta es mayor de 15KG se debe tomar el precio de extraBag.
         * Se debe tomar el precio de la siguiente maleta en caso de que tenga compradas ya de 20kg o 25kg.
   */
-  /* 
+  /*
     A la maleta seleccionada, debo agregarle un identificador cuando tenga sobrePeso
     y las caracteristicas del mismo
   */
@@ -236,7 +236,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
       }
       else {
         console.log('*********** AMPLUS - PREMIER **********');
-        
+
         if (this.weight > 15 && this.weight <= 20) {
           console.log('Comprar de 20KG ', this.extraBags20KG);
           this.currentBag.currency = bagsPaidorRedem?.length > 0 ? this.extraBags20KG[bagsPaidorRedem.length - 1].currency : this.extraBags20KG[0].currency;

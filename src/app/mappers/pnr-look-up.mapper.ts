@@ -1,4 +1,10 @@
-import { BookedLegInt, BookedTravelerCollectionInt, PNRCollectionInt, PNRLookupInt } from "@app/interfaces";
+import {
+  BoardingPassInt,
+  BookedLegInt,
+  BookedTravelerCollectionInt,
+  PNRCollectionInt,
+  PNRLookupInt
+} from "@app/interfaces";
 import { CartPNRUpdate } from "@app/models/cart/cart-pnr-update.model";
 import { Segment } from "@app/models/cart/segment.model";
 import { Passenger } from "@app/models/passenger.model";
@@ -107,6 +113,19 @@ export class PnrLookUpMapper {
       }
     }
     return false;
+  }
+
+  static mapBoardinPass(data: BoardingPassInt): {pectab: string, value: Array<string> } {
+    const boardinPasesInfo: {pectab: string, value: Array<string>} = {
+      pectab: data.pectabBoardingPassList[0].value,
+      value: []
+    };
+
+    for (const boardinPases of data._collection) {
+      boardinPasesInfo.value.push(boardinPases.pectabFormat);
+    }
+
+    return boardinPasesInfo;
   }
 
 }
