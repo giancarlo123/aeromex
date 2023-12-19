@@ -30,6 +30,10 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
   extraBags20KG: BagAncillarieInt[] = [];
   extraBagsCarryon: BagAncillarieInt[]=[];
 
+  fareFam: any;
+  bagStack: BagPassangerInt[] = [];
+  bagsPaidorRedem: BagPassangerInt[] = [];
+
   routeExtraWeight = '';
 
   /* countBags20KG: number = 0;
@@ -208,29 +212,29 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
   */
   compareBags() {
     if (this.weight > this.limitWeight) {
-      const fareFamily: any = this.reservation?.flightSummary?.fareFamily || '';
-      const bagStack = this.currentPassenger?.bagStack || [];
+      this.fareFam = this.reservation?.flightSummary?.fareFamily || '';
+      this.bagStack = this.currentPassenger?.bagStack || [];
 
-      console.log('bagStack ', bagStack, 'fareFamily ', fareFamily, 'FARES_FAMILY ', FARES_FAMILY.AMPLUS);
-      const bagsPaidorRedem = bagStack.filter(b => b.statusBag != StatusBag.INCLUDE);
-      console.log('bagsPaidorRedem ', bagsPaidorRedem);
+      console.log('bagStack ', this.bagStack, 'fareFamily ', this.fareFam, 'FARES_FAMILY ', FARES_FAMILY.AMPLUS);
+      this.bagsPaidorRedem = this.bagStack.filter(b => b.statusBag != StatusBag.INCLUDE);
+      console.log('bagsPaidorRedem ', this.bagsPaidorRedem);
 
       if (this.weight > 10 && this.weight <= 15) {
         this.currentBag.currency = this.extraBagsCarryon[0].currency;
         this.routeExtraWeight = '/payment/paymentSelect';
       }
 
-      if (fareFamily == FARES_FAMILY.BASIC || fareFamily == FARES_FAMILY.CLASSIC) {
+      if (this.fareFam == FARES_FAMILY.BASIC || this.fareFam == FARES_FAMILY.CLASSIC) {
         console.log('*********** BASIC CLASSIC **********');
 
         if (this.weight > 15 && this.weight <= 20) {
           console.log('Comprar de 20KG ', this.extraBags20KG);
-          this.currentBag.currency = bagStack?.length > 0 ? this.extraBags20KG[bagStack.length].currency : this.extraBags20KG[0].currency;
+          this.currentBag.currency = this.bagStack?.length > 0 ? this.extraBags20KG[this.bagStack.length].currency : this.extraBags20KG[0].currency;
           this.routeExtraWeight = '/review-bags/bagSelection';
         }
         else if (this.weight > 20) {
           console.log('Comprar de 25KG ', this.extraBags);
-          this.currentBag.currency = bagStack?.length > 0 ? this.extraBags[bagStack.length].currency : this.extraBags[0].currency;
+          this.currentBag.currency = this.bagStack?.length > 0 ? this.extraBags[this.bagStack.length].currency : this.extraBags[0].currency;
           this.routeExtraWeight = '/review-bags/bagSelection';
         }
       }
@@ -239,12 +243,12 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
 
         if (this.weight > 15 && this.weight <= 20) {
           console.log('Comprar de 20KG ', this.extraBags20KG);
-          this.currentBag.currency = bagsPaidorRedem?.length > 0 ? this.extraBags20KG[bagsPaidorRedem.length].currency : this.extraBags20KG[0].currency;
+          this.currentBag.currency = this.bagsPaidorRedem?.length > 0 ? this.extraBags20KG[this.bagsPaidorRedem.length].currency : this.extraBags20KG[0].currency;
           this.routeExtraWeight = '/review-bags/bagSelection';
         }
         else if (this.weight > 20) {
           console.log('Comprar de 25KG ', this.extraBags);
-          this.currentBag.currency = bagsPaidorRedem?.length > 0 ? this.extraBags[bagsPaidorRedem.length].currency : this.extraBags[0].currency;
+          this.currentBag.currency = this.bagsPaidorRedem?.length > 0 ? this.extraBags[this.bagsPaidorRedem.length].currency : this.extraBags[0].currency;
           this.routeExtraWeight = '/review-bags/bagSelection';
         }
       }

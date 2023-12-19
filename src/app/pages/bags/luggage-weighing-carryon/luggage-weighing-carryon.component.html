@@ -56,6 +56,7 @@
 <app-am-footer
     (back)="onBack()"
     (continue)="onContinue()"
+    [isDisbaleContinue]="weight > 15 && (bagStack.length > 6)"
     [showBack]="true"
     [showContinue]="true"
     [textContinue]="weight == 0 ? 'SIN EQUIPAJE DE MANO' : weight > limitWeight ? 'CONTINUAR' : 'CONTINUAR'"
