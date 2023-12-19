@@ -1,21 +1,17 @@
 <ng-container *ngIf="showModal">
-  <div class="modal">
+  <div [ngClass]="(isModalWarning) ? 'modal-innerWarning' : 'modal-innerStandar ' " class="modal">
     <div class="modal-content--{{size}}">
-      <div class="modal-container {{backGroundColor}}">
+      <div [ngClass]="(isModalWarning) ? 'modal-containerWarning' : 'modal-container'" class="{{backGroundColor}}">
         <div class="modal-close" (click)="closeModal()">
-          <img src="../../../../assets/images/close.svg" alt="close">
+          <img src="{{imageClose}}" alt="close">
         </div>
-        <div class="modal-image">
+        <div *ngIf="showImage" class="modal-image">
           <img src="{{image}}" alt="img">
         </div>
         <div class="modal-subContainer">
           <ng-content select="[body]"></ng-content>
         </div>
         <ng-content select="[footer]"></ng-content>
-        <!-- <div actions class="btnsModalConnection">
-        <button class="am-button am-button-ligth" (click)="actionButton1Modal()">{{titleButton1}}</button>
-        <button class="am-button am-button-red" (click)="actionButton2Modal()">{{titleButton2}}</button>
-      </div> -->
       </div>
     </div>
   </div>

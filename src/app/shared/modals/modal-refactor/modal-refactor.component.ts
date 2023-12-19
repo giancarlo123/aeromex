@@ -12,10 +12,10 @@ export class modalRefactorComponent {
   @Input() public size = '';
   @Input() public image = '';
   @Input() public backGroundColor = '';
-  @Input() public titleButton1 = '';
-  @Input() public titleButton2 = '';
-  // @Input() public actionButton1: () => void = () => {};
-  // @Input() public actionButton2: () => void = () => {};
+  @Input()  public imageClose = '';
+  @Input()  public showImage:boolean = false;
+  @Input()  public isModalWarning:boolean = false;
+
   public showModal: boolean = true;
 
   constructor() {}
