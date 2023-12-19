@@ -10,6 +10,7 @@ import { Segment } from '@app/models/cart/segment.model';
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import { Reservation } from '@app/models';
+import {ApiService} from "@services/api.service";
 
 @Component({
   standalone: true,
@@ -38,7 +39,8 @@ export class ChoosePassagersComponent implements OnInit {
     private router: Router,
     private global: GlobalsService,
     private messages: MessagesService,
-    private fb: UntypedFormBuilder
+    private fb: UntypedFormBuilder,
+    private apiService: ApiService
   ) {
     this.passengers = global.getPassengers();
     this.selectedTrip = global.getSelectedTrip();
@@ -95,10 +97,20 @@ export class ChoosePassagersComponent implements OnInit {
       }
     });
     this.global.setPassengers(passangerList);
-    if(this.hasPassengerToCheckIn){
-      this.router.navigate(['/information']);
-    }else{
-      this.router.navigate(['/menuPassengerSelection']);
+    if(passangerList.length) {
+      this.apiService.updateCartInfo(this.global.getReservation()).subscribe({
+        next: value => {
+          if (this.hasPassengerToCheckIn) {
+            this.router.navigate(['/information']);
+          } else {
+            this.router.navigate(['/menuPassengerSelection']);
+          }
+        },
+        error: err => {
+        },
+        complete: () => {
+        }
+      });
     }
   }
 

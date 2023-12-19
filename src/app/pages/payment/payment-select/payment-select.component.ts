@@ -6,6 +6,8 @@ import { GlobalsService } from '@app/services/globals.service';
 import { SeatsService } from '@app/services/seats.service';
 import { FLOW_FOOTER, StatusBag } from '@enums/index';
 import { TranslateService } from '@ngx-translate/core';
+import {PaymentDeviceService} from "@services/devices";
+import {CussService} from "@services/cuss.service";
 
 @Component({
   selector: 'app-payment-select',
@@ -17,8 +19,10 @@ export class PaymentSelectComponent implements OnInit {
   language: string = '';
   reservation: Reservation;
   passengerSelected: Passenger[];
-
+  firstPassenger: Passenger;
+  isEnableContinue = false;
   cart: any;
+  bagsCarryOnExtraWeight: any;
 
   flowFooter = FLOW_FOOTER;
 
@@ -29,7 +33,12 @@ export class PaymentSelectComponent implements OnInit {
     private _globalService: GlobalsService,
     private _traslateService: TranslateService,
     private _seatService: SeatsService,
-  ) {}
+    private paymentDevice: PaymentDeviceService,
+    private cussService: CussService
+  ) {
+    this.reservation = _globalService.getReservation();
+    this.firstPassenger = this.reservation.passengers[0];
+  }
 
   ngOnInit(): void {
     this.initPage();
@@ -42,7 +51,32 @@ export class PaymentSelectComponent implements OnInit {
     this.passengerSelected = this._globalService.getPassengers();
     this.language = this._traslateService.currentLang;
     this.cart = this._globalService.getCart();
+    console.log('cart ', this.cart);
+    this.bagsCarryOnExtraWeight = this._globalService.getStackBagsCarryOnExtraWeight();
+    console.log('bagsCarryOnExtraWeight ', this.bagsCarryOnExtraWeight);
     this.cartPnrUpdate(this._globalService.buildCardBags());
+    this.cartPnrUpdate(this._globalService.buildCarryOnExraWeight());
+    const name = this.firstPassenger.lastName
+    this.paymentDevice.enable(
+      name,
+      this.cussService.KioskID,
+      this.reservation.pnr,
+      '1'
+    )
+
+    this.paymentDevice.listen().subscribe({
+      next: (event) => {
+        if(event?.action === '') {
+          this.isEnableContinue = true;
+        }
+      },
+      error: err => {
+
+      },
+      complete: () => {
+
+      }
+    })
   }
 
   sendBagsToCart() {
@@ -66,10 +100,14 @@ export class PaymentSelectComponent implements OnInit {
   }
 
   onBack(){
+    this.paymentDevice.cancelTransaction();
+    this.paymentDevice.clearTransactionData();
+    this.paymentDevice.disable()
     this._router.navigate(['/review-bags/bagSelection']);
   }
 
   onContinuar(){
+    this.paymentDevice.startTransaction();
     this._router.navigate(['/payment/payment']);
   }
   //#endregion Events

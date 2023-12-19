@@ -57,6 +57,7 @@ export class GlobalsService {
   reservation: Reservation | null = null;
   selectedSegment: Segment | null = null;
   stackBagsToPay: BagPassangerInt[];
+  stackBagsCarryOnExtraWeight: BagPassangerInt[];
   cart: any;
   ancillaries:ExtrasBagsAncillarieInt;
 
@@ -278,10 +279,14 @@ export class GlobalsService {
   getCart(){
     this.cart = {items: [],total: 0};
     const bagsToPay = this.getStackBagsToPay();
+    const bagsCarryOnExtraWeight = this.getStackBagsCarryOnExtraWeight();
+    
     if(bagsToPay?.length > 0){
-      let total =0;
+      let total = 0;
       this.cart.currencyCode = bagsToPay[0].currency.currencyCode;
-      bagsToPay.map(x=> {return total +=x.currency.total});
+
+      bagsToPay.forEach(x => total += x?.currency?.total || 0);
+
       this.cart.items.push({
         type: 'Maleta extra',
         quantity: bagsToPay.length,
@@ -289,6 +294,24 @@ export class GlobalsService {
         currencyCode: this.cart.currencyCode
       })
     }
+
+    /*
+      agregar un IF que añada la pila de maletas carry On con sobrePeso
+    */
+    if (bagsCarryOnExtraWeight?.length > 0) {
+      let total = 0;
+      this.cart.currencyCode = bagsCarryOnExtraWeight[0]?.currency?.currencyCode;
+
+      bagsCarryOnExtraWeight.forEach(x => total += x?.currency?.total || 0);
+
+      this.cart.items.push({
+        type: 'Sobre-peso',
+        quantity: bagsCarryOnExtraWeight?.length,
+        subtotal: total,
+        currencyCode: this.cart?.currencyCode
+      })
+    }
+    
     this.cart.items.map(x=> this.cart.total += x.subtotal);
     return this.cart;
   }
@@ -357,6 +380,52 @@ export class GlobalsService {
     return postData;
   }
 
+  /* Crear Build de sobrePeso en maletas Carry On  */
+  buildCarryOnExraWeight(): CartRequestPNRInt {
+    const bookedCartInts = this.getPassengers().map(x => {
+
+      const bagsCarryOnExtraWeight = x.bagStackCarryon.filter(x => (x.bagWeight == BagsWeight._10KG || x.bagWeight == BagsWeight._15KG ) && x.isExtraWeight);
+      let { extraBags, extraBags20KG, carryOn } = this.getAncillaries();
+      let ancillaries: AncillariesCartInt = { _meta:{ class: 'BookedTravelerAncillaryCollection' } ,_collection: [] };
+
+      for(let extra of extraBags) {
+        const bagExtraCarryOn = bagsCarryOnExtraWeight.find(x => x.order == extra.order && (x.bagWeight == BagsWeight._10KG || x.bagWeight == BagsWeight._15KG )  && x.isExtraWeight);
+
+        const ancillariesCartInt: AncillaryCardInt = {
+          _meta: {class:'TravelerAncillary'},
+          legCode: '',
+          quantity: bagExtraCarryOn ? 1 : 0,
+          ancillary: extra,
+        };
+
+        ancillaries._collection.push(ancillariesCartInt);
+      }
+
+      const bookedCartInt: BookedCartInt = {
+        _meta: {
+          class: 'BookedTraveler',
+        },
+        id: x.id,
+        isSelectedToCheckin: true,//revisar
+        ancillaries: ancillaries,
+        segmentChoices: null,
+      }
+
+      return bookedCartInt;
+    });
+
+    let postData: CartRequestPNRInt = {
+      cartId: null,//this.reservation.flightSummary.cartId,
+      travelerInfo: {
+        _collection: bookedCartInts,
+        _meta: { class: 'BookedTravelerCollection' }
+      },
+      _meta: { class: 'CartPNRUpdate' }
+    };
+
+    return postData;
+  }
+
   removeBagsToCart(){
     this.removeStackBagsToPay();
     return this.getCart();
@@ -374,6 +443,24 @@ export class GlobalsService {
     this.stackBagsToPay = [];
     this.getPassengers().map(x=>{
       x.bagStack = x.bagStack.filter(y=> y.statusBag != StatusBag.TO_PAY)
+    });
+  }
+
+  /* Con la propiedad del sobrePeso, filtrar las maletas para armar el Stack */
+  getStackBagsCarryOnExtraWeight(){
+    this.stackBagsCarryOnExtraWeight = [];
+    this.getPassengers().forEach(x => {
+      this.stackBagsCarryOnExtraWeight.push(...x.bagStackCarryon.filter(y => y.isExtraWeight))
+    });
+
+    return this.stackBagsCarryOnExtraWeight;
+  }
+
+  /* Eliminar el sobrePeso de las maletas carry On */
+  removeStackBagsCarryOnExtraWeight(){
+    this.stackBagsCarryOnExtraWeight = [];
+    this.getPassengers().forEach(x => {
+      x.bagStack = x.bagStack.filter(y => y.isExtraWeight)
     });
   }
 

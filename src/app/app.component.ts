@@ -24,7 +24,7 @@ export class AppComponent implements OnInit, OnDestroy {
       private imageService: ImagesCmsService,
       private localServ: LocalDataService,
       private airportServ: AirportsService,
-      private apiServ: ApiService
+      private apiServ: ApiService,
   ) {
     const idByURL = this.getKioskIDByURL();
     if(idByURL) {
@@ -126,7 +126,9 @@ export class AppComponent implements OnInit, OnDestroy {
 
   getKioskProfile(KioskID: string) {
     this.apiServ.getKioskProfile(KioskID).subscribe({
-      next: (res) => console.log('res profile ', res),
+      next: (res) => {
+
+      },
       error: err => {
         console.error(err) },
       complete: () => {}

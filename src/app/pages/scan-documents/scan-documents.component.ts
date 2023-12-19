@@ -83,15 +83,15 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
       }
     })
 
-    const passportSub = this._passportReaderServ.listen().subscribe({
+    /* const passportSub = this._passportReaderServ.listen().subscribe({
       next: (passportInfo:PassportInfoInt) => { this.successReadPassport(passportInfo) },
       error: (err) => {
         this._messages.errorMessage({ title: 'Errror', text: err.toString(), typesError: TypesErrors.PP_SCAN_FAIL })
       }
-    });
+    }); */
 
     this.subs.push(barcodeSub);
-    this.subs.push(passportSub);
+    //this.subs.push(passportSub);
   }
 
   successReadPnr(pnr) {
@@ -102,38 +102,38 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     }
   }
 
-  successReadPassport(passportInfo:PassportInfoInt) {
+  /* successReadPassport(passportInfo:PassportInfoInt) {
     console.log('[Información de pasaporte]',passportInfo)
 
 
-    // vm.firstName = passportInfo.firstName;
-    // vm.lastName = passportInfo.lastName
-    // if (!validateNames()) {
-    //   this._messages.errorMessage({typesError: TypesErrors.RESERVATION_NOT_FOUND});
-    //   return;
-    // }
-    // var destination = vm.destination;
-    // if (destination == "") {
-    //     destination = vm.destName + " " + vm.destCode;
-    // }
-    // // Check to see if destination is flight number or airport code
-    // dataStore.setSelectedDestination(destination);
+    vm.firstName = passportInfo.firstName;
+    vm.lastName = passportInfo.lastName
+    if (!validateNames()) {
+      this._messages.errorMessage({typesError: TypesErrors.RESERVATION_NOT_FOUND});
+      return;
+    }
+    var destination = vm.destination;
+    if (destination == "") {
+        destination = vm.destName + " " + vm.destCode;
+    }
+    // Check to see if destination is flight number or airport code
+    dataStore.setSelectedDestination(destination);
 
-    // var flightNumberPattern = /^\d+$/;
-    // if (flightNumberPattern.test(destination)) {
-    //     vm.flightFieldForErrorCard = destination;
-    //     dataService.lookupReservationByFlightNumber(destination, vm.firstName,
-    //         vm.lastName, dataStore.getLocation()).then(reservationLookupSuccess, reservationLookupFailure);
-    // } else {
-    //     // Strip everything of the destination except for the last three characters to just get the airport code
-    //     var airportCode = null;
-    //     if (destination != null)
-    //         airportCode = destination.substr(destination.length - 3, 3);
-    //     vm.destFieldForErrorCard = airportCode;
-    //     dataService.lookupReservationByDestination(airportCode, vm.firstName,
-    //         vm.lastName, dataStore.getLocation()).then(reservationLookupSuccess, reservationLookupFailure);
-    // }
-  }
+    var flightNumberPattern = /^\d+$/;
+    if (flightNumberPattern.test(destination)) {
+        vm.flightFieldForErrorCard = destination;
+        dataService.lookupReservationByFlightNumber(destination, vm.firstName,
+            vm.lastName, dataStore.getLocation()).then(reservationLookupSuccess, reservationLookupFailure);
+    } else {
+        // Strip everything of the destination except for the last three characters to just get the airport code
+        var airportCode = null;
+        if (destination != null)
+            airportCode = destination.substr(destination.length - 3, 3);
+        vm.destFieldForErrorCard = airportCode;
+        dataService.lookupReservationByDestination(airportCode, vm.firstName,
+            vm.lastName, dataStore.getLocation()).then(reservationLookupSuccess, reservationLookupFailure);
+    }
+  } */
 
   successLookUpPnr(lookUp:any) {
     this._globalService.setPNRLookUp(lookUp);

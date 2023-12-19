@@ -155,6 +155,7 @@ export class LuggageWeighingComponent implements OnInit {
   }
 
   onContinue() {
+    this._router.navigate(['/review-bags/bagSelectionCarryon']);
     /*if(this.bagsToPay){
       this._router.navigate(['/payment/paymentSelect']);
     }else if(this.hasPassengerToCheckIn){
