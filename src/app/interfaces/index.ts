@@ -17,3 +17,5 @@ export * from './search-by-passport.interface';
 export * from './seat-airplanes.interface';
 export * from './seatmap.interface';
 export * from './use-boarding-pass.interface';
+export * from './search-by-passport.interface';
+export * from './cart.interface';

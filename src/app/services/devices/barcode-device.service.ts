@@ -59,9 +59,9 @@ export class BarcodeDeviceService implements DeviceInt{
         const data = JSON.parse(response);
         if(data && data.legs) {
           const { legs } = data;
-          if (legs && legs.length > 0 && legs[0].pnr) {
-            if (validatePNR(legs[0].pnr)) {
-              pnr = legs[0].pnr.toUpperCase().replaceAll(' ','');
+          pnr = legs ? legs[0]?.pnr?.toUpperCase().replaceAll(' ','') : null;
+          if (pnr) {
+            if (validatePNR(pnr)) {
               isValid = true;
             }
           }
