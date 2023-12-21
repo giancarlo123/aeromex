@@ -55,12 +55,13 @@
                     </div>
                     <app-icon-form-correct
                         className="DestinationAddress-formCorrect"
-                        idField="addressDestination"
+                        [fieldInput]= "formCtrl.addressDestination"
                         [nameForm]="destinationAddressForm"
                     ></app-icon-form-correct>
                     <app-form-error-message
                         [fieldInput] = "formCtrl.addressDestination"
-                        errorRequired="Requerido"
+                        errorRequired="mensaje para requerido"
+                        errorPattern="mensaje para expresion regular"
                     ></app-form-error-message>
                 </div>
                 <div class="DestinationAddress-field mt-3">
@@ -79,14 +80,14 @@
                             id="cityDestination"
                             maxlength="30"
                             [ngClass]="{
-                                'DestinationAddress-input--error': (formCtrl.cityDestination.touched && formCtrl.cityDestination.hasError('required') || formCtrl.cityDestination.hasError('pattern'))
+                                'DestinationAddress-input--error': (formCtrl.cityDestination.touched && formCtrl.cityDestination.invalid)
                             }"
                             type="text"
                         >
                     </div>
                     <app-icon-form-correct
                         className="DestinationAddress-formCorrect"
-                        idField="cityDestination"
+                        [fieldInput]= "formCtrl.cityDestination"
                         [nameForm]="destinationAddressForm"
                     ></app-icon-form-correct>
                     <app-form-error-message
@@ -117,7 +118,7 @@
                     </div>
                     <app-icon-form-correct
                         className="DestinationAddress-formCorrect"
-                        idField="stateDestination"
+                        [fieldInput]= "formCtrl.stateDestination"
                         [nameForm]="destinationAddressForm"
                     ></app-icon-form-correct>
                     <app-form-error-message
@@ -148,7 +149,7 @@
                     </div>
                     <app-icon-form-correct
                         className="DestinationAddress-formCorrect"
-                        idField="postalCodeDestination"
+                        [fieldInput]= "formCtrl.postalCodeDestination"
                         [nameForm]="destinationAddressForm"
                     ></app-icon-form-correct>
                     <app-form-error-message
@@ -179,7 +180,7 @@
                     </div>
                     <app-icon-form-correct
                         className="DestinationAddress-formCorrect"
-                        idField="arrivalDestination"
+                        [fieldInput]= "formCtrl.arrivalDestination"
                         [nameForm]="destinationAddressForm"
                     ></app-icon-form-correct>
                     <app-form-error-message

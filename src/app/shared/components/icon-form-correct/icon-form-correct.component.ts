@@ -9,7 +9,7 @@ import { FormGroup } from '@angular/forms';
 export class IconFormCorrectComponent implements OnInit {
 
   @Input() className = ''
-  @Input() idField = ''
+  @Input() fieldInput;
   @Input() idD = ''
   @Input() idM = ''
   @Input() idY = ''

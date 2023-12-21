@@ -18,11 +18,6 @@ export class FormErrorMessageComponent implements OnInit {
 
   ngOnInit() {
     console.log('Input -------- ', this.fieldInput);
-
   }
-
-  /*get fieldInput() {
-    return this.nameForm.get(this.idField);
-  }*/
 
 }

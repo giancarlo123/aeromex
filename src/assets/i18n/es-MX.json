@@ -450,14 +450,22 @@
   },
 
   "validationsForms":{
-    "addressMatch":"Ingrese una dirreción correcta",
+    "addressMatch":"Ingrese una dirección correcta",
+    "cityMatch": "Ingrese una ciudad correcta",
     "dayMatch":"Ingrese una día correcto"
   },
 
   "paxForms":{
     "destinationAddress":{
-      "addressDestination":"Ingrese 2"
-    }
+      "addressDestination":"Ingrese 2",
+      "cityDestination": "Ingrese una ciudad de méxico"
+    },
+    "contactInformation":{},
+    "residence":{},
+    "passport":{},
+    "visa":{},
+    "timatic":{},
+    "emergency-contact":{}
   }
 
 }

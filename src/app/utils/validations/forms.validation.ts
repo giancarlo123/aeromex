@@ -17,6 +17,21 @@ export default class FormsValidation {
         };
   }
 
+  static cityMatch(message="validationsForms.cityMatch"): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+            let validate = false
+            const regExp = new RegExp(/^[a-zA-Z0-9 ]{1,30}$/);
+            if(!control.value) return null;
+            if (control.value && regExp.test(control.value)) {
+              validate = true;
+            }
+            else {
+                validate = false;
+            }
+            return validate ? null : {nameForm: message};
+        };
+  }
+
   static dayMatch(message="validationsForms.dayMatch"): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
             let validate = false
