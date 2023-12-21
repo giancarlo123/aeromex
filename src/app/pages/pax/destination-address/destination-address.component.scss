@@ -59,10 +59,14 @@
 
 .DestinationAddress-input {
     width: 384px;
-
+    
     input {
         height: 50px;
         width: 100%;
+    }
+
+    &--error {
+        background: $yellow-error;
     }
 }
 

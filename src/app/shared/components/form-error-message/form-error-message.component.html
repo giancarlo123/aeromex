@@ -1,0 +1,10 @@
+<div *ngIf="!typeDate">
+  <div class="FormErrorMessage-textShort {{className}}" *ngIf="fieldInput.touched && fieldInput.hasError('required')">
+    {{ textError }}
+  </div>
+  <div class="FormErrorMessage-textLarge {{className}}" *ngIf="fieldInput.touched && fieldInput.hasError('pattern')">
+    {{ textError }}
+  </div>
+</div>
+<!-- <div *ngIf="typeDate">
+</div> -->

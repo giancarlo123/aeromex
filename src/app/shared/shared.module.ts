@@ -54,6 +54,7 @@ import { AmBagsFooterResumeComponent } from './components/am-bags-table-componen
 import { Bags20kgOnlyWebAppModalComponent } from './modals/bags-20kg-only-web-app-modal/bags-20kg-only-web-app-modal.component';
 import { AmStatusPaymentComponent } from './components/am-status-payment/am-status-payment.component';
 import { modalRefactorComponent } from './modals/modal-refactor/modal-refactor.component';
+import { FormErrorMessageComponent } from './components/form-error-message/form-error-message.component';
 
 @NgModule({
   declarations: [
@@ -112,6 +113,7 @@ import { modalRefactorComponent } from './modals/modal-refactor/modal-refactor.c
     Bags20kgOnlyWebAppModalComponent,
     modalRefactorComponent,
     AmStatusPaymentComponent,
+    FormErrorMessageComponent
   ],
     exports: [
         NavbarComponent,
@@ -162,7 +164,8 @@ import { modalRefactorComponent } from './modals/modal-refactor/modal-refactor.c
         AmBagsFooterResumeComponent,
         Bags20kgOnlyWebAppModalComponent,
         modalRefactorComponent,
-        AmStatusPaymentComponent
+        AmStatusPaymentComponent,
+        FormErrorMessageComponent
     ],
   imports: [
     TranslateModule,

@@ -1,0 +1,16 @@
+@import 'variables';
+
+.FormErrorMessage-textShort {
+    color: $yellow-error;
+    position: absolute;
+    right: -140px;
+    top: 25%;
+}
+
+.FormErrorMessage-textLarge {
+    color: $yellow-error;
+    position: absolute;
+    right: -270px;
+    top: 5%;
+    width: 240px;
+}
