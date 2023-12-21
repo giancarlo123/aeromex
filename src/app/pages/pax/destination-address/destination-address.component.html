@@ -38,14 +38,18 @@
                     </div>
                     <div class="DestinationAddress-input">
                         <input
+                            [currentFormGroup]="destinationAddressForm"
+                            [isFloat]="false"
+                            [showNav]="true"
                             appAmKeyboard
                             autocomplete="off"
                             class="form-control input-control"
-                            [currentFormGroup]="destinationAddressForm"
                             formControlName="addressDestination"
                             id="addressDestination"
-                            [isFloat]="false"
-                            [showNav]="true"
+                            maxlength="30"
+                            [ngClass]="{
+                                'DestinationAddress-input--error': (formCtrl.addressDestination.touched && formCtrl.addressDestination.hasError('required') || formCtrl.addressDestination.hasError('pattern'))
+                            }"
                             type="text"
                         >
                     </div>
@@ -54,6 +58,10 @@
                         idField="addressDestination"
                         [nameForm]="destinationAddressForm"
                     ></app-icon-form-correct>
+                    <app-form-error-message
+                        idField="addressDestination"
+                        [nameForm]="destinationAddressForm"
+                    ></app-form-error-message>
                 </div>
                 <div class="DestinationAddress-field mt-3">
                     <div class="DestinationAddress-label fs-22px">
@@ -61,14 +69,18 @@
                     </div>
                     <div class="DestinationAddress-input">
                         <input
+                            [currentFormGroup]="destinationAddressForm"
+                            [isFloat]="false"
+                            [showNav]="true"
                             appAmKeyboard
                             autocomplete="off"
                             class="form-control input-control"
-                            [currentFormGroup]="destinationAddressForm"
                             formControlName="cityDestination"
                             id="cityDestination"
-                            [isFloat]="false"
-                            [showNav]="true"
+                            maxlength="30"
+                            [ngClass]="{
+                                'DestinationAddress-input--error': (formCtrl.cityDestination.touched && formCtrl.cityDestination.hasError('required') || formCtrl.cityDestination.hasError('pattern'))
+                            }"
                             type="text"
                         >
                     </div>
@@ -77,6 +89,10 @@
                         idField="cityDestination"
                         [nameForm]="destinationAddressForm"
                     ></app-icon-form-correct>
+                    <app-form-error-message
+                        idField="cityDestination"
+                        [nameForm]="destinationAddressForm"
+                    ></app-form-error-message>
                 </div>
                 <div class="DestinationAddress-field mt-3">
                     <div class="DestinationAddress-label fs-22px">
@@ -84,14 +100,18 @@
                     </div>
                     <div class="DestinationAddress-input">
                         <input
+                            [currentFormGroup]="destinationAddressForm"
+                            [isFloat]="false"
+                            [showNav]="true"
                             appAmKeyboard
                             autocomplete="off"
                             class="form-control input-control"
-                            [currentFormGroup]="destinationAddressForm"
                             formControlName="stateDestination"
                             id="stateDestination"
-                            [isFloat]="false"
-                            [showNav]="true"
+                            maxlength="30"
+                            [ngClass]="{
+                                'DestinationAddress-input--error': (formCtrl.stateDestination.touched && formCtrl.stateDestination.hasError('required') || formCtrl.stateDestination.hasError('pattern'))
+                            }"
                             type="text"
                         >
                     </div>
@@ -100,6 +120,11 @@
                         idField="stateDestination"
                         [nameForm]="destinationAddressForm"
                     ></app-icon-form-correct>
+                    <app-form-error-message
+                        idField="stateDestination"
+                        [nameForm]="destinationAddressForm"
+                        [textError]="formCtrl.stateDestination.touched && formCtrl.stateDestination.hasError('required') ? 'Campo requerido' : formCtrl.stateDestination.touched && formCtrl.stateDestination.hasError('pattern') ? 'Debe ser alfanumérico y tener entre 1 y 30 caracteres.' : '' "
+                    ></app-form-error-message>
                 </div>
                 <div class="DestinationAddress-field mt-3" *ngIf="!isChecked">
                     <div class="DestinationAddress-label fs-22px">
@@ -107,14 +132,18 @@
                     </div>
                     <div class="DestinationAddress-input">
                         <input
+                            [currentFormGroup]="destinationAddressForm"
+                            [isFloat]="false"
+                            [showNav]="true"
                             appAmKeyboard
                             autocomplete="off"
                             class="form-control input-control"
-                            [currentFormGroup]="destinationAddressForm"
                             formControlName="postalCodeDestination"
                             id="postalCodeDestination"
-                            [isFloat]="false"
-                            [showNav]="true"
+                            maxlength="5"
+                            [ngClass]="{
+                                'DestinationAddress-input--error': (formCtrl.postalCodeDestination.touched && formCtrl.postalCodeDestination.hasError('required') || formCtrl.postalCodeDestination.hasError('pattern'))
+                            }"
                             type="number"
                         >
                     </div>
@@ -123,6 +152,11 @@
                         idField="postalCodeDestination"
                         [nameForm]="destinationAddressForm"
                     ></app-icon-form-correct>
+                    <app-form-error-message
+                        idField="postalCodeDestination"
+                        [nameForm]="destinationAddressForm"
+                        [textError]="formCtrl.postalCodeDestination.touched && formCtrl.postalCodeDestination.hasError('required') ? 'Campo requerido' : formCtrl.postalCodeDestination.touched && formCtrl.postalCodeDestination.hasError('pattern') ? 'Debe ser numérico y tener 5 caracteres.' : '' "
+                    ></app-form-error-message>
                 </div>
                 <div class="DestinationAddress-field mt-3" *ngIf="isChecked">
                     <div class="DestinationAddress-label fs-22px">
@@ -130,14 +164,18 @@
                     </div>
                     <div class="DestinationAddress-input">
                         <input
+                            [currentFormGroup]="destinationAddressForm"
+                            [isFloat]="false"
+                            [showNav]="true"
                             appAmKeyboard
                             autocomplete="off"
                             class="form-control input-control"
-                            [currentFormGroup]="destinationAddressForm"
                             formControlName="arrivalDestination"
                             id="arrivalDestination"
-                            [isFloat]="false"
-                            [showNav]="true"
+                            maxlength="30"
+                            [ngClass]="{
+                                'DestinationAddress-input--error': (formCtrl.arrivalDestination.touched && formCtrl.arrivalDestination.hasError('required') || formCtrl.arrivalDestination.hasError('pattern'))
+                            }"
                             type="text"
                         >
                     </div>
@@ -146,6 +184,10 @@
                         idField="arrivalDestination"
                         [nameForm]="destinationAddressForm"
                     ></app-icon-form-correct>
+                    <app-form-error-message
+                        idField="arrivalDestination"
+                        [nameForm]="destinationAddressForm"
+                    ></app-form-error-message>
                 </div>
             </form>
         </div>
