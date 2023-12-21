@@ -413,6 +413,17 @@
    "point4": "Pasaporte del menor para vuelos internacionales",
    "vuelo": "vuelo",
    "abordaje": "abordaje"
+  },
+
+  "validationsForms":{
+    "addressMatch":"Ingrese una dirreción correcta",
+    "dayMatch":"Ingrese una día correcto"
+  },
+
+  "paxForms":{
+    "destinationAddress":{
+      "addressDestination":"Ingrese 2"
+    }
   }
 
 }

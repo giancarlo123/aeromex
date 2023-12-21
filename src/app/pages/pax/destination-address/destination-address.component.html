@@ -48,7 +48,7 @@
                             id="addressDestination"
                             maxlength="30"
                             [ngClass]="{
-                                'DestinationAddress-input--error': (formCtrl.addressDestination.touched && formCtrl.addressDestination.hasError('required') || formCtrl.addressDestination.hasError('pattern'))
+                                'DestinationAddress-input--error': (formCtrl.addressDestination.touched && formCtrl.addressDestination.invalid)
                             }"
                             type="text"
                         >
@@ -59,8 +59,8 @@
                         [nameForm]="destinationAddressForm"
                     ></app-icon-form-correct>
                     <app-form-error-message
-                        idField="addressDestination"
-                        [nameForm]="destinationAddressForm"
+                        [fieldInput] = "formCtrl.addressDestination"
+                        errorRequired="Requerido"
                     ></app-form-error-message>
                 </div>
                 <div class="DestinationAddress-field mt-3">
@@ -90,8 +90,8 @@
                         [nameForm]="destinationAddressForm"
                     ></app-icon-form-correct>
                     <app-form-error-message
-                        idField="cityDestination"
-                        [nameForm]="destinationAddressForm"
+                      [fieldInput] = "formCtrl.cityDestination"
+                      errorRequired ="Requerido"
                     ></app-form-error-message>
                 </div>
                 <div class="DestinationAddress-field mt-3">
@@ -121,9 +121,8 @@
                         [nameForm]="destinationAddressForm"
                     ></app-icon-form-correct>
                     <app-form-error-message
-                        idField="stateDestination"
-                        [nameForm]="destinationAddressForm"
-                        [textError]="formCtrl.stateDestination.touched && formCtrl.stateDestination.hasError('required') ? 'Campo requerido' : formCtrl.stateDestination.touched && formCtrl.stateDestination.hasError('pattern') ? 'Debe ser alfanumérico y tener entre 1 y 30 caracteres.' : '' "
+                        [fieldInput] = "formCtrl.stateDestination"
+                        [errorRequired]="formCtrl.stateDestination.touched && formCtrl.stateDestination.hasError('required') ? 'Campo requerido' : formCtrl.stateDestination.touched && formCtrl.stateDestination.hasError('pattern') ? 'Debe ser alfanumérico y tener entre 1 y 30 caracteres.' : '' "
                     ></app-form-error-message>
                 </div>
                 <div class="DestinationAddress-field mt-3" *ngIf="!isChecked">
@@ -153,9 +152,8 @@
                         [nameForm]="destinationAddressForm"
                     ></app-icon-form-correct>
                     <app-form-error-message
-                        idField="postalCodeDestination"
-                        [nameForm]="destinationAddressForm"
-                        [textError]="formCtrl.postalCodeDestination.touched && formCtrl.postalCodeDestination.hasError('required') ? 'Campo requerido' : formCtrl.postalCodeDestination.touched && formCtrl.postalCodeDestination.hasError('pattern') ? 'Debe ser numérico y tener 5 caracteres.' : '' "
+                        [fieldInput] = "formCtrl.postalCodeDestination"
+                        [errorRequired]="formCtrl.postalCodeDestination.touched && formCtrl.postalCodeDestination.hasError('required') ? 'Campo requerido' : formCtrl.postalCodeDestination.touched && formCtrl.postalCodeDestination.hasError('pattern') ? 'Debe ser numérico y tener 5 caracteres.' : '' "
                     ></app-form-error-message>
                 </div>
                 <div class="DestinationAddress-field mt-3" *ngIf="isChecked">
@@ -186,7 +184,7 @@
                     ></app-icon-form-correct>
                     <app-form-error-message
                         idField="arrivalDestination"
-                        [nameForm]="destinationAddressForm"
+                        [fieldInput] = "formCtrl.arrivalDestination"
                     ></app-form-error-message>
                 </div>
             </form>

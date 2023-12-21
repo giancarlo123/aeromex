@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { Passenger, Reservation } from '@app/models';
 import { GlobalsService } from '@app/services/globals.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
+import FormsValidation from '@app/utils/validations/forms.validation';
 
 @Component({
   selector: 'app-destination-address',
@@ -32,7 +33,7 @@ export class DestinationAddressComponent implements OnInit {
 
     this.destinationAddressForm = this.formBuilder.group({
       destinationCheck: [false],
-      addressDestination: ['', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],
+      addressDestination: ['', [Validators.required, FormsValidation.addressMatch('paxForms.destinationAddress.addressDestination')]],
       cityDestination: ['', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],
       stateDestination: ['', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],
       postalCodeDestination: ['', [Validators.required, Validators.pattern('^[0-9]{5}$')]],

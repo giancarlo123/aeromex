@@ -5,6 +5,7 @@ import { SelectModalData } from '@app/interfaces';
 import { LocalDataService } from '@app/services/local-data.service';
 import { MessagesService } from '@app/services/messages.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
+import FormsValidation from '@app/utils/validations/forms.validation';
 
 @Component({
   selector: 'app-visa',
@@ -27,7 +28,7 @@ export class VisaComponent implements OnInit {
 
   ngOnInit(): void {
     this.visaForm = this._formBuilder.group({
-      broadcastDateDay: ['', [Validators.required, Validators.email]],
+      broadcastDateDay: ['', [Validators.required, FormsValidation.dayMatch]],
       broadcastDateM: ['', [Validators.required, Validators.email]],
       broadcastDateY: ['', [Validators.required, Validators.email]],
       expirationDateDd: ['', [Validators.required, Validators.email]],
