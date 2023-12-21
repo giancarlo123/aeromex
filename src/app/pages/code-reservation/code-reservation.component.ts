@@ -18,6 +18,7 @@ import { CodesError, TypesErrors } from '@app/enums/errors.enum';
 import { TranslateService } from '@ngx-translate/core';
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
+import {AdminService} from "@services/admin.service";
 
 @Component({
   standalone: true,
@@ -50,6 +51,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
     private formBuilder: FormBuilder,
     private keyboardServ: AmKeyboardService,
     private traslateService: TranslateService,
+    private admin: AdminService
   ) { }
 
   ngOnInit(): void {

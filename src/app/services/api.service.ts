@@ -3,11 +3,8 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '@env/environment';
 import {
-  AdminDataInt,
-  AdminResponseInt,
   AncillariesInt, BoardingPassInt,
   ExtrasBagsAncillarieInt,
-  KioskProfileInt,
   PNRLookupInt
 } from '@interfaces/';
 import { map } from 'rxjs/operators';
@@ -29,8 +26,7 @@ import { CartMapper } from '@app/mappers/cart.mapper';
 })
 export class ApiService {
   url = `${environment.urlApi}`;
-  mapperAdmin = new AdminMapper();
-  kioskProfile: KioskProfileInt;
+
   constructor(
     private http: HttpClient,
     private _globalService: GlobalsService
@@ -78,63 +74,7 @@ export class ApiService {
     );
   }
 
-  getKioskProfile(kioskId: string = 'ATOMEXK01'): Observable<AdminModel> {
-    const timeOfRequest = new Date().getTime().toString();
-    const p = {
-      timeOfRequest,
-      pos: 'kiosk',
-      store: 'MX',
-      overrideTsa: 'true',
-      overrideDocv: 'false',
-      kioskId,
-      uiVersion: '4.5.19-109',
-      location: 'MEX',
-      currency: 'MXN',
-      paymentEnabled: 'true',
-      premiereUpgrade: 'false',
-      volunteerOffer: 'false',
-      id: kioskId,
-    };
 
-    const params = new HttpParams({ fromObject: p });
-
-    return this.http
-      .get<AdminResponseInt>(`${this.url}/kiosk-profile`, { params })
-      .pipe(
-        map((res: AdminResponseInt) => this.mapperAdmin.mapDTOModel(res)),
-        map((data: AdminDataInt) => {
-          const admin = new AdminModel();
-          admin.maletas25KG = data.maletas25KG;
-          admin.location = data[Admin.LOCATION];
-          admin.store = admin[Admin.STORE];
-          admin.country = admin[Admin.COUNTRY];
-          admin.currency = admin[Admin.CURRENCY];
-          admin.currencyCode = admin[Admin.CURRENCYCODE];
-          admin.defaultLanguage = admin[Admin.DEFAULT_LANGUAGE];
-          admin.HomeMessage_en = admin[Admin.HOMEMESSAGE_EN];
-          admin.HomeMessage_es = admin[Admin.HOMEMESSAGE_ES];
-          //
-          admin.amPlusSell = this.mapperAdmin.determinateValue(admin[Admin.AM_PLUS_UPSELL]);
-          admin.bagTag = admin[Admin.BAGTAG]
-          admin.tsa = this.mapperAdmin.determinateValue(data[Admin.TSA]);
-          admin.DOCV = this.mapperAdmin.determinateValue(data[Admin.DOCV]);
-          admin.payment = this.mapperAdmin.determinateValue(data[Admin.PAYMENT]);
-          admin.paymentAndWheihtTest = this.mapperAdmin.determinateValue(data[Admin.PAYMENT_AND_WHEIHT_TEST]);
-          admin.scale = this.mapperAdmin.determinateValue(data[Admin.SCALE]);
-          admin.showUSPerson = this.mapperAdmin.determinateValue(data[Admin.SHOW_USPERSON]);
-          admin.noPassportScanner = this.mapperAdmin.determinateValue(data[Admin.NO_PASSPORT_SCANNER]);
-          admin.showOverbookingVolunteerOffer = this.mapperAdmin.determinateValue(data[Admin.SHOW_OVER_BOOKING_VOLUNTEER_OFFER]);
-          admin.showIrops = this.mapperAdmin.determinateValue(data[Admin.SHOW_IROPS]);
-          admin.waitForAgent = this.mapperAdmin.determinateValue(data[Admin.WAIT_FOR_AGENT]);
-          admin.disableSeatMap =this.mapperAdmin.determinateValue(data[Admin.DISABLE_SEAT_MAP]);
-          admin.handleOverweightBag = this.mapperAdmin.determinateValue(data[Admin.HANDLE_OVER_WEIGHT_BAG]);
-          admin.internationalRoutes = this.mapperAdmin.determinateValue(data[Admin.INTERNATIONAL_ROUTES]);
-          admin.outOfService = this.mapperAdmin.determinateValue(data[Admin.OUT_OF_SERVICE]);
-          admin.showPremiereOffer = this.mapperAdmin.determinateValue(data[Admin.SHOW_PREMIERE_OFFER]);
-          return admin;
-        }),
-      );
-  }
 
   reprintBoardingPasses(parameters: {
     pnrCode: string;

@@ -6,15 +6,16 @@ export const environment = {
   production: false,
   cmsUrl: 'https://live-content-stage.pantheonsite.io',
   urlApi: 'https://cert-am-kiosk.amlab7.com/checkIn',
-  languages: [
-    'es-MX',
-    'en-US',
-    'fr-FR',
-    'pt-BR',
-    'ja-JP',
-    'ko-KR',
-    'zh-CN'
-  ],
+  languages: {
+    'es_MX': 'Español',
+    'en_US': 'English',
+    'fr_FR': 'Français',
+    'du_NL': 'Nederlands',
+    'pt_PT': 'Português',
+    'ja_JP': '日本語',
+    'zh_CN': '中文',
+    'kr_KR': '한국어'
+  },
   isAM: true,
 };
 /*

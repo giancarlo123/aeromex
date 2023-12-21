@@ -7,6 +7,7 @@ import { SeatsService } from '@app/services/seats.service';
 import { FLOW_FOOTER, StatusBag } from '@enums/index';
 import { TranslateService } from '@ngx-translate/core';
 import {PaymentDeviceService} from "@services/devices";
+import {PaymentService} from "@services/payment.service";
 
 @Component({
   selector: 'app-payment',
@@ -29,7 +30,8 @@ export class PaymentComponent implements OnInit {
     private _globalService: GlobalsService,
     private _traslateService: TranslateService,
     private _seatService: SeatsService,
-    private paymentDevice: PaymentDeviceService
+    private paymentDevice: PaymentDeviceService,
+    private _paymnetServ: PaymentService
   ) {}
 
   ngOnInit(): void {
@@ -43,6 +45,7 @@ export class PaymentComponent implements OnInit {
             break;
           case 'approved':
             console.log("[DATA]", value.data);
+            this._paymnetServ.setPaymentInfo(value.data)
             this._router.navigate(['/payment/payment-success'])
             break;
         }

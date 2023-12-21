@@ -6,6 +6,8 @@ import { GlobalsService } from '@app/services/globals.service';
 import { SeatsService } from '@app/services/seats.service';
 import { FLOW_FOOTER, StatusBag } from '@enums/index';
 import { TranslateService } from '@ngx-translate/core';
+import {PaymentDeviceService} from "@services/devices";
+import {PaymentService} from "@services/payment.service";
 
 @Component({
   selector: 'app-payment-success',
@@ -25,6 +27,8 @@ export class PaymentSuccessComponent implements OnInit {
     private _globalService: GlobalsService,
     private _traslateService: TranslateService,
     private _seatService: SeatsService,
+    private _paymentServ: PaymentService,
+    private PaymentDevice: PaymentDeviceService
   ) {}
 
   ngOnInit(): void {
@@ -38,18 +42,41 @@ export class PaymentSuccessComponent implements OnInit {
     this.passengerSelected = this._globalService.getPassengers();
     this.language = this._traslateService.currentLang;
     this.cart = this._globalService.getCart();
+    this.PaymentDevice.clearTransactionData();
+    setTimeout(() => {
+        this.pay();
+      },
+      5000)
   }
 
   //#endregion Functions internals
 
   //#region Apis
-  /*cartPnrUpdate(postData: CartRequestPNRInt) {
+  cartPnrUpdate(postData: CartRequestPNRInt) {
     this._seatService.cartPnrUpdate(this.reservation.flightSummary.cartId, postData).subscribe({
       next: (response) => {},
       error(error: any) {},
       complete: () => { },
     })
-  }*/
+  }
+
+  pay() {
+    this._paymentServ.pay(
+      this.reservation.flightSummary.cartId,
+      this._paymentServ.getPaymentInfo(),
+      'MXN'
+    ).subscribe({
+      next: value => {
+
+      },
+      error: err => {
+
+      },
+      complete: () => {
+
+      }
+    });
+  }
   //#endregion Apis
 
   //#region Events
