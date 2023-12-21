@@ -19,6 +19,7 @@ export class LookUpPnrService {
     private _router: Router,
   ) { }
 
+
   successLookUpPnr(lookUp: any) {
     this._globalService.setPNRLookUp(lookUp);
     this.reservation = lookUp[0];

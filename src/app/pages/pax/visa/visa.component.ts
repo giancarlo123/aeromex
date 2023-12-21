@@ -1,6 +1,9 @@
 import { Component, ElementRef, OnChanges, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
+import { SelectModalData } from '@app/interfaces';
+import { LocalDataService } from '@app/services/local-data.service';
+import { MessagesService } from '@app/services/messages.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
 
 @Component({
@@ -16,11 +19,14 @@ export class VisaComponent implements OnInit {
   visaForm: FormGroup;
 
   constructor(private router: Router,
-    private formBuilder: FormBuilder,
-    public keyboardService: AmKeyboardService) { }
+    private _formBuilder: FormBuilder,
+    private _messageServ: MessagesService,
+    private _localServ: LocalDataService,
+    public keyboardService: AmKeyboardService,
+    ) { }
 
   ngOnInit(): void {
-    this.visaForm = this.formBuilder.group({
+    this.visaForm = this._formBuilder.group({
       broadcastDateDay: ['', [Validators.required, Validators.email]],
       broadcastDateM: ['', [Validators.required, Validators.email]],
       broadcastDateY: ['', [Validators.required, Validators.email]],
@@ -100,6 +106,24 @@ export class VisaComponent implements OnInit {
       destinationCheck.clearValidators();
     }
 
+  }
+
+
+  openCountries(){
+    const options: SelectModalData = {
+      title: 'modalSelect.residence.title',
+      subtitle: 'modalSelect.residence.subtitle',
+      notice: 'modalSelect.residence.notice',
+      list: this._localServ.countries
+    };
+
+    this._messageServ.showListSelect(options)
+      .then(res => {
+        console.log('[Response-modal-countries]',res)
+      })
+      .catch(() => {
+      })
+      .finally()
   }
 
 }
