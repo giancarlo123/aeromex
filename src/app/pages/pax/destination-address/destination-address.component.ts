@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Passenger, Reservation } from '@app/models';
+import { GlobalsService } from '@app/services/globals.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
 
 @Component({
@@ -10,27 +12,31 @@ import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboar
 })
 export class DestinationAddressComponent implements OnInit {
   destinationAddressForm: FormGroup;
-  scanPassport = true;
-  genders = ['Hombre', 'Mujer'];
+  reservation: Reservation;
+  passengers: Passenger[] = [];
 
   public isShowKeyboard: boolean = false;
 
   isChecked: boolean = false;
 
   constructor(
+    private _globalService: GlobalsService,
     private router: Router,
     private formBuilder: FormBuilder,
     public keyboardService: AmKeyboardService
   ) { }
 
   ngOnInit() {
+    this.reservation = this._globalService.getReservation();
+    this.passengers = this._globalService.getPassengers();
+
     this.destinationAddressForm = this.formBuilder.group({
       destinationCheck: [false],
-      addressDestination: ['', Validators.required],
-      cityDestination: ['', Validators.required],
-      stateDestination: ['', Validators.required],
-      postalCodeDestination: ['', Validators.required],
-      arrivalDestination: ['', this.isChecked ? Validators.required : null],
+      addressDestination: ['', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],
+      cityDestination: ['', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],
+      stateDestination: ['', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],
+      postalCodeDestination: ['', [Validators.required, Validators.pattern('^[0-9]{5}$')]],
+      arrivalDestination: ['', this.isChecked ? [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')] : null],
     });
 
     this.keyboardService.getStatusKeyboard().subscribe({
@@ -40,7 +46,7 @@ export class DestinationAddressComponent implements OnInit {
     });
   }
 
-  get formControls() {
+  get formCtrl() {
     return this.destinationAddressForm.controls;
   }
 
@@ -51,6 +57,7 @@ export class DestinationAddressComponent implements OnInit {
   onSubmit() {
     if (this.destinationAddressForm.valid) {
       console.log('valores Form ', this.destinationAddressForm.value);
+      console.log('reservation ', this.reservation, 'passengers ', this.passengers);
     }
   }
 
@@ -63,13 +70,13 @@ export class DestinationAddressComponent implements OnInit {
 
     if (this.isChecked) {
       arrivalDestination.setValidators([Validators.required]);
-      
+
       addressDestination.clearValidators();
       postalCodeDestination.clearValidators();
     } else {
       addressDestination.setValidators([Validators.required]);
       postalCodeDestination.setValidators([Validators.required]);
-      
+
       arrivalDestination.clearValidators();
     }
 
