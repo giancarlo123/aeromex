@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {DeviceInt} from "@interfaces/*";
+import {DeviceInt, SaleInt} from "@interfaces/*";
 import {Observable, BehaviorSubject} from "rxjs";
 import {CussService} from "@services/cuss.service";
 import { Device, deviceIds, TraceLevels } from 'src/embross-device-manager'
@@ -98,7 +98,7 @@ export class PaymentDeviceService implements DeviceInt{
           approved: null,
           message: null
         };
-        const { SALE } = getDataOperation(xmlResponse);
+        const { SALE } = getDataOperation(xmlResponse) as SaleInt;
         console.log("[SALE]", SALE);
 
         const xmlNode = new DOMParser().parseFromString(xmlResponse, 'text/xml');

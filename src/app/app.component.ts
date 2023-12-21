@@ -8,6 +8,7 @@ import { Airports, LoyaltyPrograms } from '@models/index';
 import { AirportsService } from '@services/airports.service';
 import { ApiService } from '@services/api.service';
 import { CussService } from '@services/cuss.service';
+import {AdminService} from "@services/admin.service";
 
 @Component({
   selector: 'app-root',
@@ -25,11 +26,11 @@ export class AppComponent implements OnInit, OnDestroy {
       private localServ: LocalDataService,
       private airportServ: AirportsService,
       private apiServ: ApiService,
+      private adminServ: AdminService
   ) {
     const idByURL = this.getKioskIDByURL();
     if(idByURL) {
-      this.getKioskProfile(idByURL)
-      this.isReady = true;
+      this.getKioskProfile(idByURL);
     }
     else {
       this.findKioksID()
@@ -125,9 +126,10 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   getKioskProfile(KioskID: string) {
-    this.apiServ.getKioskProfile(KioskID).subscribe({
+    this.adminServ.getKioskProfile(KioskID).subscribe({
       next: (res) => {
-
+        this.adminServ.admin = res;
+        this.isReady = true;
       },
       error: err => {
         console.error(err) },

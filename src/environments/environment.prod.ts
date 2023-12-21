@@ -10,5 +10,6 @@ export const environment = {
     'ja-JP',
     'ko-KR',
     'zh-CN'
-  ]
+  ],
+  isAM: true,
 };

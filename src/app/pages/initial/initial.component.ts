@@ -41,7 +41,7 @@ export class InitialComponent implements OnInit, OnDestroy {
   title = '';
   subtitle = '';
   subtitle2 = '';
-  languages: Array<string> = environment.languages;
+  languages: Record<string,string> = environment.languages;
   interval: any;
   cmsSuscribe: Subscription;
   subs: Subscription[] = [];
