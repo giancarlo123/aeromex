@@ -50,7 +50,8 @@
     align-items: center;
     display: flex;
     position: relative;
-    width: 640px;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .DestinationAddress-label {
@@ -59,7 +60,7 @@
 
 .DestinationAddress-input {
     width: 384px;
-    
+
     input {
         height: 50px;
         width: 100%;

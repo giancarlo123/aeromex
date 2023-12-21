@@ -41,7 +41,8 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     private _messages: MessagesService,
     private _globalService: GlobalsService,
     private _traslateService: TranslateService,
-    private _apiService: ApiService
+    private _apiService: ApiService,
+
   ) {
     this.typeDocument = activeRoute.snapshot.params.type;
   }

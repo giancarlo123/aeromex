@@ -9,23 +9,15 @@ import { FormGroup } from '@angular/forms';
 export class FormErrorMessageComponent implements OnInit {
 
   @Input() className = ''
-  @Input() idField = ''
-  @Input() idD = ''
-  @Input() idM = ''
-  @Input() idY = ''
-  @Input() nameForm: FormGroup;
-  @Input() textError = '';
+  @Input() fieldInput;
+  @Input() errorRequired = '';
+  @Input() errorPattern = '';
   @Input() typeDate = false;
 
   constructor() { }
 
   ngOnInit() {
     console.log('Input -------- ', this.fieldInput);
-    
-  }
-
-  get fieldInput() {
-    return this.nameForm.get(this.idField);
   }
 
 }
