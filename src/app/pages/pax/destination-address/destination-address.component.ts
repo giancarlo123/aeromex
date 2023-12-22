@@ -33,7 +33,6 @@ export class DestinationAddressComponent implements OnInit {
 
     this.destinationAddressForm = this.formBuilder.group({ //es importante el orden en que se declara aqui
       destinationCheck: [false],
-      testing: ['',Validators.required],
       addressDestination: ['', [Validators.required, FormsValidation.addressMatch('paxForms.destinationAddress.addressDestination')]],
       cityDestination: ['', [Validators.required, FormsValidation.cityMatch()]],
       stateDestination: ['', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],

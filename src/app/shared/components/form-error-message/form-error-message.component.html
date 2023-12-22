@@ -1,13 +1,9 @@
-<div *ngIf="!typeDate">
-  <div class="FormErrorMessage {{className}}" *ngIf="fieldInput?.touched && fieldInput?.hasError('required')">
-    {{ errorRequired | translate}}
-  </div>
-  <div class="FormErrorMessage {{className}}" *ngIf="fieldInput?.touched && fieldInput?.hasError('pattern')">
-    {{ errorPattern | translate}}
-  </div>
-  <div class="FormErrorMessage {{className}}" *ngIf="fieldInput?.touched && fieldInput?.hasError('nameForm')">
-    {{fieldInput?.getError('nameForm') | translate}}
-  </div>
+<div class="FormErrorMessage {{className}}" *ngIf="fieldInput?.touched && fieldInput?.hasError('required')">
+  {{ errorRequired | translate }}
 </div>
-<!-- <div *ngIf="typeDate">
-</div> -->
+<div class="FormErrorMessage {{className}}" *ngIf="fieldInput?.touched && fieldInput?.hasError('pattern')">
+  {{ errorPattern | translate }}
+</div>
+<div class="FormErrorMessage {{className}}" *ngIf="fieldInput?.touched && fieldInput?.hasError('nameForm')">
+  {{ fieldInput?.getError('nameForm') | translate }}
+</div>
