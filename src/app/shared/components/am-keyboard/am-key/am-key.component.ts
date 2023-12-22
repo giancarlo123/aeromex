@@ -111,7 +111,7 @@ export class AmKeyComponent implements OnInit/* , OnChanges */ {
     }
 
     if(k && (k !== '\tr' && k !== "BACKSPACE")) {
-      const value = inputValue.value + key
+      const value = inputValue.value.toString() + key.toString()
       this.currentCtrl.setValue(value);
     }
   }

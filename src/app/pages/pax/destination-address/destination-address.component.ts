@@ -31,8 +31,9 @@ export class DestinationAddressComponent implements OnInit {
     this.reservation = this._globalService.getReservation();
     this.passengers = this._globalService.getPassengers();
 
-    this.destinationAddressForm = this.formBuilder.group({
+    this.destinationAddressForm = this.formBuilder.group({ //es importante el orden en que se declara aqui
       destinationCheck: [false],
+      testing: ['',Validators.required],
       addressDestination: ['', [Validators.required, FormsValidation.addressMatch('paxForms.destinationAddress.addressDestination')]],
       cityDestination: ['', [Validators.required, FormsValidation.cityMatch()]],
       stateDestination: ['', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],

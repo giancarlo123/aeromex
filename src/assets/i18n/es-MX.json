@@ -457,7 +457,7 @@
 
   "paxForms":{
     "destinationAddress":{
-      "addressDestination":"Ingrese 2",
+      "addressDestination":"Esta información es requerida,  favor de ingresarla.",
       "cityDestination": "Ingrese una ciudad de méxico"
     },
     "contactInformation":{},
