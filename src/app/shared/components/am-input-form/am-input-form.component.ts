@@ -1,0 +1,58 @@
+import { Component, Input, OnInit } from '@angular/core';
+import {
+  ControlValueAccessor,
+  FormGroup,
+  NG_VALIDATORS,
+  NG_VALUE_ACCESSOR,
+} from '@angular/forms';
+
+@Component({
+  selector: 'am-input-form',
+  templateUrl: './am-input-form.component.html',
+  styleUrls: ['./am-input-form.component.scss'],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: AmInputFormComponent,
+      multi: true,
+    },
+  ],
+})
+
+export class AmInputFormComponent implements ControlValueAccessor {
+
+  @Input() errorPattern = '';
+  @Input() errorRequired = '';
+  @Input() formGroup: FormGroup;
+  @Input() iconDelete = true;
+  @Input() label = '';
+  @Input() nameInput = '';
+  @Input() placeholder = '';
+  @Input() textControl;
+  @Input() maxlength = 99999;
+
+
+  constructor() {}
+
+  //#region ControlValueAccessor
+  writeValue(value: any): void {
+    //this.value = value;
+  }
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+  setDisabledState?(isDisabled: boolean): void {
+    if (isDisabled) {
+      this.textControl.disable();
+    } else {
+      this.textControl.enable();
+    }
+  }
+  //#endregion ControlValueAccessor
+
+  onChange: any = () => {};
+  onTouched: any = () => {};
+}

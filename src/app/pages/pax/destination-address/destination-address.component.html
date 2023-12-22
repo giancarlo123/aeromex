@@ -32,6 +32,16 @@
                     </label>
                     {{ 'Viajo a Estados Unidos únicamente por tránsito.' }}
                 </div>
+                <am-input-form
+                  [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+                  [formControlName]= "'testing'"
+                  [formGroup]="destinationAddressForm"
+                  [label] = "'Testing'"
+                  [nameInput] = "'testing'"
+                  [placeholder]="'Testing'"
+                  [textControl]="formCtrl.testing"
+                >
+              </am-input-form>
                 <div class="DestinationAddress-field" *ngIf="!isChecked">
                     <div class="DestinationAddress-label fs-22px">
                         {{ 'Dirección' }}

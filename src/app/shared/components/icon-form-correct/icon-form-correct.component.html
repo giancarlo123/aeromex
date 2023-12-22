@@ -1,7 +1,6 @@
 <div *ngIf="!typeDate">
     <div [class]="className" *ngIf="fieldInput?.valid && fieldInput?.touched">
         <img alt="" [src]="image">
-        <span>{{fieldInput | json}}</span>
     </div>
 </div>
 <div *ngIf="typeDate">
