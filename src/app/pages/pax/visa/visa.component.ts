@@ -6,6 +6,7 @@ import { LocalDataService } from '@app/services/local-data.service';
 import { MessagesService } from '@app/services/messages.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
 import FormsValidation from '@app/utils/validations/forms.validation';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-visa',
@@ -22,26 +23,27 @@ export class VisaComponent implements OnInit {
   constructor(private router: Router,
     private _formBuilder: FormBuilder,
     private _messageServ: MessagesService,
-    private _localServ: LocalDataService,
+    private _localDataServ: LocalDataService,
+    private _localeServ: TranslateService,
     public keyboardService: AmKeyboardService,
     ) { }
 
   ngOnInit(): void {
     this.visaForm = this._formBuilder.group({
+      type: ['', [Validators.required, Validators.email]],
+      numberVisa: ['', [Validators.required, Validators.email]],
       broadcastDateDay: ['', [Validators.required, FormsValidation.dayMatch]],
       broadcastDateM: ['', [Validators.required, Validators.email]],
       broadcastDateY: ['', [Validators.required, Validators.email]],
       expirationDateDd: ['', [Validators.required, Validators.email]],
       expirationDateMo: ['', [Validators.required, Validators.email]],
       expirationDateYe: ['', [Validators.required, Validators.email]],
-      type: ['', [Validators.required, Validators.email]],
-      numberVisa: ['', [Validators.required, Validators.email]],
-      broadcastDate: ['', [Validators.required, Validators.email]],
       expirationDate: ['', [Validators.required, Validators.email]],
       issuingCity: ['', [Validators.required, Validators.email]],
       destinationCountry: ['', [Validators.required, Validators.email]],
       destinationCheck: [false, Validators.required],
       visaCheck: [false, Validators.required],
+      broadcastDate: ['', [Validators.required, Validators.email]],
     });
 
     this.keyboardService.getStatusKeyboard().subscribe({
@@ -119,12 +121,14 @@ export class VisaComponent implements OnInit {
       title: 'modalSelect.residence.title',
       subtitle: 'modalSelect.residence.subtitle',
       notice: 'modalSelect.residence.notice',
-      list: this._localServ.countries
+      list: this._localDataServ.countries
     };
 
     this._messageServ.showListSelect(options)
       .then(res => {
-        console.log('[Response-modal-countries]',res)
+        const currentLang = this._localeServ.currentLang.replace("-", "_");
+        const destinationCountry = res[currentLang];
+        this.visaForm.patchValue({destinationCountry});
       })
       .catch(() => {
       })
