@@ -18,15 +18,15 @@
           [ngClass]="{
               'input--error': (textControl.touched && textControl.invalid)
           }"
-          type="text"
+          [type]="typeInput"
       >
   </div>
   <app-icon-form-correct
       className="AmInputForm-formCorrect"
-      [fieldInput]= "textControl"
+      [fieldInput]="textControl"
   ></app-icon-form-correct>
   <app-form-error-message
-      [fieldInput] = "textControl"
+      [fieldInput]="textControl"
       [errorRequired]="errorRequired"
       [errorPattern]="errorPattern"
   ></app-form-error-message>
