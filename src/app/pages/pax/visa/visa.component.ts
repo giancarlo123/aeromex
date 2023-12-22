@@ -51,6 +51,10 @@ export class VisaComponent implements OnInit {
     });
   }
 
+  get formCtrl(){
+    return this.visaForm.controls;
+  }
+
   onBack() {
     this.router.navigate(['/pax/emergency-contact'])
   }
