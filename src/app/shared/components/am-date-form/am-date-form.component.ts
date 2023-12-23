@@ -1,0 +1,66 @@
+import { Component, Input, OnInit } from '@angular/core';
+import {
+  ControlValueAccessor,
+  FormControl,
+  FormGroup,
+  NG_VALIDATORS,
+  NG_VALUE_ACCESSOR,
+} from '@angular/forms';
+
+@Component({
+  selector: 'am-date-form',
+  templateUrl: './am-date-form.component.html',
+  styleUrls: ['./am-date-form.component.scss'],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: AmDateFormComponent,
+      multi: true,
+    },
+  ],
+})
+
+export class AmDateFormComponent implements ControlValueAccessor {
+
+  @Input() errorPattern = '';
+  @Input() errorRequired = '';
+  @Input() formGroup: FormGroup;
+  @Input() iconDelete = true;
+  @Input() label = '';
+  @Input() nameInputDay = '';
+  @Input() placeholderDay = '';
+  @Input() textControlDay;
+  @Input() nameInputMonth = '';
+  @Input() placeholderMonth = '';
+  @Input() textControlMonth;
+  @Input() nameInputYear = '';
+  @Input() placeholderYear = '';
+  @Input() textControlYear;
+  @Input() value;
+
+
+  constructor() {}
+
+  //#region ControlValueAccessor
+  writeValue(value: any): void {
+    this.value = value;
+  }
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+  setDisabledState?(isDisabled: boolean): void {
+    if (isDisabled) {
+      this.textControlDay.disable();
+    } else {
+      this.textControlDay.enable();
+    }
+  }
+  //#endregion ControlValueAccessor
+
+  onChange: any = () => {};
+  onTouched: any = () => {};
+
+}

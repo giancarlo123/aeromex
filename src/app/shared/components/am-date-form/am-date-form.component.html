@@ -1,0 +1,29 @@
+<div class="AmInputForm" [formGroup]="formGroup">
+  <div class="AmInputForm-label fs-22px">
+      {{ label | translate }}
+  </div>
+  <div class="AmInputForm-input" >
+      <input
+          [formControl]="textControlDay"
+          [placeholder]="placeholderDay | translate"
+          [formControlName]="nameInputDay"
+          [id]="nameInputDay"
+          autocomplete="off"
+          class="form-control"
+          readonly
+          [ngClass]="{
+              'input--error': (textControlDay.touched && textControlDay.invalid)
+          }"
+          type="text"
+      >
+  </div>
+  <app-icon-form-correct
+      className="AmInputForm-formCorrect"
+      [fieldInput]="textControlDay"
+  ></app-icon-form-correct>
+  <app-form-error-message
+      [fieldInput]="textControlDay"
+      [errorRequired]="errorRequired"
+      [errorPattern]="errorPattern"
+  ></app-form-error-message>
+</div>

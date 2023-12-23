@@ -199,10 +199,9 @@
             [nameInput] = "'issuingCity'"
             [placeholder]="'visaInfo.issuingCity'"
             [textControl]="formCtrl.issuingCity"
-            (click)="openCountries()"
           ></am-input-form>
 
-          <am-input-form *ngIf="!isChecked"
+          <!--<am-input-form *ngIf="!isChecked"
             [errorRequired]="'paxForms.destinationAddress.addressDestination'"
             [formControlName]= "'destinationCountry'"
             [formGroup]="visaForm"
@@ -211,7 +210,15 @@
             [placeholder]="'visaInfo.destinationCountry'"
             [textControl]="formCtrl.destinationCountry"
             (click)="openCountries()"
-          ></am-input-form>
+          ></am-input-form>-->
+          <am-select-form *ngIf="!isChecked"
+            [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+            [formControlName]= "'destinationCountry'"
+            [label] = "'visaInfo.destinationCountry'"
+            [placeholder]="'visaInfo.destinationCountry'"
+            [textControl]="formCtrl.destinationCountry"
+            [list]="localDataServ.countries"
+          ></am-select-form>
         </form>
       </div>
     </div>

@@ -23,7 +23,7 @@ export class VisaComponent implements OnInit {
   constructor(private router: Router,
     private _formBuilder: FormBuilder,
     private _messageServ: MessagesService,
-    private _localDataServ: LocalDataService,
+    public localDataServ: LocalDataService,
     private _localeServ: TranslateService,
     public keyboardService: AmKeyboardService,
     ) { }
@@ -121,7 +121,7 @@ export class VisaComponent implements OnInit {
       title: 'modalSelect.residence.title',
       subtitle: 'modalSelect.residence.subtitle',
       notice: 'modalSelect.residence.notice',
-      list: this._localDataServ.countries
+      list: this.localDataServ.countries
     };
 
     this._messageServ.showListSelect(options)
