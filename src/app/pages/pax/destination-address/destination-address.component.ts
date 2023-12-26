@@ -65,6 +65,8 @@ export class DestinationAddressComponent implements OnInit {
 
       this.currentPax.paxInfo.destinationAddress = this.destinationAddressForm.value;
 
+      console.log(this.currentPax);
+
       this._globalService.setPaxInfo(this.currentPax);
     }
   }
