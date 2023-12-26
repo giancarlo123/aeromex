@@ -33,14 +33,15 @@ export class DestinationAddressComponent implements OnInit {
     this.passengers = this._globalService.getPassengers();
 
     this.currentPax = this.passengers[0];
+    const destinationAddress = this.currentPax?.paxInfo?.destinationAddress || null;
 
     this.destinationAddressForm = this.formBuilder.group({ //es importante el orden en que se declara aqui
-      destinationCheck: [false],
-      addressDestination: ['', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],
-      cityDestination: ['', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],
-      stateDestination: ['', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],
-      postalCodeDestination: ['', [Validators.required, Validators.pattern('^[0-9]{5}$')]],
-      arrivalDestination: ['', this.isChecked ? [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')] : null],
+      destinationCheck: [destinationAddress ? destinationAddress.destinationCheck : false],
+      addressDestination: [destinationAddress ? destinationAddress.addressDestination : '', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],
+      cityDestination: [destinationAddress ? destinationAddress.cityDestination : '', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],
+      stateDestination: [destinationAddress ? destinationAddress.stateDestination : '', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],
+      postalCodeDestination: [destinationAddress ? destinationAddress.postalCodeDestination : '', [Validators.required, Validators.pattern('^[0-9]{5}$')]],
+      arrivalDestination: [destinationAddress ? destinationAddress.arrivalDestination : '', this.isChecked ? [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')] : null],
     });
 
     this.keyboardService.getStatusKeyboard().subscribe({
@@ -61,7 +62,7 @@ export class DestinationAddressComponent implements OnInit {
   onSubmit() {
     if (this.destinationAddressForm.valid) {
       console.log('valores Form ', this.destinationAddressForm.value);
-      console.log('reservation ', this.reservation, 'passengers ', this.passengers);
+      console.log('passengers ', this.passengers);
 
       this.currentPax.paxInfo.destinationAddress = this.destinationAddressForm.value;
 
