@@ -15,6 +15,7 @@ export class DestinationAddressComponent implements OnInit {
   destinationAddressForm: FormGroup;
   reservation: Reservation;
   passengers: Passenger[] = [];
+  currentPax: Passenger;
 
   public isShowKeyboard: boolean = false;
 
@@ -31,10 +32,12 @@ export class DestinationAddressComponent implements OnInit {
     this.reservation = this._globalService.getReservation();
     this.passengers = this._globalService.getPassengers();
 
+    this.currentPax = this.passengers[0];
+
     this.destinationAddressForm = this.formBuilder.group({ //es importante el orden en que se declara aqui
       destinationCheck: [false],
-      addressDestination: ['', [Validators.required, FormsValidation.addressMatch('paxForms.destinationAddress.addressDestination')]],
-      cityDestination: ['', [Validators.required, FormsValidation.cityMatch()]],
+      addressDestination: ['', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],
+      cityDestination: ['', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],
       stateDestination: ['', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],
       postalCodeDestination: ['', [Validators.required, Validators.pattern('^[0-9]{5}$')]],
       arrivalDestination: ['', this.isChecked ? [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')] : null],
@@ -59,6 +62,10 @@ export class DestinationAddressComponent implements OnInit {
     if (this.destinationAddressForm.valid) {
       console.log('valores Form ', this.destinationAddressForm.value);
       console.log('reservation ', this.reservation, 'passengers ', this.passengers);
+
+      this.currentPax.paxInfo.destinationAddress = this.destinationAddressForm.value;
+
+      this._globalService.setPaxInfo(this.currentPax);
     }
   }
 

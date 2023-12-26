@@ -5,7 +5,7 @@
 <div class="DestinationAddress text-am-white">
   <div class="DestinationAddress-container" [ngClass]="{ 'DestinationAddress-container--keyboard-active': isShowKeyboard }">
     <div class="DestinationAddress-title fs-64px">
-        {{ 'Información de John' }}
+        {{ 'Información de ' + currentPax.firstName }}
     </div>
     <div class="DestinationAddress-description fs-28px fw-light-x lh-38px">
         {{ 'Por favor, facilite su información de contacto.' }}
@@ -34,6 +34,7 @@
                 </div>
                 <am-input-form
                   [errorRequired]="'Requerido'"
+                  [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
                   [formControlName]="'addressDestination'"
                   [formGroup]="destinationAddressForm"
                   [label]="'Dirección'"
@@ -45,6 +46,7 @@
                 </am-input-form>
                 <am-input-form
                   [errorRequired]="'Requerido'"
+                  [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
                   [formControlName]= "'cityDestination'"
                   [formGroup]="destinationAddressForm"
                   [label]="'Ciudad'"
@@ -55,6 +57,7 @@
                 </am-input-form>
                 <am-input-form
                   [errorRequired]="'Requerido'"
+                  [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
                   [formControlName]="'stateDestination'"
                   [formGroup]="destinationAddressForm"
                   [label]="'Estado/Provincia'"
@@ -65,6 +68,7 @@
                 </am-input-form>
                 <am-input-form
                   [errorRequired]="'Requerido'"
+                  [errorPattern]="'Campo anumero de 5 caracteres'"
                   [formControlName]="'postalCodeDestination'"
                   [formGroup]="destinationAddressForm"
                   [label]="'Código postal'"
@@ -77,6 +81,7 @@
                 </am-input-form>
                 <am-input-form
                   [errorRequired]="'Requerido'"
+                  [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
                   [formControlName]="'arrivalDestination'"
                   [formGroup]="destinationAddressForm"
                   [label]="'Destino'"

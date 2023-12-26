@@ -170,6 +170,16 @@ export class GlobalsService {
     return this.passengersTrip;
   }
 
+  setPaxInfo(passenger: Passenger): void {
+    const idPax = passenger.id;
+    let passengers = this.getPassengers();
+
+    passengers = passengers.filter((pax) => pax.id != idPax);
+    passengers.push(passenger);
+
+    this.setPassengers(passengers);
+  }
+
   //set boardingPass
   setBoardingPassPrinter(boardingPassPrinter) { //agregar el tipo de interfaz
     sessionStorage.setItem('boardingPassPrinter', JSON.stringify(boardingPassPrinter));
