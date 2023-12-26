@@ -2,9 +2,11 @@ import { Injectable } from '@angular/core';
 import { Segment } from '@app/models/cart/segment.model';
 import { Reservation } from '@app/models/reservation.model';
 import { GlobalsService } from './globals.service';
-import { PNRCollectionInt } from '@app/interfaces';
+import { ErrorInt, PNRCollectionInt } from '@app/interfaces';
 import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE } from '@app/enums';
 import { Router } from '@angular/router';
+import { MessagesService } from './messages.service';
+import { CodesError, TypesErrors } from '@app/enums/errors.enum';
 
 @Injectable({
   providedIn: 'root'
@@ -13,14 +15,15 @@ export class LookUpPnrService {
 
   reservation: Reservation | null = null;
   selectedSegment: Segment | null = null;
+  pnrLookupFailureCount = 0;
 
   constructor(
     private _globalService: GlobalsService,
     private _router: Router,
+    private _message: MessagesService,
   ) { }
 
-
-  successLookUpPnr(lookUp: any) {
+  successLookUpPnr(lookUp: Reservation[]) {
     this._globalService.setPNRLookUp(lookUp);
     this.reservation = lookUp[0];
     const { flightItineraryType } = this.reservation;
@@ -54,4 +57,17 @@ export class LookUpPnrService {
     }
   }
 
+
+  /*errorLookUpPnr(error: ErrorInt){
+    console.log('Error: ',error)
+    if (this.pnrLookupFailureCount >= 2) {
+        //this.message.printErrorCard({ typesError: TypesErrors.PNR_LOOKUP_FAILURE }, response.dat);
+    }
+    if (error?.error?.code == CodesError.RESERVATION_PNR_NOT_FOUND) {
+      this._message.errorMessage({ typesError: TypesErrors.RESERVATION_PNR_NOT_FOUND }, this.setFocusPnr);
+    } else {
+      this._message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND }, this.setFocusPnr);
+    }
+    this.pnrLookupFailureCount++;
+  }*/
 }

@@ -19,6 +19,7 @@ import { TranslateService } from '@ngx-translate/core';
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import {AdminService} from "@services/admin.service";
+import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 
 @Component({
   standalone: true,
@@ -51,7 +52,8 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
     private formBuilder: FormBuilder,
     private keyboardServ: AmKeyboardService,
     private traslateService: TranslateService,
-    private admin: AdminService
+    private admin: AdminService,
+    private _lookUpPnrService: LookUpPnrService
   ) { }
 
   ngOnInit(): void {
@@ -109,45 +111,9 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
   //#region Apis
   apiLookupPNR(pnr) {
     const suscribeMember = this.apiService.lookupPNR(pnr).subscribe({
-      next: (response) => {
-        //BarcodeReader.disable();
-        this.loading = false;
-        this.lookup = response;
-        this.global.setPNRLookUp(response);
-        const reservation = this.lookup[0];
-        const { flightItineraryType } = reservation;
-        switch (flightItineraryType) {
-          case FLIGHT_ITINERARY_TYPE.ONEWAY:
-            this.global.setReservation(reservation);
-            let trip: any = this.lookup[0].segments[0];
-            this.global.setSelectedTrip(trip);
-            if (reservation.passengers[0].isChild) {
-              this.router.navigate(['notice-child']);
-            } else {
-              this.router.navigate(['/flight-info']);
-            }
-            break;
-          case FLIGHT_ITINERARY_TYPE.ROUNDTRIP: case FLIGHT_ITINERARY_TYPE.MULTICITY:
-            let tripSelected: Segment | null;
-            //busqueda de reservaciones abiertas
-            const openTrips = this.lookup.filter(x => x.checkinStatus === CHECKIN_STATUS.OPEN);
-            tripSelected = openTrips?.reverse()[0].segments[0];
-            this.global.setSelectedTrip(tripSelected);
-            if (openTrips?.length > 1) {
-              this.router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
-            } else {
-              if (reservation.passengers[0].isChild) {
-                this.router.navigate(['notice-child']);
-              } else {
-                this.router.navigate(['/flight-info']);
-              }
-            }
-            break;
-        }
-      },
+      next: this._lookUpPnrService.successLookUpPnr,
       error: (error: ErrorInt) => {
         console.log('Error: ',error)
-        this.loading = false;
         if (this.pnrLookupFailureCount >= 2) {
             //this.message.printErrorCard({ typesError: TypesErrors.PNR_LOOKUP_FAILURE }, response.dat);
         }
@@ -158,7 +124,9 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
         }
         this.pnrLookupFailureCount++;
       },
-      complete() { },
+      complete: ()=> {
+        this.loading = false;
+      },
     });
     this.suscribtions.push(suscribeMember);
   }
