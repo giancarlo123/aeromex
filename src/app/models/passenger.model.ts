@@ -12,6 +12,7 @@ import {
   BookingClasses,
   FreeBaggageAllowance,
   FreeBaggageAllowancePerLegsArray,
+  PaxInfoInt,
   SeatBenefit,
   SeatPassanger,
   SegmentChoicesInt,
@@ -52,6 +53,7 @@ export class Passenger {
   public loyalty: string;
   public missingCheckinRequiredFields: string[];
   public nameRefNumber: string
+  public paxInfo: PaxInfoInt;
   public paxType: string;
   public phones: any;
   public redressNumber: string;
