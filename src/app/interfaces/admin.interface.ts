@@ -9,7 +9,7 @@ export interface  AdminOptionInt {
   name: string;
   value: string
 }
-export interface AdminDataInt extends OptionAdmin{
+export interface AdminDataInt extends OptionAdmin, Partial<AdminInt>{
   maletas25KG?: boolean;
 }
 
@@ -29,7 +29,7 @@ export interface AdminInt {
   HANDLE_OVERWEIGHT_BAG: boolean;
   noPassportScanner: boolean;
   outOfService: boolean;
-  payment: boolean;
+  Payment: boolean;
   scale: boolean;
   SHOW_OVERBOOKING_VOLUNTEER_OFFER: boolean;
   SHOW_PREMIERE_OFFER: boolean;

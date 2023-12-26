@@ -42,7 +42,7 @@ export class AdminModel {
   //#endregion "flags"
 
   constructor(data: AdminDataInt) {
-    console.log("[DOCV]", data);
+    /*console.log("[DOCV]", data);
     this.rawData = data;
     this.maletas25KG = data.maletas25KG;
     this.location = data[Admin.LOCATION];
@@ -70,7 +70,7 @@ export class AdminModel {
     this.handleOverweightBag = this.mapperAdmin.determinateValue(data[Admin.HANDLE_OVER_WEIGHT_BAG]);
     this.internationalRoutes = this.mapperAdmin.determinateValue(data[Admin.INTERNATIONAL_ROUTES]);
     this.outOfService = this.mapperAdmin.determinateValue(data[Admin.OUT_OF_SERVICE]);
-    this.showPremiereOffer = this.mapperAdmin.determinateValue(data[Admin.SHOW_PREMIERE_OFFER]);
+    this.showPremiereOffer = this.mapperAdmin.determinateValue(data[Admin.SHOW_PREMIERE_OFFER]);*/
     return this;
   }
   get currency(): string {

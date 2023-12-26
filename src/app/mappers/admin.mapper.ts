@@ -22,9 +22,3 @@ export class AdminMapper {
 
   }
 }
-/*,
-        map((data: AdminDataInt) => {
-          const admin = new AdminModel(data);
-          console.log("[ADMIN]: ", admin)
-          return admin;
-        }),*/

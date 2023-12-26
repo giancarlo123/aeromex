@@ -76,10 +76,11 @@ export default class FormsValidation {
     };
   }
 
-  static birthDate(
-    controlDay: string,
-    controlMonth: string,
-    controlYear: string
+  static expireDate(
+    controlDay,
+    controlMonth,
+    controlYear,
+    controlExpireDate: any
   ) {
     return (formGroup: FormGroup) => {
       const control = formGroup.controls[controlDay];
@@ -91,4 +92,5 @@ export default class FormsValidation {
       }
     };
   }
+
 }

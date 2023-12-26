@@ -23,7 +23,7 @@ export class LookUpPnrService {
     private _message: MessagesService,
   ) { }
 
-  successLookUpPnr(lookUp: Reservation[]) {
+  successLookUpPnr = (lookUp: Reservation[]) => {
     this._globalService.setPNRLookUp(lookUp);
     this.reservation = lookUp[0];
     const { flightItineraryType } = this.reservation;
@@ -56,7 +56,6 @@ export class LookUpPnrService {
         break;
     }
   }
-
 
   /*errorLookUpPnr(error: ErrorInt){
     console.log('Error: ',error)
