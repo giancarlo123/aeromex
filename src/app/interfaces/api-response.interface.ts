@@ -513,6 +513,7 @@ export interface BookedTravelerInt {
     onwardTravelDate?: any;
     overBookingInfo?: any;
     passengerType: string;
+    paxInfo?: any;
     paxType: string;
     phones: Phones;
     prefix?: any;

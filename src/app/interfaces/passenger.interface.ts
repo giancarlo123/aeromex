@@ -27,7 +27,7 @@ export interface SeatPassanger {
 }
 
 export interface PaxInfoInt {
-  destinationAddress: DestinationAddressInt;
+  destinationAddress?: DestinationAddressInt;
 }
 
 export interface DestinationAddressInt {
