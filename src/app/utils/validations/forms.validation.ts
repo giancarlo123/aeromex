@@ -65,7 +65,7 @@ export default class FormsValidation {
   static yearMatch(message = 'validationsForms.dayMatch'): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
       let validate = false;
-      const regExp = new RegExp(/^(4[0-9])$/);
+      const regExp = new RegExp(/^(\d{4})$/);
       if (!control.value) return null;
       if (control.value && regExp.test(control.value)) {
         validate = true;

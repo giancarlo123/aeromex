@@ -84,11 +84,24 @@
             [textControl]="formCtrl.numberVisa"
           ></am-input-form>
 
-          <div class="AMVisa-field mt-4" *ngIf="!isChecked">
+          <am-date-form *ngIf="!isChecked"
+          [label]="'visaInfo.broadcastDate'"
+          [formGroup]="visaForm"
+          [textControlDay]="formCtrl.broadcastDateDay"
+          [nameInputDay]="'broadcastDateDay'"
+          [placeholderDay]="'DD'"
+          [textControlMonth]="formCtrl.broadcastDateM"
+          [nameInputMonth]="'broadcastDateM'"
+          [placeholderMonth]="'MM'"
+          [textControlYear]="formCtrl.broadcastDateY"
+          [nameInputYear]="'broadcastDateY'"
+          [placeholderYear]="'YYYY'"
+          ></am-date-form>
+
+          <!--<div class="AMVisa-field mt-4" *ngIf="!isChecked">
             <div class="AMVisa-label fs-18px">
               {{ "visaInfo.broadcastDate" | translate }}
             </div>
-            <!-- <div class="AMVisa-input"> -->
             <div class="AMVisa-input-date d-flex align-items-center gap-1">
               <input
                 appAmKeyboard
@@ -129,25 +142,13 @@
                 type="number"
                 maxlength="4"
               />
-              <!-- <app-icon-form-correct
-                  className="AMVisa-formCorrect-date"
-                  idD="broadcastDateDay"
-                  idM="broadcastDateM"
-                  idY="broadcastDateY"
-                  [nameForm]="visaForm"
-                  [typeDate]="true"
-                ></app-icon-form-correct> -->
-              <!-- </div> -->
             </div>
-            <!-- <app-icon-form-correct className="AMVisa-formCorrect" idField="returnDate"
-              [nameForm]="visaForm"></app-icon-form-correct> -->
-          </div>
+          </div>-->
 
-          <div class="AMVisa-field mt-4 mb-4" *ngIf="!isChecked">
+          <!--<div class="AMVisa-field mt-4 mb-4" *ngIf="!isChecked">
             <div class="AMVisa-label fs-18px">
               {{ "visaInfo.expirationDate" | translate }}
             </div>
-            <!-- <div class="AMVisa-input"> -->
             <div class="AMVisa-input-date d-flex align-items-center gap-1">
               <input
                 appAmKeyboard
@@ -189,7 +190,23 @@
                 maxlength="4"
               />
             </div>
-          </div>
+          </div>-->
+
+          <am-date-form *ngIf="!isChecked"
+          [label]="'visaInfo.expirationDate'"
+          [formGroup]="visaForm"
+          [textControlDay]="formCtrl.expirationDateDd"
+          [nameInputDay]="'expirationDateDd'"
+          [placeholderDay]="'DD'"
+          [textControlMonth]="formCtrl.expirationDateMo"
+          [nameInputMonth]="'expirationDateMo'"
+          [placeholderMonth]="'MM'"
+          [textControlYear]="formCtrl.expirationDateYe"
+          [nameInputYear]="'expirationDateYe'"
+          [placeholderYear]="'YYYY'"
+          ></am-date-form>
+
+
 
           <am-input-form *ngIf="!isChecked"
             [errorRequired]="'paxForms.destinationAddress.addressDestination'"
@@ -217,7 +234,7 @@
             [label] = "'visaInfo.destinationCountry'"
             [placeholder]="'visaInfo.destinationCountry'"
             [textControl]="formCtrl.destinationCountry"
-            [list]="localDataServ.countries"
+            [optionsSelect]="optionsSelect"
           ></am-select-form>
         </form>
       </div>

@@ -19,6 +19,7 @@ export class VisaComponent implements OnInit {
   isChecked: boolean = false;
   isCheckedS: boolean = false;
   visaForm: FormGroup;
+  optionsSelect: SelectModalData;
 
   constructor(private router: Router,
     private _formBuilder: FormBuilder,
@@ -32,18 +33,18 @@ export class VisaComponent implements OnInit {
     this.visaForm = this._formBuilder.group({
       type: ['', [Validators.required, Validators.email]],
       numberVisa: ['', [Validators.required, Validators.email]],
-      broadcastDateDay: ['', [Validators.required, FormsValidation.dayMatch]],
-      broadcastDateM: ['', [Validators.required, Validators.email]],
-      broadcastDateY: ['', [Validators.required, Validators.email]],
-      expirationDateDd: ['', [Validators.required, Validators.email]],
-      expirationDateMo: ['', [Validators.required, Validators.email]],
-      expirationDateYe: ['', [Validators.required, Validators.email]],
-      expirationDate: ['', [Validators.required, Validators.email]],
+      broadcastDateDay: ['', [Validators.required, FormsValidation.dayMatch()]],
+      broadcastDateM: ['', [Validators.required, FormsValidation.monthMatch()]],
+      broadcastDateY: ['', [Validators.required, FormsValidation.yearMatch()]],
+      expirationDateDd: ['', [Validators.required, FormsValidation.dayMatch()]],
+      expirationDateMo: ['', [Validators.required, FormsValidation.monthMatch()]],
+      expirationDateYe: ['', [Validators.required, FormsValidation.yearMatch()]],
       issuingCity: ['', [Validators.required, Validators.email]],
       destinationCountry: ['', [Validators.required, Validators.email]],
       destinationCheck: [false, Validators.required],
       visaCheck: [false, Validators.required],
       broadcastDate: ['', [Validators.required, Validators.email]],
+      expirationDate: ['', [Validators.required, Validators.email]],
     });
 
     this.keyboardService.getStatusKeyboard().subscribe({
@@ -51,6 +52,13 @@ export class VisaComponent implements OnInit {
         this.isShowKeyboard = res
       }
     });
+
+    this.optionsSelect = {
+      title: 'modalSelect.residence.title',
+      subtitle: 'modalSelect.residence.subtitle',
+      notice: 'modalSelect.residence.notice',
+      list: this.localDataServ.countries
+    }
   }
 
   get formCtrl(){

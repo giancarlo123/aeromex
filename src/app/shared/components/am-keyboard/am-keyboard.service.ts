@@ -82,11 +82,13 @@ export class AmKeyboardService {
       this.keyboardRef.instance.nameList = nameList;
       this.appRef.attachView(this.keyboardRef.hostView)
       const domElem = (this.keyboardRef.hostView as EmbeddedViewRef<any>).rootNodes[0] as HTMLElement;
+      console.log('[domElem]',domElem)
       this.keyboardRef.instance.isFloat = isFloat;
       this.keyboardRef.instance.isDarkTheme = isDarkTheme;
       if (this.acceptList.includes(type)) {
           if (isFloat) {
               const element: HTMLElement = document.createElement('div');
+              //element.setAttribute('class','am-keyboard-float')
               this.divRoot = element;
               element.appendChild(domElem);
               document.body.appendChild(element);
@@ -94,7 +96,6 @@ export class AmKeyboardService {
               const displayKeyboard = document.getElementById('keyboard-content');
               displayKeyboard.appendChild(domElem);
               this.divRoot = displayKeyboard;
-
           }
       }
       this.isShow = true;

@@ -32,7 +32,7 @@ export class AmSelectFormComponent implements ControlValueAccessor {
   @Input() label = '';
   @Input() placeholder = '';
   @Input() textControl;
-  @Input() list;
+  @Input() optionsSelect: SelectModalData;
   @Input() value;
 
 
@@ -66,17 +66,12 @@ export class AmSelectFormComponent implements ControlValueAccessor {
 
 
   openModalList(){
-    const options: SelectModalData = {
-      title: 'modalSelect.residence.title',
-      subtitle: 'modalSelect.residence.subtitle',
-      notice: 'modalSelect.residence.notice',
-      list: this.list
-    };
-    this._messageServ.showListSelect(options)
+    this._messageServ.showListSelect(this.optionsSelect)
       .then(res => {
         const currentLang = this._localeServ.currentLang.replace("-", "_");
         this.value = res[currentLang];
         this.textControl.setValue(this.value);
+        this._keyboardService.hide();
       })
       .catch(() => {
       })

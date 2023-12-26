@@ -11,15 +11,21 @@
     width: 250px;
   }
 
-  input {
-    color: black;
-    height: 50px;
+  .AmInputForm-content-input{
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
     width: 384px;
 
-    &.input--error {
-      background: $yellow-error;
+    input {
+      color: black;
+      height: 50px;
+      width: 95px;
+
+      &.input--error {
+        background: $yellow-error;
+      }
     }
   }
-
 
 }

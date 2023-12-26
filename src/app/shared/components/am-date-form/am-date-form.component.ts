@@ -27,6 +27,8 @@ export class AmDateFormComponent implements ControlValueAccessor {
   @Input() formGroup: FormGroup;
   @Input() iconDelete = true;
   @Input() label = '';
+  @Input() nameInputDate = '';
+  @Input() textControlDate;
   @Input() nameInputDay = '';
   @Input() placeholderDay = '';
   @Input() textControlDay;
