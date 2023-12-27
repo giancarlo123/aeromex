@@ -76,20 +76,23 @@ export default class FormsValidation {
     };
   }
 
-  static broadcastDate(message = 'validationsForms.dayMatch'): ValidatorFn {
+  static broadcastDate(message = 'validationsForms.dateRequired'): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
       if (!control.value) return null;
       let validate = false;
       var today = new Date();
       today = new Date(today);
       today.setDate(today.getDate());
-      var day = Number(control.value.split('-')[2]);
-      var month = Number(control.value.split('-')[1]) - 1;
-      var year = Number(control.value.split('-')[0]);
-      var dateOfVisaIssueDate = new Date(year, month, day);
-      validate = dateOfVisaIssueDate < today;
-      console.log('dateOfVisaIssueDate',dateOfVisaIssueDate)
-      console.log('today',today)
+      const regExp = new RegExp(/^(\d{4})(\/|-)([0-9]|[0][1-9]|1[0-2])(\/|-)([0-2][0-9]|3[0-1])$/);
+      if(regExp.test(control.value)){
+        var day = Number(control.value.split('-')[2]);
+        var month = Number(control.value.split('-')[1]) - 1;
+        var year = Number(control.value.split('-')[0]);
+        var dateOfVisaIssueDate = new Date(year, month, day);
+        validate = dateOfVisaIssueDate < today;
+      }else{
+        validate = false;
+      }
       return validate ? null : { nameForm: message };
     };
   }

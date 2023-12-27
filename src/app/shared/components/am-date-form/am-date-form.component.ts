@@ -71,9 +71,8 @@ export class AmDateFormComponent implements ControlValueAccessor {
   }
 
   onChangeDate(){
-    const date = `${this.textControlYear.value.padStart(4, "0")}-${this.textControlMonth.value.padStart(2, "0")}-${this.textControlDay.value.padStart(2, "0")}`;
+    const date = `${this.textControlYear.value}-${this.textControlMonth.value.padStart(2, "0")}-${this.textControlDay.value.padStart(2, "0")}`;
     this.value = date;
-    console.log('valueDate',this.val);
   }
 
 }

@@ -43,7 +43,7 @@ export class VisaComponent implements OnInit {
       destinationCountry: ['', [Validators.required, Validators.email]],
       destinationCheck: [false, Validators.required],
       visaCheck: [false, Validators.required],
-      broadcastDate: ['', [Validators.required, FormsValidation.broadcastDate('Ingrese una fecha valida')]],
+      broadcastDate: ['', [Validators.required, FormsValidation.broadcastDate()]],
       expirationDate: ['', [Validators.required, Validators.email]],
     }
     );
