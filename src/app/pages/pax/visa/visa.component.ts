@@ -31,22 +31,21 @@ export class VisaComponent implements OnInit {
 
   ngOnInit(): void {
     this.visaForm = this._formBuilder.group({
-      type: ['', [Validators.required, Validators.email]],
-      numberVisa: ['', [Validators.required, Validators.email]],
+      type: ['', [Validators.required]],
+      numberVisa: ['', [Validators.required]],
       broadcastDateDay: ['', [Validators.required, FormsValidation.dayMatch()]],
       broadcastDateM: ['', [Validators.required, FormsValidation.monthMatch()]],
       broadcastDateY: ['', [Validators.required, FormsValidation.yearMatch()]],
       expirationDateDd: ['', [Validators.required, FormsValidation.dayMatch()]],
       expirationDateMo: ['', [Validators.required, FormsValidation.monthMatch()]],
       expirationDateYe: ['', [Validators.required, FormsValidation.yearMatch()]],
-      issuingCity: ['', [Validators.required, Validators.email]],
-      destinationCountry: ['', [Validators.required, Validators.email]],
-      destinationCheck: [false, Validators.required],
-      visaCheck: [false, Validators.required],
+      issuingCity: ['', [Validators.required]],
+      destinationCountry: ['', [Validators.required]],
+      destinationCheck: [false],
+      visaCheck: [false],
       broadcastDate: ['', [Validators.required, FormsValidation.broadcastDate()]],
-      expirationDate: ['', [Validators.required, Validators.email]],
-    }
-    );
+      expirationDate: ['', [Validators.required, FormsValidation.expireDate()]],
+    });
 
     this.keyboardService.getStatusKeyboard().subscribe({
       next: res => {
@@ -71,6 +70,8 @@ export class VisaComponent implements OnInit {
   }
 
   onSubmit() {
+    console.log('valores Form ', this.visaForm.value);
+    return
     if (this.visaForm.valid) {
       console.log('valores Form ', this.visaForm.value);
     }
