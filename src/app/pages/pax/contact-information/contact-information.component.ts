@@ -1,7 +1,9 @@
 import { Component, OnInit, } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { SeatsService } from '@app/services/seats.service';
+import { Passenger, Reservation } from '@app/models';
+import { GlobalsService } from '@app/services/globals.service';
+import { PassengerService } from '@app/services/passenger.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
 import FormsValidation from '@app/utils/validations/forms.validation';
 @Component({
@@ -10,7 +12,8 @@ import FormsValidation from '@app/utils/validations/forms.validation';
   styleUrls: ['./contact-information.component.scss']
 })
 export class ContactInformationComponent implements OnInit {
-
+  currentPax: Passenger;
+  passengers: Passenger[] = [];
   contactInfoForm: FormGroup;
   scanPassport = true;
   genders = ['Hombre', 'Mujer'];
@@ -21,9 +24,13 @@ export class ContactInformationComponent implements OnInit {
     private router: Router,
     private formBuilder: FormBuilder,
     public keyboardService: AmKeyboardService,
+    private _passengerService: PassengerService,
+    private _globalService: GlobalsService,
   ) { }
 
   ngOnInit() {
+    this.passengers = this._globalService.getPassengers();
+    this.currentPax = this.passengers[0];
     this.contactInfoForm = this.formBuilder.group({
       contactEmail: ['', [Validators.required, FormsValidation.emailContactInformation('paxForms.contactInformation.contactEmail')]],
       contactPhone: ['', [Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
@@ -50,7 +57,8 @@ export class ContactInformationComponent implements OnInit {
 
   onSubmit() {
     if (this.contactInfoForm.valid) {
-      console.log('valores Form ', this.contactInfoForm.value);
+      this.currentPax.paxInfo.contactInformation = this.contactInfoForm.value;
+      this._passengerService.setPaxInfo(this.currentPax);
     }
   }
 }
