@@ -29,9 +29,11 @@ export class ContactInformationComponent implements OnInit {
 
   ngOnInit() {
     this.currentPax = this._passengerService.getCurrentPassenger();
+    const contactInformation = this.currentPax?.paxInfo?.contactInformation || null;
+
     this.contactInfoForm = this.formBuilder.group({
-      contactEmail: ['', [Validators.required, FormsValidation.emailContactInformation('paxForms.contactInformation.contactEmail')]],
-      contactPhone: ['', [Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
+      contactEmail: [contactInformation ? contactInformation.contactEmail : '', [Validators.required, FormsValidation.emailContactInformation('paxForms.contactInformation.contactEmail')]],
+      contactPhone: [contactInformation ? contactInformation.contactPhone : '', [Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
       contactCheck: [false, Validators.required],
     });
 
@@ -50,13 +52,15 @@ export class ContactInformationComponent implements OnInit {
   get f() { return this.contactInfoForm.controls; }
 
   onBack() {
-    this.router.navigate(['/passport'])
+    this.router.navigate(['/passport']);
   }
 
   onSubmit() {
     if (this.contactInfoForm.valid) {
       this.currentPax.paxInfo.contactInformation = this.contactInfoForm.value;
       this._passengerService.setPaxInfo(this.currentPax);
+
+      this.router.navigate(['/pax/destinationAddress']);
     }
   }
 }
