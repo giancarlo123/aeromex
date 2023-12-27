@@ -25,3 +25,16 @@ export interface SeatPassanger {
   paidSeat?: any;
   status?: SeatPassangerEstatus
 }
+
+export interface PaxInfoInt {
+  destinationAddress?: DestinationAddressInt;
+}
+
+export interface DestinationAddressInt {
+  addressDestination?: String;
+  arrivalDestination?: String;
+  cityDestination?: String;
+  destinationCheck?: Boolean;
+  postalCodeDestination?: String;
+  stateDestination?: String;
+}
