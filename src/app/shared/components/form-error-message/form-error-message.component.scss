@@ -1,6 +1,10 @@
 @import 'variables';
 
-.FormErrorMessage {
-    color: $yellow-error;
+.FormErrorMessage-content {
     width: 300px;
+
+    .FormErrorMessage{
+      color: $yellow-error;
+      width: 100%;
+    }
 }
