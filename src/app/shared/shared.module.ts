@@ -56,6 +56,8 @@ import { AmStatusPaymentComponent } from './components/am-status-payment/am-stat
 import { modalRefactorComponent } from './modals/modal-refactor/modal-refactor.component';
 import { FormErrorMessageComponent } from './components/form-error-message/form-error-message.component';
 import { AmInputFormComponent } from './components/am-input-form/am-input-form.component';
+import { AmSelectFormComponent } from './components/am-select-form/am-select-form.component';
+import { AmDateFormComponent } from './components/am-date-form/am-date-form.component';
 
 @NgModule({
   declarations: [
@@ -115,7 +117,9 @@ import { AmInputFormComponent } from './components/am-input-form/am-input-form.c
     modalRefactorComponent,
     AmStatusPaymentComponent,
     FormErrorMessageComponent,
-    AmInputFormComponent
+    AmInputFormComponent,
+    AmSelectFormComponent,
+    AmDateFormComponent
   ],
     exports: [
         NavbarComponent,
@@ -168,7 +172,9 @@ import { AmInputFormComponent } from './components/am-input-form/am-input-form.c
         modalRefactorComponent,
         AmStatusPaymentComponent,
         FormErrorMessageComponent,
-        AmInputFormComponent
+        AmInputFormComponent,
+        AmSelectFormComponent,
+        AmDateFormComponent
     ],
   imports: [
     TranslateModule,

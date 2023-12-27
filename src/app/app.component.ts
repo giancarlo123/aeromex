@@ -30,6 +30,7 @@ export class AppComponent implements OnInit, OnDestroy {
   ) {
     const idByURL = this.getKioskIDByURL();
     if(idByURL) {
+      cussServ.KioskID = idByURL;
       this.getKioskProfile(idByURL);
     }
     else {

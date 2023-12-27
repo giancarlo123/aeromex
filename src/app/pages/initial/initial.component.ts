@@ -18,6 +18,7 @@ import { PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceServ
 import { TypesErrors } from "@enums/errors.enum";
 import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE } from '@app/enums';
 import { Segment } from '@app/models/cart/segment.model';
+import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 
 @Component({
   standalone: true,
@@ -56,6 +57,7 @@ export class InitialComponent implements OnInit, OnDestroy {
     private _messages: MessagesService,
     private _barcodeServ: BarcodeDeviceService,
     private _passportReaderServ: PassportReaderDeviceService,
+    private _lookUpPnrService: LookUpPnrService
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
@@ -135,45 +137,10 @@ export class InitialComponent implements OnInit, OnDestroy {
       this._messages.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
     } else {
       this._globalService.setDataPassportInfoToPnrLookUp(passportInfo)
+      this._passportReaderServ.disable();
       this._router.navigate(['/find-destination']);
     }
   }
-
-  successLookUpPnr(lookUp: any) {
-    this._globalService.setPNRLookUp(lookUp);
-    const reservation = lookUp[0];
-    const { flightItineraryType } = reservation;
-    switch (flightItineraryType) {
-      case FLIGHT_ITINERARY_TYPE.ONEWAY:
-        this._globalService.setReservation(reservation);
-        let trip: any = lookUp[0].segments[0];
-        this._globalService.setSelectedTrip(trip);
-        if (reservation.passengers[0].isChild) {
-          this._router.navigate(['notice-child']);
-        } else {
-          this._router.navigate(['/flight-info']);
-        }
-        break;
-      case FLIGHT_ITINERARY_TYPE.ROUNDTRIP: case FLIGHT_ITINERARY_TYPE.MULTICITY:
-        let tripSelected: Segment | null;
-        //busqueda de reservaciones abiertas
-        const openTrips = lookUp.filter(x => x.checkinStatus === CHECKIN_STATUS.OPEN);
-        tripSelected = openTrips?.reverse()[0].segments[0];
-        this._globalService.setSelectedTrip(tripSelected);
-        if (openTrips?.length > 1) {
-          this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
-        } else {
-          if (reservation.passengers[0].isChild) {
-            this._router.navigate(['notice-child']);
-          } else {
-            this._router.navigate(['/flight-info']);
-          }
-        }
-        break;
-    }
-    this._barcodeServ.disable()
-  }
-
   //#endregion Functions internals
 
   //#region Apis
@@ -195,7 +162,10 @@ export class InitialComponent implements OnInit, OnDestroy {
 
   lookupPNR(pnr: string) {
     this._apiService.lookupPNR(pnr).subscribe({
-      next: (reservation) => { this.successLookUpPnr(reservation) },
+      next: (reservation) => {
+        this._lookUpPnrService.successLookUpPnr(reservation);
+        this._barcodeServ.disable()
+      },
       error: (error: ErrorInt) => {
         this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
       },

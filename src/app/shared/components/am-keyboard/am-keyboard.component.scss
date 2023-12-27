@@ -7,10 +7,12 @@
   justify-content: center;
   width: 100%;
 }
+
 .am-keyboard-position{
   bottom: 125px;
   left: 0;
   position: absolute;
+  z-index: 2000;
 }
 .am-keyboard-navigation {
   display: flex;
