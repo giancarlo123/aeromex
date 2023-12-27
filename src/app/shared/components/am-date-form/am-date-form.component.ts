@@ -27,7 +27,6 @@ export class AmDateFormComponent implements ControlValueAccessor {
   @Input() formGroup: FormGroup;
   @Input() iconDelete = true;
   @Input() label = '';
-  @Input() nameInputDate = '';
   @Input() textControlDate;
   @Input() nameInputDay = '';
   @Input() placeholderDay = '';
@@ -38,7 +37,7 @@ export class AmDateFormComponent implements ControlValueAccessor {
   @Input() nameInputYear = '';
   @Input() placeholderYear = '';
   @Input() textControlYear;
-  @Input() value;
+  @Input() val;
 
 
   constructor() {}
@@ -64,5 +63,17 @@ export class AmDateFormComponent implements ControlValueAccessor {
 
   onChange: any = () => {};
   onTouched: any = () => {};
+
+  set value(val){
+    this.val = val
+    this.onChange(val)
+    this.onTouched(val)
+  }
+
+  onChangeDate(){
+    const date = `${this.textControlYear.value.padStart(4, "0")}-${this.textControlMonth.value.padStart(2, "0")}-${this.textControlDay.value.padStart(2, "0")}`;
+    this.value = date;
+    console.log('valueDate',this.val);
+  }
 
 }

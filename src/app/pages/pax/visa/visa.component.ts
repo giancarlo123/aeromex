@@ -43,9 +43,10 @@ export class VisaComponent implements OnInit {
       destinationCountry: ['', [Validators.required, Validators.email]],
       destinationCheck: [false, Validators.required],
       visaCheck: [false, Validators.required],
-      broadcastDate: ['', [Validators.required, Validators.email]],
+      broadcastDate: ['', [Validators.required, FormsValidation.broadcastDate('Ingrese una fecha valida')]],
       expirationDate: ['', [Validators.required, Validators.email]],
-    });
+    }
+    );
 
     this.keyboardService.getStatusKeyboard().subscribe({
       next: res => {
