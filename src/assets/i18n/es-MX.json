@@ -452,7 +452,8 @@
   "validationsForms":{
     "addressMatch":"Ingrese una dirección correcta",
     "cityMatch": "Ingrese una ciudad correcta",
-    "dayMatch":"Ingrese una día correcto"
+    "dayMatch":"Ingrese una día correcto",
+    "dateRequired": "Por favor ingrese una fecha válida"
   },
 
   "paxForms":{

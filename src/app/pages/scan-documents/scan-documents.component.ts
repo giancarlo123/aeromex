@@ -13,6 +13,7 @@ import { TypesErrors } from '@app/enums/errors.enum';
 import { ErrorInt, PassportInfoInt } from '@app/interfaces';
 import { Segment } from '@app/models/cart/segment.model';
 import { unsubscribe, validatePNR } from '@app/utils';
+import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 
 @Component({
   standalone: true,
@@ -42,7 +43,7 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     private _globalService: GlobalsService,
     private _traslateService: TranslateService,
     private _apiService: ApiService,
-
+    private _lookUpPnrService: LookUpPnrService
   ) {
     this.typeDocument = activeRoute.snapshot.params.type;
   }
@@ -101,51 +102,16 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
   }
 
   successReadPassport(passportInfo: PassportInfoInt) {
-    console.log('[Información de pasaporte]', passportInfo)
     const firstName = passportInfo.firstName;
     const lastName = passportInfo.lastName
     if (!firstName || !lastName) {
       this._messages.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
       return;
     } else {
+      this._passportReaderServ.disable();
       this._globalService.setDataPassportInfoToPnrLookUp(passportInfo);
       this._router.navigate(['/find-destination']);
     }
-  }
-
-  successLookUpPnr(lookUp: any) {
-    this._globalService.setPNRLookUp(lookUp);
-    const reservation = lookUp[0];
-    const { flightItineraryType } = reservation;
-    switch (flightItineraryType) {
-      case FLIGHT_ITINERARY_TYPE.ONEWAY:
-        this._globalService.setReservation(reservation);
-        let trip: any = lookUp[0].segments[0];
-        this._globalService.setSelectedTrip(trip);
-        if (reservation.passengers[0].isChild) {
-          this._router.navigate(['notice-child']);
-        } else {
-          this._router.navigate(['/flight-info']);
-        }
-        break;
-      case FLIGHT_ITINERARY_TYPE.ROUNDTRIP: case FLIGHT_ITINERARY_TYPE.MULTICITY:
-        let tripSelected: Segment | null;
-        //busqueda de reservaciones abiertas
-        const openTrips = lookUp.filter(x => x.checkinStatus === CHECKIN_STATUS.OPEN);
-        tripSelected = openTrips?.reverse()[0].segments[0];
-        this._globalService.setSelectedTrip(tripSelected);
-        if (openTrips?.length > 1) {
-          this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
-        } else {
-          if (reservation.passengers[0].isChild) {
-            this._router.navigate(['notice-child']);
-          } else {
-            this._router.navigate(['/flight-info']);
-          }
-        }
-        break;
-    }
-    this._barcodeServ.disable();
   }
 
   //#endregion Functions internals
@@ -154,7 +120,10 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
 
   lookupPNR(pnr: string) {
     this._apiService.lookupPNR(pnr).subscribe({
-      next: (reservation) => { this.successLookUpPnr(reservation) },
+      next: (reservation) => {
+        this._lookUpPnrService.successLookUpPnr(reservation);
+        this._barcodeServ.disable();
+      },
       error: (error: ErrorInt) => {
         this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
       },

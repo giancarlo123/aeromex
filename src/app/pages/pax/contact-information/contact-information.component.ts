@@ -25,12 +25,10 @@ export class ContactInformationComponent implements OnInit {
     private formBuilder: FormBuilder,
     public keyboardService: AmKeyboardService,
     private _passengerService: PassengerService,
-    private _globalService: GlobalsService,
   ) { }
 
   ngOnInit() {
-    this.passengers = this._globalService.getPassengers();
-    this.currentPax = this.passengers[0];
+    this.currentPax = this._passengerService.getCurrentPassenger();
     this.contactInfoForm = this.formBuilder.group({
       contactEmail: ['', [Validators.required, FormsValidation.emailContactInformation('paxForms.contactInformation.contactEmail')]],
       contactPhone: ['', [Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],

@@ -64,57 +64,46 @@
             </div>
           </div>
 
-          <div class="AMVisa-field" *ngIf="!isChecked">
-            <div class="AMVisa-label fs-18px">
-              {{ "visaInfo.type" | translate }}
-            </div>
-            <div class="AMVisa-input">
-              <input
-                appAmKeyboard
-                autocomplete="off"
-                class="form-control input-control"
-                [currentFormGroup]="visaForm"
-                formControlName="type"
-                id="type"
-                [isFloat]="false"
-                [showNav]="true"
-                type="text"
-              />
-            </div>
-            <app-icon-form-correct
-              className="AMVisa-formCorrect"
-              idField="type"
-              [nameForm]="visaForm"
-            ></app-icon-form-correct>
-          </div>
+          <am-input-form *ngIf="!isChecked"
+            [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+            [formControlName]= "'type'"
+            [formGroup]="visaForm"
+            [label] = "'visaInfo.type'"
+            [nameInput] = "'type'"
+            [placeholder]="'visaInfo.type'"
+            [textControl]="formCtrl.type"
+          ></am-input-form>
 
-          <div class="AMVisa-field mt-4" *ngIf="!isChecked">
-            <div class="AMVisa-label fs-18px">
-              {{ "visaInfo.numberVisa" | translate }}
-            </div>
-            <div class="AMVisa-input">
-              <input
-                appAmKeyboard
-                autocomplete="off"
-                class="form-control input-control"
-                [currentFormGroup]="visaForm"
-                formControlName="numberVisa"
-                id="numberVisa"
-                [isFloat]="false"
-                [showNav]="true"
-                type="text"
-                maxlength="25"
-              />
-            </div>
-            <!-- <app-icon-form-correct className="AMVisa-formCorrect" idField="numberVisa"
-              [nameForm]="visaForm"></app-icon-form-correct> -->
-          </div>
+          <am-input-form *ngIf="!isChecked"
+            [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+            [formControlName]= "'numberVisa'"
+            [formGroup]="visaForm"
+            [label] = "'visaInfo.numberVisa'"
+            [nameInput] = "'numberVisa'"
+            [placeholder]="'visaInfo.numberVisa'"
+            [textControl]="formCtrl.numberVisa"
+          ></am-input-form>
 
-          <div class="AMVisa-field mt-4" *ngIf="!isChecked">
+          <am-date-form *ngIf="!isChecked"
+          [label]="'visaInfo.broadcastDate'"
+          [formGroup]="visaForm"
+          [textControlDay]="formCtrl.broadcastDateDay"
+          [nameInputDay]="'broadcastDateDay'"
+          [placeholderDay]="'DD'"
+          [textControlMonth]="formCtrl.broadcastDateM"
+          [nameInputMonth]="'broadcastDateM'"
+          [placeholderMonth]="'MM'"
+          [textControlYear]="formCtrl.broadcastDateY"
+          [nameInputYear]="'broadcastDateY'"
+          [placeholderYear]="'YYYY'"
+          [textControlDate]="formCtrl.broadcastDate"
+          [formControlName]="'broadcastDate'"
+          ></am-date-form>
+
+          <!--<div class="AMVisa-field mt-4" *ngIf="!isChecked">
             <div class="AMVisa-label fs-18px">
               {{ "visaInfo.broadcastDate" | translate }}
             </div>
-            <!-- <div class="AMVisa-input"> -->
             <div class="AMVisa-input-date d-flex align-items-center gap-1">
               <input
                 appAmKeyboard
@@ -155,25 +144,13 @@
                 type="number"
                 maxlength="4"
               />
-              <!-- <app-icon-form-correct
-                  className="AMVisa-formCorrect-date"
-                  idD="broadcastDateDay"
-                  idM="broadcastDateM"
-                  idY="broadcastDateY"
-                  [nameForm]="visaForm"
-                  [typeDate]="true"
-                ></app-icon-form-correct> -->
-              <!-- </div> -->
             </div>
-            <!-- <app-icon-form-correct className="AMVisa-formCorrect" idField="returnDate"
-              [nameForm]="visaForm"></app-icon-form-correct> -->
-          </div>
+          </div>-->
 
-          <div class="AMVisa-field mt-4" *ngIf="!isChecked">
+          <!--<div class="AMVisa-field mt-4 mb-4" *ngIf="!isChecked">
             <div class="AMVisa-label fs-18px">
               {{ "visaInfo.expirationDate" | translate }}
             </div>
-            <!-- <div class="AMVisa-input"> -->
             <div class="AMVisa-input-date d-flex align-items-center gap-1">
               <input
                 appAmKeyboard
@@ -215,60 +192,52 @@
                 maxlength="4"
               />
             </div>
-          </div>
+          </div>-->
 
-          <div class="AMVisa-field mt-4" *ngIf="!isChecked">
-            <div class="AMVisa-label fs-18px">
-              {{ "visaInfo.issuingCity" | translate }}
-            </div>
-            <div class="AMVisa-input">
-              <input
-                appAmKeyboard
-                autocomplete="off"
-                class="form-control input-control"
-                [currentFormGroup]="visaForm"
-                formControlName="issuingCity"
-                id="issuingCity"
-                [isFloat]="false"
-                [showNav]="true"
-                type="text"
-              />
-            </div>
-            <!-- <app-icon-form-correct className="AMVisa-formCorrect" idField="issuingCity"
-              [nameForm]="visaForm"></app-icon-form-correct> -->
-          </div>
-
-          <div class="AMVisa-field mt-4" *ngIf="!isChecked">
-            <div class="AMVisa-label fs-18px">
-              {{ "visaInfo.destinationCountry" | translate }}
-            </div>
-            <div class="AMVisa-input">
-              <!-- <input
-                appAmKeyboard
-                autocomplete="off"
-                class="form-control input-control"
-                [currentFormGroup]="visaForm"
-                formControlName="destinationCountry"
-                id="destinationCountry"
-                [isFloat]="false"
-                [showNav]="true"
-                type="text"
-              /> -->
-              <input
-                autocomplete="off"
-                class="form-control input-control"
-                formControlName="destinationCountry"
-                id="destinationCountry"
-                type="text"
-                readonly
-                (click)="openCountries()"
-              />
-            </div>
+          <am-date-form *ngIf="!isChecked"
+          [label]="'visaInfo.expirationDate'"
+          [formGroup]="visaForm"
+          [textControlDay]="formCtrl.expirationDateDd"
+          [nameInputDay]="'expirationDateDd'"
+          [placeholderDay]="'DD'"
+          [textControlMonth]="formCtrl.expirationDateMo"
+          [nameInputMonth]="'expirationDateMo'"
+          [placeholderMonth]="'MM'"
+          [textControlYear]="formCtrl.expirationDateYe"
+          [nameInputYear]="'expirationDateYe'"
+          [placeholderYear]="'YYYY'"
+          ></am-date-form>
 
 
-            <!-- <app-icon-form-correct className="AMVisa-formCorrect" idField="destinationCountry"
-              [nameForm]="visaForm"></app-icon-form-correct> -->
-          </div>
+
+          <am-input-form *ngIf="!isChecked"
+            [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+            [formControlName]= "'issuingCity'"
+            [formGroup]="visaForm"
+            [label] = "'visaInfo.issuingCity'"
+            [nameInput] = "'issuingCity'"
+            [placeholder]="'visaInfo.issuingCity'"
+            [textControl]="formCtrl.issuingCity"
+          ></am-input-form>
+
+          <!--<am-input-form *ngIf="!isChecked"
+            [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+            [formControlName]= "'destinationCountry'"
+            [formGroup]="visaForm"
+            [label] = "'visaInfo.destinationCountry'"
+            [nameInput] = "'destinationCountry'"
+            [placeholder]="'visaInfo.destinationCountry'"
+            [textControl]="formCtrl.destinationCountry"
+            (click)="openCountries()"
+          ></am-input-form>-->
+          <am-select-form *ngIf="!isChecked"
+            [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+            [formControlName]= "'destinationCountry'"
+            [label] = "'visaInfo.destinationCountry'"
+            [placeholder]="'visaInfo.destinationCountry'"
+            [textControl]="formCtrl.destinationCountry"
+            [optionsSelect]="optionsSelect"
+          ></am-select-form>
         </form>
       </div>
     </div>

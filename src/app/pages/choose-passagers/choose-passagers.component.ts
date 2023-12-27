@@ -11,6 +11,7 @@ import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import { Reservation } from '@app/models';
 import {ApiService} from "@services/api.service";
+import { PassengerService } from '@app/services/passenger.service';
 
 @Component({
   standalone: true,
@@ -40,7 +41,8 @@ export class ChoosePassagersComponent implements OnInit {
     private global: GlobalsService,
     private messages: MessagesService,
     private fb: UntypedFormBuilder,
-    private apiService: ApiService
+    private apiService: ApiService,
+    private _passengerService: PassengerService
   ) {
     this.passengers = global.getPassengers();
     this.selectedTrip = global.getSelectedTrip();
@@ -55,6 +57,8 @@ export class ChoosePassagersComponent implements OnInit {
     this.isDisable = false;
     this.selectedTrip.fareFamily
     this.updateContinueButton();
+    this._passengerService.setPositionCurrentPassenger(0);
+
     switch (this.selectedTrip.fareFamily) {
       case 'PREMIER':
         this.fareFamily = 'Premier';
