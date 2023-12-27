@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Passenger, Reservation } from '@app/models';
 import { GlobalsService } from '@app/services/globals.service';
+import { PassengerService } from '@app/services/passenger.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
 import FormsValidation from '@app/utils/validations/forms.validation';
 
@@ -23,6 +24,7 @@ export class DestinationAddressComponent implements OnInit {
 
   constructor(
     private _globalService: GlobalsService,
+    private _passengerService: PassengerService,
     private router: Router,
     private formBuilder: FormBuilder,
     public keyboardService: AmKeyboardService
@@ -61,14 +63,12 @@ export class DestinationAddressComponent implements OnInit {
 
   onSubmit() {
     if (this.destinationAddressForm.valid) {
-      console.log('valores Form ', this.destinationAddressForm.value);
-      console.log('passengers ', this.passengers);
 
       this.currentPax.paxInfo.destinationAddress = this.destinationAddressForm.value;
 
-      console.log(this.currentPax);
+      console.log('passenger ', this.currentPax);
 
-      this._globalService.setPaxInfo(this.currentPax);
+      this._passengerService.setPaxInfo(this.currentPax);
     }
   }
 
