@@ -9,13 +9,28 @@ export class PassengerService {
 
 constructor(private _globalService: GlobalsService) { }
 
-setPaxInfo(passenger: Passenger): void {
-  const idPax = passenger.id;
-  let passengers = this._globalService.getPassengers();
+  getPositionCurrentPassenger() {
+    const positionPax =  sessionStorage.getItem('positionCurrentPassenger');
+    return positionPax ? JSON.parse(positionPax) : undefined;
+  }
 
-  passengers = passengers.filter((pax) => pax.id != idPax);
-  passengers.push(passenger);
+  setPositionCurrentPassenger(position) {
+    sessionStorage.setItem('positionCurrentPassenger', JSON.stringify(position));
+  }
 
-  this._globalService.setPassengers(passengers);
-}
+  getCurrentPassenger() {
+    const position = this.getPositionCurrentPassenger();
+    const passagers = this._globalService.getPassengers();
+
+    return passagers[position];
+  }
+
+  setPaxInfo(passenger: Passenger): void {
+    let passengers = this._globalService.getPassengers();
+    const positionPassenger = this.getPositionCurrentPassenger();
+
+    passengers[positionPassenger] = passenger;
+
+    this._globalService.setPassengers(passengers);
+  }
 }

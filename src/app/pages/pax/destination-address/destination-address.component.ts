@@ -1,11 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { Passenger, Reservation } from '@app/models';
-import { GlobalsService } from '@app/services/globals.service';
+import { Passenger } from '@app/models';
 import { PassengerService } from '@app/services/passenger.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
-import FormsValidation from '@app/utils/validations/forms.validation';
 
 @Component({
   selector: 'app-destination-address',
@@ -14,8 +12,6 @@ import FormsValidation from '@app/utils/validations/forms.validation';
 })
 export class DestinationAddressComponent implements OnInit {
   destinationAddressForm: FormGroup;
-  reservation: Reservation;
-  passengers: Passenger[] = [];
   currentPax: Passenger;
 
   public isShowKeyboard: boolean = false;
@@ -23,7 +19,6 @@ export class DestinationAddressComponent implements OnInit {
   isChecked: boolean = false;
 
   constructor(
-    private _globalService: GlobalsService,
     private _passengerService: PassengerService,
     private router: Router,
     private formBuilder: FormBuilder,
@@ -31,10 +26,7 @@ export class DestinationAddressComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.reservation = this._globalService.getReservation();
-    this.passengers = this._globalService.getPassengers();
-
-    this.currentPax = this.passengers[0];
+    this.currentPax = this._passengerService.getCurrentPassenger();
     const destinationAddress = this.currentPax?.paxInfo?.destinationAddress || null;
 
     this.destinationAddressForm = this.formBuilder.group({ //es importante el orden en que se declara aqui
@@ -65,8 +57,6 @@ export class DestinationAddressComponent implements OnInit {
     if (this.destinationAddressForm.valid) {
 
       this.currentPax.paxInfo.destinationAddress = this.destinationAddressForm.value;
-
-      console.log('passenger ', this.currentPax);
 
       this._passengerService.setPaxInfo(this.currentPax);
     }

@@ -84,18 +84,62 @@ export default class FormsValidation {
       today = new Date(today);
       today.setDate(today.getDate());
       const regExp = new RegExp(/^(\d{4})(\/|-)([0-9]|[0][1-9]|1[0-2])(\/|-)([0-2][0-9]|3[0-1])$/);
-      if(regExp.test(control.value)){
+      if (regExp.test(control.value)) {
         var day = Number(control.value.split('-')[2]);
         var month = Number(control.value.split('-')[1]) - 1;
         var year = Number(control.value.split('-')[0]);
         var dateOfVisaIssueDate = new Date(year, month, day);
         validate = dateOfVisaIssueDate < today;
-      }else{
+      } else {
         validate = false;
       }
       return validate ? null : { nameForm: message };
     };
   }
+
+
+    static birthDate(controlDay: string, controlMonth: string, controlYear: string) {
+      return (formGroup: FormGroup) => {
+        const control = formGroup.controls[controlDay];
+        const matchingControl = formGroup.controls[controlMonth];
+        if (control.value === matchingControl.value) {
+          matchingControl.setErrors(null);
+        }else {
+          matchingControl.setErrors({ confirmarCamposError: true });
+        }
+      };
+    }
+
+    static emailContactInformation(message="validationsForms.emailMatch") {
+      return (control: AbstractControl): ValidationErrors | null => {
+        let validate = false
+        const regExp = new RegExp(/^\w+([\.-]?\w+)*@\w+([\/\w+/]?\w+)*(\.[A-Z]{2,4})+$/i);
+        if(!control.value) return null;
+        if (control.value && regExp.test(control.value)) {
+          validate = true;
+        }
+        else {
+            validate = false;
+        }
+        return validate ? null : {nameForm: message};
+    };
+    }
+
+    static phoneContactInformation(message="validationsForms.phoneMatch") {
+      return (control: AbstractControl): ValidationErrors | null => {
+        let validate = false
+        if(!control.value) return null;
+        if (control.value) {
+          validate = true;
+        }
+        else {
+            validate = false;
+        }
+        return validate ? null : {nameForm: message};
+    };
+    }
+
+
 
   static expireDate(
     controlDay,
@@ -113,5 +157,4 @@ export default class FormsValidation {
       }
     };
   }
-
 }

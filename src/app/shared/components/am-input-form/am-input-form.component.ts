@@ -31,6 +31,9 @@ export class AmInputFormComponent implements ControlValueAccessor {
   @Input() placeholder = '';
   @Input() textControl;
   @Input() typeInput = 'text';
+  @Input()  className = '';
+  @Input()  classNameMessage = 'AmInputForm-formCorrect';
+  @Input()  classNameIcon = 'AmInputForm-formCorrect';
   @Input() nameList;
 
   val:string;

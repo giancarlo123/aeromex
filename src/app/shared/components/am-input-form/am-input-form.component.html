@@ -1,4 +1,4 @@
-<div class="AmInputForm" [formGroup]="formGroup">
+<div class="AmInputForm {{className}}" [formGroup]="formGroup">
   <div class="AmInputForm-label fs-22px">
       {{ label | translate }}
   </div>
@@ -25,12 +25,13 @@
       <img (click)="onDelete()" class="icon-close" src="./assets/images/forms/am-delete.svg" alt="delete">
   </div>
   <app-icon-form-correct
-      className="AmInputForm-formCorrect"
+      [className]="classNameIcon"
       [fieldInput]="textControl"
   ></app-icon-form-correct>
   <app-form-error-message
       [fieldInput]="textControl"
       [errorRequired]="errorRequired"
       [errorPattern]="errorPattern"
+      [className]="classNameMessage"
   ></app-form-error-message>
 </div>
