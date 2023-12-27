@@ -25,6 +25,13 @@ import { TranslateService } from '@ngx-translate/core';
 export class PhoneInputComponent implements OnInit, ControlValueAccessor {
 
   @Input() className = '';
+  @Input() formControl = '';
+  @Input() textControl;
+  @Input() errorPattern = '';
+  @Input() errorRequired = '';
+  @Input() formGroup: FormGroup;
+  @Input()  nameInput= '';
+  @Input()  styleInput= '';
 
   formPhone = new FormGroup({
     phone: new FormControl()
@@ -44,7 +51,7 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
     private messageServ: MessagesService,
     private localServ: LocalDataService,
     localeServ: TranslateService )
-  {
+  { 
     this.currentLang = localeServ.currentLang.replace("-", "_");
   }
 

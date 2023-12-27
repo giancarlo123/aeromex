@@ -1,16 +1,21 @@
+<div [style]="styleInput">
 <form 
 class="PhoneInput {{ className }}"
-[formGroup]="formPhone"
+[formGroup]="formGroup"
 >
     <input
         appAmKeyboard
         autocomplete="off"
         class="form-control input-control"
-        [currentFormGroup]="formPhone"
-        formControlName="phone"
-        id="phone"
+        [formControl]="textControl"
+        [currentFormGroup]="formGroup"
+        [formControlName]="nameInput"
+        [id]="nameInput"
         [isFloat]="false"
-        type="text"
+        type="number"
+        [ngClass]="{
+            'input--error': (textControl.touched && textControl.invalid)
+        }"
     />
     <div class="PhoneInput-contentCode" (click)="showModal()">
         <span class="PhoneInput-country fs-12px text-am-blue-dark">
@@ -26,3 +31,16 @@ class="PhoneInput {{ className }}"
         {{ countryCode }}
     </span>
 </form>
+<div>
+    <app-icon-form-correct
+    className="AmInputForm-formCorrect"
+    [fieldInput]="textControl"
+    [className]="className"
+></app-icon-form-correct>
+<app-form-error-message
+    [fieldInput]="textControl"
+    [errorRequired]="'paxForms.contactInformation.contactEmail'"
+    [className]="className"
+></app-form-error-message>
+</div>
+</div>

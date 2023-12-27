@@ -1,4 +1,4 @@
-<div class="FormErrorMessage-content">
+<div class="FormErrorMessage-content {{className}}">
   <div class="FormErrorMessage {{className}}" *ngIf="fieldInput?.touched && fieldInput?.hasError('required')">
     {{ errorRequired | translate }}
   </div>

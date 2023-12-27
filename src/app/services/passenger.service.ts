@@ -26,7 +26,6 @@ constructor(private _globalService: GlobalsService) { }
   }
 
   setPaxInfo(passenger: Passenger): void {
-    const idPax = passenger.id;
     let passengers = this._globalService.getPassengers();
     const positionPassenger = this.getPositionCurrentPassenger();
 
