@@ -9,6 +9,10 @@
         height: 100%;
         padding-left: 118px;
         width: 100%;
+
+    &.input--error {
+        background: $yellow-error;
+      }
     }
 }
 
@@ -18,12 +22,13 @@
     cursor: pointer;
     display: flex;
     flex-wrap: wrap;
-    gap: 5px;
+    gap: 4px;
     height: 100%;
-    left: 7px;
+    left: 0;
     position: absolute;
-    padding: 0 15px 0 0;
+    padding: 0 15px 0 10px;
     top: 0;
+    background-color: white;
 }
 
 .PhoneInput-arrow{
@@ -35,4 +40,28 @@
     left: 80px;
     position: absolute;
     top: 13px;
+}
+
+.AmInputForm {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  align-items: center;
+
+  &-label {
+    width: 256px;
+  }
+
+  input {
+    color: black;
+    height: 50px;
+    width: 384px;
+
+    &.input--error {
+      background: $yellow-error;
+    }
+  }
+
+
 }

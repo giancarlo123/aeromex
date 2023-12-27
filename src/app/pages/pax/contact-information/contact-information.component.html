@@ -27,42 +27,35 @@
                         {{ 'Correo electrónico' }}
                     </div>
                     <div class="ContactInformation-input">
-                        <input
-                            appAmKeyboard
-                            autocomplete="off"
-                            class="form-control input-control"
-                            [currentFormGroup]="contactInfoForm"
-                            formControlName="contactEmail"
-                            id="contactEmail"
-                            maxlength="20"
-                            [isFloat]="false"
-                            [showNav]="true"
-                            type="text"
-                        >
+                        <am-input-form
+                        [errorRequired]="'paxForms.contactInformation.contactEmail'"
+                        [formControlName]="'contactEmail'"
+                        [formGroup]="contactInfoForm"
+                        [nameInput]="'contactEmail'"
+                        [textControl]="f.contactEmail"
+                        className="contactInformation"
+                        classNameMessage="contactInformationMessage"
+                      >
+                      </am-input-form>
                     </div>
-                    <app-icon-form-correct
-                        className="ContactInformation-formCorrect"
-                        idField="contactEmail"
-                        [nameForm]="contactInfoForm"
-                    ></app-icon-form-correct>
                 </div>
                 <div class="ContactInformation-field mt-4">
                     <div class="ContactInformation-label fs-22px">
                         {{ 'Teléfono' }}
                     </div>
-                    <div class="ContactInformation-input">
+                    <div class="ContactInformation-input" style="display: flex;">
                         <app-phone-input
-                            formControlName="contactPhone"
+                            [formControlName]="'contactPhone'"
+                            [errorRequired]="'paxForms.contactInformation.contactEmail'"
+                            [textControl]="f.contactPhone"
+                            className="contactInformationMessage"
+                            [formGroup]="contactInfoForm"
+                            [nameInput]="'contactPhone'"
+                            classNameIcon="contactInformationMessage"
+                            styleInput="display: flex;"
                         >
-                        <!-- controlTel="contactPhone"
-                            [nameForm]="contactInfoForm" -->
                         </app-phone-input>
                     </div>
-                    <app-icon-form-correct
-                        className="ContactInformation-formCorrect"
-                        idField="contactPhone"
-                        [nameForm]="contactInfoForm"
-                    ></app-icon-form-correct>
                 </div>
                 <div class="ContactInformation-field mt-4">
                     <div class="ContactInformation-label">

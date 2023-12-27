@@ -460,7 +460,11 @@
       "addressDestination":"Esta información es requerida,  favor de ingresarla.",
       "cityDestination": "Ingrese una ciudad de méxico"
     },
-    "contactInformation":{},
+    "contactInformation":{
+      "contactEmail": "Esta información es requerida, Por favor ingrésala.",
+      "contactPhone": "Esta información es requerida, Por favor ingrésala."
+    }
+    ,
     "residence":{},
     "passport":{},
     "visa":{},

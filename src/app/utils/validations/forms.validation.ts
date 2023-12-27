@@ -59,4 +59,33 @@ export default class FormsValidation {
         }
       };
     }
+
+    static emailContactInformation(message="validationsForms.emailMatch") {
+      return (control: AbstractControl): ValidationErrors | null => {
+        let validate = false
+        const regExp = new RegExp(/^\w+([\.-]?\w+)*@\w+([\/\w+/]?\w+)*(\.[A-Z]{2,4})+$/i);
+        if(!control.value) return null;
+        if (control.value && regExp.test(control.value)) {
+          validate = true;
+        }
+        else {
+            validate = false;
+        }
+        return validate ? null : {nameForm: message};
+    };
+    }
+
+    static phoneContactInformation(message="validationsForms.phoneMatch") {
+      return (control: AbstractControl): ValidationErrors | null => {
+        let validate = false
+        if(!control.value) return null;
+        if (control.value) {
+          validate = true;
+        }
+        else {
+            validate = false;
+        }
+        return validate ? null : {nameForm: message};
+    };
+    }
 }
