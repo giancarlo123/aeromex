@@ -44,7 +44,7 @@ export class VisaComponent implements OnInit {
       destinationCheck: [false],
       visaCheck: [false],
       broadcastDate: ['', [Validators.required, FormsValidation.broadcastDate()]],
-      expirationDate: ['', [Validators.required, Validators.email]],
+      expirationDate: ['', [Validators.required, FormsValidation.expireDate()]],
     });
 
     this.keyboardService.getStatusKeyboard().subscribe({
@@ -70,6 +70,8 @@ export class VisaComponent implements OnInit {
   }
 
   onSubmit() {
+    console.log('valores Form ', this.visaForm.value);
+    return
     if (this.visaForm.valid) {
       console.log('valores Form ', this.visaForm.value);
     }

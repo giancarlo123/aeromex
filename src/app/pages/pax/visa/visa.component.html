@@ -207,6 +207,8 @@
             [textControlYear]="formCtrl.expirationDateYe"
             [nameInputYear]="'expirationDateYe'"
             [placeholderYear]="'YYYY'"
+            [textControlDate]="formCtrl.expirationDate"
+            [formControlName]="'expirationDate'"
             ></am-date-form>
 
             <am-input-form
@@ -241,7 +243,8 @@
   (back)="onBack()"
   [showBack]="true"
   [showContinue]="true"
-  [isDisbaleContinue]="!this.visaForm.valid"
+
   textContinue="SIGUENTE"
   textOnBack="REGRESAR"
+  (continue)="onSubmit()"
 ></app-am-footer>

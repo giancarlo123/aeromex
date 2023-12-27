@@ -97,19 +97,6 @@ export default class FormsValidation {
     };
   }
 
-
-    static birthDate(controlDay: string, controlMonth: string, controlYear: string) {
-      return (formGroup: FormGroup) => {
-        const control = formGroup.controls[controlDay];
-        const matchingControl = formGroup.controls[controlMonth];
-        if (control.value === matchingControl.value) {
-          matchingControl.setErrors(null);
-        }else {
-          matchingControl.setErrors({ confirmarCamposError: true });
-        }
-      };
-    }
-
     static emailContactInformation(message="validationsForms.emailMatch") {
       return (control: AbstractControl): ValidationErrors | null => {
         let validate = false
@@ -141,20 +128,24 @@ export default class FormsValidation {
 
 
 
-  static expireDate(
-    controlDay,
-    controlMonth,
-    controlYear,
-    controlExpireDate: any
-  ) {
-    return (formGroup: FormGroup) => {
-      const control = formGroup.controls[controlDay];
-      const matchingControl = formGroup.controls[controlMonth];
-      if (control.value === matchingControl.value) {
-        matchingControl.setErrors(null);
+  static expireDate(message = 'validationsForms.dateRequired'): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      if (!control.value) return null;
+      let validate = false;
+      var today = new Date();
+      today = new Date(today);
+      today.setDate(today.getDate());
+      const regExp = new RegExp(/^(\d{4})(\/|-)([0-9]|[0][1-9]|1[0-2])(\/|-)([0-2][0-9]|3[0-1])$/);
+      if (regExp.test(control.value)) {
+        var day = Number(control.value.split('-')[2]);
+        var month = Number(control.value.split('-')[1]) - 1;
+        var year = Number(control.value.split('-')[0]);
+        var dateOfVisaExpirationDate = new Date(year, month, day);
+        validate = dateOfVisaExpirationDate > today;
       } else {
-        matchingControl.setErrors({ confirmarCamposError: true });
+        validate = false;
       }
+      return validate ? null : { nameForm: message };
     };
   }
 }
