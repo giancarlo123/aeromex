@@ -50,7 +50,7 @@ export class DestinationAddressComponent implements OnInit {
   }
 
   onBack() {
-    console.log('Back');
+    this.router.navigate(['/pax/contactInformation']);
   }
 
   onSubmit() {
@@ -59,6 +59,8 @@ export class DestinationAddressComponent implements OnInit {
       this.currentPax.paxInfo.destinationAddress = this.destinationAddressForm.value;
 
       this._passengerService.setPaxInfo(this.currentPax);
+
+      this.router.navigate(['/pax/emergency-contact']);
     }
   }
 

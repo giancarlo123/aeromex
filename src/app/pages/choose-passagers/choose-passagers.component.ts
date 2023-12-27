@@ -94,7 +94,11 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   openModal(): void {
-    let passangerList = []
+
+    this.router.navigate(['/pax/contactInformation']);
+
+    //TODO: Descomentar y acomodar el redireccionamiento
+    /* let passangerList = []
     this.passengers.forEach(element => {
       if (element.isSelectedToCheckin == true) {
         passangerList.push(element)
@@ -115,7 +119,7 @@ export class ChoosePassagersComponent implements OnInit {
         complete: () => {
         }
       });
-    }
+    } */
   }
 
   open(): void {
