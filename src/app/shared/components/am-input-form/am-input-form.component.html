@@ -16,10 +16,13 @@
           class="form-control"
           [maxlength]="maxlength"
           [ngClass]="{
-              'input--error': (textControl.touched && textControl.invalid)
+              'input--error': (textControl?.touched && textControl.invalid)
           }"
           [type]="typeInput"
+          [(ngModel)]="val"
+          [nameList]="nameList"
       >
+      <img (click)="onDelete()" class="icon-close" src="./assets/images/forms/am-delete.svg" alt="delete">
   </div>
   <app-icon-form-correct
       [className]="classNameIcon"

@@ -11,17 +11,28 @@
     width: 250px;
   }
 
-  input {
-    color: black;
-    height: 50px;
+  .AmInputForm-input{
     width: 384px;
+    position: relative;
 
-    &.input--error {
-      background: $yellow-error;
+    input {
+      color: black;
+      height: 50px;
+      width: 100%;
+
+      &.input--error {
+        background: $yellow-error;
+      }
+    }
+    .icon-close{
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      top: 12.5px;
+      right: 10px;
+      cursor: pointer;
     }
   }
-
-
 }
 
 .contactInformation {
