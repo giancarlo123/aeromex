@@ -39,14 +39,13 @@ export class VisaComponent implements OnInit {
       expirationDateDd: ['', [Validators.required, FormsValidation.dayMatch()]],
       expirationDateMo: ['', [Validators.required, FormsValidation.monthMatch()]],
       expirationDateYe: ['', [Validators.required, FormsValidation.yearMatch()]],
-      issuingCity: ['', [Validators.required, Validators.email]],
-      destinationCountry: ['', [Validators.required, Validators.email]],
-      destinationCheck: [false, Validators.required],
-      visaCheck: [false, Validators.required],
+      issuingCity: ['', [Validators.required]],
+      destinationCountry: ['', [Validators.required]],
+      destinationCheck: [false],
+      visaCheck: [false],
       broadcastDate: ['', [Validators.required, FormsValidation.broadcastDate()]],
       expirationDate: ['', [Validators.required, Validators.email]],
-    }
-    );
+    });
 
     this.keyboardService.getStatusKeyboard().subscribe({
       next: res => {

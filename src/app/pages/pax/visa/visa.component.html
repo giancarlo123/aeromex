@@ -63,181 +63,173 @@
               </label>
             </div>
           </div>
+          <div *ngIf="!isChecked">
+            <am-input-form
+              [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+              [formControlName]= "'type'"
+              [formGroup]="visaForm"
+              [label] = "'visaInfo.type'"
+              [nameInput] = "'type'"
+              [placeholder]="'visaInfo.type'"
+              [textControl]="formCtrl.type"
+              [nameList]="'visaType'"
+            ></am-input-form>
 
-          <am-input-form *ngIf="!isChecked"
-            [errorRequired]="'paxForms.destinationAddress.addressDestination'"
-            [formControlName]= "'type'"
+            <am-input-form
+              [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+              [formControlName]= "'numberVisa'"
+              [formGroup]="visaForm"
+              [label] = "'visaInfo.numberVisa'"
+              [nameInput] = "'numberVisa'"
+              [placeholder]="'visaInfo.numberVisa'"
+              [textControl]="formCtrl.numberVisa"
+            ></am-input-form>
+
+            <am-date-form
+            [label]="'visaInfo.broadcastDate'"
             [formGroup]="visaForm"
-            [label] = "'visaInfo.type'"
-            [nameInput] = "'type'"
-            [placeholder]="'visaInfo.type'"
-            [textControl]="formCtrl.type"
-          ></am-input-form>
+            [textControlDay]="formCtrl.broadcastDateDay"
+            [nameInputDay]="'broadcastDateDay'"
+            [placeholderDay]="'DD'"
+            [textControlMonth]="formCtrl.broadcastDateM"
+            [nameInputMonth]="'broadcastDateM'"
+            [placeholderMonth]="'MM'"
+            [textControlYear]="formCtrl.broadcastDateY"
+            [nameInputYear]="'broadcastDateY'"
+            [placeholderYear]="'YYYY'"
+            [textControlDate]="formCtrl.broadcastDate"
+            [formControlName]="'broadcastDate'"
+            ></am-date-form>
 
-          <am-input-form *ngIf="!isChecked"
-            [errorRequired]="'paxForms.destinationAddress.addressDestination'"
-            [formControlName]= "'numberVisa'"
+            <!--<div class="AMVisa-field mt-4">
+              <div class="AMVisa-label fs-18px">
+                {{ "visaInfo.broadcastDate" | translate }}
+              </div>
+              <div class="AMVisa-input-date d-flex align-items-center gap-1">
+                <input
+                  appAmKeyboard
+                  autocomplete="off"
+                  class="AMVisa-date form-control input-control"
+                  [currentFormGroup]="visaForm"
+                  formControlName="broadcastDateDay"
+                  id="broadcastDateDay"
+                  [isFloat]="false"
+                  placeholder="DD"
+                  [showNav]="true"
+                  type="number"
+                  maxlength="2"
+                />
+                <input
+                  appAmKeyboard
+                  autocomplete="off"
+                  class="AMVisa-date form-control input-control"
+                  [currentFormGroup]="visaForm"
+                  formControlName="broadcastDateM"
+                  id="broadcastDateM"
+                  [isFloat]="false"
+                  placeholder="MM"
+                  [showNav]="true"
+                  type="number"
+                  maxlength="2"
+                />
+                <input
+                  appAmKeyboard
+                  autocomplete="off"
+                  class="AMVisa-date form-control input-control"
+                  [currentFormGroup]="visaForm"
+                  formControlName="broadcastDateY"
+                  id="broadcastDateY"
+                  [isFloat]="false"
+                  placeholder="YYYY"
+                  [showNav]="true"
+                  type="number"
+                  maxlength="4"
+                />
+              </div>
+            </div>-->
+
+            <!--<div class="AMVisa-field mt-4 mb-4">
+              <div class="AMVisa-label fs-18px">
+                {{ "visaInfo.expirationDate" | translate }}
+              </div>
+              <div class="AMVisa-input-date d-flex align-items-center gap-1">
+                <input
+                  appAmKeyboard
+                  autocomplete="off"
+                  class="AMVisa-date form-control input-control"
+                  [currentFormGroup]="visaForm"
+                  formControlName="expirationDateDd"
+                  id="expirationDateDd"
+                  [isFloat]="false"
+                  placeholder="DD"
+                  [showNav]="true"
+                  type="number"
+                  maxlength="2"
+                />
+                <input
+                  appAmKeyboard
+                  autocomplete="off"
+                  class="AMVisa-date form-control input-control"
+                  [currentFormGroup]="visaForm"
+                  formControlName="expirationDateMo"
+                  id="expirationDateMo"
+                  [isFloat]="false"
+                  placeholder="MM"
+                  [showNav]="true"
+                  type="number"
+                  maxlength="2"
+                />
+                <input
+                  appAmKeyboard
+                  autocomplete="off"
+                  class="AMVisa-date form-control input-control"
+                  [currentFormGroup]="visaForm"
+                  formControlName="expirationDateYe"
+                  id="expirationDateYe"
+                  [isFloat]="false"
+                  placeholder="YYYY"
+                  [showNav]="true"
+                  type="number"
+                  maxlength="4"
+                />
+              </div>
+            </div>-->
+
+            <am-date-form
+            [label]="'visaInfo.expirationDate'"
             [formGroup]="visaForm"
-            [label] = "'visaInfo.numberVisa'"
-            [nameInput] = "'numberVisa'"
-            [placeholder]="'visaInfo.numberVisa'"
-            [textControl]="formCtrl.numberVisa"
-          ></am-input-form>
+            [textControlDay]="formCtrl.expirationDateDd"
+            [nameInputDay]="'expirationDateDd'"
+            [placeholderDay]="'DD'"
+            [textControlMonth]="formCtrl.expirationDateMo"
+            [nameInputMonth]="'expirationDateMo'"
+            [placeholderMonth]="'MM'"
+            [textControlYear]="formCtrl.expirationDateYe"
+            [nameInputYear]="'expirationDateYe'"
+            [placeholderYear]="'YYYY'"
+            ></am-date-form>
 
-          <am-date-form *ngIf="!isChecked"
-          [label]="'visaInfo.broadcastDate'"
-          [formGroup]="visaForm"
-          [textControlDay]="formCtrl.broadcastDateDay"
-          [nameInputDay]="'broadcastDateDay'"
-          [placeholderDay]="'DD'"
-          [textControlMonth]="formCtrl.broadcastDateM"
-          [nameInputMonth]="'broadcastDateM'"
-          [placeholderMonth]="'MM'"
-          [textControlYear]="formCtrl.broadcastDateY"
-          [nameInputYear]="'broadcastDateY'"
-          [placeholderYear]="'YYYY'"
-          [textControlDate]="formCtrl.broadcastDate"
-          [formControlName]="'broadcastDate'"
-          ></am-date-form>
+            <am-input-form
+              [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+              [formControlName]= "'issuingCity'"
+              [formGroup]="visaForm"
+              [label] = "'visaInfo.issuingCity'"
+              [nameInput] = "'issuingCity'"
+              [placeholder]="'visaInfo.issuingCity'"
+              [textControl]="formCtrl.issuingCity"
+            ></am-input-form>
 
-          <!--<div class="AMVisa-field mt-4" *ngIf="!isChecked">
-            <div class="AMVisa-label fs-18px">
-              {{ "visaInfo.broadcastDate" | translate }}
-            </div>
-            <div class="AMVisa-input-date d-flex align-items-center gap-1">
-              <input
-                appAmKeyboard
-                autocomplete="off"
-                class="AMVisa-date form-control input-control"
-                [currentFormGroup]="visaForm"
-                formControlName="broadcastDateDay"
-                id="broadcastDateDay"
-                [isFloat]="false"
-                placeholder="DD"
-                [showNav]="true"
-                type="number"
-                maxlength="2"
-              />
-              <input
-                appAmKeyboard
-                autocomplete="off"
-                class="AMVisa-date form-control input-control"
-                [currentFormGroup]="visaForm"
-                formControlName="broadcastDateM"
-                id="broadcastDateM"
-                [isFloat]="false"
-                placeholder="MM"
-                [showNav]="true"
-                type="number"
-                maxlength="2"
-              />
-              <input
-                appAmKeyboard
-                autocomplete="off"
-                class="AMVisa-date form-control input-control"
-                [currentFormGroup]="visaForm"
-                formControlName="broadcastDateY"
-                id="broadcastDateY"
-                [isFloat]="false"
-                placeholder="YYYY"
-                [showNav]="true"
-                type="number"
-                maxlength="4"
-              />
-            </div>
-          </div>-->
-
-          <!--<div class="AMVisa-field mt-4 mb-4" *ngIf="!isChecked">
-            <div class="AMVisa-label fs-18px">
-              {{ "visaInfo.expirationDate" | translate }}
-            </div>
-            <div class="AMVisa-input-date d-flex align-items-center gap-1">
-              <input
-                appAmKeyboard
-                autocomplete="off"
-                class="AMVisa-date form-control input-control"
-                [currentFormGroup]="visaForm"
-                formControlName="expirationDateDd"
-                id="expirationDateDd"
-                [isFloat]="false"
-                placeholder="DD"
-                [showNav]="true"
-                type="number"
-                maxlength="2"
-              />
-              <input
-                appAmKeyboard
-                autocomplete="off"
-                class="AMVisa-date form-control input-control"
-                [currentFormGroup]="visaForm"
-                formControlName="expirationDateMo"
-                id="expirationDateMo"
-                [isFloat]="false"
-                placeholder="MM"
-                [showNav]="true"
-                type="number"
-                maxlength="2"
-              />
-              <input
-                appAmKeyboard
-                autocomplete="off"
-                class="AMVisa-date form-control input-control"
-                [currentFormGroup]="visaForm"
-                formControlName="expirationDateYe"
-                id="expirationDateYe"
-                [isFloat]="false"
-                placeholder="YYYY"
-                [showNav]="true"
-                type="number"
-                maxlength="4"
-              />
-            </div>
-          </div>-->
-
-          <am-date-form *ngIf="!isChecked"
-          [label]="'visaInfo.expirationDate'"
-          [formGroup]="visaForm"
-          [textControlDay]="formCtrl.expirationDateDd"
-          [nameInputDay]="'expirationDateDd'"
-          [placeholderDay]="'DD'"
-          [textControlMonth]="formCtrl.expirationDateMo"
-          [nameInputMonth]="'expirationDateMo'"
-          [placeholderMonth]="'MM'"
-          [textControlYear]="formCtrl.expirationDateYe"
-          [nameInputYear]="'expirationDateYe'"
-          [placeholderYear]="'YYYY'"
-          ></am-date-form>
+            <am-select-form
+              [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+              [formControlName]= "'destinationCountry'"
+              [label] = "'visaInfo.destinationCountry'"
+              [placeholder]="'visaInfo.destinationCountry'"
+              [textControl]="formCtrl.destinationCountry"
+              [optionsSelect]="optionsSelect"
+            ></am-select-form>
+          </div>
 
 
-
-          <am-input-form *ngIf="!isChecked"
-            [errorRequired]="'paxForms.destinationAddress.addressDestination'"
-            [formControlName]= "'issuingCity'"
-            [formGroup]="visaForm"
-            [label] = "'visaInfo.issuingCity'"
-            [nameInput] = "'issuingCity'"
-            [placeholder]="'visaInfo.issuingCity'"
-            [textControl]="formCtrl.issuingCity"
-          ></am-input-form>
-
-          <!--<am-input-form *ngIf="!isChecked"
-            [errorRequired]="'paxForms.destinationAddress.addressDestination'"
-            [formControlName]= "'destinationCountry'"
-            [formGroup]="visaForm"
-            [label] = "'visaInfo.destinationCountry'"
-            [nameInput] = "'destinationCountry'"
-            [placeholder]="'visaInfo.destinationCountry'"
-            [textControl]="formCtrl.destinationCountry"
-            (click)="openCountries()"
-          ></am-input-form>-->
-          <am-select-form *ngIf="!isChecked"
-            [errorRequired]="'paxForms.destinationAddress.addressDestination'"
-            [formControlName]= "'destinationCountry'"
-            [label] = "'visaInfo.destinationCountry'"
-            [placeholder]="'visaInfo.destinationCountry'"
-            [textControl]="formCtrl.destinationCountry"
-            [optionsSelect]="optionsSelect"
-          ></am-select-form>
         </form>
       </div>
     </div>
@@ -249,6 +241,7 @@
   (back)="onBack()"
   [showBack]="true"
   [showContinue]="true"
+  [isDisbaleContinue]="!this.visaForm.valid"
   textContinue="SIGUENTE"
   textOnBack="REGRESAR"
 ></app-am-footer>

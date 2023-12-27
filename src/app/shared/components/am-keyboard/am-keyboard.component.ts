@@ -4,6 +4,8 @@ import { UntypedFormControl } from '@angular/forms';
 import { LoyaltyPrograms, LoyaltyProgramsModel, KeyModel } from '@models/index';
 import {AmKeyboardService} from "@components/am-keyboard/am-keyboard.service";
 import {ListInt} from "@interfaces/*";
+import { LocalDataService } from '@app/services/local-data.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-am-keyboard',
@@ -35,13 +37,18 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
   keyBoard: Array<Array<KeyModel>> = [];
 
   optionsList: Array<any> = [];
+  currentLang:string;
+
   constructor(
-    private keboardServ: AmKeyboardService
+    private keboardServ: AmKeyboardService,
+    private _localServ: LocalDataService,
+    private _traslateService: TranslateService,
   ) {}
   ngOnDestroy(): void {}
 
   ngOnInit(): void {
     this.loadKeyboard();
+    this.currentLang = this._traslateService.currentLang.replace("-", "_");
   }
 
   onNext() {
@@ -146,7 +153,11 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
       case 'loyaltyPrograms':
         list = LoyaltyPrograms.getloyaltyProgram();
         break;
-
+      case 'visaType':
+        this._localServ.getVisaType().subscribe(res=> {
+          this.optionsList = res.map((item, index: number) => ({value: item.id, description: item[this.currentLang], selected: index === 0} ))
+        });
+        break;
       default:
         break;
     }
@@ -165,8 +176,12 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
 
         break;
 
+      case 'visaType':
+          this.currentFormCtr.setValue(item.description);
+        break;
       default:
         break;
     }
+    this.keboardServ.destroy(true);
   }
 }
