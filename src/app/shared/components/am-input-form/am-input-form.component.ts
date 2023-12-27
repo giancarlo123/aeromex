@@ -32,12 +32,13 @@ export class AmInputFormComponent implements ControlValueAccessor {
   @Input() textControl;
   @Input() typeInput = 'text';
 
+  val:string;
 
   constructor() {}
 
   //#region ControlValueAccessor
   writeValue(value: any): void {
-    //this.value = value;
+    this.value = value;
   }
   registerOnChange(fn: any): void {
     this.onChange = fn;
@@ -56,4 +57,16 @@ export class AmInputFormComponent implements ControlValueAccessor {
 
   onChange: any = () => {};
   onTouched: any = () => {};
+
+  set value(val){
+    this.val = val
+    this.onChange(val)
+    if(val){
+      this.onTouched(val)
+    }
+  }
+
+  onDelete(){
+    this.value = ''
+  }
 }

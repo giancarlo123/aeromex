@@ -31,8 +31,8 @@ export class VisaComponent implements OnInit {
 
   ngOnInit(): void {
     this.visaForm = this._formBuilder.group({
-      type: ['', [Validators.required, Validators.email]],
-      numberVisa: ['', [Validators.required, Validators.email]],
+      type: ['', [Validators.required]],
+      numberVisa: ['', [Validators.required]],
       broadcastDateDay: ['', [Validators.required, FormsValidation.dayMatch()]],
       broadcastDateM: ['', [Validators.required, FormsValidation.monthMatch()]],
       broadcastDateY: ['', [Validators.required, FormsValidation.yearMatch()]],
