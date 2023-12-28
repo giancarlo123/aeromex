@@ -9,6 +9,7 @@ import {MessagesService} from "@services/messages.service";
 import { PassengerService } from '@app/services/passenger.service';
 import { Passenger, Reservation } from '@app/models';
 import FormsValidation from '@app/utils/validations/forms.validation';
+import { REGEX } from '@app/enums/regex.enum';
 
 
 @Component({
@@ -39,9 +40,9 @@ export class EmergencyContactComponent implements OnInit {
     this.currentPax = this._passengerService.getCurrentPassenger();
     const contactEmergency = this.currentPax?.paxInfo?.contactEmergency || null;
     this.contactInfoForm = this.formBuilder.group({
-      contactEmergencyName: [contactEmergency ? contactEmergency.contactEmergencyName : '', [Validators.required, Validators.pattern('^[a-zA-Z ]{1,30}$')]],
+      contactEmergencyName: [contactEmergency ? contactEmergency.contactEmergencyName : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
       contactEmergenPhone: [contactEmergency ? contactEmergency.contactEmergenPhone : '', [Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
-      contactEmergenCountry: [contactEmergency ? contactEmergency.contactEmergenCountry : '', [Validators.required, Validators.pattern('^[a-zA-Z ]{1,30}$')]],
+      contactEmergenCountry: [contactEmergency ? contactEmergency.contactEmergenCountry : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
       contactEmergenRelationship: [contactEmergency ? contactEmergency.contactEmergenRelationship : '', [Validators.required]],
     });
 

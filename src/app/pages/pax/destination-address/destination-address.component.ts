@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { REGEX } from '@app/enums/regex.enum';
 import { Passenger } from '@app/models';
 import { PassengerService } from '@app/services/passenger.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
@@ -31,11 +32,11 @@ export class DestinationAddressComponent implements OnInit {
 
     this.destinationAddressForm = this.formBuilder.group({ //es importante el orden en que se declara aqui
       destinationCheck: [destinationAddress ? destinationAddress.destinationCheck : false],
-      addressDestination: [destinationAddress ? destinationAddress.addressDestination : '', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],
-      cityDestination: [destinationAddress ? destinationAddress.cityDestination : '', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],
-      stateDestination: [destinationAddress ? destinationAddress.stateDestination : '', [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')]],
-      postalCodeDestination: [destinationAddress ? destinationAddress.postalCodeDestination : '', [Validators.required, Validators.pattern('^[0-9]{5}$')]],
-      arrivalDestination: [destinationAddress ? destinationAddress.arrivalDestination : '', this.isChecked ? [Validators.required, Validators.pattern('^[a-zA-Z0-9 ]{1,30}$')] : null],
+      addressDestination: [destinationAddress ? destinationAddress.addressDestination : '', [Validators.required, Validators.pattern(REGEX.ALF_1_30)]],
+      cityDestination: [destinationAddress ? destinationAddress.cityDestination : '', [Validators.required, Validators.pattern(REGEX.ALF_1_30)]],
+      stateDestination: [destinationAddress ? destinationAddress.stateDestination : '', [Validators.required, Validators.pattern(REGEX.ALF_1_30)]],
+      postalCodeDestination: [destinationAddress ? destinationAddress.postalCodeDestination : '', [Validators.required, Validators.pattern(REGEX.NUM_5)]],
+      arrivalDestination: [destinationAddress ? destinationAddress.arrivalDestination : '', this.isChecked ? [Validators.required, Validators.pattern(REGEX.ALF_1_30)] : null],
     });
 
     this.keyboardService.getStatusKeyboard().subscribe({
@@ -72,13 +73,13 @@ export class DestinationAddressComponent implements OnInit {
     const arrivalDestination = this.destinationAddressForm.get('arrivalDestination');
 
     if (this.isChecked) {
-      arrivalDestination.setValidators([Validators.required]);
+      arrivalDestination.setValidators([Validators.required, Validators.pattern(REGEX.ALF_1_30)]);
 
       addressDestination.clearValidators();
       postalCodeDestination.clearValidators();
     } else {
-      addressDestination.setValidators([Validators.required]);
-      postalCodeDestination.setValidators([Validators.required]);
+      addressDestination.setValidators([Validators.required, Validators.pattern(REGEX.ALF_1_30)]);
+      postalCodeDestination.setValidators([Validators.required, Validators.pattern(REGEX.NUM_5)]);
 
       arrivalDestination.clearValidators();
     }
