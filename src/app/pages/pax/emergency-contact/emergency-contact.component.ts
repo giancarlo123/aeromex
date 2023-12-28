@@ -25,7 +25,6 @@ export class EmergencyContactComponent implements OnInit {
   currentLang = '';
   currentPax: Passenger;
   passengers: Passenger[] = [];
-  countries: CountriesInt[] = [];
 
   constructor(private router: Router,
     private formBuilder: FormBuilder,
@@ -39,12 +38,11 @@ export class EmergencyContactComponent implements OnInit {
   ngOnInit(): void {
     this.currentPax = this._passengerService.getCurrentPassenger();
     const contactEmergency = this.currentPax?.paxInfo?.contactEmergency || null;
-console.log('contactEmergency', contactEmergency,this.currentPax)
     this.contactInfoForm = this.formBuilder.group({
       contactEmergencyName: [contactEmergency ? contactEmergency.contactEmergencyName : '', [Validators.required, Validators.pattern('^[a-zA-Z ]{1,30}$')]],
       contactEmergenPhone: [contactEmergency ? contactEmergency.contactEmergenPhone : '', [Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
       contactEmergenCountry: [contactEmergency ? contactEmergency.contactEmergenCountry : '', [Validators.required, Validators.pattern('^[a-zA-Z ]{1,30}$')]],
-      contactEmergenRelationship: [contactEmergency ? contactEmergency.contactEmergenRelationship : '', [Validators.required, Validators.pattern('^[a-zA-Z ]{1,30}$')]],
+      contactEmergenRelationship: [contactEmergency ? contactEmergency.contactEmergenRelationship : '', [Validators.required]],
     });
 
     this.keyboardService.getStatusKeyboard().subscribe({
@@ -102,55 +100,6 @@ console.log('contactEmergency', contactEmergency,this.currentPax)
 
   }
 
-  // showModal() {
-  //   const backup = this.relationShip[0] || null ;
-  //   this.relationShip = [];
-  //   const options: SelectModalDataRelation = {
-  //     title: 'modalSelectRelation.relation.title',
-  //     subtitle: 'modalSelectRelation.relation.subtitle',
-  //     notice: 'modalSelectRelation.relation.notice',
-  //     list: this.localServ.relationShip
-  //   }
-  //   this.massageServ.showListSelect(options)
-  //     .then(res => {
-  //       this.relationShip.push(res);
-  //       setTimeout(() => {
-  //         this.contactInfoForm.get('contactRelationship').setValue(res.relation);
-  //       }, 400)
-
-  //     })
-  //     .catch(() => {
-  //       if (backup) {
-  //         this.relationShip.push(backup)
-  //       }
-  //     })
-  //     .finally()
-  // }
-
-  showModal() {
-    const backup = this.countries[0] || null ;
-    this.countries = [];
-    const options: SelectModalData = {
-      title: 'modalSelect.residence.title',
-      subtitle: 'modalSelect.residence.subtitle',
-      notice: 'modalSelect.residence.notice',
-      list: this.localServ.countries
-    }
-    this.massageServ.showListSelect(options)
-      .then(res => {
-        this.countries.push(res);
-        setTimeout(() => {
-          this.contactInfoForm.get('contactRelationship').setValue(res.country);
-        }, 400)
-
-      })
-      .catch(() => {
-        if (backup) {
-          this.countries.push(backup)
-        }
-      })
-      .finally()
-  }
 
   clearField(field) {
     this.relationShip = []

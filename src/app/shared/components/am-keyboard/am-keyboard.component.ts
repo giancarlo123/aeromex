@@ -158,6 +158,12 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
           this.optionsList = res.map((item, index: number) => ({value: item.id, description: item[this.currentLang], selected: index === 0} ))
         });
         break;
+        case 'relationType':
+        this._localServ.getRelationShipType().subscribe(res=> {
+          this.optionsList = res.map((item, index: number) => ({value: item.id, description: item[this.currentLang], selected: index === 0} ))
+        });
+        break;
+
       default:
         break;
     }
@@ -177,6 +183,10 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
         break;
 
       case 'visaType':
+          this.currentFormCtr.setValue(item.description);
+        break;
+
+        case 'relationType':
           this.currentFormCtr.setValue(item.description);
         break;
       default:
