@@ -29,6 +29,7 @@ export class ContactInformationComponent implements OnInit {
 
   ngOnInit() {
     this.currentPax = this._passengerService.getCurrentPassenger();
+
     const contactInformation = this.currentPax?.paxInfo?.contactInformation || null;
 
     this.contactInfoForm = this.formBuilder.group({
@@ -62,5 +63,9 @@ export class ContactInformationComponent implements OnInit {
 
       this.router.navigate(['/pax/destinationAddress']);
     }
+  }
+
+  onDelete(){
+    this.contactInfoForm.get('contactEmail')?.setValue('');
   }
 }
