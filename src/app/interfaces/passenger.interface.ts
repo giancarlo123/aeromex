@@ -29,6 +29,7 @@ export interface SeatPassanger {
 export interface PaxInfoInt {
   destinationAddress?: DestinationAddressInt;
   contactInformation?: ContactInformationInt;
+  contactEmergency?: contactEmergencyInt;
 }
 
 export interface DestinationAddressInt {
@@ -44,4 +45,12 @@ export interface ContactInformationInt {
   contactEmail?: String;
   contactPhone?: Number;
   contactCheck?: Boolean;
+}
+
+export interface contactEmergencyInt {
+  contactNameContact?: String;
+contactPhone?: Number;
+contactCountry?: String;
+contactRelationship?: String;
+
 }
