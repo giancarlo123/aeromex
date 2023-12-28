@@ -31,9 +31,7 @@
                   <input
                     formControlName="destinationCheck"
                     (change)="toggleChecked()"
-                    [checked]="isChecked"
                     id="destinationCheck"
-                    required
                     type="checkbox"
                   />
                   <span class="checkmark"></span>
@@ -51,8 +49,8 @@
                 <label class="custom-checkbox">
                   <input
                     formControlName="visaCheck"
+                    (change)="toggleChecked()"
                     id="visaCheck"
-                    required
                     type="checkbox"
                   />
                   <span class="checkmark"></span>
@@ -63,7 +61,7 @@
               </label>
             </div>
           </div>
-          <div *ngIf="!isChecked">
+          <div *ngIf="visaInfo">
             <am-input-form
               [errorRequired]="'paxForms.destinationAddress.addressDestination'"
               [formControlName]= "'type'"
