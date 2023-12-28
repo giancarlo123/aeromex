@@ -135,22 +135,22 @@
                   <am-input-form *ngIf="!isChecked"
                   [errorRequired]="'Requerido'"
                   [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
-                  [formControlName]="'contactNameContact'"
+                  [formControlName]="'contactEmergencyName'"
                   [formGroup]="contactInfoForm"
                   [label]="'Nombre Contacto'"
-                  [nameInput]="'contactNameContact'"
-                  [textControl]="f.contactNameContact"
+                  [nameInput]="'contactEmergencyName'"
+                  [textControl]="formCtrl.contactEmergencyName"
                   [maxlength]="30"
                 >
                 </am-input-form>
                 <am-input-form *ngIf="!isChecked"
                   [errorRequired]="'Requerido'"
                   [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
-                  [formControlName]="'contactCountry'"
+                  [formControlName]="'contactEmergenCountry'"
                   [formGroup]="contactInfoForm"
                   [label]="'País'"
-                  [nameInput]="'contactCountry'"
-                  [textControl]="f.contactCountry"
+                  [nameInput]="'contactEmergenCountry'"
+                  [textControl]="formCtrl.contactEmergenCountry"
                   [maxlength]="30"
                 >
                 </am-input-form>
@@ -161,12 +161,12 @@
             </div>
             <div class="AMContactEmergency-input" style="display: flex;">
               <app-phone-input
-                  [formControlName]="'contactPhone'"
+                  [formControlName]="'contactEmergenPhone'"
                   [errorRequired]="'paxForms.contactInformation.contactEmail'"
-                  [textControl]="f.contactPhone"
+                  [textControl]="formCtrl.contactEmergenPhone"
                   className="AMContactEmergency"
                   [formGroup]="contactInfoForm"
-                  [nameInput]="'contactPhone'"
+                  [nameInput]="'contactEmergenPhone'"
                   classNameIcon="contactInformationMessage"
                   styleInput="display: flex;"
               >
@@ -174,12 +174,12 @@
           </div>
             <app-icon-form-correct
                 className="AMContactEmergency-formCorrect"
-                idField="contactPhone"
+                idField="contactEmergenPhone"
                 [nameForm]="contactInfoForm"
             ></app-icon-form-correct>
         </div>
 
-          <div class="AMContactEmergency-field mt-4" *ngIf="!isChecked">
+          <!-- <div class="AMContactEmergency-field mt-4" *ngIf="!isChecked">
             <div class="AMContactEmergency-label fs-18px">
               {{ 'contactEmergency.relationship' | translate}}
             </div>
@@ -193,7 +193,7 @@
                 (click)="showModal()"
                 autocomplete="off"
               >
-                <option [value]="item.es_MX" *ngFor="let item of relationShip">
+                <option [value]="item.country" *ngFor="let item of countries">
                   {{ item[currentLang] }}
                 </option>
               </select>
@@ -207,7 +207,19 @@
                 idField="contactRelationship"
                 [nameForm]="contactInfoForm"
             ></app-icon-form-correct>
-        </div>
+        </div> -->
+
+        <am-input-form *ngIf="!isChecked"
+                  [errorRequired]="'Requerido'"
+                  [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
+                  [formControlName]="'contactEmergenRelationship'"
+                  [formGroup]="contactInfoForm"
+                  [label]="'Relación'"
+                  [nameInput]="'contactEmergenRelationship'"
+                  [textControl]="formCtrl.contactEmergenRelationship"
+                  [maxlength]="30"
+                >
+                </am-input-form>
 
             </form>
         </div>

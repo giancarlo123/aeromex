@@ -48,9 +48,9 @@ export interface ContactInformationInt {
 }
 
 export interface contactEmergencyInt {
-  contactNameContact?: String;
-contactPhone?: Number;
-contactCountry?: String;
-contactRelationship?: String;
+contactEmergencyName?: String;
+contactEmergenPhone?: Number;
+contactEmergenCountry?: String;
+contactEmergenRelationship?: String;
 
 }
