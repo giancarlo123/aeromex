@@ -389,6 +389,13 @@
       "notice": "Selecciona abajo el país de residencia"
     }
   },
+  "modalSelectRelation": {
+    "relation": {
+      "title": "Tipo de relación",
+      "subtitle": "Ingresa el tipo de relación",
+      "notice": "Selecciona abajo el tipo de relación"
+    }
+  },
   "errors":{
     "pnrLookup":{
       "reservationPnrNotFound":{
