@@ -5,7 +5,7 @@
 <div class="ContactInformation text-am-white">
   <div class="ContactInformation-container" [ngClass]="{ 'ContactInformation-container--keyboard-active': isShowKeyboard }">
     <div class="ContactInformation-title fs-64px">
-        {{ 'Información de John' }}
+        {{ 'Información de ' + currentPax?.firstName }}
     </div>
     <div class="ContactInformation-description fs-28px fw-light-x lh-38px">
         {{ 'Por favor, facilite su información de contacto.' }}
@@ -26,20 +26,37 @@
                     <div class="ContactInformation-label fs-22px">
                         {{ 'Correo electrónico' }}
                     </div>
-                    <div class="ContactInformation-input">
-                        <am-input-form
-                        [errorRequired]="'paxForms.contactInformation.contactEmail'"
-                        [formControlName]="'contactEmail'"
-                        [formGroup]="contactInfoForm"
-                        [nameInput]="'contactEmail'"
-                        [textControl]="f.contactEmail"
-                        className="contactInformation"
-                        classNameMessage="contactInformationMessage"
-                        classNameIcon="contactInformationMessage"
-                      >
-                      </am-input-form>
+                    <div class="ContactInformation-input" >
+                
+                      <input
+                      [formControl]="$any(f.contactEmail)"
+                      [currentFormGroup]="contactInfoForm"
+                      [formControlName]="'contactEmail'"
+                      id='contactEmail'
+                      class="form-control input-control"
+                      [isFloat]="false"
+                      appAmKeyboard
+                      autocomplete="off"
+                      [ngClass]="{
+                          'error_box': (f.contactEmail?.touched && f.contactEmail.invalid)
+                      }"
+                      type="text"
+                  />
+                    <img *ngIf="f.contactEmail.value" (click)="onDelete()" class="icon-close" src="./assets/images/forms/am-delete.svg" alt="delete">
                     </div>
+                    <app-icon-form-correct
+                [fieldInput]="f.contactEmail"
+                className="contactInformationMessage"
+            ></app-icon-form-correct>
+            <app-form-error-message
+                [fieldInput]="f.contactEmail"
+                [errorRequired]="'paxForms.contactInformation.contactEmail'"
+                className="contactInformationMessage"
+            ></app-form-error-message>
                 </div>
+               
+               
+       
                 <div class="ContactInformation-field mt-4">
                     <div class="ContactInformation-label fs-22px">
                         {{ 'Teléfono' }}
@@ -53,7 +70,7 @@
                             [formGroup]="contactInfoForm"
                             [nameInput]="'contactPhone'"
                             classNameIcon="contactInformationMessage"
-                            styleInput="display: flex;"
+                            styleInput="display: flex; align-items: center;"
                         >
                         </app-phone-input>
                     </div>
