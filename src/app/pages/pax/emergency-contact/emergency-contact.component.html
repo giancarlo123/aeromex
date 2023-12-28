@@ -40,85 +40,174 @@
                         </label>
                     </div>
                 </div>
-                      <am-input-form *ngIf="!isChecked"
-                      [errorRequired]="'Requerido'"
-                      [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
-                      [formControlName]="'contactNameContact'"
-                      [formGroup]="contactInfoForm"
-                      [label]="'Nombre Contacto'"
-                      [nameInput]="'contactNameContact'"
-                      [textControl]="f.contactNameContact"
-                      [maxlength]="30"
-                    >
-                    </am-input-form>
-
-                      <am-input-form *ngIf="!isChecked"
-                      [errorRequired]="'Requerido'"
-                      [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
-                      [formControlName]="'contactCountry'"
-                      [formGroup]="contactInfoForm"
-                      [label]="'País'"
-                      [nameInput]="'contactCountry'"
-                      [textControl]="f.contactCountry"
-                      [maxlength]="30"
-                    >
-                    </am-input-form>
-
+                <!-- <div class="AMContactEmergency-field" *ngIf="!isChecked">
+                    <div class="AMContactEmergency-label fs-18px">
+                      {{ 'contactEmergency.nameContact' | translate}}
+                    </div>
+                    <div class="AMContactEmergency-input">
+                        <input
+                            appAmKeyboard
+                            autocomplete="off"
+                            class="form-control input-control"
+                            [currentFormGroup]="contactInfoForm"
+                            formControlName="contactNameContact"
+                            id="contactNameContact"
+                            [isFloat]="false"
+                            [showNav]="true"
+                            type="text"
+                        >
+                    </div>
+                    <app-icon-form-correct
+                        className="AMContactEmergency-formCorrect"
+                        idField="contactNameContact"
+                        [nameForm]="contactInfoForm"
+                    ></app-icon-form-correct>
+                </div>
+                <div class="AMContactEmergency-field mt-4" *ngIf="!isChecked">
+                    <div class="AMContactEmergency-label fs-18px">
+                      {{ 'contactEmergency.country' | translate}}
+                    </div>
+                    <div class="AMContactEmergency-input">
+                        <input
+                            appAmKeyboard
+                            autocomplete="off"
+                            class="form-control input-control"
+                            [currentFormGroup]="contactInfoForm"
+                            formControlName="contactCountry"
+                            id="contactCountry"
+                            [isFloat]="false"
+                            [showNav]="true"
+                            type="text"
+                        >
+                    </div>
+                    <app-icon-form-correct
+                        className="AMContactEmergency-formCorrect"
+                        idField="contactCountry"
+                        [nameForm]="contactInfoForm"
+                    ></app-icon-form-correct>
+                </div>
                 <div class="AMContactEmergency-field mt-4" *ngIf="!isChecked">
                   <div class="AMContactEmergency-label fs-18px">
                     {{ 'contactEmergency.phone' | translate}}
                   </div>
-                  <div class="AMContactEmergency-input" style="display: flex;">
-                    <app-phone-input
-                        [formControlName]="'contactPhone'"
-                        [errorRequired]="'paxForms.contactInformation.contactEmail'"
-                        [textControl]="f.contactPhone"
-                        className="AMContactEmergency"
-                        [formGroup]="contactInfoForm"
-                        [nameInput]="'contactPhone'"
-                        classNameIcon="contactInformationMessage"
-                        styleInput="display: flex;"
-                    >
-                    </app-phone-input>
-                </div>
+                  <div class="AMContactEmergency-input">
+                      <input
+                          appAmKeyboard
+                          autocomplete="off"
+                          class="form-control input-control"
+                          [currentFormGroup]="contactInfoForm"
+                          formControlName="contactPhone"
+                          id="contactPhone"
+                          [isFloat]="false"
+                          [showNav]="true"
+                          type="tel"
+                      >
+                  </div>
                   <app-icon-form-correct
                       className="AMContactEmergency-formCorrect"
                       idField="contactPhone"
                       [nameForm]="contactInfoForm"
                   ></app-icon-form-correct>
-              </div>
-
-
-
-              <div class="AMContactEmergency-field mt-4" *ngIf="!isChecked">
-                <div class="AMContactEmergency-label fs-18px">
-                  {{ 'contactEmergency.relationship' | translate}}
                 </div>
-                <div class="position-relative" style="width: 350px">
-                  <select
-                    class="form-control"
-                    id="contactRelationship"
-                    #residence
-                    formControlName="contactRelationship"
-                    readonly
-                    (click)="showModal()"
-                    autocomplete="off"
-                  >
-                    <option [value]="item.country" *ngFor="let item of countries">
-                      {{ item[currentLang] }}
-                    </option>
-                  </select>
-                  <span class="am-clear-button" (click)="clearField(residence.id)" *ngIf="residence?.value?.length > 0">
-                      <i class="fa fa-times" aria-hidden="true">
-                  </i>
-                  </span>
-                </div>
-                <app-icon-form-correct
-                    className="AMContactEmergency-formCorrect"
-                    idField="contactRelationship"
-                    [nameForm]="contactInfoForm"
-                ></app-icon-form-correct>
+                <div class="AMContactEmergency-field mt-4" *ngIf="!isChecked">
+                  <div class="AMContactEmergency-label fs-18px">
+                    {{ 'contactEmergency.relationship' | translate}}
+                  </div>
+                  <div class="AMContactEmergency-input">
+                      <input
+                          appAmKeyboard
+                          autocomplete="off"
+                          class="form-control input-control"
+                          [currentFormGroup]="contactInfoForm"
+                          formControlName="contactRelationship"
+                          id="contactRelationship"
+                          [isFloat]="false"
+                          [showNav]="true"
+                          type="text"
+                      >
+                  </div>
+                  <app-icon-form-correct
+                      className="AMContactEmergency-formCorrect"
+                      idField="contactRelationship"
+                      [nameForm]="contactInfoForm"
+                  ></app-icon-form-correct>
+                </div> -->
+                  <am-input-form *ngIf="!isChecked"
+                  [errorRequired]="'Requerido'"
+                  [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
+                  [formControlName]="'contactNameContact'"
+                  [formGroup]="contactInfoForm"
+                  [label]="'Nombre Contacto'"
+                  [nameInput]="'contactNameContact'"
+                  [textControl]="f.contactNameContact"
+                  [maxlength]="30"
+                >
+                </am-input-form>
+                <am-input-form *ngIf="!isChecked"
+                  [errorRequired]="'Requerido'"
+                  [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
+                  [formControlName]="'contactCountry'"
+                  [formGroup]="contactInfoForm"
+                  [label]="'País'"
+                  [nameInput]="'contactCountry'"
+                  [textControl]="f.contactCountry"
+                  [maxlength]="30"
+                >
+                </am-input-form>
+
+          <div class="AMContactEmergency-field mt-4" *ngIf="!isChecked">
+            <div class="AMContactEmergency-label fs-18px">
+              {{ 'contactEmergency.phone' | translate}}
             </div>
+            <div class="AMContactEmergency-input" style="display: flex;">
+              <app-phone-input
+                  [formControlName]="'contactPhone'"
+                  [errorRequired]="'paxForms.contactInformation.contactEmail'"
+                  [textControl]="f.contactPhone"
+                  className="AMContactEmergency"
+                  [formGroup]="contactInfoForm"
+                  [nameInput]="'contactPhone'"
+                  classNameIcon="contactInformationMessage"
+                  styleInput="display: flex;"
+              >
+              </app-phone-input>
+          </div>
+            <app-icon-form-correct
+                className="AMContactEmergency-formCorrect"
+                idField="contactPhone"
+                [nameForm]="contactInfoForm"
+            ></app-icon-form-correct>
+        </div>
+
+          <div class="AMContactEmergency-field mt-4" *ngIf="!isChecked">
+            <div class="AMContactEmergency-label fs-18px">
+              {{ 'contactEmergency.relationship' | translate}}
+            </div>
+            <div class="position-relative" style="width: 350px">
+              <select
+                class="form-control"
+                id="contactRelationship"
+                #residence
+                formControlName="contactRelationship"
+                readonly
+                (click)="showModal()"
+                autocomplete="off"
+              >
+                <option [value]="item.es_MX" *ngFor="let item of relationShip">
+                  {{ item[currentLang] }}
+                </option>
+              </select>
+              <span class="am-clear-button" (click)="clearField(residence.id)" *ngIf="residence?.value?.length > 0">
+                  <i class="fa fa-times" aria-hidden="true">
+              </i>
+              </span>
+            </div>
+            <app-icon-form-correct
+                className="AMContactEmergency-formCorrect"
+                idField="contactRelationship"
+                [nameForm]="contactInfoForm"
+            ></app-icon-form-correct>
+        </div>
 
             </form>
         </div>

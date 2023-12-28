@@ -2,7 +2,7 @@ import { Component, ElementRef, OnChanges, OnInit, ViewChild } from '@angular/co
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
-import {CountriesInt, SelectModalData} from "@interfaces/*";
+import { SelectModalDataRelation,RelationShipTypeInt} from "@interfaces/*";
 import {LocalDataService} from "@services/local-data.service";
 import {TranslateService} from "@ngx-translate/core";
 import {MessagesService} from "@services/messages.service";
@@ -20,7 +20,7 @@ export class EmergencyContactComponent implements OnInit {
   contactInfoForm: FormGroup;
   public isShowKeyboard: boolean = false;
   isChecked: boolean = false;
-  countries: CountriesInt[] = [];
+  relationShip: RelationShipTypeInt[] = [];
   @ViewChild('residence', {static: true}) residence!: ElementRef;
   currentLang = '';
   currentPax: Passenger;
@@ -99,32 +99,32 @@ export class EmergencyContactComponent implements OnInit {
   }
 
   showModal() {
-    const backup = this.countries[0] || null ;
-    this.countries = [];
-    const options: SelectModalData = {
-      title: 'modalSelect.residence.title',
-      subtitle: 'modalSelect.residence.subtitle',
-      notice: 'modalSelect.residence.notice',
-      list: this.localServ.countries
+    const backup = this.relationShip[0] || null ;
+    this.relationShip = [];
+    const options: SelectModalDataRelation = {
+      title: 'modalSelectRelation.relation.title',
+      subtitle: 'modalSelectRelation.relation.subtitle',
+      notice: 'modalSelectRelation.relation.notice',
+      list: this.localServ.relationShip
     }
     this.massageServ.showListSelect(options)
       .then(res => {
-        this.countries.push(res);
+        this.relationShip.push(res);
         setTimeout(() => {
-          this.contactInfoForm.get('contactRelationship').setValue(res.country);
+          this.contactInfoForm.get('contactRelationship').setValue(res.relation);
         }, 400)
 
       })
       .catch(() => {
         if (backup) {
-          this.countries.push(backup)
+          this.relationShip.push(backup)
         }
       })
       .finally()
   }
 
   clearField(field) {
-    this.countries = []
+    this.relationShip = []
     this.contactInfoForm.get(field)?.reset();
   }
 }

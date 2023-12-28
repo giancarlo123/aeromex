@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { LoyaltyProgramsModel } from '@models/index';
-import {CountriesInt, VisaTypeInt} from "@app/interfaces/";
+import {CountriesInt, VisaTypeInt,RelationShipTypeInt} from "@app/interfaces/";
 @Injectable({
   providedIn: 'root'
 })
@@ -11,6 +11,7 @@ export class LocalDataService {
   url: string = "../../assets/data/resources";
   countries: CountriesInt[] = [];
   bagRules:any = [];
+  relationShip:RelationShipTypeInt[] =[]
   constructor(private http: HttpClient) { }
 
   getLoyaltyPrograms( ): Observable<Array<LoyaltyProgramsModel>> {
@@ -29,5 +30,9 @@ export class LocalDataService {
 
   getVisaType( ): Observable<Array<VisaTypeInt>> {
     return this.http.get<VisaTypeInt[]>(`${ this.url }/visaType.json`, {});
+  }
+
+  getRelationShipType( ): Observable<Array<RelationShipTypeInt>> {
+    return this.http.get<RelationShipTypeInt[]>(`${ this.url }/relationships.json`, {});
   }
 }
