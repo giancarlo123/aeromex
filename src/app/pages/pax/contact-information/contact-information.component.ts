@@ -34,7 +34,7 @@ export class ContactInformationComponent implements OnInit {
 
     this.contactInfoForm = this.formBuilder.group({
       contactEmail: [contactInformation ? contactInformation.contactEmail : '', [Validators.required, FormsValidation.emailContactInformation('paxForms.contactInformation.contactEmail')]],
-      contactPhone: [contactInformation ? contactInformation.contactPhone : '', [Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
+      contactPhone: [contactInformation ? contactInformation.contactPhone : '', [ FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
       contactCheck: [false, Validators.required],
     });
 
