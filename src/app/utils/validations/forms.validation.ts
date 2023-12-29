@@ -116,7 +116,7 @@ export default class FormsValidation {
       return (control: AbstractControl): ValidationErrors | null => {
         let validate = false
         const regex = /^[\(]?[\+]?(\d{2}|\d{3})[\)]?[\s]?((\d{6}|\d{8})|(\d{3}[\*\.\-\s]){3}|(\d{2}[\*\.\-\s]){4}|(\d{4}[\*\.\-\s]){2})|\d{8}|\d{10}|\d{12}$/;
-        if (regex.test(control.value)) {
+        if (control.value && regex.test(control.value)) {
           validate = true;
         }else{
           validate = false;
