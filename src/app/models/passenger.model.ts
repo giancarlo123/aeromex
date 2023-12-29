@@ -16,7 +16,8 @@ import {
   SeatBenefit,
   SeatPassanger,
   SegmentChoicesInt,
-  TierBenefit
+  TierBenefit,
+  VisaInfoCaptureInt,
 } from "@interfaces/*";
 import { BagsWeight, BagsWeightCode, BagsWeightForWeight, GROUP_CODE, PAX_TYPE, SeatPassangerEstatus, StatusBag, WeightUnit } from "@app/enums";
 import { getUniqueId } from "@app/utils";
@@ -63,7 +64,7 @@ export class Passenger {
   public timaticInfo: any;
   public travelDocument: any;
   public visaInfo: any;
-  public visaInfoCapture:any;
+  public visaInfoCapture: VisaInfoCaptureInt;
   //
   public classificationPaxType: string;
   public passengerType: string;

@@ -55,3 +55,20 @@ contactEmergenCountry?: String;
 contactEmergenRelationship?: String;
 
 }
+
+export interface VisaInfoCaptureInt{
+  type?: string;
+  numberVisa?: string;
+  broadcastDateDay?: string;
+  broadcastDateM?: string;
+  broadcastDateY?: string;
+  expirationDateDd?: string;
+  expirationDateMo?: string;
+  expirationDateYe?: string;
+  issuingCity?: string;
+  destinationCountry?: string;
+  destinationCheck?: boolean;
+  visaCheck?: boolean;
+  broadcastDate?: string;
+  expirationDate?: string;
+}

@@ -25,7 +25,7 @@ export class EmergencyContactComponent implements OnInit {
   relationShip: RelationShipTypeInt[] = [];
   @ViewChild('residence', {static: true}) residence!: ElementRef;
   currentLang = '';
-  currentPax: Passenger;
+  currentPassenger: Passenger;
   passengers: Passenger[] = [];
   showModalApplyPassengers: boolean = false;
 
@@ -40,8 +40,8 @@ export class EmergencyContactComponent implements OnInit {
     }
 
   ngOnInit(): void {
-    this.currentPax = this._passengerService.getCurrentPassenger();
-    const contactEmergency = this.currentPax?.paxInfo?.contactEmergency || null;
+    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    const contactEmergency = this.currentPassenger?.paxInfo?.contactEmergency || null;
     this.contactInfoForm = this.formBuilder.group({
       contactEmergencyName: [contactEmergency ? contactEmergency.contactEmergencyName : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
       contactEmergenPhone: [contactEmergency ? contactEmergency.contactEmergenPhone : '', [Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
@@ -69,23 +69,23 @@ export class EmergencyContactComponent implements OnInit {
   }
 
   onSubmit() {
-    console.log('dentro de sumut')
-    const notApplyAllPassengers = this.currentPax?.paxInfo?.notApplyAllPassengers;
-    const passengers = this._globalService.getPassengers();
-    const positionPassenger = this._passengerService.getPositionCurrentPassenger();
-    const hasPassengers = passengers.length > positionPassenger + 1;
-    console.log('passengers',passengers.length);
-    
-    if(!notApplyAllPassengers && hasPassengers) {
-      this.showModalApplyPassengers = true
+
+    if (this.contactInfoForm.valid) {
+      this.currentPassenger.paxInfo.contactEmergency = this.contactInfoForm.value;
+      this._passengerService.setPaxInfo(this.currentPassenger);
+      this.router.navigate(['/pax/visa']);
     }
 
-    if (this.contactInfoForm.valid && notApplyAllPassengers ) {
-  
-      this.currentPax.paxInfo.destinationAddress = this.contactInfoForm.value;
-      this._passengerService.setPaxInfo(this.currentPax);
-       this.router.navigate(['/pax/visa']);
-    }
+    /*const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
+    if(!notApplyAllPassengers) {
+      this.showModalApplyPassengers = true
+    }else{
+      if (this.contactInfoForm.valid) {
+        this.currentPassenger.paxInfo.destinationAddress = this.contactInfoForm.value;
+        this._passengerService.setPaxInfo(this.currentPassenger);
+        this.router.navigate(['/pax/visa']);
+      }
+    }*/
   }
 
   toggleChecked() {
@@ -121,8 +121,8 @@ export class EmergencyContactComponent implements OnInit {
   }
 
   applyPassenger(value) {
-    this.currentPax.paxInfo.notApplyAllPassengers = value;
+    this.currentPassenger.paxInfo.notApplyAllPassengers = value;
     this.router.navigate(['/pax/visa']);
   }
-  
+
 }
