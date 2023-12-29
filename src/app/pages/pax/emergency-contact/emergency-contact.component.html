@@ -28,7 +28,8 @@
                         <label class="AMContactEmergency-label-check d-flex gap-3">
                             <label class="custom-checkbox">
                                 <input
-                                    id="contactCheck"
+                                    id="contactEmergencCheck"
+                                    formControlName="contactEmergencCheck"
                                     (change)="toggleChecked()" [checked]="isChecked"
                                     required
                                     type="checkbox"
@@ -67,7 +68,7 @@
               {{ 'contactEmergency.phone' | translate}}
             </div>
             <div class="AMContactEmergency-input" style="display: flex;">
-              <app-phone-input
+              <app-phone-input style="margin-left: 16px"
                   [formControlName]="'contactEmergenPhone'"
                   [errorRequired]="'paxForms.contactInformation.contactEmail'"
                   [textControl]="formCtrl.contactEmergenPhone"
@@ -79,7 +80,7 @@
               >
               </app-phone-input>
           </div>
-            <app-icon-form-correct
+            <app-icon-form-correct style="margin-left: 11px!important;"
                 className="AMContactEmergency-formCorrect"
                 idField="contactEmergenPhone"
                 [nameForm]="contactInfoForm"

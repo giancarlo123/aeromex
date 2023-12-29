@@ -43,6 +43,7 @@ export class EmergencyContactComponent implements OnInit {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
     const contactEmergency = this.currentPassenger?.paxInfo?.contactEmergency || null;
     this.contactInfoForm = this.formBuilder.group({
+      contactEmergencCheck: [false],
       contactEmergencyName: [contactEmergency ? contactEmergency.contactEmergencyName : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
       contactEmergenPhone: [contactEmergency ? contactEmergency.contactEmergenPhone : '', [Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
       contactEmergenCountry: [contactEmergency ? contactEmergency.contactEmergenCountry : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],

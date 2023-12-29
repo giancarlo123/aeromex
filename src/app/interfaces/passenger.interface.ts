@@ -53,6 +53,7 @@ contactEmergencyName?: String;
 contactEmergenPhone?: Number;
 contactEmergenCountry?: String;
 contactEmergenRelationship?: String;
+contactEmergencCheck?:boolean;
 
 }
 
