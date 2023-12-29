@@ -13,8 +13,10 @@ import {
 } from '@angular/forms';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { SelectModalData } from '@app/interfaces';
+import { Passenger } from '@app/models';
 import { LocalDataService } from '@app/services/local-data.service';
 import { MessagesService } from '@app/services/messages.service';
+import { PassengerService } from '@app/services/passenger.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
 import FormsValidation from '@app/utils/validations/forms.validation';
 import { TranslateService } from '@ngx-translate/core';
@@ -29,6 +31,7 @@ export class VisaComponent implements OnInit {
   visaInfo: boolean = true;
   visaForm: FormGroup;
   optionsSelect: SelectModalData;
+  currentPassenger: Passenger;
 
   constructor(
     private _router: Router,
@@ -36,34 +39,29 @@ export class VisaComponent implements OnInit {
     private _messageServ: MessagesService,
     public localDataServ: LocalDataService,
     private _localeServ: TranslateService,
-    public keyboardService: AmKeyboardService
+    public keyboardService: AmKeyboardService,
+    private _passengerService: PassengerService,
   ) {}
 
   ngOnInit(): void {
+    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    const visaInfoCapture = this.currentPassenger?.visaInfoCapture;
+
     this.visaForm = this._formBuilder.group({
-      type: ['', [Validators.required]],
-      numberVisa: ['', [Validators.required]],
-      broadcastDateDay: ['', [Validators.required, FormsValidation.dayMatch()]],
-      broadcastDateM: ['', [Validators.required, FormsValidation.monthMatch()]],
-      broadcastDateY: ['', [Validators.required, FormsValidation.yearMatch()]],
-      expirationDateDd: ['', [Validators.required, FormsValidation.dayMatch()]],
-      expirationDateMo: [
-        '',
-        [Validators.required, FormsValidation.monthMatch()],
-      ],
-      expirationDateYe: [
-        '',
-        [Validators.required, FormsValidation.yearMatch()],
-      ],
-      issuingCity: ['', [Validators.required]],
-      destinationCountry: ['', [Validators.required]],
+      type: [visaInfoCapture?.type, [Validators.required]],
+      numberVisa: [visaInfoCapture?.numberVisa, [Validators.required]],
+      broadcastDateDay: [visaInfoCapture?.broadcastDateDay, [Validators.required, FormsValidation.dayMatch()]],
+      broadcastDateM: [visaInfoCapture?.broadcastDateM, [Validators.required, FormsValidation.monthMatch()]],
+      broadcastDateY: [visaInfoCapture?.broadcastDateY, [Validators.required, FormsValidation.yearMatch()]],
+      expirationDateDd: [visaInfoCapture?.expirationDateDd, [Validators.required, FormsValidation.dayMatch()]],
+      expirationDateMo: [visaInfoCapture?.expirationDateMo, [Validators.required, FormsValidation.monthMatch()]],
+      expirationDateYe: [visaInfoCapture?.expirationDateYe, [Validators.required, FormsValidation.yearMatch()]],
+      issuingCity: [visaInfoCapture?.issueCity, [Validators.required]],
+      destinationCountry: [visaInfoCapture?.destinationCountry, [Validators.required]],
       destinationCheck: [false],
       visaCheck: [false],
-      broadcastDate: [
-        '',
-        [Validators.required, FormsValidation.broadcastDate()],
-      ],
-      expirationDate: ['', [Validators.required, FormsValidation.expireDate()]],
+      broadcastDate: [visaInfoCapture?.broadcastDate, [Validators.required, FormsValidation.broadcastDate()]],
+      expirationDate: [visaInfoCapture?.expirationDate, [Validators.required, FormsValidation.expireDate()]],
     });
 
     this.keyboardService.getStatusKeyboard().subscribe({

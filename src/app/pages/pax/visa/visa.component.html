@@ -6,7 +6,7 @@
     [ngClass]="{ 'AMVisa-container--keyboard-active': isShowKeyboard }"
   >
     <div class="AMVisa-title fs-64px">
-      {{ "visaInfo.infoPass" | translate }} JOHN
+      {{ "visaInfo.infoPass" | translate }} {{currentPassenger?.firstName}}
     </div>
     <div class="AMVisa-description fs-28px fw-light-x lh-38px">
       {{ "visaInfo.revInfoVisa" | translate }}

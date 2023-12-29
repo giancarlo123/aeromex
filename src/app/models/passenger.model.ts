@@ -63,6 +63,7 @@ export class Passenger {
   public timaticInfo: any;
   public travelDocument: any;
   public visaInfo: any;
+  public visaInfoCapture:any;
   //
   public classificationPaxType: string;
   public passengerType: string;
