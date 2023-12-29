@@ -4,6 +4,7 @@ import { CountriesInt, SelectModalData } from '@app/interfaces';
 import { LocalDataService } from '@app/services/local-data.service';
 import { MessagesService } from '@app/services/messages.service';
 import { TranslateService } from '@ngx-translate/core';
+import { AmKeyboardService } from '../am-keyboard/am-keyboard.service';
 
 @Component({
   selector: 'app-phone-input',
@@ -32,13 +33,14 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
   @Input() formGroup: FormGroup;
   @Input()  nameInput= '';
   @Input()  styleInput= '';
+  
 
   formPhone = new FormGroup({
     phone: new FormControl()
   });
 
-  countrySelected = 'MEX';
-  countryCode = '+52';
+  countrySelected = '';
+  countryCode = '';
   phone = '';
 
   currentLang = '';
@@ -50,6 +52,7 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
   constructor(
     private messageServ: MessagesService,
     private localServ: LocalDataService,
+    private _keyboardService: AmKeyboardService,
     localeServ: TranslateService )
   { 
     this.currentLang = localeServ.currentLang.replace("-", "_");
@@ -100,9 +103,11 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
         this.countryCode = `+${res.countryCode}`;
 
         this.inputPhone = this.phone;
+        this._keyboardService.hide();
       })
       .catch(() => {
         if (backup) {
+          
           this.countries.push(backup);
         }
       })
@@ -128,5 +133,10 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
 
   get control() {
     return this.formPhone.get('phone');
+  }
+
+  
+  onDelete(){
+    this.formGroup.get('contactPhone')?.setValue('');
   }
 }

@@ -16,7 +16,11 @@ class="PhoneInput {{ className }}"
         [ngClass]="{
             'input--error': (textControl.touched && textControl.invalid)
         }"
+        maxlength="18"
     />
+    <div *ngIf="textControl.value" class="clearButton">
+    <img (click)="onDelete()" class="icon-close" src="./assets/images/forms/am-delete.svg" alt="delete">
+</div>
     <div class="PhoneInput-contentCode" (click)="showModal()">
         <span class="PhoneInput-country fs-12px text-am-blue-dark">
             {{ countrySelected }}
@@ -27,9 +31,9 @@ class="PhoneInput {{ className }}"
             src="https://www.iconpacks.net/icons/2/free-arrow-down-icon-3101-thumb.png"
         />
     </div>
-    <span class="PhoneInput-ladaCode fs-12px text-am-blue-dark">
+    <!-- <span class="PhoneInput-ladaCode fs-12px text-am-blue-dark">
         {{ countryCode }}
-    </span>
+    </span> -->
 </form>
 <div>
     <app-icon-form-correct

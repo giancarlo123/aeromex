@@ -50,7 +50,6 @@
     align-items: center;
     display: flex;
     position: relative;
-    width: 640px;
 }
 
 .ContactInformation-label {
@@ -59,10 +58,11 @@
 
 .ContactInformation-input {
     width: 384px;
-
+    position: relative;
     input {
         height: 50px;
         width: 100%;
+        padding-right: 50px;
     }
 }
 
@@ -96,3 +96,19 @@
     background-color: #fecb2e !important;
 }
 
+.icon-close{
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    top: 12.5px;
+    right: 10px;
+    cursor: pointer;
+  }
+  
+  .clearButton {
+    margin-left: -50px;
+    margin-top: 10px;
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+  }
