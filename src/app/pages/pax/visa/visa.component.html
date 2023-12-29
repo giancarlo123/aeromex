@@ -30,7 +30,7 @@
                 <label class="custom-checkbox">
                   <input
                     formControlName="destinationCheck"
-                    (change)="toggleChecked()"
+                    (change)="onToggleChecked($event)"
                     id="destinationCheck"
                     type="checkbox"
                   />
@@ -49,7 +49,7 @@
                 <label class="custom-checkbox">
                   <input
                     formControlName="visaCheck"
-                    (change)="toggleChecked()"
+                    (change)="onToggleChecked($event)"
                     id="visaCheck"
                     type="checkbox"
                   />
@@ -61,7 +61,8 @@
               </label>
             </div>
           </div>
-          <div *ngIf="visaInfo">
+
+          <div *ngIf="showVisaInfo">
             <am-input-form
               [errorRequired]="'paxForms.destinationAddress.addressDestination'"
               [formControlName]= "'type'"
@@ -99,100 +100,6 @@
             [formControlName]="'broadcastDate'"
             ></am-date-form>
 
-            <!--<div class="AMVisa-field mt-4">
-              <div class="AMVisa-label fs-18px">
-                {{ "visaInfo.broadcastDate" | translate }}
-              </div>
-              <div class="AMVisa-input-date d-flex align-items-center gap-1">
-                <input
-                  appAmKeyboard
-                  autocomplete="off"
-                  class="AMVisa-date form-control input-control"
-                  [currentFormGroup]="visaForm"
-                  formControlName="broadcastDateDay"
-                  id="broadcastDateDay"
-                  [isFloat]="false"
-                  placeholder="DD"
-                  [showNav]="true"
-                  type="number"
-                  maxlength="2"
-                />
-                <input
-                  appAmKeyboard
-                  autocomplete="off"
-                  class="AMVisa-date form-control input-control"
-                  [currentFormGroup]="visaForm"
-                  formControlName="broadcastDateM"
-                  id="broadcastDateM"
-                  [isFloat]="false"
-                  placeholder="MM"
-                  [showNav]="true"
-                  type="number"
-                  maxlength="2"
-                />
-                <input
-                  appAmKeyboard
-                  autocomplete="off"
-                  class="AMVisa-date form-control input-control"
-                  [currentFormGroup]="visaForm"
-                  formControlName="broadcastDateY"
-                  id="broadcastDateY"
-                  [isFloat]="false"
-                  placeholder="YYYY"
-                  [showNav]="true"
-                  type="number"
-                  maxlength="4"
-                />
-              </div>
-            </div>-->
-
-            <!--<div class="AMVisa-field mt-4 mb-4">
-              <div class="AMVisa-label fs-18px">
-                {{ "visaInfo.expirationDate" | translate }}
-              </div>
-              <div class="AMVisa-input-date d-flex align-items-center gap-1">
-                <input
-                  appAmKeyboard
-                  autocomplete="off"
-                  class="AMVisa-date form-control input-control"
-                  [currentFormGroup]="visaForm"
-                  formControlName="expirationDateDd"
-                  id="expirationDateDd"
-                  [isFloat]="false"
-                  placeholder="DD"
-                  [showNav]="true"
-                  type="number"
-                  maxlength="2"
-                />
-                <input
-                  appAmKeyboard
-                  autocomplete="off"
-                  class="AMVisa-date form-control input-control"
-                  [currentFormGroup]="visaForm"
-                  formControlName="expirationDateMo"
-                  id="expirationDateMo"
-                  [isFloat]="false"
-                  placeholder="MM"
-                  [showNav]="true"
-                  type="number"
-                  maxlength="2"
-                />
-                <input
-                  appAmKeyboard
-                  autocomplete="off"
-                  class="AMVisa-date form-control input-control"
-                  [currentFormGroup]="visaForm"
-                  formControlName="expirationDateYe"
-                  id="expirationDateYe"
-                  [isFloat]="false"
-                  placeholder="YYYY"
-                  [showNav]="true"
-                  type="number"
-                  maxlength="4"
-                />
-              </div>
-            </div>-->
-
             <am-date-form
             [label]="'visaInfo.expirationDate'"
             [formGroup]="visaForm"
@@ -228,8 +135,6 @@
               [optionsSelect]="optionsSelect"
             ></am-select-form>
           </div>
-
-
         </form>
       </div>
     </div>
