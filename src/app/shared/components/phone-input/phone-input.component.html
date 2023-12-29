@@ -37,13 +37,13 @@ class="PhoneInput {{ className }}"
 </form>
 <div>
     <app-icon-form-correct
-    className="AmInputForm-formCorrect"
     [fieldInput]="textControl"
     [className]="className"
 ></app-icon-form-correct>
 <app-form-error-message
     [fieldInput]="textControl"
-    [errorRequired]="'paxForms.contactInformation.contactEmail'"
+    [errorRequired]="errorRequired"
+    [errorPattern]="errorPattern"
     [className]="className"
 ></app-form-error-message>
 </div>

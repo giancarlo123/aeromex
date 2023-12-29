@@ -115,13 +115,19 @@ export default class FormsValidation {
     static phoneContactInformation(message="validationsForms.phoneMatch") {
       return (control: AbstractControl): ValidationErrors | null => {
         let validate = false
-        if(!control.value) return null;
-        if (control.value) {
+        const regex = /^[\(]?[\+]?(\d{2}|\d{3})[\)]?[\s]?((\d{6}|\d{8})|(\d{3}[\*\.\-\s]){3}|(\d{2}[\*\.\-\s]){4}|(\d{4}[\*\.\-\s]){2})|\d{8}|\d{10}|\d{12}$/;
+        if (control.value && regex.test(control.value)) {
           validate = true;
+        }else{
+          validate = false;
         }
-        else {
-            validate = false;
-        }
+        // if(!control.value) return null;
+        // if (control.value) {
+        //   validate = true;
+        // }
+        // else {
+        //     validate = false;
+        // }
         return validate ? null : {nameForm: message};
     };
     }
