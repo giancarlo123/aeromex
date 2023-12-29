@@ -247,5 +247,4 @@ export class ApiService {
     }
     return passengerInput;
   }
-
 }
