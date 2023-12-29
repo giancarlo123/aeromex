@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit,Output,EventEmitter } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, FormControl, FormGroup, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors } from '@angular/forms';
 import { CountriesInt, SelectModalData } from '@app/interfaces';
 import { LocalDataService } from '@app/services/local-data.service';
@@ -24,16 +24,15 @@ import { AmKeyboardService } from '../am-keyboard/am-keyboard.service';
   ]
 })
 export class PhoneInputComponent implements OnInit, ControlValueAccessor {
-
+  @Output() dataPhoneInformation = new EventEmitter<any>();
   @Input() className = '';
   @Input() formControl = '';
   @Input() textControl;
   @Input() errorPattern = '';
   @Input() errorRequired = '';
   @Input() formGroup: FormGroup;
-  @Input()  nameInput= '';
-  @Input()  styleInput= '';
-  
+  @Input() nameInput= '';
+  @Input() styleInput= '';
 
   formPhone = new FormGroup({
     phone: new FormControl()
@@ -107,7 +106,6 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
       })
       .catch(() => {
         if (backup) {
-          
           this.countries.push(backup);
         }
       })
@@ -126,9 +124,7 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
       countryCode: this.countryCode,
       phone: this.phone || this.control.value
     };
-
-    this.onChange(dataPhone);
-    this.onTouched(dataPhone);
+    this.dataPhoneInformation.emit(dataPhone);
   }
 
   get control() {

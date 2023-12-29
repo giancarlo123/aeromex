@@ -57,7 +57,7 @@ export class ContactInformationComponent implements OnInit {
   }
 
   onSubmit() {
-    if (this.contactInfoForm.valid) {
+    if (this.contactInfoForm.valid) { 
       this.currentPassenger.paxInfo.contactInformation = this.contactInfoForm.value;
       this._passengerService.setPaxInfo(this.currentPassenger);
 
@@ -68,4 +68,8 @@ export class ContactInformationComponent implements OnInit {
   onDelete(){
     this.contactInfoForm.get('contactEmail')?.setValue('');
   }
+
+  public setDataPhone(phone: any):void {
+    console.log('Picked date: ', phone);
+}
 }
