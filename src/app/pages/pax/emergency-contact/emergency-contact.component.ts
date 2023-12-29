@@ -51,7 +51,7 @@ export class EmergencyContactComponent implements OnInit {
     }
     this.contactInfoForm = this.formBuilder.group({
       contactEmergencCheck: [contactEmergency ? contactEmergency.contactEmergencCheck : false],
-      contactEmergencyName: [contactEmergency ? contactEmergency.contactEmergencyName : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
+      contactEmergencyName: [contactEmergency ? contactEmergency.contactEmergencyName : '',  [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
       contactEmergenPhone: [contactEmergency ? contactEmergency.contactEmergenPhone : '', [Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
       contactEmergenCountry: [contactEmergency ? contactEmergency.contactEmergenCountry : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
       contactEmergenRelationship: [contactEmergency ? contactEmergency.contactEmergenRelationship : '', [Validators.required]],
@@ -108,12 +108,15 @@ export class EmergencyContactComponent implements OnInit {
       contactEmergenRelationship.clearValidators();
 
     } else {
-      contactEmergencyName.setValidators([Validators.required]);
-      contactEmergenPhone.setValidators([Validators.required]);
-      contactEmergenCountry.setValidators([Validators.required]);
-      contactEmergenRelationship.setValidators([Validators.required]);
+      this.contactInfoForm.get('contactEmergencyName')?.reset();
+      this.contactInfoForm.get('contactEmergenPhone')?.reset();
+      this.contactInfoForm.get('contactEmergenCountry')?.reset();
+      this.contactInfoForm.get('contactEmergenRelationship')?.reset();
+      contactEmergencyName.setValidators([Validators.required, Validators.pattern(REGEX.CHAR_1_30)])
+      contactEmergenPhone.setValidators([Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')])
+      contactEmergenCountry.setValidators([Validators.required, Validators.pattern(REGEX.CHAR_1_30)])
+      contactEmergenRelationship.setValidators( [Validators.required])
     }
-
     contactEmergencyName.updateValueAndValidity();
     contactEmergenPhone.updateValueAndValidity();
     contactEmergenCountry.updateValueAndValidity();
