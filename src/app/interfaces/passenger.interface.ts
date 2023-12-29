@@ -30,6 +30,7 @@ export interface PaxInfoInt {
   destinationAddress?: DestinationAddressInt;
   contactInformation?: ContactInformationInt;
   contactEmergency?: contactEmergencyInt;
+  notApplyAllPassengers?: Boolean;
 }
 
 export interface DestinationAddressInt {

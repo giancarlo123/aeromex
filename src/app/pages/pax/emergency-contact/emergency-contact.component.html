@@ -104,12 +104,25 @@
   <div id="keyboard-content">
   </div>
 </div>
-
+      <app-modal-refactor 
+       [size]="'m'" 
+       [backGroundColor]="'am-white'" 
+       [showImage]="false"
+        classNameContainer="applyAllPassengers" 
+        *ngIf="showModalApplyPassengers">
+        <p body class="applyAllPassengersTitlte">Aplicar a todos los pasajeros</p>
+        <div footer class="applyAllPassengersButtonsContainer">
+          <button class="applyAllPassengersButtonsContainer--notApply" (click)="applyPassenger(false)">No</button>
+          <button class="applyAllPassengersButtonsContainer--yesApply" (click)="applyPassenger(true)">Si</button>
+        </div>
+      </app-modal-refactor>
 
 <app-am-footer
-    (back)="onBack()"
-    [showBack]="true"
-    [showContinue]="true"
-    textContinue="SIGUENTE"
-    textOnBack="REGRESAR"
+(back)="onBack()"
+(continue)="onSubmit()"
+[showBack]="true"
+[showContinue]="true"
+textContinue="SIGUENTE"
+textOnBack="REGRESAR"
+[isDisbaleContinue]="contactInfoForm.invalid"
 ></app-am-footer>

@@ -9,6 +9,7 @@ import {MessagesService} from "@services/messages.service";
 import { PassengerService } from '@app/services/passenger.service';
 import { Passenger, Reservation } from '@app/models';
 import FormsValidation from '@app/utils/validations/forms.validation';
+import { GlobalsService } from '@app/services/globals.service';
 import { REGEX } from '@app/enums/regex.enum';
 
 
@@ -26,13 +27,15 @@ export class EmergencyContactComponent implements OnInit {
   currentLang = '';
   currentPax: Passenger;
   passengers: Passenger[] = [];
+  showModalApplyPassengers: boolean = false;
 
   constructor(private router: Router,
     private formBuilder: FormBuilder,
     public keyboardService: AmKeyboardService,private massageServ:MessagesService,
     private localServ: LocalDataService,
     localeServ: TranslateService,
-    private _passengerService: PassengerService,) {
+    private _passengerService: PassengerService,
+    private _globalService: GlobalsService) {
       this.currentLang = localeServ.currentLang.replace("-", "_");
     }
 
@@ -67,11 +70,21 @@ export class EmergencyContactComponent implements OnInit {
 
   onSubmit() {
     console.log('dentro de sumut')
-    if (this.contactInfoForm.valid) {
-      console.log('dentro de ',this.contactInfoForm.value)
+    const notApplyAllPassengers = this.currentPax?.paxInfo?.notApplyAllPassengers;
+    const passengers = this._globalService.getPassengers();
+    const positionPassenger = this._passengerService.getPositionCurrentPassenger();
+    const hasPassengers = passengers.length > positionPassenger + 1;
+    console.log('passengers',passengers.length);
+    
+    if(!notApplyAllPassengers && hasPassengers) {
+      this.showModalApplyPassengers = true
+    }
+
+    if (this.contactInfoForm.valid && notApplyAllPassengers ) {
+  
       this.currentPax.paxInfo.destinationAddress = this.contactInfoForm.value;
       this._passengerService.setPaxInfo(this.currentPax);
-      this.router.navigate(['/pax/visa']);
+       this.router.navigate(['/pax/visa']);
     }
   }
 
@@ -106,4 +119,10 @@ export class EmergencyContactComponent implements OnInit {
     this.relationShip = []
     this.contactInfoForm.get(field)?.reset();
   }
+
+  applyPassenger(value) {
+    this.currentPax.paxInfo.notApplyAllPassengers = value;
+    this.router.navigate(['/pax/visa']);
+  }
+  
 }

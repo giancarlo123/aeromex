@@ -13,6 +13,7 @@ import {
 } from '@angular/forms';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { SelectModalData } from '@app/interfaces';
+import { GlobalsService } from '@app/services/globals.service';
 import { Passenger } from '@app/models';
 import { LocalDataService } from '@app/services/local-data.service';
 import { MessagesService } from '@app/services/messages.service';
@@ -41,7 +42,8 @@ export class VisaComponent implements OnInit {
     private _localeServ: TranslateService,
     public keyboardService: AmKeyboardService,
     private _passengerService: PassengerService,
-  ) {}
+    private _globalService: GlobalsService,
+    ) { }
 
   ngOnInit(): void {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
