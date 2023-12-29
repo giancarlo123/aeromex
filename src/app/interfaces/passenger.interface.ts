@@ -30,6 +30,7 @@ export interface PaxInfoInt {
   destinationAddress?: DestinationAddressInt;
   contactInformation?: ContactInformationInt;
   contactEmergency?: contactEmergencyInt;
+  passporDocument?: PassporDocumentInt;
   notApplyAllPassengers?: Boolean;
 }
 
@@ -49,12 +50,11 @@ export interface ContactInformationInt {
 }
 
 export interface contactEmergencyInt {
-contactEmergencyName?: String;
-contactEmergenPhone?: Number;
-contactEmergenCountry?: String;
-contactEmergenRelationship?: String;
-contactEmergencCheck?:boolean;
-
+  contactEmergencyName?: String;
+  contactEmergenPhone?: Number;
+  contactEmergenCountry?: String;
+  contactEmergenRelationship?: String;
+  contactEmergencCheck?:boolean;
 }
 
 export interface VisaInfoCaptureInt{
@@ -68,8 +68,17 @@ export interface VisaInfoCaptureInt{
   expirationDateYe?: string;
   issuingCity?: string;
   destinationCountry?: string;
-  destinationCheck?: boolean;
-  visaCheck?: boolean;
+  hasVisa?: boolean;
+  visaEta?: boolean;
   broadcastDate?: string;
   expirationDate?: string;
+}
+
+export interface PassporDocumentInt {
+  documentNumber: string;
+  expirationDate: string;
+  issueDate: string;
+  issuingCountry: string;
+  nationality: string;
+  passportScanned: boolean;
 }
