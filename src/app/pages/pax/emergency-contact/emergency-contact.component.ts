@@ -2,10 +2,10 @@ import { Component, ElementRef, OnChanges, OnInit, ViewChild } from '@angular/co
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
-import { SelectModalDataRelation,RelationShipTypeInt,CountriesInt,SelectModalData} from "@interfaces/*";
-import {LocalDataService} from "@services/local-data.service";
-import {TranslateService} from "@ngx-translate/core";
-import {MessagesService} from "@services/messages.service";
+import { SelectModalDataRelation, RelationShipTypeInt, CountriesInt, SelectModalData } from "@interfaces/*";
+import { LocalDataService } from "@services/local-data.service";
+import { TranslateService } from "@ngx-translate/core";
+import { MessagesService } from "@services/messages.service";
 import { PassengerService } from '@app/services/passenger.service';
 import { Passenger, Reservation } from '@app/models';
 import FormsValidation from '@app/utils/validations/forms.validation';
@@ -23,7 +23,7 @@ export class EmergencyContactComponent implements OnInit {
   public isShowKeyboard: boolean = false;
   isChecked: boolean = false;
   relationShip: RelationShipTypeInt[] = [];
-  @ViewChild('residence', {static: true}) residence!: ElementRef;
+  @ViewChild('residence', { static: true }) residence!: ElementRef;
   currentLang = '';
   currentPassenger: Passenger;
   passengers: Passenger[] = [];
@@ -31,20 +31,27 @@ export class EmergencyContactComponent implements OnInit {
 
   constructor(private router: Router,
     private formBuilder: FormBuilder,
-    public keyboardService: AmKeyboardService,private massageServ:MessagesService,
+    public keyboardService: AmKeyboardService, private massageServ: MessagesService,
     private localServ: LocalDataService,
     localeServ: TranslateService,
     private _passengerService: PassengerService,
     private _globalService: GlobalsService) {
-      this.currentLang = localeServ.currentLang.replace("-", "_");
-    }
+    this.currentLang = localeServ.currentLang.replace("-", "_");
+  }
 
   ngOnInit(): void {
+
     this.currentPassenger = this._passengerService.getCurrentPassenger();
     const contactEmergency = this.currentPassenger?.paxInfo?.contactEmergency || null;
+    if (contactEmergency != null && contactEmergency.contactEmergencCheck) {
+      this.isChecked = contactEmergency.contactEmergencCheck
+      // if(this.isChecked){
+      //   this.deleteForm();
+      // }
+    }
     this.contactInfoForm = this.formBuilder.group({
       contactEmergencCheck: [contactEmergency ? contactEmergency.contactEmergencCheck : false],
-      contactEmergencyName: [contactEmergency ? contactEmergency.contactEmergencyName : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
+      contactEmergencyName: [contactEmergency ? contactEmergency.contactEmergencyName : '',  [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
       contactEmergenPhone: [contactEmergency ? contactEmergency.contactEmergenPhone : '', [Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
       contactEmergenCountry: [contactEmergency ? contactEmergency.contactEmergenCountry : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
       contactEmergenRelationship: [contactEmergency ? contactEmergency.contactEmergenRelationship : '', [Validators.required]],
@@ -70,7 +77,6 @@ export class EmergencyContactComponent implements OnInit {
   }
 
   onSubmit() {
-
     if (this.contactInfoForm.valid) {
       this.currentPassenger.paxInfo.contactEmergency = this.contactInfoForm.value;
       this._passengerService.setPaxInfo(this.currentPassenger);
@@ -102,19 +108,20 @@ export class EmergencyContactComponent implements OnInit {
       contactEmergenRelationship.clearValidators();
 
     } else {
-      contactEmergencyName.setValidators([Validators.required]);
-      contactEmergenPhone.setValidators([Validators.required]);
-      contactEmergenCountry.setValidators([Validators.required]);
-      contactEmergenRelationship.setValidators([Validators.required]);
+      this.contactInfoForm.get('contactEmergencyName')?.reset();
+      this.contactInfoForm.get('contactEmergenPhone')?.reset();
+      this.contactInfoForm.get('contactEmergenCountry')?.reset();
+      this.contactInfoForm.get('contactEmergenRelationship')?.reset();
+      contactEmergencyName.setValidators([Validators.required, Validators.pattern(REGEX.CHAR_1_30)])
+      contactEmergenPhone.setValidators([Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')])
+      contactEmergenCountry.setValidators([Validators.required, Validators.pattern(REGEX.CHAR_1_30)])
+      contactEmergenRelationship.setValidators( [Validators.required])
     }
-
     contactEmergencyName.updateValueAndValidity();
-      contactEmergenPhone.updateValueAndValidity();
-      contactEmergenCountry.updateValueAndValidity();
-      contactEmergenRelationship.updateValueAndValidity();
-
+    contactEmergenPhone.updateValueAndValidity();
+    contactEmergenCountry.updateValueAndValidity();
+    contactEmergenRelationship.updateValueAndValidity();
   }
-
 
   clearField(field) {
     this.relationShip = []
