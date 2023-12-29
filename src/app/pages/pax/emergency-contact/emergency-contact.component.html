@@ -4,7 +4,7 @@
 <div class="AMContactEmergency text-am-white">
   <div class="AMContactEmergency-container" [ngClass]="{ 'AMContactEmergency-container--keyboard-active': isShowKeyboard }">
     <div class="AMContactEmergency-title fs-64px">
-       {{ 'visaInfo.infoPass' | translate}} JOHN
+       {{ 'visaInfo.infoPass' | translate}} {{currentPassenger?.firstName}}
     </div>
     <div class="AMContactEmergency-description fs-28px fw-light-x lh-38px">
        {{ 'visaInfo.revInfoVisa' | translate}}
@@ -28,7 +28,6 @@
                         <label class="AMContactEmergency-label-check d-flex gap-3">
                             <label class="custom-checkbox">
                                 <input
-                                    formControlName="contactCheck"
                                     id="contactCheck"
                                     (change)="toggleChecked()" [checked]="isChecked"
                                     required
@@ -104,11 +103,11 @@
   <div id="keyboard-content">
   </div>
 </div>
-      <app-modal-refactor 
-       [size]="'m'" 
-       [backGroundColor]="'am-white'" 
+      <app-modal-refactor
+       [size]="'m'"
+       [backGroundColor]="'am-white'"
        [showImage]="false"
-        classNameContainer="applyAllPassengers" 
+        classNameContainer="applyAllPassengers"
         *ngIf="showModalApplyPassengers">
         <p body class="applyAllPassengersTitlte">Aplicar a todos los pasajeros</p>
         <div footer class="applyAllPassengersButtonsContainer">

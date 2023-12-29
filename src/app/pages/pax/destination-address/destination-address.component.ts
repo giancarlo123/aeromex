@@ -13,7 +13,7 @@ import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboar
 })
 export class DestinationAddressComponent implements OnInit {
   destinationAddressForm: FormGroup;
-  currentPax: Passenger;
+  currentPassenger: Passenger;
 
   public isShowKeyboard: boolean = false;
 
@@ -27,8 +27,8 @@ export class DestinationAddressComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.currentPax = this._passengerService.getCurrentPassenger();
-    const destinationAddress = this.currentPax?.paxInfo?.destinationAddress || null;
+    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    const destinationAddress = this.currentPassenger?.paxInfo?.destinationAddress || null;
 
     this.destinationAddressForm = this.formBuilder.group({ //es importante el orden en que se declara aqui
       destinationCheck: [destinationAddress ? destinationAddress.destinationCheck : false],
@@ -57,9 +57,9 @@ export class DestinationAddressComponent implements OnInit {
   onSubmit() {
     if (this.destinationAddressForm.valid) {
 
-      this.currentPax.paxInfo.destinationAddress = this.destinationAddressForm.value;
+      this.currentPassenger.paxInfo.destinationAddress = this.destinationAddressForm.value;
 
-      this._passengerService.setPaxInfo(this.currentPax);
+      this._passengerService.setPaxInfo(this.currentPassenger);
 
       this.router.navigate(['/pax/emergency-contact']);
     }

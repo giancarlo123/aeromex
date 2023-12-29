@@ -12,7 +12,7 @@ import FormsValidation from '@app/utils/validations/forms.validation';
   styleUrls: ['./contact-information.component.scss']
 })
 export class ContactInformationComponent implements OnInit {
-  currentPax: Passenger;
+  currentPassenger: Passenger;
   passengers: Passenger[] = [];
   contactInfoForm: FormGroup;
   scanPassport = true;
@@ -28,9 +28,9 @@ export class ContactInformationComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.currentPax = this._passengerService.getCurrentPassenger();
+    this.currentPassenger = this._passengerService.getCurrentPassenger();
 
-    const contactInformation = this.currentPax?.paxInfo?.contactInformation || null;
+    const contactInformation = this.currentPassenger?.paxInfo?.contactInformation || null;
 
     this.contactInfoForm = this.formBuilder.group({
       contactEmail: [contactInformation ? contactInformation.contactEmail : '', [Validators.required, FormsValidation.emailContactInformation('paxForms.contactInformation.contactEmail')]],
@@ -58,8 +58,8 @@ export class ContactInformationComponent implements OnInit {
 
   onSubmit() {
     if (this.contactInfoForm.valid) {
-      this.currentPax.paxInfo.contactInformation = this.contactInfoForm.value;
-      this._passengerService.setPaxInfo(this.currentPax);
+      this.currentPassenger.paxInfo.contactInformation = this.contactInfoForm.value;
+      this._passengerService.setPaxInfo(this.currentPassenger);
 
       this.router.navigate(['/pax/destinationAddress']);
     }

@@ -33,4 +33,8 @@ constructor(private _globalService: GlobalsService) { }
 
     this._globalService.setPassengers(passengers);
   }
+
+  //#region Pax
+
+  //#endregion Pax
 }
