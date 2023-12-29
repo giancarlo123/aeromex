@@ -14,7 +14,9 @@ export class modalRefactorComponent {
   @Input() public backGroundColor = '';
   @Input()  public imageClose = '';
   @Input()  public showImage:boolean = false;
+  @Input()  public showImageClose:boolean = false;
   @Input()  public isModalWarning:boolean = false;
+  @Input()  public classNameContainer = '';
 
   public showModal: boolean = true;
 

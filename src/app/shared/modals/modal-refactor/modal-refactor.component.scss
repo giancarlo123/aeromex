@@ -44,6 +44,12 @@
     max-width: 280px;
   }
 
+  &-content--m {
+    width: 100%;
+    max-width: 680px;
+  }
+
+
   &-content--lg {
     width: 100%;
     max-width: 870px;
@@ -95,3 +101,11 @@
 .am-light {
   background: rgba(242, 248, 252, 1);
  }
+
+ .am-white {
+  background: white;
+ }
+
+ .applyAllPassengers {
+  padding: 48px 32px;
+}

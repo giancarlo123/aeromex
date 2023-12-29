@@ -1,8 +1,8 @@
 <ng-container *ngIf="showModal">
   <div [ngClass]="(isModalWarning) ? 'modal-innerWarning' : 'modal-innerStandar ' " class="modal">
     <div class="modal-content--{{size}}">
-      <div [ngClass]="(isModalWarning) ? 'modal-containerWarning' : 'modal-container'" class="{{backGroundColor}}">
-        <div class="modal-close" (click)="closeModal()">
+      <div [ngClass]="(isModalWarning) ? 'modal-containerWarning' : 'modal-container'" class="{{backGroundColor}} {{classNameContainer}}">
+        <div *ngIf="showImageClose" class="modal-close" (click)="closeModal()">
           <img src="{{imageClose}}" alt="close">
         </div>
         <div *ngIf="showImage" class="modal-image">

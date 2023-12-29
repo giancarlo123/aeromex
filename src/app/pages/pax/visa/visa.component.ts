@@ -2,8 +2,10 @@ import { Component, ElementRef, OnChanges, OnInit, ViewChild } from '@angular/co
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { SelectModalData } from '@app/interfaces';
+import { GlobalsService } from '@app/services/globals.service';
 import { LocalDataService } from '@app/services/local-data.service';
 import { MessagesService } from '@app/services/messages.service';
+import { PassengerService } from '@app/services/passenger.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
 import FormsValidation from '@app/utils/validations/forms.validation';
 import { TranslateService } from '@ngx-translate/core';
@@ -27,6 +29,8 @@ export class VisaComponent implements OnInit {
     public localDataServ: LocalDataService,
     private _localeServ: TranslateService,
     public keyboardService: AmKeyboardService,
+    private _passengerService: PassengerService,
+    private _globalService: GlobalsService,
     ) { }
 
   ngOnInit(): void {
@@ -71,6 +75,16 @@ export class VisaComponent implements OnInit {
 
   onSubmit() {
     console.log('valores Form ', this.visaForm.value);
+    const passengers = this._globalService.getPassengers();
+    const positionPassenger = this._passengerService.getPositionCurrentPassenger();
+    const hasPassengers = passengers.length > positionPassenger + 1;
+   
+    if(hasPassengers) {
+      this.router.navigate(['/pax/contactInformation'])
+    }else {
+      this.router.navigate(['/seat']);
+    }
+    
     return
     if (this.visaForm.valid) {
       console.log('valores Form ', this.visaForm.value);
