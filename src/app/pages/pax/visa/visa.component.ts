@@ -15,6 +15,8 @@ import { LocalDataService } from '@app/services/local-data.service';
 import { PassengerService } from '@app/services/passenger.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
 import FormsValidation from '@app/utils/validations/forms.validation';
+import { Subscription } from 'rxjs';
+import { unsubscribe } from '@app/utils';
 
 @Component({
   selector: 'app-visa',
@@ -22,11 +24,21 @@ import FormsValidation from '@app/utils/validations/forms.validation';
   styleUrls: ['./visa.component.scss'],
 })
 export class VisaComponent implements OnInit {
-  public isShowKeyboard: boolean = false;
-  visaInfo: boolean = true;
+
+  //#region Vars
+  isShowKeyboard: boolean = false;
+  showVisaInfo: boolean = true;
   visaForm: FormGroup;
-  optionsSelect: SelectModalData;
+  optionsSelect: SelectModalData = {
+    title: 'modalSelect.residence.title',
+    subtitle: 'modalSelect.residence.subtitle',
+    notice: 'modalSelect.residence.notice',
+    list: this.localDataServ.countries,
+  };
   currentPassenger: Passenger;
+  subs: Subscription[] = [];
+
+  //#endregion Vars
 
   constructor(
     private _router: Router,
@@ -38,9 +50,22 @@ export class VisaComponent implements OnInit {
     ) { }
 
   ngOnInit(): void {
-    this.currentPassenger = this._passengerService.getCurrentPassenger();
-    const visaInfoCapture:VisaInfoCaptureInt = this.currentPassenger?.visaInfoCapture;
+    this.initPage();
+  }
 
+  ngOnDestroy(): void {
+    unsubscribe(this.subs);
+  }
+
+  //#region Functions internals
+  initPage() {
+    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    this.initForm();
+    this.initSubscriber();
+  }
+
+  initForm() {
+    const visaInfoCapture:VisaInfoCaptureInt = this.currentPassenger?.visaInfoCapture;
     this.visaForm = this._formBuilder.group({
       type: [visaInfoCapture?.type, [Validators.required]],
       numberVisa: [visaInfoCapture?.numberVisa, [Validators.required]],
@@ -52,28 +77,28 @@ export class VisaComponent implements OnInit {
       expirationDateYe: [visaInfoCapture?.expirationDateYe, [Validators.required, FormsValidation.yearMatch()]],
       issuingCity: [visaInfoCapture?.issuingCity, [Validators.required]],
       destinationCountry: [visaInfoCapture?.destinationCountry, [Validators.required]],
-      destinationCheck: [false],
-      visaCheck: [false],
+      destinationCheck: [visaInfoCapture?.destinationCheck],
+      visaCheck: [visaInfoCapture?.visaCheck],
       broadcastDate: [visaInfoCapture?.broadcastDate, [Validators.required, FormsValidation.broadcastDate()]],
       expirationDate: [visaInfoCapture?.expirationDate, [Validators.required, FormsValidation.expireDate()]],
     });
+  }
 
-    this.keyboardService.getStatusKeyboard().subscribe({
+  initSubscriber(){
+   const subsKeyboard = this.keyboardService.getStatusKeyboard().subscribe({
       next: (res) => {
         this.isShowKeyboard = res;
       },
     });
-
-    this.optionsSelect = {
-      title: 'modalSelect.residence.title',
-      subtitle: 'modalSelect.residence.subtitle',
-      notice: 'modalSelect.residence.notice',
-      list: this.localDataServ.countries,
-    };
+    this.subs.push(subsKeyboard);
   }
 
   get formCtrl() {
     return this.visaForm.controls;
+  }
+
+  get isDisableContinue(){
+    return !(this.formCtrl.destinationCheck.value || this.formCtrl.visaCheck.value || this.visaForm.valid)
   }
 
   goToPage(){
@@ -85,6 +110,25 @@ export class VisaComponent implements OnInit {
       const nextPosition = positionCurrentPassenger + 1;
       this._passengerService.setPositionCurrentPassenger(nextPosition)
       this._router.navigate(['/pax/contactInformation']); //paxVisaInfo
+    }
+  }
+
+  //#endregion Functions internals
+
+  //#region Events
+
+  onToggleChecked(element) {
+    if(element.target.checked){
+      let check:any={};
+      if(element.target.id == 'visaCheck'){
+        check = document.getElementById('destinationCheck');
+      }else if(element.target.id == 'destinationCheck'){
+        check = document.getElementById('visaCheck');
+      }
+      check.checked = false;
+      this.showVisaInfo = false;
+    }else{
+      this.showVisaInfo = true;
     }
   }
 
@@ -109,55 +153,6 @@ export class VisaComponent implements OnInit {
     this.goToPage();
   }
 
-  get isDisableContinue(){
-    return !(this.formCtrl.destinationCheck.value || this.formCtrl.visaCheck.value || this.visaForm.valid)
-  }
+  //#endregion Events
 
-  toggleChecked() {
-    this.visaInfo = !this.visaInfo;
-
-    const broadcastDateDay = this.visaForm.get('broadcastDateDay');
-    const broadcastDateM = this.visaForm.get('broadcastDateM');
-    const broadcastDateY = this.visaForm.get('broadcastDateY');
-    const expirationDateDd = this.visaForm.get('expirationDateDd');
-    const expirationDateMo = this.visaForm.get('expirationDateMo');
-    const expirationDateYe = this.visaForm.get('expirationDateYe');
-    const type = this.visaForm.get('type');
-    const numberVisa = this.visaForm.get('numberVisa');
-    const broadcastDate = this.visaForm.get('broadcastDate');
-    const expirationDate = this.visaForm.get('expirationDate');
-    const issuingCity = this.visaForm.get('issuingCity');
-    const destinationCountry = this.visaForm.get('destinationCountry');
-    const destinationCheck = this.visaForm.get('destinationCheck');
-
-    if (!this.visaInfo) {
-      broadcastDateDay.setValidators([Validators.required]);
-      broadcastDateM;
-      broadcastDateY.setValidators([Validators.required]);
-      expirationDateDd.setValidators([Validators.required]);
-      expirationDateMo.setValidators([Validators.required]);
-      expirationDateYe.setValidators([Validators.required]);
-      type.setValidators([Validators.required]);
-      numberVisa.setValidators([Validators.required]);
-      broadcastDate.setValidators([Validators.required]);
-      expirationDate.setValidators([Validators.required]);
-      issuingCity.setValidators([Validators.required]);
-      destinationCountry.setValidators([Validators.required]);
-      destinationCheck;
-    } else {
-      broadcastDateDay.clearValidators();
-      broadcastDateM.clearValidators();
-      broadcastDateY.clearValidators();
-      expirationDateDd.clearValidators();
-      expirationDateMo.clearValidators();
-      expirationDateYe.clearValidators();
-      type.clearValidators();
-      numberVisa.clearValidators();
-      broadcastDate.clearValidators();
-      expirationDate.clearValidators();
-      issuingCity.clearValidators();
-      destinationCountry.clearValidators();
-      destinationCheck.clearValidators();
-    }
-  }
 }
