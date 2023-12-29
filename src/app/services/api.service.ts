@@ -17,7 +17,7 @@ import { CheckInResultInt } from '@app/interfaces/passenger.interface';
 import { ProfileMapper } from '@app/mappers/profile.mapper';
 import { AncillariesMapper } from '@app/mappers/ancillaries.mapper';
 import { GlobalsService } from './globals.service';
-import {AdminModel} from "@app/models";
+import {AdminModel, Passenger} from "@app/models";
 import {Admin} from "@app/enums";
 import { CartMapper } from '@app/mappers/cart.mapper';
 
@@ -189,5 +189,62 @@ export class ApiService {
     };
 
     return this.http.put(`${this.url}/carts/${cartId}`,CartMapper.mapPasengerToRequest(resevation), {params: p})
+  }
+
+  updateServerTimaticInfo(passenger: Passenger) {
+    const lookupPNR = this._globalService.getPNRLookup();
+    const reservation = lookupPNR[0];
+    const cartId = reservation.flightSummary.cartId
+    let updatePaxDetailsInput:any = {};
+
+    // Static Details
+    updatePaxDetailsInput.cartId = cartId;
+    updatePaxDetailsInput.legCode = reservation.flightSummary.legCode;
+    updatePaxDetailsInput.passengers = [];
+    var passengerInput = this.makeTimaticPassengerInput(passenger);
+    updatePaxDetailsInput.passengers.push(passengerInput);
+
+    const timeOfRequest = new Date().getTime().toString();
+    const p = {
+      timeOfRequest,
+      pos: 'kiosk',
+      store: 'mx',
+      overrideTsa: 'true',
+      overrideDocv: 'true',
+      uiVersion: 'E1.6.3-956',
+      location: 'MEX',
+      currency: 'MXN',
+      paymentEnabled: 'true',
+      languageUI: 'es_MX',
+      cartId,
+    };
+    return this.http.put(`${this.url}/carts/${cartId}`,updatePaxDetailsInput, {params: p})
+  }
+
+  makeTimaticPassengerInput(passenger) {
+    var passengerInput:any = {};
+    passengerInput.passengerId = passenger.id;
+    if (passenger.id == null) {
+        // its an infant
+        passengerInput.passengerId = passenger.parentId;
+        passengerInput.infantCall = true;
+    }
+
+    passengerInput.eTA = passenger.declinedVisaInfo;
+    passengerInput.timaticInfo = {};
+
+    // Timatic
+    passengerInput.timaticInfo.documentType = passenger.formData.timatic_info?.travelDocumentType.id;
+    passengerInput.timaticInfo.stayType = passenger.formData.timatic_info?.typeOfStay.id;
+    passengerInput.timaticInfo.residencyDocumentType = passenger.formData.timatic_info?.residencyDocumentType.id;
+
+    //passengerInput.timaticInfo.returnDate = extractPassportReturnDate(passenger);
+    if (passenger.formData.scan_pp.country_of_residence && passenger.formData.scan_pp.country_of_residence.country) {
+        passengerInput.timaticInfo.residencyCountry = passenger.formData.scan_pp.country_of_residence.country;
+    }
+    if (!passengerInput.timaticInfo.residencyCountry) {
+        passengerInput.timaticInfo.residencyCountry = passenger.countryOfResidence;
+    }
+    return passengerInput;
   }
 }
