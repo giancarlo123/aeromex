@@ -1,8 +1,8 @@
-import { Component, OnInit, } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { Passenger, Reservation } from '@app/models';
-import { GlobalsService } from '@app/services/globals.service';
+import { PassengerContactInformationInt, phoneContactInt } from '@app/interfaces';
+import { Passenger } from '@app/models';
 import { PassengerService } from '@app/services/passenger.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
 import FormsValidation from '@app/utils/validations/forms.validation';
@@ -15,8 +15,7 @@ export class ContactInformationComponent implements OnInit {
   currentPassenger: Passenger;
   passengers: Passenger[] = [];
   contactInfoForm: FormGroup;
-  scanPassport = true;
-  genders = ['Hombre', 'Mujer'];
+  dataPhone: phoneContactInt;
 
   public isShowKeyboard: boolean = false;
 
@@ -31,10 +30,9 @@ export class ContactInformationComponent implements OnInit {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
 
     const contactInformation = this.currentPassenger?.paxInfo?.contactInformation || null;
-
     this.contactInfoForm = this.formBuilder.group({
-      contactEmail: [contactInformation ? contactInformation.contactEmail : '', [Validators.required, FormsValidation.emailContactInformation('paxForms.contactInformation.contactEmail')]],
-      contactPhone: [contactInformation ? contactInformation.contactPhone : '', [ FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
+      contactEmail: [contactInformation ? contactInformation.email : '', [Validators.required, FormsValidation.emailContactInformation('paxForms.contactInformation.contactEmail')]],
+      contactPhone: [contactInformation ? contactInformation.phone.phone_no: '', [ FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
       contactCheck: [false, Validators.required],
     });
 
@@ -57,19 +55,43 @@ export class ContactInformationComponent implements OnInit {
   }
 
   onSubmit() {
-    if (this.contactInfoForm.valid) { 
-      this.currentPassenger.paxInfo.contactInformation = this.contactInfoForm.value;
-      this._passengerService.setPaxInfo(this.currentPassenger);
+    if (this.contactInfoForm.valid) {
+     const {contact_info} = this.buildContractInformation(this.contactInfoForm.value,this.dataPhone)
 
+      this.currentPassenger.paxInfo.contactInformation = contact_info;
+      
+      this._passengerService.setPaxInfo(this.currentPassenger);
+      
       this.router.navigate(['/pax/destinationAddress']);
     }
   }
+
+   buildContractInformation(passenger:PassengerContactInformationInt,phoneData: phoneContactInt) {
+    return {
+      contact_info: {
+        main_info: false,
+        email: passenger.contactEmail,
+        phone: {
+            contact_info_phone_code:
+            {
+                "en_US": phoneData?.en_US || "Mexico",
+                "es_MX": phoneData?.es_MX || "México",
+                "countryCode": phoneData?.countryCode || '52',
+                "country": phoneData?.country || "Mx",
+                "country3": phoneData?.country3 || "Mex"
+            },
+            phone_no: passenger.contactPhone
+        },
+        delclaration_info: passenger.contactCheck
+    },
+    }
+}
 
   onDelete(){
     this.contactInfoForm.get('contactEmail')?.setValue('');
   }
 
   public setDataPhone(phone: any):void {
-    console.log('Picked date: ', phone);
+    this.dataPhone = phone;
 }
 }
