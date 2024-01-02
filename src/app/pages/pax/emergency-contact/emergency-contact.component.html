@@ -30,8 +30,7 @@
                                 <input
                                     id="contactEmergencCheck"
                                     formControlName="contactEmergencCheck"
-                                    (change)="toggleChecked()" [checked]="isChecked"
-                                    required
+                                    (change)="toggleChecked()"
                                     type="checkbox"
                                 />
                                 <span class="checkmark"></span>
@@ -48,6 +47,8 @@
                   [label]="'contactEmergency.nameContact'"
                   [nameInput]="'contactEmergencyName'"
                   [textControl]="formCtrl.contactEmergencyName"
+                  classNameIcon="contactInformationMessage"
+                  className="contactInformationMessage"
                   [maxlength]="30"
                 >
                 </am-input-form>
@@ -59,6 +60,8 @@
                   [label]="'contactEmergency.country'"
                   [nameInput]="'contactEmergenCountry'"
                   [textControl]="formCtrl.contactEmergenCountry"
+                  classNameIcon="contactInformationMessage"
+                  className="contactInformationMessage"
                   [maxlength]="30"
                 >
                 </am-input-form>
@@ -68,11 +71,11 @@
               {{ 'contactEmergency.phone' | translate}}
             </div>
             <div class="AMContactEmergency-input" style="display: flex;">
-              <app-phone-input style="margin-left: 16px"
+              <app-phone-input style="    margin-left: 6px;"
                   [formControlName]="'contactEmergenPhone'"
                   [errorRequired]="'paxForms.contactInformation.contactEmail'"
                   [textControl]="formCtrl.contactEmergenPhone"
-                  className="AMContactEmergency"
+                  className="contactInformationMessage"
                   [formGroup]="contactInfoForm"
                   [nameInput]="'contactEmergenPhone'"
                   classNameIcon="contactInformationMessage"
@@ -80,11 +83,6 @@
               >
               </app-phone-input>
           </div>
-            <app-icon-form-correct style="margin-left: 11px!important;"
-                className="AMContactEmergency-formCorrect"
-                idField="contactEmergenPhone"
-                [nameForm]="contactInfoForm"
-            ></app-icon-form-correct>
         </div>
             <am-input-form *ngIf="!isChecked"
               [errorRequired]="'paxForms.destinationAddress.addressDestination'"
@@ -92,7 +90,8 @@
               [formGroup]="contactInfoForm"
               [label] = "'contactEmergency.relationship'"
               [nameInput] = "'contactEmergenRelationship'"
-
+              classNameIcon="contactInformationMessage"
+              className="contactInformationMessage"
               [textControl]="formCtrl.contactEmergenRelationship"
               [nameList]="'relationType'"
             ></am-input-form>
