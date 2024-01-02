@@ -43,9 +43,10 @@ export interface DestinationAddressInt {
 }
 
 export interface ContactInformationInt {
-  contactEmail?: String;
-  contactPhone?: Number;
-  contactCheck?: Boolean;
+  email?: String;
+ 
+  delclaration_info?: Boolean;
+  phone?: ContactInfoPhoneCode;
 }
 
 export interface contactEmergencyInt {
@@ -73,3 +74,23 @@ export interface VisaInfoCaptureInt{
   broadcastDate?: string;
   expirationDate?: string;
 }
+
+export interface PassengerContactInformationInt {
+  contactEmail?: String;
+  contactPhone?: Number;
+  contactCheck?: Boolean;
+}
+
+export interface phoneContactInt {
+  en_US?: String;
+  es_MX?: String;
+  countryCode?: any;
+  country?: String;
+  country3?: String;
+  }
+
+  export interface ContactInfoPhoneCode {
+    contact_info_phone_code: phoneContactInt;
+    phone_no: Number;
+  }
+

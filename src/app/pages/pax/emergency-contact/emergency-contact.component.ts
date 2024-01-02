@@ -45,7 +45,7 @@ export class EmergencyContactComponent implements OnInit {
     this.contactInfoForm = this.formBuilder.group({
       contactEmergencCheck: [contactEmergency ? contactEmergency.contactEmergencCheck : false],
       contactEmergencyName: [contactEmergency ? contactEmergency.contactEmergencyName : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
-      contactEmergenPhone: [contactEmergency ? contactEmergency.contactEmergenPhone : '', [Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
+      contactEmergenPhone: [contactEmergency ? contactEmergency.contactEmergenPhone : '', [ FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
       contactEmergenCountry: [contactEmergency ? contactEmergency.contactEmergenCountry : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
       contactEmergenRelationship: [contactEmergency ? contactEmergency.contactEmergenRelationship : '', [Validators.required]],
     });

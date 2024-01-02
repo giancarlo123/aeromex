@@ -15,7 +15,6 @@
       }
     }
 }
-
 .PhoneInput-contentCode {
     align-items: center;
     border-right: 1px solid $grey-light;
@@ -28,7 +27,11 @@
     position: absolute;
     padding: 0 15px;
     top: 0;
-    background-color: white;
+    background: white;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
 }
 
 .PhoneInput-arrow{
@@ -41,7 +44,6 @@
     position: absolute;
     top: 13px;
 }
-
 .AmInputForm {
   display: flex;
   flex-wrap: nowrap;
