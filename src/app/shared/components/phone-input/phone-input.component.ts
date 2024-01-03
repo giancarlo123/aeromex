@@ -16,7 +16,7 @@ import { AmKeyboardService } from '../am-keyboard/am-keyboard.service';
       multi: true,
       useExisting: PhoneInputComponent
     },
-    { 
+    {
       provide: NG_VALIDATORS,
       multi: true,
       useExisting: PhoneInputComponent
@@ -53,7 +53,7 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
     private localServ: LocalDataService,
     private _keyboardService: AmKeyboardService,
     localeServ: TranslateService )
-  { 
+  {
     this.currentLang = localeServ.currentLang.replace("-", "_");
   }
 
@@ -100,16 +100,16 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
       .then(res => {
         this.countrySelected = res.country3;
         this.countryCode = `+${res.countryCode}`;
-
         this.inputPhone = this.phone;
-        this._keyboardService.hide();
       })
       .catch(() => {
         if (backup) {
           this.countries.push(backup);
         }
       })
-      .finally()
+      .finally(()=>{
+        this._keyboardService.hide();
+      })
   }
 
   validate(control: AbstractControl): ValidationErrors | null
@@ -131,7 +131,7 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
     return this.formPhone.get('phone');
   }
 
-  
+
   onDelete(){
     this.formGroup.get('contactPhone')?.setValue('');
   }
