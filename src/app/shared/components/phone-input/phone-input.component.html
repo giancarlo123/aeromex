@@ -1,4 +1,7 @@
-<div  [style]="styleInput" [formGroup]="formGroup">
+<div class="AmInputForm" [formGroup]="formGroup">
+  <div class="AmInputForm-label fs-22px">
+    {{ label | translate }}
+  </div>
    <div class="PhoneInput {{ className }}">
         <input
           class="form-control input-control"

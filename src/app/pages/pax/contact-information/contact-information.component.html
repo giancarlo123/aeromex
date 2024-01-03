@@ -33,11 +33,7 @@
                       >
                       </am-input-form>
                 </div>
-                <div class="ContactInformation-field mt-4">
-                    <div class="ContactInformation-label fs-22px">
-                        {{ 'ContactInformation.phone' | translate }}
-                    </div>
-                    <div class="ContactInformation-input" style="display: flex;">
+                <div class="ContactInformation-field">
                         <app-phone-input
                             [formControlName]="'contactPhone'"
                             [errorRequired]="'paxForms.contactInformation.contactEmail'"
@@ -51,10 +47,10 @@
                             [maxlength]="'10'"
                             [typeInput]="'number'"
                             [classNameMessage]="'contactInformationMessage'"
+                            [label]="'ContactInformation.phone'"
                         >
                         </app-phone-input>
                     </div>
-                </div>
                 <div class="ContactInformation-field mt-4">
                     <div class="ContactInformation-label">
                     </div>
