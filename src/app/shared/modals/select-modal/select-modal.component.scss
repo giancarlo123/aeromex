@@ -4,8 +4,9 @@
   color: $blue-dark;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  height: 100vh;
   width: 100%;
+  position: relative;
 
   div:first-child {
     border-bottom: 1px solid $grey-medium;
@@ -47,4 +48,10 @@
   height: 60px;
   width: 60px;
   font-size: 45px;
+}
+
+#keyboard-content-select{
+  position: absolute;
+  bottom: 125px;
+  width: 100%;
 }

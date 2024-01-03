@@ -5,27 +5,86 @@ export class PaxMapper {
 
   constructor() { }
 
-  static cartPnrUpdate(cartId: string, request: CartRequestPNRInt): CartRequestPNRInt {
-    if (request?._warnings._collection != null) {
-      if (request._warnings._collection.length > 0) {
-        // TODO: Validar los warnings para mapearlos correctamente
-        if (request._warnings._collection[0].actionable != "CONTINUE") {
-          return request;
-        } else {
-          console.log('Error ', request._warnings._collection[0].msg);
-        }
+
+  static mapUpdateServerTimaticInfoRequest(reservation: Reservation, passenger:Passenger) {
+    const cartId = reservation.flightSummary.cartId
+    // Static Details
+    let updatePaxDetailsInput:any = {}
+    updatePaxDetailsInput.cartId = cartId;
+    updatePaxDetailsInput.legCode = reservation.flightSummary.legCode;
+    updatePaxDetailsInput.passengers = [];
+    let passengerInput = this.makeTimaticPassengerInput(passenger);
+    updatePaxDetailsInput.passengers.push(passengerInput);
+    const postData = this.buildPaxDetails(updatePaxDetailsInput);
+    return postData;
+
+    /*
+
+    {
+    "_meta": {
+        "class": "CartPNRUpdate"
+    },
+    "legCode": "MEX_AM_0644_2023-12-30",
+    "travelerInfo": {
+        "meta": {
+            "class": "BookedTravelerUpdateCollection"
+        },
+        "_collection": [
+            {
+                "meta": {
+                    "class": "BookedTravelerUpdate"
+                },
+                "id": "D647D27E0001",
+                "isSelectedToCheckin": true,
+                "visaInfo": {
+                    "_meta": {
+                        "class": "VisaInfo"
+                    },
+                    "number": "1234566",
+                    "issueCity": "MEX",
+                    "issueDate": "2022-12-12",
+                    "applicableCountryCode": "MX",
+                    "birthPlace": "MX",
+                    "expirationDate": "2026-12-12"
+                }
+            }
+          ]
       }
     }
-
-    return request as CartRequestPNRInt;
+    */
   }
 
-  static mapupdateServerTimaticInfo(updatePaxDetailsInput) {
+  private static makeTimaticPassengerInput(passenger:Passenger) {
+    let passengerInput:any = {};
+    passengerInput.passengerId = passenger.id;
+    if (passenger.id == null) {
+        // its an infant
+        //passengerInput.passengerId = passenger.parentId;
+        passengerInput.infantCall = true;
+    }
 
+    passengerInput.eTA = passenger.visaInfoCapture.visaEta;
+    passengerInput.timaticInfo = {};
+
+    // Timatic
+    /*passengerInput.timaticInfo.documentType = passenger.formData.timatic_info?.travelDocumentType.id;
+    passengerInput.timaticInfo.stayType = passenger.formData.timatic_info?.typeOfStay.id;
+    passengerInput.timaticInfo.residencyDocumentType = passenger.formData.timatic_info?.residencyDocumentType.id;
+
+
+    passengerInput.timaticInfo.returnDate = extractPassportReturnDate(passenger);
+    if (passenger.formData.scan_pp.country_of_residence && passenger.formData.scan_pp.country_of_residence.country) {
+        passengerInput.timaticInfo.residencyCountry = passenger.formData.scan_pp.country_of_residence.country;
+    }
+    if (!passengerInput.timaticInfo.residencyCountry) {
+        passengerInput.timaticInfo.residencyCountry = passenger.countryOfResidence;
+    }*/
+    return passengerInput;
   }
 
-  /*static private buildPaxDetails(updatePaxDetailsInput) {
-    var data = {
+
+  private static buildPaxDetails(updatePaxDetailsInput) {
+  let data = {
         "_meta": {
             "class": "CartPNRUpdate"
         },
@@ -37,9 +96,9 @@ export class PaxMapper {
             "_collection": []
         }
     };
-    for (var index = 0; index < updatePaxDetailsInput.passengers.length; index++) {
-        var input = updatePaxDetailsInput.passengers[index];
-        var passenger = {
+    for (let index = 0; index < updatePaxDetailsInput.passengers.length; index++) {
+        /*let input:Passenger = updatePaxDetailsInput.passengers[index];
+        let passenger:any = {
             "meta": {
                 "class": "BookedTravelerUpdate"
             },
@@ -73,8 +132,8 @@ export class PaxMapper {
              */
 
             // Emergency Contact
-            if (input.emergencyContact != null) {
-                passenger.emergencyContact = input.emergencyContact;
+            /*if (input.paxInfo?.contactEmergency != null) {
+                passenger.emergencyContact = input.paxInfo?.contactEmergency;
             }
 
             if (input.declinedEmergencyContact != null) {
@@ -82,16 +141,16 @@ export class PaxMapper {
             }
 
             // Passport
-             if (input.documentNumber != null) {
+             if (input.paxInfo?.passporDocument) {
                 passenger.travelDocument = {
                     "_meta": {
                         "class": "TravelDocument"
                     },
-                    "documentNumber": input.documentNumber,
-                    "issuingCountry": input.issuingCountry,
-                    "expirationDate": input.expirationDate,
-                    "passportScanned": input.passportScanned,
-                    "nationality": input.nationality
+                    "documentNumber": input.paxInfo?.passporDocument.documentNumber,
+                    "issuingCountry": input.paxInfo?.passporDocument.issuingCountry,
+                    "expirationDate": input.paxInfo?.passporDocument.expirationDate,
+                    "passportScanned": input.paxInfo?.passporDocument.passportScanned,
+                    "nationality": input.paxInfo?.passporDocument.nationality
                 };
             }
             /**
@@ -99,7 +158,7 @@ export class PaxMapper {
              * solucion
              */
 
-            if(input.email || input.phones) {
+            /*if(input.email || input.phones) {
                 passenger.email = input.email;
                 passenger.phones = input.phones;
             }
@@ -201,17 +260,17 @@ export class PaxMapper {
             //Adding infant pax details
             passenger.infant = {};
 
-            if (input.documentNumber != null) {
+            if (input.paxInfo?.passporDocument) {
                 passenger.infant.travelDocument = {
                     "_meta": {
                         "class": "TravelDocument"
                     },
-                    "documentNumber": input.documentNumber,
-                    "issuingCountry": input.issuingCountry,
-                    "expirationDate": input.expirationDate,
-                    "passportScanned":  input.passportScanned,
-                    "nationality": input.nationality,
-                    "emergencyContact":input.emergencyContact
+                    "documentNumber": input.paxInfo?.passporDocument.documentNumber,
+                    "issuingCountry": input.paxInfo?.passporDocument.issuingCountry,
+                    "expirationDate": input.paxInfo?.passporDocument.expirationDate,
+                    "passportScanned":  input.paxInfo?.passporDocument.passportScanned,
+                    "nationality": input.paxInfo?.passporDocument.nationality,
+                    "emergencyContact": input.paxInfo?.contactEmergency
                 };
 
                 // Personal
@@ -222,8 +281,8 @@ export class PaxMapper {
                 if (input.dob != null) {
                     passenger.infant.dateOfBirth = input.dob;
                 }
-                if(input.emergencyContact){
-                    passenger.emergencyContact = input.emergencyContact
+                if(input.paxInfo?.contactEmergency){
+                    passenger.emergencyContact = input.paxInfo?.contactEmergency
                 }
 
             }
@@ -232,7 +291,7 @@ export class PaxMapper {
              * Agrega al rquest la información de email y telefono esta se descomenta cuando se tenga una mejor
              * solucion
              */
-            if(input.email || input.phones) {
+            /*if(input.email || input.phones) {
                 passenger.infant.email = input.email;
                 passenger.infant.phones = input.phones;
             }
@@ -320,8 +379,9 @@ export class PaxMapper {
 
             }
 
-        }
+        }*/
     }
     return data;
-  }*/
+  }
+
 }
