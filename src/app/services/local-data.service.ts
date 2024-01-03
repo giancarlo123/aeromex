@@ -3,7 +3,8 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { LoyaltyProgramsModel } from '@models/index';
-import { CountriesInt, VisaTypeInt,RelationShipTypeInt, AnswerHavanaTypeInt } from "@app/interfaces/";
+import {CountriesInt, VisaTypeInt,RelationShipTypeInt, TimaticTypeInt, AnswerHavanaTypeInt} from "@app/interfaces/";
+
 @Injectable({
   providedIn: 'root'
 })
@@ -30,6 +31,10 @@ export class LocalDataService {
 
   getVisaType( ): Observable<Array<VisaTypeInt>> {
     return this.http.get<VisaTypeInt[]>(`${ this.url }/visaType.json`, {});
+  }
+
+  getTimaticStay( ): Observable<Array<TimaticTypeInt>> {
+    return this.http.get<TimaticTypeInt[]>(`${ this.url }/timaticType.json`, {});
   }
 
   getRelationShipType( ): Observable<Array<RelationShipTypeInt>> {

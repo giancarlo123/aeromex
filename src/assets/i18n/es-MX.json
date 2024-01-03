@@ -481,7 +481,9 @@
     "residence":{},
     "passport":{},
     "visa":{},
-    "timatic":{},
+    "timatic":{
+      "typeStay":"Esta información es requerida,  favor de ingresarla."
+    },
     "emergency-contact":{}
   },
 
