@@ -20,6 +20,9 @@ export class SelectModalComponent implements OnInit {
   notice: string = '';
   selected: any;
   currentLang;
+  KeyboardContent = 'keyboard-content-select'
+
+
   constructor(
     public  modal: NgbActiveModal,
     localeServ: TranslateService
@@ -56,6 +59,7 @@ export class SelectModalComponent implements OnInit {
   onContinue() {
     this.modal.close(this.selected)
   }
+
   getListButtons (search: string = "A"){
     const important = this.list.filter(opt =>
       (opt.country === 'US' || opt.country === 'MX') );

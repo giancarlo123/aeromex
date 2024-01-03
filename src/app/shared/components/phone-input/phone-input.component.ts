@@ -16,7 +16,7 @@ import { AmKeyboardService } from '../am-keyboard/am-keyboard.service';
       multi: true,
       useExisting: PhoneInputComponent
     },
-    { 
+    {
       provide: NG_VALIDATORS,
       multi: true,
       useExisting: PhoneInputComponent
@@ -61,7 +61,7 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
     private localServ: LocalDataService,
     private _keyboardService: AmKeyboardService,
     localeServ: TranslateService )
-  { 
+  {
     this.currentLang = localeServ.currentLang.replace("-", "_");
   }
 
@@ -109,7 +109,6 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
         this.countryCode = `+${res.countryCode}`;
         this.inputDataPhone =res;
         this.inputPhone = this.phone;
-        this._keyboardService.hide();
       })
       .catch(() => {
         if (backup) {

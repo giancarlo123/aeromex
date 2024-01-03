@@ -77,8 +77,8 @@ export class VisaComponent implements OnInit {
       expirationDateYe: [visaInfoCapture?.expirationDateYe, [Validators.required, FormsValidation.yearMatch()]],
       issuingCity: [visaInfoCapture?.issuingCity, [Validators.required]],
       destinationCountry: [visaInfoCapture?.destinationCountry, [Validators.required]],
-      destinationCheck: [visaInfoCapture?.destinationCheck],
-      visaCheck: [visaInfoCapture?.visaCheck],
+      hasVisa: [visaInfoCapture?.hasVisa || false],
+      visaEta: [visaInfoCapture?.visaEta || false],
       broadcastDate: [visaInfoCapture?.broadcastDate, [Validators.required, FormsValidation.broadcastDate()]],
       expirationDate: [visaInfoCapture?.expirationDate, [Validators.required, FormsValidation.expireDate()]],
     });
@@ -98,7 +98,7 @@ export class VisaComponent implements OnInit {
   }
 
   get isDisableContinue(){
-    return !(this.formCtrl.destinationCheck.value || this.formCtrl.visaCheck.value || this.visaForm.valid)
+    return !(this.formCtrl.hasVisa.value || this.formCtrl.visaEta.value || this.visaForm.valid)
   }
 
   goToPage(){
@@ -120,10 +120,10 @@ export class VisaComponent implements OnInit {
   onToggleChecked(element) {
     if(element.target.checked){
       let check:any={};
-      if(element.target.id == 'visaCheck'){
-        check = document.getElementById('destinationCheck');
-      }else if(element.target.id == 'destinationCheck'){
-        check = document.getElementById('visaCheck');
+      if(element.target.id == 'visaEta'){
+        check = document.getElementById('hasVisa');
+      }else if(element.target.id == 'hasVisa'){
+        check = document.getElementById('visaEta');
       }
       check.checked = false;
       this.showVisaInfo = false;
@@ -137,19 +137,18 @@ export class VisaComponent implements OnInit {
   }
 
   onSubmit() {
-    if (this.formCtrl.destinationCheck.value) {
+    this.currentPassenger.visaInfoCapture = this.visaForm.value;
+    this._passengerService.setPaxInfo(this.currentPassenger);
+    if (this.formCtrl.hasVisa.value) {
       //this._router.navigate(['/pax/timatic']); //paxVisaInfo
-      this.currentPassenger.visaInfoCapture = {destinationCheck: true};
-    }else if (this.formCtrl.visaCheck.value) {
+    }else if (this.formCtrl.visaEta.value) {
       //paxService.updateServerTimaticInfo(vm.passengers[vm.currentPassengerIndex]).then(updateTimaticInfoSuccess, failedToUpdateTimaticInfo);
-      this.currentPassenger.visaInfoCapture = {visaCheck: true};
     } else {
       if (this.visaForm.valid) {
-        this.currentPassenger.visaInfoCapture = this.visaForm.value;
         //paxService.updateServerVisaInfo(vm.passengers[vm.currentPassengerIndex]).then(updateVisaInfoSuccess, failedToUpdateVisaInfo);
       }
     }
-    this._passengerService.setPaxInfo(this.currentPassenger);
+
     this.goToPage();
   }
 
