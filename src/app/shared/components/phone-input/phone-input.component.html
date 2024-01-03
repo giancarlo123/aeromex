@@ -1,50 +1,48 @@
-<div [style]="styleInput">
-<form 
-class="PhoneInput {{ className }}"
-[formGroup]="formGroup"
->
-    <input
-        appAmKeyboard
-        autocomplete="off"
-        class="form-control input-control"
-        [formControl]="textControl"
-        [currentFormGroup]="formGroup"
-        [formControlName]="nameInput"
-        [id]="nameInput"
-        [isFloat]="false"
-        type="number"
-        [ngClass]="{
-            'input--error': (textControl.touched && textControl.invalid)
-        }"
-        maxlength="18"
-    />
-    <div *ngIf="textControl.value" class="clearButton">
-    <img (click)="onDelete()" class="icon-close" src="./assets/images/forms/am-delete.svg" alt="delete">
-</div>
-    <div class="PhoneInput-contentCode" (click)="showModal()">
-        <span class="PhoneInput-country fs-12px text-am-blue-dark">
-            {{ countrySelected }}
-        </span>
-        <img
-            alt=""
-            class="PhoneInput-arrow"
-            src="https://www.iconpacks.net/icons/2/free-arrow-down-icon-3101-thumb.png"
+<div  [style]="styleInput" [formGroup]="formGroup">
+   <div class="PhoneInput {{ className }}">
+        <input
+          class="form-control input-control"
+          [formControl]="textControl"
+          [placeholder]="placeholder | translate"
+          [currentFormGroup]="formGroup"
+          [formControlName]="nameInput"
+          [id]="nameInput"
+          [isFloat]="false"
+          [showNav]="true"
+          appAmKeyboard
+          autocomplete="off"
+          [maxlength]="maxlength"
+          [ngClass]="{
+              'input--error': (textControl?.touched && textControl.invalid)
+          }"
+          [type]="typeInput"
+          [(ngModel)]="val"
+          [nameList]="nameList"
         />
+        <div class="clearButton">
+          <img (click)="onDelete()" class="icon-close" src="./assets/images/forms/am-delete.svg" alt="delete">
+        </div>
+        <div class="PhoneInput-contentCode" (click)="showModal()">
+          <span class="PhoneInput-country fs-12px text-am-blue-dark">
+            {{ countrySelected }}
+          </span>
+          <img alt="" class="PhoneInput-arrow"
+            src="https://www.iconpacks.net/icons/2/free-arrow-down-icon-3101-thumb.png" />
+        </div>
+        <!-- <span class="PhoneInput-ladaCode fs-12px text-am-blue-dark">
+            {{ countryCode }}
+        </span> -->
+        </div>
+    <div>
+      <app-icon-form-correct 
+      [className]="classNameIcon" 
+      [fieldInput]="textControl">
+    </app-icon-form-correct>
+      <app-form-error-message 
+      [fieldInput]="textControl" 
+      [errorRequired]="errorRequired" 
+      [errorPattern]="errorPattern"
+      [className]="classNameMessage">
+    </app-form-error-message>
     </div>
-    <!-- <span class="PhoneInput-ladaCode fs-12px text-am-blue-dark">
-        {{ countryCode }}
-    </span> -->
-</form>
-<div>
-    <app-icon-form-correct
-    [fieldInput]="textControl"
-    [className]="className"
-></app-icon-form-correct>
-<app-form-error-message
-    [fieldInput]="textControl"
-    [errorRequired]="errorRequired"
-    [errorPattern]="errorPattern"
-    [className]="className"
-></app-form-error-message>
-</div>
-</div>
+    </div>

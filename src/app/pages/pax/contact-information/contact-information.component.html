@@ -23,39 +23,19 @@
         <div class="ContactInformation-form">
             <form [formGroup]="contactInfoForm" (ngSubmit)="onSubmit()">
                 <div class="ContactInformation-field">
-                    <div class="ContactInformation-label fs-22px">
-                        {{ 'Correo electrónico' }}
-                    </div>
-                    <div class="ContactInformation-input" >
-                      <input
-                      [formControl]="$any(f.contactEmail)"
-                      [currentFormGroup]="contactInfoForm"
-                      [formControlName]="'contactEmail'"
-                      id='contactEmail'
-                      class="form-control input-control"
-                      [isFloat]="false"
-                      appAmKeyboard
-                      autocomplete="off"
-                      [ngClass]="{
-                          'error_box': (f.contactEmail?.touched && f.contactEmail.invalid)
-                      }"
-                      type="text"
-                  />
-                    <img *ngIf="f.contactEmail.value" (click)="onDelete()" class="icon-close" src="./assets/images/forms/am-delete.svg" alt="delete">
-                    </div>
-                    <app-icon-form-correct
-                [fieldInput]="f.contactEmail"
-                className="contactInformationMessage"
-            ></app-icon-form-correct>
-            <app-form-error-message
-                [fieldInput]="f.contactEmail"
-                [errorRequired]="'paxForms.contactInformation.contactEmail'"
-                className="contactInformationMessage"
-            ></app-form-error-message>
+                        <am-input-form
+                        [errorRequired]="'paxForms.contactInformation.contactEmail'"
+                        [formControlName]= "'contactEmail'"
+                        [formGroup]="contactInfoForm"
+                        [label]="'ContactInformation.email'"
+                        [nameInput]="'contactEmail'"
+                        [textControl]="f.contactEmail"
+                      >
+                      </am-input-form>
                 </div>
                 <div class="ContactInformation-field mt-4">
                     <div class="ContactInformation-label fs-22px">
-                        {{ 'Teléfono' }}
+                        {{ 'ContactInformation.phone' | translate }}
                     </div>
                     <div class="ContactInformation-input" style="display: flex;">
                         <app-phone-input
@@ -68,6 +48,9 @@
                             classNameIcon="contactInformationMessage"
                             styleInput="display: flex; align-items: center;"
                             (dataPhoneInformation)="setDataPhone($event)"
+                            [maxlength]="'10'"
+                            [typeInput]="'number'"
+                            [classNameMessage]="'contactInformationMessage'"
                         >
                         </app-phone-input>
                     </div>
@@ -86,7 +69,7 @@
                                 />
                                 <span class="checkmark"></span>
                             </label>
-                            {{ 'He proporcionado la información correcta' }}
+                            {{ 'ContactInformation.textCheck' | translate }}
                         </label>
                     </div>
                 </div>

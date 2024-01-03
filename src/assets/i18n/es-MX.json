@@ -378,6 +378,11 @@
     "phone":"Teléfono",
     "nameContact":"Nombre del contacto"
   },
+  "ContactInformation": {
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "textCheck": "He proporcionado la información correcta"
+  },
   "timatic":{
     "countryResidence": "País de residencia",
     "typeStay":"Tipo de estancia",

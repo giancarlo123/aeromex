@@ -1,6 +1,6 @@
 import { Component, Input, OnInit,Output,EventEmitter } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, FormControl, FormGroup, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors } from '@angular/forms';
-import { CountriesInt, SelectModalData } from '@app/interfaces';
+import { CountriesInt, SelectModalData, phoneContactInt } from '@app/interfaces';
 import { LocalDataService } from '@app/services/local-data.service';
 import { MessagesService } from '@app/services/messages.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -32,7 +32,16 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
   @Input() errorRequired = '';
   @Input() formGroup: FormGroup;
   @Input() nameInput= '';
+  @Input() label= '';
+  @Input() maxlength;
+  @Input() iconDelete = true;
+  @Input() placeholder = '';
+  @Input() typeInput = 'text';
+  @Input() classNameMessage = 'AmInputForm-formCorrect';
+  @Input() classNameIcon = 'AmInputForm-formCorrect';
+  @Input() nameList;
   @Input() styleInput= '';
+  val:string;
 
   formPhone = new FormGroup({
     phone: new FormControl()
@@ -45,8 +54,7 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
   currentLang = '';
   countries: CountriesInt[] = [];
 
-  private onChange: any = (val) => {};
-  private onTouched: any = (val) => {};
+   
 
   constructor(
     private messageServ: MessagesService,
@@ -58,9 +66,8 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
   }
 
   writeValue(value: any): void {
-    this.phone = value;
+    this.value = value;
   }
-
   registerOnChange(fn: any): void {
     this.onChange = fn;
   }
@@ -100,6 +107,7 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
       .then(res => {
         this.countrySelected = res.country3;
         this.countryCode = `+${res.countryCode}`;
+        this.inputDataPhone =res;
         this.inputPhone = this.phone;
       })
       .catch(() => {
@@ -107,7 +115,7 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
           this.countries.push(backup);
         }
       })
-      .finally(()=>{
+      .finally(() => {
         this._keyboardService.hide();
       })
   }
@@ -124,15 +132,30 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
       countryCode: this.countryCode,
       phone: this.phone || this.control.value
     };
-    this.dataPhoneInformation.emit(dataPhone);
   }
+
+  set inputDataPhone(val: phoneContactInt) {
+    this.dataPhoneInformation.emit(val);
+  }
+
 
   get control() {
     return this.formPhone.get('phone');
   }
 
+  onChange: any = (val) => {};
+  onTouched: any = (val) => {};
 
+  set value(val){
+    this.val = val
+    this.onChange(val)
+    if(val){
+      this.onTouched(val)
+    }
+  }
+  
   onDelete(){
-    this.formGroup.get('contactPhone')?.setValue('');
+    // this.formGroup.get('contactPhone')?.setValue('');
+    this.value = ''
   }
 }
