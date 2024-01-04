@@ -21,7 +21,7 @@ export interface AdminInt {
   HomeMessage_es: string;
   store: string;
   Location: string;
-  locales: string;
+  LOCALES: Array<string>;
   maletas25KG: boolean;
   bagTag: boolean;
   DISABLE_SEAT_MAP: boolean;

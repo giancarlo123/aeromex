@@ -3,7 +3,7 @@ import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import {AdminService} from "@services/admin.service";
 import {TranslateModule} from "@ngx-translate/core";
-import {FormBuilder, FormControl, FormGroup} from "@angular/forms";
+import {FormArray, FormBuilder, FormControl, FormGroup} from "@angular/forms";
 import {AmKeyboardService} from "@components/am-keyboard/am-keyboard.service";
 import {environment} from "@env/environment";
 import {Admin} from "@app/enums";
@@ -26,7 +26,7 @@ export class AdminComponent implements OnInit {
   form: FormGroup;
   isShowKeyboard: boolean = false;
   localesAll = Object.values(environment.languages);
-
+  staticFileds = []
   localesSelected= [];
   constructor(
     private adminServ: AdminService,
@@ -36,6 +36,7 @@ export class AdminComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.staticFileds = this.adminServ.staticFields;
     this.keyboardService.getStatusKeyboard().subscribe({
       next: res => {
         this.isShowKeyboard = res
@@ -47,7 +48,10 @@ export class AdminComponent implements OnInit {
       .sort((a, b)=> {
         const [ keyA, valueA] = a;
         const [ keyB, valueB ] = b;
-      if(typeof valueA === "string" && typeof valueB == "boolean") {
+        if (this.staticFileds.includes(keyA) || this.staticFileds.includes(keyB) && (typeof valueA === "string" && typeof valueB == "boolean") ) {
+          return -2;
+        }
+      else if(typeof valueA === "string" && typeof valueB == "boolean") {
         return -1
       }
       else if(typeof valueA === "boolean" && typeof valueB == "string"){
@@ -56,22 +60,27 @@ export class AdminComponent implements OnInit {
 
       return 0;
     });
-    this.localesSelected = this.adminData[Admin.LOCALES].split('~');
+    this.localesSelected = this.adminData[Admin.LOCALES];
     this.buildForm(this.keys);
   }
 
   private buildForm(keys: Array<Array<any>>) {
     const fg = this.fb.group({});
     keys.forEach((row => {
-      console.log("[ROW]", row);
       fg.addControl( row[0], new FormControl(row[1])
       )
     }));
+    const localesArray = fg.addControl('locales', new FormArray([]))
+    this.localesAll.forEach(n => {
+
+    })
     this.form = fg;
   }
 
   onContinue() {
-
+    console.log("[FORM]", this.form.getRawValue())
+    const values = {...this.form.getRawValue(), }
+    this.adminServ.updateKioskProfile(this.form.getRawValue())
   }
   onBack() {}
 
