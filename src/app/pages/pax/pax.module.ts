@@ -12,6 +12,7 @@ import { PassportComponent } from './passport/passport.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ContactInformationComponent } from './contact-information/contact-information.component';
 import { DestinationAddressComponent } from './destination-address/destination-address.component';
+import { UsPersonFormComponent } from './usPerson/UsPersonForm/UsPersonForm.component';
 
 
 @NgModule({
@@ -23,7 +24,8 @@ import { DestinationAddressComponent } from './destination-address/destination-a
     EmergencyContactComponent,
     PassportComponent,
     ContactInformationComponent,
-    DestinationAddressComponent
+    DestinationAddressComponent,
+    UsPersonFormComponent
   ],
   imports: [
     CommonModule,
