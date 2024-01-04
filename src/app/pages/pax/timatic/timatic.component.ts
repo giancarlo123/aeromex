@@ -2,7 +2,9 @@ import { Component, ElementRef, OnChanges, OnInit, ViewChild } from '@angular/co
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { SelectModalData } from '@app/interfaces';
+import { Passenger } from '@app/models';
 import { LocalDataService } from '@app/services/local-data.service';
+import { PassengerService } from '@app/services/passenger.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
 import FormsValidation from '@app/utils/validations/forms.validation';
 
@@ -12,7 +14,7 @@ import FormsValidation from '@app/utils/validations/forms.validation';
   styleUrls: ['./timatic.component.scss']
 })
 export class TimaticComponent implements OnInit {
-
+  currentPassenger: Passenger;
   timaticForm: FormGroup;
   optionsSelect: SelectModalData = {
     title: 'modalSelect.residence.title',
@@ -25,16 +27,20 @@ export class TimaticComponent implements OnInit {
   constructor(private router: Router,
     private formBuilder: FormBuilder,
     public keyboardService: AmKeyboardService,
-    public localDataServ: LocalDataService,) { }
+    public localDataServ: LocalDataService,
+    private _passengerService: PassengerService) { }
 
   ngOnInit(): void {
+    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    const timaticInformation = this.currentPassenger?.paxInfo?.timaticInformation || null;
+
     this.timaticForm = this.formBuilder.group({
       countryResidence: ['Estados Unidos de America', Validators.required],
-      typeStay: ['', Validators.required],
-      stayDate: ['', [Validators.required, FormsValidation.expireDate()]],
-      stayDay: ['', [Validators.required, FormsValidation.dayMatch()]],
-      stayMonth: ['', [Validators.required, FormsValidation.monthMatch()]],
-      stayYear: ['', [Validators.required, FormsValidation.yearMatch()]],
+      typeStay: [timaticInformation?.typeStay, Validators.required],
+      stayDate: [timaticInformation?.stayDate, [Validators.required, FormsValidation.expireDate()]],
+      stayDay: [timaticInformation?.stayDay, [Validators.required, FormsValidation.dayMatch()]],
+      stayMonth: [timaticInformation?.stayMonth, [Validators.required, FormsValidation.monthMatch()]],
+      stayYear: [timaticInformation?.stayYear, [Validators.required, FormsValidation.yearMatch()]],
     });
 
     this.keyboardService.getStatusKeyboard().subscribe({
@@ -44,7 +50,6 @@ export class TimaticComponent implements OnInit {
     });
   }
   get formCtrl() {
-    console.log('textControl',this.timaticForm.controls);
     return this.timaticForm.controls;
   }
 
@@ -58,7 +63,8 @@ export class TimaticComponent implements OnInit {
 
   onSubmit() {
     if (this.timaticForm.valid) {
-      console.log('valores Form ', this.timaticForm.value);
+      this.currentPassenger.paxInfo.timaticInformation = this.timaticForm.value;
+      this._passengerService.setPaxInfo(this.currentPassenger);
     }
   }
 }
