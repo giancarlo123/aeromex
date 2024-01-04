@@ -8,6 +8,7 @@ import {EmergencyContactComponent} from "pages/pax/emergency-contact/emergency-c
 import { PassportComponent } from './passport/passport.component';
 import { ContactInformationComponent } from './contact-information/contact-information.component';
 import { DestinationAddressComponent } from './destination-address/destination-address.component';
+import { UsPersonFormComponent } from './usPerson/UsPersonForm/UsPersonForm.component';
 
 const routes: Routes = [
   {
@@ -43,6 +44,10 @@ const routes: Routes = [
   {
     path: 'emergency-contact',
     component: EmergencyContactComponent
+  },
+  {
+    path: 'usPerson/formUsPerson',
+    component: UsPersonFormComponent
   }
 ];
 
