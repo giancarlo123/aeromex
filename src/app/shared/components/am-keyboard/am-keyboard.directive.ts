@@ -11,6 +11,7 @@ export class AmKeyboardDirective implements OnInit {
   @Input() nameList?: string = '';
   @Input() isFloat?: boolean = true;
   @Input() isDarkTheme?: boolean = false;
+  @Input() contentKeyboard? : string = 'keyboard-content';
   private control: UntypedFormControl;
 
   constructor(
@@ -32,7 +33,7 @@ export class AmKeyboardDirective implements OnInit {
       this.control = (this.currentFormGroup.get(inputReference.id) as UntypedFormControl) || new UntypedFormControl();
 
     if(this.control)
-      this.keyboardServ.show(type, inputReference, this.control, this.showNav, this.nameList, this.isFloat, this.isDarkTheme);
+      this.keyboardServ.show(type, inputReference, this.control, this.showNav, this.nameList, this.isFloat, this.isDarkTheme,this.contentKeyboard);
 
   }
 

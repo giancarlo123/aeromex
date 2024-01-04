@@ -46,6 +46,10 @@
     gap: 15px;
 }
 
+.ContactInformation-form{
+  width: calc(100% - 200px);
+}
+
 .ContactInformation-field {
     align-items: center;
     display: flex;
@@ -104,7 +108,7 @@
     right: 10px;
     cursor: pointer;
   }
-  
+
   .clearButton {
     margin-left: -50px;
     margin-top: 10px;

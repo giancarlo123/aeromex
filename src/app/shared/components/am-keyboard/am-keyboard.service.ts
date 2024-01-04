@@ -62,7 +62,8 @@ export class AmKeyboardService {
       showNavigateBar: boolean = false,
       nameList: string = '',
       isFloat: boolean = true,
-      isDarkTheme = false): void {
+      isDarkTheme = false,
+      contentKeyboard): void {
     if (this.keyboardRef){
       this.keyboardRef.instance.type = type;
       this.keyboardRef.instance.inputReference = inputReference;
@@ -93,7 +94,7 @@ export class AmKeyboardService {
               element.appendChild(domElem);
               document.body.appendChild(element);
           } else {
-              const displayKeyboard = document.getElementById('keyboard-content');
+              const displayKeyboard = document.getElementById(contentKeyboard);
               displayKeyboard.appendChild(domElem);
               this.divRoot = displayKeyboard;
           }

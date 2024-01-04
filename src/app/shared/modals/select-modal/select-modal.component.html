@@ -13,7 +13,7 @@
             <input
               appAmKeyboard
               [currentFormGroup]="findForm"
-              [isFloat]="true"
+              [isFloat]="false"
               [isDarkTheme]="true"
               type="text"
               id="find"
@@ -21,6 +21,7 @@
               #find
               formControlName="find"
               autocomplete="off"
+              [contentKeyboard]= "KeyboardContent"
             >
             <span class="am-clear-button" (click)="clearField()" *ngIf="find.value.length > 0">
                 <i class="fa fa-times" aria-hidden="true">
@@ -40,14 +41,17 @@
     </div>
 
   </div>
-  <div id="keyboard-content">
+  <div id="{{KeyboardContent}}">
 
   </div>
-</div>
+
 <app-am-footer
-  [themeDark]="true"
-  [showContinue]="true"
-  [showBack]="true"
-  (back)="onClose()"
-  (continue)="onContinue()"
+[themeDark]="true"
+[showContinue]="true"
+[showBack]="true"
+textOnBack="REGRESAR"
+textContinue="CONTINUAR"
+(back)="onClose()"
+(continue)="onContinue()"
 ></app-am-footer>
+</div>

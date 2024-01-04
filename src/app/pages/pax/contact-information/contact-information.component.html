@@ -22,17 +22,15 @@
         </div>
         <div class="ContactInformation-form">
             <form [formGroup]="contactInfoForm" (ngSubmit)="onSubmit()">
-                <div class="ContactInformation-field">
-                        <am-input-form
-                        [errorRequired]="'paxForms.contactInformation.contactEmail'"
-                        [formControlName]= "'contactEmail'"
-                        [formGroup]="contactInfoForm"
-                        [label]="'ContactInformation.email'"
-                        [nameInput]="'contactEmail'"
-                        [textControl]="f.contactEmail"
-                      >
-                      </am-input-form>
-                </div>
+                  <am-input-form
+                  [errorRequired]="'paxForms.contactInformation.contactEmail'"
+                  [formControlName]= "'contactEmail'"
+                  [formGroup]="contactInfoForm"
+                  [label]="'ContactInformation.email'"
+                  [nameInput]="'contactEmail'"
+                  [textControl]="f.contactEmail"
+                >
+                </am-input-form>
                 <div class="ContactInformation-field mt-4">
                     <div class="ContactInformation-label fs-22px">
                         {{ 'ContactInformation.phone' | translate }}

@@ -2,24 +2,31 @@
 
 .AmInputForm {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 20px;
   align-items: center;
 
   &-label {
-    width: 250px;
+    width: 27%;//250px;
   }
 
-  input {
-    color: black;
-    height: 50px;
-    width: 384px;
 
-    &.input--error {
-      background: $yellow-error;
+  .AmInputForm-input{
+    width: 45%;//384px;
+    position: relative;
+
+    input {
+      color: black;
+      height: 50px;
+      width: 100%;
+
+      &.input--error {
+        background: $yellow-error;
+      }
     }
   }
+
 
 
 }
