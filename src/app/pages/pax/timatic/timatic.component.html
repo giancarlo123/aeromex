@@ -12,7 +12,6 @@
       </div>
       <div class="AMTimatic-form">
         <form [formGroup]="timaticForm" (ngSubmit)="onSubmit()">
-          <div class="AMTimatic-field">
             <am-select-form
             [formControlName]= "'countryResidence'"
             [label] = "'timatic.countryResidence'"
@@ -20,8 +19,6 @@
             [optionsSelect]="optionsSelect"
             [typeTimaticResidence]="true"
           ></am-select-form>
-          </div>
-          <div class="AMTimatic-field">
               <am-input-form
               [errorRequired]="'paxForms.timatic.typeStay'"
               [formControlName]= "'typeStay'"
@@ -31,8 +28,6 @@
               [textControl]="formCtrl.typeStay"
               [nameList]="'typeStay'"
             ></am-input-form>
-          </div>
-          <div class="AMTimatic-field">
                 <am-date-form
                 [label]="'timatic.returnDate'"
                 [formGroup]="timaticForm"
@@ -49,7 +44,7 @@
                 [formControlName]="'stayDate'"
                 [typeDate]="true"
                 ></am-date-form>
-              </div>
+              
         </form>
       </div>
     </div>

@@ -66,7 +66,7 @@
                 >
                 </am-input-form>
 
-          <div class="AMContactEmergency-field mt-4" *ngIf="!isChecked">
+          <div *ngIf="!isChecked">
               <app-phone-input
                   [formControlName]="'contactEmergenPhone'"
                   [errorRequired]="'paxForms.contactInformation.contactEmail'"
@@ -76,6 +76,7 @@
                   [nameInput]="'contactEmergenPhone'"
                   classNameIcon="contactInformationMessage"
                   [label] = "'contactEmergency.phone'"
+                  styleInput="width: 24%"
               >
               </app-phone-input>
         </div>
