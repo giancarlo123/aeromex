@@ -10,7 +10,6 @@
           [id]="nameInputDay"
           [currentFormGroup]="formGroup"
           [isFloat]="false"
-          [showNav]="true"
           appAmKeyboard
           autocomplete="off"
           class="form-control"
@@ -29,7 +28,6 @@
           [id]="nameInputMonth"
           [currentFormGroup]="formGroup"
           [isFloat]="false"
-          [showNav]="true"
           appAmKeyboard
           autocomplete="off"
           class="form-control"
@@ -48,7 +46,6 @@
           [id]="nameInputYear"
           [currentFormGroup]="formGroup"
           [isFloat]="false"
-          [showNav]="true"
           appAmKeyboard
           autocomplete="off"
           class="form-control"
@@ -64,6 +61,7 @@
   <app-icon-form-correct
       className="AmInputForm-formCorrect"
       [fieldInput]="textControlDate"
+      [typeDate]="typeDate"
   ></app-icon-form-correct>
   <app-form-error-message style="width: 24%;"
       [fieldInput]="textControlDate"

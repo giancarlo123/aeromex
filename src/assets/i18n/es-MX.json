@@ -381,7 +381,11 @@
   "ContactInformation": {
     "email": "Correo electrónico",
     "phone": "Teléfono",
-    "textCheck": "He proporcionado la información correcta"
+    "textCheck": "He proporcionado la información correcta",
+    "contactInformation": "Información de",
+    "contactPlease": "Por favor, facilite su información de contacto.",
+    "checkContactInformation": "Verifica tu información de contacto",
+    "requiredContact": "Obligatorio"
   },
   "timatic":{
     "countryResidence": "País de residencia",
@@ -481,7 +485,9 @@
     "residence":{},
     "passport":{},
     "visa":{},
-    "timatic":{},
+    "timatic":{
+      "typeStay":"Esta información es requerida,  favor de ingresarla."
+    },
     "emergency-contact":{}
   }
 

@@ -1,0 +1,37 @@
+[
+  {
+      "id": "1",
+      "es_MX": "Vacaciones",
+      "fr_FR": "Visa de visite",
+      "pt_PT": "Visto de visita",
+      "du_NL": "Visum bezoeken",
+      "zh_CN": "访问签证",
+      "ja_JP": "Visaを訪れる",
+      "en_US": "Visiting Visa",
+      "kr_KR": "방문 비자"
+  },
+  {
+      "id": "2",
+      "es_MX": "Negocio",
+      "fr_FR": "Document de résidence",
+      "pt_PT": "Documento de Residência",
+      "du_NL": "Residency Document",
+      "zh_CN": "居留文件",
+      "ja_JP": "居住文書",
+      "en_US": "Residency Document",
+      "kr_KR": "거주지 문서"
+
+  },
+  {
+    "id": "3",
+    "es_MX": "Obligación",
+    "fr_FR": "Document de résidence",
+    "pt_PT": "Documento de Residência",
+    "du_NL": "Residency Document",
+    "zh_CN": "居留文件",
+    "ja_JP": "居住文書",
+    "en_US": "Residency Document",
+    "kr_KR": "거주지 문서"
+
+}
+]

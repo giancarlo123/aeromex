@@ -12,86 +12,39 @@
       </div>
       <div class="AMTimatic-form">
         <form [formGroup]="timaticForm" (ngSubmit)="onSubmit()">
-
-          <div class="AMTimatic-field">
-            <div class="AMTimatic-label fs-18px">
-              {{ 'timatic.countryResidence' | translate}}
-            </div>
-            <div class="AMTimatic-input">
-              <input appAmKeyboard autocomplete="off" class="form-control input-control"
-                [currentFormGroup]="timaticForm" formControlName="countryResidence" id="countryResidence"
-                [isFloat]="false" [showNav]="true" type="text">
-            </div>
-            <app-icon-form-correct className="AMTimatic-formCorrect" idField="countryResidence"
-              [nameForm]="timaticForm"></app-icon-form-correct>
-          </div>
-          <div class="AMTimatic-field mt-4">
-            <div class="AMTimatic-label fs-18px">
-              {{ 'timatic.typeStay' | translate}}
-            </div>
-            <div class="AMTimatic-input">
-              <input appAmKeyboard autocomplete="off" class="form-control input-control"
-                [currentFormGroup]="timaticForm" formControlName="typeStay" id="typeStay" [isFloat]="false"
-                [showNav]="true" type="text">
-            </div>
-            <app-icon-form-correct className="AMTimatic-formCorrect" idField="typeStay"
-              [nameForm]="timaticForm"></app-icon-form-correct>
-          </div>
-          <div class="AMTimatic-field mt-4">
-            <div class="AMTimatic-label fs-18px">
-              {{ 'timatic.returnDate' | translate}}
-            </div>
-            <!-- <div class="AMTimatic-input"> -->
-              <div class="AMTimatic-input-date d-flex align-items-center gap-1">
-                <input
-                    appAmKeyboard
-                    autocomplete="off"
-                    class="AMTimatic-date form-control input-control"
-                    [currentFormGroup]="timaticForm"
-                    formControlName="expDay"
-                    id="expDay"
-                    [isFloat]="false"
-                    placeholder="DD"
-                    [showNav]="true"
-                    type="number"
-                >
-                <input
-                    appAmKeyboard
-                    autocomplete="off"
-                    class="AMTimatic-date form-control input-control"
-                    [currentFormGroup]="timaticForm"
-                    formControlName="expMonth"
-                    id="expMonth"
-                    [isFloat]="false"
-                    placeholder="MM"
-                    [showNav]="true"
-                    type="number"
-                >
-                <input
-                    appAmKeyboard
-                    autocomplete="off"
-                    class="AMTimatic-date form-control input-control"
-                    [currentFormGroup]="timaticForm"
-                    formControlName="expYear"
-                    id="expYear"
-                    [isFloat]="false"
-                    placeholder="YYYY"
-                    [showNav]="true"
-                    type="number"
-                >
-                <app-icon-form-correct
-                  className="AMTimatic-formCorrect-date"
-                  idD="expDay"
-                  idM="expMonth"
-                  idY="expYear"
-                  [nameForm]="timaticForm"
-                  [typeDate]="true"
-                ></app-icon-form-correct>
-            <!-- </div> -->
-            </div>
-            <app-icon-form-correct className="AMTimatic-formCorrect" idField="returnDate"
-              [nameForm]="timaticForm"></app-icon-form-correct>
-          </div>
+            <am-select-form
+            [formControlName]= "'countryResidence'"
+            [label] = "'timatic.countryResidence'"
+            [textControl]="formCtrl.countryResidence"
+            [optionsSelect]="optionsSelect"
+            [typeTimaticResidence]="true"
+          ></am-select-form>
+              <am-input-form
+              [errorRequired]="'paxForms.timatic.typeStay'"
+              [formControlName]= "'typeStay'"
+              [formGroup]="timaticForm"
+              [label] = "'timatic.typeStay'"
+              [nameInput] = "'typeStay'"
+              [textControl]="formCtrl.typeStay"
+              [nameList]="'typeStay'"
+            ></am-input-form>
+                <am-date-form
+                [label]="'timatic.returnDate'"
+                [formGroup]="timaticForm"
+                [textControlDay]="formCtrl.stayDay"
+                [nameInputDay]="'stayDay'"
+                [placeholderDay]="'DD'"
+                [textControlMonth]="formCtrl.stayMonth"
+                [nameInputMonth]="'stayMonth'"
+                [placeholderMonth]="'MM'"
+                [textControlYear]="formCtrl.stayYear"
+                [nameInputYear]="'stayYear'"
+                [placeholderYear]="'YYYY'"
+                [textControlDate]="formCtrl.stayDate"
+                [formControlName]="'stayDate'"
+                [typeDate]="true"
+                ></am-date-form>
+              
         </form>
       </div>
     </div>
@@ -99,5 +52,12 @@
   <div id="keyboard-content">
   </div>
 </div>
-<app-am-footer (back)="onBack()" [showBack]="true" [showContinue]="true" textContinue="SIGUENTE"
-  textOnBack="REGRESAR"></app-am-footer>
+<app-am-footer 
+(back)="onBack()"
+  [showBack]="true"
+  [showContinue]="true"
+  [isDisbaleContinue]="isDisableContinue"
+  textContinue="SIGUENTE"
+  textOnBack="REGRESAR"
+  (continue)="onSubmit()">
+</app-am-footer>
