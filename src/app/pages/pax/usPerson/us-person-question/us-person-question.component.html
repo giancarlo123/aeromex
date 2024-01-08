@@ -1,0 +1,42 @@
+<app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
+<div class="UsPersonQuestion-content">
+  <div class="UsPersonQuestion-description">
+    <div class="UsPersonQuestion-image">
+      <img alt="cubaAlert" src="../../../../../assets/images/usPerson/warning-cuba.svg">
+    </div>
+    <div class="UsPersonQuestion-information ">
+      <span class="UsPersonQuestion-title fs-40px fw-light-x lh-40px">{{ "usPerson.mainTitle" | translate }}</span>
+      <span class="UsPersonQuestion-subtitle fs-24px fw-light-x lh-38px">{{ "usPerson.subTitle" | translate }}</span>
+
+      <ul class="UsPersonQuestion-spam fs-22px fw-regular lh-38px">
+        <li>{{ "usPerson.option1" | translate }}</li>
+        <li>{{ "usPerson.option2" | translate }}</li>
+        <li>{{ "usPerson.option3" | translate }}</li>
+        <li>{{ "usPerson.option4" | translate }}</li>
+      </ul>
+      <div class="UsPersonQuestion-spam fs-22px">
+        {{ "usPerson.passengersConsidered" | translate }}
+      </div>
+      <div class="UsPersonQuestion-form">
+        <form [formGroup]="infoUsPersonForm" (ngSubmit)="onSubmit()">
+          <div class="UsPersonQuestion-questions fs-22px">
+            <div class="UsPersonQuestion-radioQuestion">
+              <div class="UsPersonQuestion-radios">
+                <div *ngFor="let item of radios">
+                  <label class="d-flex align-items-center gap-2">
+                    <input (change)="toggleAnswer()" class="UsPersonQuestion-control-radio" formControlName="usPersonAnswer"
+                      id="usPersonAnswer" type="radio" [value]="item.value">
+                    {{ item.answer  | translate }}
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<app-am-footer (back)="onBack()" (continue)="onSubmit()" [isDisbaleContinue]="false" [showBack]="true"
+  [showContinue]="true" textContinue="CONTINUAR" textOnBack="REGRESAR">
+</app-am-footer>

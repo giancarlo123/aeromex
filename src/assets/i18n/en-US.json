@@ -242,5 +242,15 @@
         "text": "Dear Client,\nOur priority is to provide you with the best service; to continue with your process, please check that the information provided is correct and try again or print your information card and proceed to our counters"
       }
     }
+  },"usPerson":{
+    "mainTitle": "Travel to Cuba for tourist activities remains prohibited by statute.",
+    "subTitle": "For traveling purposes, the following will be considered U.S. persons:",
+    "option1": "United States citizens (persons with U.S. nationanlity even if traveling with a passport from another country)",
+    "option2": "United States residents (including green card holders)",
+    "option3": "Persons of any nationality who purchase their ticket to Cuba while phisically in the United States",
+    "option4": "Persons of any nationality who transit the United States in route to Cuba.",
+    "passengersConsidered": "Are there any passengers on the reservation who are considered U.S. person?",
+    "radioYes": "Yes",
+    "radioNo": "No"
   }
 }

@@ -483,6 +483,17 @@
     "visa":{},
     "timatic":{},
     "emergency-contact":{}
+  },
+  "usPerson":{
+    "mainTitle": "Los viajes a Cuba para actividades turísticas siguen estando prohibidos por ley.",
+    "subTitle": "Se considerarán US Persons los siguientes pasajeros:",
+    "option1": "Si eres un nacional de los Estados de América (personas que tengan dicha nacionalidad, aun en los casos en que viajen con un pasaporte emitido por otro pais).",
+    "option2": "Si eres un residente de los Estados Unidos de América (incluyendo a quienes ostenten una green card).",
+    "option3": "Personas de cualquier nacionalidad que adquieran su ticket de vuelo cuando se encuentren en el territorio de los Estados Unidos de América.",
+    "option4": "Personas de cualquier nacionalidad que transiten el territorio de los Estados Unidos como parte de su viaje a Cuba.",
+    "passengersConsidered": "¿Hay algún pasajero en la reservación que se pueda considerar una U.S. Person?",
+    "radioYes": "Si",
+    "radioNo": "No"
   }
 
 }
