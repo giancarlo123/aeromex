@@ -21,20 +21,21 @@ import {
 
 export class AmInputFormComponent implements ControlValueAccessor {
 
+  @Input() className = '';
+  @Input() classNameIcon = 'AmInputForm-formCorrect';
+  @Input() classNameMessage = 'AmInputForm-formCorrect';
   @Input() errorPattern = '';
   @Input() errorRequired = '';
   @Input() formGroup: FormGroup;
   @Input() iconDelete = true;
+  @Input() inputFullSize = false;
   @Input() label = '';
   @Input() maxlength = 99999;
   @Input() nameInput = '';
+  @Input() nameList;
   @Input() placeholder = '';
   @Input() textControl;
   @Input() typeInput = 'text';
-  @Input() className = '';
-  @Input() classNameMessage = 'AmInputForm-formCorrect';
-  @Input() classNameIcon = 'AmInputForm-formCorrect';
-  @Input() nameList;
 
   val:string;
 

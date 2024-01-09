@@ -163,12 +163,18 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
           this.optionsList = res.map((item, index: number) => ({value: item.id, description: item[this.currentLang], selected: index === 0} ))
         });
         break;
+        case 'answersHavana':
+        this._localServ.getAnswersHavanaType().subscribe(res=> {
+          this.optionsList = res.map((item, index: number) => ({value: item.id, description: item[this.currentLang], selected: index === 0} ))
+        });
+        break;
 
       default:
         break;
     }
     return list.map((item, index: number) => ({value: item.id, description: item.name, selected: index === 0} ));
   }
+
   onSelectItem (item: ListInt, index: number) {
     console.log("[ITEM]: ", item)
     switch (this.nameList) {
@@ -189,6 +195,9 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
         case 'relationType':
           this.currentFormCtr.setValue(item.description);
         break;
+      case 'answersHavana':
+        this.currentFormCtr.setValue(item.description);
+      break;
       default:
         break;
     }
