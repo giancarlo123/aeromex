@@ -11,9 +11,13 @@
     width: 27%;//250px;
   }
 
-  .AmInputForm-input{
+  .AmInputForm-input {
     width: 45%;//384px;
     position: relative;
+
+    &--fullSize {
+      width: 100%;
+    }
 
     input {
       color: black;
