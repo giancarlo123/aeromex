@@ -2,8 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Passenger } from '@app/models';
+import { LocalDataService } from '@app/services/local-data.service';
 import { PassengerService } from '@app/services/passenger.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-UsPersonForm',
@@ -13,15 +15,19 @@ import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboar
 export class UsPersonFormComponent implements OnInit {
   infoUsPersonForm: FormGroup;
   currentPassenger: Passenger;
+  currentLang: string;
+  arrAnswersHav: any[] = [];
+  answer: any;
+  indexReason: number;
 
   radios = [
     {
       value: true,
-      answer: 'Yes, I am a U.S. Person'
+      answer: 'usPerson.yes'
     },
     {
       value: false,
-      answer: 'No'
+      answer: 'usPerson.no'
     }
   ];
 
@@ -34,10 +40,15 @@ export class UsPersonFormComponent implements OnInit {
     private _passengerService: PassengerService,
     private router: Router,
     private formBuilder: FormBuilder,
-    public keyboardService: AmKeyboardService
+    public keyboardService: AmKeyboardService,
+    private _traslateService: TranslateService,
+    private _localServ: LocalDataService,
   ) { }
   
   ngOnInit() {
+    this.currentLang = this._traslateService.currentLang.replace("-", "_");
+    console.log('current Lang ', this.currentLang);
+    
     this.currentPassenger = this._passengerService.getCurrentPassenger();
 
     this.infoUsPersonForm = this.formBuilder.group({
@@ -57,6 +68,51 @@ export class UsPersonFormComponent implements OnInit {
     return this.infoUsPersonForm.controls;
   }
 
+  // #events Actions
+  toggleAnswer() {
+    this.radioAnswer = this.formCtrl.usPersonAnswer.value;
+
+    this.formsValidations(this.radioAnswer);
+  }
+
+  handleSelected() {
+    const valueReason = this.infoUsPersonForm.get('usPersonReason').value;
+
+    this._localServ.getAnswersHavanaType().subscribe((res) => {
+      this.arrAnswersHav = res.map((item, index: number) => ({value: item.id, description: item[this.currentLang], selected: index === 0}));
+      this.answer = this.arrAnswersHav.find(reason => (reason.description == valueReason));
+      this.indexReason = parseInt(this.answer?.value || -1);
+
+      this.formsValidations(this.radioAnswer, this.indexReason);
+    });
+  }
+
+  formsValidations(radioAnswer, indexReason = 0) {
+    const usPersonReason = this.infoUsPersonForm.get('usPersonReason');
+    const usPersonCheck = this.infoUsPersonForm.get('usPersonCheck');
+
+    if (radioAnswer) {
+      usPersonReason.setValidators([Validators.required]);
+    } else {
+      usPersonReason.clearValidators();
+    }
+    
+    if (indexReason == 13) {
+      usPersonCheck.setValidators([Validators.requiredTrue]);
+    } else {
+      usPersonCheck.clearValidators();
+    }
+    
+    usPersonReason.updateValueAndValidity();
+    usPersonCheck.updateValueAndValidity();
+  }
+
+  toggleChecked() {
+    this.isChecked = !this.isChecked;
+  }
+  // #end: events Actions
+
+  // #events Footer
   onBack() {
     this.router.navigate(['/pax/destinationAddress']);
   }
@@ -66,35 +122,6 @@ export class UsPersonFormComponent implements OnInit {
       console.log('values infoUsPersonForm ', this.infoUsPersonForm.value);
     }
   }
-
-  toggleAnswer() {
-    this.radioAnswer = this.formCtrl.usPersonAnswer.value;
-
-    console.log('radioAnswer en toggle ', this.radioAnswer);
-
-    this.formsValidations(this.radioAnswer);
-  }
-
-  toggleChecked() {
-    this.isChecked = !this.isChecked;
-  }
-
-  formsValidations(radioAnswer) {
-    const usPersonReason = this.infoUsPersonForm.get('usPersonReason');
-    const usPersonCheck = this.infoUsPersonForm.get('usPersonCheck');
-
-    console.log('radioAnswer en formsValid ', radioAnswer);
-
-    if (radioAnswer) {
-      usPersonReason.setValidators([Validators.required]);
-      usPersonCheck.setValidators([Validators.required]);
-    } else {
-      usPersonReason.clearValidators();
-      usPersonCheck.clearValidators();
-    }
-    
-    usPersonReason.updateValueAndValidity();
-    usPersonCheck.updateValueAndValidity();
-  }
+  // #end: events Footer
 
 }
