@@ -22,7 +22,7 @@
 
 .AMTimatic-content {
     display: flex;
-    gap: 32px;
+    gap: 55px;
     margin: 38px 0 0 0;
     width: 100%;
 }
@@ -32,7 +32,7 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
-    width: 200px;
+    width: 150px;
 }
 
 .AMTimatic-info {
@@ -50,7 +50,11 @@
     align-items: center;
     display: flex;
     position: relative;
-    width: 640px;
+    gap: 10px;
+}
+
+.AMTimatic-form {
+    width: calc(100% - 200px);
 }
 
 .AMTimatic-label {

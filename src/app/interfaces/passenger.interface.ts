@@ -32,6 +32,7 @@ export interface PaxInfoInt {
   contactEmergency?: contactEmergencyInt;
   passporDocument?: PassporDocumentInt;
   notApplyAllPassengers?: Boolean;
+  timaticInformation?: TimaticInfoInt;
 }
 
 export interface DestinationAddressInt {
@@ -45,7 +46,6 @@ export interface DestinationAddressInt {
 
 export interface ContactInformationInt {
   email?: String;
- 
   delclaration_info?: Boolean;
   phone?: ContactInfoPhoneCode;
 }
@@ -73,6 +73,15 @@ export interface VisaInfoCaptureInt{
   visaEta?: boolean;
   broadcastDate?: string;
   expirationDate?: string;
+}
+
+export interface TimaticInfoInt {
+  typeStay?: string;
+  countryResidence?: string;
+  stayDay?: string;
+  stayMonth?: string;
+  stayYear?: string;
+  stayDate?: string;
 }
 
 export interface PassengerContactInformationInt {

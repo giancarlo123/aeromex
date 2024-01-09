@@ -16,6 +16,7 @@ export class IconFormCorrectComponent implements OnInit {
   @Input() image = '../../../assets/images/checkSimple.svg'
   @Input() nameForm: FormGroup;
   @Input() typeDate = false;
+  @Input() typeTimaticResidence = false;
 
   constructor() { }
 

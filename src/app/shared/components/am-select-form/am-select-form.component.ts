@@ -34,7 +34,7 @@ export class AmSelectFormComponent implements ControlValueAccessor {
   @Input() textControl;
   @Input() optionsSelect: SelectModalData;
   @Input() value;
-
+  @Input() typeTimaticResidence = false;
 
   constructor(
     private _messageServ: MessagesService,
@@ -74,6 +74,9 @@ export class AmSelectFormComponent implements ControlValueAccessor {
         this._keyboardService.hide();
       })
       .catch(() => {
+      })
+      .finally(() => {
+        this._keyboardService.hide();
       })
   }
 }
