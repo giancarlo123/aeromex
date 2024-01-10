@@ -1,13 +1,14 @@
-import { Component, ElementRef, OnChanges, OnInit, ViewChild } from '@angular/core';
-import { UntypedFormArray, UntypedFormBuilder, FormControl, UntypedFormGroup } from '@angular/forms';
-import { ActivatedRouteSnapshot, Router } from '@angular/router';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { BookedTravelerInt } from '@interfaces/*';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { GlobalsService } from '@services/globals.service';
-import { MessagesService } from '@services/messages.service';
 import { ScanpassportModalComponent } from '@modals/scanpassport-modal/scanpassport-modal.component';
 import { Passenger } from '@app/models/passenger.model';
-
+import { PassengerService } from '@app/services/passenger.service';
+import { Subscription } from 'rxjs';
+import { unsubscribe } from '@app/utils';
+import { OPTION_MODAL_PASSPORT } from '@app/enums';
+import { PassportDocumentInt, PassportInfoInt } from '@app/interfaces';
 @Component({
   selector: 'app-scan-passport',
   templateUrl: './scan-passport.component.html',
@@ -15,90 +16,86 @@ import { Passenger } from '@app/models/passenger.model';
 })
 export class ScanpassportComponent implements OnInit {
 
-  @ViewChild('selectAll') checkAll: ElementRef;
-  formPassengers: UntypedFormGroup;
-  passengers: Array<Passenger> = [];
+  //#region Vars
+  currentPassenger: Passenger;
+  optionsModal: NgbModalOptions = {
+    centered: true,
+    size: 'xl',
+    backdrop: 'static',
+    keyboard: false
+  }
+  subs: Subscription[] = [];
+
+  //#endregion Vars
 
   constructor(
-    private modalService: NgbModal,
-    private router: Router,
-    private global: GlobalsService,
-    private messages: MessagesService,
-    private fb: UntypedFormBuilder
-  ) {
-    this.passengers = global.getPassengers();
-    console.log(this.passengers , ' Passengersss')
-    this.validateCheck();
+    private _modalService: NgbModal,
+    private _router: Router,
+    private _passengerService: PassengerService,
+    private _globalService: GlobalsService,
+  ) { }
+
+  ngOnInit(): void {
+    this.initPage();
   }
 
-  ngOnInit(): void {}
+  ngOnDestroy(): void {
+    unsubscribe(this.subs);
+  }
 
-  openModal(): void {
-    const modalRef = this.modalService.open( ScanpassportModalComponent,
-        {
-          centered: true,
-          size: 'xl',
-          backdrop : 'static',
-          keyboard : false
-        });
+  //#region Functions internals
+  initPage() {
+    this.currentPassenger = this._passengerService.getCurrentPassenger();
+  }
+
+  get isDisableContinue() {
+    return false
+  }
+
+  mapPassportInfoToPassportDocument(passportInfo: PassportInfoInt) {
+    let passportDocument: PassportDocumentInt = {
+      documentNumber: passportInfo.number,
+      issuingCountry: passportInfo.issuingCountry,
+      nationality: passportInfo.country,
+      expDay: passportInfo.expirationDateDay,
+      expMonth: passportInfo.expirationDateMonth,
+      expYear: passportInfo.expirationDateYear,
+      selectedGender: passportInfo.gender,
+      passportScanned: true,
+      numberKTN: '',
+      birthDay: passportInfo.birthDateDay,
+      birthMonth: passportInfo.birthDateMonth,
+      birthYear: passportInfo.birthDateYear,
+      birthDate : `${passportInfo.birthDateYear}-${passportInfo?.birthDateMonth?.padStart(2, "0")}-${passportInfo?.birthDateDay?.padStart(2, "0")}`,
+      expirationDate: `${passportInfo.expirationDateYear}-${passportInfo?.expirationDateMonth?.padStart(2, "0")}-${passportInfo?.expirationDateDay?.padStart(2, "0")}`
+    }
+    return passportDocument;
+  }
+  //#endregion Functions internals
+
+  //#region Events
+
+  onToScanPassport() {
+    const modalRef = this._modalService.open(ScanpassportModalComponent, this.optionsModal);
+    modalRef.result.then(result => {
+      const {infoPassport,option} = result;
+      if(option == OPTION_MODAL_PASSPORT.READ_SUCCESS){
+        console.log('[Pasaporte: ]',infoPassport)
+        this.currentPassenger.paxInfo.passportDocument = this.mapPassportInfoToPassportDocument(infoPassport);
+        this._passengerService.setPaxInfo(this.currentPassenger);
+      }
+      this._router.navigate(['/pax/passport'])
+    });
     // modalRef.componentInstance.msg_validauser = '';
   }
 
-
-  onSelectedAll() {
-
-    if ( this.passengers.length > 0){
-      this.passengers.forEach( (passenger: Passenger) => {
-        passenger.isSelectedToCheckin = !passenger.isSelectedToCheckin;
-      });
-    }
-
+  onToCapturePassport(): void {
+    this._router.navigate(['/pax/passport'])
   }
 
   onBack() {
-    this.router.navigate(['/flight-info'])
+    this._router.navigate(['/flight-info'])
   }
+  //#endregion Events
 
-  onAdd() {
-
-    this.global.setPassengers( this.passengers );
-    let selected = this.passengers.find((selected) => selected.isSelectedToCheckin === true);
-    if (selected){
-      this.router.navigate(['/frequent-flyer']);
-    }
-    else {
-      this.messages.errorMessage({title:'Cuidado', text:'Debe seleccionar una pasajero'});
-    }
-
-  }
-
-  fbContructor() {
-    this.formPassengers = this.fb.group({
-      passengers: new UntypedFormArray([])
-    })
-  }
-
-  validateCheck(): void {
-    // this.passengers[index].isSelectedToCheckin = this.passengersArray.controls[index].value; // se comenta por uso de ReactiveForms
-    setTimeout(() => {
-      const selected =  this.passengers.some((element: Passenger) => {
-        return element.isSelectedToCheckin === false;
-      });
-      this.setCheckedAll(selected)
-    }, 20);
-
-
-  }
-
-  /* get passengersArray() : FormArray {
-    return this.formPassengers.get("passengers") as FormArray // se comenta por uso de ReactiveForms
-  } */
-
-  setCheckedAll(selected: boolean): void {
-    if (this.checkAll)
-      if (!selected)
-        this.checkAll.nativeElement.setAttribute('checked', 'checked');
-      else
-        this.checkAll.nativeElement.removeAttribute('checked');
-  }
 }

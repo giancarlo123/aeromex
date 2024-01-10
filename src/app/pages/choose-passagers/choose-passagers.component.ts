@@ -95,7 +95,7 @@ export class ChoosePassagersComponent implements OnInit {
 
   openModal(): void {
 
-    this.router.navigate(['/pax/usPerson/formUsPerson']);
+    this.router.navigate(['/pax/passport']);
 
     //TODO: Descomentar y acomodar el redireccionamiento
     /* let passangerList = []
