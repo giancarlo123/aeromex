@@ -46,6 +46,15 @@ export class PassportReaderDeviceService implements DeviceInt{
     this.device.read();
   }
 
+  readDummy() {
+    var track1 = "P<USABARFO<<FOOBA<TESTF<<<<<<<<<<<<<<<<<<<<<";
+    var track2 = "5798896767USA9203273M2409100137449230<686906";
+    var passportInfo = parsePassportInfo(track1, track2);
+    setTimeout(() => {
+      this.listen$.next(passportInfo)
+    }, 1500);
+  }
+
   getData(value): PassportInfoInt | undefined {
     console.log('Scanner getData' , value)
     let data;

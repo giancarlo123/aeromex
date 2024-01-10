@@ -3,16 +3,16 @@
     [showShortIcon]="true"
 ></app-navbar>
 <div class="Passport text-am-white">
-  <div class="Passport-container" [ngClass]="{ 'Passport-container--keyboard-active': isShowKeyboard }">
+  <div class="Passport-container">
     <div class="Passport-title fs-64px">
-        {{ 'Información de Homero' }}
+      {{ "visaInfo.infoPass" | translate }} {{currentPassenger?.firstName}}
     </div>
     <div class="Passport-description fs-28px fw-light-x lh-38px">
         {{ 'Por favor revisa y completa la información de tu pasaporte.' }}
     </div>
   </div>
 
-  <div class="Passport-content">
+  <div class="Passport-content" [ngClass]="{ 'Passport-container--keyboard-active': isShowKeyboard }">
     <div class="Passport-contentScan">
         <div class="Passport-scanning">
             <div class="Passport-verified" *ngIf="scanPassport"
@@ -61,7 +61,7 @@
                 <div class="Passport-iconVerified">
                     <img alt="" src="../../../assets/images/reloadPassport.svg">
                 </div>
-                <div class="Passport-textScanAgain fs-24px">
+                <div class="Passport-textScanAgain fs-24px" (click)="onToScannPassport()">
                     <div>
                         {{ 'Escanear de nuevo' }}
                     </div>
@@ -88,20 +88,21 @@
         <form [formGroup]="passportForm" (ngSubmit)="onSubmit()">
             <am-input-form
             [errorRequired]="'paxForms.destinationAddress.addressDestination'"
-            [formControlName]= "'passportNumber'"
+            [formControlName]= "'documentNumber'"
             [formGroup]="passportForm"
             [label] = "'Número'"
-            [nameInput] = "'passportNumber'"
+            [nameInput] = "'documentNumber'"
             [placeholder]="'Número'"
-            [textControl]="formCtrl.passportNumber"
+            [textControl]="formCtrl.documentNumber"
+            [disabled]="true"
             ></am-input-form>
 
             <am-select-form
             [errorRequired]="'paxForms.destinationAddress.addressDestination'"
-            [formControlName]= "'countryOfIssue'"
+            [formControlName]= "'issuingCountry'"
             [label] = "'País de emisión'"
             [placeholder]="'País de emisión'"
-            [textControl]="formCtrl.countryOfIssue"
+            [textControl]="formCtrl.issuingCountry"
             [optionsSelect]="optionsSelect"
             ></am-select-form>
 
@@ -130,7 +131,7 @@
             [formControlName]="'expirationDate'"
             ></am-date-form>
 
-            <div class="Passport-field">
+            <div class="Passport-field mb-4">
               <div class="Passport-label fs-22px">
                   {{ 'Genero' }}
               </div>
@@ -140,11 +141,10 @@
                     <input
                       class="Passport-control-radio"
                       formControlName="selectedGender"
-                      id="selectedGender"
                       type="radio"
-                      [value]="item"
+                      [value]="item.value"
                     >
-                    {{ item }}
+                    {{ item.label }}
                   </label>
                 </div>
               </div>
