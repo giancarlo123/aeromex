@@ -25,12 +25,12 @@ export class UsPersonQuestionComponent implements OnInit {
     }
   ];
   radioAnswer: boolean = false;
-  isChecked: boolean = false;
+  isChecked: boolean ;
   constructor(    private _passengerService: PassengerService,
     private router: Router,
     private formBuilder: FormBuilder) {
       this.infoUsPersonForm = this.formBuilder.group({
-        usPersonAnswer: [false]
+        usPersonAnswer: []
       });
     }
 

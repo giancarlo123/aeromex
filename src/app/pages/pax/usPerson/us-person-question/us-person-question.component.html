@@ -37,6 +37,6 @@
     </div>
   </div>
 </div>
-<app-am-footer (back)="onBack()" (continue)="onSubmit()" [isDisbaleContinue]="false" [showBack]="true"
+<app-am-footer (back)="onBack()" (continue)="onSubmit()" [isDisbaleContinue]="isChecked != undefined" [showBack]="true"
   [showContinue]="true" textContinue="CONTINUAR" textOnBack="REGRESAR">
 </app-am-footer>
