@@ -5,54 +5,46 @@
 <div class="ContactInformation text-am-white">
   <div class="ContactInformation-container" [ngClass]="{ 'ContactInformation-container--keyboard-active': isShowKeyboard }">
     <div class="ContactInformation-title fs-64px">
-        {{ 'Información de ' + currentPassenger?.firstName }}
+        {{ 'ContactInformation.contactInformation' | translate }}  {{currentPassenger?.firstName }}
     </div>
     <div class="ContactInformation-description fs-28px fw-light-x lh-38px">
-        {{ 'Por favor, facilite su información de contacto.' }}
+        {{ 'ContactInformation.contactPlease' | translate }}
     </div>
     <div class="ContactInformation-content">
         <div class="ContactInformation-contentIndications">
             <div class="ContactInformation-info fs-32px fw-regular lh-48px">
-                <span>{{ 'Verifica tu información de contacto' }}</span>
+                <span>{{ 'ContactInformation.checkContactInformation' | translate }}</span>
                 <div class="ContactInformation-mandatory">
                     <img alt="" src="../../../assets/images/infoBlue.svg">
-                    <span class="fs-20px opacity-60">{{ 'Obligatorio' }}</span>
+                    <span class="fs-20px opacity-60">{{ 'ContactInformation.requiredContact' | translate }}</span>
                 </div>
             </div>
         </div>
         <div class="ContactInformation-form">
             <form [formGroup]="contactInfoForm" (ngSubmit)="onSubmit()">
-                  <am-input-form
-                  [errorRequired]="'paxForms.contactInformation.contactEmail'"
-                  [formControlName]= "'contactEmail'"
-                  [formGroup]="contactInfoForm"
-                  [label]="'ContactInformation.email'"
-                  [nameInput]="'contactEmail'"
-                  [textControl]="f.contactEmail"
-                >
-                </am-input-form>
-                <div class="ContactInformation-field mt-4">
-                    <div class="ContactInformation-label fs-22px">
-                        {{ 'ContactInformation.phone' | translate }}
-                    </div>
-                    <div class="ContactInformation-input" style="display: flex;">
+                        <am-input-form
+                        [errorRequired]="'paxForms.contactInformation.contactEmail'"
+                        [formControlName]= "'contactEmail'"
+                        [formGroup]="contactInfoForm"
+                        [label]="'ContactInformation.email'"
+                        [nameInput]="'contactEmail'"
+                        [textControl]="f.contactEmail"
+                      >
+                      </am-input-form>
                         <app-phone-input
                             [formControlName]="'contactPhone'"
                             [errorRequired]="'paxForms.contactInformation.contactEmail'"
                             [textControl]="f.contactPhone"
-                            className="contactInformationMessage"
                             [formGroup]="contactInfoForm"
                             [nameInput]="'contactPhone'"
-                            classNameIcon="contactInformationMessage"
-                            styleInput="display: flex; align-items: center;"
                             (dataPhoneInformation)="setDataPhone($event)"
                             [maxlength]="'10'"
                             [typeInput]="'number'"
-                            [classNameMessage]="'contactInformationMessage'"
+                            [label]="'ContactInformation.phone'"
+                            styleInput="width: 24%"
                         >
                         </app-phone-input>
-                    </div>
-                </div>
+                  
                 <div class="ContactInformation-field mt-4">
                     <div class="ContactInformation-label">
                     </div>

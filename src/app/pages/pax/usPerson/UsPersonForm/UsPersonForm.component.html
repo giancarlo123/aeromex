@@ -8,7 +8,7 @@
       {{ 'visaInfo.infoPass' | translate}} {{ currentPassenger?.firstName }}
     </div>
     <div class="UsPersonForm-subtitle fs-28px fw-light-x lh-38px">
-        {{ 'Por favor revisa y completa la información de tu pasaporte.' }}
+        {{ 'usPerson.pleaseCheckInfoComplete' | translate }}
     </div>
     <div class="UsPersonForm-content">
       <div class="UsPersonForm-description">
@@ -16,9 +16,9 @@
           <img  alt="cubaAlert" src="../../../../../assets/images/cubaAlert.svg">
         </div>
         <div class="UsPersonForm-information fs-18px fw-regular lh-24px">
-          <span>Travel to Cuba for tourist activities remains prohibited by statute.</span>
-          <span>People from the US cannot travel for tourism and will have to justify the reason for their travel.</span>
-          <span>The U.S. Department of the Treasury's Office of Foreign Assets Control (OFAC) has issued general licenses for 12 categories of travel. Individuals are not required to obtain licenses from OFAC if their respective travel is covered by a general license.</span>
+          <span>{{ 'usPerson.havanaMng1' | translate }}</span>
+          <span>{{ 'usPerson.havanaMng2' | translate }}</span>
+          <span>{{ 'usPerson.havanaMng3' | translate }}</span>
         </div>
       </div>
       <div class="UsPersonForm-form">
@@ -26,7 +26,7 @@
             <div class="UsPersonForm-questions fs-22px">
               <div class="UsPersonForm-radioQuestion">
                 <div class="UsPersonForm-question">
-                  <span>Are you a U.S. Person?</span>
+                  <span>{{ 'usPerson.havanaisUs' | translate }}</span>
                   <img alt="" src="../../../../../assets/images/help.svg">
                 </div>
                 <div class="UsPersonForm-radios">
@@ -40,17 +40,27 @@
                         type="radio"
                         [value]="item.value"
                       >
-                      {{ item.answer }}
+                      {{ item.answer | translate }}
                     </label>
                   </div>
                 </div>
               </div>
               <div class="UsPersonForm-selectQuestion" *ngIf="radioAnswer">
-                <span>What is the reason of your travel?</span>
-                <input type="text" name="" id="" formControlName="usPersonReason">
+                <span>{{ 'usPerson.WhTrvlHav' | translate }}</span>
+                <div>
+                  <am-input-form
+                    (ngModelChange)="handleSelected()"
+                    [inputFullSize]="true"
+                    [formControlName]="'usPersonReason'"
+                    [textControl]="formCtrl.usPersonReason"
+                    [formGroup]="infoUsPersonForm"
+                    [nameInput]="'usPersonReason'"
+                    [nameList]="'answersHavana'"
+                  ></am-input-form>
+                </div>
               </div>
             </div>
-            <div class="UsPersonForm-content-checkbox fs-18px" *ngIf="radioAnswer">
+            <div class="UsPersonForm-content-checkbox fs-18px" *ngIf="radioAnswer && indexReason == 13">
                 <label class="custom-checkbox">
                     <input
                         (change)="toggleChecked()"
@@ -61,7 +71,7 @@
                     />
                     <span class="checkmark"></span>
                 </label>
-                {{ 'As a U.S. citizen or permanent resident in the U.S. and an Aeromexico passenger, I declare that the purpose of my travel to Cuba falls under an authorized category according to the Cuban Assets Control Regulations, and I have the documents for accreditation in the event they are requested by an authority.' }}
+                {{ 'usPerson.havanaMng4' | translate }}
             </div>
           </form>
       </div>
@@ -70,13 +80,21 @@
   <div id="keyboard-content">
   </div>
 </div>
+<div class="UsPersonForm-bannerLang text-am-white" *ngIf="currentLang != 'es_MX'">
+  <div class="UsPersonForm-img">
+    <img alt="" src="../../../../../assets/images/alertCircleWhite.svg">
+  </div>
+  <div class="UsPersonForm-text">
+    <span><b>{{ 'usPerson.havanaBanner1' | translate }}</b> {{ 'usPerson.havanaBanner2' | translate }}</span>
+  </div>
+</div>
 <app-am-footer
     (back)="onBack()"
     (continue)="onSubmit()"
     [isDisbaleContinue]="infoUsPersonForm.invalid"
     [showBack]="true"
     [showContinue]="true"
-    textContinue="CONTINUAR"
+    textContinue="CONFIRMAR"
     textOnBack="REGRESAR"
 >
 </app-am-footer>

@@ -14,27 +14,32 @@
   position: absolute;
   z-index: 2000;
 }
+
 .am-keyboard-navigation {
   display: flex;
   height: 75px;
   justify-content: space-between;
   width: 100%;
 }
+
 .am-navigate-button {
   background: transparent;
   color: rgba($blue-light, 0.8);
   border: none;
 }
+
 .am-keyboard-numeric {
   display: flex;
   flex-direction: row;
   justify-content: center;
   width: 100%;
 }
+
 .keyboard-select {
   height: 425px;
   overflow-y: scroll;
 }
+
 .am-select {
   overflow-y: scroll;
   height: 100%;
@@ -43,10 +48,11 @@
     display: none;
   }
 }
+
 .am-select li {
   color: $grey-dark;
   font-size: 42px;
-  height: 60px;
+  // height: 60px; //Verificar afectación en otras vistas
   list-style: none;
   margin: 0;
   padding: 0;
@@ -60,4 +66,11 @@
   color: $am-blue !important;
   font-size: 48px;
   transform: scale(1.2);
+}
+
+.keyboard-ajustText {
+  li {
+    font-size: 24px;
+    margin-bottom: 35px;
+  }
 }

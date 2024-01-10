@@ -66,12 +66,8 @@
                 >
                 </am-input-form>
 
-          <div class="AMContactEmergency-field mt-4" *ngIf="!isChecked">
-            <div class="AMContactEmergency-label fs-18px">
-              {{ 'contactEmergency.phone' | translate}}
-            </div>
-            <div class="AMContactEmergency-input" style="display: flex;">
-              <app-phone-input style="    margin-left: 6px;"
+          <div *ngIf="!isChecked">
+              <app-phone-input
                   [formControlName]="'contactEmergenPhone'"
                   [errorRequired]="'paxForms.contactInformation.contactEmail'"
                   [textControl]="formCtrl.contactEmergenPhone"
@@ -79,10 +75,10 @@
                   [formGroup]="contactInfoForm"
                   [nameInput]="'contactEmergenPhone'"
                   classNameIcon="contactInformationMessage"
-                  styleInput="display: flex;"
+                  [label] = "'contactEmergency.phone'"
+                  styleInput="width: 24%"
               >
               </app-phone-input>
-          </div>
         </div>
             <am-input-form *ngIf="!isChecked"
               [errorRequired]="'paxForms.destinationAddress.addressDestination'"
