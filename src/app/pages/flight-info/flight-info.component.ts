@@ -86,7 +86,7 @@ export class FlightInfoComponent implements OnInit {
 this.getSeapMap();
   }
   onContinue(): void {
-    this.router.navigate(['/pax/usPerson/questionUsPerson']);
+    this.router.navigate(['choose-passagers'])//(['/pax/usPerson/questionUsPerson']);
   }
   onBack() {
     this.router.navigate(['pnr-lookup']);
