@@ -21,6 +21,7 @@
           [type]="typeInput"
           [(ngModel)]="val"
           [nameList]="nameList"
+          [readOnly]="readOnly"
       >
       <img (click)="onDelete()" class="icon-close" *ngIf="!inputFullSize" src="./assets/images/forms/am-delete.svg" alt="delete">
   </div>

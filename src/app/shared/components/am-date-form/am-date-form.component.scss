@@ -25,6 +25,10 @@
       &.input--error {
         background: $yellow-error;
       }
+
+      &:read-only{
+        background-color: $grey-medium-before
+      }
     }
   }
 
