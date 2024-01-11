@@ -9,6 +9,7 @@ import { PassportComponent } from './passport/passport.component';
 import { ContactInformationComponent } from './contact-information/contact-information.component';
 import { DestinationAddressComponent } from './destination-address/destination-address.component';
 import { UsPersonFormComponent } from './usPerson/UsPersonForm/UsPersonForm.component';
+import { UsPersonQuestionComponent } from "./usPerson/us-person-question/us-person-question.component";
 
 const routes: Routes = [
   {
@@ -48,6 +49,11 @@ const routes: Routes = [
   {
     path: 'usPerson/formUsPerson',
     component: UsPersonFormComponent
+  }
+  ,
+  {
+    path: 'usPerson/questionUsPerson',
+    component: UsPersonQuestionComponent
   }
 ];
 
