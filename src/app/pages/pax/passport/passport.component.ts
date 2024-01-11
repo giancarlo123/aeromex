@@ -108,11 +108,11 @@ onToggleCaptureData() {
 }
 
 onToScannPassport(){
-  //this.passportReadDummy();
+  this._router.navigate(['/pax/scanPassport'])
 }
 
 onBack() {
-  this._router.navigate(['/scanPassport'])
+  this._router.navigate(['/pax/scanPassport'])
 }
 
 onSubmit() {
