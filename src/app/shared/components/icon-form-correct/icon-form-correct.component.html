@@ -1,10 +1,10 @@
 <div *ngIf="!typeDate && !typeTimaticResidence">
-    <div [class]="className" *ngIf="fieldInput?.valid && fieldInput?.touched">
+    <div [class]="className" *ngIf="fieldInput?.valid && fieldInput?.value">
         <img alt="" [src]="image">
     </div>
 </div>
 <div *ngIf="typeDate">
-    <div [class]="className" *ngIf="fieldInput?.valid && fieldInput?.touched">
+    <div [class]="className" *ngIf="fieldInput?.valid && fieldInput?.value">
         <img alt="" [src]="image">
     </div>
 </div>

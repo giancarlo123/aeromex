@@ -94,7 +94,7 @@
             [nameInput] = "'documentNumber'"
             [placeholder]="'Número'"
             [textControl]="formCtrl.documentNumber"
-            [disabled]="true"
+            [readOnly]= "isScannPassport"
             ></am-input-form>
 
             <am-select-form
@@ -104,6 +104,7 @@
             [placeholder]="'País de emisión'"
             [textControl]="formCtrl.issuingCountry"
             [optionsSelect]="optionsSelect"
+            [readOnly]= "isScannPassport"
             ></am-select-form>
 
             <am-select-form
@@ -113,6 +114,7 @@
             [placeholder]="'Nacionalidad'"
             [textControl]="formCtrl.nationality"
             [optionsSelect]="optionsSelect"
+            [readOnly]= "isScannPassport"
             ></am-select-form>
 
             <am-date-form
@@ -129,6 +131,7 @@
             [placeholderYear]="'YYYY'"
             [textControlDate]="formCtrl.expirationDate"
             [formControlName]="'expirationDate'"
+            [readOnly]= "isScannPassport"
             ></am-date-form>
 
             <div class="Passport-field mb-4">
@@ -143,8 +146,9 @@
                       formControlName="selectedGender"
                       type="radio"
                       [value]="item.value"
+                      [disabled]="true"
                     >
-                    {{ item.label }}
+                    {{ item.label }} {{ isScannPassport }}
                   </label>
                 </div>
               </div>
@@ -164,6 +168,7 @@
             [placeholderYear]="'YYYY'"
             [textControlDate]="formCtrl.birthDate"
             [formControlName]="'birthDate'"
+            [readOnly]= "isScannPassport"
             ></am-date-form>
 
             <am-input-form
@@ -174,6 +179,7 @@
             [nameInput] = "'numberKTN'"
             [placeholder]="'Número KTN'"
             [textControl]="formCtrl.numberKTN"
+            [readOnly]= "isScannPassport"
             ></am-input-form>
 
         </form>

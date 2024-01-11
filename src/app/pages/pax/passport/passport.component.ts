@@ -76,9 +76,6 @@ initForm() {
     birthDate: [passportCapture?.birthDate,[Validators.required, FormsValidation.expireDate()]],
     passportScanned: [passportCapture?.passportScanned || false]
   });
-  if(passportCapture){
-    this.passportForm.updateValueAndValidity({onlySelf:true,emitEvent: true})
-  }
 }
 
 initSubscriber(){
@@ -102,45 +99,6 @@ get isScannPassport(){
   return this.formCtrl?.passportScanned.value;
 }
 
-setPassportInfo(passportInfo: PassportInfoInt) {
-  this.passportForm.patchValue({
-    documentNumber: passportInfo.number,
-    issuingCountry: passportInfo.issuingCountry,
-    nationality: passportInfo.issuingCountry,
-    expDay: passportInfo.expirationDateDay,
-    expMonth: passportInfo.expirationDateMonth,
-    expYear: passportInfo.expirationDateYear,
-    selectedGender: passportInfo.gender,
-    birthDay: passportInfo.birthDateDay,
-    birthMonth: passportInfo.birthDateMonth,
-    birthYear: passportInfo.birthDateYear,
-    //expirationDate: passportInfo.expirationDate,
-    //birthDate: passportInfo.birthDate,
-    passportScanned: true,
-  })
-
-
-  // setting to null so the passenger object is updated with the correct gender.  TODO : clean up this logic
-  /*$scope.passenger.personal.genderEnabled = null;
-  paxService.setupPaxGender($scope.passenger);
-  $scope.passenger.dateOfBirth = passportInfo.dob;
-
-  // setting to null so the passenger object is updated with the correct dob.  TODO : clean up this logic
-  $scope.passenger.personal.dobEnabled = null;
-
-  paxService.setupPaxDob($scope.passenger);
-
-  $scope.passenger.sendGenderToServer = true;
-  $scope.passenger.sendDobToServer = true;
-
-  showPpFields();
-
-  if (!scan.passportInfoComplete(passportInfo)) {
-      vm.disableInput = false;
-  }
-
-  validateExpiryYear();*/
-}
 //#endregion Functions internals
 
 //#region Events
