@@ -1,13 +1,20 @@
 import { Injectable } from '@angular/core';
 import { GlobalsService } from './globals.service';
 import { Passenger } from '@app/models';
+import { PassportDocumentInt, PassportInfoInt } from '@app/interfaces';
+import { LocalDataService } from './local-data.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PassengerService {
 
-constructor(private _globalService: GlobalsService) { }
+constructor(
+    private _globalService: GlobalsService,
+    private _localeServ: TranslateService,
+    private _localDataServ: LocalDataService,
+  ) { }
 
   getPositionCurrentPassenger() {
     const positionPax =  sessionStorage.getItem('positionCurrentPassenger');
@@ -36,5 +43,27 @@ constructor(private _globalService: GlobalsService) { }
 
   //#region Pax
 
+  mapPassportInfoToPassportDocument(passportInfo: PassportInfoInt): PassportDocumentInt {
+    const country = this._localDataServ.countries.find(x=> x.country3 == passportInfo.issuingCountry);
+    const nationality = this._localDataServ.countries.find(x=> x.country3 == passportInfo.country);
+    const currentLang = this._localeServ.currentLang.replace('-','_');
+    let passportDocument: PassportDocumentInt = {
+      documentNumber: passportInfo.number,
+      issuingCountry: country[currentLang],
+      nationality: nationality[currentLang],
+      expDay: passportInfo.expirationDateDay,
+      expMonth: passportInfo.expirationDateMonth,
+      expYear: passportInfo.expirationDateYear,
+      selectedGender: passportInfo.gender,
+      passportScanned: true,
+      numberKTN: '',
+      birthDay: passportInfo.birthDateDay,
+      birthMonth: passportInfo.birthDateMonth,
+      birthYear: passportInfo.birthDateYear,
+      birthDate : `${passportInfo.birthDateYear}-${passportInfo?.birthDateMonth?.padStart(2, "0")}-${passportInfo?.birthDateDay?.padStart(2, "0")}`,
+      expirationDate: `${passportInfo.expirationDateYear}-${passportInfo?.expirationDateMonth?.padStart(2, "0")}-${passportInfo?.expirationDateDay?.padStart(2, "0")}`
+    }
+    return passportDocument;
+  }
   //#endregion Pax
 }

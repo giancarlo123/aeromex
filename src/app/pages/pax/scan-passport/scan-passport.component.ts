@@ -45,32 +45,20 @@ export class ScanpassportComponent implements OnInit {
 
   //#region Functions internals
   initPage() {
+    this.initPassenger();
+  }
+
+  initPassenger(){
     this.currentPassenger = this._passengerService.getCurrentPassenger();
+    this.currentPassenger.paxInfo.passportDocument = undefined;
+    this._passengerService.setPaxInfo(this.currentPassenger);
+    console.log('initPassenger',this.currentPassenger)
   }
 
   get isDisableContinue() {
     return false
   }
 
-  mapPassportInfoToPassportDocument(passportInfo: PassportInfoInt) {
-    let passportDocument: PassportDocumentInt = {
-      documentNumber: passportInfo.number,
-      issuingCountry: passportInfo.issuingCountry,
-      nationality: passportInfo.country,
-      expDay: passportInfo.expirationDateDay,
-      expMonth: passportInfo.expirationDateMonth,
-      expYear: passportInfo.expirationDateYear,
-      selectedGender: passportInfo.gender,
-      passportScanned: true,
-      numberKTN: '',
-      birthDay: passportInfo.birthDateDay,
-      birthMonth: passportInfo.birthDateMonth,
-      birthYear: passportInfo.birthDateYear,
-      birthDate : `${passportInfo.birthDateYear}-${passportInfo?.birthDateMonth?.padStart(2, "0")}-${passportInfo?.birthDateDay?.padStart(2, "0")}`,
-      expirationDate: `${passportInfo.expirationDateYear}-${passportInfo?.expirationDateMonth?.padStart(2, "0")}-${passportInfo?.expirationDateDay?.padStart(2, "0")}`
-    }
-    return passportDocument;
-  }
   //#endregion Functions internals
 
   //#region Events
@@ -80,13 +68,11 @@ export class ScanpassportComponent implements OnInit {
     modalRef.result.then(result => {
       const {infoPassport,option} = result;
       if(option == OPTION_MODAL_PASSPORT.READ_SUCCESS){
-        console.log('[Pasaporte: ]',infoPassport)
-        this.currentPassenger.paxInfo.passportDocument = this.mapPassportInfoToPassportDocument(infoPassport);
+        this.currentPassenger.paxInfo.passportDocument = this._passengerService.mapPassportInfoToPassportDocument(infoPassport);
         this._passengerService.setPaxInfo(this.currentPassenger);
       }
       this._router.navigate(['/pax/passport'])
     });
-    // modalRef.componentInstance.msg_validauser = '';
   }
 
   onToCapturePassport(): void {

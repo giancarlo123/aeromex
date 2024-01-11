@@ -15,8 +15,8 @@
   <div class="Passport-content" [ngClass]="{ 'Passport-container--keyboard-active': isShowKeyboard }">
     <div class="Passport-contentScan">
         <div class="Passport-scanning">
-            <div class="Passport-verified" *ngIf="scanPassport"
-                [ngClass]="{ 'Passport-verified--correct': scanPassport, 'Passport-verified--incorrect': !scanPassport }"
+            <div class="Passport-verified" *ngIf="isScannPassport"
+                [ngClass]="{ 'Passport-verified--correct': isScannPassport, 'Passport-verified--incorrect': !isScannPassport }"
             >
                 <div class="Passport-iconVerified">
                     <img alt="" src="../../../assets/images/checked.svg">
@@ -27,8 +27,8 @@
                     </div>
                 </div>
             </div>
-            <div class="Passport-verified" *ngIf="!scanPassport"
-                [ngClass]="{ 'Passport-verified--correct': scanPassport, 'Passport-verified--incorrect': !scanPassport }"
+            <div class="Passport-verified" *ngIf="!isScannPassport"
+                [ngClass]="{ 'Passport-verified--correct': isScannPassport, 'Passport-verified--incorrect': !isScannPassport }"
             >
                 <div class="Passport-iconVerified">
                     <img alt="" src="../../../assets/images/alertSimbol.svg">
@@ -39,7 +39,7 @@
                     </div>
                 </div>
             </div>
-            <div class="Passport-info fs-22px text-am-blue-dark fw-regular lh-32px" *ngIf="scanPassport">
+            <div class="Passport-info fs-22px text-am-blue-dark fw-regular lh-32px" *ngIf="isScannPassport">
                 <span>{{ 'Tu pasaporte ha sido escaneado con éxito y ahora es un documento verificado que agilizará tu abordaje.' }}</span>
                 <div class="Passport-advertisement">
                     <div>
@@ -48,7 +48,7 @@
                     <span>{{ 'Si algún dato es incorrecto, puedes volver a escanear tu pasaporte.' }}</span>
                 </div>
             </div>
-            <div class="Passport-info fs-22px text-am-blue-dark fw-regular lh-32px" *ngIf="!scanPassport">
+            <div class="Passport-info fs-22px text-am-blue-dark fw-regular lh-32px" *ngIf="!isScannPassport">
                 <span>{{ 'Para que tu pasaporte sea un documento verificado, es necesario escanearlo.' }}</span>
                 <div class="Passport-advertisement">
                     <div>
@@ -57,7 +57,7 @@
                     <span>{{ 'Si ingresas tu información de manera manual, deberá ser validada en mostrador.' }}</span>
                 </div>
             </div>
-            <div class="Passport-scanAgain" *ngIf="scanPassport">
+            <div class="Passport-scanAgain" *ngIf="isScannPassport">
                 <div class="Passport-iconVerified">
                     <img alt="" src="../../../assets/images/reloadPassport.svg">
                 </div>
@@ -67,18 +67,18 @@
                     </div>
                 </div>
             </div>
-            <div class="Passport-scanAgain" *ngIf="!scanPassport">
+            <div class="Passport-scanAgain" *ngIf="!isScannPassport">
                 <div class="Passport-iconScanAgain">
                     <img alt="" src="../../../assets/images/passportScanHand.svg">
                 </div>
-                <div class="Passport-textScanAgain fs-24px">
+                <div class="Passport-textScanAgain fs-24px" (click)="onToScannPassport()">
                     <div>
                         {{ 'Escanear pasaporte' }}
                     </div>
                 </div>
             </div>
         </div>
-        <div class="fs-22px" (click)="onToggleCaptureData()">
+        <div class="fs-22px" *ngIf="isScannPassport" (click)="onToggleCaptureData()">
             <span class="Passport-enterDataManually">
                 {{ 'O ingresar datos manualmente' }}
             </span>
@@ -146,9 +146,9 @@
                       formControlName="selectedGender"
                       type="radio"
                       [value]="item.value"
-                      [disabled]="true"
+                      [attr.disabled]="isScannPassport ? true: null"
                     >
-                    {{ item.label }} {{ isScannPassport }}
+                    {{ item.label }}
                   </label>
                 </div>
               </div>
@@ -179,7 +179,6 @@
             [nameInput] = "'numberKTN'"
             [placeholder]="'Número KTN'"
             [textControl]="formCtrl.numberKTN"
-            [readOnly]= "isScannPassport"
             ></am-input-form>
 
         </form>
