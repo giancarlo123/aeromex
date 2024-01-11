@@ -1,0 +1,120 @@
+@import 'variables';
+
+.UsPersonForm {
+    display: flex;
+    flex-direction: column;
+    height: 799px;
+}
+
+.UsPersonForm-container {
+    padding: 20px 80px 0 80px;
+
+    &--keyboard-active  {
+        height: 500px;
+        overflow-y: scroll;
+    }
+}
+
+.UsPersonForm-description {
+    display: flex;
+    gap: 32px;
+}
+
+.UsPersonForm-image {
+    align-items: center;
+    display: flex;
+}
+
+.UsPersonForm-information {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.UsPersonForm-questions {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.UsPersonForm-radioQuestion, .UsPersonForm-selectQuestion {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.UsPersonForm-question {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+}
+
+.UsPersonForm-content {
+    display: flex;
+    flex-direction: column;
+    gap: 55px;
+    margin: 38px 0 0 0;
+    width: 100%;
+}
+
+.UsPersonForm-radios {
+    display: flex;
+    gap: 32px;
+}
+
+.UsPersonForm-control-radio {
+    height: 40px;
+    width: 40px;
+}
+
+// Checkbox
+.UsPersonForm-input-checkbox {
+    align-items: center;
+    display: flex;
+    margin-bottom: 60px;
+}
+
+.UsPersonForm-label-check {
+    width: 100%;
+}
+
+.UsPersonForm-checkbox {
+    height: 50px;
+    width: 50px;
+}
+
+.UsPersonForm-content-checkbox {
+    align-items: center;
+    display: flex;
+    gap: 16px;
+
+    .checkmark {
+        background: $white;
+        height: 32px;
+        width: 32px;
+    }
+
+    .custom-checkbox input:checked ~ .checkmark {
+        background-color: $blue-light;
+    }
+
+    .custom-checkbox .checkmark:after {
+        width: 10px;
+        height: 20px;
+    }
+}
+// end: Checkbox
+
+.UsPersonForm-bannerLang {
+    align-items: center;
+    background: $blue-dark;
+    bottom: 125px;
+    display: flex;
+    height: 102px;
+    gap: 16px;
+    justify-content: center;
+    padding: 0 80px;
+    position: absolute;
+    width: 100%;
+    z-index: -1;
+}

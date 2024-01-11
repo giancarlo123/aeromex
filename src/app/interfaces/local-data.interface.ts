@@ -34,6 +34,18 @@ export interface VisaTypeInt {
   kr_KR: string
 }
 
+export interface TimaticTypeInt {
+  id: string,
+  es_MX: string,
+  fr_FR: string,
+  pt_PT: string,
+  du_NL: string,
+  zh_CN: string,
+  ja_JP: string,
+  en_US: string,
+  kr_KR: string
+}
+
 export interface SelectModalData {
   title: string;
   subtitle: string;
@@ -60,4 +72,16 @@ export interface RelationShipTypeInt {
   en_US: string,
   kr_KR: string,
   relation:string
+}
+
+export interface AnswerHavanaTypeInt {
+  id: string,
+  es_MX: string,
+  fr_FR: string,
+  pt_PT: string,
+  du_NL: string,
+  zh_CN: string,
+  ja_JP: string,
+  en_US: string,
+  kr_KR: string
 }

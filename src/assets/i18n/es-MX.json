@@ -381,7 +381,11 @@
   "ContactInformation": {
     "email": "Correo electrónico",
     "phone": "Teléfono",
-    "textCheck": "He proporcionado la información correcta"
+    "textCheck": "He proporcionado la información correcta",
+    "contactInformation": "Información de",
+    "contactPlease": "Por favor, facilite su información de contacto.",
+    "checkContactInformation": "Verifica tu información de contacto",
+    "requiredContact": "Obligatorio"
   },
   "timatic":{
     "countryResidence": "País de residencia",
@@ -481,8 +485,37 @@
     "residence":{},
     "passport":{},
     "visa":{},
-    "timatic":{},
+    "timatic":{
+      "typeStay":"Esta información es requerida,  favor de ingresarla."
+    },
     "emergency-contact":{}
+  },
+
+  "usPerson": {
+    "pleaseCheckInfoComplete": "Por favor revisa y completa la información de tu pasaporte.",
+    "havanaMng1":"Los viajes a Cuba para actividades turísticas siguen estando prohibidos por ley.",
+    "havanaMng2":"Las personas de EE.UU. no pueden viajar por turismo y tendrán que justificar el motivo de su viaje.",
+    "havanaMng3":"La Oficina de Control de Bienes Extranjeros (OFAC) ha autorizado 12 categorías de viaje a Cuba. No se requiere que el pasajero obtenga autorización de la OFAC en caso de que su viaje quede cubierto por una de las 12 categorías autorizadas.",
+    "yes":"Si, soy una U.S. Person ",
+    "no":"No",
+    "havanaisUs":"¿Es usted una US Person?",
+    "WhTrvlHav":"¿Cuál es el motivo de tu viaje?",
+    "havanaMng4": "Como ciudadano estadounidense o residente permanente en EE.UU. y pasajero de Aeroméxico, declaro que el propósito de mi viaje a Cuba se encuentra dentro de una categoría autorizada según el Reglamento de Control de Activos Cubanos (CACR, y cuento con los documentos para su acreditación en caso de que sean solicitados por alguna autoridad.",
+
+    "mainTitle": "Los viajes a Cuba para actividades turísticas siguen estando prohibidos por ley.",
+    "subTitle": "Se considerarán US Persons los siguientes pasajeros:",
+    "option1": "Si eres un nacional de los Estados de América (personas que tengan dicha nacionalidad, aun en los casos en que viajen con un pasaporte emitido por otro pais).",
+    "option2": "Si eres un residente de los Estados Unidos de América (incluyendo a quienes ostenten una green card).",
+    "option3": "Personas de cualquier nacionalidad que adquieran su ticket de vuelo cuando se encuentren en el territorio de los Estados Unidos de América.",
+    "option4": "Personas de cualquier nacionalidad que transiten el territorio de los Estados Unidos como parte de su viaje a Cuba.",
+    "passengersConsidered": "¿Hay algún pasajero en la reservación que se pueda considerar una U.S. Person?",
+    "radioYes": "Si",
+    "radioNo": "No",
+
+    "modal": {
+      "title": "¿Quién es considerado una U.S. Person?",
+      "ok": "ENTENDIDO"
+    }
   }
 
 }

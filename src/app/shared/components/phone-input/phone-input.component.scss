@@ -1,20 +1,5 @@
 @import 'variables';
 
-.PhoneInput {
-    height: 50px;
-    position: relative;
-    width: 384px;
-
-    input {
-        height: 100%;
-        padding:0 89px;
-        width: 100%;
-
-    &.input--error {
-        background: $yellow-error;
-      }
-    }
-}
 .PhoneInput-contentCode {
     align-items: center;
     border-right: 1px solid $grey-light;
@@ -28,8 +13,8 @@
     padding: 0 15px;
     top: 0;
     background: white;
-    border-top-left-radius: 4px;
-    border-bottom-left-radius: 4px;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
     border-top-right-radius: 2px;
     border-bottom-right-radius: 2px;
 }
@@ -46,32 +31,46 @@
 }
 .AmInputForm {
   display: flex;
-  flex-wrap: nowrap;
-  gap: 10px;
+  flex-wrap: wrap;
+  column-gap: 10px;
   margin-bottom: 20px;
   align-items: center;
 
   &-label {
-    width: 256px;
+    width: 27%;//250px;
   }
 
-  input {
-    color: black;
-    height: 50px;
-    width: 384px;
+  .AmInputForm-input{
+    width: 45%;//384px;
+    position: relative;
 
-    &.input--error {
-      background: $yellow-error;
+    input {
+      color: black;
+      height: 50px;
+      width: 100%;
+     padding: 0 92px;
+      &.input--error {
+        background: $yellow-error;
+      }
+    }
+    .icon-close{
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      top: 12.5px;
+      right: 10px;
+      cursor: pointer;
     }
   }
 }
+
 
 .icon-close{
   position: absolute;
   width: 25px;
   height: 25px;
-  top: 12.5px;
-  right: 10px;
+  top: 13px;
+  right: -7px;
   cursor: pointer;
 }
 

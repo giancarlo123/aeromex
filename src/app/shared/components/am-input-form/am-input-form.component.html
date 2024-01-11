@@ -2,7 +2,7 @@
   <div class="AmInputForm-label fs-22px">
       {{ label | translate }}
   </div>
-  <div class="AmInputForm-input" >
+  <div class="AmInputForm-input" [ngClass]="{ 'AmInputForm-input--fullSize': inputFullSize }">
       <input
           [formControl]="textControl"
           [placeholder]="placeholder | translate"
@@ -22,11 +22,12 @@
           [(ngModel)]="val"
           [nameList]="nameList"
       >
-      <img (click)="onDelete()" class="icon-close" src="./assets/images/forms/am-delete.svg" alt="delete">
+      <img (click)="onDelete()" class="icon-close" *ngIf="!inputFullSize" src="./assets/images/forms/am-delete.svg" alt="delete">
   </div>
   <app-icon-form-correct
       [className]="classNameIcon"
       [fieldInput]="textControl"
+      *ngIf="!inputFullSize"
   ></app-icon-form-correct>
   <app-form-error-message style="width: 24%;"
       [fieldInput]="textControl"

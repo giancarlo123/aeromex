@@ -37,7 +37,8 @@ export class AmDateFormComponent implements ControlValueAccessor {
   @Input() nameInputYear = '';
   @Input() placeholderYear = '';
   @Input() textControlYear;
-
+  @Input() typeDate = false;
+  
   val:string = '';
 
   constructor() {}
