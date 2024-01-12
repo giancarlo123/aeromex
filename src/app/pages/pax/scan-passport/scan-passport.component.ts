@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { GlobalsService } from '@services/globals.service';
@@ -14,7 +14,7 @@ import { PassportDocumentInt, PassportInfoInt } from '@app/interfaces';
   templateUrl: './scan-passport.component.html',
   styleUrls: ['./scan-passport.component.scss']
 })
-export class ScanpassportComponent implements OnInit {
+export class ScanpassportComponent implements OnInit, OnDestroy {
 
   //#region Vars
   currentPassenger: Passenger;
@@ -52,7 +52,6 @@ export class ScanpassportComponent implements OnInit {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
     this.currentPassenger.paxInfo.passportDocument = undefined;
     this._passengerService.setPaxInfo(this.currentPassenger);
-    console.log('initPassenger',this.currentPassenger)
   }
 
   get isDisableContinue() {
