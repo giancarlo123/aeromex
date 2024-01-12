@@ -5,6 +5,7 @@ import {
   ValidatorFn,
 } from '@angular/forms';
 import { Passenger } from '@app/models';
+import moment from 'moment';
 
 export default class FormsValidation {
   static addressMatch(message = 'validationsForms.addressMatch'): ValidatorFn {
@@ -160,19 +161,16 @@ export default class FormsValidation {
     return (control: AbstractControl): ValidationErrors | null => {
       if (!control.value) return null;
       let validate = false;
-      let today = new Date();
-      today = new Date(today);
-      today.setDate(today.getDate());
+      const today = moment()
       const regExp = new RegExp(/^(\d{4})(\/|-)([0-9]|[0][1-9]|1[0-2])(\/|-)([0-2][0-9]|3[0-1])$/);
       if (regExp.test(control.value)) {
         const day = Number(control.value.split('-')[2]);
         const month = Number(control.value.split('-')[1]) - 1;
         const year = Number(control.value.split('-')[0]);
         let birthDate = new Date(year, month, day);
-        const diferenceDate = today.getFullYear() - birthDate.getFullYear();
-        console.log('[diferenceDate]',diferenceDate)
+        const diferenceDate = today.diff(birthDate,'years');
         if(passenger?.infant){
-          validate = diferenceDate >= 0 && diferenceDate < 3;
+          validate = (diferenceDate >= 0 && diferenceDate < 3);
         }else if(passenger?.isChild){
           validate = diferenceDate >= 3 && diferenceDate < 14;
         }else{
@@ -184,4 +182,5 @@ export default class FormsValidation {
       return validate ? null : { nameForm: message };
     };
   }
+
 }

@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
 import { OPTION_MODAL_PASSPORT } from '@app/enums';
 import { TypesErrors } from '@app/enums/errors.enum';
@@ -16,7 +16,7 @@ import { Subscription } from 'rxjs';
   templateUrl: './scanpassport-modal.component.html',
   styleUrls: ['./scanpassport-modal.component.scss']
 })
-export class ScanpassportModalComponent implements OnInit {
+export class ScanpassportModalComponent implements OnInit, OnDestroy {
 
   //#region Vars
   status: StatusScanner = 'wait';
@@ -28,6 +28,7 @@ export class ScanpassportModalComponent implements OnInit {
     keyboard: false
   }
   subs: Subscription[] = [];
+  timeoutId = undefined;
   //#endregion Vars
 
   constructor(
@@ -78,13 +79,16 @@ export class ScanpassportModalComponent implements OnInit {
 
   readPassport(){
     this.status = 'wait';
-    setTimeout(() => {
+    this.timeoutId = setTimeout(() => {
       this.status = 'process';
       this._passportReaderServ.readDummy();
     }, 1000);
   }
 
   closeModal(response = {option: OPTION_MODAL_PASSPORT.WRITE_MANUAL_DATA,infoPassport: undefined}){
+    if(this.timeoutId){
+      clearTimeout(this.timeoutId)
+    }
     this._modal.close(response)
   }
 
