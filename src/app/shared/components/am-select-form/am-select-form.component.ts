@@ -35,6 +35,7 @@ export class AmSelectFormComponent implements ControlValueAccessor {
   @Input() optionsSelect: SelectModalData;
   @Input() value;
   @Input() typeTimaticResidence = false;
+  @Input() readOnly: boolean = false;
 
   constructor(
     private _messageServ: MessagesService,
@@ -66,6 +67,7 @@ export class AmSelectFormComponent implements ControlValueAccessor {
 
 
   openModalList(){
+    if(this.readOnly) return;
     this._messageServ.showListSelect(this.optionsSelect)
       .then(res => {
         const currentLang = this._localeServ.currentLang.replace("-", "_");
