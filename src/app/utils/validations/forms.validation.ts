@@ -4,6 +4,8 @@ import {
   ValidationErrors,
   ValidatorFn,
 } from '@angular/forms';
+import { Passenger } from '@app/models';
+import moment from 'moment';
 
 export default class FormsValidation {
   static addressMatch(message = 'validationsForms.addressMatch'): ValidatorFn {
@@ -76,19 +78,19 @@ export default class FormsValidation {
     };
   }
 
-  static broadcastDate(message = 'validationsForms.dateRequired'): ValidatorFn {
+  static broadcastDate(message = 'validationsForms.dateRequired'): ValidatorFn {  //Fecha de expedición
     return (control: AbstractControl): ValidationErrors | null => {
       if (!control.value) return null;
       let validate = false;
-      var today = new Date();
+      let today = new Date();
       today = new Date(today);
       today.setDate(today.getDate());
       const regExp = new RegExp(/^(\d{4})(\/|-)([0-9]|[0][1-9]|1[0-2])(\/|-)([0-2][0-9]|3[0-1])$/);
       if (regExp.test(control.value)) {
-        var day = Number(control.value.split('-')[2]);
-        var month = Number(control.value.split('-')[1]) - 1;
-        var year = Number(control.value.split('-')[0]);
-        var dateOfVisaIssueDate = new Date(year, month, day);
+        const day = Number(control.value.split('-')[2]);
+        const month = Number(control.value.split('-')[1]) - 1;
+        const year = Number(control.value.split('-')[0]);
+        let dateOfVisaIssueDate = new Date(year, month, day);
         validate = dateOfVisaIssueDate < today;
       } else {
         validate = false;
@@ -134,19 +136,19 @@ export default class FormsValidation {
 
 
 
-  static expireDate(message = 'validationsForms.dateRequired'): ValidatorFn {
+  static expireDate(message = 'validationsForms.dateRequired'): ValidatorFn { //Fecha de expiración
     return (control: AbstractControl): ValidationErrors | null => {
       if (!control.value) return null;
       let validate = false;
-      var today = new Date();
+      let today = new Date();
       today = new Date(today);
       today.setDate(today.getDate());
       const regExp = new RegExp(/^(\d{4})(\/|-)([0-9]|[0][1-9]|1[0-2])(\/|-)([0-2][0-9]|3[0-1])$/);
       if (regExp.test(control.value)) {
-        var day = Number(control.value.split('-')[2]);
-        var month = Number(control.value.split('-')[1]) - 1;
-        var year = Number(control.value.split('-')[0]);
-        var dateOfVisaExpirationDate = new Date(year, month, day);
+        const day = Number(control.value.split('-')[2]);
+        const month = Number(control.value.split('-')[1]) - 1;
+        const year = Number(control.value.split('-')[0]);
+        let dateOfVisaExpirationDate = new Date(year, month, day);
         validate = dateOfVisaExpirationDate > today;
       } else {
         validate = false;
@@ -154,4 +156,31 @@ export default class FormsValidation {
       return validate ? null : { nameForm: message };
     };
   }
+
+  static birthDate(passenger: Passenger,message = 'validationsForms.dateRequired'): ValidatorFn { //Fecha de expiración
+    return (control: AbstractControl): ValidationErrors | null => {
+      if (!control.value) return null;
+      let validate = false;
+      const today = moment()
+      const regExp = new RegExp(/^(\d{4})(\/|-)([0-9]|[0][1-9]|1[0-2])(\/|-)([0-2][0-9]|3[0-1])$/);
+      if (regExp.test(control.value)) {
+        const day = Number(control.value.split('-')[2]);
+        const month = Number(control.value.split('-')[1]) - 1;
+        const year = Number(control.value.split('-')[0]);
+        let birthDate = new Date(year, month, day);
+        const diferenceDate = today.diff(birthDate,'years');
+        if(passenger?.infant){
+          validate = (diferenceDate >= 0 && diferenceDate < 3);
+        }else if(passenger?.isChild){
+          validate = diferenceDate >= 3 && diferenceDate < 14;
+        }else{
+          validate = diferenceDate >= 15 && diferenceDate < 90;
+        }
+      } else {
+        validate = false;
+      }
+      return validate ? null : { nameForm: message };
+    };
+  }
+
 }
