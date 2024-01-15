@@ -17,7 +17,6 @@ export class PassportReaderDeviceService implements DeviceInt{
 
   constructor(
     private cussService: CussService,
-    private cdr: ChangeDetectorRef
   ) {
     this.setDevice();
   }
