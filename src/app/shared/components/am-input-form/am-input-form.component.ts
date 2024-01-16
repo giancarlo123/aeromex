@@ -29,6 +29,7 @@ export class AmInputFormComponent implements ControlValueAccessor {
   @Input() formGroup: FormGroup;
   @Input() iconDelete = true;
   @Input() inputFullSize = false;
+  @Input() showArrowRed = false;
   @Input() label = '';
   @Input() maxlength = 99999;
   @Input() nameInput = '';
