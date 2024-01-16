@@ -22,6 +22,7 @@
     input {
       color: black;
       height: 50px;
+      padding-right: 40px;
       width: 100%;
 
       &.input--error {
@@ -29,10 +30,11 @@
       }
 
       &:read-only{
-        background-color: $grey-medium-before
+        background-color: $grey-medium-before;
       }
     }
-    .icon-close{
+
+    .icon-close {
       position: absolute;
       width: 25px;
       height: 25px;
@@ -40,6 +42,14 @@
       right: 10px;
       cursor: pointer;
     }
+
+    .AmInputForm-arrowRed {
+      position: absolute;
+      width: 10px;
+      height: 6px;
+      top: 22px;
+      right: 20px;
+      cursor: pointer;
+    }
   }
 }
-
