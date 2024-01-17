@@ -18,7 +18,7 @@
         {{ "usPerson.passengersConsidered" | translate }}
       </div>
       <div class="UsPersonQuestion-form">
-        <form [formGroup]="infoUsPersonForm" (ngSubmit)="onSubmit()">
+        <form [formGroup]="questionUsPersonForm" (ngSubmit)="onSubmit()">
           <div class="UsPersonQuestion-questions fs-22px">
             <div class="UsPersonQuestion-radioQuestion">
               <div class="UsPersonQuestion-radios">
@@ -37,6 +37,6 @@
     </div>
   </div>
 </div>
-<app-am-footer (back)="onBack()" (continue)="onSubmit()" [isDisbaleContinue]="isChecked != undefined" [showBack]="true"
+<app-am-footer (back)="onBack()" (continue)="onSubmit()" [isDisbaleContinue]="isDisable" [showBack]="true"
   [showContinue]="true" textContinue="CONTINUAR" textOnBack="REGRESAR">
 </app-am-footer>

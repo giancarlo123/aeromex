@@ -12,7 +12,7 @@ import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboar
   styleUrls: ['./us-person-question.component.scss']
 })
 export class UsPersonQuestionComponent implements OnInit {
-  infoUsPersonForm: FormGroup;
+  questionUsPersonForm: FormGroup;
   currentPassenger: Passenger;
   radios = [
     {
@@ -26,10 +26,11 @@ export class UsPersonQuestionComponent implements OnInit {
   ];
   radioAnswer: boolean = false;
   isChecked: boolean ;
+  isDisable:boolean = true;
   constructor(    private _passengerService: PassengerService,
     private router: Router,
     private formBuilder: FormBuilder) {
-      this.infoUsPersonForm = this.formBuilder.group({
+      this.questionUsPersonForm = this.formBuilder.group({
         usPersonAnswer: []
       });
     }
@@ -38,7 +39,7 @@ export class UsPersonQuestionComponent implements OnInit {
   }
 
   get formCtrl() {
-    return this.infoUsPersonForm.controls;
+    return this.questionUsPersonForm.controls;
   }
 
   onBack() {
@@ -47,8 +48,8 @@ export class UsPersonQuestionComponent implements OnInit {
 
   onSubmit() {
     this.router.navigate(['choose-passagers']);
-    // if (this.infoUsPersonForm.valid) {
-    //   console.log('values infoUsPersonForm ', this.infoUsPersonForm.value);
+    // if (this.questionUsPersonForm.valid) {
+    //   console.log('values questionUsPersonForm ', this.questionUsPersonForm.value);
     // }
   }
 
@@ -57,28 +58,20 @@ export class UsPersonQuestionComponent implements OnInit {
   }
 
   toggleAnswer() {
+    this.isDisable = false;
     this.radioAnswer = this.formCtrl.usPersonAnswer.value;
-
-    console.log('radioAnswer en toggle ', this.radioAnswer);
-
     this.formsValidations(this.radioAnswer);
   }
 
   formsValidations(radioAnswer) {
-    const usPersonReason = this.infoUsPersonForm.get('usPersonReason');
-    const usPersonCheck = this.infoUsPersonForm.get('usPersonCheck');
-
+    const usPersonCheck = this.questionUsPersonForm.get('usPersonCheck');
     console.log('radioAnswer en formsValid ', radioAnswer);
 
     if (radioAnswer) {
-      usPersonReason.setValidators([Validators.required]);
       usPersonCheck.setValidators([Validators.required]);
     } else {
-      usPersonReason.clearValidators();
       usPersonCheck.clearValidators();
     }
-
-    usPersonReason.updateValueAndValidity();
     usPersonCheck.updateValueAndValidity();
   }
 
