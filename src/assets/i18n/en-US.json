@@ -271,5 +271,70 @@
       "title": "Who is considered a U.S. Person?",
       "ok": "UNDERSTOOD"
     }
+  },
+
+  "srIrops": {
+    "changeFlight": "Change of flight",
+    "yourItineraryModify": "Your itinerary has been modified",
+    "sorryForInconveniences": "We are sorry for the inconveniences; thank you for your understanding.",
+    "protectionItinerary": "We have selected a protection itinerary for you.",
+    "dateFlight": "Date",
+    "vuelo": "Flight",
+    "prevDeparture": "Previous{{ departure }} departure",
+    "prevArrival": "Previous{{ arrival }} arrival",
+    "departure": "Departure{{ departure }}",
+    "arrival": "Arrival{{ arrival }}",
+    "newItinerary": "New Itinerary",
+    "otherFlight": "SELECT ANOTHER FLIGHT",
+    "acceptItinerary": "I ACCEPTED THIS ITINERARY",
+
+    "yourFlightModified": "Your flight has been modified",
+    "yourFlightNotModified": "You flight {{ routes }} has not been modified",
+    "yourConnectingFlightModified": "Your connecting flight to […] has been modified",
+    "yourConnectingFlightNotModified": "Your connecting flight has not been modified",
+    "yourConnectingFlightsModified": "Your connecting flights have been modified",
+    "yourConnectingFlightsNotModified": "Your connecting flights have not been modified",
+    "yourFlightsNotModified": "Your flights {{ routes }} have not been changed",
+    "yourFlightsModified": "Your flights have been changed",
+
+    "continueToCheckin": "Continue to check-in",
+    "changeIn": "Change in",
+    "connectingFlights": "connecting flights",
+
+    "yourItineraryCancelled": "Your itinerary has been canceled",
+    "weTriedRearrangeYourItinerary": "We have tried to rearrange your itinerary, unfortunately there were no flights available",
+    "itinerary": "Itinerary",
+    "cancelledFlight": "Canceled flight",
+    "cancelled": "CANCELED",
+    "screensChangesAvailableLanguages": "Screens for making changes are only available in the following languages",
+    "spanish": "Spanish",
+    "english": "English",
+    "french": "French",
+    "ifPreferGoServiceDesk": "If you prefer, you can go to the service desk",
+
+    "yourFlight": "Your flight",
+    "hasBeenModified": "has been modified",
+    "notHasBeenChanges": "has not suffered any changes",
+    "before": "Before",
+    "yourConnectingIn": "Your layover in",
+    "hasBeenModifieda": "has been modified",
+    "yourConnecting": "Your layover",
+    "notBeenModified": "has not been modified",
+    "yours": "Your",
+    "your": "Your",
+    "connecting": "layover",
+    "connectings": "layovers",
+    "haveBeenModified": "have been modified",
+    "yourFlights": "Your flights",
+    "notHaveBeenChanges": "have not suffered any changes",
+    "connectedIn": "layover in {{ iata }}",
+
+    "broughtAhead": "Brought ahead",
+    "end": "END",
+    "goToCounterOrCall": "If you wish, go to the counter to process your changes or call our Call Center at +52 (55) 5133 4000.",
+
+    "notHaveAvailableFlights": "We are sorry! At this moment, we do not have available flights to reassign your itinerary.",
+    "toChangeYourFlight": "To change your flight or continue with your check-in, please go to a counter.",
+    "toSelectNewFlight": "To select a new flight, please go to a counter."
   }
 }

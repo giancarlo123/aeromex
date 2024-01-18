@@ -9,6 +9,7 @@ import { FLOW_FOOTER } from '@enums/index'
 export class AmFooterComponent implements OnInit {
   @Input() borderTop = false;
   @Input() flow = "";
+  @Input() continueFullSize = false;
   @Input() isDisbaleContinue = false;
   @Input() showAddToCar = false;
   @Input() showBack = false;

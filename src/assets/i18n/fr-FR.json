@@ -240,5 +240,70 @@
         "text": "Cher client,\nNotre priorité est de vous offrir le meilleur service. Pour continuer avec la démarche, merci de vérifier que vos données sont correctes et réessayer, ou bien imprimer votre carte d'information et vous présenter à nos guichets"
       }
     }
+  },
+
+  "srIrops": {
+    "changeFlight": "Changement de vol",
+    "yourItineraryModify": "Votre itinéraire a été modifié",
+    "sorryForInconveniences": "Nous sommes désolés de ce désagrément et vous remercions de votre compréhension.",
+    "protectionItinerary": "Nous vous proposons un itinéraire de protection.",
+    "dateFlight": "Date de départ",
+    "vuelo": "Voyage",
+    "prevDeparture": "Départ{{ departure }} précédent",
+    "prevArrival": "Arrivée{{ arrival }} précédente",
+    "departure": "Départ{{ departure }}",
+    "arrival": "Arrivée{{ arrival }}",
+    "newItinerary": "Nouvel itinéraire",
+    "otherFlight": "CHOISIR UN AUTRE VOL",
+    "acceptItinerary": "JE CONFIRME L'ITINÉRAIRE",
+
+    "yourFlightModified": "Votre vol a été modifié",
+    "yourFlightNotModified": "Votre vol {{ routes }} n'a pas été modifié",
+    "yourConnectingFlightModified": "Votre étape à [...] a été modifiée",
+    "yourConnectingFlightNotModified": "L'étape n'a pas été modifiée",
+    "yourConnectingFlightsModified": "Votre étape a été modifiée",
+    "yourConnectingFlightsNotModified": "Votre étape n'a pas été modifiée",
+    "yourFlightsNotModified": "Vos vols {{ routes }} restent inchangés",
+    "yourFlightsModified": "Vos vols ont été modifiés",
+
+    "continueToCheckin": "Poursuivre l'enregistrement",
+    "changeIn": "Modifier",
+    "connectingFlights": "arrêts",
+
+    "yourItineraryCancelled": "Votre itinéraire a été annulé",
+    "weTriedRearrangeYourItinerary": "Nous avons essayé de réorganiser votre itinéraire, mais malheureusement il n'y avait pas de vols disponibles",
+    "itinerary": "Itinéraire",
+    "cancelledFlight": "Vol annulé",
+    "cancelled": "ANNULATION",
+    "screensChangesAvailableLanguages": "Les écrans permettant d'effectuer des modifications ne sont disponibles que dans les langues suivantes",
+    "spanish": "Espagnol",
+    "english": "Anglais",
+    "french": "Français",
+    "ifPreferGoServiceDesk": "Vous pouvez, si vous le souhaitez, vous rendre au guichet",
+
+    "yourFlight": "Votre vol",
+    "hasBeenModified": "a été modifié",
+    "notHasBeenChanges": "pas de changement",
+    "before": "Précédent",
+    "yourConnectingIn": "Votre correspondance à",
+    "hasBeenModifieda": "a été modifiée",
+    "yourConnecting": "Votre correspondance",
+    "notBeenModified": "demeure inchangée",
+    "yours": "Votre",
+    "your": "Votre",
+    "connecting": "correspondance",
+    "connectings": "correspondances",
+    "haveBeenModified": "ont été modifiées",
+    "yourFlights": "Vos vols",
+    "notHaveBeenChanges": "non pas été changés",
+    "connectedIn": "correspondance à {{ iata }}",
+
+    "broughtAhead": "Anticipé",
+    "end": "TERMINER",
+    "goToCounterOrCall": "Vous pouvez, à votre guise, vous rendre au guichet pour gérer vos changements ou contacter notre centre d'appel au +52 (55) 5133 4000.",
+
+    "notHaveAvailableFlights": "Malheureusement, il n'y a pas de vols disponibles pour modifier votre itinéraire.",
+    "toChangeYourFlight": "Si vous souhaitez changer de vol ou poursuivre votre enregistrement, veuillez vous rendre au guichet.",
+    "toSelectNewFlight": "Pour choisir un nouveau vol, veuillez vous rendre au guichet."
   }
 }
