@@ -215,5 +215,68 @@
         "text": "승객여러분, 저희는 여러분께 최상의 서비스를 제공하고자 합니다; 탑승에 필요한 절차를 밟기 위해 여러분께 전달해 드린 안내정보가 정확한지 다시 한번 확인하여 주시거나 안내정보를 프린트로 출력하시고 저희 카운터로 오시기 바랍니다."
       }
     }
+  },
+
+  "srIrops": {
+    "changeFlight": "항공편 변경",
+    "yourItineraryModify": "귀하의 일정이 변경되었습니다",
+    "sorryForInconveniences": "불편을 끼쳐서 유감이며 귀하의 이해에 감사드립니다",
+    "protectionItinerary": "우리는 당신을 보호하기 위한 경로를 선택했습니다",
+    "dateFlight": "날짜",
+    "vuelo": "비행",
+    "prevDeparture": "이전 출발{{ departure }}",
+    "prevArrival": "이전 도착{{ arrival }}",
+    "departure": "출발{{ departure }}",
+    "arrival": "도착{{ arrival }}",
+    "newItinerary": "새로운 일정",
+    "otherFlight": "다른 항공편을 선택",
+    "acceptItinerary": "일정을 수락합니다",
+    "yourFlightModified": "귀하의 일정이 변경되었습니다",
+    "yourFlightNotModified": "{{ routes }} 귀하의 항공편은 변경되지 않았습니다",
+    "yourConnectingFlightModified": "귀하의 환승이 [...]로 변경되었습니다",
+    "yourConnectingFlightNotModified": "귀사의 환승이 변경되지 않았습니다",
+    "yourConnectingFlightsModified": "귀하의 환승이 변경되었습니다",
+    "yourConnectingFlightsNotModified": "귀하의 환승이 번경되지 않았습니다",
+    "yourFlightsNotModified": "{{ routes }} 귀하의 항공편이 변경되지 않았습니다",
+    "yourFlightsModified": "귀하의 항공편이 변경되었습니다",
+    "continueToCheckin": "체크인에서 계속하십시오",
+    "changeIn": "에서 변경",
+    "connectingFlights": "환승",
+
+    "yourItineraryCancelled": "귀하의 일정이 취소되었습니다",
+    "weTriedRearrangeYourItinerary": "귀하의 일정을 재조정하려고 했으나, 유감스럽게도 다른 항공편이 없습니다",
+    "itinerary": "일정",
+    "cancelledFlight": "결항된 항공편",
+    "cancelled": "결항",
+    "screensChangesAvailableLanguages": "변경하기 위한 화면은 이 언어로만 제공됩니다",
+    "spanish": "스페인어",
+    "english": "영어",
+    "french": "불어",
+    "ifPreferGoServiceDesk": "원하시면 카운터로 가십시오",
+
+    "yourFlight": "귀하의 항공편",
+    "hasBeenModified": "변경되었습니다",
+    "notHasBeenChanges": "변경되지 않았습니다",
+    "before": "이전",
+    "yourConnectingIn": "귀하의 환승은",
+    "hasBeenModifieda": "변경되었습니다",
+    "yourConnecting": "귀하의 환승은",
+    "notBeenModified": "변경되지 않았습니다",
+    "yours": "귀하의",
+    "your": "귀하의",
+    "connecting": "환승",
+    "connectings": "환승",
+    "haveBeenModified": "변경되었습니다",
+    "yourFlights": "귀하의 항공편",
+    "notHaveBeenChanges": "변경되지 않았습니다",
+    "connectedIn": "귀하의 환승은 {{ iata }}",
+
+    "broughtAhead": "앞당겨전 출발시간",
+    "end": "운항취소",
+    "goToCounterOrCall": "변경하기를 원하는 경우 카운터로 가거나 콜센터 +52(55)5133 4000로 연락하시오",
+
+    "notHaveAvailableFlights": "현재 귀하의 행선지로 가는 항공편이 없어 유감입니다",
+    "toChangeYourFlight": "카운터로 가셔서 귀하의 항공편을 변경하거나 체크인 확인하십시오",
+    "toSelectNewFlight": "새 항공편을 선택하시려면 카운터로 가십시오"
   }
 }
