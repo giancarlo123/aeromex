@@ -240,5 +240,68 @@
         "text": "Beste klant,\nHet is onze prioriteit u een zo goed mogelijke service te bieden; voor verdere afhandeling van deze procedure vragen we u te controleren of de opgegeven informatie juist is en het opnieuw te proberen, of de informatie af te drukken en naar een van onze balies te gaan."
       }
     }
+  },
+
+  "srIrops": {
+    "changeFlight": "Vlucht veranderen",
+    "yourItineraryModify": "Je route is gewijzigd",
+    "sorryForInconveniences": "Onze excuses voor het ongemak en bedankt voor je begrip.",
+    "protectionItinerary": "We hebben een beschermde route voor je gekozen.",
+    "dateFlight": "Datum",
+    "vuelo": "Vlucht",
+    "prevDeparture": "Vorig{{ departure }} vertrek",
+    "prevArrival": "Vorige{{ arrival }} aankomst",
+    "departure": "Vertrek{{ departure }}",
+    "arrival": "Aankomst{{ arrival }}",
+    "newItinerary": "Nieuwe route",
+    "otherFlight": "ANDERE VLUCHT KIEZEN",
+    "acceptItinerary": "IK ACCEPTEER DE ROUTE",
+    "yourFlightModified": "Je vlucht is gewijzigd",
+    "yourFlightNotModified": "Er zijn geen wijzigingen voor je vlucht {{ routes }}",
+    "yourConnectingFlightModified": "Je tussenstop in […] is gewijzigd",
+    "yourConnectingFlightNotModified": "Je tussenstop is niet gewijzigd",
+    "yourConnectingFlightsModified": "Je tussenstops zijn gewijzigd",
+    "yourConnectingFlightsNotModified": "Je tussenstops zijn niet gewijzigd",
+    "yourFlightsNotModified": "Er zijn geen wijzigingen voor je vluchten {{ routes }}",
+    "yourFlightsModified": "Er zijn wijzigingen voor je vluchten",
+    "continueToCheckin": "Doorgaan met inchecken",
+    "changeIn": "Overstappen in",
+    "connectingFlights": "tussenstops",
+
+    "yourItineraryCancelled": "Je route is geannuleerd",
+    "weTriedRearrangeYourItinerary": "We hebben geprobeerd je route aan te passen, maar helaas was er geen enkele vlucht beschikbaar",
+    "itinerary": "Route",
+    "cancelledFlight": "Vlucht geannuleerd",
+    "cancelled": "GEANNULEERD",
+    "screensChangesAvailableLanguages": "De schermen voor wijzigingen zijn alleen beschikbaar in de volgende talen",
+    "spanish": "Spaans",
+    "english": "Engels",
+    "french": "Frans",
+    "ifPreferGoServiceDesk": "Je kunt ook naar de balie gaan als je dat liever doet",
+
+    "yourFlight": "Je vlucht",
+    "hasBeenModified": "is gewijzigd",
+    "notHasBeenChanges": "is niet gewijzigd",
+    "before": "Vorige",
+    "yourConnectingIn": "Je overstap in",
+    "hasBeenModifieda": "is gewijzigd",
+    "yourConnecting": "Je overstap",
+    "notBeenModified": "is niet gewijzigd",
+    "yours": "Je",
+    "your": "Je",
+    "connecting": "overstap",
+    "connectings": "overstappen",
+    "haveBeenModified": "zijn gewijzigd",
+    "yourFlights": "Je vluchten",
+    "notHaveBeenChanges": "zijn niet gewijzigd",
+    "connectedIn": "overstap in {{ iata }}",
+
+    "broughtAhead": "Vervroegd",
+    "end": "AFRONDEN",
+    "goToCounterOrCall": "Ga naar de balie om je wijzigingen te regelen of bel ons callcenter op +52 (55) 5133 4000.",
+
+    "notHaveAvailableFlights": "Op dit moment zijn er helaas geen vluchten beschikbaar om je een nieuwe route toe te wijzen.",
+    "toChangeYourFlight": "Ga naar de balie om je vlucht te wijzigen of verder te gaan met inchecken.",
+    "toSelectNewFlight": "Ga naar de balie om een nieuwe vlucht te kiezen."
   }
 }
