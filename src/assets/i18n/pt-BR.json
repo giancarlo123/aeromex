@@ -229,7 +229,11 @@
     "showUSPerson": "Show USPerson",
     "store": "Store"
   },
-
+  "passengerSelection": {
+    "select_pax_checking_in": "Para selecionar um passageiro, toque no respectivo nome na tela",
+    "add_FF_number": "Adicione seu número de inscrição no programa de fidelidade pessoal/corporativo",
+    "ADD": "Adicionar"
+  },
   "errors":{
     "pnrLookup":{
       "reservationPnrNotFound":{

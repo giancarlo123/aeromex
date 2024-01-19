@@ -212,7 +212,11 @@
     "showUSPerson": "Show USPerson",
     "store": "Store"
   },
-
+  "passengerSelection": {
+    "select_pax_checking_in": "お客様の氏名をタップ",
+    "add_FF_number": "個人または会社の常連客番号をご入力ください",
+    "ADD": "追加"
+  },
   "errors":{
     "pnrLookup":{
       "reservationPnrNotFound":{
