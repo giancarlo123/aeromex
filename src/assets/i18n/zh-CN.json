@@ -228,7 +228,11 @@
     "showUSPerson": "Show USPerson",
     "store": "Store"
   },
-
+  "passengerSelection": {
+    "select_pax_checking_in": "触摸乘客姓名以选择",
+    "add_FF_number": "请输入个人或公司的飞行常客号码",
+    "ADD": "追加"
+  },
   "errors":{
     "pnrLookup":{
       "reservationPnrNotFound":{

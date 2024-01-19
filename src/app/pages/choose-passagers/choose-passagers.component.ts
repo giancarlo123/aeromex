@@ -33,6 +33,9 @@ export class ChoosePassagersComponent implements OnInit {
   selectedTrip: Segment;
   text1 :string = '';
   text2 :string = '';
+  fareWeight: string = '';
+  fareImage: string = '';
+  fareImageIcon: string = '';
   @ViewChild('selectAll') checkAll: ElementRef;
 
   constructor(
@@ -42,7 +45,7 @@ export class ChoosePassagersComponent implements OnInit {
     private messages: MessagesService,
     private fb: UntypedFormBuilder,
     private apiService: ApiService,
-    private _passengerService: PassengerService
+    private _passengerService: PassengerService,
   ) {
     this.passengers = global.getPassengers();
     this.selectedTrip = global.getSelectedTrip();
@@ -50,7 +53,10 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log('dentro de aqui')
+    console.log('dentro de aqui',this.passengers)
+    this.fareWeight = this.passengers[0]?.freeBaggageAllowance?.carryOnWeightKG;
+    this.fareImage = this.selectedTrip.fareFamily;
+    this.fareImageIcon = this.selectedTrip.fareFamily !== 'PREMIER' ? this.selectedTrip.fareFamily : 'PREMIER_ICON';
     this.validateCheck(null);
     this.updateContinueButton();
     this.continue = true;
@@ -61,66 +67,67 @@ export class ChoosePassagersComponent implements OnInit {
 
     switch (this.selectedTrip.fareFamily) {
       case 'PREMIER':
-        this.fareFamily = 'Premier';
-        this.text1 = 'Artículo personal y equipaje de mano de 15 kg';
-        this.text2 = 'Selección de siento Premier sin costo';
+        this.fareFamily = 'fares.Premier.fareFamily';
+        this.text1 = 'fares.Premier.farePremierBenefit';
+        this.text2 = 'fares.Premier.farePremierSeat';
         break;
       case 'CLASSIC':
-        this.fareFamily = 'Clásica';
-        this.text1 = 'Artículo personal y equipaje de mano de 15 kg';
-        this.text2 = 'Selección de siento regular incluida';
+        this.fareFamily = 'fares.Classic.fareFamily';
+        this.text1 = 'fares.Classic.fareClassicBenefit';
+        this.text2 = 'fares.Classic.fareClassicSeat';
         break;
-      case 'CLASSIC':
-        this.fareFamily = 'Básica';
-        this.text1 = 'Artículo personal y equipaje de mano de 10 kg';
-        this.text2 = 'Selección de siento regular con costo';
+      case 'BASIC':
+        this.fareFamily = 'fares.Basic.fareFamily';
+        this.text1 = 'fares.Basic.fareBasicBenefit';
+        this.text2 = 'fares.Basic.fareBasicSeat';
         break;
       case 'AMPLUS':
-        this.fareFamily = 'AM Plus';
-        this.text1 = 'Artículo personal y equipaje de mano de 15 kg';
-        this.text2 = 'Selección de siento AM Plus incluida';
+        this.fareFamily = 'fares.AMPlus.fareFamily';
+        this.text1 = 'fares.AMPlus.fareAMPlusBenefit';
+        this.text2 = 'fares.AMPlus.fareAMPlusSeat';
         break;
     }
   }
 
   get hasPassengerToCheckIn(){
-    let passengersSelect = this.passengers.find((selected) => selected.isSelectedToCheckin == true && !selected.checkinStatus);
+    let passengersSelect = this.passengers.find((selected) => selected.checkinSelected == true && !selected.checkinStatus);
     return passengersSelect ? true : false;
   }
 
   get hasPassengerSelected(){
-    let passengersSelect = this.passengers.find((selected) => selected.isEligibleToCheckin == true);
+    let passengersSelect = this.passengers.find((selected) => selected.checkinSelected == true);
     return passengersSelect ? true : false;
   }
 
-  openModal(): void {
+  doContinue(): void {
 
-    // this.router.navigate(['/pax/scanPassport']);
-    this.router.navigate(['/pax/usPerson/formUsPerson']);
-
+    //  this.router.navigate(['/pax/usPerson/formUsPerson']);
+      const passangerList = this.passengers.filter(passenger =>  passenger.checkinSelected) || [];
+      this._passengerService.setPassengerSelection(passangerList);
+      this.router.navigate(['/information']);
     //TODO: Descomentar y acomodar el redireccionamiento
-    /* let passangerList = []
-    this.passengers.forEach(element => {
-      if (element.isSelectedToCheckin == true) {
-        passangerList.push(element)
-      }
-    });
-    this.global.setPassengers(passangerList);
-    if(passangerList.length) {
-      this.apiService.updateCartInfo(this.global.getReservation()).subscribe({
-        next: value => {
-          if (this.hasPassengerToCheckIn) {
-            this.router.navigate(['/information']);
-          } else {
-            this.router.navigate(['/menuPassengerSelection']);
-          }
-        },
-        error: err => {
-        },
-        complete: () => {
-        }
-      });
-    } */
+    // let passangerList = []
+    // this.passengers.forEach(element => {
+    //   if (element.checkinSelected == true) {
+    //     passangerList.push(element)
+    //   }
+    // });
+    // this.global.setPassengers(passangerList);
+    // if(passangerList.length) {
+    //   this.apiService.updateCartInfo(this.global.getReservation()).subscribe({
+    //     next: value => {
+    //       if (this.hasPassengerToCheckIn) {
+    //         this.router.navigate(['/information']);
+    //       } else {
+    //         this.router.navigate(['/menuPassengerSelection']);
+    //       }
+    //     },
+    //     error: err => {
+    //     },
+    //     complete: () => {
+    //     }
+    //   });
+    // }
   }
 
   open(): void {
@@ -136,7 +143,7 @@ export class ChoosePassagersComponent implements OnInit {
 
   onSelectedAll() {
     this.passengers.forEach((passenger: Passenger) => {
-      passenger.isSelectedToCheckin = !passenger.isSelectedToCheckin;
+      passenger.checkinSelected = !passenger.checkinSelected;
     });
   }
 
@@ -144,9 +151,9 @@ export class ChoosePassagersComponent implements OnInit {
     this.router.navigate(['/flight-info'])
   }
 
-  onAdd() {
+  openFrecuentFlyerModal() {
     this.global.setPassengers(this.passengers);
-    let selected = this.passengers.find((selected) => selected.isSelectedToCheckin === true);
+    let selected = this.passengers.find((selected) => selected.checkinSelected === true);
     if (selected) {
         this.router.navigate(['/frequent-flyer']);
     }
@@ -163,17 +170,19 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   validateCheck(event): void {
-    if (event == null) {
-      setTimeout(() => {
-        const selected = this.passengers.some((element: Passenger) => {
-          return element.isSelectedToCheckin === false;
-        });
-        this.setCheckedAll(selected)
-      }, 20);
-    } else {
-      console.log('dentro de aquí', event, event.id, event.displayName)
+    if(event) {
       this.passengerSelected(event.id)
-    }
+     }
+    // if (event == null) {
+    //   setTimeout(() => {
+    //     const selected = this.passengers.some((element: Passenger) => {
+    //       return element.checkinSelected === false;
+    //     });
+    //     this.setCheckedAll(selected)
+    //   }, 20);
+    // } else {
+    //   this.passengerSelected(event.id)
+    // }
     //  this.passengers[index].isSelectedToCheckin = this.passengersArray.controls[index].value; // se comenta por uso de ReactiveForms
   }
 
@@ -186,13 +195,13 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   passengerSelected(id) {
-    this.passengers.forEach(element => {
-      if (element.id == id) {
-        if (element.isEligibleToCheckin == true) {
-          element.isEligibleToCheckin = false
+    this.passengers.forEach((passenger,index) => {
+      if (passenger.id == id) {
+        if (passenger.checkinSelected) {
+          passenger.checkinSelected = false
         } else {
-          element.isEligibleToCheckin = true
-          if (element.checkinStatus) {
+          passenger.checkinSelected = true
+          if (passenger.checkinStatus) {
             this.unselectNonCheckedInPassengers()
           } else {
             this.unselectCheckedInPassengers()
@@ -204,40 +213,53 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   unselectNonCheckedInPassengers() {
-    for (var index = 0; index < this.passengers.length; index++) {
-      var passenger = this.passengers[index]
-      if (passenger.checkinStatus) {
+    this.passengers.filter(passenger => {
+      if(!passenger.checkinStatus) {
         passenger.checkinSelected = false;
-        break;
+        return
       }
-    }
+    })
   }
 
   unselectCheckedInPassengers() {
-    for (var index = 0; index < this.passengers.length; index++) {
-      var passenger = this.passengers[index]
-      if (passenger.checkinStatus) {
+    this.passengers.filter(passenger => {
+      if(passenger.checkinStatus) {
         passenger.checkinSelected = false;
-        break;
+        return
       }
-    }
+    })
   }
 
   updateContinueButton() {
     var numSelected = 0;
-    this.passengers.forEach(element => {
-      if (element.checkinSelected) {
+    this.passengers.forEach(passenger => {
+      if (passenger.checkinSelected) {
         numSelected++;
       }
     });
 
     if (numSelected > 0) {
-      this.isDisable = true
-    } else {
       this.isDisable = false
+    } else {
+      this.isDisable = true
     }
 
   }
 
+  getCopyBagsUsed(quantity) {
+    if(quantity > 0) {
+      return 'Equipaje documentado'
+    }else {
+      return 'Sin equipaje documentado'
+    }
+  }
+
+  getImageBagsUsed(quantity) {
+    if(quantity > 0) {
+      return 'Checked_Bag_Used'
+    }else {
+      return 'Checked_Bag_none'
+    }
+  }
 }
 

@@ -412,6 +412,11 @@ export class Passenger {
     return this.bagStack.filter(x=> x.statusBag == StatusBag.PAID && x.bagWeight == bagWeight);
   }
 
+   //Función que permite obtener las maletas usadas/documentadas
+   public bagsUsed(){
+    return this.bagStack.filter(x => x.used);
+  }
+
   //Función que se usa al momento de aumentar una maleta en el contador de la columna de 20kg
   public onPlus20kg(count: number){
     const bags = this.bagStack.filter(x=> x.bagWeight == BagsWeight._20KG && !x.used);

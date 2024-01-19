@@ -41,6 +41,24 @@ constructor(
     this._globalService.setPassengers(passengers);
   }
 
+  setPassengerSelection(passengers: Array<Passenger>): void {
+    if (passengers || Object.keys(passengers).length > 0) {
+      sessionStorage.setItem('passengersSelected', JSON.stringify(passengers));
+    }
+  }
+  
+  getPassengerSelection(): Array<Passenger> {
+    let sessionPassengerSelected = sessionStorage.getItem('passengersSelected') || '';
+    sessionPassengerSelected = sessionPassengerSelected ? JSON.parse(sessionPassengerSelected) : [];
+    let passengersSelected = [];
+    for(let passenger of sessionPassengerSelected){
+      let passenger_ = new Passenger();
+      Object.assign(passenger_,passenger)
+      passengersSelected.push(passenger_);
+    }
+    return passengersSelected
+  }
+
   //#region Pax
 
   mapPassportInfoToPassportDocument(passportInfo: PassportInfoInt): PassportDocumentInt {
