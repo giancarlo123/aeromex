@@ -325,6 +325,33 @@
       "redeemedAplied": "Remidido"
     }
   },
+  "fares": {
+    "Basic": {
+      "fareBasicBenefit": "Artículo personal y equipaje de mano de",
+      "fareFamily": "Básica",
+      "fareBasicSeat": "Selección de siento regular con costo"
+    },
+    "Classic": {
+      "fareClassicBenefit": "Artículo personal y equipaje de mano de",
+      "fareFamily": "Clásica",
+      "fareClassicSeat": "Selección de asiento regular incluida"
+    },
+    "AMPlus": {
+      "fareAMPlusBenefit": "Artículo personal y equipaje de mano de",
+      "fareFamily": "AM Plus",
+      "fareAMPlusSeat": "Selección de siento AM Plus incluida"
+    },
+    "Premier": {
+      "farePremierBenefit": "Artículo personal y equipaje de mano de",
+      "fareFamily": "Premier",
+      "farePremierSeat": "Selección de asiento Premier sin costo"
+    }
+  },
+  "passengerSelection": {
+    "select_pax_checking_in": "Toque los pasajeros para seleccionarlos",
+    "add_FF_number": "Agrega número individual y/o corporativo de viajero frecuente",
+    "ADD": "Agregar"
+  },
   "modalPremierDisclaimer": {
     "addluggagee": {
       "title": "¿Deseas agregar más equipaje de 25 kg?"

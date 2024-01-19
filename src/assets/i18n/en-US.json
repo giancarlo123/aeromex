@@ -243,7 +243,11 @@
       }
     }
   },
-
+  "passengerSelection": {
+    "select_pax_checking_in": "Touch passenger names to select",
+    "add_FF_number": "Add individual and/or corporate frequent flyer number",
+    "Add": "Add"
+  },
   "usPerson": {
     "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
     "havanaMng1":"Travel to Cuba for tourist activities remains prohibited by statute.",

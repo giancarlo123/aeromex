@@ -203,7 +203,11 @@
     "showUSPerson": "Show USPerson",
     "store": "Store"
   },
-
+  "passengerSelection": {
+    "select_pax_checking_in": "탑승객 이름을 선택하십시오",
+    "add_FF_number": "개인 혹은 법인 마일리지 카드 번호를 입력하세요",
+    "ADD": "추가"
+  },
   "errors":{
     "pnrLookup":{
       "reservationPnrNotFound":{
