@@ -38,7 +38,8 @@ export class AmDateFormComponent implements ControlValueAccessor {
   @Input() placeholderYear = '';
   @Input() textControlYear;
   @Input() typeDate = false;
-  
+  @Input() readOnly: boolean = false;
+
   val:string = '';
 
   constructor() {}
@@ -68,11 +69,13 @@ export class AmDateFormComponent implements ControlValueAccessor {
   set value(val){
     this.val = val
     this.onChange(val)
-    this.onTouched(val)
+    if(val){
+      this.onTouched(val)
+    }
   }
 
   onChangeDate(){
-    const date = `${this.textControlYear.value}-${this.textControlMonth?.value?.padStart(2, "0")}-${this.textControlDay?.value?.padStart(2, "0")}`;
+    const date = `${this.textControlYear.value}-${this.textControlMonth?.value?.toString().padStart(2, "0")}-${this.textControlDay?.value?.toString().padStart(2, "0")}`;
     this.value = date;
   }
 

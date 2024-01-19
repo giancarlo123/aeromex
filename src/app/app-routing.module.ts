@@ -80,6 +80,10 @@ const routes: Routes = [
     loadChildren: () => import('./pages/pax/pax.module').then(m => m.PaxModule)
   },
   {
+    path: 'srIrops',
+    loadChildren: () => import('./pages/srIrops/srIrops.module').then(m => m.SrIropsModule)
+  },
+  {
     path: 'admin',
     loadComponent: () => import('./pages/admin/admin.component').then(m => m.AdminComponent)
   },

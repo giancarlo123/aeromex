@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { ChangeDetectorRef, Injectable } from '@angular/core';
 import {DeviceInt, DeviceReponseInt} from "@app/interfaces/device.interface";
 import {Observable, Subject} from "rxjs";
 import {CussService} from "@services/cuss.service";
@@ -13,6 +13,7 @@ import {PassportInfoInt} from "@interfaces/*";
 export class PassportReaderDeviceService implements DeviceInt{
   device;
   listen$: Subject<any> = new Subject<any>();
+  timeoutId = undefined;
 
   constructor(
     private cussService: CussService,
@@ -31,6 +32,9 @@ export class PassportReaderDeviceService implements DeviceInt{
       this.device.disable()
       this.device.OnDeviceEvent = null;
     }
+    if(this.timeoutId){
+      clearTimeout(this.timeoutId)
+    }
   }
 
   enable(): void {
@@ -44,6 +48,15 @@ export class PassportReaderDeviceService implements DeviceInt{
   read() {
     console.log('Scanner Read')
     this.device.read();
+  }
+
+  readDummy() {
+    var track1 = "P<USABARFO<<FOOBA<TESTF<<<<<<<<<<<<<<<<<<<<<";
+    var track2 = "5798896767USA9203273M2409100137449230<686906";
+    var passportInfo = parsePassportInfo(track1, track2);
+    this.timeoutId = setTimeout(() => {
+      this.listen$.next(passportInfo)
+    }, 1500);
   }
 
   getData(value): PassportInfoInt | undefined {

@@ -100,11 +100,11 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   doContinue(): void {
-
-    //  this.router.navigate(['/pax/usPerson/formUsPerson']);
-      const passangerList = this.passengers.filter(passenger =>  passenger.checkinSelected) || [];
-      this._passengerService.setPassengerSelection(passangerList);
-      this.router.navigate(['/information']);
+    const passangerList = this.passengers.filter(passenger =>  passenger.checkinSelected) || [];
+    this._passengerService.setPassengerSelection(passangerList);
+     this.router.navigate(['/pax/usPerson/formUsPerson']);
+      
+      // this.router.navigate(['/information']);
     //TODO: Descomentar y acomodar el redireccionamiento
     // let passangerList = []
     // this.passengers.forEach(element => {

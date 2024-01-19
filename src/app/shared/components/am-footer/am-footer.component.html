@@ -34,7 +34,8 @@
         [ngClass]="{
             'AmFooter-changeSizeWeight': weightBag,
             'AmFooter-changeSizeTotal': showTotal,
-            'AmFooter-positionRight': flow === flowType.PRINT_TAG && !showBack
+            'AmFooter-positionRight': flow === flowType.PRINT_TAG && !showBack,
+            'AmFooter-fullSize': continueFullSize
         }">
         {{ textContinue | translate }}
     </button>

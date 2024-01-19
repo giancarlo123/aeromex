@@ -245,5 +245,70 @@
         "text": "Estimado cliente,\nA nossa prioridade é prestar-lhe o melhor serviço. Para continuar com o processo, verifique se as informações fornecidas estão corretas e tente novamente, ou imprima seu cartão de informações e dirija-se aos nossos balcões"
       }
     }
+  },
+
+  "srIrops": {
+    "changeFlight": "Mudança de voo",
+    "yourItineraryModify": "Seu itinerário foi modificado",
+    "sorryForInconveniences": "Desculpe pelos inconvenientes, agradecemos sua compreensão.",
+    "protectionItinerary": "Selecionámos um itinerário de proteção para você.",
+    "dateFlight": "Data",
+    "vuelo": "Voar",
+    "prevDeparture": "Saída{{ departure }} anterior",
+    "prevArrival": "Chegada{{ arrival }} anterior",
+    "departure": "Saída{{ departure }}",
+    "arrival": "Chegada{{ arrival }}",
+    "newItinerary": "Novo itinerário",
+    "otherFlight": "ESCOLHER OUTRO VOO",
+    "acceptItinerary": "ACEITO ITINERÁRIO",
+
+    "yourFlightModified": "Seu voo foi modificado",
+    "yourFlightNotModified": "Seu voo {{ routes }} não foi alterado",
+    "yourConnectingFlightModified": "Sua escala em [...] foi modificada",
+    "yourConnectingFlightNotModified": "Sua escala não foi modificada",
+    "yourConnectingFlightsModified": "Suas escalas foram modificadas",
+    "yourConnectingFlightsNotModified": "Suas escalas não foram modificadas",
+    "yourFlightsNotModified": "Seus voos {{ routes }} não sofreram alterações",
+    "yourFlightsModified": "Seus voos sofreram alterações",
+
+    "continueToCheckin": "Continuar check-in",
+    "changeIn": "Mudança em",
+    "connectingFlights": "escalas",
+
+    "yourItineraryCancelled": "Seu itinerário foi cancelado",
+    "weTriedRearrangeYourItinerary": "Tentamos modificar seu itinerário, mais infelizmente não tinha nenhum voo disponível",
+    "itinerary": "Itinerário",
+    "cancelledFlight": "Voo cancelado",
+    "cancelled": "CANCELADO",
+    "screensChangesAvailableLanguages": "As telas para fazer mudanças estão apenas disponíveis nessas línguas",
+    "spanish": "Espanhol",
+    "english": "Inglês",
+    "french": "Francês",
+    "ifPreferGoServiceDesk": "Se preferir, você pode passar ao balcão",
+
+    "yourFlight": "Seu voo",
+    "hasBeenModified": "foi modificado",
+    "notHasBeenChanges": "sem alterações",
+    "before": "Anterior",
+    "yourConnectingIn": "A sua escala em",
+    "hasBeenModifieda": "foi modificada",
+    "yourConnecting": "A sua escala",
+    "notBeenModified": "não foi modificada",
+    "yours": "Suas",
+    "your": "Sua",
+    "connecting": "escala",
+    "connectings": "escalas",
+    "haveBeenModified": "foram modificadas",
+    "yourFlights": "Os seus voos",
+    "notHaveBeenChanges": "não sofreram alterações",
+    "connectedIn": "escala em {{ iata }}",
+
+    "broughtAhead": "Adiantado",
+    "end": "TERMINER",
+    "goToCounterOrCall": "Se quiser, você pode ir ao balcão para gerenciar suas alterações, ou pode ligar na nossa central de atendimento ao +52 (55) 5133 4000.",
+
+    "notHaveAvailableFlights": "Desculpa, não é possível realocar seu itinerário com os voos disponíveis no momento.",
+    "toChangeYourFlight": "Para mudar seu voo, continue com seu Check-in. Por favor, compareça no balcão.",
+    "toSelectNewFlight": "Para escolher um novo voo, compareça no balcão."
   }
 }

@@ -244,5 +244,70 @@
         "text": "各位乘客：\n乘客至上是我们的服务宗旨，请核实所提供信息是否正确后，再继续办理；或打印信息凭条后到柜台办理。"
       }
     }
+  },
+
+  "srIrops": {
+    "changeFlight": "航班变更",
+    "yourItineraryModify": "您的行程有变更",
+    "sorryForInconveniences": "因此造成的不便，我们深表遗憾，谢谢您的理解。",
+    "protectionItinerary": "我们已经为您选择了一个保护性的行程",
+    "dateFlight": "日期",
+    "vuelo": "航班",
+    "prevDeparture": "前一次出发地{{ departure }}",
+    "prevArrival": "前一次抵达地{{ arrival }}",
+    "departure": "出发{{ departure }}",
+    "arrival": "抵达{{ arrival }}",
+    "newItinerary": "新行程",
+    "otherFlight": "选择其他航班",
+    "acceptItinerary": "我接受行程",
+
+    "yourFlightModified": "您的航班有所变更",
+    "yourFlightNotModified": "您的航班没有变更 {{ routes }}",
+    "yourConnectingFlightModified": "您在[...]的中转地点有所变更",
+    "yourConnectingFlightNotModified": "您的中转地点没有变更",
+    "yourConnectingFlightsModified": "您的中转地点（多个）有所变更",
+    "yourConnectingFlightsNotModified": "您的中转地点（多个）没有变更",
+    "yourFlightsNotModified": "您的航班（多次）没有变更 {{ routes }}",
+    "yourFlightsModified": "您的航班（多次）有所变更",
+
+    "continueToCheckin": "继续办理登机手续",
+    "changeIn": "更改为",
+    "connectingFlights": "中转",
+
+    "yourItineraryCancelled": "您的行程已被取消",
+    "weTriedRearrangeYourItinerary": "我们在重新安排您的行程，但目前还没有合适的航班。",
+    "itinerary": "行程",
+    "cancelledFlight": "航班被取消",
+    "cancelled": "被取消",
+    "screensChangesAvailableLanguages": "可通过自助值机调整您的航班，自助机提供如下语种",
+    "spanish": "西班牙文",
+    "english": "英文",
+    "french": "法文",
+    "ifPreferGoServiceDesk": "也可以到柜台办理",
+
+    "yourFlight": "您的航班",
+    "hasBeenModified": "已变更",
+    "notHasBeenChanges": "保持不变",
+    "before": "上一页",
+    "yourConnectingIn": "您的转机地点",
+    "hasBeenModifieda": "已变更",
+    "yourConnecting": "您的转机地点",
+    "notBeenModified": "保持不变",
+    "yours": "您的",
+    "your": "您的",
+    "connecting": "一个转机地点",
+    "connectings": "多个转机地点",
+    "haveBeenModified": "已变更",
+    "yourFlights": "您的航班",
+    "notHaveBeenChanges": "保持不变",
+    "connectedIn": "您的换乘地点在 {{ iata }}",
+
+    "broughtAhead": "已提前",
+    "end": "结束",
+    "goToCounterOrCall": "请到柜台办理变更手续，或拨打+52 (55) 5133 4000联系呼叫中心。",
+
+    "notHaveAvailableFlights": "很抱歉，目前没有航班可以更改您的行程。",
+    "toChangeYourFlight": "如需更改航班或继续办理登机手续，请前往柜台。",
+    "toSelectNewFlight": "如需选择新航班，请前往柜台。"
   }
 }

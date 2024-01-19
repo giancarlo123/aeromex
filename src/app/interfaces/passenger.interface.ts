@@ -30,7 +30,7 @@ export interface PaxInfoInt {
   destinationAddress?: DestinationAddressInt;
   contactInformation?: ContactInformationInt;
   contactEmergency?: contactEmergencyInt;
-  passporDocument?: PassporDocumentInt;
+  passportDocument?: PassportDocumentInt;
   notApplyAllPassengers?: Boolean;
   timaticInformation?: TimaticInfoInt;
 }
@@ -46,6 +46,7 @@ export interface DestinationAddressInt {
 
 export interface ContactInformationInt {
   email?: String;
+
   delclaration_info?: Boolean;
   phone?: ContactInfoPhoneCode;
 }
@@ -104,11 +105,19 @@ export interface phoneContactInt {
   }
 
 
-export interface PassporDocumentInt {
+export type PassportDocumentInt = {
+  birthDate: string;
+  birthDay: string;
+  birthMonth: string;
+  birthYear: string;
   documentNumber: string;
+  expDay: string;
+  expMonth: string;
+  expYear: string;
   expirationDate: string;
-  issueDate: string;
   issuingCountry: string;
   nationality: string;
+  numberKTN: string;
   passportScanned: boolean;
+  selectedGender: string;
 }
