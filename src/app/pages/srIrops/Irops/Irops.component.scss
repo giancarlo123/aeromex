@@ -1,6 +1,6 @@
 @import 'variables';
 
-.srIrops-containerAlert {
+/* .srIrops-containerAlert {
   align-items: center;
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.2);
@@ -22,7 +22,7 @@
 .srIrops-iconAlert {
   height: 26px;
   width: 30px;
-}
+} */
 
 .srIrops-headsItinerary {
   align-items: center;
@@ -37,19 +37,22 @@
   width: 1120px;
 }
 
-.srIrops-imgHeader {
+/* .srIrops-imgHeader {
   height: inherit;
-}
+} */
 
 .srIrops-img {
-  border-radius: 50%;
-  height: 256px;
-  width: 256px;
+  img {
+    border-radius: 50%;
+    height: 256px;
+    width: 256px;
+  }
 }
 
 .srIrops-contentTextHeader {
   display: flex;
   flex-direction: column;
+  gap: 20px;
 }
 
 .srIrops-title {
