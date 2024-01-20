@@ -13,7 +13,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-start;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
   }
 }
@@ -27,7 +27,6 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin-left: 100px;
   height: 100% ;// position: relative
     // bottom: 14px
 }
@@ -39,8 +38,6 @@
   align-items: center;
   display: flex;
   height: 84px;
-  // justify-content: flex-start;
-  margin-left: -110px;
 }
 
 .am-checkbox-icon {
@@ -85,6 +82,9 @@
   }
   .fs-32px{
     color: #0B2343;
+  }
+  .fs-18px {
+    font-size: 18px;
   }
   .am-text{
     color:#004990
@@ -152,6 +152,8 @@
   text-wrap: nowrap;
   width: 100%;
   text-overflow: ellipsis;
+  display: flex;
+  justify-content: space-between;
 }
 
 .am-text{
@@ -166,6 +168,7 @@
   width: 40px;
   height: 40px;
   margin-bottom: 10px;
+  margin-right: 15px;
 }
 
 .fs-30px{

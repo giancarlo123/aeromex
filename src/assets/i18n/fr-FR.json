@@ -228,7 +228,11 @@
     "showUSPerson": "Show USPerson",
     "store": "Store"
   },
-
+  "passengerSelection": {
+    "select_pax_checking_in": "Touchez les noms à sélectionner",
+    "add_FF_number": "Ajouter un numéro d'identification de voyageur individuel ou d'entreprise",
+    "ADD": "Ajouter"
+  },
   "errors":{
     "pnrLookup":{
       "reservationPnrNotFound":{
