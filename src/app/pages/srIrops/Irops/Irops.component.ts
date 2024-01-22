@@ -13,6 +13,10 @@ export class IropsComponent implements OnInit {
   nameImg = '';
   isCancel = true;
   comodin = false;
+  titulo = {
+    caso: 1,
+    data: null
+  };
 
   constructor(private _globalService: GlobalsService) { }
 
