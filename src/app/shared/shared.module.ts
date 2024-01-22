@@ -61,6 +61,8 @@ import { AmDateFormComponent } from './components/am-date-form/am-date-form.comp
 import { FlightItineraryComponent } from './components/srIrops/flight-itinerary/flight-itinerary.component';
 import { FlightStatusAlertComponent } from './components/srIrops/flight-status-alert/flight-status-alert.component';
 import { TitleIropsViewComponent } from './components/srIrops/title-irops-view/title-irops-view.component';
+import { SubtitleIropsViewComponent } from './components/srIrops/subtitle-irops-view/subtitle-irops-view.component';
+import { ItineraryIropsViewComponent } from './components/srIrops/itinerary-irops-view/itinerary-irops-view.component';
 
 @NgModule({
   declarations: [
@@ -125,6 +127,8 @@ import { TitleIropsViewComponent } from './components/srIrops/title-irops-view/t
     AmDateFormComponent,
     FlightItineraryComponent,
     FlightStatusAlertComponent,
+    ItineraryIropsViewComponent,
+    SubtitleIropsViewComponent,
     TitleIropsViewComponent
   ],
     exports: [
@@ -183,6 +187,8 @@ import { TitleIropsViewComponent } from './components/srIrops/title-irops-view/t
         AmDateFormComponent,
         FlightItineraryComponent,
         FlightStatusAlertComponent,
+        ItineraryIropsViewComponent,
+        SubtitleIropsViewComponent,
         TitleIropsViewComponent
     ],
   imports: [
