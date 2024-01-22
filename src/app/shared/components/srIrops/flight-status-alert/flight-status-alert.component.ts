@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-flight-status-alert',
@@ -6,6 +6,7 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./flight-status-alert.component.scss']
 })
 export class FlightStatusAlertComponent implements OnInit {
+  @Input() isCancel = false;
 
   constructor() { }
 

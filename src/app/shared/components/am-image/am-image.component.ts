@@ -7,6 +7,7 @@ import { Component, OnInit, Input } from '@angular/core';
   styleUrls: ['./am-image.component.scss']
 })
 export class AmImageComponent implements OnInit {
+  @Input() animated = false;
   @Input() name = 'monterrey';
   @Input() size = 'am-small';
   url='';
@@ -15,7 +16,7 @@ export class AmImageComponent implements OnInit {
   ngOnInit(): void {
     setTimeout(() => {
       this.url = 'assets/images/lugares/'+ this.name+'.png'
-      if(this.size == 'am-full'){
+      if(this.size == 'am-full' && this.animated){
         this.size = this. size + ' animate__animated animate__zoomIn animate__slower'
       }
     }, 500);
