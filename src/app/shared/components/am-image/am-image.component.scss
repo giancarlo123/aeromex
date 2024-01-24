@@ -1,13 +1,28 @@
-.am-small{
+.am-small {
   border-radius: 50%;
   height: 100px;
   object-fit: cover;
   width: auto;
 }
 
-.am-full{
+.am-full {
   border-radius: 50%;
   height: 310px;
   object-fit: cover;
   width: auto;
+}
+
+.am-full-brand {
+  border-radius: 4px;
+  height: 256px;
+  object-fit: cover;
+  width: auto;
+}
+
+.am-full-brand--BN {
+  border-radius: 4px;
+  height: 256px;
+  object-fit: cover;
+  width: auto;
+  filter: grayscale(1);
 }

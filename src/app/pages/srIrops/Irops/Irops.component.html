@@ -4,76 +4,72 @@
 ></app-navbar>
 <!-- Page -->
 <div class="Irops">
-  <div id="srIropsAlertChange" class="row no-gutter">
-    <div class="col-md-12" style="position: relative;">
-        <div class="srIrops-containerAlert">
-            <img alt="" class="srIrops-iconAlert" src="images/Alert-icon.svg" />
-            <div ng-show="srIropsCtrl.cancelado">
-                {{ "srIrops.cancelledFlight" | translate }}
-            </div>
-            <div ng-show="!srIropsCtrl.cancelado">
-                {{ "srIrops.changeFlight" | translate }}
-            </div>
-        </div>
-    </div>
+  <div id="srIropsAlertChange col-md-12" class="row w-100" style="position: relative;">
+    <app-flight-status-alert
+      [isCancel]="isCancel"
+    ></app-flight-status-alert>
   </div>
-  <div id="headerIrops" class="row no-gutter" style="margin-top: 103px;">
+  <div id="headerIrops" class="row w-100" style="margin-top: 103px;">
     <div class="col-md-12" style="display: flex; justify-content: center;">
         <div class="srIrops-containerImageText">
-            <div style="height: 256px">
-                <div
+            <div style="height: 256px; width: 256px;">
+                <!-- <img
                     id="headerImgIrops"
                     class="srIrops-imgHeader"
-                    ng-if="srIropsCtrl.cityErrorImage != null"
                     cached-img
                     img-class="srIrops-img"
                     src="srIropsCtrl.cityImage"
-                    err-src="srIropsCtrl.cityErrorImage">
-                </div>
+                    err-src="srIropsCtrl.cityErrorImage" /> -->
+                  <app-am-image
+                    class="srIrops-img"
+                    [name]="nameImg"
+                    [size]="!isCancel ? 'am-full-brand' : 'am-full-brand--BN'"
+                  ></app-am-image>
+                <!-- *ngIf="srIropsCtrl.cityErrorImage != null" -->
             </div>
             <div class="srIrops-contentTextHeader">
-                <div id="titleHeaderIrops" class="text-80-medium white-color srIrops-title" style="width: 795px;">
-                    <div ng-show="srIropsCtrl.titulo.caso == 1">
+                <div id="titleHeaderIrops" class="srIrops-title text-am-white fs-80px fw-medium-x lh-74px">
+                    <!-- <div *ngIf="isCancel">
                         {{ "srIrops.yourItineraryCancelled" | translate }}
-                    </div>
-                    <!-- <div ng-show="srIropsCtrl.titulo.caso == 2">
+                    </div> -->
+                    <app-title-irops-view
+                      [caseTitle]="1"
+                      [data]=""
+                    ></app-title-irops-view>
+                    <!-- <div *ngIf="srIropsCtrl.titulo.caso == 2">
                         {{ "srIrops.yourItineraryModify" | translate }}
                     </div>
-                    <div ng-show="srIropsCtrl.titulo.caso == 3">
-                        {{ "srIrops.yourFlight" | translate }} <span class="yellow-color">{{ srIropsCtrl.titulo.data }}</span> {{ "srIrops.hasBeenModified" | translate }}
+                    <div *ngIf="srIropsCtrl.titulo.caso == 3">
+                        {{ "srIrops.yourFlight" | translate }} <span class="text-am-yellow">{{ srIropsCtrl.titulo.data }}</span> {{ "srIrops.hasBeenModified" | translate }}
                     </div>
-                    <div ng-show="srIropsCtrl.titulo.caso == 4">
-                        {{ "srIrops.your" | translate }} <span class="yellow-color">{{ "srIrops.connectedIn" | translate:{ iata: srIropsCtrl.titulo.data } }}</span> {{ "srIrops.hasBeenModifieda" | translate }}
+                    <div *ngIf="srIropsCtrl.titulo.caso == 4">
+                        {{ "srIrops.your" | translate }} <span class="text-am-yellow">{{ "srIrops.connectedIn" | translate:{ iata: srIropsCtrl.titulo.data } }}</span> {{ "srIrops.hasBeenModifieda" | translate }}
                     </div>
-                    <div ng-show="srIropsCtrl.titulo.caso == 5">
-                        {{ "srIrops.yours" | translate }} <span class="yellow-color">{{ "srIrops.connectings" | translate }}</span> {{ "srIrops.haveBeenModified" | translate }}
+                    <div *ngIf="srIropsCtrl.titulo.caso == 5">
+                        {{ "srIrops.yours" | translate }} <span class="text-am-yellow">{{ "srIrops.connectings" | translate }}</span> {{ "srIrops.haveBeenModified" | translate }}
                     </div> -->
                 </div>
-                <div id="descriptionHeaderIropsCancel" class="text-24-medium white-color srIrops-description" ng-show="srIropsCtrl.subtitulo == 1">
-                    <h3>{{ "srIrops.weTriedRearrangeYourItinerary" | translate }}</h3>
-                </div>
-                <div id="descriptionHeaderNoElegibility" class="text-24-medium white-color srIrops-description" ng-show="srIropsCtrl.subtitulo == 2">
-                    <h3>{{ "srIrops.notHaveAvailableFlights" | translate }}</h3>
-                </div>
-                <div id="descriptionHeaderIrops" class="text-24-medium white-color srIrops-description" ng-show="srIropsCtrl.subtitulo == 3">
-                    <h3>{{ "srIrops.sorryForInconveniences" | translate }}</h3>
-                    <h3 style="margin: 0;">{{ "srIrops.protectionItinerary" | translate }}</h3>
+                <div id="descriptionHeaderIrops" class="srIrops-description text-am-white fs-24px fw-regular lh-34px"><!-- srIropsCtrl.subtitulo == 1 -->
+                    <app-subtitle-irops-view
+                      [subtitulo]="1"
+                    ></app-subtitle-irops-view>
+                  <!-- <h3>{{ "srIrops.weTriedRearrangeYourItinerary" | translate }}</h3> -->
                 </div>
             </div>
         </div>
     </div>
   </div>
-  <div class="row no-gutter" style="margin-top: 55px;">
+  <div class="row w-100">
     <div class="col-md-12">
         <div class="srIrops-headsItinerary">
-            <div class="srIrops-heads" ng-if="!srIropsCtrl.cancelado"><!-- validación en ng-if -->
+            <div class="srIrops-heads" *ngIf="!isCancel" style="margin-top: 30px;"><!-- !srIropsCtrl.cancelado -->
                 <div class="srIrops-dateFlight">
-                    <div class="text-24-light white-color">
+                    <div class="fs-24px text-am-white">
                         <h3>{{ "srIrops.dateFlight" | translate }}</h3>
                     </div>
                     <div
-                        class="text-40-medium white-color"
-                        ng-class="{ 'text-40-medium yellow-color': srIropsCtrl.changeDay }">
+                        class="fs-40px text-am-white"
+                        [ngClass]="{ 'fs-40px text-am-yellow': isCancel }"><!-- srIropsCtrl.changeDay -->
                         <!-- <span>
                             {{ srIropsCtrl.dayDepartureAff }} {{ srIropsCtrl.monthDepartureAff | month }}
                         </span> -->
@@ -84,237 +80,79 @@
                 </div>
                 <div class="srIrops-separatorLine"></div>
                 <div class="srIrops-flightNumber">
-                    <div class="text-24-light white-color">
+                    <div class="fs-24px text-am-white">
                         <h3>
                             {{ "srIrops.vuelo" | translate }}
                         </h3>
                     </div>
-                    <div class="text-40-medium yellow-color">
+                    <div class="fs-40px text-am-yellow">
                         <!-- <span>{{ srIropsCtrl.primerAfectado['flightNumber'] }}</span> -->
                         <span>AM 230</span>
                     </div>
                 </div>
                 <div class="srIrops-separatorLine"></div>
                 <div class="srIrops-hourDeparture">
-                    <div class="text-24-light white-color">
-                        <h3 ng-if="srIropsCtrl.horarios == 1">
+                    <div class="fs-24px text-am-white">
+                        <h3 *ngIf="comodin"><!-- srIropsCtrl.horarios == 1 -->
                             <!-- <span>{{ "srIrops.prevDeparture" | translate }} <s>{{ srIropsCtrl.primerAfectado.departureTime }}</s></span> -->
                             <span>{{ "srIrops.prevDeparture" | translate }} <s>09:04</s></span>
                         </h3>
-                        <h3 ng-if="srIropsCtrl.horarios == 2">
+                        <h3 *ngIf="comodin"> <!-- srIropsCtrl.horarios == 2 -->
                             <!-- <span>{{ "srIrops.prevDeparture" | translate:{ departure: (' ' + srIropsCtrl.primerAfectado.departureCityCode) } }} <s>{{ srIropsCtrl.primerAfectado.departureTime }}</s></span> -->
                         </h3>
                     </div>
-                    <div class="text-40-medium yellow-color">
-                        <!-- <span ng-if="srIropsCtrl.horarios == 1">{{ "srIrops.departure" | translate }} {{ srIropsCtrl.timeAffected.departureTime }}</span> -->
-                        <span ng-if="srIropsCtrl.horarios == 1">{{ "srIrops.departure" | translate }} {{ '14:20' }}</span>
-                        <!-- <span ng-if="srIropsCtrl.horarios == 2">{{ "srIrops.departure" | translate:{ departure: (' ' + srIropsCtrl.primerAfectado.departureCityCode) } }} {{ srIropsCtrl.timeAffected.departureTime }}</span> -->
+                    <div class="fs-40px text-am-yellow">
+                        <!-- <span *ngIf="srIropsCtrl.horarios == 1">{{ "srIrops.departure" | translate }} {{ srIropsCtrl.timeAffected.departureTime }}</span> -->
+                        <span *ngIf="comodin">{{ "srIrops.departure" | translate }} {{ '14:20' }}</span> <!-- srIropsCtrl.horarios == 1 -->
+                        <!-- <span *ngIf="srIropsCtrl.horarios == 2">{{ "srIrops.departure" | translate:{ departure: (' ' + srIropsCtrl.primerAfectado.departureCityCode) } }} {{ srIropsCtrl.timeAffected.departureTime }}</span> -->
                     </div>
                 </div>
                 <div class="srIrops-separatorLine"></div>
                 <div class="srIrops-hourArrival">
-                    <div class="text-24-light white-color">
-                        <h3 ng-if="srIropsCtrl.horarios == 1">
+                    <div class="fs-24px text-am-white">
+                        <h3 *ngIf="comodin"> <!-- srIropsCtrl.horarios == 1 -->
                             <!-- <span>{{ "srIrops.prevArrival" | translate }} <s>{{ srIropsCtrl.ultimoAfectado.arrivalTime }}</s></span> -->
                             <span>{{ "srIrops.prevArrival" | translate }} <s>{{ '17:20' }}</s></span>
                         </h3>
-                        <h3 ng-if="srIropsCtrl.horarios == 2">
+                        <h3 *ngIf="comodin"> <!-- srIropsCtrl.horarios == 2 -->
                             <!-- <span>{{ "srIrops.prevArrival" | translate:{ arrival: (' ' + srIropsCtrl.ultimoAfectado.arrivalCityCode) } }} <s>{{ srIropsCtrl.ultimoAfectado.arrivalTime }}</s></span> -->
                         </h3>
                     </div>
-                    <div class="text-40-medium yellow-color">
-                        <!-- <span ng-if="srIropsCtrl.horarios == 1">{{ "srIrops.arrival" | translate }} {{ srIropsCtrl.timeAffected.arrivalTime }}</span> -->
-                        <span ng-if="srIropsCtrl.horarios == 1">{{ "srIrops.arrival" | translate }} {{ '19:50' }}</span>
-                        <!-- <span ng-if="srIropsCtrl.horarios == 2">{{ "srIrops.arrival" | translate:{ arrival: (' ' + srIropsCtrl.ultimoAfectado.arrivalCityCode) } }} {{ srIropsCtrl.timeAffected.arrivalTime }}</span> -->
+                    <div class="fs-40px text-am-yellow">
+                        <!-- <span *ngIf="srIropsCtrl.horarios == 1">{{ "srIrops.arrival" | translate }} {{ srIropsCtrl.timeAffected.arrivalTime }}</span> -->
+                        <span *ngIf="comodin">{{ "srIrops.arrival" | translate }} {{ '19:50' }}</span> <!-- srIropsCtrl.horarios == 1 -->
+                        <!-- <span *ngIf="srIropsCtrl.horarios == 2">{{ "srIrops.arrival" | translate:{ arrival: (' ' + srIropsCtrl.ultimoAfectado.arrivalCityCode) } }} {{ srIropsCtrl.timeAffected.arrivalTime }}</span> -->
                     </div>
                 </div>
             </div>
-            <div class="srIrops-itinerary"
-                ng-class="{ 'srIrops-cancelItinerary': srIropsCtrl.cancelado }"
-                ng-style="srIropsCtrl.linea == 4 && {'gap':'25px'}"
-                style="margin-top: 32px;">
-                <div class="srIrops-newItinerary">
-                    <div class="srIrops-textNewItinerary white-color">
-                        <h3 ng-show="!srIropsCtrl.cancelado" style="margin-top: 0;">
-                            {{ "srIrops.newItinerary" | translate }}
-                        </h3>
-                        <h3 ng-show="srIropsCtrl.cancelado" style="margin-top: 0;">
-                            {{ "srIrops.itinerary" | translate }}
-                        </h3>
-                    </div>
-                    <div class="srIrops-tagCancelled" ng-show="srIropsCtrl.itinerario == 1">
-                        <div class="text-18-light" style="color: #FFFFFF;">
-                            {{ "srIrops.cancelled" | translate }}
-                        </div>
-                    </div>
-                    <div class="srIrops-tagTimeChangeSmall" ng-show="srIropsCtrl.itinerario == 2">
-                        <div class="text-14-light" style="color: #0B2343;">
-                            <span ng-if="srIropsCtrl.primerAfectadoTime.hours > 0 || srIropsCtrl.primerAfectadoTime.minutes > 0">
-                                <!-- + {{ srIropsCtrl.primerAfectadoTime.hours }}h {{ srIropsCtrl.primerAfectadoTime.minutes }}m -->
-                                + 2h 5m
-                            </span>
-                        </div>
-                    </div>
-                    <div class="srIrops-tagTimeChangeLarge" ng-show="[3,4,5].includes(srIropsCtrl.itinerario)">
-                        <div class="text-14-light" ng-show="srIropsCtrl.itinerario == 3" style="color: #0B2343;">
-                            <!-- {{ "srIrops.changeIn" | translate }} <b>{{ srIropsCtrl.modificados.length }} {{ "srIrops.connectingFlights" | translate }}</b> -->
-                            {{ "srIrops.changeIn" | translate }} <b>{{ '2' }} {{ "srIrops.connectingFlights" | translate }}</b>
-                        </div>
-                        <div class="text-14-light" ng-show="srIropsCtrl.itinerario == 4" style="color: #0B2343;">
-                            <!-- {{ "srIrops.changeIn" | translate }} <b>{{ srIropsCtrl.primerAfectado.departureCityCode }}-{{ srIropsCtrl.primerAfectado.arrivalCityCode }}</b> -->
-                            {{ "srIrops.changeIn" | translate }} <b>{{ 'MEX' }}-{{ 'CDG' }}</b>
-                        </div>
-                        <div class="text-14-light" ng-show="srIropsCtrl.itinerario == 5" style="color: #0B2343;">
-                            <span>
-                              <!-- {{ "srIrops.broughtAhead" | translate }} <span ng-show="srIropsCtrl.primerAfectadoTime.hours < 0">{{ srIropsCtrl.primerAfectadoTime.hours * -1 }}h</span> {{ srIropsCtrl.primerAfectadoTime.minutes * -1 }}m -->
-                                {{ "srIrops.broughtAhead" | translate }} <span ng-show="srIropsCtrl.primerAfectadoTime.hours < 0">{{ '1' }}h</span> {{ '20' }}m
-                            </span>
-                        </div>
-                    </div>
-                </div>
-                <div class="srIrops-separatorLine" style="height: 100px;"></div>
-                <div class="srIrops-routeOriginDestination">
-                    <div class="srIrops-origin">
-                        <div class="srIrops-originDate white-color">
-                            <h3 style="margin: 0;">
-                                <span>
-                                  <!-- {{ srIropsCtrl.dayDepartureIti }} {{ srIropsCtrl.monthDepartureIti | month }} -->
-                                    {{ '25' }} {{ 'may' }}
-                                </span>
-                            </h3>
-                        </div>
-                        <div class="srIrops-originHour">
-                            <div
-                                class="text-42-medium yellow-color"
-                                ng-class="{ 'srIrops-textCancel': srIropsCtrl.cancelado, 'srIrops-textNotAffected': !srIropsCtrl.isAffectedFirstSeg }"
-                                style="margin: 0;"><!-- validación en ng-style -->
-                                <span ng-if="srIropsCtrl.cancelado">
-                                    <!-- {{ srIropsCtrl.cancelado.departureTime }} -->
-                                    {{ '14:20' }}
-                                </span>
-                                <span ng-if="!srIropsCtrl.cancelado">
-                                  <!-- {{ srIropsCtrl.timeItinerary.departureTime }} -->
-                                    {{ '14:20' }}
-                                </span>
-                            </div>
-                        </div>
-                        <div class="srIrops-originDeparture white-color">
-                            <h3 ng-if="srIropsCtrl.cancelado" style="margin: 0;">
-                                <!-- {{ srIropsCtrl.cancelado['departureCityCode'] }} -->
-                                {{ 'MTY' }}
-                            </h3>
-                            <h3 ng-if="!srIropsCtrl.cancelado" style="margin: 0;">
-                              <!-- {{ srIropsCtrl.primerSegmento['departureCityCode'] }} -->
-                                {{ 'MTY' }}
-                            </h3>
-                        </div>
-                    </div>
-                    <div class="srIrops-lineRoute">
-                        <div class="srIrops-pointOrigin"
-                            ng-class="{ 'srIrops-isNotAffected': !srIropsCtrl.isAffectedFirstSeg, 'srIrops-isCancelled': srIropsCtrl.cancelado }">
-                        </div><!-- validación en ng-class -->
-                        <div class="srIrops-lineOne"
-                            ng-class="{ 'srIrops-isNotAffected': !srIropsCtrl.isAffectedFirstSeg, 'srIrops-isCancelled': srIropsCtrl.cancelado }">
-                        </div><!-- validación en ng-class -->
-  
-                        <div class="srIrops-pointConnecting"
-                            ng-show="[3,4].includes(srIropsCtrl.linea)">
-                            <!-- {{ srIropsCtrl.segments.length }} -->
-                            {{ '2' }}
-                        </div>
-  
-                        <div class="srIrops-textOneConnecting" ng-show="srIropsCtrl.linea == 3">
-                            <div class="text-22-light white-color">
-                              <!-- {{ srIropsCtrl.primerSegmento.arrivalCityCode }} -->
-                                {{ 'MEX' }}
-                            </div>
-                            <div class="text-22-light yellow-color" ng-if="srIropsCtrl.timeConnecting.hours > 0 || srIropsCtrl.timeConnecting.minutes > 0">
-                              <!-- {{ srIropsCtrl.timeConnecting.hours }}h {{ srIropsCtrl.timeConnecting.minutes }}m -->
-                                {{ '2' }}h {{ '10' }}m
-                            </div>
-                        </div>
-  
-                        <!-- <div class="srIrops-textTwoConnecting" ng-show="srIropsCtrl.linea == 4">
-                            <div ng-repeat="(i, escala) in srIropsCtrl.escalas">
-                                <div class="text-22-light white-color"
-                                    ng-class="{ 'text-22-light yellow-color': escala.isAffected }"
-                                    style="display: flex;">
-                                    {{ escala.iataDeparture }}
-                                    <div class="srIrops-comma text-22-light white-color" ng-if="i < (srIropsCtrl.escalas.length - 1)">
-                                        ,
-                                    </div>
-                                </div>
-                            </div>
-                        </div> -->
-  
-                        <div class="srIrops-lineTwo"
-                            ng-class="{ 'srIrops-isNotAffected': !srIropsCtrl.isAffectedLastSeg, 'srIrops-isCancelled': srIropsCtrl.cancelado }"></div><!-- validación en ng-class -->
-                        <div class="srIrops-pointDestination"
-                            ng-class="{ 'srIrops-isNotAffected': !srIropsCtrl.isAffectedLastSeg, 'srIrops-isCancelled': srIropsCtrl.cancelado }"></div><!-- validación en ng-class -->
-                    </div>
-                    <div class="srIrops-destination">
-                        <div class="srIrops-destinationDate white-color">
-                            <h3 style="margin: 0;">
-                                <span>
-                                    <!-- {{ srIropsCtrl.dayArrivalIti }} {{ srIropsCtrl.monthArrivalIti | month }} -->
-                                    {{ '25' }} {{ 'may' }}
-                                </span>
-                            </h3>
-                        </div>
-                        <div class="srIrops-destinationHour">
-                            <div
-                                class="text-42-medium yellow-color"
-                                ng-class="{ 'srIrops-textCancel': srIropsCtrl.cancelado, 'srIrops-textNotAffected': !srIropsCtrl.isAffectedLastSeg }"
-                                style="margin: 0;"><!-- validación en ng-style -->
-                                <span ng-if="srIropsCtrl.cancelado">
-                                    <!-- {{ srIropsCtrl.cancelado.arrivalTime }} -->
-                                    {{ '19:50' }}
-                                </span>
-                                <span ng-if="!srIropsCtrl.cancelado">
-                                    <!-- {{ srIropsCtrl.timeItinerary.arrivalTime }} -->
-                                    {{ '19:50' }}
-                                </span>
-                            </div>
-                        </div>
-                        <div class="srIrops-destinationDeparture white-color">
-                            <h3 ng-if="srIropsCtrl.cancelado" style="margin: 0;">
-                              <!-- {{ srIropsCtrl.cancelado['arrivalCityCode'] }} -->
-                                {{ 'CDG' }}
-                            </h3>
-                            <h3 ng-if="!srIropsCtrl.cancelado" style="margin: 0;">
-                              <!-- {{ srIropsCtrl.ultimoSegmento['arrivalCityCode'] }} -->
-                                {{ 'CDG' }}
-                            </h3>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <app-itinerary-irops-view
+            ></app-itinerary-irops-view>
         </div>
     </div>
   </div>
-  <div class="row no-gutter srIrops-change"
-    ng-if="true" 
-    ng-style="!srIropsCtrl.cancelado && {'margin-top':'20px'} || srIropsCtrl.cancelado && {'margin-top':'74px'}"><!-- validación en ng-style y ng-if -->
+  <div class="row w-100 srIrops-change"
+    [ngStyle]="comodin && {'margin-top':'20px'} || isCancel && {'margin-top':'74px'}"
+    > <!-- !srIropsCtrl.cancelado , srIropsCtrl.cancelado -->
     <div class="col-md-12" style="width: 1120px;">
-        <div class="srIrops-textChangeFlight white-color">
+        <div class="srIrops-textChangeFlight text-am-white">
             <!-- 1 vuelo sin modificar -->
-            <h3 ng-if="srIropsCtrl.noModificados.length == 1 && !srIropsCtrl.cancelado && srIropsCtrl.isElegibleIrops && !srIropsCtrl.notElegibleToCKI" style="margin: 0; opacity: 0.7;">
-                <!-- {{ "srIrops.yourFlightNotModified" | translate:{ routes: srIropsCtrl.noModificados.join(', ') } }} -->
-            </h3>
+            <!-- <h3 *ngIf="srIropsCtrl.noModificados.length == 1 && !srIropsCtrl.cancelado && srIropsCtrl.isElegibleIrops && !srIropsCtrl.notElegibleToCKI" style="margin: 0; opacity: 0.7;">
+                {{ "srIrops.yourFlightNotModified" | translate:{ routes: srIropsCtrl.noModificados.join(', ') } }}
+            </h3> -->
             <!-- 2 o más vuelos sin modificar -->
-            <h3 ng-if="srIropsCtrl.noModificados.length > 1 && !srIropsCtrl.cancelado && srIropsCtrl.isElegibleIrops && !srIropsCtrl.notElegibleToCKI" style="margin: 0; opacity: 0.7;">
-                <!-- {{ "srIrops.yourFlightsNotModified" | translate:{ routes: srIropsCtrl.noModificados.join(', ') } }} -->
-            </h3>
+            <!-- <h3 *ngIf="srIropsCtrl.noModificados.length > 1 && !srIropsCtrl.cancelado && srIropsCtrl.isElegibleIrops && !srIropsCtrl.notElegibleToCKI" style="margin: 0; opacity: 0.7;">
+                {{ "srIrops.yourFlightsNotModified" | translate:{ routes: srIropsCtrl.noModificados.join(', ') } }}
+            </h3> -->
             <!-- No elegible para el escenario que sea -->
-            <h3 ng-if="(srIropsCtrl.cancelado && !srIropsCtrl.isElegibleIrops) || (!srIropsCtrl.cancelado && !srIropsCtrl.isElegibleIrops && !srIropsCtrl.notElegibleToCKI)" style="display: flex; width: 724px; margin: 0; opacity: 0.7;">
+            <!-- <h3 *ngIf="(srIropsCtrl.cancelado && !srIropsCtrl.isElegibleIrops) || (!srIropsCtrl.cancelado && !srIropsCtrl.isElegibleIrops && !srIropsCtrl.notElegibleToCKI)" style="display: flex; width: 724px; margin: 0; opacity: 0.7;">
                 {{ "srIrops.goToCounterOrCall" | translate }}
-            </h3>
+            </h3> -->
             <!-- Demora o Adelanto, banderas de No elegible <isEligibleToCheckin> -->
-            <h3 ng-if="!srIropsCtrl.cancelado && srIropsCtrl.notElegibleToCKI" style="display: flex; width: 724px; margin: 0; opacity: 0.7;">
+            <!-- <h3 *ngIf="!srIropsCtrl.cancelado && srIropsCtrl.notElegibleToCKI" style="display: flex; width: 724px; margin: 0; opacity: 0.7;">
                 {{ "srIrops.toChangeYourFlight" | translate }}
-            </h3>
+            </h3> -->
             <!-- Cancelado, banderas de No elegible <isEligibleToCheckin> -->
-            <!-- <h3 ng-if="srIropsCtrl.cancelado && srIropsCtrl.notElegibleToCKI" style="display: flex; width: 724px; margin: 0; opacity: 0.7;">
+            <!-- <h3 *ngIf="srIropsCtrl.cancelado && srIropsCtrl.notElegibleToCKI" style="display: flex; width: 724px; margin: 0; opacity: 0.7;">
                 {{ "srIrops.toSelectNewFlight" | translate }}
             </h3> -->
         </div>
@@ -322,10 +160,10 @@
   </div>
   
   <!-- Modal -->
-  <!-- <div class="srIrops-modal" id="modalIropsLangs" ng-show="true">
+  <!-- <div class="srIrops-modal" id="modalIropsLangs" *ngIf="true">
     <div class="srIrops-modalLanguages">
         <div>
-    <label class="text-32-medium white-color" style="width: 636px;">
+    <label class="text-32-medium text-am-white" style="width: 636px;">
       {{ "srIrops.screensChangesAvailableLanguages" | translate }}
     </label>
             <img alt="" class="srIrops-closeButton"
@@ -337,13 +175,13 @@
                     ng-repeat="lang in srIropsCtrl.arrayLangs">
                 <img class="srIrops-imgFlag"
                      ng-src="{{lang.imgFlag}}"/>
-                <span class="text-22-medium white-color">
+                <span class="text-22-medium text-am-white">
                     {{lang.language}}
                 </span>
             </button>
         </div>
         <div class="srIrops-footerModal">
-            <label class="text-24-medium" style="color: #FFF; opacity: 0.7;">
+            <label class="fs-24px" style="color: #FFF; opacity: 0.7;">
       {{ "srIrops.ifPreferGoServiceDesk" | translate }}
     </label>
         </div>
@@ -355,7 +193,7 @@
 <app-am-footer
     (continue)="onCheckIn()"
     [showContinue]="true"
-    textContinue="CHECK-IN"
+    textContinue="ELEGIR OTRO VUELO"
     [continueFullSize]="true"
 >
 </app-am-footer>
