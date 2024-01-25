@@ -29,7 +29,8 @@ export class EmergencyContactComponent implements OnInit {
   passengers: Passenger[] = [];
   showModalApplyPassengers: boolean = false;
 
-  constructor(private router: Router,
+  constructor(
+    private _router: Router,
     private formBuilder: FormBuilder,
     public keyboardService: AmKeyboardService, private massageServ: MessagesService,
     private localServ: LocalDataService,
@@ -73,14 +74,16 @@ export class EmergencyContactComponent implements OnInit {
   }
 
   onBack() {
-    this.router.navigate(['/pax/destinationAddress'])
+    const pagePax = this.currentPassenger.paxFlow.previousPage();
+    this._router.navigate([pagePax || '']);
   }
 
   onSubmit() {
     if (this.contactInfoForm.valid) {
       this.currentPassenger.paxInfo.contactEmergency = this.contactInfoForm.value;
       this._passengerService.setPaxInfo(this.currentPassenger);
-      this.router.navigate(['/pax/visa']);
+
+      this._passengerService.nextPagePax();
     }
 
     /*const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
@@ -130,7 +133,7 @@ export class EmergencyContactComponent implements OnInit {
 
   applyPassenger(value) {
     this.currentPassenger.paxInfo.notApplyAllPassengers = value;
-    this.router.navigate(['/pax/visa']);
+    this._router.navigate(['/pax/visa']);
   }
 
 }

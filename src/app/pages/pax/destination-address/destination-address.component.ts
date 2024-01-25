@@ -21,7 +21,7 @@ export class DestinationAddressComponent implements OnInit {
 
   constructor(
     private _passengerService: PassengerService,
-    private router: Router,
+    private _router: Router,
     private formBuilder: FormBuilder,
     public keyboardService: AmKeyboardService
   ) { }
@@ -51,7 +51,8 @@ export class DestinationAddressComponent implements OnInit {
   }
 
   onBack() {
-    this.router.navigate(['/pax/contactInformation']);
+    const pagePax = this.currentPassenger.paxFlow.previousPage();
+    this._router.navigate([pagePax || '']);
   }
 
   onSubmit() {
@@ -61,7 +62,8 @@ export class DestinationAddressComponent implements OnInit {
 
       this._passengerService.setPaxInfo(this.currentPassenger);
 
-      this.router.navigate(['/pax/emergency-contact']);
+
+      this._passengerService.nextPagePax();
     }
   }
 

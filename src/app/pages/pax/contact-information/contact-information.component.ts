@@ -20,7 +20,7 @@ export class ContactInformationComponent implements OnInit {
   public isShowKeyboard: boolean = false;
 
   constructor(
-    private router: Router,
+    private _router: Router,
     private formBuilder: FormBuilder,
     public keyboardService: AmKeyboardService,
     private _passengerService: PassengerService,
@@ -51,7 +51,8 @@ export class ContactInformationComponent implements OnInit {
   get f() { return this.contactInfoForm.controls; }
 
   onBack() {
-    this.router.navigate(['/passport']);
+    const pagePax = this.currentPassenger.paxFlow.previousPage();
+    this._router.navigate([pagePax || '']);
   }
 
   onSubmit() {
@@ -59,10 +60,11 @@ export class ContactInformationComponent implements OnInit {
      const {contact_info} = this.buildContractInformation(this.contactInfoForm.value,this.dataPhone)
 
       this.currentPassenger.paxInfo.contactInformation = contact_info;
-      
+
       this._passengerService.setPaxInfo(this.currentPassenger);
-      
-      this.router.navigate(['/pax/destinationAddress']);
+
+
+      this._passengerService.nextPagePax();
     }
   }
 

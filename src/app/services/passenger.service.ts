@@ -1,9 +1,10 @@
 import { Injectable } from '@angular/core';
 import { GlobalsService } from './globals.service';
-import { Passenger } from '@app/models';
+import { Passenger, PaxFlow } from '@app/models';
 import { PassportDocumentInt, PassportInfoInt } from '@app/interfaces';
 import { LocalDataService } from './local-data.service';
 import { TranslateService } from '@ngx-translate/core';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
@@ -14,6 +15,7 @@ constructor(
     private _globalService: GlobalsService,
     private _localeServ: TranslateService,
     private _localDataServ: LocalDataService,
+    private _router: Router
   ) { }
 
   getPositionCurrentPassenger() {
@@ -46,7 +48,7 @@ constructor(
       sessionStorage.setItem('passengersSelected', JSON.stringify(passengers));
     }
   }
-  
+
   getPassengerSelection(): Array<Passenger> {
     let sessionPassengerSelected = sessionStorage.getItem('passengersSelected') || '';
     sessionPassengerSelected = sessionPassengerSelected ? JSON.parse(sessionPassengerSelected) : [];
@@ -57,6 +59,24 @@ constructor(
       passengersSelected.push(passenger_);
     }
     return passengersSelected
+  }
+
+  nextPagePax(){
+    const passenger = this.getCurrentPassenger();
+    const nextPage = passenger.paxFlow.nextPage();
+    if(nextPage){
+      this._router.navigate([nextPage]);
+    }else{
+      const passengers = this._globalService.getPassengers();
+      const positionCurrentPassenger = this.getPositionCurrentPassenger();
+      if( positionCurrentPassenger == (passengers.length - 1)){
+        this._router.navigate(['/seat']);
+      }else{
+        const nextPosition = positionCurrentPassenger + 1;
+        this.setPositionCurrentPassenger(nextPosition)
+        this._router.navigate(['/pax/scanPassport']);
+      }
+    }
   }
 
   //#region Pax

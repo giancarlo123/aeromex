@@ -144,7 +144,8 @@ onSubmit() {
   this.currentPassenger.paxInfo.passportDocument = this.passportForm.value;
   this._passengerService.setPaxInfo(this.currentPassenger);
   if (this.passportForm.valid) {
-    this._router.navigate(['/pax/contactInformation'])
+
+    this._passengerService.nextPagePax();
     //paxService.updateServerVisaInfo(vm.passengers[vm.currentPassengerIndex]).then(updateVisaInfoSuccess, failedToUpdateVisaInfo);
   }
 }

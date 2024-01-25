@@ -109,7 +109,7 @@ export class VisaComponent implements OnInit {
     }else{
       const nextPosition = positionCurrentPassenger + 1;
       this._passengerService.setPositionCurrentPassenger(nextPosition)
-      this._router.navigate(['/pax/contactInformation']); //paxVisaInfo
+      this._router.navigate(['/pax/passportScanned']); //paxVisaInfo
     }
   }
 

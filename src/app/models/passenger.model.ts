@@ -21,6 +21,7 @@ import {
 } from "@interfaces/*";
 import { BagsWeight, BagsWeightCode, BagsWeightForWeight, GROUP_CODE, PAX_TYPE, SeatPassangerEstatus, StatusBag, WeightUnit } from "@app/enums";
 import { getUniqueId } from "@app/utils";
+import { PaxFlow } from "./paxFlow.model";
 
 export class Passenger {
   public allTicketNumbers: string[] = [];
@@ -65,6 +66,7 @@ export class Passenger {
   public travelDocument: any;
   public visaInfo: any;
   public visaInfoCapture: VisaInfoCaptureInt;
+  public paxFlow: PaxFlow
   //
   public classificationPaxType: string;
   public passengerType: string;
@@ -175,6 +177,11 @@ export class Passenger {
       this.travelDocument = passenger.travelDocument;
       this.visaInfo = passenger.visaInfo;
       this.ssrCodes = passenger.ssrRemarks?.ssrCodes || [];
+      //
+      this.paxFlow = new PaxFlow(this.missingCheckinRequiredFields);
+      if(passenger.infant){
+        passenger.infant.paxFlow = new PaxFlow(this.missingCheckinRequiredFields);
+      }
 
       /////
       this.benefit = passenger.benefit;

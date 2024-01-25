@@ -24,7 +24,8 @@ export class TimaticComponent implements OnInit {
   };
   public isShowKeyboard: boolean = false;
 
-  constructor(private router: Router,
+  constructor(
+    private _router: Router,
     private formBuilder: FormBuilder,
     public keyboardService: AmKeyboardService,
     public localDataServ: LocalDataService,
@@ -54,7 +55,8 @@ export class TimaticComponent implements OnInit {
   }
 
   onBack() {
-    this.router.navigate(['/pax/visa'])
+    const pagePax = this.currentPassenger.paxFlow.previousPage();
+    this._router.navigate([pagePax || '']);
   }
 
   get isDisableContinue(){
@@ -65,6 +67,8 @@ export class TimaticComponent implements OnInit {
     if (this.timaticForm.valid) {
       this.currentPassenger.paxInfo.timaticInformation = this.timaticForm.value;
       this._passengerService.setPaxInfo(this.currentPassenger);
+
+      this._passengerService.nextPagePax();
     }
   }
 }
