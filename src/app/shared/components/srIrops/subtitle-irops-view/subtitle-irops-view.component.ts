@@ -7,7 +7,7 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class SubtitleIropsViewComponent implements OnInit {
 
-  @Input() subtitulo = 0;
+  @Input() subtitle = 0;
 
   constructor() { }
 
