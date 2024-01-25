@@ -20,6 +20,7 @@
           }"
           type="number"
           (ngModelChange)="onChangeDate()"
+          [readOnly]= "readOnly"
       >
       <input
           [formControl]="textControlMonth"
@@ -38,6 +39,7 @@
           }"
           type="number"
           (ngModelChange)="onChangeDate()"
+          [readOnly]= "readOnly"
       >
       <input
           [formControl]="textControlYear"
@@ -56,6 +58,7 @@
           }"
           type="number"
           (ngModelChange)="onChangeDate()"
+          [readOnly]= "readOnly"
       >
   </div>
   <app-icon-form-correct

@@ -21,8 +21,10 @@
           [type]="typeInput"
           [(ngModel)]="val"
           [nameList]="nameList"
+          [readOnly]="readOnly"
       >
       <img (click)="onDelete()" class="icon-close" *ngIf="!inputFullSize" src="./assets/images/forms/am-delete.svg" alt="delete">
+      <img class="AmInputForm-arrowRed" *ngIf="showArrowRed" src="./assets/images/arrowRedSelect.svg" alt="arrow">
   </div>
   <app-icon-form-correct
       [className]="classNameIcon"

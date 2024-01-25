@@ -325,6 +325,33 @@
       "redeemedAplied": "Remidido"
     }
   },
+  "fares": {
+    "Basic": {
+      "fareBasicBenefit": "Artículo personal y equipaje de mano de",
+      "fareFamily": "Básica",
+      "fareBasicSeat": "Selección de siento regular con costo"
+    },
+    "Classic": {
+      "fareClassicBenefit": "Artículo personal y equipaje de mano de",
+      "fareFamily": "Clásica",
+      "fareClassicSeat": "Selección de asiento regular incluida"
+    },
+    "AMPlus": {
+      "fareAMPlusBenefit": "Artículo personal y equipaje de mano de",
+      "fareFamily": "AM Plus",
+      "fareAMPlusSeat": "Selección de siento AM Plus incluida"
+    },
+    "Premier": {
+      "farePremierBenefit": "Artículo personal y equipaje de mano de",
+      "fareFamily": "Premier",
+      "farePremierSeat": "Selección de asiento Premier sin costo"
+    }
+  },
+  "passengerSelection": {
+    "select_pax_checking_in": "Toque los pasajeros para seleccionarlos",
+    "add_FF_number": "Agrega número individual y/o corporativo de viajero frecuente",
+    "ADD": "Agregar"
+  },
   "modalPremierDisclaimer": {
     "addluggagee": {
       "title": "¿Deseas agregar más equipaje de 25 kg?"
@@ -511,11 +538,75 @@
     "passengersConsidered": "¿Hay algún pasajero en la reservación que se pueda considerar una U.S. Person?",
     "radioYes": "Si",
     "radioNo": "No",
+    "reason": "Seleccionar una razón",
 
     "modal": {
       "title": "¿Quién es considerado una U.S. Person?",
       "ok": "ENTENDIDO"
     }
+  },
+
+  "srIrops": {
+    "changeFlight": "Cambio de vuelo",
+    "yourItineraryModify": "Tu itinerario ha sido modificado",
+    "sorryForInconveniences": "Lamentamos los inconvenientes y agradecemos tu comprensión.",
+    "protectionItinerary": "Hemos seleccionado un itinerario de protección para ti.",
+    "dateFlight": "Fecha",
+    "vuelo": "Vuelo",
+    "prevDeparture": "Salida{{ departure }} anterior",
+    "prevArrival": "Llegada{{ arrival }} anterior",
+    "departure": "Salida{{ departure }}",
+    "arrival": "Llegada{{ arrival }}",
+    "newItinerary": "Nuevo Itinerario",
+    "otherFlight": "ELEGIR OTRO VUELO",
+    "acceptItinerary": "ACEPTO ITINERARIO",
+    "yourFlightModified": "Tu vuelo ha sido modificado",
+    "yourFlightNotModified": "Tu vuelo {{ routes }} no ha sufrido cambios",
+    "yourConnectingFlightModified": "Tu escala en […] ha sido modificada",
+    "yourConnectingFlightNotModified": "Tu escala no ha sido modificada",
+    "yourConnectingFlightsModified": "Tus escalas han sido modificadas",
+    "yourConnectingFlightsNotModified": "Tus escalas no han sido modificadas",
+    "yourFlightsNotModified": "Tus vuelos {{ routes }} no han sufrido cambios",
+    "yourFlightsModified": "Tus vuelos han sufrido cambios",
+    "continueToCheckin": "Continuar con check-in",
+    "changeIn": "Cambio en",
+    "connectingFlights": "escalas",
+
+    "yourItineraryCancelled": "Tu itinerario ha sido cancelado",
+    "weTriedRearrangeYourItinerary": "Intentamos reacomodar su itinerario, pero lamentablemente no había nungún vuelo disponible",
+    "itinerary": "Itinerario",
+    "cancelledFlight": "Vuelo cancelado",
+    "cancelled": "Cancelado",
+    "screensChangesAvailableLanguages": "Las pantallas para realizar cambios solo están disponibles en estos idiomas",
+    "spanish": "Español",
+    "english": "Ingles",
+    "french": "Frances",
+    "ifPreferGoServiceDesk": "Si lo prefieres, puedes pasar a mostrador",
+
+    "yourFlight": "Tu vuelo",
+    "hasBeenModified": "ha sido modificado",
+    "notHasBeenChanges": "no ha sufrido cambios",
+    "before": "Anterior",
+    "yourConnectingIn": "Tu escala en",
+    "hasBeenModifieda": "ha sido modificada",
+    "yourConnecting": "Tu escala",
+    "notBeenModified": "no ha sido modificada",
+    "yours": "Tus",
+    "your": "Tu",
+    "connecting": "escala",
+    "connectings": "escalas",
+    "haveBeenModified": "han sido modificadas",
+    "yourFlights": "Tus vuelos",
+    "notHaveBeenChanges": "no han sufrido cambios",
+    "connectedIn": "escala en {{ iata }}",
+
+    "broughtAhead": "Adelantado",
+    "end": "FINALIZAR",
+    "goToCounterOrCall": "Si lo deseas, acude a mostrador para gestionar tus cambios o  comunícate a nuestro Call Center al +52 (55) 5133 4000.",
+
+    "notHaveAvailableFlights": "Lo sentimos, por el momento no contamos con vuelos disponibles para reasignar tu itinerario.",
+    "toChangeYourFlight": "Para cambiar tu vuelo o continuar con tu Check-in, por favor acude a mostrador.",
+    "toSelectNewFlight": "Para elegir un nuevo vuelo, por favor acude a mostrador."
   }
 
 }

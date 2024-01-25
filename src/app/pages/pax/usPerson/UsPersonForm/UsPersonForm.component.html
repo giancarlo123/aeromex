@@ -51,11 +51,13 @@
                   <am-input-form
                     (ngModelChange)="handleSelected()"
                     [inputFullSize]="true"
+                    [showArrowRed]="true"
                     [formControlName]="'usPersonReason'"
                     [textControl]="formCtrl.usPersonReason"
                     [formGroup]="infoUsPersonForm"
                     [nameInput]="'usPersonReason'"
                     [nameList]="'answersHavana'"
+                    [placeholder]="'usPerson.reason'"
                   ></am-input-form>
                 </div>
               </div>

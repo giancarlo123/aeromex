@@ -1,0 +1,307 @@
+@import 'variables';
+
+/* .srIrops-containerAlert {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  border-radius: 0px 0px 10px 10px;
+  border-style: solid;
+  border-width: 0px 2px 2px 2px;
+  color: #fff;
+  display: flex;
+  font-size: 22px;
+  gap: 6px;
+  height: 55px;
+  justify-content: center;
+  left: 954px;
+  position: absolute;
+  top: 0px;
+  width: 246px;
+}
+
+.srIrops-iconAlert {
+  height: 26px;
+  width: 30px;
+} */
+
+.srIrops-headsItinerary {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.srIrops-containerImageText {
+  align-items: center;
+  display: flex;
+  gap: 32px;
+  width: 1120px;
+}
+
+/* .srIrops-imgHeader {
+  height: inherit;
+} */
+
+.srIrops-img {
+  img {
+    border-radius: 50%;
+    height: 256px;
+    width: 256px;
+  }
+}
+
+.srIrops-contentTextHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.srIrops-title {
+  width: 795px;
+}
+
+.srIrops-heads {
+  align-items: center;
+  display: flex;
+  height: auto;
+  justify-content: space-evenly;
+  width: 1120px;
+}
+
+.srIrops-separatorLine {
+  background: rgba(255, 255, 255, 0.2);
+  height: 85px;
+  width: 1px;
+}
+
+.srIrops-dateFlight,
+.srIrops-flightNumber,
+.srIrops-hourDeparture,
+.srIrops-hourArrival {
+  display: flex;
+  flex-direction: column;
+}
+
+/* .srIrops-itinerary {
+  align-items: center;
+  background: rgba(11, 35, 67, 0.2);
+  border-radius: 7px;
+  display: flex;
+  gap: 50px;
+  height: 144px;
+  justify-content: center;
+  width: 1120px;
+}
+
+.srIrops-cancelItinerary {
+  gap: 40px;
+}
+
+.srIrops-containerItinerary {
+  align-items: center;
+  display: flex;
+  height: 100px;
+  justify-content: space-evenly;
+}
+
+.srIrops-newItinerary {
+  display: flex;
+  flex-direction: column;
+  max-width: 162px;
+  min-width: 79px;
+}
+
+.srIrops-textNewItinerary {
+  width: 100px;
+}
+
+.srIrops-tagTimeChangeSmall {
+  align-items: center;
+  background: #fecb2f;
+  border-radius: 5px;
+  display: flex;
+  height: 30px;
+  justify-content: center;
+  width: 79px;
+}
+
+.srIrops-tagTimeChangeLarge {
+  align-items: center;
+  background: #fecb2f;
+  border-radius: 5px;
+  display: flex;
+  height: 30px;
+  justify-content: center;
+  width: 162px;
+}
+
+.srIrops-tagCancelled {
+  align-items: center;
+  background: #E91B2F;
+  border-radius: 5px;
+  display: flex;
+  height: 30px;
+  justify-content: center;
+  width: 135px;
+}
+
+.srIrops-textCancel {
+  color: #fff;
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.srIrops-textNotAffected {
+  color: #fff;
+}
+
+.srIrops-routeOriginDestination {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  width: auto;
+}
+
+.srIrops-lineRoute {
+  height: 100px;
+  position: relative;
+  width: 500px;
+}
+
+.srIrops-pointOrigin,
+.srIrops-pointConnecting,
+.srIrops-pointDestination {
+  background: #FECB2F;
+  border-radius: 50%;
+  height: 20px;
+  position: absolute;
+  top: 41px;
+  width: 20px;
+  z-index: 5;
+}
+
+.srIrops-pointOrigin {
+  left: 0;
+}
+
+.srIrops-lineOne,
+.srIrops-lineTwo {
+  background: #FECB2F;
+  height: 3px;
+  position: absolute;
+  width: 230px;
+}
+
+.srIrops-lineOne {
+  left: 20px;
+  top: 50px;
+}
+
+.srIrops-pointConnecting {
+  align-items: center;
+  color: #0B2343;
+  display: flex;
+  font-size: 20px;
+  height: 30px;
+  justify-content: center;
+  left: 47%;
+  top: 37px;
+  width: 30px;
+}
+
+.srIrops-isNotAffected {
+  background: #fff;
+}
+
+.srIrops-isCancelled {
+  background: #fff;
+  opacity: 0.5;
+}
+
+.srIrops-textOneConnecting {
+  display: flex;
+  gap: 5px;
+  left: 38%;
+  position: absolute;
+  top: 70px;
+}
+
+.srIrops-textTwoConnecting {
+  display: flex;
+  gap: 5px;
+  left: 39%;
+  position: absolute;
+  top: 70px;
+}
+
+.srIrops-lineTwo {
+  right: 20px;
+  top: 50px;
+}
+
+.srIrops-pointDestination {
+  right: 0;
+} */
+
+.srIrops-change {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+/*  Modal */
+
+.srIrops-modal {
+  display: none;
+  position: fixed;
+  z-index: 4001;
+  padding-top: 227px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+}
+
+.srIrops-modalLanguages {
+  background: $am-blue;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  height: 570px;
+  justify-content: space-between;
+  padding: 42px 64px;
+  position: relative;
+  text-align: center;
+  width: 856px;
+}
+
+.srIrops-closeButton {
+  height: 61px;
+  position: absolute;
+  right: 28px;
+  top: 30px;
+  width: 61px;
+}
+
+.srIrops-langButton {
+  align-items: center;
+  background: var(--white-10, rgba(255, 255, 255, 0.10));
+  border-radius: 4px;
+  border: 1px solid var(--white-30, rgba(255, 255, 255, 0.30));
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  height: 210px;
+  justify-content: center;
+  padding: 40px;
+  width: 200px;
+}
+
+.srIrops-imgFlag {
+  height: 80px;
+  width: 80px;
+}
+
+/*  end: Modal */

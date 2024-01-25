@@ -212,7 +212,11 @@
     "showUSPerson": "Show USPerson",
     "store": "Store"
   },
-
+  "passengerSelection": {
+    "select_pax_checking_in": "お客様の氏名をタップ",
+    "add_FF_number": "個人または会社の常連客番号をご入力ください",
+    "ADD": "追加"
+  },
   "errors":{
     "pnrLookup":{
       "reservationPnrNotFound":{
@@ -224,5 +228,100 @@
         "text": "お客さま     私たちは、お客様に最高のサービスを提供することを第一に考えています。入力された情報が正しいことを確認した上で、再度手続きを行うか、情報カードを印刷してカウンターまでお越しください。"
       }
     }
+  },
+
+  "usPerson": {
+    "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
+    "havanaMng1":"Travel to Cuba for tourist activities remains prohibited by statute.",
+    "havanaMng2":"People from the US cannot travel for tourism and will have to justify the reason for their travel.",
+    "havanaMng3":"The U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) has issued general licenses for 12 categories of travel. Individuals are not required to obtain licenses from OFAC if their respective travel is covered by a general license.",
+    "yes":"Yes, I am a U.S. Person",
+    "no":"No",
+    "havanaisUs":"Are you a U.S. person?",
+    "WhTrvlHav":"What is the reason of your travel?",
+    "havanaMng4": "As a U.S. citizen or permanent resident in the U.S. and an Aeromexico passenger, I declare that the purpose of my travel to Cuba falls under an authorized category according to the Cuban Assets Control Regulations, and I have the documents for accreditation in the event they are requested by an authority.",
+    "havanaBanner1": "Important",
+    "havanaBanner2": "According to sanctions regulations, anyone who engages in any travel-related transactions without authorization from a general or specific license is in violation of the regulations and may face civil and criminal penalties.",
+
+    "mainTitle": "Travel to Cuba for tourist activities remains prohibited by statute.",
+    "subTitle": "For traveling purposes, the following will be considered U.S. persons:",
+    "option1": "United States citizens (persons with U.S. nationanlity even if traveling with a passport from another country)",
+    "option2": "United States residents (including green card holders)",
+    "option3": "Persons of any nationality who purchase their ticket to Cuba while phisically in the United States",
+    "option4": "Persons of any nationality who transit the United States in route to Cuba.",
+    "passengersConsidered": "Are there any passengers on the reservation who are considered U.S. person?",
+    "radioYes": "Yes",
+    "radioNo": "No",
+    "reason": "理由を一つ選択してください",
+
+    "modal": {
+      "title": "Who is considered a U.S. Person?",
+      "ok": "UNDERSTOOD"
+    }
+  },
+
+  "srIrops": {
+    "changeFlight": "フライトの変更",
+    "yourItineraryModify": "お客様の旅程が変更になりました",
+    "sorryForInconveniences": "ご迷惑をおかけして申し訳ございません。ご理解のほどよろしくお願いいたします。",
+    "protectionItinerary": "代わりの旅程を選びました",
+    "dateFlight": "日程",
+    "vuelo": "フライト",
+    "prevDeparture": "{{ departure }} 前の出発便",
+    "prevArrival": "{{ arrival }} 前の到着便",
+    "departure": "{{ departure }} 出発便",
+    "arrival": "{{ arrival }} 到着便",
+    "newItinerary": "新しい旅程",
+    "otherFlight": "他のフライトを選ぶ",
+    "acceptItinerary": "この旅程を確認",
+
+    "yourFlightModified": "お客様のフライトが変更になりました",
+    "yourFlightNotModified": "{{ routes }} お客様のフライトには変更ございません",
+    "yourConnectingFlightModified": "お客様の［…］での乗り継ぎが変更になりました",
+    "yourConnectingFlightNotModified": "お客様の乗り継ぎには変更ございません",
+    "yourConnectingFlightsModified": "お客様の乗り継ぎが変更になりました",
+    "yourConnectingFlightsNotModified": "お客様の乗り継ぎには変更ございません",
+    "yourFlightsNotModified": "{{ routes }} お客様のフライトには変更ございません",
+    "yourFlightsModified": "お客様のフライトが変更になりました",
+    
+    "continueToCheckin": "チェックインに進む",
+    "changeIn": "．．．の変更",
+    "connectingFlights": "乗り継ぎ",
+
+    "yourItineraryCancelled": "お客様のご旅程はキャンセルになりました",
+    "weTriedRearrangeYourItinerary": "お客様のご旅程の変更を試みましたが、残念ながらフライトがありませんでした",
+    "itinerary": "旅程",
+    "cancelledFlight": "キャンセルフライト",
+    "cancelled": "キャンセル",
+    "screensChangesAvailableLanguages": "変更を行うための画面は、こちらの言語でのみご利用いただけます",
+    "spanish": "スペイン語",
+    "english": "英語",
+    "french": "フランス語",
+    "ifPreferGoServiceDesk": "ご希望であれば、カウンターにお立寄りいただくこともできます",
+
+    "yourFlight": "お客様のフライト",
+    "hasBeenModified": "変更になりました",
+    "notHasBeenChanges": "変更ございません",
+    "before": "前の",
+    "yourConnectingIn": "お客様の ．．．での乗り継ぎ",
+    "hasBeenModifieda": "変更になりました",
+    "yourConnecting": "お客様の乗り継ぎ",
+    "notBeenModified": "変更ございません",
+    "yours": "お客様の",
+    "your": "お客様の",
+    "connecting": "乗り継ぎ",
+    "connectings": "乗り継ぎ",
+    "haveBeenModified": "変更になりました",
+    "yourFlights": "お客様のフライト",
+    "notHaveBeenChanges": "変更ございません",
+    "connectedIn": "{{ iata }} 経由",
+
+    "broughtAhead": "早まる",
+    "end": "完了",
+    "goToCounterOrCall": "ご希望であれば、カウンターで変更を行ってください。又は、こちらのコールセンターにご連絡ください。+52 (55) 5133 4000",
+
+    "notHaveAvailableFlights": "ご迷惑をおかけして申し訳ございません。現在、リルート可能なフライトがございません。",
+    "toChangeYourFlight": "フライトのご変更、またはチェックインの続行をご希望の場合は、カウンターまでお越しください。",
+    "toSelectNewFlight": "新しいフライトを選択するには、カウンターまでお越しください。"
   }
 }

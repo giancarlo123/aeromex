@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, forwardRef } from '@angular/core';
 import {
   ControlValueAccessor,
   FormGroup,
@@ -13,7 +13,7 @@ import {
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: AmInputFormComponent,
+      useExisting: forwardRef(() => AmInputFormComponent),
       multi: true,
     },
   ],
@@ -29,6 +29,7 @@ export class AmInputFormComponent implements ControlValueAccessor {
   @Input() formGroup: FormGroup;
   @Input() iconDelete = true;
   @Input() inputFullSize = false;
+  @Input() showArrowRed = false;
   @Input() label = '';
   @Input() maxlength = 99999;
   @Input() nameInput = '';
@@ -36,6 +37,7 @@ export class AmInputFormComponent implements ControlValueAccessor {
   @Input() placeholder = '';
   @Input() textControl;
   @Input() typeInput = 'text';
+  @Input() readOnly:boolean = false;
 
   val:string;
 

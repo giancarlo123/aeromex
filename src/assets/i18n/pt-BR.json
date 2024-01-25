@@ -229,7 +229,11 @@
     "showUSPerson": "Show USPerson",
     "store": "Store"
   },
-
+  "passengerSelection": {
+    "select_pax_checking_in": "Para selecionar um passageiro, toque no respectivo nome na tela",
+    "add_FF_number": "Adicione seu número de inscrição no programa de fidelidade pessoal/corporativo",
+    "ADD": "Adicionar"
+  },
   "errors":{
     "pnrLookup":{
       "reservationPnrNotFound":{
@@ -241,5 +245,100 @@
         "text": "Estimado cliente,\nA nossa prioridade é prestar-lhe o melhor serviço. Para continuar com o processo, verifique se as informações fornecidas estão corretas e tente novamente, ou imprima seu cartão de informações e dirija-se aos nossos balcões"
       }
     }
+  },
+
+  "usPerson": {
+    "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
+    "havanaMng1":"Travel to Cuba for tourist activities remains prohibited by statute.",
+    "havanaMng2":"People from the US cannot travel for tourism and will have to justify the reason for their travel.",
+    "havanaMng3":"The U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) has issued general licenses for 12 categories of travel. Individuals are not required to obtain licenses from OFAC if their respective travel is covered by a general license.",
+    "yes":"Yes, I am a U.S. Person",
+    "no":"No",
+    "havanaisUs":"Are you a U.S. person?",
+    "WhTrvlHav":"What is the reason of your travel?",
+    "havanaMng4": "As a U.S. citizen or permanent resident in the U.S. and an Aeromexico passenger, I declare that the purpose of my travel to Cuba falls under an authorized category according to the Cuban Assets Control Regulations, and I have the documents for accreditation in the event they are requested by an authority.",
+    "havanaBanner1": "Important",
+    "havanaBanner2": "According to sanctions regulations, anyone who engages in any travel-related transactions without authorization from a general or specific license is in violation of the regulations and may face civil and criminal penalties.",
+
+    "mainTitle": "Travel to Cuba for tourist activities remains prohibited by statute.",
+    "subTitle": "For traveling purposes, the following will be considered U.S. persons:",
+    "option1": "United States citizens (persons with U.S. nationanlity even if traveling with a passport from another country)",
+    "option2": "United States residents (including green card holders)",
+    "option3": "Persons of any nationality who purchase their ticket to Cuba while phisically in the United States",
+    "option4": "Persons of any nationality who transit the United States in route to Cuba.",
+    "passengersConsidered": "Are there any passengers on the reservation who are considered U.S. person?",
+    "radioYes": "Yes",
+    "radioNo": "No",
+    "reason": "Selecionar uma razão",
+
+    "modal": {
+      "title": "Who is considered a U.S. Person?",
+      "ok": "UNDERSTOOD"
+    }
+  },
+
+  "srIrops": {
+    "changeFlight": "Mudança de voo",
+    "yourItineraryModify": "Seu itinerário foi modificado",
+    "sorryForInconveniences": "Desculpe pelos inconvenientes, agradecemos sua compreensão.",
+    "protectionItinerary": "Selecionámos um itinerário de proteção para você.",
+    "dateFlight": "Data",
+    "vuelo": "Voar",
+    "prevDeparture": "Saída{{ departure }} anterior",
+    "prevArrival": "Chegada{{ arrival }} anterior",
+    "departure": "Saída{{ departure }}",
+    "arrival": "Chegada{{ arrival }}",
+    "newItinerary": "Novo itinerário",
+    "otherFlight": "ESCOLHER OUTRO VOO",
+    "acceptItinerary": "ACEITO ITINERÁRIO",
+
+    "yourFlightModified": "Seu voo foi modificado",
+    "yourFlightNotModified": "Seu voo {{ routes }} não foi alterado",
+    "yourConnectingFlightModified": "Sua escala em [...] foi modificada",
+    "yourConnectingFlightNotModified": "Sua escala não foi modificada",
+    "yourConnectingFlightsModified": "Suas escalas foram modificadas",
+    "yourConnectingFlightsNotModified": "Suas escalas não foram modificadas",
+    "yourFlightsNotModified": "Seus voos {{ routes }} não sofreram alterações",
+    "yourFlightsModified": "Seus voos sofreram alterações",
+
+    "continueToCheckin": "Continuar check-in",
+    "changeIn": "Mudança em",
+    "connectingFlights": "escalas",
+
+    "yourItineraryCancelled": "Seu itinerário foi cancelado",
+    "weTriedRearrangeYourItinerary": "Tentamos modificar seu itinerário, mais infelizmente não tinha nenhum voo disponível",
+    "itinerary": "Itinerário",
+    "cancelledFlight": "Voo cancelado",
+    "cancelled": "Cancelado",
+    "screensChangesAvailableLanguages": "As telas para fazer mudanças estão apenas disponíveis nessas línguas",
+    "spanish": "Espanhol",
+    "english": "Inglês",
+    "french": "Francês",
+    "ifPreferGoServiceDesk": "Se preferir, você pode passar ao balcão",
+
+    "yourFlight": "Seu voo",
+    "hasBeenModified": "foi modificado",
+    "notHasBeenChanges": "sem alterações",
+    "before": "Anterior",
+    "yourConnectingIn": "A sua escala em",
+    "hasBeenModifieda": "foi modificada",
+    "yourConnecting": "A sua escala",
+    "notBeenModified": "não foi modificada",
+    "yours": "Suas",
+    "your": "Sua",
+    "connecting": "escala",
+    "connectings": "escalas",
+    "haveBeenModified": "foram modificadas",
+    "yourFlights": "Os seus voos",
+    "notHaveBeenChanges": "não sofreram alterações",
+    "connectedIn": "escala em {{ iata }}",
+
+    "broughtAhead": "Adiantado",
+    "end": "TERMINER",
+    "goToCounterOrCall": "Se quiser, você pode ir ao balcão para gerenciar suas alterações, ou pode ligar na nossa central de atendimento ao +52 (55) 5133 4000.",
+
+    "notHaveAvailableFlights": "Desculpa, não é possível realocar seu itinerário com os voos disponíveis no momento.",
+    "toChangeYourFlight": "Para mudar seu voo, continue com seu Check-in. Por favor, compareça no balcão.",
+    "toSelectNewFlight": "Para escolher um novo voo, compareça no balcão."
   }
 }
