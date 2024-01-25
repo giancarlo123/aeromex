@@ -538,6 +538,7 @@
     "passengersConsidered": "¿Hay algún pasajero en la reservación que se pueda considerar una U.S. Person?",
     "radioYes": "Si",
     "radioNo": "No",
+    "reason": "Seleccionar una razón",
 
     "modal": {
       "title": "¿Quién es considerado una U.S. Person?",
