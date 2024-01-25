@@ -96,6 +96,10 @@ export class PnrLookUpMapper {
         let passengerInfo = travelerInfo._collection[passIndex];
         passengerInfo.legCode = cart.legCode;
         let passenger  = new Passenger(passengerInfo);
+        if(passenger.infant){
+          let infant  = new Passenger(passenger.infant);
+          passengers.push(passenger);
+        }
         passengers.push(passenger);
       }
     }

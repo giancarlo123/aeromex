@@ -178,10 +178,10 @@ export class Passenger {
       this.visaInfo = passenger.visaInfo;
       this.ssrCodes = passenger.ssrRemarks?.ssrCodes || [];
       //
-      this.paxFlow = new PaxFlow(this.missingCheckinRequiredFields);
+      /*this.paxFlow = new PaxFlow(this.missingCheckinRequiredFields);
       if(passenger.infant){
         passenger.infant.paxFlow = new PaxFlow(this.missingCheckinRequiredFields);
-      }
+      }*/
 
       /////
       this.benefit = passenger.benefit;
