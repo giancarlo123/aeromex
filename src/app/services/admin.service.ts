@@ -27,36 +27,19 @@ export class AdminService {
   }
 
   getKioskProfile(kioskId: string = 'ATOMEXK01'): Observable<AdminDataInt> {
-    const timeOfRequest = new Date().getTime().toString();
-    const p = {
-      timeOfRequest,
-      pos: 'kiosk',
-      store: 'MX',
-      overrideTsa: 'true',
-      overrideDocv: 'false',
-      kioskId,
-      uiVersion: '4.5.19-109',
-      location: 'MEX',
-      currency: 'MXN',
-      paymentEnabled: 'true',
-      premiereUpgrade: 'false',
-      volunteerOffer: 'false',
-      id: kioskId,
-    };
-
-    const params = new HttpParams({ fromObject: p });
-
     return this.http
-      .get<AdminResponseInt>(`${this.url}`, { params })
+      .get<AdminResponseInt>(`${this.url}`)
       .pipe(
         map((res: AdminResponseInt) => this.mapperAdmin.mapDTOModel(res))
       );
   }
 
-  updateKioskProfile(data: AdminDataInt) {
-    const map = this.mapperAdmin.mapModelToResponse(data, this._cussServ.KioskID);
-    console.log(map);
-    return this.http.put(`${this.url}/kiosk-profile`, data)
+  updateKioskProfile(data: AdminDataInt): Observable<AdminDataInt> {
+    const mapData = this.mapperAdmin.mapModelToResponse(data, this._cussServ.KioskID);
+    return this.http.put<AdminResponseInt>(`${ this.url }`, mapData, {params:{id: this._cussServ.KioskID}})
+      .pipe(
+        map((res: AdminResponseInt) => this.mapperAdmin.mapDTOModel(res))
+    );
   }
 
 }

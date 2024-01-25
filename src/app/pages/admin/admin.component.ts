@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import {AdminService} from "@services/admin.service";
@@ -7,6 +7,9 @@ import {FormArray, FormBuilder, FormControl, FormGroup} from "@angular/forms";
 import {AmKeyboardService} from "@components/am-keyboard/am-keyboard.service";
 import {environment} from "@env/environment";
 import {Admin} from "@app/enums";
+import {MessagesService} from "@services/messages.service";
+import {TypesErrors} from "@enums/errors.enum";
+import {Router} from "@angular/router";
 
 @Component({
   standalone: true,
@@ -31,7 +34,9 @@ export class AdminComponent implements OnInit {
   constructor(
     private adminServ: AdminService,
     private fb: FormBuilder,
-    private keyboardService: AmKeyboardService
+    private keyboardService: AmKeyboardService,
+    private messages: MessagesService,
+    private router: Router,
     ) {
   }
 
@@ -65,23 +70,42 @@ export class AdminComponent implements OnInit {
   }
 
   private buildForm(keys: Array<Array<any>>) {
-    const fg = this.fb.group({});
+    const fg = this.fb.group({
+      locales: new FormArray([])
+    });
     keys.forEach((row => {
       fg.addControl( row[0], new FormControl(row[1])
       )
     }));
-    const localesArray = fg.addControl('locales', new FormArray([]))
-    this.localesAll.forEach(n => {
-
-    })
+    const locales1 = fg.get('locales') as FormArray;
+    for (const locale of this.localesAll) {
+      locales1.push(new FormControl(this.localesSelected.includes(locale)))
+    }
     this.form = fg;
   }
 
   onContinue() {
-    console.log("[FORM]", this.form.getRawValue())
-    const values = {...this.form.getRawValue(), }
-    this.adminServ.updateKioskProfile(this.form.getRawValue())
+    const formValues = this.form.getRawValue()
+    const mapLocales = formValues.locales.map((el,index) => {
+      return el? this.localesAll[index]: false
+    }).filter(el => el != false);
+    this.adminServ.updateKioskProfile({...this.form.getRawValue(),LOCALES: mapLocales}).subscribe({
+      next: res => {
+        this.messages.infoMessage('Koskos', 'Se agrego correctamente',() => {
+          this.adminServ.admin = res;
+          this.router.navigate(["/"])
+        })
+      },
+      error: err => {
+        this.messages.errorMessage({title:'', text:'Error al actualizar', typesError: TypesErrors.GENERIC_ERROR})
+      },
+      complete: () => {}
+    })
   }
   onBack() {}
+
+  get locales() {
+    return this.form.get('locales') as FormArray
+  }
 
 }

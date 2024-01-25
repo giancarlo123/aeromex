@@ -33,7 +33,7 @@ export class CussService {
   constructor(
     ) {
       console.log('[DEVICE]:');
-      
+
       devMgr.setAppManager(this.appMgrOnChange, this.appMgrOnActive, this.appMgrOnEvent);
     // add passport to device manager
 
@@ -56,7 +56,7 @@ export class CussService {
     devMgr.appManager.onSocketOpened = this.OnSocketOpened;
     devMgr.appManager.onActive = this.onActive;
     devMgr.setMaxTraceLevel(TraceLevels.LOG_EXT_TRACE); // should be overwritten later by value from ETS config
-    
+
     ossManager = new OosManager(
       devMgr,
       config.platformConfig.checkDeviceInterval,
@@ -92,7 +92,7 @@ export class CussService {
     //devMgr.appManager.onSocketOpened = this.OnSocketOpened;
     // devMgr.appManager.onActive = this.onActive;
     // devMgr.setMaxTraceLevel(TraceLevels.LOG_EXT_TRACE); // should be overwritten later by value from ETS config
-    
+
     /*this.oosMgr = new OosManager(
       devMgr,
       config.platformConfig.checkDeviceInterval,
@@ -133,13 +133,13 @@ export class CussService {
   }
 
   OnConnected() {
-    
+
     if (devMgr) {
       try{
         // this.clouds.showClous()
         const connLog = devMgr.setLogger('appManager', true);
         console.info("[ONCONNECT]", connLog);
-        
+
         if (connLog) {
           // default log file
           devMgr.sendLogMsg(TraceLevels.LOG_EXT_TRACE, 'DeviceManager opened');
@@ -158,7 +158,7 @@ export class CussService {
       }
       catch(error) {
         console.error(error);
-        
+
         throw error;
       }
     }
@@ -359,7 +359,7 @@ export class CussService {
 
   readerOnEvent(event) {
     console.log('Onevent',this, JSON.stringify(event));
-    // console.log(TraceLevels.LOG_EXT_TRACE, 'OnEvent() called ... event : ' + JSON.stringify(event))
+    // console.log(TraceLevels.LOG_EXT_Tthis._cussServ.KioskIDRACE, 'OnEvent() called ... event : ' + JSON.stringify(event))
     if (event.key === 'statusChange' && event.value[0] > 300 && event.value[0] < 310) {
       console.log('callback:' + 'CDS_APPLOG,' + event.value[0] + ',passport reader is disconnected' )
       this.getDeviceManager().getAppManager().sendApplicationLog(100, 'CDS_APPLOG,' + event.value[0] + ',passport reader is disconnected')

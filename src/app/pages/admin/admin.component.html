@@ -1,5 +1,5 @@
 <app-navbar
-  [status]="75"
+  [status]="100"
   [showLanguagesButton]="false"
   [showShortIcon]="true"
   [showStartOver]="true"
@@ -12,8 +12,13 @@
       <h4>{{ 'admin.LOCALES' | translate }}</h4>
       <div class="d-flex px-3 flex-wrap justify-content-around">
 
-        <div class="form-check mx-2 my-2" *ngFor="let locale of localesAll">
-          <input class="form-check-input me-3" type="checkbox" [value]="locale" [id]="locale" [checked]="localesSelected.includes(locale)">
+        <div class="form-check mx-2 my-2" *ngFor="let locale of localesAll; let i = index" formArrayName="locales">
+          <input class="form-check-input me-3" type="checkbox"
+                 [value]="locale"
+                 [id]="locale"
+                 [checked]="localesSelected.includes(locale)"
+                 [formControlName]="i"
+          >
           <label class="form-check-label" [for]="locale">
             {{locale}}
           </label>

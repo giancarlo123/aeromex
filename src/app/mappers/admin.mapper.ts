@@ -15,7 +15,6 @@ export class AdminMapper {
         admin[adminElement.name] = adminElement.value.split('~');
       }
     }
-    console.log("[ADMIN]: ", admin)
     return admin;
   }
 
@@ -23,8 +22,11 @@ export class AdminMapper {
     const values = [];
 
     Object.entries(data).forEach((row)=>{
-      if( row[0] !== "maletas25KG") {
+      if( row[0] !== "maletas25KG" && row[0] !== "locales" && typeof row[1] !== "object" ) {
         values.push({name: row[0],value: row[1] })
+      }
+      if(row[0] === "LOCALES") {
+        values.push({name: row[0],value: row[1].join('~') })
       }
     })
 
