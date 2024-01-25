@@ -248,6 +248,7 @@
     "add_FF_number": "Add individual and/or corporate frequent flyer number",
     "Add": "Add"
   },
+
   "usPerson": {
     "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
     "havanaMng1":"Travel to Cuba for tourist activities remains prohibited by statute.",
@@ -270,6 +271,7 @@
     "passengersConsidered": "Are there any passengers on the reservation who are considered U.S. person?",
     "radioYes": "Yes",
     "radioNo": "No",
+    "reason": "Select a reason",
 
     "modal": {
       "title": "Who is considered a U.S. Person?",
