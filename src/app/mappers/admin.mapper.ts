@@ -5,9 +5,9 @@ export class AdminMapper {
   }
 
   mapDTOModel(data: AdminResponseInt): AdminDataInt {
-    const admin: AdminDataInt = {    };
+    let admin: AdminDataInt = {    };
     admin.maletas25KG = data.maletas25KG;
-    for (const adminElement of data._collection) {
+    for (const adminElement of data?._collection) {
       if(adminElement.name !== 'LOCALES') {
         admin[adminElement.name] = this.determinateValue(adminElement.value);
       }

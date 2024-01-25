@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { LoyaltyProgramsModel } from '@models/index';
-import {CountriesInt, VisaTypeInt,RelationShipTypeInt, TimaticTypeInt, AnswerHavanaTypeInt} from "@app/interfaces/";
+import { CountriesInt, VisaTypeInt,RelationShipTypeInt, AnswerHavanaTypeInt, TimaticTypeInt } from "@app/interfaces/";
 
 @Injectable({
   providedIn: 'root'
