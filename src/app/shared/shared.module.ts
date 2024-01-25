@@ -58,6 +58,7 @@ import { FormErrorMessageComponent } from './components/form-error-message/form-
 import { AmInputFormComponent } from './components/am-input-form/am-input-form.component';
 import { AmSelectFormComponent } from './components/am-select-form/am-select-form.component';
 import { AmDateFormComponent } from './components/am-date-form/am-date-form.component';
+import {IropsonoElegibleModalComponent} from "@modals/irops/IropsonoElegibleModal.component";
 
 @NgModule({
   declarations: [
@@ -119,7 +120,8 @@ import { AmDateFormComponent } from './components/am-date-form/am-date-form.comp
     FormErrorMessageComponent,
     AmInputFormComponent,
     AmSelectFormComponent,
-    AmDateFormComponent
+    AmDateFormComponent,
+    IropsonoElegibleModalComponent
   ],
     exports: [
         NavbarComponent,
@@ -174,7 +176,8 @@ import { AmDateFormComponent } from './components/am-date-form/am-date-form.comp
         FormErrorMessageComponent,
         AmInputFormComponent,
         AmSelectFormComponent,
-        AmDateFormComponent
+        AmDateFormComponent,
+        IropsonoElegibleModalComponent
     ],
   imports: [
     TranslateModule,
