@@ -1,0 +1,27 @@
+import {
+ SeatMapsInt, SeatSummaryInt, SeatmapCollectionInt, SeatmapSectionInt, SegmentInt,
+} from "@interfaces/*";
+
+export class SeatMap {
+    public sectionInfo?: Array<SeatmapSectionInt> = []
+  constructor(seatMapInfo?: SeatMapsInt) {
+  }
+
+
+public getInfoSeat(code) {
+  let codeSeatObj = {}
+  this.sectionInfo.map(row => {
+  row?.rows._collection.map(seats => {
+    seats?.seats._collection.filter(info => {
+      if(info.code == code) {
+        codeSeatObj = {
+          code: info.code,
+          section: info.section
+         }
+      }
+    })
+  })
+ });
+  return codeSeatObj;
+}
+}

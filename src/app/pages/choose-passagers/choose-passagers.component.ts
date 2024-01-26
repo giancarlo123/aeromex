@@ -12,6 +12,8 @@ import {CommonModule} from "@angular/common";
 import { Reservation } from '@app/models';
 import {ApiService} from "@services/api.service";
 import { PassengerService } from '@app/services/passenger.service';
+import { SeatMap } from '@app/models/seatMap.model';
+import { SeatMapsInt } from '@app/interfaces';
 import { PAX_TYPE } from '@app/enums';
 
 @Component({
@@ -37,6 +39,10 @@ export class ChoosePassagersComponent implements OnInit {
   fareWeight: string = '';
   fareImage: string = '';
   fareImageIcon: string = '';
+  seatMap: Array<SeatMap> = [];
+  iconFareSeat: string = ''
+  textFareSeatInfo: string = ''
+  fareFamilyTextColor: string = '';
   PAX_TYPE = PAX_TYPE;
   @ViewChild('selectAll') checkAll: ElementRef;
 
@@ -52,6 +58,7 @@ export class ChoosePassagersComponent implements OnInit {
     this.passengers = global.getPassengers()?.filter(x=> x.paxType != PAX_TYPE.INFANT);
     this.selectedTrip = global.getSelectedTrip();
     this.pnr = global.getPNRLookup();
+    this.seatMap =  global.getSeatMapInfo();
   }
 
   ngOnInit(): void {
@@ -72,21 +79,25 @@ export class ChoosePassagersComponent implements OnInit {
         this.fareFamily = 'fares.Premier.fareFamily';
         this.text1 = 'fares.Premier.farePremierBenefit';
         this.text2 = 'fares.Premier.farePremierSeat';
+        this.fareFamilyTextColor = 'am-text-PREMIER';
         break;
       case 'CLASSIC':
         this.fareFamily = 'fares.Classic.fareFamily';
         this.text1 = 'fares.Classic.fareClassicBenefit';
         this.text2 = 'fares.Classic.fareClassicSeat';
+        this.fareFamilyTextColor = 'am-text';
         break;
       case 'BASIC':
         this.fareFamily = 'fares.Basic.fareFamily';
         this.text1 = 'fares.Basic.fareBasicBenefit';
         this.text2 = 'fares.Basic.fareBasicSeat';
+        this.fareFamilyTextColor = 'am-text';
         break;
       case 'AMPLUS':
         this.fareFamily = 'fares.AMPlus.fareFamily';
         this.text1 = 'fares.AMPlus.fareAMPlusBenefit';
         this.text2 = 'fares.AMPlus.fareAMPlusSeat';
+        this.fareFamilyTextColor = 'am-text';
         break;
     }
   }
@@ -104,17 +115,17 @@ export class ChoosePassagersComponent implements OnInit {
   doContinue(): void {
     const passangerList = this.passengers.filter(passenger =>  passenger.checkinSelected) || [];
     this._passengerService.setPassengerSelection(passangerList);
-    //this.router.navigate(['/pax/usPerson/formUsPerson']);
+    //  this.router.navigate(['/pax/usPerson/formUsPerson']);
+    console.log('passangerList',passangerList);
+    if(passangerList.length) { 
+     if (this.hasPassengerToCheckIn) { 
+       this.router.navigate(['/information']);
+     }else {
+      this.router.navigate(['/menuPassengerSelection']);
+     }
+}
 
-     this.router.navigate(['/information']);
-    //TODO: Descomentar y acomodar el redireccionamiento
-    // let passangerList = []
-    // this.passengers.forEach(element => {
-    //   if (element.checkinSelected == true) {
-    //     passangerList.push(element)
-    //   }
-    // });
-    // this.global.setPassengers(passangerList);
+
     // if(passangerList.length) {
     //   this.apiService.updateCartInfo(this.global.getReservation()).subscribe({
     //     next: value => {
@@ -263,5 +274,35 @@ export class ChoosePassagersComponent implements OnInit {
       return 'Checked_Bag_none'
     }
   }
+
+  getSeatFare(codeSeat,checkinSelected) {
+     const getSeatInformation = this.seatMap[0]?.getInfoSeat(codeSeat)
+     return this.getInformationSeat(getSeatInformation,checkinSelected);
+   }
+ 
+   getInformationSeat(seat,checkinSelected) {
+  
+    if(seat.section == 1) {
+      this.iconFareSeat =  checkinSelected ? 'F_PREMIER_ICON_2' : 'F_PREMIER_ICON';
+      this.textFareSeatInfo = 'Premiere ' + seat.code;
+    } else if(seat.section == 2) {
+      this.iconFareSeat =  checkinSelected ? 'seat_selection_amplus' : 'seat_selection';
+      this.textFareSeatInfo = 'AM Plus ' + seat.code;
+    }else if(seat.section == 3) {
+      this.iconFareSeat = checkinSelected ? 'seat_selection_amplus' : 'seat_selection';
+      this.textFareSeatInfo = 'Preferred ' + seat.code;
+    }else if(seat.section == 4) {
+      this.iconFareSeat = checkinSelected ? 'F_CLASSIC_ICON' : 'seat_selection';
+      this.textFareSeatInfo = 'Asiento regular ' + seat.code;
+    }else {
+      this.iconFareSeat = checkinSelected ? 'seat_selection_amplus' : 'seat_selection';
+      this.textFareSeatInfo = 'Asiento regular incluido';
+    }
+   }
+
+   setClassFareSeat() {
+    return this.fareFamilyTextColor;
+   }
+
 }
 

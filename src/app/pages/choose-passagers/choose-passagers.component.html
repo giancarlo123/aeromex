@@ -102,17 +102,20 @@
                   class="am-image"
                   src="../../../assets/images/{{getImageBagsUsed(passanger.bagsUsed().length)}}.svg"
                   alt="text">
-                  <span class="am-text">
+                  <span [ngClass]=" passanger.bagsUsed().length > 0 ? setClassFareSeat() : 'am-text-NoBags' ">
                     {{ getCopyBagsUsed(passanger.bagsUsed().length) | translate }}
                   </span>
                 </div>
                 <div class="animate__animated animate__zoomIn animate__faster">
-                  <img
-                    class="am-image"
-                    src="../../../assets/images/Seat_No_Seat.svg"
+                  <ng-container >
+                    {{getSeatFare(passanger.seats[0]?.code,passanger.checkinSelected)}}
+                  </ng-container>
+                  <img 
+                    class="am-image-icon-seat"
+                    src="../../../assets/images/fares/{{iconFareSeat}}.svg"
                     alt="text">
-                    <span class="am-text">
-                      Asiento regular incluido
+                    <span [ngClass]="setClassFareSeat()">
+                    {{textFareSeatInfo}}
                     </span>
                   </div>
               </div>
