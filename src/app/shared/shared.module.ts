@@ -58,6 +58,11 @@ import { FormErrorMessageComponent } from './components/form-error-message/form-
 import { AmInputFormComponent } from './components/am-input-form/am-input-form.component';
 import { AmSelectFormComponent } from './components/am-select-form/am-select-form.component';
 import { AmDateFormComponent } from './components/am-date-form/am-date-form.component';
+import { FlightItineraryComponent } from './components/srIrops/flight-itinerary/flight-itinerary.component';
+import { FlightStatusAlertComponent } from './components/srIrops/flight-status-alert/flight-status-alert.component';
+import { TitleIropsViewComponent } from './components/srIrops/title-irops-view/title-irops-view.component';
+import { SubtitleIropsViewComponent } from './components/srIrops/subtitle-irops-view/subtitle-irops-view.component';
+import { ItineraryIropsViewComponent } from './components/srIrops/itinerary-irops-view/itinerary-irops-view.component';
 
 @NgModule({
   declarations: [
@@ -119,7 +124,12 @@ import { AmDateFormComponent } from './components/am-date-form/am-date-form.comp
     FormErrorMessageComponent,
     AmInputFormComponent,
     AmSelectFormComponent,
-    AmDateFormComponent
+    AmDateFormComponent,
+    FlightItineraryComponent,
+    FlightStatusAlertComponent,
+    ItineraryIropsViewComponent,
+    SubtitleIropsViewComponent,
+    TitleIropsViewComponent
   ],
     exports: [
         NavbarComponent,
@@ -174,7 +184,12 @@ import { AmDateFormComponent } from './components/am-date-form/am-date-form.comp
         FormErrorMessageComponent,
         AmInputFormComponent,
         AmSelectFormComponent,
-        AmDateFormComponent
+        AmDateFormComponent,
+        FlightItineraryComponent,
+        FlightStatusAlertComponent,
+        ItineraryIropsViewComponent,
+        SubtitleIropsViewComponent,
+        TitleIropsViewComponent
     ],
   imports: [
     TranslateModule,
