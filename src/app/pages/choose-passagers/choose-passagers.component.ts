@@ -226,7 +226,6 @@ export class ChoosePassagersComponent implements OnInit {
     } else {
       this.isDisable = true
     }
-
   }
 
   getCopyBagsUsed(quantity) {
