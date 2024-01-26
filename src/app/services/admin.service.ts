@@ -6,14 +6,24 @@ import {AdminDataInt, AdminResponseInt} from "@interfaces/*";
 import {map} from "rxjs/operators";
 import {environment} from "@env/environment";
 import {AdminMapper} from "@app/mappers";
+import {Admin} from "@app/enums";
+import {CussService} from "@services/cuss.service";
 
 @Injectable({
   providedIn: 'root'
 })
 export class AdminService {
   private mapperAdmin = new AdminMapper();
+  private url = `${environment.urlApi}/kiosk-profile`
   admin: AdminDataInt = null;
-  constructor(private http: HttpClient) {
+  staticFields = [
+    Admin.CURRENCY,
+    Admin.CURRENCYCODE,
+    Admin.STORE,
+  ];
+
+  constructor(private http: HttpClient,
+             private _cussServ: CussService) {
   }
 
   getKioskProfile(kioskId: string = 'ATOMEXK01'): Observable<AdminDataInt> {
@@ -37,10 +47,18 @@ export class AdminService {
     const params = new HttpParams({ fromObject: p });
 
     return this.http
-      .get<AdminResponseInt>(`${environment.urlApi}/kiosk-profile`, { params })
+      .get<AdminResponseInt>(`${this.url}`, { params })
       .pipe(
         map((res: AdminResponseInt) => this.mapperAdmin.mapDTOModel(res))
       );
+  }
+
+  updateKioskProfile(data: AdminDataInt): Observable<AdminDataInt> {
+    const mapData = this.mapperAdmin.mapModelToResponse(data, this._cussServ.KioskID);
+    return this.http.put<AdminResponseInt>(`${ this.url }`, mapData, {params:{id: this._cussServ.KioskID}})
+      .pipe(
+        map((res: AdminResponseInt) => this.mapperAdmin.mapDTOModel(res))
+    );
   }
 
 }
