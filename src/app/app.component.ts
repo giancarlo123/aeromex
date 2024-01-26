@@ -142,6 +142,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.cussServ.getKioskInfo().subscribe({
       next: (id )=> {
         if (id){
+          this.cussServ.KioskID = id;
           this.getKioskProfile(id);
           this.isReady = true;
         }}
