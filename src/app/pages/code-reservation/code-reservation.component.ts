@@ -20,6 +20,7 @@ import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import {AdminService} from "@services/admin.service";
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
+import {IropsonoElegibleModalComponent} from "@modals/irops/IropsonoElegibleModal.component";
 
 @Component({
   standalone: true,
@@ -59,6 +60,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.language = this.traslateService.currentLang;
     this.initForm();
+    this.showModalIrops();
   }
 
   ngOnDestroy(): void {
@@ -170,4 +172,23 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
   }
   //#endregion Events
 
+  showModalIrops(){
+    const modalRef = this.modalService.open(IropsonoElegibleModalComponent,
+      {
+        centered: true,
+        size: 'lg',
+        backdrop : 'static',
+        keyboard : false,
+        //windowClass: 'irops-modal'
+      }
+    );
+    modalRef.result
+      .then((res)=>{
+        console.log('es si');
+      });
+}
+
+  closeModal() {
+    //this.showModal = false;
+  }
 }
