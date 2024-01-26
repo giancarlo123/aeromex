@@ -3,7 +3,7 @@ import { Segment } from '@app/models/cart/segment.model';
 import { Reservation } from '@app/models/reservation.model';
 import { GlobalsService } from './globals.service';
 import { ErrorInt, PNRCollectionInt } from '@app/interfaces';
-import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE } from '@app/enums';
+import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE, PAX_TYPE } from '@app/enums';
 import { Router } from '@angular/router';
 import { MessagesService } from './messages.service';
 import { CodesError, TypesErrors } from '@app/enums/errors.enum';
@@ -32,7 +32,7 @@ export class LookUpPnrService {
         this._globalService.setReservation(this.reservation);
         let trip: any = lookUp[0].segments[0];
         this._globalService.setSelectedTrip(trip);
-        if (this.reservation.passengers[0].isChild) {
+        if (this.reservation.passengers[0].paxType == PAX_TYPE.CHILD) {
           this._router.navigate(['notice-child']);
         } else {
           this._router.navigate(['/flight-info']);
@@ -47,7 +47,7 @@ export class LookUpPnrService {
         if (openTrips?.length > 1) {
           this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
         } else {
-          if (this.reservation.passengers[0].isChild) {
+          if (this.reservation.passengers[0].paxType == PAX_TYPE.CHILD) {
             this._router.navigate(['notice-child']);
           } else {
             this._router.navigate(['/flight-info']);

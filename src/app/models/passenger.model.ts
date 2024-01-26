@@ -21,31 +21,47 @@ import {
 } from "@interfaces/*";
 import { BagsWeight, BagsWeightCode, BagsWeightForWeight, GROUP_CODE, PAX_TYPE, SeatPassangerEstatus, StatusBag, WeightUnit } from "@app/enums";
 import { getUniqueId } from "@app/utils";
-import { PaxFlow } from "./paxFlow.model";
+import { InternationFlow } from "./internationFlow.model";
 
 export class Passenger {
+  //props base
   public allTicketNumbers: string[] = [];
+  public checkinStatus: boolean = false;
+  public checkinStatusBySegment;
+  public countryOfResidence: string;
+  public dateOfBirth: string;
+  public destinationAddress: string;
+  public etaAlreadySent;
+  public firstName: string;
+  public gender: string;
+  public id: string;
+  public lastName: string;
+  public nameRefNumber: string
+  public onwardTravelDate;
+  public paxType: PAX_TYPE;
+  public returningDateAlreadySent;
+  public segmentChoices: any;
+  public ticketNumber;
+  public ticketNumbers;
+  public timaticInfo: any;
+  public timaticProvided;
+  public travelDocument: any;
+  public visaInfo: any;
+  public visaInfoAlreadySent;
+
+  //extra props
   public ancillaries: AncillariesInt;
   public paidAncillaries: AncillaryInt[];
   public bookingClasses: any;
-  public checkinStatus: boolean = false;
   public isCorporateFrequentFlyer: boolean;
   public frequentFlyerNumber: string;
   public frequentFlyerProgram: string;
   public frequentFlyerProgramDisplayName: string;
-  public countryOfResidence: string;
-  public dateOfBirth: string;
   public declinedEmergencyContact: boolean = false
-  public destinationAddress: string;
   public displayName: string;
   public email: string;
   public emergencyContact: string;
-  public firstName: string;
-  public lastName: string;
-  public gender: string;
-  public id: string;
   public ineligibleReasons: string[];
-  public infant: any;
   public isEligibleToCheckin: boolean;
   public isOverBookingOfferAccepted: boolean;
   public isOverBookingEligible: boolean;
@@ -54,26 +70,20 @@ export class Passenger {
   public ktn: string;
   public loyalty: string;
   public missingCheckinRequiredFields: string[];
-  public nameRefNumber: string
   public paxInfo?: PaxInfoInt;
-  public paxType: string;
   public phones: any;
   public redressNumber: string;
   public savedEmails: string[];
-  public segmentChoices: any;
   public ssrRemarks: any;
-  public timaticInfo: any;
-  public travelDocument: any;
-  public visaInfo: any;
   public visaInfoCapture: VisaInfoCaptureInt;
-  public paxFlow: PaxFlow
+  public internationFlow: InternationFlow
+  public hasInfant:boolean;
   //
   public classificationPaxType: string;
   public passengerType: string;
   public checkinSelected: boolean;
   public showAdditionalInfo: boolean;
   public corporateFrequentFlyerNumber: string;
-  public isChild: boolean;
   public cabinClass: string;
   public ssrCodes: string[];
 
@@ -129,36 +139,42 @@ export class Passenger {
 
   constructor(passenger?: BookedTravelerInt) {
     if(passenger){
+      //props base
+      this.allTicketNumbers = passenger.allTicketNumbers;
+      this.checkinStatus = passenger.checkinStatus;
+      this.paxType = passenger.paxType;
+      this.countryOfResidence = passenger.countryOfResidence;
+      this.dateOfBirth = passenger.dateOfBirth;
+      this.destinationAddress = passenger.destinationAddress;
+      this.firstName = passenger.firstName;
+      this.lastName = passenger.lastName;
+      this.gender = passenger.gender;
+      this.id = passenger.id;
+      this.nameRefNumber = passenger.nameRefNumber;
+      this.segmentChoices = passenger.segmentChoices;
+      this.timaticInfo = passenger.timaticInfo;
+      this.travelDocument = passenger.travelDocument;
+      this.visaInfo = passenger.visaInfo;
+
       //this.frequentFlierNumber = passenger.frequentFlierNumber; //pendiente
       this.classificationPaxType = passenger.classificationPaxType;
-      this.checkinStatus = passenger.checkinStatus;
       this.passengerType = passenger.passengerType;
       this.checkinSelected = false;
       this.showAdditionalInfo = true;
-      this.isChild = passenger.classificationPaxType == PAX_TYPE.CHILD ? true : false;
 
-      /////
-      this.allTicketNumbers = passenger.allTicketNumbers;
       this.ancillaries = passenger.ancillaries;
       this.bookingClasses = passenger.bookingClasses;
-      this.paxType = passenger.paxType;
       this.paxInfo = passenger?.paxInfo || {};
       this.frequentFlyerNumber = passenger.frequentFlyerNumber ?? passenger.corporateFrequentFlyerNumber;
       this.corporateFrequentFlyerNumber = passenger.corporateFrequentFlyerNumber;
       this.frequentFlyerProgram = passenger.frequentFlyerProgram ?? passenger.corporateFrequentFlyerProgram;
       this.isCorporateFrequentFlyer = passenger.corporateFrequentFlyerNumber && passenger.corporateFrequentFlyerProgram;
-      this.countryOfResidence = passenger.countryOfResidence;
-      this.dateOfBirth = passenger.dateOfBirth;
       this.declinedEmergencyContact = passenger.declinedEmergencyContact
-      this.destinationAddress = passenger.destinationAddress;
       this.displayName = passenger.displayName;
       this.email = passenger.email;
-      this.firstName = passenger.firstName;
-      this.lastName = passenger.lastName;
-      this.gender = passenger.gender;
-      this.id = passenger.id;
+
       this.ineligibleReasons = passenger.ineligibleReasons;
-      this.infant = passenger.infant;
+
       this.isEligibleToCheckin = passenger.isEligibleToCheckin;
       this.isOverBookingEligible = passenger.isOverBookingEligible;
       this.isOverBookingOfferAccepted = passenger.overBookingInfo?.accepted ? passenger.overBookingInfo.accepted : false;
@@ -167,35 +183,26 @@ export class Passenger {
       this.ktn = passenger.ktn;
       this.loyalty = passenger.loyalty;
       this.missingCheckinRequiredFields = passenger.missingCheckinRequiredFields;
-      this.nameRefNumber = passenger.nameRefNumber;
       this.phones = passenger.phones;
       this.redressNumber = passenger.redressNumber;
       this.savedEmails = passenger.savedEmails;
-      this.segmentChoices = passenger.segmentChoices;
       this.ssrRemarks = passenger.ssrRemarks;
-      this.timaticInfo = passenger.timaticInfo;
-      this.travelDocument = passenger.travelDocument;
-      this.visaInfo = passenger.visaInfo;
       this.ssrCodes = passenger.ssrRemarks?.ssrCodes || [];
-      //
-      /*this.paxFlow = new PaxFlow(this.missingCheckinRequiredFields);
-      if(passenger.infant){
-        passenger.infant.paxFlow = new PaxFlow(this.missingCheckinRequiredFields);
-      }*/
 
-      /////
       this.benefit = passenger.benefit;
       this.freeBaggageAllowancePerLegsArray = passenger.freeBaggageAllowancePerLegsArray;
       this.freeBaggageAllowance = passenger.freeBaggageAllowance;
       this.checkedBags = passenger.checkedBags;
       this.checkedBags20KG = passenger.checkedBags20KG;
       this.carryOnChecked = passenger.carryOnChecked ? 1 : 0;
-
-      this.getStackBags();
-      this.getSeatBenifit(passenger.benefit);
-      this.getSeatPassanger(passenger.segmentChoices)
-      this.getBookingClasse(passenger.bookingClasses);
-      //this.bags(passenger);
+      if(this.paxType != PAX_TYPE.INFANT){
+        this.getStackBags();
+        this.getSeatBenifit(passenger.benefit);
+        this.getSeatPassanger(passenger.segmentChoices)
+        this.getBookingClasse(passenger.bookingClasses);
+        this.internationFlow = new InternationFlow(passenger.missingCheckinRequiredFields);
+        this.hasInfant = passenger.infant ? true : false;
+      }
       // SSR Remarks
     }
   }

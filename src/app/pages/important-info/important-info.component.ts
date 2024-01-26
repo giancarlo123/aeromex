@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { PAX_TYPE } from '@app/enums';
 import { Passenger, Reservation } from '@app/models';
+import { Infant } from '@app/models/infant.model';
 import { ApiService } from '@app/services/api.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { PassengerService } from '@app/services/passenger.service';
@@ -89,8 +91,19 @@ export class ImportantInfoComponent implements OnInit {
   }
 
   hasPassengerToDocumentScan(){
-    let passengersSelect = this.passengers.find((selected) => selected?.travelDocument?.passportScanned);
-    return passengersSelect ? true : false;
+    //se evaluan los pasajeros seleccionados y los infantes de los pasajeros seleccionados
+    debugger
+    let passengersToScan = this._passengerService.getPassengerSelection().filter(x=> !x.travelDocument?.passportScanned);
+    let passengersWhitInfants = this._passengerService.getPassengerSelection().filter(x=> x.hasInfant);
+    let infantsToScan = [];
+    for(let passenger of passengersWhitInfants){
+      const allInfants = this.passengers.filter(x=> x.paxType == PAX_TYPE.INFANT);
+      const infantToScan = allInfants?.find((x:any)=> x.adultAssociate.id == passenger.id);
+      if(infantToScan){
+        infantsToScan.push(infantToScan);
+      }
+    }
+    return passengersToScan ? true : (infantsToScan.length > 0 ? true : false);
   }
 
   onBack() {
@@ -98,20 +111,16 @@ export class ImportantInfoComponent implements OnInit {
   }
 
   onContinue() {
-    if (this.currentPassenger.checkinSelected == true && !this.currentPassenger.checkinStatus) {
-      if(this.pnrLookup[0].flightSummary.isDomestic){
-        this._router.navigate(['/seat']);
-      }else{ //internacional
-        if(
-          (!this.currentPassenger?.travelDocument?.passportScanned) ||
-          (this.currentPassenger.infant && !this.currentPassenger.infant?.travelDocument?.passportScanned)){
-            this._router.navigate(['/pax/scanPassport']);
+    if(this.pnrLookup[0].flightSummary.isDomestic){
+      this._router.navigate(['/seat']);
+    }else{ //internacional
+      if(this.hasPassengerToDocumentScan()){
+          this._router.navigate(['/pax/scanPassport']);
+      }else{
+        if(this.pnrLookup[0].toHavana){
+          this._router.navigate(['/pax/usPerson/formUsPerson']);
         }else{
-          if(this.pnrLookup[0].toHavana){
-            this._router.navigate(['/pax/usPerson/formUsPerson']);
-          }else{
-            this._router.navigate(['/seat']);
-          }
+          this._router.navigate(['/seat']);
         }
       }
     }

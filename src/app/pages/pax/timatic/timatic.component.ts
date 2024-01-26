@@ -55,7 +55,7 @@ export class TimaticComponent implements OnInit {
   }
 
   onBack() {
-    const pagePax = this.currentPassenger.paxFlow.previousPage();
+    const pagePax = this.currentPassenger.internationFlow.previousPage();
     this._router.navigate([pagePax || '']);
   }
 
@@ -66,9 +66,9 @@ export class TimaticComponent implements OnInit {
   onSubmit() {
     if (this.timaticForm.valid) {
       this.currentPassenger.paxInfo.timaticInformation = this.timaticForm.value;
-      this._passengerService.setPaxInfo(this.currentPassenger);
+      this._passengerService.setPassenger(this.currentPassenger);
 
-      this._passengerService.nextPagePax();
+      this._passengerService.nextPageIntl();
     }
   }
 }

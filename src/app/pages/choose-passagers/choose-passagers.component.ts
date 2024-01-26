@@ -12,6 +12,7 @@ import {CommonModule} from "@angular/common";
 import { Reservation } from '@app/models';
 import {ApiService} from "@services/api.service";
 import { PassengerService } from '@app/services/passenger.service';
+import { PAX_TYPE } from '@app/enums';
 
 @Component({
   standalone: true,
@@ -36,6 +37,7 @@ export class ChoosePassagersComponent implements OnInit {
   fareWeight: string = '';
   fareImage: string = '';
   fareImageIcon: string = '';
+  PAX_TYPE = PAX_TYPE;
   @ViewChild('selectAll') checkAll: ElementRef;
 
   constructor(
@@ -47,7 +49,7 @@ export class ChoosePassagersComponent implements OnInit {
     private apiService: ApiService,
     private _passengerService: PassengerService,
   ) {
-    this.passengers = global.getPassengers();
+    this.passengers = global.getPassengers()?.filter(x=> x.paxType != PAX_TYPE.INFANT);
     this.selectedTrip = global.getSelectedTrip();
     this.pnr = global.getPNRLookup();
   }

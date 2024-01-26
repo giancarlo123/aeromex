@@ -51,7 +51,7 @@ export class ContactInformationComponent implements OnInit {
   get f() { return this.contactInfoForm.controls; }
 
   onBack() {
-    const pagePax = this.currentPassenger.paxFlow.previousPage();
+    const pagePax = this.currentPassenger.internationFlow.previousPage();
     this._router.navigate([pagePax || '']);
   }
 
@@ -61,10 +61,10 @@ export class ContactInformationComponent implements OnInit {
 
       this.currentPassenger.paxInfo.contactInformation = contact_info;
 
-      this._passengerService.setPaxInfo(this.currentPassenger);
+      this._passengerService.setPassenger(this.currentPassenger);
 
 
-      this._passengerService.nextPagePax();
+      this._passengerService.nextPageIntl();
     }
   }
 

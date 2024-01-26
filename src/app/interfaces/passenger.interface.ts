@@ -26,10 +26,11 @@ export interface SeatPassanger {
   status?: SeatPassangerEstatus
 }
 
+//#region Flow Internation
 export interface PaxInfoInt {
   destinationAddress?: DestinationAddressInt;
   contactInformation?: ContactInformationInt;
-  contactEmergency?: contactEmergencyInt;
+  contactEmergency?: ContactEmergencyInt;
   passportDocument?: PassportDocumentInt;
   notApplyAllPassengers?: Boolean;
   timaticInformation?: TimaticInfoInt;
@@ -51,7 +52,7 @@ export interface ContactInformationInt {
   phone?: ContactInfoPhoneCode;
 }
 
-export interface contactEmergencyInt {
+export interface ContactEmergencyInt {
   contactEmergencyName?: String;
   contactEmergenPhone?: Number;
   contactEmergenCountry?: String;
@@ -104,7 +105,6 @@ export interface phoneContactInt {
     phone_no: Number;
   }
 
-
 export type PassportDocumentInt = {
   birthDate: string;
   birthDay: string;
@@ -121,3 +121,5 @@ export type PassportDocumentInt = {
   passportScanned: boolean;
   selectedGender: string;
 }
+
+//#region FlowInternation

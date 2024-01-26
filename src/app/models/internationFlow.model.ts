@@ -1,6 +1,6 @@
 import { Passenger } from "./passenger.model";
 
-export class PaxFlow{
+export class InternationFlow{
 
   private mCRFFlow: any[] = [
     {mcrs: ['TRAVEL_DOCUMENT','TRAVEL_DOC','INFANT_TRAVEL_DOCUMENT','TRAVEL_DOCUMENT_INFANT','TRAVEL_DOC_INFANT'], view: '/pax/passport', order: 1},
@@ -12,7 +12,7 @@ export class PaxFlow{
     {mcrs: ['TIMATIC_STATUS_REQUIRED','INFANT_TIMATIC_STATUS_REQUIRED'], view: '/pax/timatic', order: 7},
   ];
   private missingCheckinRequiredFields: string[];
-  public stackViewsPax: any[];
+  public stackViewsInternational: any[];
 
   constructor(missingCheckinRequiredFields: string[]) {
   //constructor(passenger: Passenger) {
@@ -20,17 +20,17 @@ export class PaxFlow{
     this.generateFlow();
   }
 
-  //#region  StackViewsPax
+  //#region  StackViewsInternational
 
   //Función que permite generar la pila del workFlow de pax
   private generateFlow(){
-    this.stackViewsPax = [];
+    this.stackViewsInternational = [];
     let order = 1;
     this.mCRFFlow.forEach(flow => {
       for(let mcr of flow.mcrs){
         const existFlow = this.missingCheckinRequiredFields.find(y=> y.includes(mcr));
         if(existFlow) {
-          this.stackViewsPax.push({view: flow.view, order,active: order==1 ? true:false});
+          this.stackViewsInternational.push({view: flow.view, order,active: order==1 ? true:false});
           order ++;
           break;
         }
@@ -40,10 +40,10 @@ export class PaxFlow{
 
   //Función que permite ir a la pagina siguiente del flujo de workFlow
   nextPage(){
-    const currentPage = this.stackViewsPax.find(x=> x.active);
+    const currentPage = this.stackViewsInternational.find(x=> x.active);
     const nextOrderPage = currentPage.order + 1
     currentPage.active =  false;
-    const nextPage = this.stackViewsPax.find(x=> x.order == nextOrderPage);
+    const nextPage = this.stackViewsInternational.find(x=> x.order == nextOrderPage);
     if(nextPage){
       nextPage.active = true;
       return nextPage.view;
@@ -53,10 +53,10 @@ export class PaxFlow{
 
   //Función que permite ir a la pagina anterior del flujo de workFlow
   previousPage(){
-    const currentPage = this.stackViewsPax.find(x=> x.active);
+    const currentPage = this.stackViewsInternational.find(x=> x.active);
     const previousOrderPage = currentPage.order - 1
     currentPage.active =  false;
-    const previousPage = this.stackViewsPax.find(x=> x.order == previousOrderPage);
+    const previousPage = this.stackViewsInternational.find(x=> x.order == previousOrderPage);
     if(previousPage){
       previousPage.active = true;
       return previousPage.view;
@@ -64,7 +64,7 @@ export class PaxFlow{
     return ''
   }
 
-  //#endregion StackViewsPax
+  //#endregion StackViewsInternational
 
 
 }

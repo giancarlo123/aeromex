@@ -138,7 +138,7 @@ export class VisaComponent implements OnInit {
 
   onSubmit() {
     this.currentPassenger.visaInfoCapture = this.visaForm.value;
-    this._passengerService.setPaxInfo(this.currentPassenger);
+    this._passengerService.setPassenger(this.currentPassenger);
     if (this.formCtrl.hasVisa.value) {
       //this._router.navigate(['/pax/timatic']); //paxVisaInfo
     }else if (this.formCtrl.visaEta.value) {

@@ -51,7 +51,7 @@ export class DestinationAddressComponent implements OnInit {
   }
 
   onBack() {
-    const pagePax = this.currentPassenger.paxFlow.previousPage();
+    const pagePax = this.currentPassenger.internationFlow.previousPage();
     this._router.navigate([pagePax || '']);
   }
 
@@ -60,10 +60,10 @@ export class DestinationAddressComponent implements OnInit {
 
       this.currentPassenger.paxInfo.destinationAddress = this.destinationAddressForm.value;
 
-      this._passengerService.setPaxInfo(this.currentPassenger);
+      this._passengerService.setPassenger(this.currentPassenger);
 
 
-      this._passengerService.nextPagePax();
+      this._passengerService.nextPageIntl();
     }
   }
 

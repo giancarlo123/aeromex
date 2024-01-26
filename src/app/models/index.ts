@@ -8,4 +8,4 @@ export * from './passenger.model';
 export * from './reservation.model';
 export * from './value-clock-model.model';
 export * from './flight-summary.model'
-export * from './paxFlow.model'
+export * from './internationFlow.model'

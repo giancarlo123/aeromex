@@ -1,3 +1,4 @@
+import { PAX_TYPE } from "@app/enums";
 import {
   BoardingPassInt,
   BookedLegInt,
@@ -7,6 +8,7 @@ import {
 } from "@app/interfaces";
 import { CartPNRUpdate } from "@app/models/cart/cart-pnr-update.model";
 import { Segment } from "@app/models/cart/segment.model";
+import { Infant } from "@app/models/infant.model";
 import { Passenger } from "@app/models/passenger.model";
 import { Reservation } from "@app/models/reservation.model";
 
@@ -96,11 +98,11 @@ export class PnrLookUpMapper {
         let passengerInfo = travelerInfo._collection[passIndex];
         passengerInfo.legCode = cart.legCode;
         let passenger  = new Passenger(passengerInfo);
-        if(passenger.infant){
-          let infant  = new Passenger(passenger.infant);
-          passengers.push(passenger);
-        }
         passengers.push(passenger);
+        if(passengerInfo.infant?.paxType == PAX_TYPE.INFANT){
+          let infant  = new Infant(passengerInfo.infant,passenger);
+          passengers.push(infant);
+        }
       }
     }
     return passengers;

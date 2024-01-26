@@ -114,7 +114,7 @@ openModalScanPassport() {
     if(option == OPTION_MODAL_PASSPORT.READ_SUCCESS){
       const passDocument =  this._passengerService.mapPassportInfoToPassportDocument(infoPassport);
       this.currentPassenger.paxInfo.passportDocument = passDocument;
-      this._passengerService.setPaxInfo(this.currentPassenger);
+      this._passengerService.setPassenger(this.currentPassenger);
       this.passportForm.patchValue(passDocument);
     }
     if(option == OPTION_MODAL_PASSPORT.WRITE_MANUAL_DATA){
@@ -142,10 +142,10 @@ onBack() {
 
 onSubmit() {
   this.currentPassenger.paxInfo.passportDocument = this.passportForm.value;
-  this._passengerService.setPaxInfo(this.currentPassenger);
+  this._passengerService.setPassenger(this.currentPassenger);
   if (this.passportForm.valid) {
 
-    this._passengerService.nextPagePax();
+    this._passengerService.nextPageIntl();
     //paxService.updateServerVisaInfo(vm.passengers[vm.currentPassengerIndex]).then(updateVisaInfoSuccess, failedToUpdateVisaInfo);
   }
 }

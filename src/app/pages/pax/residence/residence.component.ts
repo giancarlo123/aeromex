@@ -80,7 +80,7 @@ export class ResidenceComponent implements OnInit, AfterViewInit {
   }
 
   onSubmit(){
-    this._passengerService.nextPagePax();
+    this._passengerService.nextPageIntl();
   }
 
 }
