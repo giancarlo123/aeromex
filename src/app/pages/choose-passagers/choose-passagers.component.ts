@@ -115,13 +115,14 @@ export class ChoosePassagersComponent implements OnInit {
     this._passengerService.setPassengerSelection(passangerList);
     //  this.router.navigate(['/pax/usPerson/formUsPerson']);
     console.log('passangerList',passangerList);
-    if(passangerList.length) { 
-     if (this.hasPassengerToCheckIn) { 
+    if(passangerList.length) {
+     if (this.hasPassengerToCheckIn) {
        this.router.navigate(['/information']);
      }else {
       this.router.navigate(['/menuPassengerSelection']);
      }
 }
+
 
 
     // if(passangerList.length) {
@@ -277,9 +278,9 @@ export class ChoosePassagersComponent implements OnInit {
      const getSeatInformation = this.seatMap[0]?.getInfoSeat(codeSeat)
      return this.getInformationSeat(getSeatInformation,checkinSelected);
    }
- 
+
    getInformationSeat(seat,checkinSelected) {
-  
+
     if(seat.section == 1) {
       this.iconFareSeat =  checkinSelected ? 'F_PREMIER_ICON_2' : 'F_PREMIER_ICON';
       this.textFareSeatInfo = 'Premiere ' + seat.code;

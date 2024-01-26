@@ -298,7 +298,7 @@ export class GlobalsService {
     this.cart = {items: [],total: 0};
     const bagsToPay = this.getStackBagsToPay();
     const bagsCarryOnExtraWeight = this.getStackBagsCarryOnExtraWeight();
-    
+
     if(bagsToPay?.length > 0){
       let total = 0;
       this.cart.currencyCode = bagsToPay[0].currency.currencyCode;
@@ -329,7 +329,7 @@ export class GlobalsService {
         currencyCode: this.cart?.currencyCode
       })
     }
-    
+
     this.cart.items.map(x=> this.cart.total += x.subtotal);
     return this.cart;
   }
@@ -487,14 +487,14 @@ export class GlobalsService {
     if(seat) {
       sessionStorage.setItem('SeatMapInfo', JSON.stringify(seat));
     }
-  
+
   }
- 
+
   getSeatMapInfo(){
     if (this.seapMapInfoArray.length > 0) {
       return this.seapMapInfoArray;
     }
-    
+
     let SeatMapSession = sessionStorage.getItem('SeatMapInfo');
       SeatMapSession = SeatMapSession ? JSON.parse(SeatMapSession) : []
       this.seapMapInfoArray = []
@@ -515,7 +515,7 @@ export class GlobalsService {
 
     return SeatMap ? JSON.parse(SeatMap) : {};
   }
- 
+
   //#endregion Cart
 
 }
