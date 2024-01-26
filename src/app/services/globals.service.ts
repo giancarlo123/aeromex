@@ -149,10 +149,20 @@ export class GlobalsService {
 
   //#endregion LookUp
 
-  setPassengers(passengers: Array<Passenger>): void {
+  /*setPassengers(passengers: Array<Passenger>): void {
     if (passengers || Object.keys(passengers).length > 0) {
       this.passengersTrip = passengers;
       sessionStorage.setItem('passengers', JSON.stringify(passengers));
+    }
+  }*/
+
+  setPassenger(passenger: Passenger): void {
+    if (passenger || Object.keys(passenger).length > 0) {
+      let passengers = this.getPassengers();
+      let passenger_ = passengers.find(x=> x.id == passenger.id);
+      passenger_ = passenger;
+      this.reservation.passengers = passengers;
+      this.setReservation(this.reservation);
     }
   }
 
@@ -160,12 +170,12 @@ export class GlobalsService {
     if (this.passengersTrip.length > 0) {
       return this.passengersTrip;
     }
-    let sessionPassengerTrip = sessionStorage.getItem('passengers') || '';
-    sessionPassengerTrip = sessionPassengerTrip ? JSON.parse(sessionPassengerTrip) : [];
+    let sessionPassengerTrip = this.getReservation().passengers;//sessionStorage.getItem('passengers') || '';
+    //sessionPassengerTrip = sessionPassengerTrip ? JSON.parse(sessionPassengerTrip) : [];
     this.passengersTrip = [];
     for(let passenger of sessionPassengerTrip){
       let passenger_ = new Passenger();
-      Object.assign(passenger_,passenger)
+      Object.assign(passenger_,passenger);
       this.passengersTrip.push(passenger_);
     }
     return this.passengersTrip;

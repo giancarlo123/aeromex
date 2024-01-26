@@ -6,6 +6,9 @@ import {MessagesService} from "@services/messages.service";
 import {CountriesInt, SelectModalData} from "@interfaces/*";
 import {LocalDataService} from "@services/local-data.service";
 import {TranslateService} from "@ngx-translate/core";
+import { Router } from '@angular/router';
+import { Passenger } from '@app/models';
+import { PassengerService } from '@app/services/passenger.service';
 
 @Component({
   selector: 'app-residence',
@@ -17,11 +20,17 @@ export class ResidenceComponent implements OnInit, AfterViewInit {
   currentLang = '';
   countries: CountriesInt[] = [];
   @ViewChild('residence', {static: true}) residence!: ElementRef;
+
+
+  currentPassenger: Passenger;
+
   constructor(
     private fB: FormBuilder,
     private massageServ:MessagesService,
     private localServ: LocalDataService,
-    localeServ: TranslateService
+    localeServ: TranslateService,
+    private _router: Router,
+    private _passengerService: PassengerService,
   ) {
     this.currentLang = localeServ.currentLang.replace("-", "_");
     this.formResidence = fB.group({
@@ -37,6 +46,7 @@ export class ResidenceComponent implements OnInit, AfterViewInit {
 
 
   ngOnInit(): void {
+    this.currentPassenger = this._passengerService.getCurrentPassenger();
   }
 
   clearField(field) {
@@ -67,6 +77,10 @@ export class ResidenceComponent implements OnInit, AfterViewInit {
         }
       })
       .finally()
+  }
+
+  onSubmit(){
+    this._passengerService.nextPageIntl();
   }
 
 }

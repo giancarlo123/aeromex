@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { StorageGuard } from './security/storage.guard';
 
 const routes: Routes = [
   {
@@ -45,14 +46,17 @@ const routes: Routes = [
   },
   {
     path: 'information',
+    canActivate: [StorageGuard],
     loadChildren: () => import('./pages/important-info/important-info.module').then(m => m.ImportantInfoModule)
   },
   {
     path: 'payment',
+    canActivate: [StorageGuard],
     loadChildren: () => import('./pages/payment/payment.module').then(m => m.PaymentModule)
   },
   {
     path: 'seat',
+    canActivate: [StorageGuard],
     loadChildren: () => import('pages/seats/seats.module').then(m => m.SeatsModule)
   },
   {
@@ -61,6 +65,7 @@ const routes: Routes = [
   },
   {
     path: 'review-bags',
+    canActivate: [StorageGuard],
     loadChildren: () => import('./pages/bags/bags.module').then(m => m.BagsModule)
   },
   {
@@ -77,6 +82,7 @@ const routes: Routes = [
   },
   {
     path: 'pax',
+    canActivateChild: [StorageGuard],
     loadChildren: () => import('./pages/pax/pax.module').then(m => m.PaxModule)
   },
   {

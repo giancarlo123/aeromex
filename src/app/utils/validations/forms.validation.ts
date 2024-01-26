@@ -4,6 +4,7 @@ import {
   ValidationErrors,
   ValidatorFn,
 } from '@angular/forms';
+import { PAX_TYPE } from '@app/enums';
 import { Passenger } from '@app/models';
 import moment from 'moment';
 
@@ -169,9 +170,9 @@ export default class FormsValidation {
         const year = Number(control.value.split('-')[0]);
         let birthDate = new Date(year, month, day);
         const diferenceDate = today.diff(birthDate,'years');
-        if(passenger?.infant){
+        if(passenger?.paxType == PAX_TYPE.INFANT){
           validate = (diferenceDate >= 0 && diferenceDate < 3);
-        }else if(passenger?.isChild){
+        }else if(passenger?.paxType == PAX_TYPE.CHILD){
           validate = diferenceDate >= 3 && diferenceDate < 14;
         }else{
           validate = diferenceDate >= 15 && diferenceDate < 90;
