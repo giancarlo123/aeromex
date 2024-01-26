@@ -606,7 +606,9 @@
 
     "notHaveAvailableFlights": "Lo sentimos, por el momento no contamos con vuelos disponibles para reasignar tu itinerario.",
     "toChangeYourFlight": "Para cambiar tu vuelo o continuar con tu Check-in, por favor acude a mostrador.",
-    "toSelectNewFlight": "Para elegir un nuevo vuelo, por favor acude a mostrador."
+    "toSelectNewFlight": "Para elegir un nuevo vuelo, por favor acude a mostrador.",
+    "IropsonoElegibleModal.title": "Tu itinerario ha sido cancelado",
+    "IropsonoElegibleModal.subTitle": "Para asignarte un nuevo vuelo, por favor acude a mostrador o comunícate a nuestro Call Center al +52 (55) 51334000."
   }
 
 }
