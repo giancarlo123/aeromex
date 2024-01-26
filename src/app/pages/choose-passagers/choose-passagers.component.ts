@@ -226,7 +226,6 @@ export class ChoosePassagersComponent implements OnInit {
     } else {
       this.isDisable = true
     }
-
   }
 
   getCopyBagsUsed(quantity) {
@@ -251,7 +250,6 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   getInformationSeat(seat, checkinSelected) {
-
     if (seat.section == 1) {
       this.iconFareSeat = checkinSelected ? 'F_PREMIER_ICON_2' : 'F_PREMIER_ICON';
       this.textFareSeatInfo = 'Premiere ' + seat.code;
@@ -273,6 +271,6 @@ export class ChoosePassagersComponent implements OnInit {
   setClassFareSeat() {
     return this.fareFamilyTextColor;
   }
-  //cambio chiquito
+
 }
 
