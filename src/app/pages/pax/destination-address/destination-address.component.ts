@@ -60,7 +60,7 @@ export class DestinationAddressComponent implements OnInit {
 
       this.currentPassenger.paxInfo.destinationAddress = this.destinationAddressForm.value;
 
-      this._passengerService.setPassenger(this.currentPassenger);
+      //this._passengerService.setPassenger(this.currentPassenger);
 
 
       this._passengerService.nextPageIntl();

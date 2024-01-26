@@ -92,7 +92,6 @@ export class ImportantInfoComponent implements OnInit {
 
   hasPassengerToDocumentScan(){
     //se evaluan los pasajeros seleccionados y los infantes de los pasajeros seleccionados
-    debugger
     let passengersToScan = this._passengerService.getPassengerSelection().filter(x=> !x.travelDocument?.passportScanned);
     let passengersWhitInfants = this._passengerService.getPassengerSelection().filter(x=> x.hasInfant);
     let infantsToScan = [];

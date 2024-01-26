@@ -61,7 +61,7 @@ export class ContactInformationComponent implements OnInit {
 
       this.currentPassenger.paxInfo.contactInformation = contact_info;
 
-      this._passengerService.setPassenger(this.currentPassenger);
+      //this._passengerService.setPassenger(this.currentPassenger);
 
 
       this._passengerService.nextPageIntl();

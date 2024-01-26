@@ -81,7 +81,7 @@ export class EmergencyContactComponent implements OnInit {
   onSubmit() {
     if (this.contactInfoForm.valid) {
       this.currentPassenger.paxInfo.contactEmergency = this.contactInfoForm.value;
-      this._passengerService.setPassenger(this.currentPassenger);
+      //this._passengerService.setPassenger(this.currentPassenger);
 
       this._passengerService.nextPageIntl();
     }
@@ -92,7 +92,7 @@ export class EmergencyContactComponent implements OnInit {
     }else{
       if (this.contactInfoForm.valid) {
         this.currentPassenger.paxInfo.destinationAddress = this.contactInfoForm.value;
-        this._passengerService.setPassenger(this.currentPassenger);
+        //this._passengerService.setPassenger(this.currentPassenger);
         this.router.navigate(['/pax/visa']);
       }
     }*/

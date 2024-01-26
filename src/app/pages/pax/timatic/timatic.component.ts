@@ -66,7 +66,7 @@ export class TimaticComponent implements OnInit {
   onSubmit() {
     if (this.timaticForm.valid) {
       this.currentPassenger.paxInfo.timaticInformation = this.timaticForm.value;
-      this._passengerService.setPassenger(this.currentPassenger);
+      //this._passengerService.setPassenger(this.currentPassenger);
 
       this._passengerService.nextPageIntl();
     }

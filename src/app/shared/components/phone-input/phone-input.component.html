@@ -22,9 +22,9 @@
           [(ngModel)]="val"
           [nameList]="nameList"
         />
-       
+
           <img (click)="onDelete()" class="icon-close" src="./assets/images/forms/am-delete.svg" alt="delete">
-     
+
         <div class="PhoneInput-contentCode" (click)="showModal()">
           <span class="PhoneInput-country fs-12px text-am-blue-dark">
             {{ countrySelected }}
@@ -36,17 +36,17 @@
             {{ countryCode }}
         </span> -->
         </div>
-    
-      <app-icon-form-correct 
-      [className]="classNameIcon" 
+
+      <app-icon-form-correct
+      [className]="classNameIcon"
       [fieldInput]="textControl">
     </app-icon-form-correct>
       <app-form-error-message
       [style]="styleInput"
-      [fieldInput]="textControl" 
-      [errorRequired]="errorRequired" 
+      [fieldInput]="textControl"
+      [errorRequired]="errorRequired"
       [errorPattern]="errorPattern"
       [className]="classNameMessage">
     </app-form-error-message>
-  
+
     </div>

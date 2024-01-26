@@ -52,7 +52,7 @@
   <div class="am-passengers">
     <form class="scroll">
       <div
-      *ngFor="let passanger of passengers; let i = index"
+      *ngFor="let passanger of passengerToSeleccion; let i = index"
       class="am-message-info-init"
       [ngClass]="{'am-message-info-init-ckeck': passanger.checkinSelected}">
         <div
@@ -110,7 +110,7 @@
                   <ng-container >
                     {{getSeatFare(passanger.seats[0]?.code,passanger.checkinSelected)}}
                   </ng-container>
-                  <img 
+                  <img
                     class="am-image-icon-seat"
                     src="../../../assets/images/fares/{{iconFareSeat}}.svg"
                     alt="text">

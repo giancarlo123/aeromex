@@ -12,7 +12,7 @@ import { PAX_TYPE } from '@app/enums';
 })
 export class PassengerService {
 
-  passengersSelections =[];
+  passengersSelections: Passenger[];
 
   constructor(
     private _globalService: GlobalsService,
@@ -39,14 +39,12 @@ export class PassengerService {
     return passagers[position];
   }
 
-  setPassenger(passenger: Passenger): void {
+  /*setPassenger(passenger: Passenger): void {
     let passengers = this._globalService.getPassengers();
     const positionPassenger = this.getPositionCurrentPassenger();
-
     passengers[positionPassenger] = passenger;
-
     this._globalService.setPassengers(passengers);
-  }
+  }*/
 
   setPassengerSelection(passengers: Array<Passenger>): void {
     const allPassengers = this._globalService.getPassengers();
@@ -60,20 +58,15 @@ export class PassengerService {
     }
   }
 
-  getPassengerSelection(): Array<Passenger> {
-    return this.passengersSelections;
+  getPassengerSelection(includeInfant = false): Array<Passenger> {
+    return includeInfant ? this.passengersSelections.filter(x=> x.paxType != PAX_TYPE.INFANT) : this.passengersSelections;
   }
 
   //#region International
 
-  getPassengerSelectionIntl(): Array<Passenger> {
-    const allPassengers = this._globalService.getPassengers();
-    return allPassengers.filter(x=> x.checkinSelected);
-  }
-
   getCurrentPassengerIntl() {
     const position = this.getPositionCurrentPassenger();
-    const passagers = this.getPassengerSelectionIntl();
+    const passagers = this.getPassengerSelection(true);
     return passagers[position];
   }
 
