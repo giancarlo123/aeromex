@@ -1,19 +1,24 @@
-<div class = "AMIropsonoElegibleModal_container">
+<div class = "irops-modal-content text-white">
 
-<div> <img src="image"></img> </div>
 <div>
-  <div>
-    <img src="../../../../assets/images/premier/am-cancel.svg" alt="cancel">
+  <div class= "img-right img-cancel">
+    <img src="../../../../assets/images/irops/CloseMenu.svg" alt="cancel">
+  </div>
+  <div class= "center-irops img-irops">
+    <img src="../../../../assets/images/irops/am-cancel.svg" alt="cancel">
+  </div>
+    <div class="center-tittle">
+      <p class="text-tittle-irops"> {{ 'srIrops.IropsonoElegibleModal.title' | translate }}</p>
+    </div>
+  <div class="center-body">
+    <p class="text-body-irops"> {{ 'srIrops.IropsonoElegibleModal.subTitle' | translate }}</p>
   </div>
     <div>
-      <p> {{ 'irops.IropsonoElegibleModal.title' | translate }}
-      <p> {{ 'irops.IropsonoElegibleModal.subTitle' | translate }}
-      </p>
-    </div>
-    <div>
-      <div>
-        <button class="rounded-pill mx-2 text-am-blue-light border-0 bg-white" (click)="finalize()">
-          {{ 'irops.IropsonoElegibleModal.button' | translate }}</button>
+      <div class="center-button-irops">
+        <button class="button-f-irops" (click)="finalize()">
+          <p class="button-text-irops">{{ 'srIrops.end' | translate }}</p>
+        </button>
       </div>
     </div>
+</div>
 </div>

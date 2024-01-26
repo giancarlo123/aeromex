@@ -7,6 +7,7 @@ import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE } from '@app/enums';
 import { Router } from '@angular/router';
 import { MessagesService } from './messages.service';
 import { CodesError, TypesErrors } from '@app/enums/errors.enum';
+import {validateSRIrops} from "@utils/functions/srIrops";
 
 @Injectable({
   providedIn: 'root'
@@ -16,6 +17,7 @@ export class LookUpPnrService {
   reservation: Reservation | null = null;
   selectedSegment: Segment | null = null;
   pnrLookupFailureCount = 0;
+  showModalIrops = false;
 
   constructor(
     private _globalService: GlobalsService,
@@ -51,6 +53,11 @@ export class LookUpPnrService {
             this._router.navigate(['notice-child']);
           } else {
             this._router.navigate(['/flight-info']);
+          }
+          //vallidacion
+          if(validateSRIrops(this.reservation)){ //propuesta
+            //mostrar modal
+            this.showModalIrops = true;
           }
         }
         break;
