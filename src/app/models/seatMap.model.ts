@@ -3,19 +3,8 @@ import {
 } from "@interfaces/*";
 
 export class SeatMap {
-//  public seatMap?: any
-//   public  seatSelectionFee?: any;
-//   public  seatSummary?: SeatSummaryInt;
-//   public  sections?: {
-//         _collection: Array<SeatmapSectionInt>
-//     };
     public sectionInfo?: Array<SeatmapSectionInt> = []
-//    public segment?: SegmentInt;
-//   public  status?: string;
-
-  
   constructor(seatMapInfo?: SeatMapsInt) {
-
   }
 
 

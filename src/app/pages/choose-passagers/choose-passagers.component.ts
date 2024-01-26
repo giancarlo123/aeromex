@@ -113,17 +113,17 @@ export class ChoosePassagersComponent implements OnInit {
   doContinue(): void {
     const passangerList = this.passengers.filter(passenger =>  passenger.checkinSelected) || [];
     this._passengerService.setPassengerSelection(passangerList);
-     this.router.navigate(['/pax/usPerson/formUsPerson']);
-      
-      // this.router.navigate(['/information']);
-    //TODO: Descomentar y acomodar el redireccionamiento
-    // let passangerList = []
-    // this.passengers.forEach(element => {
-    //   if (element.checkinSelected == true) {
-    //     passangerList.push(element)
-    //   }
-    // });
-    // this.global.setPassengers(passangerList);
+    //  this.router.navigate(['/pax/usPerson/formUsPerson']);
+    console.log('passangerList',passangerList);
+    if(passangerList.length) { 
+     if (this.hasPassengerToCheckIn) { 
+       this.router.navigate(['/information']);
+     }else {
+      this.router.navigate(['/menuPassengerSelection']);
+     }
+}
+
+
     // if(passangerList.length) {
     //   this.apiService.updateCartInfo(this.global.getReservation()).subscribe({
     //     next: value => {
