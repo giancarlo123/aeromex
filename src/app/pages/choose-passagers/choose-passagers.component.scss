@@ -89,14 +89,30 @@
   .am-text{
     color:#004990
   }
+
+  .am-text-PREMIER {
+    color:rgba(86, 66, 147, 1);
+  }
   .am-image{
     color: #004990;
+  }
+  .am-text-NoBags {
+    color: rgba(102, 102, 102, 1);
+
   }
 }
 
 .am-image {
   width: 20px;
   height: 20px;
+  margin-bottom: -10px;
+  margin-right: 5px;
+  // object-fit: cover;
+}
+
+.am-image-icon-seat {
+  width: 28px;
+  height: 28px;
   margin-bottom: -10px;
   margin-right: 5px;
   // object-fit: cover;
@@ -154,6 +170,14 @@
   text-overflow: ellipsis;
   display: flex;
   justify-content: space-between;
+}
+
+.am-text-PREMIER {
+  font-size: 18px;
+}
+
+.am-text-NoBags {
+  font-size: 18px;
 }
 
 .am-text{

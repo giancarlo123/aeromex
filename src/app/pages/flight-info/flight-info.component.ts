@@ -12,6 +12,7 @@ import { Segment } from '@app/models/cart/segment.model';
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import { SeatsService } from "@services/seats.service";
+import { SeatMap } from '@app/models/seatMap.model';
 
 @Component({
   standalone: true,
@@ -135,6 +136,8 @@ this.getSeapMap();
 
     this.seatsServ.getSeatMap(this.global.getPNRLookup()[0].flightSummary.cartId).subscribe({
       next: (response) => {
+        new SeatMap(response[0])
+       this.global.setSeatMapInfo(response);
       },
       error: (error: ErrorInt) => {
         this.messages.errorMessage({title: error.error.code, text: error.error.msg})

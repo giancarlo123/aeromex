@@ -42,15 +42,14 @@ export class SeatMapsMapper {
       seatSelectionFee: leg.seatSelectionFee,
       status: leg.status
     };
-
     for (let index = 0; index < sections.length; index++) {
-      this.parseSection(sections[index], seatMap, sectionInfo);
+      this.parseSection(sections[index], seatMap, sectionInfo,index);
     }
   }
 
-  private static parseSection(section, seatMap, sectionInfo) {
+  private static parseSection(section, seatMap, sectionInfo,index) {
     let sectionCode = this.convertSectionCode(section);
-    sectionInfo[sectionCode] = section;
+     sectionInfo[index] = section;
     let rows = section.rows._collection;
 
     for (let index = 0; index < rows.length; index++) {
