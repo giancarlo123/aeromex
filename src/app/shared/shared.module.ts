@@ -58,6 +58,7 @@ import { FormErrorMessageComponent } from './components/form-error-message/form-
 import { AmInputFormComponent } from './components/am-input-form/am-input-form.component';
 import { AmSelectFormComponent } from './components/am-select-form/am-select-form.component';
 import { AmDateFormComponent } from './components/am-date-form/am-date-form.component';
+import {IropsonoElegibleModalComponent} from "./modals/irops/IropsonoElegibleModal.component";
 import { FlightItineraryComponent } from './components/srIrops/flight-itinerary/flight-itinerary.component';
 import { FlightStatusAlertComponent } from './components/srIrops/flight-status-alert/flight-status-alert.component';
 import { TitleIropsViewComponent } from './components/srIrops/title-irops-view/title-irops-view.component';
@@ -125,6 +126,7 @@ import { ItineraryIropsViewComponent } from './components/srIrops/itinerary-irop
     AmInputFormComponent,
     AmSelectFormComponent,
     AmDateFormComponent,
+    IropsonoElegibleModalComponent,
     FlightItineraryComponent,
     FlightStatusAlertComponent,
     ItineraryIropsViewComponent,
@@ -185,6 +187,7 @@ import { ItineraryIropsViewComponent } from './components/srIrops/itinerary-irop
         AmInputFormComponent,
         AmSelectFormComponent,
         AmDateFormComponent,
+        IropsonoElegibleModalComponent,
         FlightItineraryComponent,
         FlightStatusAlertComponent,
         ItineraryIropsViewComponent,

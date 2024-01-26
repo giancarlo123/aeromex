@@ -4,6 +4,7 @@ import { PnrLookUpMapper } from '@app/mappers';
 import { Segment } from '@app/models/cart/segment.model';
 import { Passenger } from '@app/models/passenger.model';
 import { Reservation } from '@app/models/reservation.model';
+import { SeatMap } from '@app/models/seatMap.model';
 import { AncillariesCartInt, AncillaryCardInt, BagPassangerInt, BookedCartInt, CartRequestPNRInt, ExtrasBagsAncillarieInt, LanguagesInt, PNRCollectionInt, PassportInfoInt } from '@interfaces/';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -52,6 +53,7 @@ export class GlobalsService {
   pnrLookUp: Array<Reservation> = [];
   selectedTrip: Segment | null = null;
   passengersTrip: Array<Passenger> = [];
+  seapMapInfoArray: Array<SeatMap> = [];
   passengerSelected: Passenger | null = null;
   passportInfoToPnrLookUp: PassportInfoInt;
 
@@ -82,7 +84,6 @@ export class GlobalsService {
   }
 
   getPNRLookup(): Array<Reservation> {
-    console.log('serviceGlobal ', this.pnrLookUp);
     if (this.pnrLookUp?.length > 0) {
       return this.pnrLookUp;
     } else {
@@ -481,6 +482,30 @@ export class GlobalsService {
     });
   }
 
+  setSeatMapInfo(seat) {
+
+    if(seat) {
+      sessionStorage.setItem('SeatMapInfo', JSON.stringify(seat));
+    }
+  
+  }
+ 
+  getSeatMapInfo(){
+    if (this.seapMapInfoArray.length > 0) {
+      return this.seapMapInfoArray;
+    }
+    
+    let SeatMapSession = sessionStorage.getItem('SeatMapInfo');
+      SeatMapSession = SeatMapSession ? JSON.parse(SeatMapSession) : []
+      this.seapMapInfoArray = []
+      for(let seat of SeatMapSession){
+        let seat_ = new SeatMap();
+        Object.assign(seat_,seat)
+        this.seapMapInfoArray.push(seat_);
+      }
+      return this.seapMapInfoArray;
+  }
+
   setSeatMap(obj) {
     sessionStorage.setItem('SeatMap', JSON.stringify(obj));
   }
@@ -490,7 +515,7 @@ export class GlobalsService {
 
     return SeatMap ? JSON.parse(SeatMap) : {};
   }
-
+ 
   //#endregion Cart
 
 }
