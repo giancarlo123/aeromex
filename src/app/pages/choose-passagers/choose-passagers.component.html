@@ -3,7 +3,7 @@
 [showShortIcon]="true">
 </app-navbar>
 <!-- appAmInactive -->
-<section class="am-section py-5 px-70px">
+<section class="am-section px-80px">
   <div class="my-4">
     <p class="fs-52px" (click)="open()">
       {{"passengerSelection.select_pax_checking_in" | translate}}
@@ -129,10 +129,16 @@
           </div>
         </label>
       </div>
+     
     </form>
+
   </div>
+  <div [ngStyle]="{'position':'absolute','bottom': passengers.length >= 3 ? 'calc(40% - 340px)' : '15%' }" style=" bottom: calc(40% - 340px);">
+  <button class="btnFrecuentFlyer" (click)="openFrecuentFlyerModal()">
+    AGREGAR Número de viajero frecuente
+  </button>
+</div>
 </section>
-<app-am-bar-frecuent (add)="openFrecuentFlyerModal()"></app-am-bar-frecuent>
 <app-am-footer
   (continue)="doContinue()"
   (back)="onBack()"
