@@ -27,8 +27,27 @@ export class AdminService {
   }
 
   getKioskProfile(kioskId: string = 'ATOMEXK01'): Observable<AdminDataInt> {
+    const timeOfRequest = new Date().getTime().toString();
+    const p = {
+      timeOfRequest,
+      pos: 'kiosk',
+      store: 'MX',
+      overrideTsa: 'true',
+      overrideDocv: 'false',
+      kioskId,
+      uiVersion: '4.5.19-109',
+      location: 'MEX',
+      currency: 'MXN',
+      paymentEnabled: 'true',
+      premiereUpgrade: 'false',
+      volunteerOffer: 'false',
+      id: kioskId,
+    };
+
+    const params = new HttpParams({ fromObject: p });
+
     return this.http
-      .get<AdminResponseInt>(`${this.url}`)
+      .get<AdminResponseInt>(`${this.url}`, { params })
       .pipe(
         map((res: AdminResponseInt) => this.mapperAdmin.mapDTOModel(res))
       );
