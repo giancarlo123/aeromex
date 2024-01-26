@@ -1,0 +1,172 @@
+
+.AmBagsTable{
+  color: white;
+  width: 100%;
+
+  .AmBagsTable-content{
+    min-height: 350px;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+
+    .AmBagsTable-header{
+      align-items: center;
+      display: flex;
+      gap: 32px;
+      height: 50px;
+      justify-content: space-between;
+      width: 100%;
+
+      .th{
+        align-items: center;
+        color: white;
+        display: flex;
+        flex-wrap: wrap;
+        font-feature-settings: 'clig' off, 'liga' off;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        height: 100%;
+        line-height: 20px; /* 142.857% */
+        padding: 10px 30px;
+        text-align: center;
+        text-transform: uppercase;
+        width: 40%;
+        gap: 5px;
+
+        &:not(:nth-child(1)){
+          justify-content: center;
+          position: relative;
+          width: 30%;
+
+          &::before{
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 5px 5px 0px 0px;
+            content: "";
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            width: 100%;
+            z-index: -1;
+          }
+        }
+
+        &:last-child{
+          justify-content: center;
+          position: relative;
+          width: 40%;
+          padding: 10px 20px;
+        }
+
+      }
+
+    }
+
+    .AmBagsTable-body{
+      width: 100%;
+
+      .tr{
+        align-items: center;
+        background: rgba(255, 255, 255, 0.05);
+        display: flex;
+        gap: 32px;
+        height: 85px;
+        margin-bottom: 15px;
+        justify-content: space-between;
+        width: 100%;
+
+        &:last-child{
+          margin-bottom: 0px;
+        }
+
+        .td{
+          align-items: center;
+          display: flex;
+          flex-wrap: wrap;
+          height: 100%;
+          overflow: hidden;
+          padding: 10px 30px;
+          width: 40%;
+
+          &:not(:nth-child(1)){
+            justify-content: center;
+            width: 30%;
+          }
+
+          &:last-child{
+            justify-content: center;
+            position: relative;
+            width: 40%;
+          }
+        }
+      }
+
+    }
+  }
+
+  .AmBagsTable-footer{
+    align-items: center;
+    background-color: #003A76;
+    border-radius: 7px;
+    display: flex;
+    gap: 32px;
+    height: 85px;
+    justify-content: space-between;
+    margin-top: 20px;
+    width: 100%;
+
+    .tf{
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      height: 100%;
+      padding: 10px 30px;
+      width: 40%;
+
+      &:not(:nth-child(1)){
+        justify-content: center;
+        position: relative;
+        width: 30%;
+      }
+
+      &:last-child{
+        justify-content: center;
+        position: relative;
+        width: 40%;
+      }
+    }
+
+    .title-footer{
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    .container-info-footer{
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      height: 100%;
+      width: 100%;
+    }
+    .status-global{
+      span{
+        text-transform: uppercase;
+      }
+    }
+  }
+}
+
+.tag{
+  background: var(--AM-Light-Blue, #007CC2);
+  border-radius: 3px;
+  border: 0.775px solid var(--AM-Light-Blue, #007CC2);
+  color: white;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.15px;
+  padding: 1px;
+  text-transform: uppercase;
+}
+

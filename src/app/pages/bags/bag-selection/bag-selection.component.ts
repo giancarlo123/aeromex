@@ -27,13 +27,14 @@ export class BagSelectionComponent implements OnInit {
    bagsToPay: boolean = false;
    totalAmountBags: number = 0;
    currencyCodeBags: string = 'MXN';
+   loading:boolean = false;
    //#endregion Vars
 
    constructor(
      private _router: Router,
      private _globalService: GlobalsService,
      private _traslateService: TranslateService,
-     private _apiService: ApiService
+     private _apiService: ApiService,
    ) { }
 
    ngOnInit(){
@@ -52,6 +53,10 @@ export class BagSelectionComponent implements OnInit {
 
   getStateGlobal(){
 
+  }
+
+  get textContinue(){
+    return this.bagsToPay ? 'CONTINUAR' : (this.hasPassengerToCheckIn ? 'CHECK-IN' : 'CONTINUAR')
   }
 
   get hasBags20Kg(){
@@ -74,17 +79,49 @@ export class BagSelectionComponent implements OnInit {
     return existsBags ? true: false;
   }
 
+  get hasBagsCarryon(){
+    const existsBags = this.passengerSelected.find(x=> x.bagStackCarryon.find(bag=> bag.selected));
+    return existsBags ? true: false;
+  }
+
+  get hasPassengerToCheckIn(){
+    let passengersSelect = this.passengerSelected.find(x => x.isSelectedToCheckin == true && !x.checkinStatus);
+    return passengersSelect ? true : false;
+  }
+
+  get isDisableContinue(){
+    //Si hay un pasajero con check-in
+    return !this.hasPassengerToCheckIn &&
+    //Si no hay pasajeros con checkin, evalua que por lo menos exista una maleta seleccionada o ya sea que el siguiente paso sea carryon
+    (this.hasPassengerToCheckIn && (!this.hasBagsSelected || !this.hasBagsCarryon))
+  }
+
   //#endregion Functions internals
 
   //#region Apis
 
   getAncillaries(){
+    this.loading= true;
     const cartId = this.reservation.apiCart.cartId;
-    this._apiService.getAncillaries(cartId).subscribe((res) => {
-      this.extraBags = res.extraBags;
-      const extraBags20KG = res.extraBags20KG;
-      const extraWeight = res.extraWeight;
-      console.log('ancillaries ', res);
+    this._apiService.getAncillaries(cartId).subscribe({
+      next: (res) => {
+        this.extraBags = res.extraBags;
+        const extraBags20KG = res.extraBags20KG;
+        const extraWeight = res.extraWeight;
+      },
+      complete: ()=>{ this.loading= false;},
+      error: (error)=>{}
+    });
+  }
+
+  checkIn(){
+    this._apiService.checkin(this.reservation.flightSummary.cartId,null,null,null,null).subscribe({
+      next: (res) => {
+        this._globalService.setBoardingPassPrinter(res);
+        this._router.navigate(['/printingBoardinPasses']);
+      },
+      complete: ()=>{ this.loading= false;},
+      error: (error)=>{}
     });
   }
   //#endregion Apis
@@ -103,8 +140,12 @@ export class BagSelectionComponent implements OnInit {
   onContinue(){
     if(this.bagsToPay){
       this._router.navigate(['/payment/paymentSelect']);
+    }else if(this.hasPassengerToCheckIn){
+      this.checkIn();
     }else if(this.hasBagsSelected){
       this._router.navigate(['/review-bags/luggageWeighing']);
+    }else if(this.hasBagsCarryon){
+      this._router.navigate(['/review-bags/bagSelectionCarryon']);
     }
   }
   //#endregion Events

@@ -1,4 +1,5 @@
 @import "variables";
+
 .AMConfirmPremierDisclaimer_container {
   border-radius: 6px;
   padding: 31px 64px 0 64px;
@@ -62,8 +63,8 @@
   padding: 0px 48px;
   width: 116%;
 }
-.AMConfirmPremierDisclaimer_counter {
-  color: rgba($white, 0.75);
+:host ::ng-deep .AMConfirmPremierDisclaimer_counter {
+  color: $white-3xfade;
   font-style: normal;
   font-weight: 500;
   line-height: 38px;

@@ -1,0 +1,15 @@
+export interface PassportInfoInt { //interfaz para el escaneo de pasaporte
+  country?: string,
+  lastName?: string,
+  firstName?: string,
+  number?: string,
+  issuingCountry?: string,
+  birthDateDay?: string,
+  birthDateMonth?: string,
+  birthDateYear?: string,
+  dob?: string,
+  gender?: string,
+  expirationDateDay?: string,
+  expirationDateMonth?: string,
+  expirationDateYear?: string,
+}

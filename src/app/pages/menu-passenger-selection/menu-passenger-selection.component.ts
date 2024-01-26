@@ -10,6 +10,8 @@ import { SeatsService } from '@app/services/seats.service';
 import { TranslateService } from '@ngx-translate/core';
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
+import {ATBPrinterDeviceService} from "@services/devices";
+import {BoardingPassResponseInt} from "@interfaces/*";
 
 @Component({
   standalone: true,
@@ -37,7 +39,8 @@ export class MenuPassengerSelectionComponent implements OnInit {
     private _globalService: GlobalsService,
     private _seatService: SeatsService,
     private _traslateService: TranslateService,
-    private _apiService: ApiService
+    private _apiService: ApiService,
+    private ATBDevice: ATBPrinterDeviceService
   ) { }
 
   ngOnInit(): void {
@@ -51,43 +54,23 @@ export class MenuPassengerSelectionComponent implements OnInit {
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
     this.passengerSelected = this._globalService.getPassengers();
     this.language = this._traslateService.currentLang;
-    console.log('[pnrLookUp]', pnrLookUp)
+    //console.log('[pnrLookUp]', pnrLookUp)
     console.log('[reservation]', this.reservation)
-    console.log('[reservation]', this.reservation.pnr)
+    this.ATBDevice.enable();
+    this.ATBDevice.listen().subscribe({
+      next: value => {},
+      error: err => {}
+    });
     //this.language = this._traslateService.currentLang;
   }
 
-  buildCardPnr(): CartRequestPNRInt {
-    const bookedCartInts = this.passengerSelected.filter(x => x.checkinStatus).map(x => {
-      const bookedCartInt: BookedCartInt = {
-        _meta: {
-          class: 'BookedTraveler',
-        },
-        id: x.id,
-        isSelectedToCheckin: false,
-        ancillaries: null,
-        segmentChoices: null,
-      }
-      x.checkinSelected = true;
-      return bookedCartInt;
-    });
 
-    let postData: CartRequestPNRInt = {
-      cartId: null,//this.reservation.flightSummary.cartId,
-      travelerInfo: {
-        _collection: bookedCartInts,
-        _meta: { class: 'BookedTravelerCollection' }
-      },
-      _meta: { class: 'CartPNRUpdate' }
-    };
-    return postData;
-  }
 
   toBoardingPasses() {
-    this.toBoardingPassesSuccess({});
+    // this.toBoardingPassesSuccess({});
     const postData = this._globalService.buildReprintBoardingPassInput();
     this._apiService.reprintBoardingPasses(postData).subscribe({
-      next: this.toBoardingPassesSuccess,
+      next: this.toBoardingPassesSuccess.bind(this),
       error: (error: any)=>{
 
       }
@@ -95,7 +78,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
   }
 
   toSeats() {
-    this.cartPnrUpdate(this.buildCardPnr());
+    this.cartPnrUpdate(this._globalService.buildCardPnr());
   }
 
   toBags() {
@@ -111,10 +94,13 @@ export class MenuPassengerSelectionComponent implements OnInit {
     else {
         updateCartSelectedForCheckin().then(baggageDropOff, updateSelectedForCheckinFailure);
     }*/
-    this.cartPnrUpdate(this.buildCardPnr());
+    this.cartPnrUpdate(this._globalService.buildCardPnr());
   }
 
-  toBoardingPassesSuccess(response){
+  toBoardingPassesSuccess(response: BoardingPassResponseInt){
+
+    this.ATBDevice.load(response.pectab)
+    this.ATBDevice.print(response.pectab);
     this._router.navigate(['/printingBoardinPasses']);
   }
 
@@ -141,7 +127,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
       next: (response) => {
         switch (this.optionSelected) {
           case OPTIONS_MENU.PRINTING_BOARDING_PASS:
-            this.toBoardingPassesSuccess(response);
+            // this.toBoardingPassesSuccess(response);
             break;
           case OPTIONS_MENU.SELECTION_SEAT:
             this.toSeatSuccess(response);

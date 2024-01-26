@@ -1,8 +1,19 @@
 
 
-#am-ui-kiosk-v2
+# am-ui-kiosk-v2
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 13.3.3.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.0.0.
+
+# Pre requisites
+* NodeJS +16 < 20
+* NPM  +9
+* Angular +13 < 17
+
+## Solo en Windows - PowerShell en modo Admin
+run `Set-ExecutionPolicy Unrestricted -Scope CurrentUser`
+
+## Instalar Angular v14 version correcta
+run `npm i -g @angular/cli@14.0.0`
 
 ## Development server
 

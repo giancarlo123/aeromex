@@ -1,0 +1,14 @@
+.am-bag-status-content{
+
+  span{
+    text-transform: uppercase;
+  }
+
+  .am-bag-status-block{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    height: 100%;
+    justify-content: center;
+  }
+}

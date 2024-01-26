@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { REGEX } from '@app/enums/regex.enum';
+import { Passenger } from '@app/models';
+import { PassengerService } from '@app/services/passenger.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
 
 @Component({
@@ -10,27 +13,30 @@ import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboar
 })
 export class DestinationAddressComponent implements OnInit {
   destinationAddressForm: FormGroup;
-  scanPassport = true;
-  genders = ['Hombre', 'Mujer'];
+  currentPassenger: Passenger;
 
   public isShowKeyboard: boolean = false;
 
   isChecked: boolean = false;
 
   constructor(
-    private router: Router,
+    private _passengerService: PassengerService,
+    private _router: Router,
     private formBuilder: FormBuilder,
     public keyboardService: AmKeyboardService
   ) { }
 
   ngOnInit() {
-    this.destinationAddressForm = this.formBuilder.group({
-      destinationCheck: [false],
-      addressDestination: ['', Validators.required],
-      cityDestination: ['', Validators.required],
-      stateDestination: ['', Validators.required],
-      postalCodeDestination: ['', Validators.required],
-      arrivalDestination: ['', this.isChecked ? Validators.required : null],
+    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    const destinationAddress = this.currentPassenger?.paxInfo?.destinationAddress || null;
+
+    this.destinationAddressForm = this.formBuilder.group({ //es importante el orden en que se declara aqui
+      destinationCheck: [destinationAddress ? destinationAddress.destinationCheck : false],
+      addressDestination: [destinationAddress ? destinationAddress.addressDestination : '', [Validators.required, Validators.pattern(REGEX.ALF_1_30)]],
+      cityDestination: [destinationAddress ? destinationAddress.cityDestination : '', [Validators.required, Validators.pattern(REGEX.ALF_1_30)]],
+      stateDestination: [destinationAddress ? destinationAddress.stateDestination : '', [Validators.required, Validators.pattern(REGEX.ALF_1_30)]],
+      postalCodeDestination: [destinationAddress ? destinationAddress.postalCodeDestination : '', [Validators.required, Validators.pattern(REGEX.NUM_5)]],
+      arrivalDestination: [destinationAddress ? destinationAddress.arrivalDestination : '', this.isChecked ? [Validators.required, Validators.pattern(REGEX.ALF_1_30)] : null],
     });
 
     this.keyboardService.getStatusKeyboard().subscribe({
@@ -40,17 +46,24 @@ export class DestinationAddressComponent implements OnInit {
     });
   }
 
-  get formControls() {
+  get formCtrl() {
     return this.destinationAddressForm.controls;
   }
 
   onBack() {
-    console.log('Back');
+    const pagePax = this.currentPassenger.internationFlow.previousPage();
+    this._router.navigate([pagePax || '']);
   }
 
   onSubmit() {
     if (this.destinationAddressForm.valid) {
-      console.log('valores Form ', this.destinationAddressForm.value);
+
+      this.currentPassenger.paxInfo.destinationAddress = this.destinationAddressForm.value;
+
+      //this._passengerService.setPassenger(this.currentPassenger);
+
+
+      this._passengerService.nextPageIntl();
     }
   }
 
@@ -62,14 +75,14 @@ export class DestinationAddressComponent implements OnInit {
     const arrivalDestination = this.destinationAddressForm.get('arrivalDestination');
 
     if (this.isChecked) {
-      arrivalDestination.setValidators([Validators.required]);
-      
+      arrivalDestination.setValidators([Validators.required, Validators.pattern(REGEX.ALF_1_30)]);
+
       addressDestination.clearValidators();
       postalCodeDestination.clearValidators();
     } else {
-      addressDestination.setValidators([Validators.required]);
-      postalCodeDestination.setValidators([Validators.required]);
-      
+      addressDestination.setValidators([Validators.required, Validators.pattern(REGEX.ALF_1_30)]);
+      postalCodeDestination.setValidators([Validators.required, Validators.pattern(REGEX.NUM_5)]);
+
       arrivalDestination.clearValidators();
     }
 

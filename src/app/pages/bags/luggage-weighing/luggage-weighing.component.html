@@ -5,7 +5,7 @@
 <div class="LuggageWeighing d-flex flex-column text-center">
     <div class="LuggageWeighing-header row w-100">
         <span class="LuggageWeighing-title fs-72px">
-            Equipaje documentado de <b>Alejandro</b>
+            Equipaje documentado de <b>{{currentPassenger?.firstName}}</b>
         </span>
         <span class="LuggageWeighing-subtitle fs-25px">
             Superficie lineal máxima de cada pieza de equipaje: 158 cm/62 in
@@ -26,7 +26,7 @@
                 Peso máximo de
             </span>
             <span class="fs-28px">
-                <b>20 KG / 44 LB</b>
+                <b>{{maxWeight}}</b>
             </span>
         </span>
         <span class="LuggageWeighing-textDescription" *ngIf="weight > 20">
@@ -46,10 +46,13 @@
 </button>
 <app-am-footer
     (back)="onBack()"
+    (continue)="onContinue()"
     [isDisbaleContinue]="weight <= 0 ? true : false"
     [showBack]="true"
     [showContinue]="true"
     textContinue="CONTINUAR"
     textOnBack="REGRESAR"
     [weightBag]="true"
+    [totalWeigthBag]="totalWeigthBag"
+    [currentNumberWeightBag] = "currentNumberWeightBag"
 ></app-am-footer>

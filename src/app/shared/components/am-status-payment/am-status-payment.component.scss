@@ -1,0 +1,16 @@
+.AmStatusPayment-content{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  p{
+    text-align: center;
+  }
+
+}
+.am-full{
+  height: 310px;
+  object-fit: cover;
+  width: auto;
+}

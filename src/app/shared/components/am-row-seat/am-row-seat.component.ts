@@ -11,6 +11,7 @@ export class AmRowSeatComponent implements OnInit {
   divs: SeatDivsInt[] = [];
   styles = '';
   rowsOfBlock: Array<any> = [];
+  @Input() index
   constructor() {
   }
 
@@ -19,32 +20,33 @@ export class AmRowSeatComponent implements OnInit {
     this.getSeats();
 
     const { sectionStyle } = this.seatDiv
-
-    Object.entries( sectionStyle).forEach( (entrie) => {
-      const [ key, value] = entrie;
-      if(value !== '') {
-        this.styles+= `${key}: ${value};`
+    Object.entries(sectionStyle).forEach((entrie) => {
+      const [key, value] = entrie;
+      if (value !== '') {
+        this.styles += `${key}: ${value};`
       }
     });
   }
 
 
-  getSeats(){
+  getSeats() {
     this.divs = this.seatDiv.seatDivs;
+    // console.log('getSeatsgetSeats')
     const { rowStart, rowEnd } = this.divs[0];
     const seats = [];
     let rs = rowStart
-    for (let index = 0; index < rowEnd; index++) {
+    for (let index = rowStart; index <= rowEnd; index++) {
       let row = [];
       for (const block of this.divs) {
+
         // let seat = ''
         let sections = []
         for (const col of block.columns) {
-          sections.push( `${ col }${rowStart}`);
-          rs++;
+          sections.push(`${rs}${col}`);
         }
         row.push(sections);
       }
+      rs++;
       seats.push(row)
     }
     // console.log('[seats]', seats);

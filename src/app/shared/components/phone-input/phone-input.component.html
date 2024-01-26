@@ -1,28 +1,52 @@
-<form 
-class="PhoneInput {{ className }}"
-[formGroup]="formPhone"
->
-    <input
-        appAmKeyboard
-        autocomplete="off"
-        class="form-control input-control"
-        [currentFormGroup]="formPhone"
-        formControlName="phone"
-        id="phone"
-        [isFloat]="false"
-        type="text"
-    />
-    <div class="PhoneInput-contentCode" (click)="showModal()">
-        <span class="PhoneInput-country fs-12px text-am-blue-dark">
-            {{ countrySelected }}
-        </span>
-        <img
-            alt=""
-            class="PhoneInput-arrow"
-            src="https://www.iconpacks.net/icons/2/free-arrow-down-icon-3101-thumb.png"
+<div class="AmInputForm" [formGroup]="formGroup">
+  <div class="AmInputForm-label fs-22px">
+    {{ label | translate }}
+  </div>
+   <div class="AmInputForm-input">
+        <input
+          class="form-control input-control"
+          [formControl]="textControl"
+          [placeholder]="placeholder | translate"
+          [currentFormGroup]="formGroup"
+          [formControlName]="nameInput"
+          [id]="nameInput"
+          [isFloat]="false"
+          [showNav]="true"
+          appAmKeyboard
+          autocomplete="off"
+          [maxlength]="maxlength"
+          [ngClass]="{
+              'input--error': (textControl?.touched && textControl.invalid)
+          }"
+          [type]="typeInput"
+          [(ngModel)]="val"
+          [nameList]="nameList"
         />
+
+          <img (click)="onDelete()" class="icon-close" src="./assets/images/forms/am-delete.svg" alt="delete">
+
+        <div class="PhoneInput-contentCode" (click)="showModal()">
+          <span class="PhoneInput-country fs-12px text-am-blue-dark">
+            {{ countrySelected }}
+          </span>
+          <img alt="" class="PhoneInput-arrow"
+            src="https://www.iconpacks.net/icons/2/free-arrow-down-icon-3101-thumb.png" />
+        </div>
+        <!-- <span class="PhoneInput-ladaCode fs-12px text-am-blue-dark">
+            {{ countryCode }}
+        </span> -->
+        </div>
+
+      <app-icon-form-correct
+      [className]="classNameIcon"
+      [fieldInput]="textControl">
+    </app-icon-form-correct>
+      <app-form-error-message
+      [style]="styleInput"
+      [fieldInput]="textControl"
+      [errorRequired]="errorRequired"
+      [errorPattern]="errorPattern"
+      [className]="classNameMessage">
+    </app-form-error-message>
+
     </div>
-    <span class="PhoneInput-ladaCode fs-12px text-am-blue-dark">
-        {{ countryCode }}
-    </span>
-</form>

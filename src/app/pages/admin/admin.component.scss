@@ -1,0 +1,27 @@
+.AMAdminComponent {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: stretch;
+  height: 800px;
+  h1 {
+    margin-bottom: 30px;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    width: 75%;
+  }
+  .form-check-input{
+    transform: scale(2);
+  }
+}
+
+.AMAdminComponent--keyboard-active{
+  height: 350px;
+  overflow-y: scroll;
+}
+

@@ -1,0 +1,59 @@
+.AMPrintingBoardingPasses_container {
+  padding: 40px 80px;
+  .AMPrintingBoardingPasses_image {
+    border-radius: 100%;
+    height: 300px;
+    width: 300px;
+    img {
+      width: 100%;
+    }
+  }
+  .AMPrintingBoardingPasses_title {
+    margin-top: -45px;
+  }
+
+  .AMPrintingBoardingPasses_information {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+    width: 100%;
+    div{
+      flex: .6;
+      border-right: 1px solid rgba(247, 247, 247, 0.50);
+      padding: 0 20px;
+      white-space: nowrap;
+      p:first-child {
+        font-size: 20px;
+        line-height: 26px;
+        text-align: center;
+        opacity: 0.6;
+      }
+      p:last-child {
+        font-size: 56px;
+        font-style: normal;
+        font-weight: 100;
+        line-height: 60px;
+        text-align: center;
+        img {
+          margin-top: -10px;
+        }
+      }
+    }
+
+    div:last-child {
+      flex: 1;
+      border-right: none;
+    }
+  }
+}
+
+.AMPrintingBoardingPasses_printing {
+  align-items: center;
+  border: none;
+  display: flex;
+  height: 201px;
+  justify-content: space-between;
+  margin-top: 23px;
+  padding: 30px 70px 20px 30px;
+}

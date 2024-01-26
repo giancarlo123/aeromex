@@ -2,10 +2,16 @@
         [ngClass]="getClass(key)"
         [disabled]="key.disabled"
         (click) ="onPressKey(key)"
+        *ngIf="!key.key.includes('aux') || key.key === '' else aux"
         >
     <span *ngIf="!(key.key === 's' || key.key === '\r' || key.key === '\tr' || key.key === 'aux1' || key.key === 'aux2'|| key.key === 'hide' )">{{ key.description | translate }}</span>
     <span *ngIf="key.key === '\tr'"><i class="fas fa-backspace"></i></span>
     <span *ngIf="key.key === '\r'"><i class="fas fa-level-down-alt fa-rotate-90"></i></span>
     <span *ngIf="key.key === 'hide'"><i class="fas fa-minus"></i></span>
 </button>
+<ng-template #aux>
+    <div [ngClass]="getClass(key)">
+        <span *ngIf="key.key === 'aux1' || key.key === 'aux2'"></span>
+    </div>
+</ng-template>
 

@@ -2,6 +2,8 @@ import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {BagsWeight, FARES_FAMILY, StatusBag} from "@app/enums";
 import { BagAncillarieInt, BagPassangerInt, ExtrasBagsAncillarieInt } from '@app/interfaces';
 import { Passenger } from '@app/models';
+import { Bags20kgOnlyWebAppModalComponent } from '@app/shared/modals/bags-20kg-only-web-app-modal/bags-20kg-only-web-app-modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'am-bags-table',
@@ -13,12 +15,13 @@ export class AmBagsTableComponent implements OnInit {
    // #region Vars input
    @Input() extraBags: BagAncillarieInt[]; //requerido
    @Input() fareFamily: string;
-   @Input() hasBagPayment: boolean = false;
+   @Input() hasBagPayment: boolean = true;
    @Input() hasBags20Kg: boolean = false;
    @Input() hasBags25Kg: boolean = false;
    @Input() hasBags32Kg: boolean = false;
    @Input() hasRedeeme: boolean = false;
    @Input() passengers: Passenger[];
+   @Input() isPremier:boolean = false;
    @Input() set setViewPremier(value: boolean) {
     this.isViewPremier = value;
     if (this.isViewPremier) {
@@ -29,6 +32,9 @@ export class AmBagsTableComponent implements OnInit {
    @Output() updateBags: EventEmitter<any> = new EventEmitter();
   // #endregion Vars input
 
+  bags20KGPaid:BagPassangerInt[];
+  bags25KGPaid:BagPassangerInt[];
+  bags32KGPaid:BagPassangerInt[];
   BagsWeight = BagsWeight; //Enumeracion para usar en el html
   currencyCodeBags: string;
   isViewPremier: boolean = false;
@@ -36,7 +42,7 @@ export class AmBagsTableComponent implements OnInit {
   statusGlobalBags: StatusBag;
   totalAmountBags: number = 0;
 
-  constructor() {
+  constructor(private modalService: NgbModal) {
   }
 
   ngOnInit(): void {
@@ -46,11 +52,14 @@ export class AmBagsTableComponent implements OnInit {
   // #region Functions internals
   initPage(){
     this.getStatusGlobalBags();
+    this.getBagsPrePaid();
+    console.log('Passengers ', this.passengers);
+    console.log('values Bags ', this.bags20KGPaid, this.bags25KGPaid, this.bags32KGPaid);
   }
 
   getStatusGlobalBags(){
     //get status bags
-    const statusPassangers = this.passengers.map(x => { return x.getStatusBagColumn(this.isViewPremier) });
+    const statusPassangers = this.passengers.map(x => { return this.getStatusBagColumnPassenger(x)});
     const bagsReeemedAplied = statusPassangers.find(x => x == StatusBag.REDEEMED_APPLIED);
     const bagsInclude = statusPassangers.find(x => x == StatusBag.INCLUDE);
     const bagsPaid = statusPassangers.find(x => x == StatusBag.PAID);
@@ -95,6 +104,32 @@ export class AmBagsTableComponent implements OnInit {
     return total;
   }
 
+  getBagsPrePaid() {
+    this.bags20KGPaid = [];
+    this.bags25KGPaid = [];
+    this.bags32KGPaid = [];
+
+    this.passengers.forEach((passenger, index) => {
+      console.log(`pasajero ${index}`, passenger);
+
+      this.bags20KGPaid.push(...passenger.bagsPrePaid(BagsWeight._20KG));
+      this.bags25KGPaid.push(...passenger.bagsPrePaid(BagsWeight._25KG));
+      this.bags32KGPaid.push(...passenger.bagsPrePaid(BagsWeight._32KG));
+    });
+  }
+
+  getStatusBagColumnPassenger(passenger:Passenger){
+    if(this.isPremier){
+      return passenger.getStatusBagColumnPremier(this.isViewPremier);
+    }else{
+      return passenger.getStatusBagColumn();
+    }
+  }
+
+  get isReviewBags(){
+    return !this.isViewPremier && (this.bags20KGPaid?.length > 0 || this.bags25KGPaid?.length > 0 || this.bags32KGPaid?.length > 0) && this.isPremier
+  }
+
   // #endregion Functions internals
 
   // #region Events
@@ -103,6 +138,18 @@ export class AmBagsTableComponent implements OnInit {
   }
   handleCountBags($event){
     this.getStatusGlobalBags();
+  }
+
+  handleOpenModal20kg() {
+    this.modalService.open(Bags20kgOnlyWebAppModalComponent,
+      {
+        centered: true,
+        size: 'lg',
+        backdrop : 'static',
+        keyboard : false,
+        windowClass: 'Bags20kgOnlyWebAppModal-content'
+      }
+    );
   }
   // #endregion Events
 

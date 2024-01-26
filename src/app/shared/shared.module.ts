@@ -45,8 +45,25 @@ import { AmBagStatusComponent } from './components/am-bags-table-components/am-b
 import { AmImageComponent } from './components/am-image/am-image.component';
 import { BagsModalComponent } from './modals/bags-modal/bags-modal.component';
 import { AmBagRedeemedComponent } from './components/am-bags-table-components/am-bag-redeemed/am-bag-redeemed.component';
-
-
+import { AmBagsTableCarryonComponent } from './components/am-bags-table-components/am-bags-table-carryon/am-bags-table-carryon.component';
+import { AmBagDetailCarryonComponent } from './components/am-bags-table-components/am-bag-detail-carryon/am-bag-detail-carryon.component';
+import { AmBagPriceCarryonComponent } from './components/am-bags-table-components/am-bag-price-carryon/am-bag-price-carryon.component';
+import { AmBagAddCarryonComponent } from './components/am-bags-table-components/am-bag-add-carryon/am-bag-add-carryon.component';
+import { AmCheckBoxComponent } from './components/am-check-box/am-check-box.component';
+import { AmBagsFooterResumeComponent } from './components/am-bags-table-components/am-bags-footer-resume/am-bags-footer-resume.component';
+import { Bags20kgOnlyWebAppModalComponent } from './modals/bags-20kg-only-web-app-modal/bags-20kg-only-web-app-modal.component';
+import { AmStatusPaymentComponent } from './components/am-status-payment/am-status-payment.component';
+import { modalRefactorComponent } from './modals/modal-refactor/modal-refactor.component';
+import { FormErrorMessageComponent } from './components/form-error-message/form-error-message.component';
+import { AmInputFormComponent } from './components/am-input-form/am-input-form.component';
+import { AmSelectFormComponent } from './components/am-select-form/am-select-form.component';
+import { AmDateFormComponent } from './components/am-date-form/am-date-form.component';
+import {IropsonoElegibleModalComponent} from "./modals/irops/IropsonoElegibleModal.component";
+import { FlightItineraryComponent } from './components/srIrops/flight-itinerary/flight-itinerary.component';
+import { FlightStatusAlertComponent } from './components/srIrops/flight-status-alert/flight-status-alert.component';
+import { TitleIropsViewComponent } from './components/srIrops/title-irops-view/title-irops-view.component';
+import { SubtitleIropsViewComponent } from './components/srIrops/subtitle-irops-view/subtitle-irops-view.component';
+import { ItineraryIropsViewComponent } from './components/srIrops/itinerary-irops-view/itinerary-irops-view.component';
 
 @NgModule({
   declarations: [
@@ -96,6 +113,25 @@ import { AmBagRedeemedComponent } from './components/am-bags-table-components/am
     AmImageComponent,
     BagsModalComponent,
     AMPMPipe,
+    AmBagsTableCarryonComponent,
+    AmBagDetailCarryonComponent,
+    AmBagPriceCarryonComponent,
+    AmBagAddCarryonComponent,
+    AmCheckBoxComponent,
+    AmBagsFooterResumeComponent,
+    Bags20kgOnlyWebAppModalComponent,
+    modalRefactorComponent,
+    AmStatusPaymentComponent,
+    FormErrorMessageComponent,
+    AmInputFormComponent,
+    AmSelectFormComponent,
+    AmDateFormComponent,
+    IropsonoElegibleModalComponent,
+    FlightItineraryComponent,
+    FlightStatusAlertComponent,
+    ItineraryIropsViewComponent,
+    SubtitleIropsViewComponent,
+    TitleIropsViewComponent
   ],
     exports: [
         NavbarComponent,
@@ -137,7 +173,26 @@ import { AmBagRedeemedComponent } from './components/am-bags-table-components/am
         AmImageComponent,
         AMPMPipe,
         NgbModule,
-        NgOptimizedImage
+        NgOptimizedImage,
+        AmBagsTableCarryonComponent,
+        AmBagDetailCarryonComponent,
+        AmBagPriceCarryonComponent,
+        AmBagAddCarryonComponent,
+        AmCheckBoxComponent,
+        AmBagsFooterResumeComponent,
+        Bags20kgOnlyWebAppModalComponent,
+        modalRefactorComponent,
+        AmStatusPaymentComponent,
+        FormErrorMessageComponent,
+        AmInputFormComponent,
+        AmSelectFormComponent,
+        AmDateFormComponent,
+        IropsonoElegibleModalComponent,
+        FlightItineraryComponent,
+        FlightStatusAlertComponent,
+        ItineraryIropsViewComponent,
+        SubtitleIropsViewComponent,
+        TitleIropsViewComponent
     ],
   imports: [
     TranslateModule,

@@ -33,7 +33,7 @@ export class FrequentFlyerComponent implements OnInit {
     }
   }
   onSave() {
-    this.globals.setPassengers(this.globals.getPassengers());
+    //this.globals.setPassengers(this.globals.getPassengers());
     this.router.navigate(['/choose-passagers'])
   }
   onBack() {

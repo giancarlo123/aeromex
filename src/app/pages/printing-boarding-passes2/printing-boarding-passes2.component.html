@@ -1,0 +1,52 @@
+<app-navbar
+  [showStartOver]="true"
+  [status]="96"
+>
+</app-navbar>
+<div
+  class="AMPrintingBoardingPasses_container d-flex flex-column align-items-center justify-content-center text-am-white">
+  <div class="AMPrintingBoardingPasses_image">
+    <img src="./assets/images/lugares/monterrey.png" alt="Monterrey">
+  </div>
+  <p class="AMPrintingBoardingPasses_title fs-100px fw-regular">¡Listos para abordar!</p>
+  <div class="AMPrintingBoardingPasses_information">
+    <div>
+      <p>
+        Sala
+      </p>
+      <p>
+        AM 0918
+      </p>
+    </div>
+    <div>
+      <p>
+        Vuelo
+      </p>
+      <p>
+        73
+      </p>
+    </div>
+    <div>
+      <p>
+        Abordaje
+      </p>
+      <p>
+        10:20 AM
+      </p>
+    </div>
+    <div>
+      <p>
+        Clima
+      </p>
+      <p>
+        <img src="./assets/images/weather/Sun.svg" alt="Soleado"> 8 C° - 23 °C
+      </p>
+    </div>
+  </div>
+</div>
+<app-am-footer
+  *ngIf="showHeader"
+  [showContinue]="true"
+  [showBack]="true"
+></app-am-footer>
+

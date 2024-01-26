@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { TranslateService } from "@ngx-translate/core";
 import { ImagesCmsService } from '@services/images-cms.service';
 import { ErrorInt } from '@interfaces/';
@@ -6,22 +6,36 @@ import { Destinations } from '@models/destinations.model';
 import { LocalDataService } from '@services/local-data.service';
 import { Airports, LoyaltyPrograms } from '@models/index';
 import { AirportsService } from '@services/airports.service';
-import { ApiService } from './services/api.service';
+import { ApiService } from '@services/api.service';
+import { CussService } from '@services/cuss.service';
+import {AdminService} from "@services/admin.service";
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
-export class AppComponent implements OnInit{
+export class AppComponent implements OnInit, OnDestroy {
   title = 'kioskos';
+  isReady = false;
   constructor(
+
+      private cussServ: CussService,
       translate: TranslateService,
       private imageService: ImagesCmsService,
       private localServ: LocalDataService,
       private airportServ: AirportsService,
-      private apiServ: ApiService
+      private apiServ: ApiService,
+      private adminServ: AdminService
   ) {
+    const idByURL = this.getKioskIDByURL();
+    if(idByURL) {
+      cussServ.KioskID = idByURL;
+      this.getKioskProfile(idByURL);
+    }
+    else {
+      this.findKioksID()
+    }
     translate.use('es-MX');
     this.loadAirports();
     this.loadDestinations();
@@ -30,52 +44,63 @@ export class AppComponent implements OnInit{
     if (this.localServ.countries) {
       this.loadCountries();
     }
+  }
+
+  ngOnDestroy(): void {
+    throw new Error('Method not implemented.');
+  }
+
+  ngOnInit(): void {
 
   }
 
   loadLoyaltyPrograms() {
     let response: any;
 
-    this.localServ.getLoyaltyPrograms().subscribe(
-      res => {
-        response = res;
-      },
-      (error: ErrorInt) => {
-        console.warn(error);
-      },
-      () => {
+    this.localServ.getLoyaltyPrograms().subscribe({
+      next: res=>
+    {
+      response = res;
+    }
+  ,
+    error: (error: ErrorInt) => {
+      console.warn(error);
+    },
+      complete: () => {
         LoyaltyPrograms.setloyaltyProgram(response);
       }
-    );
+  });
   }
 
   loadDestinations() {
     let response: any;
 
-    this.imageService.getDestinations().subscribe(
-      res => {
+    this.imageService.getDestinations().subscribe({
+      next: res => {
         response = res;
       },
-      (error: ErrorInt) => {
+      error: (error: ErrorInt) => {
         console.warn(error);
       },
-      () => {
+      complete: () => {
         Destinations.setDestinations(response);
       }
-    );
+    })
   }
 
   loadAirports() {
     let response: any;
 
-    this.airportServ.loadAirports().subscribe(res => {
-      response = res;
-    },
-    (error: ErrorInt) => {
+    this.airportServ.loadAirports().subscribe({
+      next:(res)=> {
+        response = res;
+        },
+    error: (error: ErrorInt) => {
       console.warn(error);
     },
-    () => {
-      Airports.setAirports(response);
+      complete: () => {
+        Airports.setAirports(response);
+      }
     });
   }
 
@@ -101,7 +126,38 @@ export class AppComponent implements OnInit{
     )
   }
 
-  ngOnInit(): void {
-    this.apiServ.getKioskProfile().subscribe((res) => console.log('res profile ', res));
+  getKioskProfile(KioskID: string) {
+    this.adminServ.getKioskProfile(KioskID).subscribe({
+      next: (res) => {
+        this.adminServ.admin = res;
+        this.isReady = true;
+      },
+      error: err => {
+        console.error(err) },
+      complete: () => {}
+    });
   }
+
+  findKioksID() {
+    this.cussServ.getKioskInfo().subscribe({
+      next: (id )=> {
+        if (id){
+          this.getKioskProfile(id);
+          this.isReady = true;
+        }}
+    });
+  }
+
+  getKioskIDByURL(): string {
+    const url = window.location.href;
+    const params = url.split("?")
+    let multipleParams  = params && params.length > 1 ? params[1].split("&").map(value => {
+      const elemnt = value.split("=");
+      const map = new Map();
+      return map.set(elemnt[0], elemnt[1]);
+    }) : [];
+    return multipleParams && multipleParams.length > 0? multipleParams[0].get('KioskID') : null;
+  }
+
 }
+

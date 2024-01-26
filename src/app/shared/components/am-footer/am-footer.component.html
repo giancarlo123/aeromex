@@ -18,7 +18,7 @@
     </button>
     <div class="AmFooter-stepBags" *ngIf="weightBag">
         <span class="fs-24px">
-            MALETA 1 DE 3
+            MALETA {{currentNumberWeightBag}} DE {{totalWeigthBag}}
         </span>
     </div>
     <button class="am-button am-button-ligth" (click)="onOptional()" *ngIf="showOptionalButton"
@@ -34,23 +34,30 @@
         [ngClass]="{
             'AmFooter-changeSizeWeight': weightBag,
             'AmFooter-changeSizeTotal': showTotal,
-            'AmFooter-positionRight': flow === flowType.PRINT_TAG && !showBack
+            'AmFooter-positionRight': flow === flowType.PRINT_TAG && !showBack,
+            'AmFooter-fullSize': continueFullSize
         }">
         {{ textContinue | translate }}
+    </button>
+    <button class="am-button-finish am-button-red" (click)="onFinish()" *ngIf="showFinish"
+        [ngClass]="{
+            'AmFooter-changeSizeWeight': weightBag,
+            'AmFooter-changeSizeTotal': showTotal,
+            'AmFooter-positionRight': flow === flowType.PRINT_TAG && !showBack
+        }">
+        {{ textFinish }}
     </button>
     <button class="am-button am-button-red" (click)="onAddToCar()" *ngIf="showAddToCar">
         ADD TO CAR
     </button>
     <div class="am-price" *ngIf="showTotal">
         <span class="AmFooter-textTotal">
-            <div class="AmFooter-alignBottom fs-20px fw-medium lh-24px">
-                <b>{{ 'Total' }}</b>
-            </div>
             <div class="fs-42px fw-medium lh-45px">
                 <b>{{ totalFooter | currency:'':'symbol':'0.0' }}</b>
             </div>
-            <div class="AmFooter-alignBottom fs-24px fw-light-x lh-28px">
-                {{ currencyCode }}
+            <div class="AmFooter-alignBottom">
+                <b class="fs-16px fw-medium lh-20px">{{ 'Total' }}</b>
+                <span class="fs-24px fw-light-x lh-24px">{{ currencyCode }}</span>
             </div>
         </span>
         <div class="fs-18px">

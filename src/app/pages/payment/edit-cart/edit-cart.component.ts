@@ -1,41 +1,84 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { BagPassangerInt, CartRequestPNRInt } from '@app/interfaces';
+import { Passenger, Reservation } from '@app/models';
+import { GlobalsService } from '@app/services/globals.service';
+import { SeatsService } from '@app/services/seats.service';
 import { FLOW_FOOTER } from '@enums/index';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-edit-cart',
   templateUrl: './edit-cart.component.html',
-  styleUrls: ['./edit-cart.component.scss']
+  styleUrls: ['./edit-cart.component.scss'],
 })
 export class EditCartComponent implements OnInit {
+  //#region Vars
+  language: string = '';
+  reservation: Reservation;
+  passengerSelected: Passenger[];
 
-  items = [
-    {
-      quantity: 2,
-      name: 'Asientos',
-      cost: 92,
-      currency: 'USD'
-    },
-    {
-      quantity: 1,
-      name: 'Maleta extra',
-      cost: 96,
-      currency: 'USD'
-    }
-  ];
+  cart: any;
 
   flowFooter = FLOW_FOOTER;
 
-  constructor(private router: Router) { }
+  //#endregion Vars
+
+  constructor(
+    private _router: Router,
+    private _globalService: GlobalsService,
+    private _traslateService: TranslateService,
+    private _seatService: SeatsService,
+  ) {}
 
   ngOnInit(): void {
+    this.initPage();
+  }
+
+  //#region Functions internals
+
+  initPage() {
+    this.reservation = this._globalService.getReservation();
+    this.passengerSelected = this._globalService.getPassengers();
+    this.language = this._traslateService.currentLang;
+    this.cart = this._globalService.getCart();
+  }
+
+  //#endregion Functions internals
+
+  //#region Apis
+  cartPnrUpdate(postData: CartRequestPNRInt) {
+    this._seatService.cartPnrUpdate(this.reservation.flightSummary.cartId, postData).subscribe({
+      next: (response) => {},
+      error(error: any) {},
+      complete: () => { },
+    })
+  }
+  //#endregion Apis
+
+  //#region Events
+  onEditCart() {
+    this._router.navigate(['/payment/editCart']);
   }
 
   onBack() {
-    this.router.navigate(['/payment/paymentSelect']);
+    this._router.navigate(['/payment/paymentSelect']);
   }
 
   handleDelete(item) {
-    console.log('Delete item: ', item);
+    switch(item.type){
+      case "Maleta extra":
+        this.cart = this._globalService.removeBagsToCart();
+        this.cartPnrUpdate(this._globalService.buildCardBags());
+      break;
+      case "Sobre-peso":
+        this.cart = this._globalService.removeStackBagsCarryOnExtraWeight();
+        this.cartPnrUpdate(this._globalService.buildCarryOnExraWeight());
+      break;
+    }
+    if(this.cart.items?.length == 0){
+      this._router.navigate(['review-bags/bagSelection']);
+    }
   }
+  //#endregion Events
 }

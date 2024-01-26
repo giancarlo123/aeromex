@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { BookedTravelerInt } from '@interfaces/';
 import { LoyaltyPrograms, LoyaltyProgramsModel } from '@models/index';
 import { GlobalsService } from '@services/globals.service';
 import { AmKeyboardService } from '@components/am-keyboard/am-keyboard.service';
@@ -46,7 +45,6 @@ export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
   getLoyaltyProgram() {
     const program = this.formGroup.get('program');
     const numberFlayer = this.formGroup.get('frequentFlyer');
-    // const corporarteNum = this.formGroup.get('corporarteNumber');
     program?.valueChanges.subscribe((value) => {
       if (value){
         const loyaltyProgram = LoyaltyPrograms.findByName(value);

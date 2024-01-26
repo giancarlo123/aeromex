@@ -1,0 +1,29 @@
+<div class="AmInputForm">
+  <div class="AmInputForm-label fs-22px">
+      {{ label | translate }}
+  </div>
+  <div class="AmInputForm-input" >
+      <input
+          [formControl]="textControl"
+          autocomplete="off"
+          class="form-control"
+          readonly
+          [ngClass]="{
+              'input--error': (textControl.touched && textControl.invalid)
+          }"
+          type="text"
+          (click)="openModalList()"
+          [readOnly]="readOnly"
+      >
+  </div>
+  <app-icon-form-correct
+      className="AmInputForm-formCorrect"
+      [fieldInput]="textControl"
+      [typeTimaticResidence]="typeTimaticResidence"
+  ></app-icon-form-correct>
+  <app-form-error-message style="width: 24%;"
+      [fieldInput]="textControl"
+      [errorRequired]="errorRequired"
+      [errorPattern]="errorPattern"
+  ></app-form-error-message>
+</div>

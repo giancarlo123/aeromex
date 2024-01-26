@@ -11,6 +11,8 @@ import { Reservation } from '@app/models/reservation.model';
 import { Segment } from '@app/models/cart/segment.model';
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
+import { SeatsService } from "@services/seats.service";
+import { SeatMap } from '@app/models/seatMap.model';
 
 @Component({
   standalone: true,
@@ -42,6 +44,7 @@ export class FlightInfoComponent implements OnInit {
     private airportsService: AirportsService,
     private global: GlobalsService,
     private messages: MessagesService,
+    private seatsServ: SeatsService,
     ) {
       // obtenemos el trip seleccionado
       // console.log(global.getSelectedTrip(), 'global.getSelectedTrip();')
@@ -81,10 +84,10 @@ export class FlightInfoComponent implements OnInit {
 
   ngOnInit(): void {
     this.getPassengers(this.global.getPNRLookup());
-
+this.getSeapMap();
   }
   onContinue(): void {
-    this.router.navigate(['choose-passagers']);
+    this.router.navigate(['choose-passagers'])//(['/pax/usPerson/questionUsPerson']);
   }
   onBack() {
     this.router.navigate(['pnr-lookup']);
@@ -110,7 +113,6 @@ export class FlightInfoComponent implements OnInit {
   getPassengers(pnrLookUp: Reservation[]) {
     const passengers = pnrLookUp[0].passengers;
     this.passengersList = passengers;
-    this.global.setPassengers(passengers);
   }
 
   loadImage(arrival: DestinationModel) {
@@ -122,5 +124,25 @@ export class FlightInfoComponent implements OnInit {
 
   toggleChecked(){
 
+  }
+
+  getSeapMap(){
+    // if ( dataStore.getSeatMapsPromise() != null ) {
+    //   // already made the call for this reservation, don't make it again
+    //   return;
+    // }
+    // will be used on seat review page
+
+    this.seatsServ.getSeatMap(this.global.getPNRLookup()[0].flightSummary.cartId).subscribe({
+      next: (response) => {
+        new SeatMap(response[0])
+       this.global.setSeatMapInfo(response);
+      },
+      error: (error: ErrorInt) => {
+        this.messages.errorMessage({title: error.error.code, text: error.error.msg})
+      },
+      complete() { }
+    });
+    // dataStore.setSeatMapsPromise(seatMapPromise);
   }
 }

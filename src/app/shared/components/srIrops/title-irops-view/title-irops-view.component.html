@@ -1,0 +1,15 @@
+<div *ngIf="caseTitle == 1"> <!-- srIropsCtrl.titulo.caso == 1 -->
+  {{ "srIrops.yourItineraryCancelled" | translate }}
+</div>
+<div *ngIf="caseTitle == 2">
+  {{ "srIrops.yourItineraryModify" | translate }}
+</div>
+<div *ngIf="caseTitle == 3">
+  {{ "srIrops.yourFlight" | translate }} <span class="text-am-yellow">{{ data }}</span> {{ "srIrops.hasBeenModified" | translate }}
+</div>
+<div *ngIf="caseTitle == 4">
+  {{ "srIrops.your" | translate }} <span class="text-am-yellow">{{ "srIrops.connectedIn" | translate:{ iata: data } }}</span> {{ "srIrops.hasBeenModifieda" | translate }}
+</div>
+<div *ngIf="caseTitle == 5">
+  {{ "srIrops.yours" | translate }} <span class="text-am-yellow">{{ "srIrops.connectings" | translate }}</span> {{ "srIrops.haveBeenModified" | translate }}
+</div>

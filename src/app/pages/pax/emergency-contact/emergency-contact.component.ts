@@ -2,6 +2,16 @@ import { Component, ElementRef, OnChanges, OnInit, ViewChild } from '@angular/co
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
+import { SelectModalDataRelation, RelationShipTypeInt, CountriesInt, SelectModalData } from "@interfaces/*";
+import { LocalDataService } from "@services/local-data.service";
+import { TranslateService } from "@ngx-translate/core";
+import { MessagesService } from "@services/messages.service";
+import { PassengerService } from '@app/services/passenger.service';
+import { Passenger, Reservation } from '@app/models';
+import FormsValidation from '@app/utils/validations/forms.validation';
+import { GlobalsService } from '@app/services/globals.service';
+import { REGEX } from '@app/enums/regex.enum';
+
 
 @Component({
   selector: 'app-emergency-contact',
@@ -12,17 +22,40 @@ export class EmergencyContactComponent implements OnInit {
   contactInfoForm: FormGroup;
   public isShowKeyboard: boolean = false;
   isChecked: boolean = false;
-  constructor(private router: Router,
+  relationShip: RelationShipTypeInt[] = [];
+  @ViewChild('residence', { static: true }) residence!: ElementRef;
+  currentLang = '';
+  currentPassenger: Passenger;
+  passengers: Passenger[] = [];
+  showModalApplyPassengers: boolean = false;
+
+  constructor(
+    private _router: Router,
     private formBuilder: FormBuilder,
-    public keyboardService: AmKeyboardService) { }
+    public keyboardService: AmKeyboardService, private massageServ: MessagesService,
+    private localServ: LocalDataService,
+    localeServ: TranslateService,
+    private _passengerService: PassengerService,
+    private _globalService: GlobalsService) {
+    this.currentLang = localeServ.currentLang.replace("-", "_");
+  }
 
   ngOnInit(): void {
+
+    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    const contactEmergency = this.currentPassenger?.paxInfo?.contactEmergency || null;
+    if (contactEmergency != null && contactEmergency.contactEmergencCheck) {
+      this.isChecked = contactEmergency.contactEmergencCheck
+      // if(this.isChecked){
+      //   this.deleteForm();
+      // }
+    }
     this.contactInfoForm = this.formBuilder.group({
-      contactNameContact: ['', Validators.required],
-      contactPhone: ['', Validators.required],
-      contactCountry: ['', Validators.required],
-      contactRelationship: ['', Validators.required],
-      contactCheck: [false, Validators.required],
+      contactEmergencCheck: [contactEmergency ? contactEmergency.contactEmergencCheck : false],
+      contactEmergencyName: [contactEmergency ? contactEmergency.contactEmergencyName : '',  [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
+      contactEmergenPhone: [contactEmergency ? contactEmergency.contactEmergenPhone : '', [Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
+      contactEmergenCountry: [contactEmergency ? contactEmergency.contactEmergenCountry : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
+      contactEmergenRelationship: [contactEmergency ? contactEmergency.contactEmergenRelationship : '', [Validators.required]],
     });
 
     this.keyboardService.getStatusKeyboard().subscribe({
@@ -30,36 +63,77 @@ export class EmergencyContactComponent implements OnInit {
         this.isShowKeyboard = res
       }
     });
+
+    this.contactInfoForm.valueChanges.subscribe({
+      next: console.log
+    });
+  }
+
+  get formCtrl() {
+    return this.contactInfoForm.controls;
   }
 
   onBack() {
-    this.router.navigate(['/flight-info'])
+    const pagePax = this.currentPassenger.internationFlow.previousPage();
+    this._router.navigate([pagePax || '']);
   }
 
   onSubmit() {
     if (this.contactInfoForm.valid) {
-      console.log('valores Form ', this.contactInfoForm.value);
+      this.currentPassenger.paxInfo.contactEmergency = this.contactInfoForm.value;
+      //this._passengerService.setPassenger(this.currentPassenger);
+
+      this._passengerService.nextPageIntl();
     }
+
+    /*const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
+    if(!notApplyAllPassengers) {
+      this.showModalApplyPassengers = true
+    }else{
+      if (this.contactInfoForm.valid) {
+        this.currentPassenger.paxInfo.destinationAddress = this.contactInfoForm.value;
+        //this._passengerService.setPassenger(this.currentPassenger);
+        this.router.navigate(['/pax/visa']);
+      }
+    }*/
   }
 
   toggleChecked() {
     this.isChecked = !this.isChecked;
-    const contactNameContact = this.contactInfoForm.get('contactNameContact')
-    const contactPhone = this.contactInfoForm.get('contactPhone')
-    const contactCountry = this.contactInfoForm.get('contactCountry')
-    const contactRelationship = this.contactInfoForm.get('contactRelationship')
-    if (!this.isChecked) {
-      contactNameContact.setValidators([Validators.required]);
-      contactPhone.setValidators([Validators.required]);
-      contactCountry.setValidators([Validators.required]);
-      contactRelationship.setValidators([Validators.required]);
- 
-    } else {
-      contactNameContact.clearValidators();
-      contactPhone.clearValidators();
-      contactCountry.clearValidators();
-      contactRelationship.clearValidators();      
-    }
+    const contactEmergencyName = this.contactInfoForm.get('contactEmergencyName')
+    const contactEmergenPhone = this.contactInfoForm.get('contactEmergenPhone')
+    const contactEmergenCountry = this.contactInfoForm.get('contactEmergenCountry')
+    const contactEmergenRelationship = this.contactInfoForm.get('contactEmergenRelationship')
+    if (this.isChecked) {
+      contactEmergencyName.clearValidators();
+      contactEmergenPhone.clearValidators();
+      contactEmergenCountry.clearValidators();
+      contactEmergenRelationship.clearValidators();
 
+    } else {
+      this.contactInfoForm.get('contactEmergencyName')?.reset();
+      this.contactInfoForm.get('contactEmergenPhone')?.reset();
+      this.contactInfoForm.get('contactEmergenCountry')?.reset();
+      this.contactInfoForm.get('contactEmergenRelationship')?.reset();
+      contactEmergencyName.setValidators([Validators.required, Validators.pattern(REGEX.CHAR_1_30)])
+      contactEmergenPhone.setValidators([Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')])
+      contactEmergenCountry.setValidators([Validators.required, Validators.pattern(REGEX.CHAR_1_30)])
+      contactEmergenRelationship.setValidators( [Validators.required])
+    }
+    contactEmergencyName.updateValueAndValidity();
+    contactEmergenPhone.updateValueAndValidity();
+    contactEmergenCountry.updateValueAndValidity();
+    contactEmergenRelationship.updateValueAndValidity();
   }
+
+  clearField(field) {
+    this.relationShip = []
+    this.contactInfoForm.get(field)?.reset();
+  }
+
+  applyPassenger(value) {
+    this.currentPassenger.paxInfo.notApplyAllPassengers = value;
+    this._router.navigate(['/pax/visa']);
+  }
+
 }

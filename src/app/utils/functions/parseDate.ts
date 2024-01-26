@@ -1,5 +1,9 @@
 import * as moment from 'moment';
-
+import {Subscription} from "rxjs";
+import {PassportInfoInt} from "@interfaces/*";
+const specialCountryCodeMapping = {
+  "D": "DE"
+}
 function parseDate(day: number, month: number, year: number): string {
   const pDate = moment(`${day}-${month}-${year}`, 'DD-MM-YYYY');
 
@@ -8,11 +12,11 @@ function parseDate(day: number, month: number, year: number): string {
   return sDate[0];
 }
 
-function abbreviateString(string, maxLength) {
+function abbreviateString(string: string, maxLength: number) {
   if (string == null || maxLength == null) {
       return string;
   }
-  var newString = string;
+  let newString = string;
   if (newString.length >= maxLength) {
       newString = newString.substring(0, maxLength - 2);
       newString += '..';
@@ -29,11 +33,11 @@ function abbreviateString(string, maxLength) {
     if (passenger.frequentFlyerProgram == null || passenger.frequentFlyerNumber == null) {
         return '';
     }
-    var characters = passenger.frequentFlyerProgram.length + passenger.frequentFlyerNumber.length;
-    var shortenAmount = characters - 32;
+    let characters = passenger.frequentFlyerProgram.length + passenger.frequentFlyerNumber.length;
+    let shortenAmount = characters - 32;
     if (shortenNames && shortenAmount > 0) {
-        var displayName = passenger.frequentFlyerProgram.substring(0, passenger.frequentFlyerProgram.length - shortenAmount);
-        return displayName += '..';
+        const displayName = passenger.frequentFlyerProgram.substring(0, passenger.frequentFlyerProgram.length - shortenAmount);
+        return `${ displayName }..`;
     } else
         return passenger.frequentFlyerProgram;
   }
@@ -48,9 +52,126 @@ function abbreviateString(string, maxLength) {
     return stringArr.join('-');
   }
 
+function validatePNR(pnr) {
+  const regexPNR = new RegExp(/^[A-Z]{6}$/);
+  const regTicket = new RegExp(/^[0-9]{13}$/);
+  if (pnr && (regexPNR.test(pnr.toUpperCase()) || regTicket.test(pnr))) {
+    return true;
+  }
+  return false;
+}
+
+function unsubscribe (subs: Subscription[]) {
+  subs.map((sub) => {
+    if (sub)
+      sub.unsubscribe()
+  });
+}
+
+function parsePassportInfo(track1, track2) {
+
+  console.log("track1: " + track1);
+  console.log("track2: " + track2);
+
+  const passportInfo: PassportInfoInt = {
+  };
+
+  if (!track1 || !track2) {
+    //call API logger
+    return passportInfo;
+  } else if (track1.length < 5 || track2.length < 27) {
+    //call API logger
+    return passportInfo;
+  }
+
+  let regExp = new RegExp('<', 'g');
+
+  try {
+    //
+    // Start of track1 parsing
+    // track1 length should be exactly 44
+    //
+
+    //
+    // Country
+    //
+    passportInfo.country = track1.substr(2, 3).replace(regExp, '');
+
+    let name = track1.substr(5);
+    if (name.indexOf("<<") > 0) {
+      passportInfo.lastName = name.split("<<")[0].replace(regExp, ' ');
+      passportInfo.firstName = name.split("<<")[1].replace(regExp, ' ');
+    }
+
+    //
+    // Start of track2
+    // expected length is 44
+
+    //
+    // Passport Number
+    //
+    passportInfo.number = track2.substring(0, 9).replace(regExp, '');
+
+    passportInfo.issuingCountry = track2.substring(10, 13).replace(regExp, '');
+    passportInfo.issuingCountry = specialCountryCodeMap(passportInfo.issuingCountry);
+
+    let birthdate = track2.substring(13, 19);
+    passportInfo.birthDateMonth = birthdate.substr(2, 2);
+    passportInfo.birthDateDay = birthdate.substr(4, 2);
+
+    let now = new Date();
+    let currentYear = now.getFullYear();
+    let currentYearStr = String(currentYear);
+    let currentYearPartialStr = currentYearStr.substr(0, 2);
+    let currentYearPartial = Number(currentYearPartialStr);
+
+    let fullBirthdateYearStr = currentYearPartialStr + birthdate.substr(0, 2);
+    if (Number(fullBirthdateYearStr) > currentYear) {
+      passportInfo.birthDateYear = String(currentYearPartial - 1) + birthdate.substr(0, 2);
+    } else {
+      passportInfo.birthDateYear = fullBirthdateYearStr;
+    }
+
+    passportInfo.dob = passportInfo.birthDateYear + '-' + passportInfo.birthDateMonth + '-' + passportInfo.birthDateDay;
+    //$window.log("passportInfo.dob: " + passportInfo.dob);
+
+    //
+    passportInfo.gender = track2.substring(20, 21);
+    //$window.log("passportInfo.gender: " + passportInfo.gender);
+
+    //
+    let expirationDate = track2.substring(21, 27);
+
+    const fullExpYearStr = currentYearPartialStr + expirationDate.substr(0, 2);
+
+    passportInfo.expirationDateYear = fullExpYearStr;
+
+    passportInfo.expirationDateMonth = expirationDate.substr(2, 2);
+    passportInfo.expirationDateDay = expirationDate.substr(4, 2);
+
+    //$window.log("passportInfo.expirationDateMonth: " + passportInfo.expirationDateMonth);
+    //$window.log("passportInfo.expirationDateDay: " + passportInfo.expirationDateDay);
+    //$window.log("passportInfo.expirationDateYear: " + passportInfo.expirationDateYear);
+  } catch (e) {
+    //call API logger
+  }
+  return passportInfo;
+}
+
+function specialCountryCodeMap(countryCode) {
+  let newCode = specialCountryCodeMapping[countryCode];
+  if (newCode != null) {
+    return newCode;
+  }
+  return countryCode;
+}
+
 export {
   parseDate,
   abbreviateString,
   shortenFfName,
-  getUniqueId
+  getUniqueId,
+  validatePNR,
+  parsePassportInfo,
+  unsubscribe
 }

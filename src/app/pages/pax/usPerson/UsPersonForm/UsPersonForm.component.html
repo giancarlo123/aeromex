@@ -1,0 +1,102 @@
+<app-navbar
+    [showStartOver]="true"
+    [showShortIcon]="true"
+></app-navbar>
+<div class="UsPersonForm text-am-white">
+  <div class="UsPersonForm-container" [ngClass]="{ 'UsPersonForm-container--keyboard-active': isShowKeyboard }">
+    <div class="UsPersonForm-title fs-64px">
+      {{ 'visaInfo.infoPass' | translate}} {{ currentPassenger?.firstName }}
+    </div>
+    <div class="UsPersonForm-subtitle fs-28px fw-light-x lh-38px">
+        {{ 'usPerson.pleaseCheckInfoComplete' | translate }}
+    </div>
+    <div class="UsPersonForm-content">
+      <div class="UsPersonForm-description">
+        <div class="UsPersonForm-image">
+          <img  alt="cubaAlert" src="../../../../../assets/images/cubaAlert.svg">
+        </div>
+        <div class="UsPersonForm-information fs-18px fw-regular lh-24px">
+          <span>{{ 'usPerson.havanaMng1' | translate }}</span>
+          <span>{{ 'usPerson.havanaMng2' | translate }}</span>
+          <span>{{ 'usPerson.havanaMng3' | translate }}</span>
+        </div>
+      </div>
+      <div class="UsPersonForm-form">
+          <form [formGroup]="infoUsPersonForm" (ngSubmit)="onSubmit()">
+            <div class="UsPersonForm-questions fs-22px">
+              <div class="UsPersonForm-radioQuestion">
+                <div class="UsPersonForm-question">
+                  <span>{{ 'usPerson.havanaisUs' | translate }}</span>
+                  <img alt="" src="../../../../../assets/images/help.svg">
+                </div>
+                <div class="UsPersonForm-radios">
+                  <div *ngFor="let item of radios">
+                    <label class="d-flex align-items-center gap-2">
+                      <input
+                        (change)="toggleAnswer()"
+                        class="UsPersonForm-control-radio"
+                        formControlName="usPersonAnswer"
+                        id="usPersonAnswer"
+                        type="radio"
+                        [value]="item.value"
+                      >
+                      {{ item.answer | translate }}
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="UsPersonForm-selectQuestion" *ngIf="radioAnswer">
+                <span>{{ 'usPerson.WhTrvlHav' | translate }}</span>
+                <div>
+                  <am-input-form
+                    (ngModelChange)="handleSelected()"
+                    [inputFullSize]="true"
+                    [showArrowRed]="true"
+                    [formControlName]="'usPersonReason'"
+                    [textControl]="formCtrl.usPersonReason"
+                    [formGroup]="infoUsPersonForm"
+                    [nameInput]="'usPersonReason'"
+                    [nameList]="'answersHavana'"
+                    [placeholder]="'usPerson.reason'"
+                  ></am-input-form>
+                </div>
+              </div>
+            </div>
+            <div class="UsPersonForm-content-checkbox fs-18px" *ngIf="radioAnswer && indexReason == 13">
+                <label class="custom-checkbox">
+                    <input
+                        (change)="toggleChecked()"
+                        [checked]="isChecked"
+                        formControlName="usPersonCheck"
+                        id="usPersonCheck"
+                        type="checkbox"
+                    />
+                    <span class="checkmark"></span>
+                </label>
+                {{ 'usPerson.havanaMng4' | translate }}
+            </div>
+          </form>
+      </div>
+    </div>
+  </div>
+  <div id="keyboard-content">
+  </div>
+</div>
+<div class="UsPersonForm-bannerLang text-am-white" *ngIf="currentLang != 'es_MX'">
+  <div class="UsPersonForm-img">
+    <img alt="" src="../../../../../assets/images/alertCircleWhite.svg">
+  </div>
+  <div class="UsPersonForm-text">
+    <span><b>{{ 'usPerson.havanaBanner1' | translate }}</b> {{ 'usPerson.havanaBanner2' | translate }}</span>
+  </div>
+</div>
+<app-am-footer
+    (back)="onBack()"
+    (continue)="onSubmit()"
+    [isDisbaleContinue]="infoUsPersonForm.invalid"
+    [showBack]="true"
+    [showContinue]="true"
+    textContinue="CONFIRMAR"
+    textOnBack="REGRESAR"
+>
+</app-am-footer>

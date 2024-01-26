@@ -3,300 +3,187 @@
     [showShortIcon]="true"
 ></app-navbar>
 <div class="Passport text-am-white">
-  <div class="Passport-container" [ngClass]="{ 'Passport-container--keyboard-active': isShowKeyboard }">
+  <div class="Passport-container">
     <div class="Passport-title fs-64px">
-        {{ 'Información de Homero' }}
+      {{ "visaInfo.infoPass" | translate }} {{currentPassenger?.firstName}}
     </div>
     <div class="Passport-description fs-28px fw-light-x lh-38px">
         {{ 'Por favor revisa y completa la información de tu pasaporte.' }}
     </div>
-    <div class="Passport-content">
-        <div class="Passport-contentScan">
-            <div class="Passport-scanning">
-                <div class="Passport-verified" *ngIf="scanPassport"
-                    [ngClass]="{ 'Passport-verified--correct': scanPassport, 'Passport-verified--incorrect': !scanPassport }"
-                >
-                    <div class="Passport-iconVerified">
-                        <img alt="" src="../../../assets/images/checked.svg">
-                    </div>
-                    <div class="Passport-textVerified fs-24px">
-                        <div>
-                            {{ 'Pasaporte verificado' }}
-                        </div>
-                    </div>
+  </div>
+
+  <div class="Passport-content" [ngClass]="{ 'Passport-container--keyboard-active': isShowKeyboard }">
+    <div class="Passport-contentScan">
+        <div class="Passport-scanning">
+            <div class="Passport-verified" *ngIf="isScannPassport"
+                [ngClass]="{ 'Passport-verified--correct': isScannPassport, 'Passport-verified--incorrect': !isScannPassport }"
+            >
+                <div class="Passport-iconVerified">
+                    <img alt="" src="../../../assets/images/checked.svg">
                 </div>
-                <div class="Passport-verified" *ngIf="!scanPassport" 
-                    [ngClass]="{ 'Passport-verified--correct': scanPassport, 'Passport-verified--incorrect': !scanPassport }"
-                >
-                    <div class="Passport-iconVerified">
-                        <img alt="" src="../../../assets/images/alertSimbol.svg">
-                    </div>
-                    <div class="Passport-textVerified fs-24px">
-                        <div>
-                            {{ 'Pasaporte no verificado' }}
-                        </div>
-                    </div>
-                </div>
-                <div class="Passport-info fs-22px text-am-blue-dark fw-regular lh-32px" *ngIf="scanPassport">
-                    <span>{{ 'Tu pasaporte ha sido escaneado con éxito y ahora es un documento verificado que agilizará tu abordaje.' }}</span>
-                    <div class="Passport-advertisement">
-                        <div>
-                            <img alt="" src="../../../assets/images/infoBlue.svg">
-                        </div>
-                        <span>{{ 'Si algún dato es incorrecto, puedes volver a escanear tu pasaporte.' }}</span>
-                    </div>
-                </div>
-                <div class="Passport-info fs-22px text-am-blue-dark fw-regular lh-32px" *ngIf="!scanPassport">
-                    <span>{{ 'Para que tu pasaporte sea un documento verificado, es necesario escanearlo.' }}</span>
-                    <div class="Passport-advertisement">
-                        <div>
-                            <img alt="" src="../../../assets/images/infoBlue.svg">
-                        </div>
-                        <span>{{ 'Si ingresas tu información de manera manual, deberá ser validada en mostrador.' }}</span>
-                    </div>
-                </div>
-                <div class="Passport-scanAgain" *ngIf="scanPassport">
-                    <div class="Passport-iconVerified">
-                        <img alt="" src="../../../assets/images/reloadPassport.svg">
-                    </div>
-                    <div class="Passport-textScanAgain fs-24px">
-                        <div>
-                            {{ 'Escanear de nuevo' }}
-                        </div>
-                    </div>
-                </div>
-                <div class="Passport-scanAgain" *ngIf="!scanPassport">
-                    <div class="Passport-iconScanAgain">
-                        <img alt="" src="../../../assets/images/passportScanHand.svg">
-                    </div>
-                    <div class="Passport-textScanAgain fs-24px">
-                        <div>
-                            {{ 'Escanear pasaporte' }}
-                        </div>
+                <div class="Passport-textVerified fs-24px">
+                    <div>
+                        {{ 'Pasaporte verificado' }}
                     </div>
                 </div>
             </div>
-            <div class="fs-22px">
-                <span class="Passport-enterDataManually">
-                    {{ 'O ingresar datos manualmente' }}
-                </span>
+            <div class="Passport-verified" *ngIf="!isScannPassport"
+                [ngClass]="{ 'Passport-verified--correct': isScannPassport, 'Passport-verified--incorrect': !isScannPassport }"
+            >
+                <div class="Passport-iconVerified">
+                    <img alt="" src="../../../assets/images/alertSimbol.svg">
+                </div>
+                <div class="Passport-textVerified fs-24px">
+                    <div>
+                        {{ 'Pasaporte no verificado' }}
+                    </div>
+                </div>
+            </div>
+            <div class="Passport-info fs-22px text-am-blue-dark fw-regular lh-32px" *ngIf="isScannPassport">
+                <span>{{ 'Tu pasaporte ha sido escaneado con éxito y ahora es un documento verificado que agilizará tu abordaje.' }}</span>
+                <div class="Passport-advertisement">
+                    <div>
+                        <img alt="" src="../../../assets/images/infoBlue.svg">
+                    </div>
+                    <span>{{ 'Si algún dato es incorrecto, puedes volver a escanear tu pasaporte.' }}</span>
+                </div>
+            </div>
+            <div class="Passport-info fs-22px text-am-blue-dark fw-regular lh-32px" *ngIf="!isScannPassport">
+                <span>{{ 'Para que tu pasaporte sea un documento verificado, es necesario escanearlo.' }}</span>
+                <div class="Passport-advertisement">
+                    <div>
+                        <img alt="" src="../../../assets/images/infoBlue.svg">
+                    </div>
+                    <span>{{ 'Si ingresas tu información de manera manual, deberá ser validada en mostrador.' }}</span>
+                </div>
+            </div>
+            <div class="Passport-scanAgain" *ngIf="isScannPassport">
+                <div class="Passport-iconVerified">
+                    <img alt="" src="../../../assets/images/reloadPassport.svg">
+                </div>
+                <div class="Passport-textScanAgain fs-24px" (click)="onToScannPassport()">
+                    <div>
+                        {{ 'Escanear de nuevo' }}
+                    </div>
+                </div>
+            </div>
+            <div class="Passport-scanAgain" *ngIf="!isScannPassport">
+                <div class="Passport-iconScanAgain">
+                    <img alt="" src="../../../assets/images/passportScanHand.svg">
+                </div>
+                <div class="Passport-textScanAgain fs-24px" (click)="onToScannPassport()">
+                    <div>
+                        {{ 'Escanear pasaporte' }}
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="Passport-form">
-            <form [formGroup]="passportForm" (ngSubmit)="onSubmit()">
-                <div class="Passport-field">
-                    <div class="Passport-label fs-22px">
-                        {{ 'Número' }}
-                    </div>
-                    <div class="Passport-input">
-                        <input
-                            appAmKeyboard
-                            autocomplete="off"
-                            class="form-control input-control"
-                            [currentFormGroup]="passportForm"
-                            formControlName="passportNumber"
-                            id="passportNumber"
-                            [isFloat]="false"
-                            [showNav]="true"
-                            type="text"
-                        >
-                    </div>
-                    <app-icon-form-correct
-                        className="Passport-formCorrect"
-                        idField="passportNumber"
-                        [nameForm]="passportForm"
-                    ></app-icon-form-correct>
-                </div>
-                <div class="Passport-field mt-4">
-                    <div class="Passport-label fs-22px">
-                        {{ 'País de emisión' }}
-                    </div>
-                    <div class="Passport-input">
-                        <input
-                            appAmKeyboard
-                            autocomplete="off"
-                            class="form-control input-control"
-                            [currentFormGroup]="passportForm"
-                            formControlName="countryOfIssue"
-                            id="countryOfIssue"
-                            [isFloat]="false"
-                            [showNav]="true"
-                            type="text"
-                        >
-                    </div>
-                    <app-icon-form-correct
-                        className="Passport-formCorrect"
-                        idField="countryOfIssue"
-                        [nameForm]="passportForm"
-                    ></app-icon-form-correct>
-                </div>
-                <div class="Passport-field mt-4">
-                    <div class="Passport-label fs-22px">
-                        {{ 'Nacionalidad' }}
-                    </div>
-                    <div class="Passport-input">
-                        <input
-                            appAmKeyboard
-                            autocomplete="off"
-                            class="form-control input-control"
-                            [currentFormGroup]="passportForm"
-                            formControlName="nationality"
-                            id="nationality"
-                            [isFloat]="false"
-                            [showNav]="true"
-                            type="text"
-                        >
-                    </div>
-                    <app-icon-form-correct
-                        className="Passport-formCorrect"
-                        idField="nationality"
-                        [nameForm]="passportForm"
-                    ></app-icon-form-correct>
-                </div>
-                <div class="Passport-field mt-4">
-                    <div class="Passport-label fs-22px">
-                        {{ 'Fecha de Expiración' }}
-                    </div>
-                    <div class="Passport-input-date d-flex align-items-center gap-1">
-                        <input
-                            appAmKeyboard
-                            autocomplete="off"
-                            class="Passport-date form-control input-control"
-                            [currentFormGroup]="passportForm"
-                            formControlName="expDay"
-                            id="expDay"
-                            [isFloat]="false"
-                            placeholder="DD"
-                            [showNav]="true"
-                            type="number"
-                        >
-                        <input
-                            appAmKeyboard
-                            autocomplete="off"
-                            class="Passport-date form-control input-control"
-                            [currentFormGroup]="passportForm"
-                            formControlName="expMonth"
-                            id="expMonth"
-                            [isFloat]="false"
-                            placeholder="MM"
-                            [showNav]="true"
-                            type="number"
-                        >
-                        <input
-                            appAmKeyboard
-                            autocomplete="off"
-                            class="Passport-date form-control input-control"
-                            [currentFormGroup]="passportForm"
-                            formControlName="expYear"
-                            id="expYear"
-                            [isFloat]="false"
-                            placeholder="YYYY"
-                            [showNav]="true"
-                            type="number"
-                        >
-                        <app-icon-form-correct
-                          className="Passport-formCorrect-date"
-                          idD="expDay"
-                          idM="expMonth"
-                          idY="expYear"
-                          [nameForm]="passportForm"
-                          [typeDate]="true"
-                        ></app-icon-form-correct>
-                    </div>
-                </div>
-                <div class="Passport-field mt-4">
-                  <div class="Passport-label fs-22px">
-                      {{ 'Genero' }}
-                  </div>
-                  <div class="Passport-input-radio">
-                    <div *ngFor="let item of genders">
-                      <label class="fs-22px d-flex align-items-center gap-2">
-                        <input
-                          class="Passport-control-radio"
-                          formControlName="selectedGender"
-                          id="selectedGender"
-                          type="radio"
-                          [value]="item"
-                        >
-                        {{ item }}
-                      </label>
-                    </div>
-                  </div>
-                </div>
-                <div class="Passport-field mt-4">
-                  <div class="Passport-label fs-22px">
-                      {{ 'Fecha de Nacimiento' }}
-                  </div>
-                  <div class="Passport-input-date d-flex align-items-center gap-1">
-                      <input
-                          appAmKeyboard
-                          autocomplete="off"
-                          class="Passport-date form-control input-control"
-                          [currentFormGroup]="passportForm"
-                          formControlName="birthDay"
-                          id="birthDay"
-                          [isFloat]="false"
-                          placeholder="DD"
-                          [showNav]="true"
-                          type="number"
-                      >
-                      <input
-                          appAmKeyboard
-                          autocomplete="off"
-                          class="Passport-date form-control input-control"
-                          [currentFormGroup]="passportForm"
-                          formControlName="birthMonth"
-                          id="birthMonth"
-                          [isFloat]="false"
-                          placeholder="MM"
-                          [showNav]="true"
-                          type="number"
-                      >
-                      <input
-                          appAmKeyboard
-                          autocomplete="off"
-                          class="Passport-date form-control input-control"
-                          [currentFormGroup]="passportForm"
-                          formControlName="birthYear"
-                          id="birthYear"
-                          [isFloat]="false"
-                          placeholder="YYYY"
-                          [showNav]="true"
-                          type="number"
-                      >
-                      <app-icon-form-correct
-                          className="Passport-formCorrect-date"
-                          idD="birthDay"
-                          idM="birthMonth"
-                          idY="birthYear"
-                          [nameForm]="passportForm"
-                          [typeDate]="true"
-                        ></app-icon-form-correct>
-                  </div>
-                </div>
-                <div class="Passport-field mt-4">
-                  <div class="Passport-label fs-22px">
-                      {{ 'Número KTN' }}
-                  </div>
-                  <div class="Passport-input">
-                      <input
-                          appAmKeyboard
-                          autocomplete="off"
-                          class="form-control input-control"
-                          [currentFormGroup]="passportForm"
-                          formControlName="numberKTN"
-                          id="numberKTN"
-                          [isFloat]="false"
-                          placeholder="Opcional"
-                          [showNav]="true"
-                          type="text"
-                      >
-                  </div>
-                </div>
-            </form>
+        <div class="fs-22px" *ngIf="isScannPassport" (click)="onToggleCaptureData()">
+            <span class="Passport-enterDataManually">
+                {{ 'O ingresar datos manualmente' }}
+            </span>
         </div>
     </div>
-  </div>
+    <div class="Passport-form">
+        <form [formGroup]="passportForm" (ngSubmit)="onSubmit()">
+            <am-input-form
+            [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+            [formControlName]= "'documentNumber'"
+            [formGroup]="passportForm"
+            [label] = "'Número'"
+            [nameInput] = "'documentNumber'"
+            [placeholder]="'Número'"
+            [textControl]="formCtrl.documentNumber"
+            [readOnly]= "isScannPassport"
+            ></am-input-form>
+
+            <am-select-form
+            [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+            [formControlName]= "'issuingCountry'"
+            [label] = "'País de emisión'"
+            [placeholder]="'País de emisión'"
+            [textControl]="formCtrl.issuingCountry"
+            [optionsSelect]="optionsSelect"
+            [readOnly]= "isScannPassport"
+            ></am-select-form>
+
+            <am-select-form
+            [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+            [formControlName]= "'nationality'"
+            [label] = "'Nacionalidad'"
+            [placeholder]="'Nacionalidad'"
+            [textControl]="formCtrl.nationality"
+            [optionsSelect]="optionsSelect"
+            [readOnly]= "isScannPassport"
+            ></am-select-form>
+
+            <am-date-form
+            [label]="'visaInfo.expirationDate'"
+            [formGroup]="passportForm"
+            [textControlDay]="formCtrl.expDay"
+            [nameInputDay]="'expDay'"
+            [placeholderDay]="'DD'"
+            [textControlMonth]="formCtrl.expMonth"
+            [nameInputMonth]="'expMonth'"
+            [placeholderMonth]="'MM'"
+            [textControlYear]="formCtrl.expYear"
+            [nameInputYear]="'expYear'"
+            [placeholderYear]="'YYYY'"
+            [textControlDate]="formCtrl.expirationDate"
+            [formControlName]="'expirationDate'"
+            [readOnly]= "isScannPassport"
+            ></am-date-form>
+
+            <div class="Passport-field mb-4">
+              <div class="Passport-label fs-22px">
+                  {{ 'Genero' }}
+              </div>
+              <div class="Passport-input-radio">
+                <div *ngFor="let item of genders">
+                  <label class="fs-22px d-flex align-items-center gap-2">
+                    <input
+                      class="Passport-control-radio"
+                      formControlName="selectedGender"
+                      type="radio"
+                      [value]="item.value"
+                      [attr.disabled]="isScannPassport ? true: null"
+                    >
+                    {{ item.label }}
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <am-date-form
+            [label]="'Fecha de Nacimiento'"
+            [formGroup]="passportForm"
+            [textControlDay]="formCtrl.birthDay"
+            [nameInputDay]="'birthDay'"
+            [placeholderDay]="'DD'"
+            [textControlMonth]="formCtrl.birthMonth"
+            [nameInputMonth]="'birthMonth'"
+            [placeholderMonth]="'MM'"
+            [textControlYear]="formCtrl.birthYear"
+            [nameInputYear]="'birthYear'"
+            [placeholderYear]="'YYYY'"
+            [textControlDate]="formCtrl.birthDate"
+            [formControlName]="'birthDate'"
+            [readOnly]= "isScannPassport"
+            ></am-date-form>
+
+            <am-input-form
+            [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+            [formControlName]= "'numberKTN'"
+            [formGroup]="passportForm"
+            [label] = "'Número KTN'"
+            [nameInput] = "'numberKTN'"
+            [placeholder]="'Número KTN'"
+            [textControl]="formCtrl.numberKTN"
+            ></am-input-form>
+
+        </form>
+    </div>
+</div>
   <div id="keyboard-content">
   </div>
 </div>

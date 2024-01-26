@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {AlertPremierDisclaimerComponent} from "@modals/alert-premier-disclaimer/alert-premier-disclaimer.component";
-import {ConfirmPremierDislaimerComponent} from "@modals/confirm-premier-dislaimer/confirm-premier-dislaimer.component";
+// import {ConfirmPremierDislaimerComponent} from "@modals/confirm-premier-dislaimer/confirm-premier-dislaimer.component";
 import { Passenger, Reservation } from '@app/models';
 import { Router } from '@angular/router';
 import { GlobalsService } from '@app/services/globals.service';
@@ -9,6 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { BagsWeight, StatusBag } from '@app/enums';
 import { ApiService } from '@app/services/api.service';
 import { BagAncillarieInt } from '@app/interfaces';
+import { PassengerService } from '@app/services/passenger.service';
 
 @Component({
   selector: 'app-premier',
@@ -24,13 +25,13 @@ export class PremierComponent implements OnInit {
   passengerSelected: Passenger[];
   reservation: Reservation;
   showBags25Kg: boolean = false;
-  showBannerPremier: boolean = false;
   totalAmountBags: number = 0;
 
   constructor(
     private modalService: NgbModal,
     private _router: Router,
     private _globalService: GlobalsService,
+    private _passengerService: PassengerService,
     private _traslateService: TranslateService,
     private _apiService: ApiService
     ) { }
@@ -45,7 +46,7 @@ export class PremierComponent implements OnInit {
 
    initPage() {
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
-    this.passengerSelected = this._globalService.getPassengers();
+    this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     this.getAncillaries();
   }
@@ -59,24 +60,24 @@ export class PremierComponent implements OnInit {
     const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._32KG && !bag.selected && !bag.used));
     return existsBags ? true : false;
   }
-  
+
   get countBagsSelected(){
     const existsBags = this.passengerSelected.filter(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._32KG && bag.selected && !bag.used));
     return existsBags?.length || 0;
   }
 
   get hasBags25KgNoPaid(){
-    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._25KG && !bag.used && !bag.redeemed && !bag.paid));
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._25KG && !bag.used && !bag.redeemed && bag.statusBag == StatusBag.TO_PAY));
     return existsBags ? true : false;
   }
 
   get hasBags25KgPrePaid(){
-    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._25KG && !bag.used && !bag.redeemed && bag.paid));
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._25KG && !bag.used && !bag.redeemed && bag.statusBag == StatusBag.PAID));
     return existsBags ? true : false;
   }
-  
+
   get hasBags20Kg(){
-    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._20KG && !bag.used));
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._20KG && !bag.used && bag.statusBag == StatusBag.PAID));
     return existsBags ? true : false;
   }
 
@@ -121,12 +122,16 @@ export class PremierComponent implements OnInit {
 
   onContinue() {
     if (this.existsBagsNotSelected) {
-      this._globalService.setPassengers(this.passengerSelected);
+      //this._globalService.setPassengers(this.passengerSelected);
       this._router.navigate(['/review-bags/luggageWeighing']);
     } else if (this.showBags25Kg && this.hasBags25KgNoPaid) {
       this._router.navigate(['/payment/paymentSelect']);
     } else if (!this.showBags25Kg) {
-      this.openModalPremierDisclaimer(!this.existsBagsNotSelected);
+      if (this.hasBags25KgPrePaid || this.hasBags20Kg) {
+        this.showBags25Kg = true;
+      } else {
+        this.openModalPremierDisclaimer(!this.existsBagsNotSelected);
+      }
     } else {
       this._router.navigate(['/review-bags/luggageWeighing']);
     }
@@ -145,7 +150,7 @@ export class PremierComponent implements OnInit {
 
     modalRef.componentInstance.options = {
       buyMoreBags: typeModal,
-      hasPrePaidBags: this.hasBags25KgPrePaid,
+      hasPrePaidBags: this.hasBags25KgPrePaid || this.hasBags20Kg,
       totalBags32: this.getTotalBagsgSelected(BagsWeight._32KG)
     };
 
@@ -172,7 +177,7 @@ export class PremierComponent implements OnInit {
         keyboard : false
       });
 
-    
+
   } */
   //#endregion Events
 }

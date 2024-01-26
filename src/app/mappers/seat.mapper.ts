@@ -11,28 +11,27 @@ export class SeatMapsMapper {
 
     if (res) {
       this.seatMaps = this.parseJson(res);
-      
+
       if (!this.seatMaps[0].seatMap || !this.seatMaps[0].seatSummary || !this.seatMaps[0].sectionInfo) {
         return [];
       }
     }
-    
     return this.seatMaps;
   }
 
   private static parseJson(seatJson) {
     let seatMaps = [];
     let legs = seatJson._collection;
-
+    let seatC:any
     for (let index = 0; index < legs.length; index++) {
       this.parseLeg(legs[index], index, seatMaps);
+      seatC = seatMaps
     }
-
-    return seatMaps;
+    return seatC;
   }
 
   private static parseLeg(leg, legIndex, seatMaps) {
-    let seatMap = [];
+    let seatMap = {};
     let sectionInfo = [];
     let sections = leg.sections._collection;
     seatMaps[legIndex] = {
@@ -43,15 +42,14 @@ export class SeatMapsMapper {
       seatSelectionFee: leg.seatSelectionFee,
       status: leg.status
     };
-
     for (let index = 0; index < sections.length; index++) {
-      this.parseSection(sections[index], seatMap, sectionInfo);
+      this.parseSection(sections[index], seatMap, sectionInfo,index);
     }
   }
 
-  private static parseSection(section, seatMap, sectionInfo) {
+  private static parseSection(section, seatMap, sectionInfo,index) {
     let sectionCode = this.convertSectionCode(section);
-    sectionInfo[sectionCode] = section;
+     sectionInfo[index] = section;
     let rows = section.rows._collection;
 
     for (let index = 0; index < rows.length; index++) {
@@ -75,6 +73,11 @@ export class SeatMapsMapper {
     seat.section = sectionCode;
     seat.assigned = false;
     seat.currentAssigned = false;
+    if(seat.choice.currency){
+      seat.cost = seat.choice.currency.base;
+    }else{
+      seat.cost = 0;
+    }
 
     if (setSectionInfo)
       seat.sectionInfo = sectionCode;

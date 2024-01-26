@@ -21,13 +21,13 @@ export class LuggageRulesComponent implements OnInit {
   constructor(private router: Router, private localServ: LocalDataService, private apiService: ApiService
     , private global: GlobalsService, private traslateService: TranslateService,) {
     this.selectedTrip = this.global.getReservation();
-    this.apiService.getKioskProfile().subscribe((res) =>
+    /*this.apiService.getKioskProfile().subscribe((res) =>
       res._collection.forEach(element => {
         if (element.name == 'Location') {
           this.location = element;
         }
       })
-    )
+    )*/
 
   }
 
@@ -35,11 +35,13 @@ export class LuggageRulesComponent implements OnInit {
     // this.selectButton(this.selectedButton,1);
     setTimeout(() => {
       let language = this.traslateService.currentLang;
+      console.log(language,' lsdkjhfhskjhsdfk')
       this.language = language.replace('-', '_')
       this.cabin = ('Y' === this.selectedTrip.flightSummary._bookingCabin) ? "MAIN" : "PREMIER";
       if (this.location.value == 'MEX')
         this.location = 'MEXICO'
       this.luggageRulesData = this.localServ.bagRules[this.location][this.cabin][this.language]
+      console.log(this.language,this.cabin,this.luggageRulesData )
     }, 100);
 
   }

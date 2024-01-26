@@ -19,7 +19,7 @@ export class AmKeyboardService {
   private divRoot: HTMLElement;
   private _isShow: boolean = false;
   public isShow$: Subject<boolean> = new Subject<boolean>();
-
+  public acceptList = ['number', 'text', 'password']
   constructor(
       private componentFactoryResolver: ComponentFactoryResolver,
       private injector: Injector,
@@ -62,7 +62,8 @@ export class AmKeyboardService {
       showNavigateBar: boolean = false,
       nameList: string = '',
       isFloat: boolean = true,
-      isDarkTheme = false): void {
+      isDarkTheme = false,
+      contentKeyboard): void {
     if (this.keyboardRef){
       this.keyboardRef.instance.type = type;
       this.keyboardRef.instance.inputReference = inputReference;
@@ -82,19 +83,21 @@ export class AmKeyboardService {
       this.keyboardRef.instance.nameList = nameList;
       this.appRef.attachView(this.keyboardRef.hostView)
       const domElem = (this.keyboardRef.hostView as EmbeddedViewRef<any>).rootNodes[0] as HTMLElement;
+      console.log('[domElem]',domElem)
       this.keyboardRef.instance.isFloat = isFloat;
       this.keyboardRef.instance.isDarkTheme = isDarkTheme;
-      if(isFloat) {
-        const element: HTMLElement = document.createElement('div');
-        this.divRoot = element;
-        element.appendChild(domElem);
-        document.body.appendChild(element);
-      }
-      else{
-        const displayKeyboard = document.getElementById('keyboard-content');
-        displayKeyboard.appendChild(domElem);
-        this.divRoot = displayKeyboard;
-
+      if (this.acceptList.includes(type)) {
+          if (isFloat) {
+              const element: HTMLElement = document.createElement('div');
+              //element.setAttribute('class','am-keyboard-float')
+              this.divRoot = element;
+              element.appendChild(domElem);
+              document.body.appendChild(element);
+          } else {
+              const displayKeyboard = document.getElementById(contentKeyboard);
+              displayKeyboard.appendChild(domElem);
+              this.divRoot = displayKeyboard;
+          }
       }
       this.isShow = true;
     }

@@ -1,0 +1,9 @@
+<div class="FlightStatusAlert-containerAlert fw-medium-x lh-30px">
+  <img alt="" class="FlightStatusAlert-iconAlert" src="../../../../../assets/images/Alert-icon.svg" />
+  <div *ngIf="isCancel"> <!-- srIropsCtrl.cancelado -->
+    {{ "srIrops.cancelledFlight" | translate }}
+  </div>
+  <div *ngIf="!isCancel"> <!-- !srIropsCtrl.cancelado -->
+    {{ "srIrops.changeFlight" | translate }}
+  </div>
+</div>

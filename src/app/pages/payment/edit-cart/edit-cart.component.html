@@ -9,7 +9,7 @@
   <div class="EditCart-title fs-32px">
     {{ 'Tu carrito' }}
   </div>
-  <div class="EditCart-item fs-22px" *ngFor="let item of items">
+  <div class="EditCart-item fs-22px" *ngFor="let item of cart?.items">
     <div class="EditCart-quantityName">
       <div class="EditCart-quantity">
         {{ item.quantity }}
@@ -21,7 +21,7 @@
     <div class="EditCart-costClose">
       <div class="EditCart-cost">
         <div>
-          ${{ item.cost }}
+          {{ item.subtotal | currency }}
         </div>
         <div class="fs-18px opacity-60">
           {{ item.currency }}
@@ -40,8 +40,10 @@
 </div>
 <app-am-footer
   (back)="onBack()"
-  [flow]="flowFooter.PAYMENT"
   [showBack]="true"
   [showContinue]="false"
-  [showTotal]="true">
-</app-am-footer>
+  [showTotal]="true"
+  textOnBack="REGRESAR"
+  [totalFooter]="this.cart?.total"
+  [currencyCode]="this.cart?.currencyCode"
+></app-am-footer>

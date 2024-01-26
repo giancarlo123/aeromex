@@ -4,9 +4,11 @@ import { BagTagPrintingConfirmComponent } from './bag-tag-printing-confirm/bag-t
 import { LuggageWeighingComponent } from './luggage-weighing/luggage-weighing.component';
 import { LuggageRulesComponent } from './luggage-rules/luggage-rules.component';
 import { PrintBagTagComponent } from './print-bag-tag/print-bag-tag.component';
-import {BagSelectionComponent} from "pages/bags/bag-selection/bag-selection.component";
-import {BagsDropOffResultComponent} from "pages/bags/bags-drop-off-result/bags-drop-off-result.component";
+import { BagSelectionComponent } from "./bag-selection/bag-selection.component";
+import { BagsDropOffResultComponent } from "pages/bags/bags-drop-off-result/bags-drop-off-result.component";
 import { PremierComponent } from './premier/premier.component';
+import { BagSelectionCarryonComponent } from './bag-selection-carryon/bag-selection-carryon.component';
+import { LuggageWeighingCarryOnComponent } from './luggage-weighing-carryon/luggage-weighing-carryon.component';
 
 const routes: Routes = [
   {
@@ -32,11 +34,18 @@ const routes: Routes = [
   {
     path: 'bagsDropOffResult',
     component: BagsDropOffResultComponent
-  }
-  ,
+  },
   {
     path: 'bagsPremier',
     component: PremierComponent
+  },
+  {
+    path: 'bagSelectionCarryon',
+    component: BagSelectionCarryonComponent
+  },
+  {
+    path: 'luggageWeighingCarryOn',
+    component: LuggageWeighingCarryOnComponent
   }
 ];
 

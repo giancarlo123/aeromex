@@ -1,4 +1,4 @@
-@import "src/assets/theme/variables";
+@import "variables";
 .am-keyboard {
   align-items: center;
   display: flex;
@@ -7,45 +7,70 @@
   justify-content: center;
   width: 100%;
 }
+
 .am-keyboard-position{
   bottom: 125px;
   left: 0;
   position: absolute;
+  z-index: 2000;
 }
+
 .am-keyboard-navigation {
   display: flex;
   height: 75px;
   justify-content: space-between;
   width: 100%;
 }
+
 .am-navigate-button {
   background: transparent;
   color: rgba($blue-light, 0.8);
   border: none;
 }
+
 .am-keyboard-numeric {
   display: flex;
   flex-direction: row;
   justify-content: center;
   width: 100%;
 }
+
 .keyboard-select {
   height: 425px;
   overflow-y: scroll;
 }
+
 .am-select {
   overflow-y: scroll;
   height: 100%;
+  width: 100%;
+  ::-webkit-scrollbar {
+    display: none;
+  }
 }
+
 .am-select li {
-  border-top: solid 1px #ddd;
-  border-bottom: solid 1px #ddd;
-  color: #002B5C;
+  color: $grey-dark;
   font-size: 42px;
-  height: 60px;
+  // height: 60px; //Verificar afectación en otras vistas
   list-style: none;
   margin: 0;
   padding: 0;
   text-align: center;
-  width: 868px;
+  width: 90%;
+}
+
+.selected {
+  border-top: solid 1px #ddd;
+  border-bottom: solid 1px #ddd;
+  color: $am-blue !important;
+  font-size: 48px;
+  transform: scale(1.2);
+}
+
+.keyboard-ajustText {
+  li {
+    font-size: 24px;
+    margin-bottom: 35px;
+  }
 }

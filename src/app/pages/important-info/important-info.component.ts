@@ -1,8 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { PAX_TYPE } from '@app/enums';
+import { Passenger, Reservation } from '@app/models';
+import { Infant } from '@app/models/infant.model';
 import { ApiService } from '@app/services/api.service';
 import { GlobalsService } from '@app/services/globals.service';
+import { PassengerService } from '@app/services/passenger.service';
+import { unsubscribe } from '@app/utils';
 import { ProhibitedObjectsInt } from '@interfaces/';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-important-info',
@@ -10,6 +16,7 @@ import { ProhibitedObjectsInt } from '@interfaces/';
   styleUrls: ['./important-info.component.scss']
 })
 export class ImportantInfoComponent implements OnInit {
+
   important: Array<ProhibitedObjectsInt> = [
     {
       description: "importantInfo.bagNotContaint.flammable",
@@ -52,48 +59,74 @@ export class ImportantInfoComponent implements OnInit {
       image: 'gases',
     }
   ];
-  pnrLookup: any;
-  cartId: string;
+
+   //#region Vars
+   pnrLookup: Reservation[];
+   passengers: Array<Passenger> = [];
+   currentPassenger: Passenger;
+   subs: Subscription[] = [];
+
+   //#endregion Vars
 
   constructor(
-    private router: Router,
-    private apiServ: ApiService,
-    private globalServ: GlobalsService
-  ) {
-    this.pnrLookup = this.globalServ.getPNRLookup();
-    this.cartId = this.pnrLookup[0]?._apiCart?._cartId;
+    private _router: Router,
+    private _apiServ: ApiService,
+    private _passengerService: PassengerService,
+    private _globalServ: GlobalsService
+  ) {}
+
+  ngOnInit(): void { //A esta vista solo se llega si hay pasajeros para checkin
+    this.initPage();
   }
 
-  ngOnInit(): void {
+  ngOnDestroy(): void {
+    unsubscribe(this.subs);
+  }
+
+  //#region Functions internals
+  initPage() {
+    this.pnrLookup = this._globalServ.getPNRLookup();
+    this.passengers = this._globalServ.getPassengers();
+    this.currentPassenger = this._passengerService.getCurrentPassenger();
+  }
+
+  hasPassengerToDocumentScan(){
+    //se evaluan los pasajeros seleccionados y los infantes de los pasajeros seleccionados
+    let passengersToScan = this._passengerService.getPassengerSelection().filter(x=> !x.travelDocument?.passportScanned);
+    let passengersWhitInfants = this._passengerService.getPassengerSelection().filter(x=> x.hasInfant);
+    let infantsToScan = [];
+    for(let passenger of passengersWhitInfants){
+      const allInfants = this.passengers.filter(x=> x.paxType == PAX_TYPE.INFANT);
+      const infantToScan = allInfants?.find((x:any)=> x.adultAssociate.id == passenger.id);
+      if(infantToScan){
+        infantsToScan.push(infantToScan);
+      }
+    }
+    return passengersToScan ? true : (infantsToScan.length > 0 ? true : false);
   }
 
   onBack() {
-    this.router.navigate(['/choose-passagers']);
+    this._router.navigate(['/choose-passagers']);
   }
 
   onContinue() {
-    this.router.navigate(['/seat']);
-
-    this.apiServ.checkin(this.cartId).subscribe({
-      next: (res) => {
-        console.log('res checkin ', res);
-
-        if (res.mustOfferOverbooking) {
-          this.globalServ.setOverbookingFlow(true);
-        } else {
-          this.globalServ.setOverbookingFlow(false);
+    if(this.pnrLookup[0].flightSummary.isDomestic){
+      this._router.navigate(['/seat']);
+    }else{ //internacional
+      if(this.hasPassengerToDocumentScan()){
+          this._router.navigate(['/pax/scanPassport']);
+      }else{
+        if(this.pnrLookup[0].toHavana){
+          this._router.navigate(['/pax/usPerson/formUsPerson']);
+        }else{
+          this._router.navigate(['/seat']);
         }
-
-        if (res.issuedBagTags && res.issuedBagTags.length > 0) {
-          this.globalServ.setCurrentBagTag(res.issuedBagTags[0]);
-        }
-    
       }
-    });
+    }
   }
 
   onViewPrivacy() {
-    this.router.navigate(['/information/privacy-policy'])
+    this._router.navigate(['/information/privacy-policy'])
   }
 
 }

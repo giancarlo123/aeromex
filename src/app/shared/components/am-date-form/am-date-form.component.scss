@@ -1,0 +1,35 @@
+@import 'variables';
+
+.AmInputForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  align-items: center;
+
+  &-label {
+    width: 27%;//250px;
+  }
+
+  .AmInputForm-content-input{
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    width: 45%;//384px;
+
+    input {
+      color: black;
+      height: 50px;
+      width: 95px;
+
+      &.input--error {
+        background: $yellow-error;
+      }
+
+      &:read-only{
+        background-color: $grey-medium-before
+      }
+    }
+  }
+
+}

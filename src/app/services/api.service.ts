@@ -2,24 +2,32 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '@env/environment';
-import { AncillariesInt, ExtrasBagsAncillarieInt, KioskProfileInt, PNRLookupInt } from '@interfaces/';
+import {
+  AncillariesInt, BoardingPassInt,
+  ExtrasBagsAncillarieInt,
+  PNRLookupInt
+} from '@interfaces/';
 import { map } from 'rxjs/operators';
 import { Reservation } from '@app/models/reservation.model';
 import { CartPNRUpdate } from '@app/models/cart/cart-pnr-update.model';
 import { Segment } from '@app/models/cart/segment.model';
-import { PnrLookUpMapper } from '@app/mappers';
+import {AdminMapper, PnrLookUpMapper} from '@app/mappers';
 import { PassengerMapper } from '@app/mappers/passenger.mapper';
 import { CheckInResultInt } from '@app/interfaces/passenger.interface';
 import { ProfileMapper } from '@app/mappers/profile.mapper';
 import { AncillariesMapper } from '@app/mappers/ancillaries.mapper';
 import { GlobalsService } from './globals.service';
+import {AdminModel, Passenger} from "@app/models";
+import {Admin} from "@app/enums";
+import { CartMapper } from '@app/mappers/cart.mapper';
+import { PaxMapper } from '@app/mappers/pax.mapper';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ApiService {
   url = `${environment.urlApi}`;
-  kioskProfile: KioskProfileInt;
+
   constructor(
     private http: HttpClient,
     private _globalService: GlobalsService
@@ -67,30 +75,7 @@ export class ApiService {
     );
   }
 
-  getKioskProfile(kioskId: string = 'ATOMEXK01'): Observable<KioskProfileInt> {
-    const timeOfRequest = new Date().getTime().toString();
-    const p = {
-      timeOfRequest,
-      pos: 'kiosk',
-      store: 'MX',
-      overrideTsa: 'true',
-      overrideDocv: 'false',
-      kioskId,
-      uiVersion: '4.5.19-109',
-      location: 'MEX',
-      currency: 'MXN',
-      paymentEnabled: 'true',
-      premiereUpgrade: 'false',
-      volunteerOffer: 'false',
-      id: kioskId,
-    };
 
-    const params = new HttpParams({ fromObject: p });
-
-    return this.http
-      .get<KioskProfileInt>(`${this.url}/kiosk-profile`, { params })
-      .pipe(map((res: KioskProfileInt) => res as KioskProfileInt));
-  }
 
   reprintBoardingPasses(parameters: {
     pnrCode: string;
@@ -98,20 +83,23 @@ export class ApiService {
     legCode: string;
     passengerIds: string[];
   }): Observable<any> {
-    const { pnrCode, language, legCode } = parameters;
+    const { pnrCode, language, legCode, passengerIds } = parameters;
     let paxId = '';
-    for (let id of parameters.passengerIds) {
-      paxId += `&paxId${id}`;
-    }
-    //parameters += '&paxId=' + input.passengerIds[0];
+    let paramsConcat = '';
     const params = new HttpParams({
-      fromObject: { language: language.toUpperCase(), legCode, paxId },
+      fromObject: { language: language.toUpperCase(), legCode }
     });
+    for (let id of passengerIds) {
+      paxId += `&paxId=${id}`;
+    }
+    console.log('[PARAMS]: ', params.toString())
+    paramsConcat = params.toString() + paxId;
     return this.http
-      .get<any>(`${this.url}/boarding-passes/${pnrCode}`, { params })
+      .get<any>(`${this.url}/boarding-passes/${pnrCode}?${paramsConcat}`)
       .pipe(
-        map((res) => {
+        map((res: BoardingPassInt) => {
           console.log('[response -> reprintBoardingPasses]', res);
+          return PnrLookUpMapper.mapBoardinPass(res);
         })
       );
   }
@@ -137,7 +125,6 @@ export class ApiService {
       currency: 'MXN',
       paymentEnabled: 'true',
     };
-
     const body: any = {
       _meta: {
         class: 'PurchaseOrder',
@@ -147,12 +134,10 @@ export class ApiService {
       paymentInfo: paymentAmount,
       authorizationResult: authResponse,
     };
-
     const params = new HttpParams({ fromObject: p });
-
     return this.http.post<any>(`${this.url}/po`, body, { params }).pipe(
       map((res) => {
-        return new PassengerMapper().checkIn(res);
+        return new PassengerMapper().checkIn(res,this._globalService.getPNRLookup());
       })
     );
   }
@@ -179,8 +164,55 @@ export class ApiService {
       .get<AncillariesInt>(`${this.url}/ancillaries`, { params })
       .pipe(
         map((res) => {
-          return AncillariesMapper.getAncillaries(res);
+          const ancillaries =  AncillariesMapper.getAncillaries(res);
+          this._globalService.setAncillaries(ancillaries);
+          return ancillaries;
         })
       );
   }
+
+  updateCartInfo(resevation: Reservation) {
+    const cartId = resevation.flightSummary.cartId;const timeOfRequest = new Date().getTime().toString();
+    const p = {
+      timeOfRequest,
+      pos: 'kiosk',
+      store: 'mx',
+      overrideTsa: 'true',
+      overrideDocv: 'true',
+      uiVersion: 'E1.6.3-956',
+      location: 'MEX',
+      currency: 'MXN',
+      paymentEnabled: 'true',
+      languageUI: 'es_MX',
+      //premiereUpgrade: 'false',
+      //volunteerOffer: 'false',
+      cartId,
+    };
+
+    return this.http.put(`${this.url}/carts/${cartId}`,CartMapper.mapPasengerToRequest(resevation), {params: p})
+  }
+
+  updateServerTimaticInfo(passenger: Passenger) {
+    const lookupPNR = this._globalService.getPNRLookup();
+    const reservation = lookupPNR[0];
+    const cartId = reservation.flightSummary.cartId
+    const updatePaxDetailsInput = PaxMapper.mapUpdateServerTimaticInfoRequest(reservation,passenger);
+    const timeOfRequest = new Date().getTime().toString();
+    const p = {
+      timeOfRequest,
+      pos: 'kiosk',
+      store: 'mx',
+      overrideTsa: 'true',
+      overrideDocv: 'true',
+      uiVersion: 'E1.6.3-956',
+      location: 'MEX',
+      currency: 'MXN',
+      paymentEnabled: 'true',
+      languageUI: 'es_MX',
+      cartId,
+    };
+    return this.http.put(`${this.url}/carts/${cartId}`,updatePaxDetailsInput, {params: p})
+  }
+
+
 }

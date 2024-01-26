@@ -1,0 +1,17 @@
+@import 'variables';
+
+.FormErrorMessage-content {
+    //width: 300px;
+
+    .FormErrorMessage{
+      color: $yellow-error;
+      width: 100%;
+    }
+}
+
+.contactInformationMessage {
+
+    .FormErrorMessage{
+      margin-left: 20px;
+    }
+}

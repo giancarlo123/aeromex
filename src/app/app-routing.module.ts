@@ -1,10 +1,12 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { StorageGuard } from './security/storage.guard';
 
 const routes: Routes = [
   {
     path: '',
-    loadComponent: () => import('./pages/initial/initial.component').then(m => m.InitialComponent)
+    loadComponent: () => import('./pages/initial/initial.component').then(m => m.InitialComponent),
+
   },
   {
     path: 'languages',
@@ -13,6 +15,10 @@ const routes: Routes = [
   {
     path: 'pnr-lookup',
     loadComponent: () => import('./pages/code-reservation/code-reservation.component').then(m => m.CodeReservationComponent)
+  },
+  {
+    path: 'notice-child',
+    loadChildren: () => import('./pages/notice-child/notice-child.module').then(m => m.NoticeChildModule)
   },
   {
     path: 'find-destination',
@@ -40,14 +46,17 @@ const routes: Routes = [
   },
   {
     path: 'information',
+    canActivate: [StorageGuard],
     loadChildren: () => import('./pages/important-info/important-info.module').then(m => m.ImportantInfoModule)
   },
   {
     path: 'payment',
+    canActivate: [StorageGuard],
     loadChildren: () => import('./pages/payment/payment.module').then(m => m.PaymentModule)
   },
   {
     path: 'seat',
+    canActivate: [StorageGuard],
     loadChildren: () => import('pages/seats/seats.module').then(m => m.SeatsModule)
   },
   {
@@ -56,6 +65,7 @@ const routes: Routes = [
   },
   {
     path: 'review-bags',
+    canActivate: [StorageGuard],
     loadChildren: () => import('./pages/bags/bags.module').then(m => m.BagsModule)
   },
   {
@@ -63,8 +73,29 @@ const routes: Routes = [
     loadChildren: () => import('./pages/printing-boarding-passes/printing-boarding-passes.module').then(m => m.PrintingBoardingPassesModule)
   },
   {
+    path: 'printingBoardinPasses2',
+    loadChildren: () => import('./pages/printing-boarding-passes2/printing-boarding-passes2.module').then(m => m.PrintingBoardingPassesModule2)
+  },
+  {
+    path: 'printingBoardinPasses3',
+    loadChildren: () => import('./pages/printing-boarding-passes3/printing-boarding-passes3.module').then(m => m.PrintingBoardingPassesModule3)
+  },
+  {
     path: 'pax',
+    canActivateChild: [StorageGuard],
     loadChildren: () => import('./pages/pax/pax.module').then(m => m.PaxModule)
+  },
+  {
+    path: 'srIrops',
+    loadChildren: () => import('./pages/srIrops/srIrops.module').then(m => m.SrIropsModule)
+  },
+  {
+    path: 'admin',
+    loadComponent: () => import('./pages/admin/admin.component').then(m => m.AdminComponent)
+  },
+  {
+    path: 'cuss',
+    loadComponent: () => import('./cuss/pocEmbross.component').then(m => m.EmbrossComponent)
   },
   {
     path: '**',

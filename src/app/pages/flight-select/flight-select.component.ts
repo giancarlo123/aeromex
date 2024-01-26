@@ -133,10 +133,9 @@ export class FlightSelectComponent implements OnInit {
     return abording;
   }
 
-  getPassengers(pnrLookUp: Reservation[],index) {
+  setPassengers(pnrLookUp: Reservation[],index) {
     const passengers = pnrLookUp[index].passengers;
     this.passengersList = passengers;
-    this.global.setPassengers(passengers);
   }
 
   loadImage(arrival: DestinationModel) {
@@ -157,12 +156,12 @@ export class FlightSelectComponent implements OnInit {
     let tripSelected: null | Segment = null
     if (type == 'returning') {
       tripSelected = this.trip[1].segments[0];
-      this.getPassengers(this.global.getPNRLookup(),1);
+      this.setPassengers(this.global.getPNRLookup(),1);
       this.global.setReservation(this.trip[1]);
       this.global.setSelectedTrip(tripSelected);
     } else {
       tripSelected = this.trip[0].segments[0];
-      this.getPassengers(this.global.getPNRLookup(),0);
+      this.setPassengers(this.global.getPNRLookup(),0);
       this.global.setReservation(this.trip[0]);
       this.global.setSelectedTrip(tripSelected);
     }

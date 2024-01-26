@@ -1,0 +1,25 @@
+<app-navbar
+  [showLanguagesButton]="false"
+  [showSkyPriority]="false"
+  [status]="80"
+  [showStartOver]="true"
+  >
+</app-navbar>
+<div class="AMPayment--wrapper">
+  <div class="AMPayment--status">
+    <am-status-payment type="error"
+    title="Pago rechazado"
+    message="Por favor, verifica que el NIP ingresado sea correcto.">
+  </am-status-payment>
+  </div>
+</div>
+<app-am-footer
+  [showBack]="true"
+  [showContinue]="true"
+  [showTotal]="false"
+  textOnBack="REGRESAR"
+  [textContinue]="'Volver a Intentar'"
+  (back)="onBack()"
+  (continue)="onContinue()"
+
+></app-am-footer>

@@ -1,0 +1,47 @@
+@import "variables";
+
+.Bags20kgOnlyWebAppModal {
+    border-radius: 12px;
+    height: 604px;
+    padding: 30px 64px 60px 64px;
+    position: relative;
+    width: 926px;
+}
+
+.Bags20kgOnlyWebAppModal-close {
+    background: transparent;
+    border: none;
+    outline: none;
+    position: absolute;
+    right: 20px;
+    top: 30px;
+}
+
+.Bags20kgOnlyWebAppModal-image {
+    background: $white;
+    border-radius: 50%;
+    height: 166px;
+    width: 166px;
+
+    img:last-child {
+        height: 45px;
+        width: 45px;
+        position: absolute;
+        bottom: 0;
+        right: 4px;
+    }
+}
+
+.Bags20kgOnlyWebAppModal-button {
+    border-radius: 8px;
+    box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.05), 0px -5px 10px 0px rgba(0, 0, 0, 0.05);
+    color: $blue-medium;
+    font-size: 24px;
+    padding: 32px 20px;
+}
+
+/* Modal Bags 20kg */
+::ng-deep .Bags20kgOnlyWebAppModal-content .modal-dialog {
+    max-width: 926px;
+}
+/* Fin: Modal Bags 20kg */
