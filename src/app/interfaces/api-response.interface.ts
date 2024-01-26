@@ -1,4 +1,4 @@
-import {BagsWeight, CHECKIN_STATUS, FARES_FAMILY, FLIGHT_STATUS, GROUP_CODE, MARKET_FLIGHT, REGION_KEY} from "@app/enums";
+import {BagsWeight, CHECKIN_STATUS, FARES_FAMILY, FLIGHT_STATUS, GROUP_CODE, MARKET_FLIGHT, PAX_TYPE, REGION_KEY} from "@app/enums";
 
 export interface Meta {
     class: string;
@@ -514,7 +514,7 @@ export interface BookedTravelerInt {
     overBookingInfo?: any;
     passengerType: string;
     paxInfo?: any;
-    paxType: string;
+    paxType: PAX_TYPE;
     phones: Phones;
     prefix?: any;
     priorityBySegmentCollection?: any;

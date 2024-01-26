@@ -113,7 +113,6 @@ this.getSeapMap();
   getPassengers(pnrLookUp: Reservation[]) {
     const passengers = pnrLookUp[0].passengers;
     this.passengersList = passengers;
-    this.global.setPassengers(passengers);
   }
 
   loadImage(arrival: DestinationModel) {

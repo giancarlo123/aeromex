@@ -17,7 +17,7 @@
       Recidencia
     </div>
     <div>
-      <form [formGroup]="formResidence" novalidate class="w-75">
+      <form [formGroup]="formResidence" class="w-75">
         <div class="d-flex align-items-center" >
           <label for="residence" class="fs-20px">
             País de residencia
@@ -49,5 +49,6 @@
 <app-am-footer
   [showBack] ="true"
   [showContinue]="true"
+  (continue)="onSubmit()"
   [isDisbaleContinue]="formResidence.invalid"
 ></app-am-footer>

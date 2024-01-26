@@ -102,14 +102,14 @@ export class VisaComponent implements OnInit {
   }
 
   goToPage(){
-    const passengers = this._globalService.getPassengers();
+    const passengers = this._passengerService.getPassengerSelection(true);
     const positionCurrentPassenger = this._passengerService.getPositionCurrentPassenger();
     if( positionCurrentPassenger == (passengers.length - 1)){
       this._router.navigate(['/seat']); //paxVisaInfo
     }else{
       const nextPosition = positionCurrentPassenger + 1;
       this._passengerService.setPositionCurrentPassenger(nextPosition)
-      this._router.navigate(['/pax/contactInformation']); //paxVisaInfo
+      this._router.navigate(['/pax/passportScanned']); //paxVisaInfo
     }
   }
 
@@ -138,7 +138,7 @@ export class VisaComponent implements OnInit {
 
   onSubmit() {
     this.currentPassenger.visaInfoCapture = this.visaForm.value;
-    this._passengerService.setPaxInfo(this.currentPassenger);
+    //this._passengerService.setPassenger(this.currentPassenger);
     if (this.formCtrl.hasVisa.value) {
       //this._router.navigate(['/pax/timatic']); //paxVisaInfo
     }else if (this.formCtrl.visaEta.value) {
