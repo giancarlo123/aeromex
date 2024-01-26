@@ -273,6 +273,6 @@ export class ChoosePassagersComponent implements OnInit {
   setClassFareSeat() {
     return this.fareFamilyTextColor;
   }
-
+  //cambio chiquito
 }
 
