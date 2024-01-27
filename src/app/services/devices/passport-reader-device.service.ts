@@ -6,6 +6,7 @@ import { DeviceManager,DeviceStatus,deviceIds,TraceLevels, AppManager } from 'sr
 import {CloudsService} from "@services/clouds.service";
 import { parsePassportInfo } from '@utils/index'
 import {PassportInfoInt} from "@interfaces/*";
+import { PAX_TYPE } from '@app/enums';
 
 @Injectable({
   providedIn: 'root'
@@ -50,10 +51,24 @@ export class PassportReaderDeviceService implements DeviceInt{
     this.device.read();
   }
 
-  readDummy() {
-    var track1 = "P<USABARFO<<FOOBA<TESTF<<<<<<<<<<<<<<<<<<<<<";
-    var track2 = "5798896767USA9203273M2409100137449230<686906";
-    var passportInfo = parsePassportInfo(track1, track2);
+  readDummy(paxType = PAX_TYPE.ADULT) {
+    let track1 = "";
+    let track2 = "";
+    switch(paxType){
+      case PAX_TYPE.ADULT:
+        track1 = "P<USABARFO<<FOOBA<TESTF<<<<<<<<<<<<<<<<<<<<<";
+        track2 = "5798896767USA9203273M2409100137449230<686906";
+      break;
+      case PAX_TYPE.CHILD:
+        track1 = "P<USABARFO<<FOOBA<TESTF<<<<<<<<<<<<<<<<<<<<<";
+        track2 = "5798896767USA1503273M2409100137449230<686906";
+      break;
+      case PAX_TYPE.INFANT:
+        track1 = "P<USABARFO<<FOOBA<TESTF<<<<<<<<<<<<<<<<<<<<<";
+        track2 = "5798896767USA2103273M2409100137449230<686906";
+      break;
+    }
+    let passportInfo = parsePassportInfo(track1, track2);
     this.timeoutId = setTimeout(() => {
       this.listen$.next(passportInfo)
     }, 1500);
