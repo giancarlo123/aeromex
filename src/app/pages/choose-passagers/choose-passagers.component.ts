@@ -15,7 +15,7 @@ import { PassengerService } from '@app/services/passenger.service';
 import { SeatMap } from '@app/models/seatMap.model';
 import { SeatMapsInt } from '@app/interfaces';
 import { PAX_TYPE } from '@app/enums';
-
+import { AdminService } from "@services/admin.service";
 @Component({
   standalone: true,
   selector: 'app-choose-passagers',
@@ -44,6 +44,7 @@ export class ChoosePassagersComponent implements OnInit {
   textFareSeatInfo: string = ''
   fareFamilyTextColor: string = '';
   PAX_TYPE = PAX_TYPE;
+  reservation : Reservation;
   @ViewChild('selectAll') checkAll: ElementRef;
 
   constructor(
@@ -54,11 +55,14 @@ export class ChoosePassagersComponent implements OnInit {
     private fb: UntypedFormBuilder,
     private apiService: ApiService,
     private _passengerService: PassengerService,
+    private adminService: AdminService
   ) {
     this.passengers = global.getPassengers();
     this.selectedTrip = global.getSelectedTrip();
     this.pnr = global.getPNRLookup();
     this.seatMap = global.getSeatMapInfo();
+    this.reservation = global.getReservation();
+
   }
 
   ngOnInit(): void {
@@ -112,18 +116,45 @@ export class ChoosePassagersComponent implements OnInit {
     let passengersSelect = this.passengers.find((selected) => selected.checkinSelected == true);
     return passengersSelect ? true : false;
   }
+  get hasPassengerDocv() {
+    let passengersDocv = this.passengers.find((selected) => !selected.travelDocument?.passportScanned);
+    return passengersDocv
+  }
+
 
   doContinue(): void {
     const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
     this._passengerService.setPassengerSelection(passangerList);
     if (passangerList.length) {
-      if (this.hasPassengerToCheckIn) {
-        this.router.navigate(['/information']);
-      } else {
-        this.router.navigate(['/menuPassengerSelection']);
+      if(this.navigateToDocv()){
+        this.router.navigate(['/pax/scanPassport']);
+      }else{
+        this.navigate()
       }
     }
   }
+
+  navigate() {
+    if (this.hasPassengerToCheckIn) {
+      this.router.navigate(['/information']);
+    } else {
+      this.router.navigate(['/menuPassengerSelection']);
+    }
+  }
+
+  navigateToDocv() {
+    if (!this.reservation.flightSummary.isDomestic) {
+      if (this.adminService.admin.DOCV) {
+        if (this.hasPassengerDocv) {
+          const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
+          this._passengerService.setPositionCurrentPassenger(indexPassenger);
+          return true
+        }
+      }
+    }
+    return false
+  }
+
 
   open(): void {
     const modalRef = this.modalService.open(BagsModalComponent,
