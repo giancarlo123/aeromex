@@ -24,6 +24,7 @@ export class ApiInterceptor implements HttpInterceptor {
       paramsHttp = this.addParametersCheckIn(req);
       return next.handle(paramsHttp);
     }else{
+      paramsHttp = this.addParameterIdKiosk(req);
       return next.handle(req.clone());
     }
   }
@@ -44,6 +45,17 @@ export class ApiInterceptor implements HttpInterceptor {
       .set('location',Location)
       .set('currency',currency)
       .set('paymentEnabled',payment)
+    });
+  }
+
+  addParameterIdKiosk(req:HttpRequest<any>){
+    const timeOfRequest = new Date().getTime().toString();
+    return req.clone({params:
+      req.params
+      .set('timeOfRequest',timeOfRequest)
+      .set('pos','kiosk')
+      .set('kioskId', this._cussService.KioskID)
+      .set('id', this._cussService.KioskID)
     });
   }
 

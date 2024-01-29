@@ -51,7 +51,7 @@ export class ScanpassportComponent implements OnInit, OnDestroy {
   initPassenger(){
     this.currentPassenger = this._passengerService.getCurrentPassenger();
     this.currentPassenger.paxInfo.passportDocument = undefined;
-    this._passengerService.setPaxInfo(this.currentPassenger);
+    //this._passengerService.setPassenger(this.currentPassenger);
   }
 
   get isDisableContinue() {
@@ -68,7 +68,7 @@ export class ScanpassportComponent implements OnInit, OnDestroy {
       const {infoPassport,option} = result;
       if(option == OPTION_MODAL_PASSPORT.READ_SUCCESS){
         this.currentPassenger.paxInfo.passportDocument = this._passengerService.mapPassportInfoToPassportDocument(infoPassport);
-        this._passengerService.setPaxInfo(this.currentPassenger);
+        //this._passengerService.setPassenger(this.currentPassenger);
       }
       this._router.navigate(['/pax/passport'])
     });

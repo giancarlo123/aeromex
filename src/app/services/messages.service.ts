@@ -73,7 +73,7 @@ export class MessagesService {
       imageWidth: 92,
       ...this.opts
     }).then( () => {
-
+      callback();
     })
     .catch( error => {
 

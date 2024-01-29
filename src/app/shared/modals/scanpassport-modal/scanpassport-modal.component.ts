@@ -81,7 +81,7 @@ export class ScanpassportModalComponent implements OnInit, OnDestroy {
     this.status = 'wait';
     this.timeoutId = setTimeout(() => {
       this.status = 'process';
-      this._passportReaderServ.readDummy();
+      this._passportReaderServ.readDummy(this.currentPassenger.paxType);
     }, 1000);
   }
 

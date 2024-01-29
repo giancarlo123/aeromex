@@ -4,6 +4,7 @@ import { PnrLookUpMapper } from '@app/mappers';
 import { Segment } from '@app/models/cart/segment.model';
 import { Passenger } from '@app/models/passenger.model';
 import { Reservation } from '@app/models/reservation.model';
+import { SeatMap } from '@app/models/seatMap.model';
 import { AncillariesCartInt, AncillaryCardInt, BagPassangerInt, BookedCartInt, CartRequestPNRInt, ExtrasBagsAncillarieInt, LanguagesInt, PNRCollectionInt, PassportInfoInt } from '@interfaces/';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -52,6 +53,7 @@ export class GlobalsService {
   pnrLookUp: Array<Reservation> = [];
   selectedTrip: Segment | null = null;
   passengersTrip: Array<Passenger> = [];
+  seapMapInfoArray: Array<SeatMap> = [];
   passengerSelected: Passenger | null = null;
   passportInfoToPnrLookUp: PassportInfoInt;
 
@@ -82,7 +84,6 @@ export class GlobalsService {
   }
 
   getPNRLookup(): Array<Reservation> {
-    console.log('serviceGlobal ', this.pnrLookUp);
     if (this.pnrLookUp?.length > 0) {
       return this.pnrLookUp;
     } else {
@@ -148,10 +149,20 @@ export class GlobalsService {
 
   //#endregion LookUp
 
-  setPassengers(passengers: Array<Passenger>): void {
+  /*setPassengers(passengers: Array<Passenger>): void {
     if (passengers || Object.keys(passengers).length > 0) {
       this.passengersTrip = passengers;
       sessionStorage.setItem('passengers', JSON.stringify(passengers));
+    }
+  }*/
+
+  setPassenger(passenger: Passenger): void {
+    if (passenger || Object.keys(passenger).length > 0) {
+      let passengers = this.getPassengers();
+      let passenger_ = passengers.find(x=> x.id == passenger.id);
+      passenger_ = passenger;
+      this.reservation.passengers = passengers;
+      this.setReservation(this.reservation);
     }
   }
 
@@ -159,12 +170,12 @@ export class GlobalsService {
     if (this.passengersTrip.length > 0) {
       return this.passengersTrip;
     }
-    let sessionPassengerTrip = sessionStorage.getItem('passengers') || '';
-    sessionPassengerTrip = sessionPassengerTrip ? JSON.parse(sessionPassengerTrip) : [];
+    let sessionPassengerTrip = this.getReservation().passengers;//sessionStorage.getItem('passengers') || '';
+    //sessionPassengerTrip = sessionPassengerTrip ? JSON.parse(sessionPassengerTrip) : [];
     this.passengersTrip = [];
     for(let passenger of sessionPassengerTrip){
       let passenger_ = new Passenger();
-      Object.assign(passenger_,passenger)
+      Object.assign(passenger_,passenger);
       this.passengersTrip.push(passenger_);
     }
     return this.passengersTrip;
@@ -297,7 +308,7 @@ export class GlobalsService {
     this.cart = {items: [],total: 0};
     const bagsToPay = this.getStackBagsToPay();
     const bagsCarryOnExtraWeight = this.getStackBagsCarryOnExtraWeight();
-    
+
     if(bagsToPay?.length > 0){
       let total = 0;
       this.cart.currencyCode = bagsToPay[0].currency.currencyCode;
@@ -328,7 +339,7 @@ export class GlobalsService {
         currencyCode: this.cart?.currencyCode
       })
     }
-    
+
     this.cart.items.map(x=> this.cart.total += x.subtotal);
     return this.cart;
   }
@@ -479,6 +490,30 @@ export class GlobalsService {
     this.getPassengers().forEach(x => {
       x.bagStack = x.bagStack.filter(y => y.isExtraWeight)
     });
+  }
+
+  setSeatMapInfo(seat) {
+
+    if(seat) {
+      sessionStorage.setItem('SeatMapInfo', JSON.stringify(seat));
+    }
+
+  }
+
+  getSeatMapInfo(){
+    if (this.seapMapInfoArray.length > 0) {
+      return this.seapMapInfoArray;
+    }
+
+    let SeatMapSession = sessionStorage.getItem('SeatMapInfo');
+      SeatMapSession = SeatMapSession ? JSON.parse(SeatMapSession) : []
+      this.seapMapInfoArray = []
+      for(let seat of SeatMapSession){
+        let seat_ = new SeatMap();
+        Object.assign(seat_,seat)
+        this.seapMapInfoArray.push(seat_);
+      }
+      return this.seapMapInfoArray;
   }
 
   setSeatMap(obj) {
