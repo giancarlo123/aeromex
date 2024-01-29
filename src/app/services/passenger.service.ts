@@ -83,7 +83,12 @@ export class PassengerService {
       } else {
         const nextPosition = positionCurrentPassenger + 1;
         this.setPositionCurrentPassenger(nextPosition);
-        this._router.navigate(['/pax/scanPassport']);
+        const passenger = this.getCurrentPassenger();
+        if(!passenger.travelDocument?.passportScanned){
+          this._router.navigate(['/pax/scanPassport']);
+        }else{
+          this.nextPageIntl();
+        }
       }
     }
   }
