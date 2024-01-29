@@ -59,7 +59,7 @@ export class PassengerService {
   }
 
   getPassengerSelection(includeInfant = false): Array<Passenger> {
-    return includeInfant ? this.passengersSelections.filter(x=> x.paxType != PAX_TYPE.INFANT) : this.passengersSelections;
+    return includeInfant ? this.passengersSelections : this.passengersSelections.filter(x=> x.paxType != PAX_TYPE.INFANT) ;
   }
 
   //#region International
