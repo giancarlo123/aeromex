@@ -3,21 +3,21 @@ import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { DebugElement } from '@angular/core';
 
-import { ChangeFlightDataIropsViewComponent } from './change-flight-data-irops-view.component';
+import { NewFlightInfoIropsViewComponent } from './new-flight-info-irops-view.component';
 
-describe('ChangeFlightDataIropsViewComponent', () => {
-  let component: ChangeFlightDataIropsViewComponent;
-  let fixture: ComponentFixture<ChangeFlightDataIropsViewComponent>;
+describe('NewFlightInfoIropsViewComponent', () => {
+  let component: NewFlightInfoIropsViewComponent;
+  let fixture: ComponentFixture<NewFlightInfoIropsViewComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ChangeFlightDataIropsViewComponent ]
+      declarations: [ NewFlightInfoIropsViewComponent ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ChangeFlightDataIropsViewComponent);
+    fixture = TestBed.createComponent(NewFlightInfoIropsViewComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
