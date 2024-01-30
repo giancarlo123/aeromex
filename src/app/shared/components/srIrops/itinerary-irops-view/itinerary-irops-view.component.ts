@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-itinerary-irops-view',
+  selector: 'itinerary-irops-view',
   templateUrl: './itinerary-irops-view.component.html',
   styleUrls: ['./itinerary-irops-view.component.scss']
 })

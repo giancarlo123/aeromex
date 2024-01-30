@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-title-irops-view',
+  selector: 'title-irops-view',
   templateUrl: './title-irops-view.component.html',
   styleUrls: ['./title-irops-view.component.scss']
 })
