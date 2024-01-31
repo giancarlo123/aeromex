@@ -60,7 +60,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.language = this.traslateService.currentLang;
     this.initForm();
-    this.showModalIrops();
+    //this.showModalIrops();
   }
 
   ngOnDestroy(): void {
