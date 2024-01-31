@@ -75,7 +75,7 @@ export class ChoosePassagersComponent implements OnInit {
     this.updateContinueButton();
     this._passengerService.setPositionCurrentPassenger(0);
 
-    switch (this.selectedTrip.fareFamily) {
+     switch (this.selectedTrip.fareFamily) {
       case 'PREMIER':
         this.fareFamily = 'fares.Premier.fareFamily';
         this.text1 = 'fares.Premier.farePremierBenefit';
@@ -178,7 +178,7 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   openFrecuentFlyerModal() {
-    this._passengerService.setPassengerSelection(this.passengers);
+    // this._passengerService.setPassengerSelection(this.passengers);
     let selected = this.passengers.find((selected) => selected.checkinSelected === true);
     if (selected) {
       this.router.navigate(['/frequent-flyer']);
