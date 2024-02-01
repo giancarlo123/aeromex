@@ -85,7 +85,7 @@ export class BagSelectionComponent implements OnInit {
   }
 
   get hasPassengerToCheckIn(){
-    let passengersSelect = this.passengerSelected.find(x => x.isSelectedToCheckin == true && !x.checkinStatus);
+    let passengersSelect = this.passengerSelected.find(x => x.checkinSelected == true && !x.checkinStatus);
     return passengersSelect ? true : false;
   }
 

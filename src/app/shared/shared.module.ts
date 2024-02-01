@@ -63,7 +63,7 @@ import { FlightStatusAlertComponent } from './components/srIrops/flight-status-a
 import { TitleIropsViewComponent } from './components/srIrops/title-irops-view/title-irops-view.component';
 import { SubtitleIropsViewComponent } from './components/srIrops/subtitle-irops-view/subtitle-irops-view.component';
 import { ItineraryIropsViewComponent } from './components/srIrops/itinerary-irops-view/itinerary-irops-view.component';
-
+import { BannerIropsViewComponent } from './components/srIrops/banner-irops-view/banner-irops-view.component';
 @NgModule({
   declarations: [
     NavbarComponent,
@@ -129,7 +129,8 @@ import { ItineraryIropsViewComponent } from './components/srIrops/itinerary-irop
     FlightStatusAlertComponent,
     ItineraryIropsViewComponent,
     SubtitleIropsViewComponent,
-    TitleIropsViewComponent
+    TitleIropsViewComponent,
+    BannerIropsViewComponent
   ],
     exports: [
         NavbarComponent,
@@ -189,7 +190,8 @@ import { ItineraryIropsViewComponent } from './components/srIrops/itinerary-irop
         FlightStatusAlertComponent,
         ItineraryIropsViewComponent,
         SubtitleIropsViewComponent,
-        TitleIropsViewComponent
+        TitleIropsViewComponent,
+        BannerIropsViewComponent
     ],
   imports: [
     TranslateModule,

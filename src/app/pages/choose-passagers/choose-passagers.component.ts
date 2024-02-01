@@ -125,13 +125,28 @@ export class ChoosePassagersComponent implements OnInit {
   doContinue(): void {
     const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
     this._passengerService.setPassengerSelection(passangerList);
-    if (passangerList.length) {
-      if(this.navigateToDocv()){
-        this.router.navigate(['/pax/scanPassport']);
-      }else{
-        this.navigate()
+    // if (passangerList.length) {
+    //   if(this.navigateToDocv()){
+    //     this.router.navigate(['/pax/scanPassport']);
+    //   }else{
+    //     this.navigate()
+    //   }
+    // }
+    this.apiService.updateCartInfo(this.global.getReservation()).subscribe({
+      next: value => {
+        console.log('value##',value);
+        
+        if (this.hasPassengerToCheckIn) {
+          this.router.navigate(['/information']);
+        } else {
+          this.router.navigate(['/menuPassengerSelection']);
+        }
+      },
+      error: err => {
+      },
+      complete: () => {
       }
-    }
+    });
   }
 
   navigate() {
