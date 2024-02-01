@@ -20,3 +20,4 @@ export * from './use-boarding-pass.interface';
 export * from './payment.interface'
 export * from './search-by-passport.interface';
 export * from './cart.interface';
+export * from './pax-cart-pnr-update.interface';

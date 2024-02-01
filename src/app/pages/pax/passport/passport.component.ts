@@ -13,6 +13,7 @@ import { GlobalsService } from '@app/services/globals.service';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { ScanpassportModalComponent } from '@app/shared/modals/scanpassport-modal/scanpassport-modal.component';
 import { OPTION_MODAL_PASSPORT } from '@app/enums';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-passport',
@@ -29,7 +30,7 @@ export class PassportComponent implements OnInit {
     title: 'modalSelect.residence.title',
     subtitle: 'modalSelect.residence.subtitle',
     notice: 'modalSelect.residence.notice',
-    list: this.localDataServ.countries,
+    list: this._localDataServ.countries,
   };
   optionsModal: NgbModalOptions = {
     centered: true,
@@ -45,10 +46,10 @@ export class PassportComponent implements OnInit {
     private _router: Router,
     private _modalService: NgbModal,
     private _formBuilder: FormBuilder,
-    public localDataServ: LocalDataService,
+    private _localDataServ: LocalDataService,
     public keyboardService: AmKeyboardService,
     private _passengerService: PassengerService,
-    private _globalService: GlobalsService,
+    private _localeServ: TranslateService,
     ) { }
 
   ngOnInit(): void {
@@ -71,7 +72,9 @@ initForm() {
   this.passportForm = this._formBuilder.group({
     documentNumber: [passportCapture?.documentNumber, Validators.required],
     issuingCountry: [passportCapture?.issuingCountry, Validators.required],
+    issuingCountryCode: [passportCapture?.issuingCountryCode],
     nationality: [passportCapture?.nationality, Validators.required],
+    nationalityCode: [passportCapture?.nationalityCode],
     expDay: [passportCapture?.expDay, [Validators.required, FormsValidation.dayMatch()]],
     expMonth: [passportCapture?.expMonth, [Validators.required, FormsValidation.monthMatch()]],
     expYear: [passportCapture?.expYear, [Validators.required, FormsValidation.yearMatch()]],
@@ -107,6 +110,14 @@ get isScannPassport(){
   return this.formCtrl?.passportScanned.value;
 }
 
+getCountryByName(name){
+  const currentLang = this._localeServ.currentLang.replace("-", "_");
+  const country = this._localDataServ.countries.find(
+    (x) => x[currentLang] == name
+  );
+  return country;
+}
+
 openModalScanPassport() {
   const modalRef = this._modalService.open(ScanpassportModalComponent, this.optionsModal);
   modalRef.result.then(result => {
@@ -127,6 +138,16 @@ openModalScanPassport() {
 
 //#region Events
 
+onChangeIssuingCountry(issuingCountry){
+  const {country3} = this.getCountryByName(issuingCountry);
+  this.passportForm.patchValue({issuingCountryCode: country3});
+}
+
+onChangeNationality(nationality){
+  const {country3} = this.getCountryByName(nationality);
+  this.passportForm.patchValue({nationalityCode: country3});
+}
+
 onToggleCaptureData() {
   this.passportForm.patchValue({passportScanned: false});
 }
@@ -141,12 +162,9 @@ onBack() {
 }
 
 onSubmit() {
-  this.currentPassenger.paxInfo.passportDocument = this.passportForm.value;
-  //this._passengerService.setPassenger(this.currentPassenger);
   if (this.passportForm.valid) {
-
+    this.currentPassenger.paxInfo.passportDocument = this.passportForm.value;
     this._passengerService.nextPageIntl();
-    //paxService.updateServerVisaInfo(vm.passengers[vm.currentPassengerIndex]).then(updateVisaInfoSuccess, failedToUpdateVisaInfo);
   }
 }
 

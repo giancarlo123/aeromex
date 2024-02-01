@@ -13,6 +13,7 @@ export class LocalDataService {
   countries: CountriesInt[] = [];
   bagRules:any = [];
   relationShip:RelationShipTypeInt[] =[]
+
   constructor(private http: HttpClient) { }
 
   getLoyaltyPrograms( ): Observable<Array<LoyaltyProgramsModel>> {
