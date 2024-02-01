@@ -5,9 +5,9 @@
 <!-- Page -->
 <div class="Irops">
   <div id="srIropsAlertChange col-md-12" class="row w-100" style="position: relative;">
-    <app-flight-status-alert
+    <flight-status-alert
       [isCancel]="isCancel"
-    ></app-flight-status-alert>
+    ></flight-status-alert>
   </div>
   <div id="headerIrops" class="row w-100" style="margin-top: 103px;">
     <div class="col-md-12" style="display: flex; justify-content: center;">
@@ -32,10 +32,10 @@
                     <!-- <div *ngIf="isCancel">
                         {{ "srIrops.yourItineraryCancelled" | translate }}
                     </div> -->
-                    <app-title-irops-view
+                    <title-irops-view
                       [caseTitle]="1"
                       [data]=""
-                    ></app-title-irops-view>
+                    ></title-irops-view>
                     <!-- <div *ngIf="srIropsCtrl.titulo.caso == 2">
                         {{ "srIrops.yourItineraryModify" | translate }}
                     </div>
@@ -50,9 +50,9 @@
                     </div> -->
                 </div>
                 <div id="descriptionHeaderIrops" class="srIrops-description text-am-white fs-24px fw-regular lh-34px"><!-- srIropsCtrl.subtitulo == 1 -->
-                    <app-subtitle-irops-view
+                    <subtitle-irops-view
                       [subtitle]="1"
-                    ></app-subtitle-irops-view>
+                    ></subtitle-irops-view>
                   <!-- <h3>{{ "srIrops.weTriedRearrangeYourItinerary" | translate }}</h3> -->
                 </div>
             </div>
@@ -125,8 +125,8 @@
                     </div>
                 </div>
             </div>
-            <app-itinerary-irops-view
-            ></app-itinerary-irops-view>
+            <itinerary-irops-view
+            ></itinerary-irops-view>
         </div>
     </div>
   </div>
