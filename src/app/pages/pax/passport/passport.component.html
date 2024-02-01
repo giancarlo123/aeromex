@@ -105,6 +105,7 @@
             [textControl]="formCtrl.issuingCountry"
             [optionsSelect]="optionsSelect"
             [readOnly]= "isScannPassport"
+            (ngModelChange)="onChangeIssuingCountry($event)"
             ></am-select-form>
 
             <am-select-form
@@ -115,6 +116,7 @@
             [textControl]="formCtrl.nationality"
             [optionsSelect]="optionsSelect"
             [readOnly]= "isScannPassport"
+            (ngModelChange)="onChangeNationality($event)"
             ></am-select-form>
 
             <am-date-form
