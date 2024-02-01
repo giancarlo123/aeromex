@@ -2,6 +2,7 @@ import { PaxCartPnrUpdate } from "@app/interfaces";
 import { Reservation } from ".";
 import { Passenger } from "./passenger.model";
 import { PAX_TYPE } from "@app/enums";
+import { Infant } from "./infant.model";
 
 export class InternationFlow {
 
@@ -72,6 +73,16 @@ export class InternationFlow {
 
   getRequestCartPnrUpdate(passenger: Passenger, reservation: Reservation):PaxCartPnrUpdate {
     //"dateOfBirth": "2000-11-11",
+
+    /* Idea para tratamiento de infante
+      let id;
+      if(passenger.paxType == PAX_TYPE.INFANT){
+        id = (passenger as Infant).adultAssociate.id;
+
+      }else{
+        id = passenger.id;
+      }
+    */
     let postData: PaxCartPnrUpdate = {
       _meta: { class: "CartPNRUpdate" },
       legCode: reservation.flightSummary.legCode,
@@ -105,6 +116,7 @@ export class InternationFlow {
         country: "US",
       }
     }
+
     //contactEmergency
     if (passenger.paxInfo?.contactEmergency) {
       postData.travelerInfo._collection[0].emergencyContact = {
@@ -120,6 +132,7 @@ export class InternationFlow {
         country: passenger.paxInfo?.contactEmergency.contactEmergenCountryCode
       }
     }
+
     //travelDocument
     if (passenger.paxInfo?.passportDocument) {
       postData.travelerInfo._collection[0].travelDocument = {
@@ -131,6 +144,7 @@ export class InternationFlow {
         nationality: passenger.paxInfo?.passportDocument.nationality
       }
     }
+
     //phones
     if (passenger.paxInfo?.contactInformation) {
       postData.travelerInfo._collection[0].phones = {
