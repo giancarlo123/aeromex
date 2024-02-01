@@ -58,12 +58,7 @@ export class ContactInformationComponent implements OnInit {
   onSubmit() {
     if (this.contactInfoForm.valid) {
      const {contact_info} = this.buildContractInformation(this.contactInfoForm.value,this.dataPhone)
-
       this.currentPassenger.paxInfo.contactInformation = contact_info;
-
-      //this._passengerService.setPassenger(this.currentPassenger);
-
-
       this._passengerService.nextPageIntl();
     }
   }

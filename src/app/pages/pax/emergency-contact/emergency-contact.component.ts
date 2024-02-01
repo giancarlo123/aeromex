@@ -2,7 +2,7 @@ import { Component, ElementRef, OnChanges, OnInit, ViewChild } from '@angular/co
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
-import { SelectModalDataRelation, RelationShipTypeInt, CountriesInt, SelectModalData } from "@interfaces/*";
+import { SelectModalDataRelation, RelationShipTypeInt, CountriesInt, SelectModalData, phoneContactInt } from "@interfaces/*";
 import { LocalDataService } from "@services/local-data.service";
 import { TranslateService } from "@ngx-translate/core";
 import { MessagesService } from "@services/messages.service";
@@ -28,6 +28,7 @@ export class EmergencyContactComponent implements OnInit {
   currentPassenger: Passenger;
   passengers: Passenger[] = [];
   showModalApplyPassengers: boolean = false;
+  dataPhone: phoneContactInt;
 
   constructor(
     private _router: Router,
@@ -55,6 +56,7 @@ export class EmergencyContactComponent implements OnInit {
       contactEmergencyName: [contactEmergency ? contactEmergency.contactEmergencyName : '',  [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
       contactEmergenPhone: [contactEmergency ? contactEmergency.contactEmergenPhone : '', [Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
       contactEmergenCountry: [contactEmergency ? contactEmergency.contactEmergenCountry : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
+      contactEmergenCountryCode: [contactEmergency ? contactEmergency.contactEmergenCountryCode : ''],
       contactEmergenRelationship: [contactEmergency ? contactEmergency.contactEmergenRelationship : '', [Validators.required]],
     });
 
@@ -71,6 +73,12 @@ export class EmergencyContactComponent implements OnInit {
 
   get formCtrl() {
     return this.contactInfoForm.controls;
+  }
+
+  setDataPhone(phone: any):void {
+    console.log(phone);
+    this.dataPhone = phone;
+    this.contactInfoForm.patchValue({contactEmergenCountryCode: this.dataPhone.countryCode});
   }
 
   onBack() {
