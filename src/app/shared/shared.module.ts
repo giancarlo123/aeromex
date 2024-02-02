@@ -66,6 +66,7 @@ import { ItineraryIropsViewComponent } from './components/srIrops/itinerary-irop
 import { NewFlightInfoIropsViewComponent } from './components/srIrops/new-flight-info-irops-view/new-flight-info-irops-view.component';
 import { ItineraryAfectedIropsViewComponent } from './components/srIrops/itinerary-afected-irops-view/itinerary-afected-irops-view.component';
 import { ItineraryCanceledIropsViewComponent } from './components/srIrops/itinerary-canceled-irops-view/itinerary-canceled-irops-view.component';
+import { BannerIropsViewComponent } from './components/srIrops/banner-irops-view/banner-irops-view.component';
 
 @NgModule({
   declarations: [
@@ -135,7 +136,8 @@ import { ItineraryCanceledIropsViewComponent } from './components/srIrops/itiner
     ItineraryCanceledIropsViewComponent,
     SubtitleIropsViewComponent,
     TitleIropsViewComponent,
-    NewFlightInfoIropsViewComponent
+    NewFlightInfoIropsViewComponent,
+    BannerIropsViewComponent
   ],
     exports: [
         NavbarComponent,
@@ -198,7 +200,8 @@ import { ItineraryCanceledIropsViewComponent } from './components/srIrops/itiner
         ItineraryCanceledIropsViewComponent,
         SubtitleIropsViewComponent,
         TitleIropsViewComponent,
-        NewFlightInfoIropsViewComponent
+        NewFlightInfoIropsViewComponent,
+        BannerIropsViewComponent
     ],
   imports: [
     TranslateModule,

@@ -1,5 +1,6 @@
 .am-section {
   color: #fff;
+  position: relative;
 }
 .am-passengers {
   height: 340px;
@@ -211,4 +212,17 @@
   height: 30px;
   margin-right: 10px;
   margin-bottom: 5px;
+}
+
+.btnFrecuentFlyer {
+   padding: 18px 32px;
+   width: "447px";
+   height: "63px";
+   border-radius: 100px;
+   border: 1px solid rgba(255, 255, 255, 0.3);
+   background:#004990;
+   color: rgba(255, 255, 255, 1);
+   font-size: 18px;
+   font-weight: 500;
+
 }

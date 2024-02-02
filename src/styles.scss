@@ -185,6 +185,9 @@
 .bg-am-medium-blue {
   background: $blue-medium;
 }
+.bg-am-irops-banner-rebranding {
+  background: $bg-banner-irops-rebranding;
+}
 .bg-am-light-blue {
   background: $blue-light;
 }
@@ -290,6 +293,9 @@
   border-color: $white;
   border-style: solid;
   border-width: 1px;
+}
+.border-radius-0.rounded-pill {
+  border-radius: 0 !important;
 }
 .opacity-50 {
   opacity: 0.5
