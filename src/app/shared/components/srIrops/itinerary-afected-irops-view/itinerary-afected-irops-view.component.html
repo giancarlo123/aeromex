@@ -1,0 +1,122 @@
+<div class="srIrops-itinerary" style="gap: 60px; margin-top: 30px;"> <!-- ngSty: srIropsCtrl.linea == 4 -->
+  <div class="srIrops-newItinerary">
+    <div class="srIrops-textNewItinerary text-am-white fs-24px fw-regular lh-30px">
+      <h3>
+        {{ "srIrops.newItinerary" | translate }}
+      </h3>
+    </div>
+    <div class="srIrops-tagTimeChangeSmall" *ngIf="comodin"> <!-- srIropsCtrl.itinerario == 2 -->
+      <div class="text-am-blue fs-14px">
+        <span *ngIf="isAfected">
+          <!-- srIropsCtrl.primerAfectadoTime.hours > 0 || srIropsCtrl.primerAfectadoTime.minutes > 0 -->
+          <!-- + {{ srIropsCtrl.primerAfectadoTime.hours }}h {{ srIropsCtrl.primerAfectadoTime.minutes }}m -->
+          + 2h 5m
+        </span>
+      </div>
+    </div>
+    <div class="srIrops-tagTimeChangeLarge" *ngIf="false"> <!-- [3,4,5].includes(srIropsCtrl.itinerario) -->
+      <div class="text-am-blue fs-14px" *ngIf="comodin"> <!-- srIropsCtrl.itinerario == 3 -->
+        <!-- {{ "srIrops.changeIn" | translate }} <b>{{ srIropsCtrl.modificados.length }} {{ "srIrops.connectingFlights" | translate }}</b> -->
+        {{ "srIrops.changeIn" | translate }} <b>{{ '2' }} {{ "srIrops.connectingFlights" | translate }}</b>
+      </div>
+      <div class="text-am-blue fs-14px" *ngIf="comodin"> <!-- srIropsCtrl.itinerario == 4 -->
+        <!-- {{ "srIrops.changeIn" | translate }} <b>{{ srIropsCtrl.primerAfectado.departureCityCode }}-{{ srIropsCtrl.primerAfectado.arrivalCityCode }}</b> -->
+        {{ "srIrops.changeIn" | translate }} <b>{{ 'MEX' }}-{{ 'CDG' }}</b>
+      </div>
+      <div class="text-am-blue fs-14px" *ngIf="comodin"> <!-- srIropsCtrl.itinerario == 5 -->
+        <span>
+          <!-- {{ "srIrops.broughtAhead" | translate }} <span *ngIf="srIropsCtrl.primerAfectadoTime.hours < 0">{{ srIropsCtrl.primerAfectadoTime.hours * -1 }}h</span> {{ srIropsCtrl.primerAfectadoTime.minutes * -1 }}m -->
+          {{ "srIrops.broughtAhead" | translate }} <span *ngIf="comodin">{{ '1' }}h</span> {{ '20' }}m
+        </span> <!-- srIropsCtrl.primerAfectadoTime.hours < 0 -->
+      </div>
+    </div>
+  </div>
+  <div class="srIrops-separatorLine" style="height: 100px;"></div>
+  <div class="srIrops-routeOriginDestination">
+    <div class="srIrops-origin">
+      <span class="srIrops-originDate text-am-white text-am-white fs-24px fw-regular lh-24px">
+        <!-- {{ srIropsCtrl.dayDepartureIti }} {{ srIropsCtrl.monthDepartureIti | month }} -->
+        {{ '25' }} {{ 'may' }}
+      </span>
+      <div class="srIrops-originHour">
+        <div class="text-am-yellow fs-42px fw-medium-x lh-34px"
+          [ngClass]="{ 'srIrops-textNotAffected': !isAfected }">
+          <!-- srIropsCtrl.cancelado , !srIropsCtrl.isAffectedFirstSeg -->
+          <span> <!-- !srIropsCtrl.cancelado -->
+            <!-- {{ srIropsCtrl.timeItinerary.departureTime }} -->
+            {{ '14:20' }}
+          </span>
+        </div>
+      </div>
+      <div class="srIrops-originDeparture text-am-white fs-24px fw-regular lh-34px">
+        <h3> <!-- !srIropsCtrl.cancelado -->
+          <!-- {{ srIropsCtrl.primerSegmento['departureCityCode'] }} -->
+          {{ 'MTY' }}
+        </h3>
+      </div>
+    </div>
+    <div class="srIrops-lineRoute">
+      <div class="srIrops-pointOrigin"
+        [ngClass]="{ 'srIrops-isNotAffected': !isAfected }">
+      </div><!-- !srIropsCtrl.isAffectedFirstSeg , srIropsCtrl.cancelado -->
+      <div class="srIrops-lineOne" [ngClass]="{ 'srIrops-isNotAffected': !isAfected }">
+      </div><!-- !srIropsCtrl.isAffectedFirstSeg , srIropsCtrl.cancelado -->
+
+      <div class="srIrops-pointConnecting" *ngIf="comodin"> <!-- [3,4].includes(srIropsCtrl.linea) -->
+        <!-- {{ srIropsCtrl.segments.length }} -->
+        {{ '2' }}
+      </div>
+
+      <div class="srIrops-textOneConnecting" *ngIf="comodin"> <!-- srIropsCtrl.linea == 3 -->
+        <div class="fs-22px text-am-white">
+          <!-- {{ srIropsCtrl.primerSegmento.arrivalCityCode }} -->
+          {{ 'MEX' }}
+        </div>
+        <div class="fs-22px text-am-yellow" *ngIf="comodin">
+          <!-- srIropsCtrl.timeConnecting.hours > 0 || srIropsCtrl.timeConnecting.minutes > 0 -->
+          <!-- {{ srIropsCtrl.timeConnecting.hours }}h {{ srIropsCtrl.timeConnecting.minutes }}m -->
+          {{ '2' }}h {{ '10' }}m
+        </div>
+      </div>
+
+      <!-- <div class="srIrops-textTwoConnecting" *ngIf="srIropsCtrl.linea == 4">
+                            <div ng-repeat="(i, escala) in srIropsCtrl.escalas">
+                                <div class="fs-22px text-am-white"
+                                    [ngClass]="{ 'fs-22px text-am-yellow': escala.isAffected }"
+                                    style="display: flex;">
+                                    {{ escala.iataDeparture }}
+                                    <div class="srIrops-comma fs-22px text-am-white" *ngIf="i < (srIropsCtrl.escalas.length - 1)">
+                                        ,
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+
+      <div class="srIrops-lineTwo" [ngClass]="{ 'srIrops-isNotAffected': !isAfected }">
+      </div><!-- !srIropsCtrl.isAffectedLastSeg , srIropsCtrl.cancelado -->
+      <div class="srIrops-pointDestination"
+        [ngClass]="{ 'srIrops-isNotAffected': !isAfected }">
+      </div><!-- !srIropsCtrl.isAffectedLastSeg , srIropsCtrl.cancelado -->
+    </div>
+    <div class="srIrops-destination">
+      <span class="srIrops-destinationDate text-am-white fs-24px fw-regular lh-24px">
+        <!-- {{ srIropsCtrl.dayArrivalIti }} {{ srIropsCtrl.monthArrivalIti | month }} -->
+        {{ '25' }} {{ 'may' }}
+      </span>
+      <div class="srIrops-destinationHour text-am-yellow fs-42px fw-medium-x lh-34px"
+        [ngClass]="{ 'srIrops-textNotAffected': !isAfected }">
+        <!-- srIropsCtrl.cancelado , !srIropsCtrl.isAffectedLastSeg -->
+        <span> <!-- !srIropsCtrl.cancelado -->
+          <!-- {{ srIropsCtrl.timeItinerary.arrivalTime }} -->
+          {{ '19:50' }}
+        </span>
+      </div>
+      <div class="srIrops-destinationDeparture text-am-white fs-24px fw-regular lh-34px">
+        <h3> <!-- !srIropsCtrl.cancelado -->
+          <!-- {{ srIropsCtrl.ultimoSegmento['arrivalCityCode'] }} -->
+          {{ 'CDG' }}
+        </h3>
+      </div>
+    </div>
+  </div>
+</div>
