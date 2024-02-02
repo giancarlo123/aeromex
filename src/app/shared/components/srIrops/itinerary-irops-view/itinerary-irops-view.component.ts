@@ -9,19 +9,10 @@ export class ItineraryIropsViewComponent implements OnInit {
 
   isCancel = true;
   comodin = false;
-  iropEligibility = false;
 
   constructor() { }
 
   ngOnInit() {
-  }
-
-  get changeCopyBanner() {
-    if(this.iropEligibility){
-      return 'srIrops.IropsBannerChngeYourFlight'
-    } else {
-      return 'srIrops.goToCounterOrCall'
-    }
   }
 
 }

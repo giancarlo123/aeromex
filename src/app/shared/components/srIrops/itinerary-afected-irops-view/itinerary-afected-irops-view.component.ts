@@ -9,10 +9,19 @@ export class ItineraryAfectedIropsViewComponent implements OnInit {
 
   isAfected = true;
   comodin = true;
+  iropEligibility = true;
 
   constructor() { }
 
   ngOnInit() {
+  }
+
+  get changeCopyBanner() {
+    if(this.iropEligibility){
+      return 'srIrops.IropsBannerChngeYourFlight'
+    } else {
+      return 'srIrops.goToCounterOrCall'
+    }
   }
 
 }
