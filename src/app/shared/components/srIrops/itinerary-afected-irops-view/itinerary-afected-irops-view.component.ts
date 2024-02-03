@@ -9,7 +9,7 @@ export class ItineraryAfectedIropsViewComponent implements OnInit {
 
   isAfected = true;
   comodin = true;
-  iropEligibility = true;
+  iropEligibility = false;
 
   constructor() { }
 

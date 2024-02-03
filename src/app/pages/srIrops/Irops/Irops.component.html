@@ -33,7 +33,7 @@
                         {{ "srIrops.yourItineraryCancelled" | translate }}
                     </div> -->
             <title-irops-view
-              [caseTitle]="2"
+              [caseTitle]="isCancel ? 1 : 2"
               [data]=""
             ></title-irops-view>
             <!-- <div *ngIf="srIropsCtrl.titulo.caso == 2">
@@ -52,7 +52,7 @@
           <div id="descriptionHeaderIrops" class="srIrops-description text-am-white fs-24px fw-regular lh-34px">
             <!-- srIropsCtrl.subtitulo == 1 -->
             <subtitle-irops-view
-              [subtitle]="3"
+              [subtitle]="isCancel ? 1 : 3"
             ></subtitle-irops-view>
             <!-- <h3>{{ "srIrops.weTriedRearrangeYourItinerary" | translate }}</h3> -->
           </div>
@@ -66,9 +66,9 @@
         <new-flight-info-irops-view
           *ngIf="!isCancel"
         ></new-flight-info-irops-view>
-        <itinerary-irops-view
+        <itinerary-canceled-irops-view
           *ngIf="isCancel"
-        ></itinerary-irops-view>
+        ></itinerary-canceled-irops-view>
         <itinerary-afected-irops-view
           *ngIf="!isCancel"
         ></itinerary-afected-irops-view>
@@ -138,6 +138,6 @@
 <app-am-footer
   (continue)="onCheckIn()"
   [showContinue]="true"
-  textContinue="ELEGIR OTRO VUELO"
+  [textContinue]="isCancel ? 'ELEGIR OTRO VUELO' : 'CHECK-IN'"
   [continueFullSize]="true"
 ></app-am-footer>
