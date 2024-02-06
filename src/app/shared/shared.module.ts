@@ -139,7 +139,8 @@ import { BannerIropsViewComponent } from './components/srIrops/banner-irops-view
     TitleIropsViewComponent,
     AmpassengerButtonSelectComponent,
     NewFlightInfoIropsViewComponent,
-    BannerIropsViewComponent
+    TitleIropsViewComponent,
+    AmpassengerButtonSelectComponent
   ],
     exports: [
         NavbarComponent,
@@ -202,6 +203,7 @@ import { BannerIropsViewComponent } from './components/srIrops/banner-irops-view
         ItineraryCanceledIropsViewComponent,
         SubtitleIropsViewComponent,
         TitleIropsViewComponent,
+        AmpassengerButtonSelectComponent,
         AmpassengerButtonSelectComponent,
         NewFlightInfoIropsViewComponent,
         BannerIropsViewComponent
