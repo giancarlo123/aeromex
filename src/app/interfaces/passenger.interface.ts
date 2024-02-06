@@ -122,4 +122,8 @@ export type PassportDocumentInt = {
   selectedGender: string;
 }
 
+export interface ResidenceInfo {
+  countryOfResidence: string;
+}
+
 //#region FlowInternation
