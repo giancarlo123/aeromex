@@ -6,6 +6,7 @@ import { Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { TranslateService } from '@ngx-translate/core';
+import {PassengerService} from "@services/passenger.service";
 
 @Component({
   selector: 'app-printing-boarding-passes',
@@ -36,6 +37,7 @@ export class PrintingBoardingPassesComponent implements OnInit {
     private _globalService: GlobalsService,
     private _traslateService: TranslateService,
     private _apiService: ApiService,
+    private _passengerService: PassengerService,
   ) { }
 
   ngOnInit() {
@@ -47,7 +49,7 @@ export class PrintingBoardingPassesComponent implements OnInit {
   initPage() {
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
     this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
-    this.passengerSelected = this._globalService.getPassengers();
+    this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     this.dataBoardingPass = this._globalService.getBoardingPassPrinter();
     console.log('[dataBoardingPass]',this.dataBoardingPass);

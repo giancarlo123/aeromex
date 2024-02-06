@@ -350,7 +350,8 @@
   "passengerSelection": {
     "select_pax_checking_in": "Toque los pasajeros para seleccionarlos",
     "add_FF_number": "Agrega número individual y/o corporativo de viajero frecuente",
-    "ADD": "Agregar"
+    "ADD": "Agregar",
+    "not_eligible": "No elegible para hacer check-in en quiosco\nPor favor acude con un agente en el mostrador"
   },
   "modalPremierDisclaimer": {
     "addluggagee": {

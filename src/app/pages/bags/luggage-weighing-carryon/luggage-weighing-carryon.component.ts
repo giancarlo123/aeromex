@@ -8,6 +8,7 @@ import { ApiService } from '@app/services/api.service';
 import { ScaleDeviceService } from '@app/services/devices/scale-device.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { TranslateService } from '@ngx-translate/core';
+import {PassengerService} from "@services/passenger.service";
 // import { error } from 'console';
 
 @Component({
@@ -55,7 +56,8 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
     private _globalService: GlobalsService,
     private _traslateService: TranslateService,
     private _apiService: ApiService,
-    private _scaleService: ScaleDeviceService
+    private _scaleService: ScaleDeviceService,
+    private _passengerService: PassengerService,
   ) { }
 
   //#region Functions internals
@@ -76,7 +78,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
   initPage() {
     this.reservation = this._globalService.getReservation();// pnrLookUp[0];
     this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
-    this.passengerSelected = this._globalService.getPassengers();
+    this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     this.getInitBag();
   }
@@ -273,7 +275,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
     this.currentBag.isExtraWeight = false;
     this.currentBag.weightBag = this.weight;
     this.currentBag.used = true;
-    
+
     if (this.currentNumberWeightBag < this.passengerSelected?.length) {
       this.currentNumberWeightBag += 1;
       this.getCurrentPassenger();
