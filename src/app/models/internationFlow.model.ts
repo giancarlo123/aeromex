@@ -1,21 +1,25 @@
+import { PaxCartPnrUpdate } from "@app/interfaces";
+import { Reservation } from ".";
 import { Passenger } from "./passenger.model";
+import { PAX_TYPE } from "@app/enums";
+import { Infant } from "./infant.model";
 
-export class InternationFlow{
+export class InternationFlow {
 
   private mCRFFlow: any[] = [
-    {mcrs: ['TRAVEL_DOCUMENT','TRAVEL_DOC','INFANT_TRAVEL_DOCUMENT','TRAVEL_DOCUMENT_INFANT','TRAVEL_DOC_INFANT'], view: '/pax/passport', order: 1},
-    {mcrs: ['PHONE','EMAIL'], view: '/pax/contactInformation', order: 2},
-    {mcrs: ['RESIDENCE_ADDRESS','RESIDENCE_COUNTRY','COUNTRY_OF_RESIDENCE'], view: '/pax/residence', order: 3},
-    {mcrs: ['DESTINATION_ADDRESS','DESTINATION_ADDRESS_USA'], view: '/pax/destinationAddress', order: 4},
-    {mcrs: ['EMERGENCY_CONTACT','EMERGENCY_CONTACT_USA'], view: '/pax/emergency-contact', order: 5},
-    {mcrs: ['VISA_REQUIRED','INFANT_VISA_REQUIRED'], view: '/pax/visa', order: 6},
-    {mcrs: ['TIMATIC_STATUS_REQUIRED','INFANT_TIMATIC_STATUS_REQUIRED'], view: '/pax/timatic', order: 7},
+    { mcrs: ['TRAVEL_DOCUMENT', 'TRAVEL_DOC', 'INFANT_TRAVEL_DOCUMENT', 'TRAVEL_DOCUMENT_INFANT', 'TRAVEL_DOC_INFANT'], view: '/pax/passport', order: 1 },
+    { mcrs: ['PHONE', 'EMAIL'], view: '/pax/contactInformation', order: 2 },
+    { mcrs: ['RESIDENCE_ADDRESS', 'RESIDENCE_COUNTRY', 'COUNTRY_OF_RESIDENCE'], view: '/pax/residence', order: 3 },
+    { mcrs: ['DESTINATION_ADDRESS', 'DESTINATION_ADDRESS_USA'], view: '/pax/destinationAddress', order: 4 },
+    { mcrs: ['EMERGENCY_CONTACT', 'EMERGENCY_CONTACT_USA'], view: '/pax/emergency-contact', order: 5 },
+    { mcrs: ['VISA_REQUIRED', 'INFANT_VISA_REQUIRED'], view: '/pax/visa', order: 6 },
+    { mcrs: ['TIMATIC_STATUS_REQUIRED', 'INFANT_TIMATIC_STATUS_REQUIRED'], view: '/pax/timatic', order: 7 },
   ];
   private missingCheckinRequiredFields: string[];
   public stackViewsInternational: any[];
 
   constructor(missingCheckinRequiredFields: string[]) {
-  //constructor(passenger: Passenger) {
+    //constructor(passenger: Passenger) {
     this.missingCheckinRequiredFields = missingCheckinRequiredFields;
     this.generateFlow();
   }
@@ -23,15 +27,15 @@ export class InternationFlow{
   //#region  StackViewsInternational
 
   //Función que permite generar la pila del workFlow de pax
-  private generateFlow(){
+  private generateFlow() {
     this.stackViewsInternational = [];
     let order = 1;
     this.mCRFFlow.forEach(flow => {
-      for(let mcr of flow.mcrs){
-        const existFlow = this.missingCheckinRequiredFields.find(y=> y.includes(mcr));
-        if(existFlow) {
-          this.stackViewsInternational.push({view: flow.view, order,active: order==1 ? true:false});
-          order ++;
+      for (let mcr of flow.mcrs) {
+        const existFlow = this.missingCheckinRequiredFields.find(y => y.includes(mcr));
+        if (existFlow) {
+          this.stackViewsInternational.push({ view: flow.view, order, active: order == 1 ? true : false });
+          order++;
           break;
         }
       }
@@ -39,12 +43,12 @@ export class InternationFlow{
   }
 
   //Función que permite ir a la pagina siguiente del flujo de workFlow
-  nextPage(){
-    const currentPage = this.stackViewsInternational.find(x=> x.active);
+  nextPage() {
+    const currentPage = this.stackViewsInternational.find(x => x.active);
     const nextOrderPage = currentPage.order + 1
-    currentPage.active =  false;
-    const nextPage = this.stackViewsInternational.find(x=> x.order == nextOrderPage);
-    if(nextPage){
+    currentPage.active = false;
+    const nextPage = this.stackViewsInternational.find(x => x.order == nextOrderPage);
+    if (nextPage) {
       nextPage.active = true;
       return nextPage.view;
     }
@@ -52,12 +56,12 @@ export class InternationFlow{
   }
 
   //Función que permite ir a la pagina anterior del flujo de workFlow
-  previousPage(){
-    const currentPage = this.stackViewsInternational.find(x=> x.active);
+  previousPage() {
+    const currentPage = this.stackViewsInternational.find(x => x.active);
     const previousOrderPage = currentPage.order - 1
-    currentPage.active =  false;
-    const previousPage = this.stackViewsInternational.find(x=> x.order == previousOrderPage);
-    if(previousPage){
+    currentPage.active = false;
+    const previousPage = this.stackViewsInternational.find(x => x.order == previousOrderPage);
+    if (previousPage) {
       previousPage.active = true;
       return previousPage.view;
     }
@@ -66,5 +70,105 @@ export class InternationFlow{
 
   //#endregion StackViewsInternational
 
+
+  getRequestCartPnrUpdate(passenger: Passenger, reservation: Reservation):PaxCartPnrUpdate {
+    //"dateOfBirth": "2000-11-11",
+
+    /* Idea para tratamiento de infante
+      let id;
+      if(passenger.paxType == PAX_TYPE.INFANT){
+        id = (passenger as Infant).adultAssociate.id;
+
+      }else{
+        id = passenger.id;
+      }
+    */
+    let postData: PaxCartPnrUpdate = {
+      _meta: { class: "CartPNRUpdate" },
+      legCode: reservation.flightSummary.legCode,
+      travelerInfo: {
+        meta: { class: "BookedTravelerUpdateCollection" },
+        _collection: [
+          {
+            meta: { class: "BookedTravelerUpdate" },
+            id: passenger.id,
+            isSelectedToCheckin: passenger.checkinSelected,
+            gender: passenger.gender,
+            dateOfBirth: passenger.dateOfBirth,
+            countryOfResidence: (passenger.countryOfResidence ? passenger.countryOfResidence : passenger.paxInfo.passportDocument.issuingCountry),
+            email: (passenger.email ? passenger.email : passenger.paxInfo.contactInformation.email),
+            bookingClasses: passenger.bookingClasses,
+            nameRefNumber: passenger.nameRefNumber,
+          }
+        ]
+      }
+    }
+
+    //destinationAddress
+    if (passenger.paxInfo?.destinationAddress) {
+      postData.travelerInfo._collection[0].destinationAddress = {
+        addressOne: "",
+        addressTwo: "",
+        city: passenger.paxInfo.destinationAddress.cityDestination,
+        state: passenger.paxInfo.destinationAddress.stateDestination,
+        finalDestination: passenger.paxInfo.destinationAddress.arrivalDestination,
+        isTransitFlight: passenger.paxInfo.destinationAddress.destinationCheck,
+        country: "US",
+      }
+    }
+
+    //contactEmergency
+    if (passenger.paxInfo?.contactEmergency) {
+      postData.travelerInfo._collection[0].emergencyContact = {
+        firstName: passenger.paxInfo?.contactEmergency.contactEmergencyName,
+        lastName: "lastName",
+        phone: {
+          meta: { class: "Phone" },
+          type: "mobile",
+          country: passenger.paxInfo?.contactEmergency.contactEmergenCountryCode,
+          number: passenger.paxInfo?.contactEmergency.contactEmergenPhone
+        },
+        relationship: passenger.paxInfo?.contactEmergency.contactEmergenRelationship,
+        country: passenger.paxInfo?.contactEmergency.contactEmergenCountryCode
+      }
+    }
+
+    //travelDocument
+    if (passenger.paxInfo?.passportDocument) {
+      postData.travelerInfo._collection[0].travelDocument = {
+        _meta: {class: "TravelDocument"},
+        documentNumber: passenger.paxInfo?.passportDocument.documentNumber,
+        issuingCountry: passenger.paxInfo?.passportDocument.issuingCountry,
+        expirationDate: passenger.paxInfo?.passportDocument.expirationDate,
+        passportScanned: passenger.paxInfo?.passportDocument.passportScanned,
+        nationality: passenger.paxInfo?.passportDocument.nationality
+      }
+    }
+
+    //phones
+    if (passenger.paxInfo?.contactInformation) {
+      postData.travelerInfo._collection[0].phones = {
+        _meta: {class: "PhoneCollection"},
+        _collection: [
+          {
+            meta: { class: "Phone" },
+            type: "mobile",
+            country: `${passenger.paxInfo.contactInformation.phone.contact_info_phone_code.country}`,
+            number: `${passenger.paxInfo?.contactInformation.phone.phone_no}`
+          }
+        ]
+      }
+    }
+
+    /*Gibran Falta hacer lo siguiente:
+      Generar la info para Residencia, Visa y Timatic
+      Revisar la info para infante, creo ya esta, solo es validar
+      La vista de residencia no esta integrada es decir solo esta como maqueta, hay que integrarla y guardar la informacion
+    */
+
+    //Comportamiento para infante
+
+    return postData;
+  }
 
 }

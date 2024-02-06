@@ -32,31 +32,31 @@ export interface PaxInfoInt {
   contactInformation?: ContactInformationInt;
   contactEmergency?: ContactEmergencyInt;
   passportDocument?: PassportDocumentInt;
-  notApplyAllPassengers?: Boolean;
+  notApplyAllPassengers?: boolean;
   timaticInformation?: TimaticInfoInt;
 }
 
 export interface DestinationAddressInt {
-  addressDestination?: String;
-  arrivalDestination?: String;
-  cityDestination?: String;
-  destinationCheck?: Boolean;
-  postalCodeDestination?: String;
-  stateDestination?: String;
+  addressDestination?: string;
+  arrivalDestination?: string;
+  cityDestination?: string;
+  destinationCheck?: boolean;
+  postalCodeDestination?: string;
+  stateDestination?: string;
 }
 
 export interface ContactInformationInt {
-  email?: String;
-
-  delclaration_info?: Boolean;
+  email?: string;
+  delclaration_info?: boolean;
   phone?: ContactInfoPhoneCode;
 }
 
 export interface ContactEmergencyInt {
-  contactEmergencyName?: String;
-  contactEmergenPhone?: Number;
-  contactEmergenCountry?: String;
-  contactEmergenRelationship?: String;
+  contactEmergencyName?: string;
+  contactEmergenPhone?: string;
+  contactEmergenCountry?: string;
+  contactEmergenCountryCode?: string;
+  contactEmergenRelationship?: string;
   contactEmergencCheck?:boolean;
 }
 
@@ -87,9 +87,9 @@ export interface TimaticInfoInt {
 }
 
 export interface PassengerContactInformationInt {
-  contactEmail?: String;
+  contactEmail?: string;
   contactPhone?: Number;
-  contactCheck?: Boolean;
+  contactCheck?: boolean;
 }
 
 export interface phoneContactInt {
@@ -116,7 +116,9 @@ export type PassportDocumentInt = {
   expYear: string;
   expirationDate: string;
   issuingCountry: string;
+  issuingCountryCode?: string;
   nationality: string;
+  nationalityCode?: string;
   numberKTN: string;
   passportScanned: boolean;
   selectedGender: string;

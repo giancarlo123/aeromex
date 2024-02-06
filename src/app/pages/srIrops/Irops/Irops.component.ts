@@ -10,7 +10,7 @@ import { GlobalsService } from '@app/services/globals.service';
 export class IropsComponent implements OnInit {
 
   comodin = false;
-  isCancel = true;
+  isCancel = false;
   segCancel: any;
   escalas = [];
   segModify = [];
@@ -72,6 +72,8 @@ export class IropsComponent implements OnInit {
         });
       }
     });
+
+    console.log('segModify ', this.segModify);
   }
 
   checkSegmentIsAffected(segment) {

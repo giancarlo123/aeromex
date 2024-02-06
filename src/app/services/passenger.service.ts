@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
 import { GlobalsService } from './globals.service';
-import { Passenger } from '@app/models';
+import { Passenger, Reservation } from '@app/models';
 import { PassportDocumentInt, PassportInfoInt } from '@app/interfaces';
 import { LocalDataService } from './local-data.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { PAX_TYPE } from '@app/enums';
+import { ApiService } from './api.service';
 
 @Injectable({
   providedIn: 'root',
@@ -18,8 +19,9 @@ export class PassengerService {
     private _globalService: GlobalsService,
     private _localeServ: TranslateService,
     private _localDataServ: LocalDataService,
-    private _router: Router
-  ) {}
+    private _router: Router,
+    private _apiService: ApiService
+  ) { }
 
   getPositionCurrentPassenger() {
     const positionPax = sessionStorage.getItem('positionCurrentPassenger');
@@ -39,19 +41,12 @@ export class PassengerService {
     return passagers[position];
   }
 
-  /*setPassenger(passenger: Passenger): void {
-    let passengers = this._globalService.getPassengers();
-    const positionPassenger = this.getPositionCurrentPassenger();
-    passengers[positionPassenger] = passenger;
-    this._globalService.setPassengers(passengers);
-  }*/
-
   setPassengerSelection(passengers: Array<Passenger>): void {
     const allPassengers = this._globalService.getPassengers();
     this.passengersSelections = []
-    for(let passenger of allPassengers){
+    for (let passenger of allPassengers) {
       passenger.checkinSelected = false
-      if(passengers.find(x=> x.id == passenger.id)){
+      if (passengers.find(x => x.id == passenger.id)) {
         passenger.checkinSelected = true
         this.passengersSelections.push(passenger);
       }
@@ -59,7 +54,7 @@ export class PassengerService {
   }
 
   getPassengerSelection(includeInfant = false): Array<Passenger> {
-    return includeInfant ? this.passengersSelections.filter(x=> x.paxType != PAX_TYPE.INFANT) : this.passengersSelections;
+    return includeInfant ? this.passengersSelections : this.passengersSelections.filter(x => x.paxType != PAX_TYPE.INFANT);
   }
 
   //#region International
@@ -76,6 +71,8 @@ export class PassengerService {
     if (nextPage) {
       this._router.navigate([nextPage]);
     } else {
+      //Envio de datos del pasajero que va terminando el flujo
+      this.updateCartPaxApi(passenger);
       const passengers = this._globalService.getPassengers();
       const positionCurrentPassenger = this.getPositionCurrentPassenger();
       if (positionCurrentPassenger == passengers.length - 1) {
@@ -84,18 +81,16 @@ export class PassengerService {
         const nextPosition = positionCurrentPassenger + 1;
         this.setPositionCurrentPassenger(nextPosition);
         const passenger = this.getCurrentPassenger();
-        if(!passenger.travelDocument?.passportScanned){
+        if (!passenger.travelDocument?.passportScanned) {
           this._router.navigate(['/pax/scanPassport']);
-        }else{
+        } else {
           this.nextPageIntl();
         }
       }
     }
   }
 
-  mapPassportInfoToPassportDocument(
-    passportInfo: PassportInfoInt
-  ): PassportDocumentInt {
+  mapPassportInfoToPassportDocument(passportInfo: PassportInfoInt): PassportDocumentInt {
     const country = this._localDataServ.countries.find(
       (x) => x.country3 == passportInfo.issuingCountry
     );
@@ -106,7 +101,9 @@ export class PassengerService {
     let passportDocument: PassportDocumentInt = {
       documentNumber: passportInfo.number,
       issuingCountry: country[currentLang],
+      issuingCountryCode: country.country3,
       nationality: nationality[currentLang],
+      nationalityCode: nationality.country3,
       expDay: passportInfo.expirationDateDay,
       expMonth: passportInfo.expirationDateMonth,
       expYear: passportInfo.expirationDateYear,
@@ -116,20 +113,34 @@ export class PassengerService {
       birthDay: passportInfo.birthDateDay,
       birthMonth: passportInfo.birthDateMonth,
       birthYear: passportInfo.birthDateYear,
-      birthDate: `${
-        passportInfo.birthDateYear
-      }-${passportInfo?.birthDateMonth?.padStart(
-        2,
-        '0'
-      )}-${passportInfo?.birthDateDay?.padStart(2, '0')}`,
-      expirationDate: `${
-        passportInfo.expirationDateYear
-      }-${passportInfo?.expirationDateMonth?.padStart(
-        2,
-        '0'
-      )}-${passportInfo?.expirationDateDay?.padStart(2, '0')}`,
+      birthDate: `${passportInfo.birthDateYear
+        }-${passportInfo?.birthDateMonth?.padStart(
+          2,
+          '0'
+        )}-${passportInfo?.birthDateDay?.padStart(2, '0')}`,
+      expirationDate: `${passportInfo.expirationDateYear
+        }-${passportInfo?.expirationDateMonth?.padStart(
+          2,
+          '0'
+        )}-${passportInfo?.expirationDateDay?.padStart(2, '0')}`,
     };
     return passportDocument;
   }
+
+  updateCartPaxApi(passenger){
+    const reservation = this._globalService.getReservation();
+    this._apiService.updateCartPax(passenger,reservation).subscribe({
+      next: (response=>{
+        console.log('[updateCartPaxApi]',response)
+      }),
+      error: (error=>{
+        console.log('[error - updateCartPaxApi]',error)
+      }),
+      complete: ()=>{
+        console.log('[complete - updateCartPaxApi]')
+      }
+    });
+  }
+
   //#endregion International
 }

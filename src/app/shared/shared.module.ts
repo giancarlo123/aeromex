@@ -59,11 +59,15 @@ import { AmInputFormComponent } from './components/am-input-form/am-input-form.c
 import { AmSelectFormComponent } from './components/am-select-form/am-select-form.component';
 import { AmDateFormComponent } from './components/am-date-form/am-date-form.component';
 import {IropsonoElegibleModalComponent} from "./modals/irops/IropsonoElegibleModal.component";
-import { FlightItineraryComponent } from './components/srIrops/flight-itinerary/flight-itinerary.component';
 import { FlightStatusAlertComponent } from './components/srIrops/flight-status-alert/flight-status-alert.component';
 import { TitleIropsViewComponent } from './components/srIrops/title-irops-view/title-irops-view.component';
 import { SubtitleIropsViewComponent } from './components/srIrops/subtitle-irops-view/subtitle-irops-view.component';
 import { ItineraryIropsViewComponent } from './components/srIrops/itinerary-irops-view/itinerary-irops-view.component';
+import { AmpassengerButtonSelectComponent } from './components/ampassenger-button-select/ampassenger-button-select.component';
+import { NewFlightInfoIropsViewComponent } from './components/srIrops/new-flight-info-irops-view/new-flight-info-irops-view.component';
+import { ItineraryAfectedIropsViewComponent } from './components/srIrops/itinerary-afected-irops-view/itinerary-afected-irops-view.component';
+import { ItineraryCanceledIropsViewComponent } from './components/srIrops/itinerary-canceled-irops-view/itinerary-canceled-irops-view.component';
+import { BannerIropsViewComponent } from './components/srIrops/banner-irops-view/banner-irops-view.component';
 
 @NgModule({
   declarations: [
@@ -127,11 +131,16 @@ import { ItineraryIropsViewComponent } from './components/srIrops/itinerary-irop
     AmSelectFormComponent,
     AmDateFormComponent,
     IropsonoElegibleModalComponent,
-    FlightItineraryComponent,
     FlightStatusAlertComponent,
     ItineraryIropsViewComponent,
+    ItineraryAfectedIropsViewComponent,
+    ItineraryCanceledIropsViewComponent,
     SubtitleIropsViewComponent,
-    TitleIropsViewComponent
+    TitleIropsViewComponent,
+    AmpassengerButtonSelectComponent,
+    NewFlightInfoIropsViewComponent,
+    TitleIropsViewComponent,
+    BannerIropsViewComponent,
   ],
     exports: [
         NavbarComponent,
@@ -188,11 +197,16 @@ import { ItineraryIropsViewComponent } from './components/srIrops/itinerary-irop
         AmSelectFormComponent,
         AmDateFormComponent,
         IropsonoElegibleModalComponent,
-        FlightItineraryComponent,
         FlightStatusAlertComponent,
         ItineraryIropsViewComponent,
+        ItineraryAfectedIropsViewComponent,
+        ItineraryCanceledIropsViewComponent,
         SubtitleIropsViewComponent,
-        TitleIropsViewComponent
+        TitleIropsViewComponent,
+        AmpassengerButtonSelectComponent,
+        AmpassengerButtonSelectComponent,
+        NewFlightInfoIropsViewComponent,
+        BannerIropsViewComponent,
     ],
   imports: [
     TranslateModule,

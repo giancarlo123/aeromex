@@ -1,6 +1,6 @@
 import { Reservation } from "@app/models";
 
-function validateSRIrops(pnr: Reservation): Boolean {
+function validateIropsFlow(pnr: Reservation): Boolean {
   let arrayAffects = [];
   let isElegible = false;
 
@@ -17,5 +17,5 @@ function validateSRIrops(pnr: Reservation): Boolean {
 }
 
 export {
-  validateSRIrops
+  validateIropsFlow
 };

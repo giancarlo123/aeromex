@@ -350,7 +350,8 @@
   "passengerSelection": {
     "select_pax_checking_in": "Toque los pasajeros para seleccionarlos",
     "add_FF_number": "Agrega número individual y/o corporativo de viajero frecuente",
-    "ADD": "Agregar"
+    "ADD": "Agregar",
+    "not_eligible": "No elegible para hacer check-in en quiosco\nPor favor acude con un agente en el mostrador"
   },
   "modalPremierDisclaimer": {
     "addluggagee": {
@@ -602,13 +603,14 @@
 
     "broughtAhead": "Adelantado",
     "end": "FINALIZAR",
-    "goToCounterOrCall": "Si lo deseas, acude a mostrador para gestionar tus cambios o  comunícate a nuestro Call Center al +52 (55) 5133 4000.",
+    "goToCounterOrCall": "<b>Importante.</b> Si lo deseas, acude a mostrador para gestionar tus cambios o comunícate a nuestro Call Center al <b>+52 (55) 5133 4000.</b>",
 
     "notHaveAvailableFlights": "Lo sentimos, por el momento no contamos con vuelos disponibles para reasignar tu itinerario.",
     "toChangeYourFlight": "Para cambiar tu vuelo o continuar con tu Check-in, por favor acude a mostrador.",
     "toSelectNewFlight": "Para elegir un nuevo vuelo, por favor acude a mostrador.",
     "IropsonoElegibleModal.title": "Tu itinerario ha sido cancelado",
-    "IropsonoElegibleModal.subTitle": "Para asignarte un nuevo vuelo, por favor acude a mostrador o comunícate a nuestro Call Center al +52 (55) 51334000."
+    "IropsonoElegibleModal.subTitle": "Para asignarte un nuevo vuelo, por favor acude a mostrador o comunícate a nuestro Call Center al +52 (55) 51334000.",
+    "IropsBannerButton.title": "Cambiar vuelo",
+    "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo"
   }
-
 }
