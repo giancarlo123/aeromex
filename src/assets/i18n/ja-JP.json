@@ -176,7 +176,8 @@
     "seatSelect": "Seleccionar asientos",
     "bagSelect": "Documenta o pesa equipaje",
     "flyTitle": "Vuelo",
-    "boarding": "Abordaje"
+    "boarding": "Abordaje",
+    "not_eligible": "キオスクチェックインの対象外, カウンターへどうぞ"
   },
   "admin": {
     "AM_PLUS_UPSELL": "AM Plus Offer",
@@ -283,7 +284,7 @@
     "yourConnectingFlightsNotModified": "お客様の乗り継ぎには変更ございません",
     "yourFlightsNotModified": "{{ routes }} お客様のフライトには変更ございません",
     "yourFlightsModified": "お客様のフライトが変更になりました",
-    
+
     "continueToCheckin": "チェックインに進む",
     "changeIn": "．．．の変更",
     "connectingFlights": "乗り継ぎ",

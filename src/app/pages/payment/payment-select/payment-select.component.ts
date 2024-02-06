@@ -8,6 +8,7 @@ import { FLOW_FOOTER, StatusBag } from '@enums/index';
 import { TranslateService } from '@ngx-translate/core';
 import {PaymentDeviceService} from "@services/devices";
 import {CussService} from "@services/cuss.service";
+import {PassengerService} from "@services/passenger.service";
 
 @Component({
   selector: 'app-payment-select',
@@ -34,7 +35,8 @@ export class PaymentSelectComponent implements OnInit {
     private _traslateService: TranslateService,
     private _seatService: SeatsService,
     private paymentDevice: PaymentDeviceService,
-    private cussService: CussService
+    private cussService: CussService,
+    private _passengerService: PassengerService,
   ) {
     this.reservation = _globalService.getReservation();
     this.firstPassenger = this.reservation.passengers[0];
@@ -48,7 +50,7 @@ export class PaymentSelectComponent implements OnInit {
 
   initPage() {
     this.reservation = this._globalService.getReservation();
-    this.passengerSelected = this._globalService.getPassengers();
+    this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     this.cart = this._globalService.getCart();
     console.log('cart ', this.cart);
