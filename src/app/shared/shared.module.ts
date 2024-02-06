@@ -63,6 +63,7 @@ import { FlightStatusAlertComponent } from './components/srIrops/flight-status-a
 import { TitleIropsViewComponent } from './components/srIrops/title-irops-view/title-irops-view.component';
 import { SubtitleIropsViewComponent } from './components/srIrops/subtitle-irops-view/subtitle-irops-view.component';
 import { ItineraryIropsViewComponent } from './components/srIrops/itinerary-irops-view/itinerary-irops-view.component';
+import { AmpassengerButtonSelectComponent } from './components/ampassenger-button-select/ampassenger-button-select.component';
 import { NewFlightInfoIropsViewComponent } from './components/srIrops/new-flight-info-irops-view/new-flight-info-irops-view.component';
 import { ItineraryAfectedIropsViewComponent } from './components/srIrops/itinerary-afected-irops-view/itinerary-afected-irops-view.component';
 import { ItineraryCanceledIropsViewComponent } from './components/srIrops/itinerary-canceled-irops-view/itinerary-canceled-irops-view.component';
@@ -136,6 +137,7 @@ import { BannerIropsViewComponent } from './components/srIrops/banner-irops-view
     ItineraryCanceledIropsViewComponent,
     SubtitleIropsViewComponent,
     TitleIropsViewComponent,
+    AmpassengerButtonSelectComponent,
     NewFlightInfoIropsViewComponent,
     BannerIropsViewComponent
   ],
@@ -200,6 +202,7 @@ import { BannerIropsViewComponent } from './components/srIrops/banner-irops-view
         ItineraryCanceledIropsViewComponent,
         SubtitleIropsViewComponent,
         TitleIropsViewComponent,
+        AmpassengerButtonSelectComponent,
         NewFlightInfoIropsViewComponent,
         BannerIropsViewComponent
     ],
