@@ -7,6 +7,8 @@ import { Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { TranslateService } from '@ngx-translate/core';
+import {AdminService} from "@services/admin.service";
+import {PassengerService} from "@services/passenger.service";
 
 @Component({
   selector: 'app-bag-selection',
@@ -35,6 +37,8 @@ export class BagSelectionComponent implements OnInit {
      private _globalService: GlobalsService,
      private _traslateService: TranslateService,
      private _apiService: ApiService,
+     private _admin: AdminService,
+     private _passengerService: PassengerService
    ) { }
 
    ngOnInit(){
@@ -46,7 +50,7 @@ export class BagSelectionComponent implements OnInit {
    initPage() {
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
     this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
-    this.passengerSelected = this._globalService.getPassengers();
+    this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     this.getAncillaries();
   }
@@ -81,7 +85,7 @@ export class BagSelectionComponent implements OnInit {
 
   get hasBagsCarryon(){
     const existsBags = this.passengerSelected.find(x=> x.bagStackCarryon.find(bag=> bag.selected));
-    return existsBags ? true: false;
+    return existsBags && this.fareFamily === this.FARES_FAMILY.BASIC ? true: false;
   }
 
   get hasPassengerToCheckIn(){
@@ -117,6 +121,7 @@ export class BagSelectionComponent implements OnInit {
   checkIn(){
     this._apiService.checkin(this.reservation.flightSummary.cartId,null,null,null,null).subscribe({
       next: (res) => {
+        console.log('[Checkin]', res);
         this._globalService.setBoardingPassPrinter(res);
         this._router.navigate(['/printingBoardinPasses']);
       },

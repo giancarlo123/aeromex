@@ -7,7 +7,7 @@ import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE, PAX_TYPE } from '@app/enums';
 import { Router } from '@angular/router';
 import { MessagesService } from './messages.service';
 import { CodesError, TypesErrors } from '@app/enums/errors.enum';
-import {validateSRIrops} from "@utils/functions/srIrops";
+import { validateIropsFlow } from "@utils/functions/srIrops";
 
 @Injectable({
   providedIn: 'root'
@@ -55,7 +55,7 @@ export class LookUpPnrService {
             this._router.navigate(['/flight-info']);
           }
           //vallidacion
-          if(validateSRIrops(this.reservation)){ //propuesta
+          if(validateIropsFlow(this.reservation)){ //propuesta
             //mostrar modal
             this.showModalIrops = true;
           }

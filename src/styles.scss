@@ -5,22 +5,29 @@
 @import 'variables';
 
 @font-face {
-  font-family: 'Neue Haas Unica Pro';
+  font-family: 'Garnett';
   font-style: normal;
-  font-weight: 400;
-  src: local('./assets/fonts/NeueHaasUnicaPro/NeueHaasUnica/4c5113af-3402-4eb0-8a1e-59b38d4c4dc6.ttf');
+  font-weight: normal;
+  src: url('assets/fonts/Garnett/Garnett-Regular.ttf')format('truetype')
+}
+
+@font-face {
+  font-family: 'Garnett';
+  font-style: italic;
+  font-weight: normal;
+  src: url('assets/fonts/Garnett/Garnett-RegularItalic.ttf')format('truetype');
 }
 @font-face {
-  font-family: 'Neue Haas Unica Pro';
+  font-family: 'Garnett';
   //font-style:
-  font-weight: 700;
-  src: local('./assets/fonts/NeueHaasUnicaPro/NeueHaasUnica/1d88a9b0-aac0-40df-baf7-a630cd19cc5d.ttf');
+  font-weight: bold;
+  src: url('assets/fonts/Garnett/Garnett-Semibold.ttf')format('truetype');
 }
 @font-face {
-  font-family: 'Neue Haas Unica Pro';
-  //font-style:
-  font-weight: 900;
-  src: local('./assets/fonts/NeueHaasUnicaPro/NeueHaasUnica/2b883332-01dc-4b55-ac6a-d24c84f0e334.ttf');
+  font-family: 'Garnett';
+  font-style:italic;
+  font-weight: bold;
+  src: url('assets/fonts/Garnett/Garnett-SemiboldItalic.ttf')format('truetype');
 }
 .fs-14px {
   font-size: 14px;
@@ -185,6 +192,9 @@
 .bg-am-medium-blue {
   background: $blue-medium;
 }
+.bg-am-irops-banner-rebranding {
+  background: $bg-banner-irops-rebranding;
+}
 .bg-am-light-blue {
   background: $blue-light;
 }
@@ -266,6 +276,10 @@
   color: $yellow-am;
 }
 
+.text-am-red {
+  color: $red;
+}
+
 .border-am-left {
   border-left-color: $white;
   border-left-style: solid;
@@ -290,6 +304,9 @@
   border-color: $white;
   border-style: solid;
   border-width: 1px;
+}
+.border-radius-0.rounded-pill {
+  border-radius: 0 !important;
 }
 .opacity-50 {
   opacity: 0.5
@@ -352,7 +369,7 @@
   background: rgba(2, 12, 65, 1);
   width: 800px;
   height: 582px;
-  padding: 42px, 64px, 42px, 64px;
+  padding: 42px 64px 42px 64px;
   border-radius: 4px;
   gap: 32px;
   align-items: center;
@@ -594,7 +611,7 @@ input:-ms-input-placeholder {
 
 body {
   box-sizing: content-box;
-  font-family: "Neue Haas Unica Pro", sans-serif !important;
+  font-family: "Garnet", sans-serif;
   color: $grey-light;
   margin: 0;
   padding: 0;

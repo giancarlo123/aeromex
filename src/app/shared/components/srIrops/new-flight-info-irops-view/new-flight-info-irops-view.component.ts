@@ -7,6 +7,8 @@ import { Component, OnInit } from '@angular/core';
 })
 export class NewFlightInfoIropsViewComponent implements OnInit {
 
+  comodin = true;
+
   constructor() { }
 
   ngOnInit() {

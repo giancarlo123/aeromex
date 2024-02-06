@@ -12,8 +12,7 @@ import { CommonModule } from "@angular/common";
 import { Reservation } from '@app/models';
 import { ApiService } from "@services/api.service";
 import { PassengerService } from '@app/services/passenger.service';
-import { SeatMap } from '@app/models/seatMap.model';
-import { SeatMapsInt } from '@app/interfaces';
+// import { SeatMap } from '@app/models/seatMap.model';
 import { PAX_TYPE } from '@app/enums';
 import { AdminService } from "@services/admin.service";
 @Component({
@@ -39,9 +38,9 @@ export class ChoosePassagersComponent implements OnInit {
   fareWeight: string = '';
   fareImage: string = '';
   fareImageIcon: string = '';
-  seatMap: Array<SeatMap> = [];
-  iconFareSeat: string = ''
-  textFareSeatInfo: string = ''
+  // seatMap: Array<SeatMap> = [];
+  // iconFareSeat: string = ''
+  // textFareSeatInfo: string = ''
   fareFamilyTextColor: string = '';
   PAX_TYPE = PAX_TYPE;
   reservation : Reservation;
@@ -60,7 +59,7 @@ export class ChoosePassagersComponent implements OnInit {
     this.passengers = global.getPassengers();
     this.selectedTrip = global.getSelectedTrip();
     this.pnr = global.getPNRLookup();
-    this.seatMap = global.getSeatMapInfo();
+    // this.seatMap = global.getSeatMapInfo();
     this.reservation = global.getReservation();
 
   }
@@ -75,7 +74,7 @@ export class ChoosePassagersComponent implements OnInit {
     this.updateContinueButton();
     this._passengerService.setPositionCurrentPassenger(0);
 
-    switch (this.selectedTrip.fareFamily) {
+     switch (this.selectedTrip.fareFamily) {
       case 'PREMIER':
         this.fareFamily = 'fares.Premier.fareFamily';
         this.text1 = 'fares.Premier.farePremierBenefit';
@@ -124,6 +123,7 @@ export class ChoosePassagersComponent implements OnInit {
 
   doContinue(): void {
     const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
+    console.log(passangerList);
     this._passengerService.setPassengerSelection(passangerList);
     if (passangerList.length) {
       if(this.navigateToDocv()){
@@ -178,7 +178,7 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   openFrecuentFlyerModal() {
-    this._passengerService.setPassengerSelection(this.passengers);
+    // this._passengerService.setPassengerSelection(this.passengers);
     let selected = this.passengers.find((selected) => selected.checkinSelected === true);
     if (selected) {
       this.router.navigate(['/frequent-flyer']);
@@ -196,6 +196,9 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   validateCheck(passenger): void {
+    if(!passenger.isEligibleToCheckin) {
+      return;
+    }
     if (passenger.checkinSelected) {
       passenger.checkinSelected = false
     } else {
@@ -259,23 +262,23 @@ export class ChoosePassagersComponent implements OnInit {
     }
   }
 
-  getCopyBagsUsed(quantity) {
+  /*getCopyBagsUsed(quantity) {
     if (quantity > 0) {
       return 'Equipaje documentado'
     } else {
       return 'Sin equipaje documentado'
     }
-  }
+  }*/
 
-  getImageBagsUsed(quantity) {
+  /*getImageBagsUsed(quantity) {
     if (quantity > 0) {
       return 'Checked_Bag_Used'
     } else {
       return 'Checked_Bag_none'
     }
-  }
+  }*/
 
-  getSeatFare(codeSeat, checkinSelected) {
+  /*getSeatFare(codeSeat, checkinSelected) {
     const getSeatInformation = this.seatMap[0]?.getInfoSeat(codeSeat)
     return this.getInformationSeat(getSeatInformation, checkinSelected);
   }
@@ -297,11 +300,11 @@ export class ChoosePassagersComponent implements OnInit {
       this.iconFareSeat = checkinSelected ? 'seat_selection_amplus' : 'seat_selection';
       this.textFareSeatInfo = 'Asiento regular incluido';
     }
-  }
+  }*/
 
-  setClassFareSeat() {
+  /*getClassFareSeat() {
     return this.fareFamilyTextColor;
-  }
+  }*/
 
 }
 

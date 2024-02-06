@@ -12,6 +12,7 @@ import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import {ATBPrinterDeviceService} from "@services/devices";
 import {BoardingPassResponseInt} from "@interfaces/*";
+import {PassengerService} from "@services/passenger.service";
 
 @Component({
   standalone: true,
@@ -40,7 +41,8 @@ export class MenuPassengerSelectionComponent implements OnInit {
     private _seatService: SeatsService,
     private _traslateService: TranslateService,
     private _apiService: ApiService,
-    private ATBDevice: ATBPrinterDeviceService
+    private ATBDevice: ATBPrinterDeviceService,
+    private _passengerService: PassengerService,
   ) { }
 
   ngOnInit(): void {
@@ -52,7 +54,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
   initPage() {
     const pnrLookUp = this._globalService.getPNRLookup();
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
-    this.passengerSelected = this._globalService.getPassengers();
+    this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     //console.log('[pnrLookUp]', pnrLookUp)
     console.log('[reservation]', this.reservation)
