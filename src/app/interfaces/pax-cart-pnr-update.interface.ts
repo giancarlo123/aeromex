@@ -1,3 +1,6 @@
+import { TimaticComponent } from "@app/pages/pax/timatic/timatic.component"
+import { VisaInfoCaptureInt,TimaticInfoInt } from "./passenger.interface"
+
 export interface PaxCartPnrUpdate {
   _meta: Meta
   legCode: string
@@ -28,6 +31,8 @@ interface Collection {
   emergencyContact?: EmergencyContact
   travelDocument?: TravelDocument
   phones?: Phones
+  visaInfo?:VisaInfoCaptureInt
+  timaticInfo?:TimaticInfoInt
 }
 
 interface DestinationAddress {

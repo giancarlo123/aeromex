@@ -34,6 +34,8 @@ export interface PaxInfoInt {
   passportDocument?: PassportDocumentInt;
   notApplyAllPassengers?: boolean;
   timaticInformation?: TimaticInfoInt;
+  visaInfoCaptureInt?:VisaInfoCaptureInt;
+  residenceInfo?:ResidenceInfo;
 }
 
 export interface DestinationAddressInt {
