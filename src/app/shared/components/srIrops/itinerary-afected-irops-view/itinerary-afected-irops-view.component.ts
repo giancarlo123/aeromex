@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
   selector: 'itinerary-afected-irops-view',
@@ -7,9 +7,13 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ItineraryAfectedIropsViewComponent implements OnInit {
 
+  /* Hardcore */
   isAfected = true;
   comodin = true;
-  iropEligibility = true;
+  iropEligibility = false;
+  /* end: Hardcore */
+
+  @Input() segModify: any;
 
   constructor() { }
 
