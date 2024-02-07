@@ -3,21 +3,21 @@ import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { DebugElement } from '@angular/core';
 
-import { ItineraryIropsViewComponent } from './itinerary-irops-view.component';
+import { IropsAfectedNoKioskComponent } from './irops-afected-no-kiosk.component';
 
-describe('ItineraryIropsViewComponent', () => {
-  let component: ItineraryIropsViewComponent;
-  let fixture: ComponentFixture<ItineraryIropsViewComponent>;
+describe('IropsAfectedNoKioskComponent', () => {
+  let component: IropsAfectedNoKioskComponent;
+  let fixture: ComponentFixture<IropsAfectedNoKioskComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ItineraryIropsViewComponent ]
+      declarations: [ IropsAfectedNoKioskComponent ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ItineraryIropsViewComponent);
+    fixture = TestBed.createComponent(IropsAfectedNoKioskComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
