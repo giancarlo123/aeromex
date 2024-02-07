@@ -34,6 +34,8 @@ export interface PaxInfoInt {
   passportDocument?: PassportDocumentInt;
   notApplyAllPassengers?: boolean;
   timaticInformation?: TimaticInfoInt;
+  visaInfoCaptureInt?:VisaInfoCaptureInt;
+  residenceInfo?:ResidenceInfo;
 }
 
 export interface DestinationAddressInt {
@@ -122,6 +124,10 @@ export type PassportDocumentInt = {
   numberKTN: string;
   passportScanned: boolean;
   selectedGender: string;
+}
+
+export interface ResidenceInfo {
+  countryOfResidence: string;
 }
 
 //#region FlowInternation
