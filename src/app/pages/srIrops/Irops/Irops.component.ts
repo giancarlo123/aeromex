@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Passenger, Reservation } from '@app/models';
 import { GlobalsService } from '@app/services/globals.service';
+import { IropsAfectedNoKioskComponent } from '@app/shared/modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-Irops',
@@ -24,7 +26,10 @@ export class IropsComponent implements OnInit {
     data: null
   };
 
-  constructor(private _globalService: GlobalsService) { }
+  constructor(
+    private _globalService: GlobalsService,
+    private modalService: NgbModal,
+  ) { }
 
   ngOnInit() {
     this.reservation = this._globalService.getReservation();
@@ -82,5 +87,15 @@ export class IropsComponent implements OnInit {
 
   onCheckIn() {
     console.log('click');
+
+    const modalRef = this.modalService.open(IropsAfectedNoKioskComponent,
+      {
+        centered: true,
+        size: 'lg',
+        backdrop : 'static',
+        keyboard : false,
+        windowClass: 'Irops-modal'
+      }
+    );
   }
 }
