@@ -1,0 +1,58 @@
+@import 'variables';
+
+.IropsAfectedNoKiosk {
+  align-items: center;
+  background: rgba(2, 12, 65, 1);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 494px;
+  padding: 42px 64px;
+  position: relative;
+  width: 800px;
+}
+
+.IropsAfectedNoKiosk-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.IropsAfectedNoKiosk-image {
+  height: 124px;
+  width: 124px;
+}
+
+.IropsAfectedNoKiosk-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: center;
+}
+
+.IropsAfectedNoKiosk-title {
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 54px;
+}
+
+.IropsAfectedNoKiosk-description {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 34px;
+}
+
+.IropsAfectedNoKiosk-button {
+  align-items: center;
+  background: $pink-mex;
+  border-radius: 8px;
+  color: $white;
+  display: flex;
+  font-size: 24px;
+  font-weight: 600;
+  height: 80px;
+  justify-content: center;
+  line-height: 34px;
+  width: 382px;
+}
