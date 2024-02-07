@@ -18,6 +18,7 @@ import {
   SegmentChoicesInt,
   TierBenefit,
   VisaInfoCaptureInt,
+  ResidenceInfo
 } from "@interfaces/*";
 import { BagsWeight, BagsWeightCode, BagsWeightForWeight, GROUP_CODE, PAX_TYPE, SeatPassangerEstatus, StatusBag, WeightUnit } from "@app/enums";
 import { getUniqueId } from "@app/utils";
@@ -78,6 +79,7 @@ export class Passenger {
   public visaInfoCapture: VisaInfoCaptureInt;
   public internationFlow: InternationFlow
   public hasInfant:boolean;
+  public residenceInfo:ResidenceInfo
   //
   public classificationPaxType: string;
   public passengerType: string;
