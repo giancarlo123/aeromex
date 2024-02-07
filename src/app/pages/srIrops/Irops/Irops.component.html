@@ -13,13 +13,6 @@
     <div class="col-md-12" style="display: flex; justify-content: center;">
       <div class="srIrops-containerImageText">
         <div style="height: 256px; width: 256px;">
-          <!-- <img
-                    id="headerImgIrops"
-                    class="srIrops-imgHeader"
-                    cached-img
-                    img-class="srIrops-img"
-                    src="srIropsCtrl.cityImage"
-                    err-src="srIropsCtrl.cityErrorImage" /> -->
           <app-am-image
             class="srIrops-img"
             [name]="nameImg"
@@ -29,9 +22,6 @@
         </div>
         <div class="srIrops-contentTextHeader">
           <div id="titleHeaderIrops" class="srIrops-title text-am-white fs-64px fw-medium-x lh-74px">
-            <!-- <div *ngIf="isCancel">
-                        {{ "srIrops.yourItineraryCancelled" | translate }}
-                    </div> -->
             <title-irops-view
               [caseTitle]="isCancel ? 1 : 2"
               [data]=""
@@ -39,22 +29,13 @@
             <!-- <div *ngIf="srIropsCtrl.titulo.caso == 2">
                         {{ "srIrops.yourItineraryModify" | translate }}
                     </div>
-                    <div *ngIf="srIropsCtrl.titulo.caso == 3">
-                        {{ "srIrops.yourFlight" | translate }} <span class="text-am-yellow">{{ srIropsCtrl.titulo.data }}</span> {{ "srIrops.hasBeenModified" | translate }}
-                    </div>
-                    <div *ngIf="srIropsCtrl.titulo.caso == 4">
-                        {{ "srIrops.your" | translate }} <span class="text-am-yellow">{{ "srIrops.connectedIn" | translate:{ iata: srIropsCtrl.titulo.data } }}</span> {{ "srIrops.hasBeenModifieda" | translate }}
-                    </div>
-                    <div *ngIf="srIropsCtrl.titulo.caso == 5">
-                        {{ "srIrops.yours" | translate }} <span class="text-am-yellow">{{ "srIrops.connectings" | translate }}</span> {{ "srIrops.haveBeenModified" | translate }}
-                    </div> -->
+            -->
           </div>
           <div id="descriptionHeaderIrops" class="srIrops-description text-am-white fs-24px fw-regular lh-34px">
             <!-- srIropsCtrl.subtitulo == 1 -->
             <subtitle-irops-view
-              [subtitle]="isCancel ? 1 : 3"
+              [subtitle]="isCancel ? 1 : 2"
             ></subtitle-irops-view>
-            <!-- <h3>{{ "srIrops.weTriedRearrangeYourItinerary" | translate }}</h3> -->
           </div>
         </div>
       </div>
@@ -65,41 +46,16 @@
       <div class="srIrops-headsItinerary">
         <new-flight-info-irops-view
           *ngIf="!isCancel"
+          [segModify]="segModify"
         ></new-flight-info-irops-view>
         <itinerary-canceled-irops-view
           *ngIf="isCancel"
+          [segCancel]="segCancel"
         ></itinerary-canceled-irops-view>
         <itinerary-afected-irops-view
           *ngIf="!isCancel"
+          [segModify]="segModify"
         ></itinerary-afected-irops-view>
-      </div>
-    </div>
-  </div>
-  <div class="row w-100 srIrops-change"
-    [ngStyle]="comodin && {'margin-top':'20px'} || isCancel && {'margin-top':'74px'}">
-    <!-- !srIropsCtrl.cancelado , srIropsCtrl.cancelado -->
-    <div class="col-md-12" style="width: 1120px;">
-      <div class="srIrops-textChangeFlight text-am-white">
-        <!-- 1 vuelo sin modificar -->
-        <!-- <h3 *ngIf="srIropsCtrl.noModificados.length == 1 && !srIropsCtrl.cancelado && srIropsCtrl.isElegibleIrops && !srIropsCtrl.notElegibleToCKI" style="margin: 0; opacity: 0.7;">
-                {{ "srIrops.yourFlightNotModified" | translate:{ routes: srIropsCtrl.noModificados.join(', ') } }}
-            </h3> -->
-        <!-- 2 o más vuelos sin modificar -->
-        <!-- <h3 *ngIf="srIropsCtrl.noModificados.length > 1 && !srIropsCtrl.cancelado && srIropsCtrl.isElegibleIrops && !srIropsCtrl.notElegibleToCKI" style="margin: 0; opacity: 0.7;">
-                {{ "srIrops.yourFlightsNotModified" | translate:{ routes: srIropsCtrl.noModificados.join(', ') } }}
-            </h3> -->
-        <!-- No elegible para el escenario que sea -->
-        <!-- <h3 *ngIf="(srIropsCtrl.cancelado && !srIropsCtrl.isElegibleIrops) || (!srIropsCtrl.cancelado && !srIropsCtrl.isElegibleIrops && !srIropsCtrl.notElegibleToCKI)" style="display: flex; width: 724px; margin: 0; opacity: 0.7;">
-                {{ "srIrops.goToCounterOrCall" | translate }}
-            </h3> -->
-        <!-- Demora o Adelanto, banderas de No elegible <isEligibleToCheckin> -->
-        <!-- <h3 *ngIf="!srIropsCtrl.cancelado && srIropsCtrl.notElegibleToCKI" style="display: flex; width: 724px; margin: 0; opacity: 0.7;">
-                {{ "srIrops.toChangeYourFlight" | translate }}
-            </h3> -->
-        <!-- Cancelado, banderas de No elegible <isEligibleToCheckin> -->
-        <!-- <h3 *ngIf="srIropsCtrl.cancelado && srIropsCtrl.notElegibleToCKI" style="display: flex; width: 724px; margin: 0; opacity: 0.7;">
-                {{ "srIrops.toSelectNewFlight" | translate }}
-            </h3> -->
       </div>
     </div>
   </div>

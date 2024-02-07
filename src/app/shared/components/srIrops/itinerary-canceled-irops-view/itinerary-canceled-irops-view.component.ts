@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
   selector: 'itinerary-canceled-irops-view',
@@ -7,8 +7,12 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ItineraryCanceledIropsViewComponent implements OnInit {
 
+  /* Hardcore */
   isCancel = true;
   comodin = false;
+  /* end: Hardcore */
+
+  @Input() segCancel: any;
 
   constructor() { }
 
