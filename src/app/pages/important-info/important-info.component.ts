@@ -9,6 +9,7 @@ import { PassengerService } from '@app/services/passenger.service';
 import { unsubscribe } from '@app/utils';
 import { ProhibitedObjectsInt } from '@interfaces/';
 import { Subscription } from 'rxjs';
+import { AdminService } from "@services/admin.service";
 
 @Component({
   selector: 'app-important-info',
@@ -60,20 +61,37 @@ export class ImportantInfoComponent implements OnInit {
     }
   ];
 
-   //#region Vars
-   pnrLookup: Reservation[];
-   passengers: Array<Passenger> = [];
-   currentPassenger: Passenger;
-   subs: Subscription[] = [];
 
-   //#endregion Vars
+  //#region Vars
+  pnrLookup: Reservation[];
+  passengers: Array<Passenger> = [];
+  currentPassenger: Passenger;
+  subs: Subscription[] = [];
+  reservation: Reservation;
+  //#endregion Vars
 
   constructor(
     private _router: Router,
     private _apiServ: ApiService,
     private _passengerService: PassengerService,
-    private _globalServ: GlobalsService
-  ) {}
+    private _globalServ: GlobalsService,
+    private adminService: AdminService
+  ) {
+    this.reservation = _globalServ.getReservation();
+  }
+
+
+  get hasPassengerDocv() {
+    let passengersDocv = this.passengers.find((selected) => !selected.travelDocument?.passportScanned);
+    return passengersDocv
+  }
+
+  get hasPassengerToCheckIn() {
+    let passengersSelect = this.passengers.find((selected) => selected.checkinSelected == true && !selected.checkinStatus);
+    return passengersSelect ? true : false;
+  }
+
+
 
   ngOnInit(): void { //A esta vista solo se llega si hay pasajeros para checkin
     this.initPage();
@@ -90,15 +108,15 @@ export class ImportantInfoComponent implements OnInit {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
   }
 
-  hasPassengerToDocumentScan(){
+  hasPassengerToDocumentScan() {
     //se evaluan los pasajeros seleccionados y los infantes de los pasajeros seleccionados
-    let passengersToScan = this._passengerService.getPassengerSelection().filter(x=> !x.travelDocument?.passportScanned);
-    let passengersWhitInfants = this._passengerService.getPassengerSelection().filter(x=> x.hasInfant);
+    let passengersToScan = this._passengerService.getPassengerSelection().filter(x => !x.travelDocument?.passportScanned);
+    let passengersWhitInfants = this._passengerService.getPassengerSelection().filter(x => x.hasInfant);
     let infantsToScan = [];
-    for(let passenger of passengersWhitInfants){
-      const allInfants = this.passengers.filter(x=> x.paxType == PAX_TYPE.INFANT);
-      const infantToScan = allInfants?.find((x:any)=> x.adultAssociate.id == passenger.id);
-      if(infantToScan){
+    for (let passenger of passengersWhitInfants) {
+      const allInfants = this.passengers.filter(x => x.paxType == PAX_TYPE.INFANT);
+      const infantToScan = allInfants?.find((x: any) => x.adultAssociate.id == passenger.id);
+      if (infantToScan) {
         infantsToScan.push(infantToScan);
       }
     }
@@ -109,21 +127,56 @@ export class ImportantInfoComponent implements OnInit {
     this._router.navigate(['/choose-passagers']);
   }
 
-  onContinue() {
-    if(this.pnrLookup[0].flightSummary.isDomestic){
-      this._router.navigate(['/seat']);
-    }else{ //internacional
-      if(this.hasPassengerToDocumentScan()){
-          this._router.navigate(['/pax/scanPassport']);
-      }else{
-        if(this.pnrLookup[0].toHavana){
-          this._router.navigate(['/pax/usPerson/formUsPerson']);
-        }else{
-          this._router.navigate(['/seat']);
-        }
+
+  onContinue(): void {
+    const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
+    console.log(passangerList);
+    this._passengerService.setPassengerSelection(passangerList);
+    if (passangerList.length) {
+      if (this.navigateToDocv()) {
+        this._router.navigate(['/pax/scanPassport']);
+      } else {
+        this.navigate()
       }
     }
   }
+
+  navigate() {
+    if (this.hasPassengerToCheckIn) {
+      this._router.navigate(['/information']);
+    } else {
+      this._router.navigate(['/menuPassengerSelection']);
+    }
+  }
+  // onContinue() {
+  //   if(this.pnrLookup[0].flightSummary.isDomestic){
+  //     this._router.navigate(['/seat']);
+  //   }else{ //internacional
+  //     if(this.hasPassengerToDocumentScan()){
+  //         this._router.navigate(['/pax/scanPassport']);
+  //     }else{
+  //       if(this.pnrLookup[0].toHavana){
+  //         this._router.navigate(['/pax/usPerson/formUsPerson']);
+  //       }else{
+  //         this._router.navigate(['/seat']);
+  //       }
+  //     }
+  //   }
+  // }
+
+  navigateToDocv() {
+    if (!this.reservation.flightSummary.isDomestic) {
+      if (this.adminService.admin.DOCV) {
+        if (this.hasPassengerDocv) {
+          const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
+          this._passengerService.setPositionCurrentPassenger(indexPassenger);
+          return true
+        }
+      }
+    }
+    return false
+  }
+
 
   onViewPrivacy() {
     this._router.navigate(['/information/privacy-policy'])

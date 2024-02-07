@@ -43,7 +43,7 @@ export class ChoosePassagersComponent implements OnInit {
   // textFareSeatInfo: string = ''
   fareFamilyTextColor: string = '';
   PAX_TYPE = PAX_TYPE;
-  reservation : Reservation;
+  reservation: Reservation;
   @ViewChild('selectAll') checkAll: ElementRef;
 
   constructor(
@@ -74,7 +74,7 @@ export class ChoosePassagersComponent implements OnInit {
     this.updateContinueButton();
     this._passengerService.setPositionCurrentPassenger(0);
 
-     switch (this.selectedTrip.fareFamily) {
+    switch (this.selectedTrip.fareFamily) {
       case 'PREMIER':
         this.fareFamily = 'fares.Premier.fareFamily';
         this.text1 = 'fares.Premier.farePremierBenefit';
@@ -126,9 +126,9 @@ export class ChoosePassagersComponent implements OnInit {
     console.log(passangerList);
     this._passengerService.setPassengerSelection(passangerList);
     if (passangerList.length) {
-      if(this.navigateToDocv()){
+      if (this.navigateToDocv()) {
         this.router.navigate(['/pax/scanPassport']);
-      }else{
+      } else {
         this.navigate()
       }
     }
@@ -145,10 +145,14 @@ export class ChoosePassagersComponent implements OnInit {
   navigateToDocv() {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {
-        if (this.hasPassengerDocv) {
-          const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
-          this._passengerService.setPositionCurrentPassenger(indexPassenger);
-          return true
+        if (this.hasPassengerToCheckIn) {
+          this.router.navigate(['/privacy-policy']);
+        } else {
+          if (this.hasPassengerDocv) {
+            const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
+            this._passengerService.setPositionCurrentPassenger(indexPassenger);
+            return true
+          }
         }
       }
     }
@@ -196,7 +200,7 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   validateCheck(passenger): void {
-    if(!passenger.isEligibleToCheckin) {
+    if (!passenger.isEligibleToCheckin) {
       return;
     }
     if (passenger.checkinSelected) {
