@@ -3,7 +3,7 @@ import {FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
 import {SelectModalComponent} from "@modals/select-modal/select-modal.component";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {MessagesService} from "@services/messages.service";
-import {CountriesInt, SelectModalData} from "@interfaces/*";
+import {CountriesInt, SelectModalData, ResidenceInfo} from "@interfaces/*";
 import {LocalDataService} from "@services/local-data.service";
 import {TranslateService} from "@ngx-translate/core";
 import { Router } from '@angular/router';
@@ -33,9 +33,7 @@ export class ResidenceComponent implements OnInit, AfterViewInit {
     private _passengerService: PassengerService,
   ) {
     this.currentLang = localeServ.currentLang.replace("-", "_");
-    this.formResidence = fB.group({
-      residence: [ '' , [ Validators.required ]]
-    })
+
 
   }
 
@@ -44,9 +42,16 @@ export class ResidenceComponent implements OnInit, AfterViewInit {
   }
 
 
+  initForm() {
+    const residenceInfo:ResidenceInfo = this.currentPassenger?.residenceInfo;
+    this.formResidence = this.fB.group({
+      residence: [residenceInfo?.countryOfResidence, [Validators.required]],
+    })
+  }
 
   ngOnInit(): void {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
+    this.initForm();
   }
 
   clearField(field) {
@@ -80,6 +85,7 @@ export class ResidenceComponent implements OnInit, AfterViewInit {
   }
 
   onSubmit(){
+    this.currentPassenger.residenceInfo = this.formResidence.value;
     this._passengerService.nextPageIntl();
   }
 

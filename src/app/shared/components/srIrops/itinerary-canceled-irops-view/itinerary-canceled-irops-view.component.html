@@ -1,3 +1,73 @@
-<p>
-  itinerary-canceled-irops-view works!
-</p>
+<div class="srIrops-itinerary" [ngClass]="{ 'srIrops-cancelItinerary': isCancel }" [ngStyle]="comodin && {'gap':'25px'}"
+  style="margin-top: 30px;"> <!-- ngSty: srIropsCtrl.linea == 4 -->
+  <div class="srIrops-newItinerary"> <!-- srIropsCtrl.cancelado -->
+    <div class="srIrops-textNewItinerary text-am-white fs-24px fw-regular lh-30px">
+      <h3> <!-- srIropsCtrl.cancelado -->
+        {{ "srIrops.itinerary" | translate }}
+      </h3>
+    </div>
+    <div class="srIrops-tagCancelled"> <!-- srIropsCtrl.itinerario == 1 -->
+      <div class="text-am-white fs-20px fw-medium-x lh-28px">
+        {{ "srIrops.cancelled" | translate }}
+      </div>
+    </div>
+  </div>
+  <div class="srIrops-separatorLine" style="height: 100px;"></div>
+  <div class="srIrops-routeOriginDestination">
+    <div class="srIrops-origin">
+      <span class="srIrops-originDate text-am-white text-am-white fs-24px fw-regular lh-24px">
+        <!-- {{ srIropsCtrl.dayDepartureIti }} {{ srIropsCtrl.monthDepartureIti | month }} -->
+        {{ '25' }} {{ 'may' }}
+      </span>
+      <div class="srIrops-originHour">
+        <div class="text-am-yellow fs-42px fw-medium-x lh-34px"
+          [ngClass]="{ 'srIrops-textCancel': isCancel, 'srIrops-textNotAffected': comodin }">
+          <!-- srIropsCtrl.cancelado , !srIropsCtrl.isAffectedFirstSeg -->
+          <span *ngIf="isCancel"> <!-- srIropsCtrl.cancelado -->
+            <!-- {{ srIropsCtrl.cancelado.departureTime }} -->
+            {{ '14:20' }}
+          </span>
+        </div>
+      </div>
+      <div class="srIrops-originDeparture text-am-white fs-24px fw-regular lh-34px">
+        <h3 *ngIf="isCancel"> <!-- srIropsCtrl.cancelado -->
+          <!-- {{ srIropsCtrl.cancelado['departureCityCode'] }} -->
+          {{ 'MTY' }}
+        </h3>
+      </div>
+    </div>
+    <div class="srIrops-lineRoute">
+      <div class="srIrops-pointOrigin"
+        [ngClass]="{ 'srIrops-isNotAffected': comodin, 'srIrops-isCancelled': isCancel }">
+      </div><!-- !srIropsCtrl.isAffectedFirstSeg , srIropsCtrl.cancelado -->
+      <div class="srIrops-lineOne" [ngClass]="{ 'srIrops-isNotAffected': comodin, 'srIrops-isCancelled': isCancel }">
+      </div><!-- !srIropsCtrl.isAffectedFirstSeg , srIropsCtrl.cancelado -->
+
+      <div class="srIrops-lineTwo" [ngClass]="{ 'srIrops-isNotAffected': comodin, 'srIrops-isCancelled': isCancel }">
+      </div><!-- !srIropsCtrl.isAffectedLastSeg , srIropsCtrl.cancelado -->
+      <div class="srIrops-pointDestination"
+        [ngClass]="{ 'srIrops-isNotAffected': comodin, 'srIrops-isCancelled': isCancel }">
+      </div><!-- !srIropsCtrl.isAffectedLastSeg , srIropsCtrl.cancelado -->
+    </div>
+    <div class="srIrops-destination">
+      <span class="srIrops-destinationDate text-am-white fs-24px fw-regular lh-24px">
+        <!-- {{ srIropsCtrl.dayArrivalIti }} {{ srIropsCtrl.monthArrivalIti | month }} -->
+        {{ '25' }} {{ 'may' }}
+      </span>
+      <div class="srIrops-destinationHour text-am-yellow fs-42px fw-medium-x lh-34px"
+        [ngClass]="{ 'srIrops-textCancel': isCancel, 'srIrops-textNotAffected': comodin }">
+        <!-- srIropsCtrl.cancelado , !srIropsCtrl.isAffectedLastSeg -->
+        <span *ngIf="isCancel"> <!-- srIropsCtrl.cancelado -->
+          <!-- {{ srIropsCtrl.cancelado.arrivalTime }} -->
+          {{ '19:50' }}
+        </span>
+      </div>
+      <div class="srIrops-destinationDeparture text-am-white fs-24px fw-regular lh-34px">
+        <h3 *ngIf="isCancel"> <!-- srIropsCtrl.cancelado -->
+          <!-- {{ srIropsCtrl.cancelado['arrivalCityCode'] }} -->
+          {{ 'CDG' }}
+        </h3>
+      </div>
+    </div>
+  </div>
+</div>

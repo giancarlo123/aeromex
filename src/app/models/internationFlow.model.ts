@@ -71,7 +71,7 @@ export class InternationFlow {
   //#endregion StackViewsInternational
 
 
-  getRequestCartPnrUpdate(passenger: Passenger, reservation: Reservation):PaxCartPnrUpdate {
+  getRequestCartPnrUpdate(passenger: Passenger, reservation: Reservation): PaxCartPnrUpdate {
     //"dateOfBirth": "2000-11-11",
 
     /* Idea para tratamiento de infante
@@ -95,8 +95,8 @@ export class InternationFlow {
             isSelectedToCheckin: passenger.checkinSelected,
             gender: passenger.gender,
             dateOfBirth: passenger.dateOfBirth,
-            countryOfResidence: (passenger.countryOfResidence ? passenger.countryOfResidence : passenger.paxInfo.passportDocument.issuingCountry),
-            email: (passenger.email ? passenger.email : passenger.paxInfo.contactInformation.email),
+            countryOfResidence: (passenger.countryOfResidence ? passenger.countryOfResidence : passenger.paxInfo?.passportDocument?.issuingCountryCode),
+            email: (passenger.email ? passenger.email : passenger.paxInfo?.contactInformation?.email),
             bookingClasses: passenger.bookingClasses,
             nameRefNumber: passenger.nameRefNumber,
           }
@@ -136,19 +136,19 @@ export class InternationFlow {
     //travelDocument
     if (passenger.paxInfo?.passportDocument) {
       postData.travelerInfo._collection[0].travelDocument = {
-        _meta: {class: "TravelDocument"},
+        _meta: { class: "TravelDocument" },
         documentNumber: passenger.paxInfo?.passportDocument.documentNumber,
-        issuingCountry: passenger.paxInfo?.passportDocument.issuingCountry,
+        issuingCountry: passenger.paxInfo?.passportDocument.issuingCountryCode,
         expirationDate: passenger.paxInfo?.passportDocument.expirationDate,
         passportScanned: passenger.paxInfo?.passportDocument.passportScanned,
-        nationality: passenger.paxInfo?.passportDocument.nationality
+        nationality: passenger.paxInfo?.passportDocument.nationalityCode
       }
     }
 
     //phones
     if (passenger.paxInfo?.contactInformation) {
       postData.travelerInfo._collection[0].phones = {
-        _meta: {class: "PhoneCollection"},
+        _meta: { class: "PhoneCollection" },
         _collection: [
           {
             meta: { class: "Phone" },
@@ -158,6 +158,43 @@ export class InternationFlow {
           }
         ]
       }
+    }
+
+    //visa
+    if (passenger.paxInfo?.visaInfoCaptureInt) {
+      postData.travelerInfo._collection[0].visaInfo = {
+        type: `${passenger.paxInfo.visaInfoCaptureInt.type}`,
+        numberVisa: `${passenger.paxInfo.visaInfoCaptureInt.numberVisa}`,
+        broadcastDateDay: `${passenger.paxInfo.visaInfoCaptureInt.broadcastDateDay}`,
+        broadcastDateM: `${passenger.paxInfo.visaInfoCaptureInt.broadcastDateM}`,
+        broadcastDateY: `${passenger.paxInfo.visaInfoCaptureInt.broadcastDateY}`,
+        expirationDateDd: `${passenger.paxInfo.visaInfoCaptureInt.expirationDateDd}`,
+        expirationDateMo: `${passenger.paxInfo.visaInfoCaptureInt.expirationDateMo}`,
+        expirationDateYe: `${passenger.paxInfo.visaInfoCaptureInt.expirationDateYe}`,
+        issuingCity: `${passenger.paxInfo.visaInfoCaptureInt.issuingCity}`,
+        destinationCountry: `${passenger.paxInfo.visaInfoCaptureInt.destinationCountry}`,
+        hasVisa: passenger.paxInfo.visaInfoCaptureInt.hasVisa,
+        visaEta: passenger.paxInfo.visaInfoCaptureInt.visaEta,
+        broadcastDate: `${passenger.paxInfo.visaInfoCaptureInt.broadcastDate}`,
+        expirationDate: `${passenger.paxInfo.visaInfoCaptureInt.expirationDate}`,
+      }
+    }
+
+    //timatic
+    if (passenger.paxInfo?.timaticInformation) {
+      postData.travelerInfo._collection[0].timaticInfo = {
+        typeStay:passenger.paxInfo.timaticInformation.typeStay,
+        countryResidence:passenger.paxInfo.timaticInformation.countryResidence,
+        stayDay:passenger.paxInfo.timaticInformation.stayDay,
+        stayMonth:passenger.paxInfo.timaticInformation.stayMonth,
+        stayYear:passenger.paxInfo.timaticInformation.stayYear,
+        stayDate:passenger.paxInfo.timaticInformation.stayDate
+      }
+    }
+
+    //residence
+    if (passenger.paxInfo?.residenceInfo) {
+      postData.travelerInfo._collection[0].countryOfResidence = passenger.paxInfo.residenceInfo.countryOfResidence
     }
 
     /*Gibran Falta hacer lo siguiente:

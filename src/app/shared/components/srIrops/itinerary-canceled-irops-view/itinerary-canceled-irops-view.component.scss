@@ -33,30 +33,6 @@
   min-width: 79px;
 }
 
-.srIrops-textNewItinerary {
-  width: 100px;
-}
-
-.srIrops-tagTimeChangeSmall {
-  align-items: center;
-  background: #fecb2f;
-  border-radius: 5px;
-  display: flex;
-  height: 30px;
-  justify-content: center;
-  width: 79px;
-}
-
-.srIrops-tagTimeChangeLarge {
-  align-items: center;
-  background: #fecb2f;
-  border-radius: 5px;
-  display: flex;
-  height: 30px;
-  justify-content: center;
-  width: 162px;
-}
-
 .srIrops-tagCancelled {
   align-items: center;
   background: #E91B2F;
@@ -119,18 +95,6 @@
   top: 50px;
 }
 
-.srIrops-pointConnecting {
-  align-items: center;
-  color: #0B2343;
-  display: flex;
-  font-size: 20px;
-  height: 30px;
-  justify-content: center;
-  left: 47%;
-  top: 37px;
-  width: 30px;
-}
-
 .srIrops-isNotAffected {
   background: #fff;
 }
@@ -138,22 +102,6 @@
 .srIrops-isCancelled {
   background: #fff;
   opacity: 0.5;
-}
-
-.srIrops-textOneConnecting {
-  display: flex;
-  gap: 5px;
-  left: 38%;
-  position: absolute;
-  top: 70px;
-}
-
-.srIrops-textTwoConnecting {
-  display: flex;
-  gap: 5px;
-  left: 39%;
-  position: absolute;
-  top: 70px;
 }
 
 .srIrops-lineTwo {
