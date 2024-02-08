@@ -43,7 +43,7 @@ export class ChoosePassagersComponent implements OnInit {
   // textFareSeatInfo: string = ''
   fareFamilyTextColor: string = '';
   PAX_TYPE = PAX_TYPE;
-  reservation : Reservation;
+  reservation: Reservation;
   @ViewChild('selectAll') checkAll: ElementRef;
 
   constructor(
@@ -74,7 +74,7 @@ export class ChoosePassagersComponent implements OnInit {
     this.updateContinueButton();
     this._passengerService.setPositionCurrentPassenger(0);
 
-     switch (this.selectedTrip.fareFamily) {
+    switch (this.selectedTrip.fareFamily) {
       case 'PREMIER':
         this.fareFamily = 'fares.Premier.fareFamily';
         this.text1 = 'fares.Premier.farePremierBenefit';
@@ -121,14 +121,24 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
 
+  get hasPassengerFlowInternational() {
+    let passengersSelect = this.passengers.find((selected) => selected.internationFlow.stackViewsInternational.length > 0);
+    return passengersSelect
+  }
+
+
+
   doContinue(): void {
     const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
     console.log(passangerList);
     this._passengerService.setPassengerSelection(passangerList);
     if (passangerList.length) {
-      if(this.navigateToDocv()){
+      if (this.navigateToDocv()) {
         this.router.navigate(['/pax/scanPassport']);
-      }else{
+      }
+      if (this.navigateFlowInternational()) {
+        this._passengerService.nextPageIntl();
+      } else {
         this.navigate()
       }
     }
@@ -145,8 +155,25 @@ export class ChoosePassagersComponent implements OnInit {
   navigateToDocv() {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {
-        if (this.hasPassengerDocv) {
-          const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
+        if (this.hasPassengerToCheckIn) {
+          this.router.navigate(['/privacy-policy']);
+        } else {
+          if (this.hasPassengerDocv) {
+            const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
+            this._passengerService.setPositionCurrentPassenger(indexPassenger);
+            return true
+          }
+        }
+      }
+    }
+    return false
+  }
+
+  navigateFlowInternational() {
+    if (!this.reservation.flightSummary.isDomestic) {
+      if (this.adminService.admin.DOCV) {
+        if (this.hasPassengerFlowInternational) {
+          const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
           this._passengerService.setPositionCurrentPassenger(indexPassenger);
           return true
         }
@@ -154,7 +181,6 @@ export class ChoosePassagersComponent implements OnInit {
     }
     return false
   }
-
 
   open(): void {
     const modalRef = this.modalService.open(BagsModalComponent,
@@ -196,7 +222,7 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   validateCheck(passenger): void {
-    if(!passenger.isEligibleToCheckin) {
+    if (!passenger.isEligibleToCheckin) {
       return;
     }
     if (passenger.checkinSelected) {
