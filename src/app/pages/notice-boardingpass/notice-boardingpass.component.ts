@@ -90,12 +90,6 @@ export class NoticeBoardingpassComponent implements OnInit{
   }
   onContinue(): void {
     //imprimir pase de abordar
-    this._apiService.checkin(this.reservation.flightSummary.cartId, null, null, null, null).subscribe({
-      next: (res) => {
-        this._globalService.setBoardingPassPrinter(res);
-      },
-      error: (error) => { }
-    });
   }
 
 

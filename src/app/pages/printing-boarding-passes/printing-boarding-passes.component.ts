@@ -173,6 +173,18 @@ export class PrintingBoardingPassesComponent implements OnInit {
     this._router.navigate(['/menuPassengerSelection']);
   }
 
+  onSeat() {
+    this._router.navigate(['/seat']);
+  }
+
+  onBags() {
+    this._router.navigate(['/review-bags/bagSelection']);
+  }
+
+  onFinalize() {
+    this._router.navigate(['/home']);
+  }
+
   onContinue() {
     if (this.bagsToPay) {
       this._router.navigate(['/payment/paymentSelect']);
