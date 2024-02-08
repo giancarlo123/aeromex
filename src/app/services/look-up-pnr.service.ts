@@ -36,7 +36,10 @@ export class LookUpPnrService {
         this._globalService.setSelectedTrip(trip);
         if (this.reservation.passengers[0].paxType == PAX_TYPE.CHILD) {
           this._router.navigate(['notice-child']);
+        }  if (this.reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
+          this._router.navigate(['/notice-boardingpass']);
         } else {
+          //this._router.navigate(['/notice-boardingpass']);
           this._router.navigate(['/flight-info']);
         }
         break;
@@ -51,7 +54,10 @@ export class LookUpPnrService {
         } else {
           if (this.reservation.passengers[0].paxType == PAX_TYPE.CHILD) {
             this._router.navigate(['notice-child']);
+          }if (this.reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
+            this._router.navigate(['/notice-boardingpass']);
           } else {
+            //this._router.navigate(['/notice-boardingpass']);
             this._router.navigate(['/flight-info']);
           }
           //vallidacion

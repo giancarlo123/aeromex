@@ -144,9 +144,9 @@ export class ReviewSeatsComponent implements OnInit {
 
   onBack() {
     if(this.hasPassengerToCheckIn){
-      this._router.navigate(['/choose-passagers']);
-    }else{
       this._router.navigate(['/menuPassengerSelection']);
+    }else{
+      this._router.navigate(['/choose-passagers']);
     }
   }
 

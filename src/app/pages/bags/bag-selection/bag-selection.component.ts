@@ -139,13 +139,17 @@ export class BagSelectionComponent implements OnInit {
   }
 
   onBack(){
-    this._router.navigate(['/menuPassengerSelection']);
+    if(this.hasPassengerToCheckIn){
+      this._router.navigate(['/menuPassengerSelection']);
+    }else{
+      this._router.navigate(['/seat']);
+    }
   }
 
   onContinue(){
     if(this.bagsToPay){
       this._router.navigate(['/payment/paymentSelect']);
-    }else if(this.hasPassengerToCheckIn){
+    }else if(!this.hasPassengerToCheckIn){
       this.checkIn();
     }else if(this.hasBagsSelected){
       this._router.navigate(['/review-bags/luggageWeighing']);
