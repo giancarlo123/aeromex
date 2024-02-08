@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnChanges, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { UntypedFormArray, UntypedFormBuilder, FormControl, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -12,7 +12,6 @@ import { CommonModule } from "@angular/common";
 import { Reservation } from '@app/models';
 import { ApiService } from "@services/api.service";
 import { PassengerService } from '@app/services/passenger.service';
-// import { SeatMap } from '@app/models/seatMap.model';
 import { PAX_TYPE } from '@app/enums';
 import { AdminService } from "@services/admin.service";
 @Component({
@@ -38,9 +37,6 @@ export class ChoosePassagersComponent implements OnInit {
   fareWeight: string = '';
   fareImage: string = '';
   fareImageIcon: string = '';
-  // seatMap: Array<SeatMap> = [];
-  // iconFareSeat: string = ''
-  // textFareSeatInfo: string = ''
   fareFamilyTextColor: string = '';
   PAX_TYPE = PAX_TYPE;
   reservation: Reservation;
@@ -59,7 +55,6 @@ export class ChoosePassagersComponent implements OnInit {
     this.passengers = global.getPassengers();
     this.selectedTrip = global.getSelectedTrip();
     this.pnr = global.getPNRLookup();
-    // this.seatMap = global.getSeatMapInfo();
     this.reservation = global.getReservation();
 
   }
@@ -280,12 +275,7 @@ export class ChoosePassagersComponent implements OnInit {
         numSelected++;
       }
     });
-
-    if (numSelected > 0) {
-      this.isDisable = false
-    } else {
-      this.isDisable = true
-    }
+    this.isDisable = numSelected <= 0;
   }
 
   /*getCopyBagsUsed(quantity) {

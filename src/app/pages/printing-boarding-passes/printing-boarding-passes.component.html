@@ -8,46 +8,60 @@
   <div class="AMPrintingBoardingPasses_image">
     <img src="./assets/images/lugares/monterrey.png" alt="Monterrey">
   </div>
-  <p class="AMPrintingBoardingPasses_title fs-100px fw-regular">¡Listos para abordar!</p>
+  <p class="AMPrintingBoardingPasses_title fs-100px fw-regular"> {{ 'boardingPasses.youareCheckedIn' | translate }} </p>
   <div class="AMPrintingBoardingPasses_information">
     <div>
       <p>
-        Sala
+        {{ 'boardingPasses.gate' | translate }}
       </p>
       <p>
-        AM 0918
-      </p>
-    </div>
-    <div>
-      <p>
-        Vuelo
-      </p>
-      <p>
-        73
+        {{ flightSummary.boardingGate }}
       </p>
     </div>
     <div>
       <p>
-        Abordaje
+        {{ 'boardingPasses.flight' | translate }}
       </p>
       <p>
-        10:20 AM
+        {{ flightSummary.flightNumber }}
       </p>
     </div>
     <div>
       <p>
-        Clima
+        {{ 'boardingPasses.flightBoarding' | translate }}
       </p>
       <p>
-        <img src="./assets/images/weather/Sun.svg" alt="Soleado"> 8 C° - 23 °C
+        {{ flightSummary.boardingTime }}
+      </p>
+    </div>
+    <div>
+      <p>
+        {{ 'boardingPasses.weatherIn' | translate }}
+      </p>
+      <p>
+
+        <img src="./assets/images/weather/Sun.svg" alt="Soleado">
+        <span *ngIf="dataBoardingPass?.dailyForecasts">{{ weatherInfo.text }}</span>
+        <!--8 C° - 23 °C-->
       </p>
     </div>
   </div>
 </div>
+<!-- CORPORATE RECOGNITION -->
+<div class="row animate__animated animate__fadeIn" *ngIf="reservation.corporateRecognition">
+  <div class="col-2">
+    <img src="" alt="">
+  </div>
+  <div class="col-10">
+    <p class="text-center">
+      {{ reservation.corporateRecognition.corporateMessage }}
+    </p>
+  </div>
+</div>
 <div class="AMPrintingBoardingPasses_printing bg-am-darkblue text-am-white" *ngIf="!showHeader">
   <div>
-    <p class="fs-36px fw-bold">Imprimiendo pases de abordar</p>
-    <p class="fs-25px fw-light">1 de 2</p>
+    <p class="fs-36px fw-bold">{{ 'boardingPasses.printingBoardingPasses' | translate }}</p>
+    <p class="fs-25px fw-light">{{ 'boardingPasses.count' | translate: boarginPassesInfo }}</p>
   </div>
   <div>
     <img src="./assets/images/boardingpass.png" alt="boardin passes">

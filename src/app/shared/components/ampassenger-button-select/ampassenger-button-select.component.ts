@@ -22,6 +22,7 @@ export class AmpassengerButtonSelectComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.getSeatFare(this.passanger.seats[0]?.code, this.passanger.checkinSelected)
   }
   onSelect(passenger: Passenger) {
     this.selected.emit(passenger);
@@ -40,7 +41,7 @@ export class AmpassengerButtonSelectComponent implements OnInit {
   }
   getSeatFare(codeSeat, checkinSelected) {
     const getSeatInformation = this.seatMap[0]?.getInfoSeat(codeSeat)
-    return this.getInformationSeat(getSeatInformation, checkinSelected);
+    this.getInformationSeat(getSeatInformation, checkinSelected);
   }
 
   getInformationSeat(seat, checkinSelected) {

@@ -1,17 +1,25 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { BagsWeight, FARES_FAMILY, StatusBag } from '@app/enums';
-import { BagAncillarieInt } from '@app/interfaces';
-import { Passenger, Reservation } from '@app/models';
+import {BagAncillarieInt, BoardingPassResponseInt} from '@app/interfaces';
+import {FlightSummary, Passenger, Reservation} from '@app/models';
 import { ApiService } from '@app/services/api.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { TranslateService } from '@ngx-translate/core';
 import {PassengerService} from "@services/passenger.service";
+import {SharedModule} from "@shared/shared.module";
+import {CommonModule} from "@angular/common";
+import {ATBPrinterDeviceService} from "@services/devices";
 
 @Component({
+  standalone: true,
   selector: 'app-printing-boarding-passes',
   templateUrl: './printing-boarding-passes.component.html',
-  styleUrls: ['./printing-boarding-passes.component.scss']
+  styleUrls: ['./printing-boarding-passes.component.scss'],
+  imports: [
+    CommonModule,
+    SharedModule,
+  ]
 })
 export class PrintingBoardingPassesComponent implements OnInit {
 
@@ -20,6 +28,7 @@ export class PrintingBoardingPassesComponent implements OnInit {
   showHeader = false
   language: string = '';
   reservation: Reservation;
+  flightSummary: FlightSummary;
   passengerSelected: Passenger[];
   extraBags: BagAncillarieInt[] = [];
 
@@ -29,7 +38,11 @@ export class PrintingBoardingPassesComponent implements OnInit {
   totalAmountBags: number = 0;
   currencyCodeBags: string = 'MXN';
   loading: boolean = false;
-  dataBoardingPass:any;
+  dataBoardingPass: BoardingPassResponseInt;
+  boarginPassesInfo = {
+    total: 0,
+    currentNum:  0
+  };
   //#endregion Vars
 
   constructor(
@@ -38,9 +51,12 @@ export class PrintingBoardingPassesComponent implements OnInit {
     private _traslateService: TranslateService,
     private _apiService: ApiService,
     private _passengerService: PassengerService,
-  ) { }
+    private ATBDevice: ATBPrinterDeviceService
+  ) {
+  }
 
   ngOnInit() {
+    this.ATBDevice.enable();
     this.initPage();
   }
 
@@ -48,11 +64,20 @@ export class PrintingBoardingPassesComponent implements OnInit {
 
   initPage() {
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
+    this.flightSummary =this.reservation.flightSummary;
     this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
-    this.dataBoardingPass = this._globalService.getBoardingPassPrinter();
+    this.dataBoardingPass = this._globalService.getBoardingPassPrinter() as BoardingPassResponseInt;
     console.log('[dataBoardingPass]',this.dataBoardingPass);
+    if (this.dataBoardingPass){
+      this.boarginPassesInfo.total = this.dataBoardingPass.value.length;
+      this.ATBDevice.load(this.dataBoardingPass.pectab);
+      this.ATBDevice.print(this.dataBoardingPass.value);
+      this.printBoardinPasses(this.dataBoardingPass);
+    }
+
+    console.log("[RESERVATION]: ", this.reservation)
     this.getAncillaries();
     setTimeout(() => {
       this.showHeader = true
@@ -125,7 +150,7 @@ export class PrintingBoardingPassesComponent implements OnInit {
   checkIn() {
     this._apiService.checkin(this.reservation.flightSummary.cartId, null, null, null, null).subscribe({
       next: (res) => {
-        this._globalService.setBoardingPassPrinter(res);
+        this._globalService.setBoardingPassPrinter((res as BoardingPassResponseInt));
         this._router.navigate(['/printingBoardinPasses']);
       },
       complete: () => { this.loading = false; },
@@ -157,6 +182,33 @@ export class PrintingBoardingPassesComponent implements OnInit {
     }
   }
   //#endregion Events
+  //#region Printer Events
+  printBoardinPasses (printerBoardinPasses) {
+    this.ATBDevice.listen().subscribe({
+      next: res => {
 
+      },
+      error: error => {
+
+      },
+      complete: () => {}
+    })
+
+  }
+  //#endregion Printer Events
+
+  get weatherInfo() {
+    const data = this.dataBoardingPass;
+    let min;
+    let max;
+    let unit
+    unit = data.dailyForecasts.Temperature.Maximum.Unit;
+    min = `${data.dailyForecasts.Temperature.Minimum.Value} °${ unit }` ;
+    max = `${data.dailyForecasts.Temperature.Maximum.Value} °${ unit }`;
+    return {
+      weather: data.dailyForecasts.Day.IconPhrase,
+      text: `${ min } - ${ max }`
+    }
+  }
 }
 

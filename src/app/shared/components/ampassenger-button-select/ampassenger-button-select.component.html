@@ -35,7 +35,7 @@
             class="am-child"
             *ngIf="passanger.hasInfant"> +1
                 <img
-                  src="../../../assets/images/child.svg"
+                  src="./assets/images/child.svg"
                   alt="Child">
               </span>
         </p>
@@ -48,19 +48,19 @@
                    </span>
             <img
               class="am-image"
-              src="../../../assets/images/{{getImageBagsUsed(passanger.bagsUsed().length)}}.svg"
+              src="./assets/images/{{getImageBagsUsed(passanger.bagsUsed().length)}}.svg"
               alt="text">
             <span [ngClass]=" passanger.bagsUsed().length > 0 ? fareFamilyTextColor : 'am-text-NoBags' ">
                     {{ getCopyBagsUsed(passanger.bagsUsed().length) | translate }}
                   </span>
           </div>
           <div class="animate__animated animate__zoomIn animate__faster">
-            <ng-container >
+           <!-- <ng-container >
               {{getSeatFare(passanger.seats[0]?.code, passanger.checkinSelected)}}
-            </ng-container>
+            </ng-container>-->
             <img
               class="am-image-icon-seat"
-              src="../../../assets/images/fares/{{iconFareSeat}}.svg"
+              src="./assets/images/fares/{{iconFareSeat}}.svg"
               alt="text">
             <span [ngClass]="fareFamilyTextColor">
                     {{textFareSeatInfo}}
