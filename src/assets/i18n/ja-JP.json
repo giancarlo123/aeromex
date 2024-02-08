@@ -323,5 +323,18 @@
     "notHaveAvailableFlights": "ご迷惑をおかけして申し訳ございません。現在、リルート可能なフライトがございません。",
     "toChangeYourFlight": "フライトのご変更、またはチェックインの続行をご希望の場合は、カウンターまでお越しください。",
     "toSelectNewFlight": "新しいフライトを選択するには、カウンターまでお越しください。"
-  }
+  },
+  "errorMsj": {
+    "error.world": "エラー",
+    "error.msj.title": "申し訳ございません。",
+    "error.msj.desc": "入力された情報ではご予約が見つかりませんでした。入力された内容が正しいことをご確認し、もう一度ご入力ください。ご予約を検索する方法はまだ他にもあります。",
+    "error.msj.button": "再度検索する"
+  },
+  "errorMsjDestination": {
+    "error.msjDestination.title": "申し訳ございません。",
+    "error.msjDestination.subtitle": "同じお名前で予約が複数見つかりました。次のいずれかの条件で検索してください。",
+    "error.reservation.btn": "予約コードで検索する",
+    "error.passport.btn": "パスポートをスキャンする",
+    "error.boarding.btn": "搭乗券をスキャンする"
+   }
 }

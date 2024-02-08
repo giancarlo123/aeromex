@@ -15,21 +15,10 @@ export class modalRefactorComponent {
   @Input()  public imageClose = '';
   @Input()  public showImage:boolean = false;
   @Input()  public showImageClose:boolean = false;
-  @Input()  public isModalWarning:boolean = false;
   @Input()  public classNameContainer = '';
-
-  public showModal: boolean = true;
+  @Input() public showModal: boolean = true;
 
   constructor() {}
-
-//   actionButton1Modal() {
-//     this.actionButton1();
-//   }
-
-//   actionButton2Modal() {
-
-//  this.actionButton2();
-//   }
 
   openModal() {
     this.showModal = true
@@ -38,6 +27,4 @@ export class modalRefactorComponent {
   closeModal() {
     this.showModal = false;
   }
-
-
 }

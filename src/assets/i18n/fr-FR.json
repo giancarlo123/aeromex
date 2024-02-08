@@ -339,5 +339,18 @@
     "notHaveAvailableFlights": "Malheureusement, il n'y a pas de vols disponibles pour modifier votre itinéraire.",
     "toChangeYourFlight": "Si vous souhaitez changer de vol ou poursuivre votre enregistrement, veuillez vous rendre au guichet.",
     "toSelectNewFlight": "Pour choisir un nouveau vol, veuillez vous rendre au guichet."
-  }
+  },
+  "errorMsj": {
+    "error.world": "Erreur",
+    "error.msj.title": "Désolé !",
+    "error.msj.desc": "Nous n'avons pas trouvé votre réservation avec les informations que vous avez saisies. Veuillez vérifier qu'elles sont correctes et réessayer. N'oubliez pas que vous disposez d'autres",
+    "error.msj.button": "Rechercher à nouveau"
+  },
+  "errorMsjDestination": {
+    "error.msjDestination.title": "Désolé !",
+    "error.msjDestination.subtitle": "Plus d'une réservation a été trouvée sous le même nom. Veuillez effectuer votre recherche en utilisant l'un des critères suivants :",
+    "error.reservation.btn": "Recherche par code de réservation",
+    "error.passport.btn": "Scanner le passeport",
+    "error.boarding.btn": "Scannage de la carte d'embarquement"
+   }
 }

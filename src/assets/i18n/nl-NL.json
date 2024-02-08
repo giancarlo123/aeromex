@@ -337,5 +337,18 @@
     "notHaveAvailableFlights": "Op dit moment zijn er helaas geen vluchten beschikbaar om je een nieuwe route toe te wijzen.",
     "toChangeYourFlight": "Ga naar de balie om je vlucht te wijzigen of verder te gaan met inchecken.",
     "toSelectNewFlight": "Ga naar de balie om een nieuwe vlucht te kiezen."
-  }
+  },
+  "errorMsj": {
+    "error.world": "Error",
+    "error.msj.title": "¡Het spijt ons!",
+    "error.msj.desc": "We hebben je reservering niet gevonden met de opgegeven informatie. Controleer of de informatie correct is en probeer het opnieuw. Onthoud dat je andere opties hebt om je ",
+    "error.msj.button": "Opnieuw zoeken"
+  },
+  "errorMsjDestination": {
+    "error.msjDestination.title": "¡Het spijt ons!",
+    "error.msjDestination.subtitle": "Er is meer dan één reservering gevonden met dezelfde naam. Voer de zoekopdracht uit met een van de volgende criteria:",
+    "error.reservation.btn": "Zoeken op reserveringscode",
+    "error.passport.btn": "Paspoort scannen",
+    "error.boarding.btn": "Instapkaart scannen"
+   }
 }

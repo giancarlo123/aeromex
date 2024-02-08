@@ -25,6 +25,7 @@ import { AmColumnSeatComponent } from '@components/am-column-seat/am-column-seat
 import { WaitModalComponent } from '@modals/wait-modal/wait-modal.component';
 import { AmSelectPassengerComponent } from '@components/am-select-passenger/am-select-passenger.component'
 import { AMPMPipe, LoyaltyProgramsPipe } from '@pipes/loyalty-programs.pipe';
+import { ShortUUIDPipe } from '@pipes/short-uuid.pipe';
 import { AmShowVideoComponent } from './components/am-show-video/am-show-video.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AmScrollComponent } from '@components/am-scroll/am-scroll.component';
@@ -64,6 +65,9 @@ import { TitleIropsViewComponent } from './components/srIrops/title-irops-view/t
 import { SubtitleIropsViewComponent } from './components/srIrops/subtitle-irops-view/subtitle-irops-view.component';
 import { ItineraryIropsViewComponent } from './components/srIrops/itinerary-irops-view/itinerary-irops-view.component';
 import { BannerIropsViewComponent } from './components/srIrops/banner-irops-view/banner-irops-view.component';
+import { ErrorsModalComponent } from './modals/errors/errors-modal/errors-modal.component';
+import { ErrorsModalDestinationComponent } from './modals/errors/errors-modal-destination/errors-modal-destination.component';
+
 @NgModule({
   declarations: [
     NavbarComponent,
@@ -89,6 +93,7 @@ import { BannerIropsViewComponent } from './components/srIrops/banner-irops-view
     WaitModalComponent,
     AmSelectPassengerComponent,
     LoyaltyProgramsPipe,
+    ShortUUIDPipe,
     AmShowVideoComponent,
     AmScrollComponent,
     AmCounterComponent,
@@ -130,7 +135,9 @@ import { BannerIropsViewComponent } from './components/srIrops/banner-irops-view
     ItineraryIropsViewComponent,
     SubtitleIropsViewComponent,
     TitleIropsViewComponent,
-    BannerIropsViewComponent
+    BannerIropsViewComponent,
+    ErrorsModalComponent,
+    ErrorsModalDestinationComponent
   ],
     exports: [
         NavbarComponent,
@@ -160,6 +167,7 @@ import { BannerIropsViewComponent } from './components/srIrops/banner-irops-view
         AmKeyboardDirective,
         AmInactiveDirective,
         LoyaltyProgramsPipe,
+        ShortUUIDPipe,
         FormsModule,
         ReactiveFormsModule,
         AmShowVideoComponent,
@@ -191,7 +199,9 @@ import { BannerIropsViewComponent } from './components/srIrops/banner-irops-view
         ItineraryIropsViewComponent,
         SubtitleIropsViewComponent,
         TitleIropsViewComponent,
-        BannerIropsViewComponent
+        BannerIropsViewComponent,
+        ErrorsModalComponent,
+        ErrorsModalDestinationComponent
     ],
   imports: [
     TranslateModule,

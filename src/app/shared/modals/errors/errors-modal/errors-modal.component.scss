@@ -1,7 +1,14 @@
+.containerError {
+  border-radius: 4px;
+  padding: 66px 32px;
+  margin: 0 auto;
+  width: 95%;
+  text-align: center;
+}
+
 .errorNumber {
   font-size: 14px;
   color: rgba(11, 35, 67, 1);
-  font-weight: 600;
 }
 
 .secondError {
@@ -11,6 +18,7 @@
 
 .tittleError {
   font-size: 54px;
+  font-weight: 600;
 }
 
 .descError {
@@ -36,7 +44,7 @@
   margin-top: 20px;
 }
 
-.error-destination-btnSearch {
+.error-btn {
   background-color: rgba(0, 124, 194, 1);
   color: white;
   font-size: 14px;
@@ -45,11 +53,17 @@
   border: 1px solid rgba(229, 229, 229, 1);
   width: 270px;
   height: 70px;
+  &-container {
+    display: flex; 
+    justify-content: center;
+  }
 }
 
-.error-destination-btn-img {
+.error-btn-img {
   align-self: flex-start;
-  margin-right: 5px;
+  margin-right: 10px;
+  width: 20px;
+  height: 20px;
 }
 
 .errorsBtnsPnr {
