@@ -54,7 +54,7 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
   currentLang = '';
   countries: CountriesInt[] = [];
 
-   
+
 
   constructor(
     private messageServ: MessagesService,
@@ -84,12 +84,12 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
       next: (val) => this.inputPhone = val
     });
 
-    const { country3, countryCode } = this.localServ.countries.find(country => country.country3 === 'MEX');
+    const { country3, countryCode,country } = this.localServ.countries.find(country => country.country3 === 'MEX');
 
     this.countrySelected = country3;
     this.countryCode = `+${countryCode}`;
-
     this.inputPhone = '';
+    this.inputDataPhone = {country,country3,countryCode};
   }
 
   showModal() {
@@ -153,7 +153,7 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
       this.onTouched(val)
     }
   }
-  
+
   onDelete(){
     // this.formGroup.get('contactPhone')?.setValue('');
     this.value = ''
