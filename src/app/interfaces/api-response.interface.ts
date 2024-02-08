@@ -638,6 +638,7 @@ export interface SegmentInt {
     codeShare: boolean;
     daysBeforeDeparture: number;
     passFlight: boolean;
+    isStandbySeatAviable: boolean;
 }
 
 export interface BookedSegmentInt {

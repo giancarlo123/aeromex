@@ -17,7 +17,8 @@ export class PrintingBoardingPassesComponent implements OnInit {
 
 
   //#region Vars
-  showHeader = false
+  showHeader = false;
+  showFooter = false;
   language: string = '';
   reservation: Reservation;
   passengerSelected: Passenger[];
@@ -31,6 +32,7 @@ export class PrintingBoardingPassesComponent implements OnInit {
   loading: boolean = false;
   dataBoardingPass:any;
   //#endregion Vars
+
 
   constructor(
     private _router: Router,
@@ -55,7 +57,8 @@ export class PrintingBoardingPassesComponent implements OnInit {
     console.log('[dataBoardingPass]',this.dataBoardingPass);
     this.getAncillaries();
     setTimeout(() => {
-      this.showHeader = true
+      this.showHeader = true;
+      this.showFooter = true
     }, 10000)
   }
 

@@ -54,7 +54,11 @@
   </div>
 </div>
 <app-am-footer
-  *ngIf="showHeader"
+  *ngIf="showFooter"
 [showContinue]="true"
+  [showOptionalButton]="true"
 [showBack]="true"
+  [textContinue]="'FINALIZAR'"
+  [textOnBack]="'DOCUMENTAR EQUIPAJE'"
+  [textOptionalButton]="'CAMBIAR ASIENTOS'"
 ></app-am-footer>
