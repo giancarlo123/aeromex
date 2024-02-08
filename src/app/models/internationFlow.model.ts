@@ -171,7 +171,7 @@ export class InternationFlow {
         expirationDateDd: `${passenger.paxInfo.visaInfoCaptureInt.expirationDateDd}`,
         expirationDateMo: `${passenger.paxInfo.visaInfoCaptureInt.expirationDateMo}`,
         expirationDateYe: `${passenger.paxInfo.visaInfoCaptureInt.expirationDateYe}`,
-        issuingCity: `${passenger.paxInfo.visaInfoCaptureInt.issuingCity}`,
+        issuingCity: `${passenger.paxInfo.visaInfoCaptureInt.issuingCityCode}`,
         destinationCountry: `${passenger.paxInfo.visaInfoCaptureInt.destinationCountry}`,
         hasVisa: passenger.paxInfo.visaInfoCaptureInt.hasVisa,
         visaEta: passenger.paxInfo.visaInfoCaptureInt.visaEta,
@@ -184,7 +184,7 @@ export class InternationFlow {
     if (passenger.paxInfo?.timaticInformation) {
       postData.travelerInfo._collection[0].timaticInfo = {
         typeStay:passenger.paxInfo.timaticInformation.typeStay,
-        countryResidence:passenger.paxInfo.timaticInformation.countryResidence,
+        countryResidence:passenger.paxInfo.timaticInformation.countryResidenceCode,
         stayDay:passenger.paxInfo.timaticInformation.stayDay,
         stayMonth:passenger.paxInfo.timaticInformation.stayMonth,
         stayYear:passenger.paxInfo.timaticInformation.stayYear,
