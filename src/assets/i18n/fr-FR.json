@@ -340,5 +340,15 @@
     "notHaveAvailableFlights": "Malheureusement, il n'y a pas de vols disponibles pour modifier votre itinéraire.",
     "toChangeYourFlight": "Si vous souhaitez changer de vol ou poursuivre votre enregistrement, veuillez vous rendre au guichet.",
     "toSelectNewFlight": "Pour choisir un nouveau vol, veuillez vous rendre au guichet."
+  },
+  "boardingPasses": {
+    "youareCheckedIn": "Vous êtes enregistré(e)",
+    "gate": "DIRIGEZ-VOUS VERS LA PORTE",
+    "flight": "VOYAGE",
+    "flightBoarding": "EMBARQUEMENT EN COURS",
+    "weatherIn": "WEATHER IN",
+    "en": "En",
+    "printingBoardingPasses": "Impression des cartes d'embarquement",
+    "count": "{{currentNum}} de {{total}}"
   }
 }

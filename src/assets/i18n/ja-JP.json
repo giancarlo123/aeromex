@@ -324,5 +324,15 @@
     "notHaveAvailableFlights": "ご迷惑をおかけして申し訳ございません。現在、リルート可能なフライトがございません。",
     "toChangeYourFlight": "フライトのご変更、またはチェックインの続行をご希望の場合は、カウンターまでお越しください。",
     "toSelectNewFlight": "新しいフライトを選択するには、カウンターまでお越しください。"
+  },
+  "boardingPasses": {
+    "youareCheckedIn": "チェックイン完了",
+    "gate": "出発ゲートへどうぞ",
+    "flight": "フライト",
+    "flightBoarding": "フライト搭乗中",
+    "weatherIn": "の天気",
+    "en": "",
+    "printingBoardingPasses": "搭乗券の印刷をしています",
+    "count": "{{currentNum}} の {{total}}"
   }
 }

@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { BagsWeight, FARES_FAMILY, StatusBag } from '@app/enums';
+import { FARES_FAMILY } from '@app/enums';
 import { BagAncillarieInt } from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
@@ -56,7 +55,7 @@ export class BagSelectionCarryonComponent implements OnInit {
 
   get hasBagsSelected(){
     const existsBags = this.passengerSelected.find(x=> x.bagStackCarryon.find(bag=> bag.selected));
-    return existsBags ? true: false;
+    return !!existsBags;//  ? true: false;
   }
 
   //#endregion Functions internals
