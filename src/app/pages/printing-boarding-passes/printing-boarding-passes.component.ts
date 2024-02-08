@@ -25,7 +25,8 @@ export class PrintingBoardingPassesComponent implements OnInit {
 
 
   //#region Vars
-  showHeader = false
+  showHeader = false;
+  showFooter = false;
   language: string = '';
   reservation: Reservation;
   flightSummary: FlightSummary;
@@ -44,6 +45,7 @@ export class PrintingBoardingPassesComponent implements OnInit {
     currentNum:  0
   };
   //#endregion Vars
+
 
   constructor(
     private _router: Router,
@@ -80,7 +82,8 @@ export class PrintingBoardingPassesComponent implements OnInit {
     console.log("[RESERVATION]: ", this.reservation)
     this.getAncillaries();
     setTimeout(() => {
-      this.showHeader = true
+      this.showHeader = true;
+      this.showFooter = true
     }, 10000)
   }
 
@@ -168,6 +171,18 @@ export class PrintingBoardingPassesComponent implements OnInit {
 
   onBack() {
     this._router.navigate(['/menuPassengerSelection']);
+  }
+
+  onSeat() {
+    this._router.navigate(['/seat']);
+  }
+
+  onBags() {
+    this._router.navigate(['/review-bags/bagSelection']);
+  }
+
+  onFinalize() {
+    this._router.navigate(['/home']);
   }
 
   onContinue() {
