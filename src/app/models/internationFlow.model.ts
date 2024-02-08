@@ -95,8 +95,8 @@ export class InternationFlow {
             isSelectedToCheckin: passenger.checkinSelected,
             gender: passenger.gender,
             dateOfBirth: passenger.dateOfBirth,
-            countryOfResidence: (passenger.countryOfResidence ? passenger.countryOfResidence : passenger.paxInfo.passportDocument.issuingCountry),
-            email: (passenger.email ? passenger.email : passenger.paxInfo.contactInformation.email),
+            countryOfResidence: (passenger.countryOfResidence ? passenger.countryOfResidence : passenger.paxInfo?.passportDocument?.issuingCountryCode),
+            email: (passenger.email ? passenger.email : passenger.paxInfo?.contactInformation?.email),
             bookingClasses: passenger.bookingClasses,
             nameRefNumber: passenger.nameRefNumber,
           }
@@ -138,10 +138,10 @@ export class InternationFlow {
       postData.travelerInfo._collection[0].travelDocument = {
         _meta: { class: "TravelDocument" },
         documentNumber: passenger.paxInfo?.passportDocument.documentNumber,
-        issuingCountry: passenger.paxInfo?.passportDocument.issuingCountry,
+        issuingCountry: passenger.paxInfo?.passportDocument.issuingCountryCode,
         expirationDate: passenger.paxInfo?.passportDocument.expirationDate,
         passportScanned: passenger.paxInfo?.passportDocument.passportScanned,
-        nationality: passenger.paxInfo?.passportDocument.nationality
+        nationality: passenger.paxInfo?.passportDocument.nationalityCode
       }
     }
 
@@ -178,8 +178,6 @@ export class InternationFlow {
         broadcastDate: `${passenger.paxInfo.visaInfoCaptureInt.broadcastDate}`,
         expirationDate: `${passenger.paxInfo.visaInfoCaptureInt.expirationDate}`,
       }
-
-
     }
 
     //timatic
@@ -191,7 +189,6 @@ export class InternationFlow {
         stayMonth:passenger.paxInfo.timaticInformation.stayMonth,
         stayYear:passenger.paxInfo.timaticInformation.stayYear,
         stayDate:passenger.paxInfo.timaticInformation.stayDate
-
       }
     }
 

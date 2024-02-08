@@ -95,11 +95,11 @@ export interface PassengerContactInformationInt {
 }
 
 export interface phoneContactInt {
-  en_US?: String;
-  es_MX?: String;
+  en_US?: string;
+  es_MX?: string;
   countryCode?: any;
-  country?: String;
-  country3?: String;
+  country?: string;
+  country3?: string;
   }
 
   export interface ContactInfoPhoneCode {
