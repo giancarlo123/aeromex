@@ -1,7 +1,7 @@
-import { AfterViewInit, Component, ElementRef, OnInit, QueryList, ViewChildren } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { OPTIONS_MENU } from '@app/enums';
-import { BookedCartInt, CartRequestPNRInt } from '@app/interfaces/cart.interface';
+import { CartRequestPNRInt } from '@app/interfaces/cart.interface';
 import { Passenger } from '@app/models';
 import { Reservation } from '@app/models/reservation.model';
 import { ApiService } from '@app/services/api.service';
@@ -100,9 +100,11 @@ export class MenuPassengerSelectionComponent implements OnInit {
   }
 
   toBoardingPassesSuccess(response: BoardingPassResponseInt){
+    console.log("[RESPONSE_REPRINT]: ", response)
+    this._globalService.setBoardingPassPrinter((response as BoardingPassResponseInt));
 
-    this.ATBDevice.load(response.pectab)
-    this.ATBDevice.print(response.pectab);
+    // this.ATBDevice.load(response.pectab)
+    // this.ATBDevice.print(response.pectab);
     this._router.navigate(['/printingBoardinPasses']);
   }
 

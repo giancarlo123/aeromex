@@ -353,5 +353,15 @@
     "error.reservation.btn": "Recherche par code de réservation",
     "error.passport.btn": "Scanner le passeport",
     "error.boarding.btn": "Scannage de la carte d'embarquement"
-   }
+   },
+  "boardingPasses": {
+    "youareCheckedIn": "Vous êtes enregistré(e)",
+    "gate": "DIRIGEZ-VOUS VERS LA PORTE",
+    "flight": "VOYAGE",
+    "flightBoarding": "EMBARQUEMENT EN COURS",
+    "weatherIn": "WEATHER IN",
+    "en": "En",
+    "printingBoardingPasses": "Impression des cartes d'embarquement",
+    "count": "{{currentNum}} de {{total}}"
+  }
 }

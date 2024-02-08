@@ -337,5 +337,15 @@
     "error.reservation.btn": "予約コードで検索する",
     "error.passport.btn": "パスポートをスキャンする",
     "error.boarding.btn": "搭乗券をスキャンする"
-   }
+   },
+  "boardingPasses": {
+    "youareCheckedIn": "チェックイン完了",
+    "gate": "出発ゲートへどうぞ",
+    "flight": "フライト",
+    "flightBoarding": "フライト搭乗中",
+    "weatherIn": "の天気",
+    "en": "",
+    "printingBoardingPasses": "搭乗券の印刷をしています",
+    "count": "{{currentNum}} の {{total}}"
+  }
 }

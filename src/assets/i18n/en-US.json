@@ -356,5 +356,15 @@
     "error.reservation.btn": "Search by booking code",
     "error.passport.btn": "Scan passport",
     "error.boarding.btn": "Scan boarding pass"
-   }
+   },
+  "boardingPasses": {
+    "youareCheckedIn": "You're Checked in",
+    "gate": "HEAD TO GATE",
+    "flight": "FLIGHT",
+    "flightBoarding": "FLIGHT BOARDING",
+    "weatherIn": "WEATHER IN",
+    "en": "",
+    "printingBoardingPasses": "Printing Boarding Passes",
+    "count": "{{currentNum}} of {{total}}"
+  }
 }

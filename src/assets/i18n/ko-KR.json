@@ -326,5 +326,15 @@
     "error.reservation.btn": "예약번호를 찾으십시오",
     "error.passport.btn": "여권을 스캐닝하십시오",
     "error.boarding.btn": "탑승권을 스캐닝하십시오"
-   }
+   },
+  "boardingPasses": {
+    "youareCheckedIn": "체크인되었습니다",
+    "gate": "게이트로 이동",
+    "flight": "비행",
+    "flightBoarding": "비행 탑승",
+    "weatherIn": "날씨 정보",
+    "en": "",
+    "printingBoardingPasses": "탑승권 인쇄",
+    "count": "{{currentNum}} / {{total}}"
+  }
 }

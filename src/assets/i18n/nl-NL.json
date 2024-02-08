@@ -351,5 +351,15 @@
     "error.reservation.btn": "Zoeken op reserveringscode",
     "error.passport.btn": "Paspoort scannen",
     "error.boarding.btn": "Instapkaart scannen"
-   }
+   },
+  "boardingPasses": {
+    "youareCheckedIn": "U bent ingecheckt",
+    "gate": "NAAR DE GATE",
+    "flight": "VLUCHT",
+    "flightBoarding": "BOARDING VLUCHT",
+    "weatherIn": "HET WEER IN",
+    "en": "En",
+    "printingBoardingPasses": "Afdrukken Instapkaarten",
+    "count": "{{currentNum}} van {{total}}"
+  }
 }

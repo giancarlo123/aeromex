@@ -625,5 +625,15 @@
     "error.reservation.btn": "BUSCAR POR CÓDIGO DE RESRVACIÓN",
     "error.passport.btn": "ESCANEAR PASAPORTE",
     "error.boarding.btn": "ESCANEAR PASE DE ABORDAR"
-   }
+   },
+  "boardingPasses": {
+    "youareCheckedIn": "¡Listo para abordar!",
+    "gate": "SALA",
+    "flight": "VUELO",
+    "flightBoarding": "ABORDANDO",
+    "weatherIn": "EL CLIMA EN",
+    "en": "En",
+    "printingBoardingPasses":"Printing Boarding Passes",
+    "count": "{{currentNum}} de {{total}}"
+  }
 }

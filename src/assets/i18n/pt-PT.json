@@ -354,5 +354,15 @@
     "error.reservation.btn": "Buscar por código de reserva",
     "error.passport.btn": "Escanear passaporte",
     "error.boarding.btn": "Escanear bilhete de embarque"
-   }
+   },
+  "boardingPasses": {
+    "youareCheckedIn": "Check-in realizado",
+    "gate": "PORTÃO DE EMBARQUE",
+    "flight": "VOAR",
+    "flightBoarding": "EMBARQUE PREVISTO PARA",
+    "weatherIn": "TEMPO EM",
+    "en": "Partida em",
+    "printingBoardingPasses": "Imprimindo Cartões de Embarque",
+    "count": "{{currentNum}} de {{total}}"
+  }
 }
