@@ -34,6 +34,8 @@ export interface PaxInfoInt {
   passportDocument?: PassportDocumentInt;
   notApplyAllPassengers?: boolean;
   timaticInformation?: TimaticInfoInt;
+  visaInfoCaptureInt?:VisaInfoCaptureInt;
+  residenceInfo?:ResidenceInfo;
 }
 
 export interface DestinationAddressInt {
@@ -93,11 +95,11 @@ export interface PassengerContactInformationInt {
 }
 
 export interface phoneContactInt {
-  en_US?: String;
-  es_MX?: String;
+  en_US?: string;
+  es_MX?: string;
   countryCode?: any;
-  country?: String;
-  country3?: String;
+  country?: string;
+  country3?: string;
   }
 
   export interface ContactInfoPhoneCode {
@@ -122,6 +124,10 @@ export type PassportDocumentInt = {
   numberKTN: string;
   passportScanned: boolean;
   selectedGender: string;
+}
+
+export interface ResidenceInfo {
+  countryOfResidence: string;
 }
 
 //#region FlowInternation

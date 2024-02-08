@@ -231,7 +231,8 @@
   "passengerSelection": {
     "select_pax_checking_in": "Toets namen passagiers om te selecteren",
     "add_FF_number": "Voeg een individueel en / of zakelijk frequent flyer-nummer toe",
-    "ADD": "Toevoegen"
+    "ADD": "Toevoegen",
+    "not_eligible": "U kunt niet bij de kiosk inchecken. Ga naar de balie."
   },
   "errors":{
     "pnrLookup":{

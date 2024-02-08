@@ -6,6 +6,7 @@ import { GlobalsService } from '@app/services/globals.service';
 import { SeatsService } from '@app/services/seats.service';
 import { FLOW_FOOTER } from '@enums/index';
 import { TranslateService } from '@ngx-translate/core';
+import {PassengerService} from "@services/passenger.service";
 
 @Component({
   selector: 'app-edit-cart',
@@ -29,6 +30,7 @@ export class EditCartComponent implements OnInit {
     private _globalService: GlobalsService,
     private _traslateService: TranslateService,
     private _seatService: SeatsService,
+    private _passengerService: PassengerService,
   ) {}
 
   ngOnInit(): void {
@@ -39,7 +41,7 @@ export class EditCartComponent implements OnInit {
 
   initPage() {
     this.reservation = this._globalService.getReservation();
-    this.passengerSelected = this._globalService.getPassengers();
+    this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     this.cart = this._globalService.getCart();
   }

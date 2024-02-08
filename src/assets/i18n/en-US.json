@@ -246,7 +246,8 @@
   "passengerSelection": {
     "select_pax_checking_in": "Touch passenger names to select",
     "add_FF_number": "Add individual and/or corporate frequent flyer number",
-    "Add": "Add"
+    "Add": "Add",
+    "not_eligible": "Ineligible for kiosk check-in. Go to counter."
   },
 
   "usPerson": {

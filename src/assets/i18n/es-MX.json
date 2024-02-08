@@ -350,7 +350,8 @@
   "passengerSelection": {
     "select_pax_checking_in": "Toque los pasajeros para seleccionarlos",
     "add_FF_number": "Agrega número individual y/o corporativo de viajero frecuente",
-    "ADD": "Agregar"
+    "ADD": "Agregar",
+    "not_eligible": "No elegible para hacer check-in en quiosco\nPor favor acude con un agente en el mostrador"
   },
   "modalPremierDisclaimer": {
     "addluggagee": {
@@ -548,8 +549,8 @@
 
   "srIrops": {
     "changeFlight": "Cambio de vuelo",
-    "yourItineraryModify": "Tu itinerario ha sido modificado",
-    "sorryForInconveniences": "Lamentamos los inconvenientes y agradecemos tu comprensión.",
+    "yourItineraryModify": "Tu vuelo se encuentra demorado",
+    "thanksFor": "Agradecemos tu comprensión.",
     "protectionItinerary": "Hemos seleccionado un itinerario de protección para ti.",
     "dateFlight": "Fecha",
     "vuelo": "Vuelo",
@@ -557,7 +558,7 @@
     "prevArrival": "Llegada{{ arrival }} anterior",
     "departure": "Salida{{ departure }}",
     "arrival": "Llegada{{ arrival }}",
-    "newItinerary": "Nuevo Itinerario",
+    "newItinerary": "Tiempo de demora",
     "otherFlight": "ELEGIR OTRO VUELO",
     "acceptItinerary": "ACEPTO ITINERARIO",
     "yourFlightModified": "Tu vuelo ha sido modificado",
@@ -572,7 +573,7 @@
     "changeIn": "Cambio en",
     "connectingFlights": "escalas",
 
-    "yourItineraryCancelled": "Tu itinerario ha sido cancelado",
+    "yourItineraryCancelled": "Tu vuelo ha sido cancelado",
     "weTriedRearrangeYourItinerary": "Intentamos reacomodar su itinerario, pero lamentablemente no había nungún vuelo disponible",
     "itinerary": "Itinerario",
     "cancelledFlight": "Vuelo cancelado",

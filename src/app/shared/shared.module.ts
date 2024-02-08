@@ -63,10 +63,14 @@ import {IropsonoElegibleModalComponent} from "./modals/irops/IropsonoElegibleMod
 import { FlightStatusAlertComponent } from './components/srIrops/flight-status-alert/flight-status-alert.component';
 import { TitleIropsViewComponent } from './components/srIrops/title-irops-view/title-irops-view.component';
 import { SubtitleIropsViewComponent } from './components/srIrops/subtitle-irops-view/subtitle-irops-view.component';
-import { ItineraryIropsViewComponent } from './components/srIrops/itinerary-irops-view/itinerary-irops-view.component';
+import { AmpassengerButtonSelectComponent } from './components/ampassenger-button-select/ampassenger-button-select.component';
+import { NewFlightInfoIropsViewComponent } from './components/srIrops/new-flight-info-irops-view/new-flight-info-irops-view.component';
+import { ItineraryAfectedIropsViewComponent } from './components/srIrops/itinerary-afected-irops-view/itinerary-afected-irops-view.component';
+import { ItineraryCanceledIropsViewComponent } from './components/srIrops/itinerary-canceled-irops-view/itinerary-canceled-irops-view.component';
 import { BannerIropsViewComponent } from './components/srIrops/banner-irops-view/banner-irops-view.component';
 import { ErrorsModalComponent } from './modals/errors/errors-modal/errors-modal.component';
 import { ErrorsModalDestinationComponent } from './modals/errors/errors-modal-destination/errors-modal-destination.component';
+import { IropsAfectedNoKioskComponent } from './modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
 
 @NgModule({
   declarations: [
@@ -132,12 +136,18 @@ import { ErrorsModalDestinationComponent } from './modals/errors/errors-modal-de
     AmDateFormComponent,
     IropsonoElegibleModalComponent,
     FlightStatusAlertComponent,
-    ItineraryIropsViewComponent,
+    ItineraryAfectedIropsViewComponent,
+    ItineraryCanceledIropsViewComponent,
     SubtitleIropsViewComponent,
     TitleIropsViewComponent,
     BannerIropsViewComponent,
     ErrorsModalComponent,
-    ErrorsModalDestinationComponent
+    ErrorsModalDestinationComponent,
+    AmpassengerButtonSelectComponent,
+    NewFlightInfoIropsViewComponent,
+    TitleIropsViewComponent,
+    BannerIropsViewComponent,
+    IropsAfectedNoKioskComponent,
   ],
     exports: [
         NavbarComponent,
@@ -196,12 +206,18 @@ import { ErrorsModalDestinationComponent } from './modals/errors/errors-modal-de
         AmDateFormComponent,
         IropsonoElegibleModalComponent,
         FlightStatusAlertComponent,
-        ItineraryIropsViewComponent,
+        ItineraryAfectedIropsViewComponent,
+        ItineraryCanceledIropsViewComponent,
         SubtitleIropsViewComponent,
         TitleIropsViewComponent,
         BannerIropsViewComponent,
         ErrorsModalComponent,
-        ErrorsModalDestinationComponent
+        ErrorsModalDestinationComponent,
+        AmpassengerButtonSelectComponent,
+        AmpassengerButtonSelectComponent,
+        NewFlightInfoIropsViewComponent,
+        BannerIropsViewComponent,
+        IropsAfectedNoKioskComponent,
     ],
   imports: [
     TranslateModule,

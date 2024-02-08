@@ -12,8 +12,7 @@ import { CommonModule } from "@angular/common";
 import { Reservation } from '@app/models';
 import { ApiService } from "@services/api.service";
 import { PassengerService } from '@app/services/passenger.service';
-import { SeatMap } from '@app/models/seatMap.model';
-import { SeatMapsInt } from '@app/interfaces';
+// import { SeatMap } from '@app/models/seatMap.model';
 import { PAX_TYPE } from '@app/enums';
 import { AdminService } from "@services/admin.service";
 @Component({
@@ -39,12 +38,12 @@ export class ChoosePassagersComponent implements OnInit {
   fareWeight: string = '';
   fareImage: string = '';
   fareImageIcon: string = '';
-  seatMap: Array<SeatMap> = [];
-  iconFareSeat: string = ''
-  textFareSeatInfo: string = ''
+  // seatMap: Array<SeatMap> = [];
+  // iconFareSeat: string = ''
+  // textFareSeatInfo: string = ''
   fareFamilyTextColor: string = '';
   PAX_TYPE = PAX_TYPE;
-  reservation : Reservation;
+  reservation: Reservation;
   @ViewChild('selectAll') checkAll: ElementRef;
 
   constructor(
@@ -60,7 +59,7 @@ export class ChoosePassagersComponent implements OnInit {
     this.passengers = global.getPassengers();
     this.selectedTrip = global.getSelectedTrip();
     this.pnr = global.getPNRLookup();
-    this.seatMap = global.getSeatMapInfo();
+    // this.seatMap = global.getSeatMapInfo();
     this.reservation = global.getReservation();
 
   }
@@ -75,7 +74,7 @@ export class ChoosePassagersComponent implements OnInit {
     this.updateContinueButton();
     this._passengerService.setPositionCurrentPassenger(0);
 
-     switch (this.selectedTrip.fareFamily) {
+    switch (this.selectedTrip.fareFamily) {
       case 'PREMIER':
         this.fareFamily = 'fares.Premier.fareFamily';
         this.text1 = 'fares.Premier.farePremierBenefit';
@@ -122,13 +121,24 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
 
+  get hasPassengerFlowInternational() {
+    let passengersSelect = this.passengers.find((selected) => selected.internationFlow.stackViewsInternational.length > 0);
+    return passengersSelect
+  }
+
+
+
   doContinue(): void {
     const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
+    console.log(passangerList);
     this._passengerService.setPassengerSelection(passangerList);
     if (passangerList.length) {
-      if(this.navigateToDocv()){
+      if (this.navigateToDocv()) {
         this.router.navigate(['/pax/scanPassport']);
-      }else{
+      }
+      if (this.navigateFlowInternational()) {
+        this._passengerService.nextPageIntl();
+      } else {
         this.navigate()
       }
     }
@@ -145,8 +155,25 @@ export class ChoosePassagersComponent implements OnInit {
   navigateToDocv() {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {
-        if (this.hasPassengerDocv) {
-          const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
+        if (this.hasPassengerToCheckIn) {
+          this.router.navigate(['/privacy-policy']);
+        } else {
+          if (this.hasPassengerDocv) {
+            const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
+            this._passengerService.setPositionCurrentPassenger(indexPassenger);
+            return true
+          }
+        }
+      }
+    }
+    return false
+  }
+
+  navigateFlowInternational() {
+    if (!this.reservation.flightSummary.isDomestic) {
+      if (this.adminService.admin.DOCV) {
+        if (this.hasPassengerFlowInternational) {
+          const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
           this._passengerService.setPositionCurrentPassenger(indexPassenger);
           return true
         }
@@ -154,7 +181,6 @@ export class ChoosePassagersComponent implements OnInit {
     }
     return false
   }
-
 
   open(): void {
     const modalRef = this.modalService.open(BagsModalComponent,
@@ -196,6 +222,9 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   validateCheck(passenger): void {
+    if (!passenger.isEligibleToCheckin) {
+      return;
+    }
     if (passenger.checkinSelected) {
       passenger.checkinSelected = false
     } else {
@@ -259,23 +288,23 @@ export class ChoosePassagersComponent implements OnInit {
     }
   }
 
-  getCopyBagsUsed(quantity) {
+  /*getCopyBagsUsed(quantity) {
     if (quantity > 0) {
       return 'Equipaje documentado'
     } else {
       return 'Sin equipaje documentado'
     }
-  }
+  }*/
 
-  getImageBagsUsed(quantity) {
+  /*getImageBagsUsed(quantity) {
     if (quantity > 0) {
       return 'Checked_Bag_Used'
     } else {
       return 'Checked_Bag_none'
     }
-  }
+  }*/
 
-  getSeatFare(codeSeat, checkinSelected) {
+  /*getSeatFare(codeSeat, checkinSelected) {
     const getSeatInformation = this.seatMap[0]?.getInfoSeat(codeSeat)
     return this.getInformationSeat(getSeatInformation, checkinSelected);
   }
@@ -297,11 +326,11 @@ export class ChoosePassagersComponent implements OnInit {
       this.iconFareSeat = checkinSelected ? 'seat_selection_amplus' : 'seat_selection';
       this.textFareSeatInfo = 'Asiento regular incluido';
     }
-  }
+  }*/
 
-  setClassFareSeat() {
+  /*getClassFareSeat() {
     return this.fareFamilyTextColor;
-  }
+  }*/
 
 }
 

@@ -206,7 +206,8 @@
   "passengerSelection": {
     "select_pax_checking_in": "탑승객 이름을 선택하십시오",
     "add_FF_number": "개인 혹은 법인 마일리지 카드 번호를 입력하세요",
-    "ADD": "추가"
+    "ADD": "추가",
+    "not_eligible": "발권기에서 체크인할 수 없습니다. 카운터로 이동하십시오."
   },
   "errors":{
     "pnrLookup":{

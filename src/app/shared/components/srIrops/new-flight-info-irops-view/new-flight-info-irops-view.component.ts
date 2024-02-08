@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
   selector: 'new-flight-info-irops-view',
@@ -6,6 +6,10 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./new-flight-info-irops-view.component.scss']
 })
 export class NewFlightInfoIropsViewComponent implements OnInit {
+
+  comodin = true;
+
+  @Input() segModify: any;
 
   constructor() { }
 

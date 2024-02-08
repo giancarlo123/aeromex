@@ -232,7 +232,8 @@
   "passengerSelection": {
     "select_pax_checking_in": "Para selecionar um passageiro, toque no respectivo nome na tela",
     "add_FF_number": "Adicione seu número de inscrição no programa de fidelidade pessoal/corporativo",
-    "ADD": "Adicionar"
+    "ADD": "Adicionar",
+    "not_eligible": "Não é possível fazer check-in no terminal de autoatendimento. Dirija-se ao balcão de atendimento."
   },
   "errors":{
     "pnrLookup":{
