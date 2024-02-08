@@ -121,6 +121,13 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
 
+  get hasPassengerFlowInternational() {
+    let passengersSelect = this.passengers.find((selected) => selected.internationFlow.stackViewsInternational.length > 0);
+    return passengersSelect
+  }
+
+
+
   doContinue(): void {
     const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
     console.log(passangerList);
@@ -128,6 +135,9 @@ export class ChoosePassagersComponent implements OnInit {
     if (passangerList.length) {
       if (this.navigateToDocv()) {
         this.router.navigate(['/pax/scanPassport']);
+      }
+      if (this.navigateFlowInternational()) {
+        this._passengerService.nextPageIntl();
       } else {
         this.navigate()
       }
@@ -159,6 +169,18 @@ export class ChoosePassagersComponent implements OnInit {
     return false
   }
 
+  navigateFlowInternational() {
+    if (!this.reservation.flightSummary.isDomestic) {
+      if (this.adminService.admin.DOCV) {
+        if (this.hasPassengerFlowInternational) {
+          const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
+          this._passengerService.setPositionCurrentPassenger(indexPassenger);
+          return true
+        }
+      }
+    }
+    return false
+  }
 
   open(): void {
     const modalRef = this.modalService.open(BagsModalComponent,

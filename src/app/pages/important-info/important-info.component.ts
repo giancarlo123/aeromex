@@ -91,6 +91,10 @@ export class ImportantInfoComponent implements OnInit {
     return passengersSelect ? true : false;
   }
 
+  get hasPassengerFlowInternational() {
+    let passengersSelect = this.passengers.find((selected) => selected.internationFlow.stackViewsInternational.length > 0);
+    return passengersSelect
+  }
 
 
   ngOnInit(): void { //A esta vista solo se llega si hay pasajeros para checkin
@@ -135,7 +139,10 @@ export class ImportantInfoComponent implements OnInit {
     if (passangerList.length) {
       if (this.navigateToDocv()) {
         this._router.navigate(['/pax/scanPassport']);
-      } else {
+      }
+      if(this.navigateFlowInternational()){
+        this._passengerService.nextPageIntl();
+      }else {
         this.navigate()
       }
     }
@@ -143,32 +150,32 @@ export class ImportantInfoComponent implements OnInit {
 
   navigate() {
     if (this.hasPassengerToCheckIn) {
-      this._router.navigate(['/information']);
+      this._router.navigate(['/seat']);
     } else {
       this._router.navigate(['/menuPassengerSelection']);
+
     }
   }
-  // onContinue() {
-  //   if(this.pnrLookup[0].flightSummary.isDomestic){
-  //     this._router.navigate(['/seat']);
-  //   }else{ //internacional
-  //     if(this.hasPassengerToDocumentScan()){
-  //         this._router.navigate(['/pax/scanPassport']);
-  //     }else{
-  //       if(this.pnrLookup[0].toHavana){
-  //         this._router.navigate(['/pax/usPerson/formUsPerson']);
-  //       }else{
-  //         this._router.navigate(['/seat']);
-  //       }
-  //     }
-  //   }
-  // }
+
 
   navigateToDocv() {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {
         if (this.hasPassengerDocv) {
           const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
+          this._passengerService.setPositionCurrentPassenger(indexPassenger);
+          return true
+        }
+      }
+    }
+    return false
+  }
+
+  navigateFlowInternational() {
+    if (!this.reservation.flightSummary.isDomestic) {
+      if (this.adminService.admin.DOCV) {
+        if (this.hasPassengerFlowInternational) {
+          const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
           this._passengerService.setPositionCurrentPassenger(indexPassenger);
           return true
         }
