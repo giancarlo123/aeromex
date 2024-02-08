@@ -717,7 +717,7 @@ export interface PNRCollectionInt {
     formOfPayment: string[];
     tsaRequired: boolean;
     manageStatus: string;
-    corporateRecognition?: any;
+    corporateRecognition?: CorporateRecognitionInt | null;
     autoCheckin: string;
     _meta: Meta;
     pnr: string;
@@ -728,6 +728,14 @@ export interface PNRCollectionInt {
     ticketDocumentDate: string;
     flightItineraryType: string;
     globalMarketFlight: string;
+}
+
+export interface CorporateRecognitionInt {
+  companyName: string;
+  corporateMessage: string;
+  logo: boolean;
+  preferredSear: boolean;
+  spid: string;
 }
 
 export interface PNRLookupInt {

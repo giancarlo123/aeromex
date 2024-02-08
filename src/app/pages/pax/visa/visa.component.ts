@@ -17,6 +17,7 @@ import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboar
 import FormsValidation from '@app/utils/validations/forms.validation';
 import { Subscription } from 'rxjs';
 import { unsubscribe } from '@app/utils';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-visa',
@@ -33,7 +34,7 @@ export class VisaComponent implements OnInit {
     title: 'modalSelect.residence.title',
     subtitle: 'modalSelect.residence.subtitle',
     notice: 'modalSelect.residence.notice',
-    list: this.localDataServ.countries,
+    list: this._localDataServ.countries,
   };
   currentPassenger: Passenger;
   subs: Subscription[] = [];
@@ -43,10 +44,10 @@ export class VisaComponent implements OnInit {
   constructor(
     private _router: Router,
     private _formBuilder: FormBuilder,
-    public localDataServ: LocalDataService,
+    private _localDataServ: LocalDataService,
     public keyboardService: AmKeyboardService,
     private _passengerService: PassengerService,
-    private _globalService: GlobalsService,
+    private _localeServ: TranslateService,
     ) { }
 
   ngOnInit(): void {
@@ -76,7 +77,9 @@ export class VisaComponent implements OnInit {
       expirationDateMo: [visaInfoCapture?.expirationDateMo, [Validators.required, FormsValidation.monthMatch()]],
       expirationDateYe: [visaInfoCapture?.expirationDateYe, [Validators.required, FormsValidation.yearMatch()]],
       issuingCity: [visaInfoCapture?.issuingCity, [Validators.required]],
+      issuingCityCode: [visaInfoCapture?.issuingCityCode],
       destinationCountry: [visaInfoCapture?.destinationCountry, [Validators.required]],
+      destinationCountryCode: [visaInfoCapture?.destinationCountryCode],
       hasVisa: [visaInfoCapture?.hasVisa || false],
       visaEta: [visaInfoCapture?.visaEta || false],
       broadcastDate: [visaInfoCapture?.broadcastDate, [Validators.required, FormsValidation.broadcastDate()]],
@@ -113,9 +116,27 @@ export class VisaComponent implements OnInit {
     }
   }
 
+  getCountryByName(name){
+    const currentLang = this._localeServ.currentLang.replace("-", "_");
+    const country = this._localDataServ.countries.find(
+      (x) => x[currentLang] == name
+    );
+    return country;
+  }
+
   //#endregion Functions internals
 
   //#region Events
+
+  onChangeIssuingCity(city){
+    const {country} = this.getCountryByName(city);
+    this.visaForm.patchValue({issuingCityCode: country});
+  }
+
+  onChangeDestinationCountry(destination){
+    const {country} = this.getCountryByName(destination);
+    this.visaForm.patchValue({destinationCountryCode: country});
+  }
 
   onToggleChecked(element) {
     if(element.target.checked){

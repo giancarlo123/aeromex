@@ -13,11 +13,10 @@ export interface IncidentInt {
 }
 
 export interface ErrorInt {
-    error: IncidentInt
-}
-
-export interface ErrorInt {
-    error: IncidentInt
+  error: IncidentInt;
+  statusText: string;
+  message: string;
+  status: string;
 }
 
 export interface KioskProfileInt {

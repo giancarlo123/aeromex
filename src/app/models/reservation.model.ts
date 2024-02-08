@@ -1,6 +1,13 @@
 import { FlightSummary } from "@models/index";
 import { Passenger } from "@models/passenger.model";
-import { BookedLegInt, BookedTravelerCollectionInt, Carts, PNRLookupInt, SegmentInt } from "@interfaces/*";
+import {
+  BookedLegInt,
+  BookedTravelerCollectionInt,
+  Carts,
+  CorporateRecognitionInt,
+  PNRLookupInt,
+  SegmentInt
+} from "@interfaces/*";
 import { Segment } from "@models/cart/segment.model";
 import { CHECKIN_STATUS } from "@app/enums";
 
@@ -8,7 +15,7 @@ export class Reservation {
    apiCart: any;
    checkinStatus: CHECKIN_STATUS;
    autoCheckin: string;
-   corporateRecognition: any;
+   corporateRecognition?: CorporateRecognitionInt;
    flightItineraryType: any;
    flightSummary: FlightSummary;
    isStandByBooking: any;

@@ -12,7 +12,7 @@ import { PassengerService } from '@app/services/passenger.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { ScanpassportModalComponent } from '@app/shared/modals/scanpassport-modal/scanpassport-modal.component';
-import { OPTION_MODAL_PASSPORT } from '@app/enums';
+import { OPTION_MODAL_PASSPORT, PAX_TYPE } from '@app/enums';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiService } from '@app/services/api.service';
 
@@ -144,8 +144,21 @@ updateServer(){
   console.log(':::::::UpdateServer:::::::');
   const reservation = this._globalService.getReservation();
     this._apiService.updateCartPax(this.currentPassenger,reservation).subscribe({
-      next: (response=>{
+      next: ((response:any)=>{
         console.log('[updateCartPaxApi]',response)
+        let passenger = response.data?.travelerInfo?._collection?.find(x=> x.id == this.currentPassenger.id);
+        if(passenger.timaticInfo?.status === "OK TO BOARD"){
+          let newStackViews = this.currentPassenger.internationFlow.stackViewsInternational.filter(x=> x.view !="/pax/visa" || x.view != "/pax/timatic");
+          this.currentPassenger.internationFlow.stackViewsInternational = newStackViews;
+          //buscamos al infante del pasajero seleccionados
+          let passengers = this._passengerService.getPassengerSelection();
+          let infants:any = passengers.filter(x=> x.paxType == PAX_TYPE.INFANT);
+          let infant = infants.find(x=> x.adultAssociate.id == passenger.id);
+          if(infant){
+            let newStackViews = infant.internationFlow.stackViewsInternational.filter(x=> x.view !="/pax/visa" || x.view != "/pax/timatic");
+            infant.internationFlow.stackViewsInternational = newStackViews;
+          }
+        }
       }),
       error: (error=>{
         console.log('[error - updateCartPaxApi]',error)

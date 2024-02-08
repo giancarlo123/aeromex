@@ -7,6 +7,7 @@ import { LocalDataService } from '@app/services/local-data.service';
 import { PassengerService } from '@app/services/passenger.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
 import FormsValidation from '@app/utils/validations/forms.validation';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-timatic',
@@ -20,7 +21,7 @@ export class TimaticComponent implements OnInit {
     title: 'modalSelect.residence.title',
     subtitle: 'modalSelect.residence.subtitle',
     notice: 'modalSelect.residence.notice',
-    list: this.localDataServ.countries,
+    list: this._localDataServ.countries,
   };
   public isShowKeyboard: boolean = false;
 
@@ -28,15 +29,18 @@ export class TimaticComponent implements OnInit {
     private _router: Router,
     private formBuilder: FormBuilder,
     public keyboardService: AmKeyboardService,
-    public localDataServ: LocalDataService,
-    private _passengerService: PassengerService) { }
+    private _localDataServ: LocalDataService,
+    private _passengerService: PassengerService,
+    private _localeServ: TranslateService
+    ) { }
 
   ngOnInit(): void {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
     const timaticInformation = this.currentPassenger?.paxInfo?.timaticInformation || null;
 
     this.timaticForm = this.formBuilder.group({
-      countryResidence: ['Estados Unidos de America', Validators.required],
+      countryResidence: [timaticInformation?.countryResidence, Validators.required],
+      countryResidenceCode: [timaticInformation?.countryResidenceCode],
       typeStay: [timaticInformation?.typeStay, Validators.required],
       stayDate: [timaticInformation?.stayDate, [Validators.required, FormsValidation.expireDate()]],
       stayDay: [timaticInformation?.stayDay, [Validators.required, FormsValidation.dayMatch()]],
@@ -50,8 +54,27 @@ export class TimaticComponent implements OnInit {
       }
     });
   }
+
+  //#region Functions internals
   get formCtrl() {
     return this.timaticForm.controls;
+  }
+
+  getCountryByName(name){
+    const currentLang = this._localeServ.currentLang.replace("-", "_");
+    const country = this._localDataServ.countries.find(
+      (x) => x[currentLang] == name
+    );
+    return country;
+  }
+
+  //#endregion Functions internals
+
+  //#region Events
+
+  onChangeCountry(issuingCountry){
+    const {country} = this.getCountryByName(issuingCountry);
+    this.timaticForm.patchValue({countryResidenceCode: country});
   }
 
   onBack() {
@@ -71,4 +94,6 @@ export class TimaticComponent implements OnInit {
       this._passengerService.nextPageIntl();
     }
   }
+
+    //#endregion Events
 }
