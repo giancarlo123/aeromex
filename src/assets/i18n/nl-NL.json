@@ -338,5 +338,15 @@
     "notHaveAvailableFlights": "Op dit moment zijn er helaas geen vluchten beschikbaar om je een nieuwe route toe te wijzen.",
     "toChangeYourFlight": "Ga naar de balie om je vlucht te wijzigen of verder te gaan met inchecken.",
     "toSelectNewFlight": "Ga naar de balie om een nieuwe vlucht te kiezen."
+  },
+  "boardingPasses": {
+    "youareCheckedIn": "U bent ingecheckt",
+    "gate": "NAAR DE GATE",
+    "flight": "VLUCHT",
+    "flightBoarding": "BOARDING VLUCHT",
+    "weatherIn": "HET WEER IN",
+    "en": "En",
+    "printingBoardingPasses": "Afdrukken Instapkaarten",
+    "count": "{{currentNum}} van {{total}}"
   }
 }

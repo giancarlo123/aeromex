@@ -87,7 +87,7 @@ export class ApiService {
     let paxId = '';
     let paramsConcat = '';
     const params = new HttpParams({
-      fromObject: { language: language.toUpperCase(), legCode }
+      fromObject: { language: "ES", legCode }
     });
     for (let id of passengerIds) {
       paxId += `&paxId=${id}`;

@@ -5,7 +5,18 @@ import { Segment } from '@app/models/cart/segment.model';
 import { Passenger } from '@app/models/passenger.model';
 import { Reservation } from '@app/models/reservation.model';
 import { SeatMap } from '@app/models/seatMap.model';
-import { AncillariesCartInt, AncillaryCardInt, BagPassangerInt, BookedCartInt, CartRequestPNRInt, ExtrasBagsAncillarieInt, LanguagesInt, PNRCollectionInt, PassportInfoInt } from '@interfaces/';
+import {
+  AncillariesCartInt,
+  AncillaryCardInt,
+  BagPassangerInt,
+  BookedCartInt,
+  CartRequestPNRInt,
+  ExtrasBagsAncillarieInt,
+  LanguagesInt,
+  PNRCollectionInt,
+  PassportInfoInt,
+  BoardingPassResponseInt
+} from '@interfaces/';
 import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
@@ -182,11 +193,11 @@ export class GlobalsService {
   }
 
   //set boardingPass
-  setBoardingPassPrinter(boardingPassPrinter) { //agregar el tipo de interfaz
+  setBoardingPassPrinter(boardingPassPrinter: BoardingPassResponseInt) { //agregar el tipo de interfaz
     sessionStorage.setItem('boardingPassPrinter', JSON.stringify(boardingPassPrinter));
   }
 
-  getBoardingPassPrinter() { //agregar el tipo de interfaz
+  getBoardingPassPrinter(): BoardingPassResponseInt { //agregar el tipo de interfaz
     const boardingPass =  sessionStorage.getItem('boardingPassPrinter');
     return boardingPass ? JSON.parse(boardingPass) : undefined;
   }

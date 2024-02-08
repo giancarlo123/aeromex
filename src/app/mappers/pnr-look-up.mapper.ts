@@ -2,7 +2,7 @@ import { PAX_TYPE } from "@app/enums";
 import {
   BoardingPassInt,
   BookedLegInt,
-  BookedTravelerCollectionInt,
+  BookedTravelerCollectionInt, DailyForecastsInt,
   PNRCollectionInt,
   PNRLookupInt
 } from "@app/interfaces";
@@ -122,9 +122,10 @@ export class PnrLookUpMapper {
   }
 
   static mapBoardinPass(data: BoardingPassInt): {pectab: string, value: Array<string> } {
-    const boardinPasesInfo: {pectab: string, value: Array<string>} = {
+    const boardinPasesInfo: {pectab: string, value: Array<string>, dailyForecasts: DailyForecastsInt} = {
       pectab: data.pectabBoardingPassList[0].value,
-      value: []
+      value: [],
+      dailyForecasts: data.dailyForecasts
     };
 
     for (const boardinPases of data._collection) {

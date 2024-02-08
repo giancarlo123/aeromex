@@ -343,5 +343,15 @@
     "notHaveAvailableFlights": "We are sorry! At this moment, we do not have available flights to reassign your itinerary.",
     "toChangeYourFlight": "To change your flight or continue with your check-in, please go to a counter.",
     "toSelectNewFlight": "To select a new flight, please go to a counter."
+  },
+  "boardingPasses": {
+    "youareCheckedIn": "You're Checked in",
+    "gate": "HEAD TO GATE",
+    "flight": "FLIGHT",
+    "flightBoarding": "FLIGHT BOARDING",
+    "weatherIn": "WEATHER IN",
+    "en": "",
+    "printingBoardingPasses": "Printing Boarding Passes",
+    "count": "{{currentNum}} of {{total}}"
   }
 }

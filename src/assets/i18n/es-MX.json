@@ -612,5 +612,15 @@
     "IropsonoElegibleModal.subTitle": "Para asignarte un nuevo vuelo, por favor acude a mostrador o comunícate a nuestro Call Center al +52 (55) 51334000.",
     "IropsBannerButton.title": "Cambiar vuelo",
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo"
+  },
+  "boardingPasses": {
+    "youareCheckedIn": "¡Listo para abordar!",
+    "gate": "SALA",
+    "flight": "VUELO",
+    "flightBoarding": "ABORDANDO",
+    "weatherIn": "EL CLIMA EN",
+    "en": "En",
+    "printingBoardingPasses":"Printing Boarding Passes",
+    "count": "{{currentNum}} de {{total}}"
   }
 }

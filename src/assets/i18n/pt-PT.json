@@ -341,5 +341,15 @@
     "notHaveAvailableFlights": "Desculpa, não é possível realocar seu itinerário com os voos disponíveis no momento.",
     "toChangeYourFlight": "Para mudar seu voo, continue com seu Check-in. Por favor, compareça no balcão.",
     "toSelectNewFlight": "Para escolher um novo voo, compareça no balcão."
+  },
+  "boardingPasses": {
+    "youareCheckedIn": "Check-in realizado",
+    "gate": "PORTÃO DE EMBARQUE",
+    "flight": "VOAR",
+    "flightBoarding": "EMBARQUE PREVISTO PARA",
+    "weatherIn": "TEMPO EM",
+    "en": "Partida em",
+    "printingBoardingPasses": "Imprimindo Cartões de Embarque",
+    "count": "{{currentNum}} de {{total}}"
   }
 }

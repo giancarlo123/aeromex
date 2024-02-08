@@ -340,5 +340,15 @@
     "notHaveAvailableFlights": "很抱歉，目前没有航班可以更改您的行程。",
     "toChangeYourFlight": "如需更改航班或继续办理登机手续，请前往柜台。",
     "toSelectNewFlight": "如需选择新航班，请前往柜台。"
+  },
+  "boardingPasses": {
+    "youareCheckedIn": "您已办理登机手续",
+    "gate": "前往登机口",
+    "flight": "航班",
+    "flightBoarding": "登机中",
+    "weatherIn": "因天气恶劣停航",
+    "en": "",
+    "printingBoardingPasses": "正在打印登机牌",
+    "count": "{{currentNum}} / {{total}}张"
   }
 }
