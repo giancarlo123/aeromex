@@ -26,7 +26,13 @@
   "privacyPolicy": "Privacy Policy",
   "goBack": "GO BACK",
   "iAgree": "I AGREE",
-
+  "flightInfo": {
+    "cancelled": "This flight was cancelled. Get help at an Aeromexico counter.",
+    "final": "Your check-in could not be made, please go to a counter.",
+    "tooLateForCheckin": "Check-in for this flight has closed. Get help at an Aeromexico counter.",
+    "tooEarlyForCheckin": "This flight is not open for Check-in yet.",
+    "flightNotOperatedByAm": "Este vuelo no es operado por Aeroméxico. Solicita ayuda en un mostrador de"
+  },
   "importantInfo": {
     "agree": "By continuing, you agree that you have read and understood the above statements.",
     "bagHeader": "Your baggage should not contain",

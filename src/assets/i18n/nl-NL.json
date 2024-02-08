@@ -29,7 +29,13 @@
   "iAgree": "IK GA AKKOORD",
 
   "privacyPolicy": "Privacybeleid",
-
+  "flightInfo": {
+    "cancelled": "Deze vlucht is geannuleerd. Vraag om hulp bij een balie van Aeroméxico.",
+    "final": "Het is niet mogelijk je te registreren, meld je bij een balie",
+    "tooLateForCheckin": "Inchecken voor deze vlucht is gesloten. Vraag om hulp bij een balie van Aeroméxico.",
+    "tooEarlyForCheckin": "Voor deze vlucht is inchecken nog niet mogelijk.",
+    "flightNotOperatedByAm": "Deze vlucht wordt niet door Aeroméxico uitgevoerd. 'Vraag om hulp bij "
+  },
   "importantInfo": {
     "agree": "Als u verdergaat, bevestigt u dat u bovengenoemde verklaringen hebt gelezen en begrepen.",
     "bagHeader": "U mag het volgende niet in uw bagage meenemen",

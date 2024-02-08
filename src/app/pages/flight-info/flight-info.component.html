@@ -62,6 +62,18 @@
     </div>
   </div>
 </section>
+<am-flight-info-banner
+  *ngIf="flightStatus"
+  [typeError]="flightStatus"
+>
 
-<app-am-footer [showBack]="true" [showContinue]="true" (continue)="onContinue()" (back)="onBack()" *ngIf="showFooter">
+</am-flight-info-banner>
+
+<app-am-footer
+
+  [showBack]="true"
+  [showContinue]="true"
+  (continue)="onContinue()"
+  (back)="onBack()"
+  *ngIf="showFooter && !flightStatus">
 </app-am-footer>

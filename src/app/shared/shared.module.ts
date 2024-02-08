@@ -25,7 +25,7 @@ import { AmColumnSeatComponent } from '@components/am-column-seat/am-column-seat
 import { WaitModalComponent } from '@modals/wait-modal/wait-modal.component';
 import { AmSelectPassengerComponent } from '@components/am-select-passenger/am-select-passenger.component'
 import { AMPMPipe, LoyaltyProgramsPipe } from '@pipes/loyalty-programs.pipe';
-import { AmShowVideoComponent } from './components/am-show-video/am-show-video.component';
+import { AmShowVideoComponent } from '@components/am-show-video/am-show-video.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AmScrollComponent } from '@components/am-scroll/am-scroll.component';
 import { AmCounterComponent } from '@components/am-bags-table-components/am-counter/am-counter.component';
@@ -35,39 +35,40 @@ import { AmBagsPassengerComponent } from '@components/am-bags-table-components/a
 import { AlertPremierDisclaimerComponent } from '@modals/alert-premier-disclaimer/alert-premier-disclaimer.component';
 import { ConfirmPremierDislaimerComponent } from '@modals/confirm-premier-dislaimer/confirm-premier-dislaimer.component';
 import {ScanpassportModalComponent} from "@modals/scanpassport-modal/scanpassport-modal.component";
-import { SelectModalComponent } from './modals/select-modal/select-modal.component';
-import { AmPaxTitleComponent } from './components/am-pax-title/am-pax-title.component';
-import { IconFormCorrectComponent } from './components/icon-form-correct/icon-form-correct.component';
-import { PhoneInputComponent } from './components/phone-input/phone-input.component';
-import { AmBagsPaymentComponent } from './components/am-bags-table-components/am-bags-payment/am-bags-payment.component';
-import { AmBagsFooterCountBagsComponent } from './components/am-bags-table-components/am-bags-footer-count-bags/am-bags-footer-count-bags.component';
-import { AmBagStatusComponent } from './components/am-bags-table-components/am-bag-status/am-bag-status.component';
-import { AmImageComponent } from './components/am-image/am-image.component';
-import { BagsModalComponent } from './modals/bags-modal/bags-modal.component';
-import { AmBagRedeemedComponent } from './components/am-bags-table-components/am-bag-redeemed/am-bag-redeemed.component';
-import { AmBagsTableCarryonComponent } from './components/am-bags-table-components/am-bags-table-carryon/am-bags-table-carryon.component';
-import { AmBagDetailCarryonComponent } from './components/am-bags-table-components/am-bag-detail-carryon/am-bag-detail-carryon.component';
-import { AmBagPriceCarryonComponent } from './components/am-bags-table-components/am-bag-price-carryon/am-bag-price-carryon.component';
-import { AmBagAddCarryonComponent } from './components/am-bags-table-components/am-bag-add-carryon/am-bag-add-carryon.component';
-import { AmCheckBoxComponent } from './components/am-check-box/am-check-box.component';
-import { AmBagsFooterResumeComponent } from './components/am-bags-table-components/am-bags-footer-resume/am-bags-footer-resume.component';
-import { Bags20kgOnlyWebAppModalComponent } from './modals/bags-20kg-only-web-app-modal/bags-20kg-only-web-app-modal.component';
-import { AmStatusPaymentComponent } from './components/am-status-payment/am-status-payment.component';
-import { modalRefactorComponent } from './modals/modal-refactor/modal-refactor.component';
-import { FormErrorMessageComponent } from './components/form-error-message/form-error-message.component';
-import { AmInputFormComponent } from './components/am-input-form/am-input-form.component';
-import { AmSelectFormComponent } from './components/am-select-form/am-select-form.component';
-import { AmDateFormComponent } from './components/am-date-form/am-date-form.component';
-import {IropsonoElegibleModalComponent} from "./modals/irops/IropsonoElegibleModal.component";
-import { FlightStatusAlertComponent } from './components/srIrops/flight-status-alert/flight-status-alert.component';
-import { TitleIropsViewComponent } from './components/srIrops/title-irops-view/title-irops-view.component';
-import { SubtitleIropsViewComponent } from './components/srIrops/subtitle-irops-view/subtitle-irops-view.component';
-import { AmpassengerButtonSelectComponent } from './components/ampassenger-button-select/ampassenger-button-select.component';
-import { NewFlightInfoIropsViewComponent } from './components/srIrops/new-flight-info-irops-view/new-flight-info-irops-view.component';
-import { ItineraryAfectedIropsViewComponent } from './components/srIrops/itinerary-afected-irops-view/itinerary-afected-irops-view.component';
-import { ItineraryCanceledIropsViewComponent } from './components/srIrops/itinerary-canceled-irops-view/itinerary-canceled-irops-view.component';
-import { BannerIropsViewComponent } from './components/srIrops/banner-irops-view/banner-irops-view.component';
-import { IropsAfectedNoKioskComponent } from './modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
+import { SelectModalComponent } from '@modals/select-modal/select-modal.component';
+import { AmPaxTitleComponent } from '@components/am-pax-title/am-pax-title.component';
+import { IconFormCorrectComponent } from '@components/icon-form-correct/icon-form-correct.component';
+import { PhoneInputComponent } from '@components/phone-input/phone-input.component';
+import { AmBagsPaymentComponent } from '@components/am-bags-table-components/am-bags-payment/am-bags-payment.component';
+import { AmBagsFooterCountBagsComponent } from '@components/am-bags-table-components/am-bags-footer-count-bags/am-bags-footer-count-bags.component';
+import { AmBagStatusComponent } from '@components/am-bags-table-components/am-bag-status/am-bag-status.component';
+import { AmImageComponent } from '@components/am-image/am-image.component';
+import { BagsModalComponent } from '@modals/bags-modal/bags-modal.component';
+import { AmBagRedeemedComponent } from '@components/am-bags-table-components/am-bag-redeemed/am-bag-redeemed.component';
+import { AmBagsTableCarryonComponent } from '@components/am-bags-table-components/am-bags-table-carryon/am-bags-table-carryon.component';
+import { AmBagDetailCarryonComponent } from '@components/am-bags-table-components/am-bag-detail-carryon/am-bag-detail-carryon.component';
+import { AmBagPriceCarryonComponent } from '@components/am-bags-table-components/am-bag-price-carryon/am-bag-price-carryon.component';
+import { AmBagAddCarryonComponent } from '@components/am-bags-table-components/am-bag-add-carryon/am-bag-add-carryon.component';
+import { AmCheckBoxComponent } from '@components/am-check-box/am-check-box.component';
+import { AmBagsFooterResumeComponent } from '@components/am-bags-table-components/am-bags-footer-resume/am-bags-footer-resume.component';
+import { Bags20kgOnlyWebAppModalComponent } from '@modals/bags-20kg-only-web-app-modal/bags-20kg-only-web-app-modal.component';
+import { AmStatusPaymentComponent } from '@components/am-status-payment/am-status-payment.component';
+import { modalRefactorComponent } from '@modals/modal-refactor/modal-refactor.component';
+import { FormErrorMessageComponent } from '@components/form-error-message/form-error-message.component';
+import { AmInputFormComponent } from '@components/am-input-form/am-input-form.component';
+import { AmSelectFormComponent } from '@components/am-select-form/am-select-form.component';
+import { AmDateFormComponent } from '@components/am-date-form/am-date-form.component';
+import {IropsonoElegibleModalComponent} from "@modals/irops/IropsonoElegibleModal.component";
+import { FlightStatusAlertComponent } from '@components/srIrops/flight-status-alert/flight-status-alert.component';
+import { TitleIropsViewComponent } from '@components/srIrops/title-irops-view/title-irops-view.component';
+import { SubtitleIropsViewComponent } from '@components/srIrops/subtitle-irops-view/subtitle-irops-view.component';
+import { AmpassengerButtonSelectComponent } from '@components/ampassenger-button-select/ampassenger-button-select.component';
+import { NewFlightInfoIropsViewComponent } from '@components/srIrops/new-flight-info-irops-view/new-flight-info-irops-view.component';
+import { ItineraryAfectedIropsViewComponent } from '@components/srIrops/itinerary-afected-irops-view/itinerary-afected-irops-view.component';
+import { ItineraryCanceledIropsViewComponent } from '@components/srIrops/itinerary-canceled-irops-view/itinerary-canceled-irops-view.component';
+import { BannerIropsViewComponent } from '@components/srIrops/banner-irops-view/banner-irops-view.component';
+import { IropsAfectedNoKioskComponent } from '@modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
+import { AmFlightInfoBannerComponent } from './components/am-flight-info-banner/am-flight-info-banner.component';
 
 @NgModule({
   declarations: [
@@ -141,6 +142,7 @@ import { IropsAfectedNoKioskComponent } from './modals/irops-afected-no-kiosk/ir
     TitleIropsViewComponent,
     BannerIropsViewComponent,
     IropsAfectedNoKioskComponent,
+    AmFlightInfoBannerComponent,
   ],
     exports: [
         NavbarComponent,
@@ -207,6 +209,7 @@ import { IropsAfectedNoKioskComponent } from './modals/irops-afected-no-kiosk/ir
         NewFlightInfoIropsViewComponent,
         BannerIropsViewComponent,
         IropsAfectedNoKioskComponent,
+        AmFlightInfoBannerComponent
     ],
   imports: [
     TranslateModule,
