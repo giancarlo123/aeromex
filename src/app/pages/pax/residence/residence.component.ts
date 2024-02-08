@@ -51,6 +51,7 @@ export class ResidenceComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
+    this.initForm();
   }
 
   clearField(field) {
