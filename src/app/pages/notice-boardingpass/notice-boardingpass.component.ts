@@ -3,7 +3,7 @@ import { GlobalsService } from '@services/globals.service';
 import { Router } from '@angular/router';
 import {DestinationModel, Destinations, Passenger, Reservation} from '@app/models';
 import {Segment} from "@models/cart/segment.model";
-import {AirportsInt, ErrorInt} from "@interfaces/*";
+import {AirportsInt, BoardingPassResponseInt, ErrorInt} from "@interfaces/*";
 import {TranslateService} from "@ngx-translate/core";
 import {AirportsService} from "@services/airports.service";
 import {MessagesService} from "@services/messages.service";
@@ -89,9 +89,21 @@ export class NoticeBoardingpassComponent implements OnInit{
     this.getSeapMap();
   }
   onContinue(): void {
-    //imprimir pase de abordar
+    //hacer checkin
+    this.checkIn();
   }
 
+  checkIn(){
+    this._apiService.checkin(this.reservation.flightSummary.cartId,null,null,null,null).subscribe({
+      next: (res) => {
+        console.log('[Checkin]', res);
+        this._globalService.setBoardingPassPrinter((res as BoardingPassResponseInt) );
+        //imprimir pase de abordar
+        console.log('imprimir pase de abordar');
+      },
+      error: (error)=>{}
+    });
+  }
 
   getPassengers(pnrLookUp: Reservation[]) {
     const passengers = pnrLookUp[0].passengers;
