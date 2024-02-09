@@ -348,6 +348,19 @@
     "toChangeYourFlight": "Para mudar seu voo, continue com seu Check-in. Por favor, compareça no balcão.",
     "toSelectNewFlight": "Para escolher um novo voo, compareça no balcão."
   },
+  "errorMsj": {
+    "error.world": "Erro",
+    "error.msj.title": "Desculpe!",
+    "error.msj.desc": "Não encontramos sua reserva com as informações digitadas. Revise que os dados sejam corretos e tente novamente. Lembre-se que existem diversas opções para encontrar sua reserva.",
+    "error.msj.button": "Buscar novamente"
+  },
+  "errorMsjDestination": {
+    "error.msjDestination.title": "Desculpe!",
+    "error.msjDestination.subtitle": "Mais de uma reserva sob o mesmo nome foi encontrada. Busque com algum dos seguintes critérios:",
+    "error.reservation.btn": "Buscar por código de reserva",
+    "error.passport.btn": "Escanear passaporte",
+    "error.boarding.btn": "Escanear bilhete de embarque"
+   },
   "boardingPasses": {
     "youareCheckedIn": "Check-in realizado",
     "gate": "PORTÃO DE EMBARQUE",

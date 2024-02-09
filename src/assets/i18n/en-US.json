@@ -350,6 +350,19 @@
     "toChangeYourFlight": "To change your flight or continue with your check-in, please go to a counter.",
     "toSelectNewFlight": "To select a new flight, please go to a counter."
   },
+  "errorMsj": {
+    "error.world": "Error",
+    "error.msj.title": "We are sorry!",
+    "error.msj.desc": "We have not found your booking with the information entered. Please check that it is correct and try again. Remember that you have other options to find your booking.",
+    "error.msj.button": "Search again"
+  },
+  "errorMsjDestination": {
+    "error.msjDestination.title": "We are sorry!",
+    "error.msjDestination.subtitle": "More than one booking was found with the same name. Make your search with any of the following criteria:",
+    "error.reservation.btn": "Search by booking code",
+    "error.passport.btn": "Scan passport",
+    "error.boarding.btn": "Scan boarding pass"
+   },
   "boardingPasses": {
     "youareCheckedIn": "You're Checked in",
     "gate": "HEAD TO GATE",

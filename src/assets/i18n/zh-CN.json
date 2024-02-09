@@ -347,6 +347,19 @@
     "toChangeYourFlight": "如需更改航班或继续办理登机手续，请前往柜台。",
     "toSelectNewFlight": "如需选择新航班，请前往柜台。"
   },
+  "errorMsj": {
+    "error.world": "错误",
+    "error.msj.title": "对不起！",
+    "error.msj.desc": "根据您输入的信息，我们没有找到您的预订。请检查无误后再试或使用其他方式查找预订",
+    "error.msj.button": "扫描护照"
+  },
+  "errorMsjDestination": {
+    "error.msjDestination.title": "对不起！",
+    "error.msjDestination.subtitle": "您已使用同一个名字搜索预订多次。请使用以下方式进行搜索：",
+    "error.reservation.btn": "通过预订代码搜索",
+    "error.passport.btn": "扫描护照",
+    "error.boarding.btn": "扫描登机牌"
+   },
   "boardingPasses": {
     "youareCheckedIn": "您已办理登机手续",
     "gate": "前往登机口",

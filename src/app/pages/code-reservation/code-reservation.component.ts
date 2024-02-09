@@ -27,7 +27,7 @@ import {IropsonoElegibleModalComponent} from "@modals/irops/IropsonoElegibleModa
   selector: 'app-code-reservation',
   templateUrl: './code-reservation.component.html',
   styleUrls: ['./code-reservation.component.scss'],
-  imports: [SharedModule, CommonModule]
+  imports: [SharedModule, CommonModule],
 })
 export class CodeReservationComponent implements OnInit, OnDestroy {
 
@@ -115,19 +115,22 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
     const suscribeMember = this.apiService.lookupPNR(pnr).subscribe({
       next: this._lookUpPnrService.successLookUpPnr,
       error: (error: ErrorInt) => {
+        this.loading = false;
         console.log('Error: ',error)
         if (this.pnrLookupFailureCount >= 2) {
             //this.message.printErrorCard({ typesError: TypesErrors.PNR_LOOKUP_FAILURE }, response.dat);
         }
         if (error?.error?.code == CodesError.RESERVATION_PNR_NOT_FOUND) {
-          this.message.errorMessage({ typesError: TypesErrors.RESERVATION_PNR_NOT_FOUND }, this.setFocusPnr);
+          this.message.error({
+            error:error
+          }, this.setFocusPnr)
+          //this.message.errorMessage({ typesError: TypesErrors.RESERVATION_PNR_NOT_FOUND }, this.setFocusPnr);
         } else {
           this.message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND }, this.setFocusPnr);
         }
         this.pnrLookupFailureCount++;
       },
       complete: ()=> {
-        this.loading = false;
       },
     });
     this.suscribtions.push(suscribeMember);

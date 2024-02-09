@@ -639,6 +639,19 @@
     "IropsBannerButton.title": "Cambiar vuelo",
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo"
   },
+   "errorMsj": {
+     "error.world": "Error",
+     "error.msj.title": "¡Lo sentimos!",
+     "error.msj.desc": "No hemos encontrado tu reserva con la información ingresada. Por favor revisa que sea correcta e inténtalo de nuevo. Recuerda que cuentas con otras opciones para encontrar tu reserva",
+     "error.msj.button": "BUSCAR DE NUEVO"
+   },
+   "errorMsjDestination": {
+    "error.msjDestination.title": "¡Lo sentimos!",
+    "error.msjDestination.subtitle": "Se ha encontrado más de una reserva con el mismo nombre. Realiza tu búsqueda con alguno de los siguientes criterios:",
+    "error.reservation.btn": "BUSCAR POR CÓDIGO DE RESRVACIÓN",
+    "error.passport.btn": "ESCANEAR PASAPORTE",
+    "error.boarding.btn": "ESCANEAR PASE DE ABORDAR"
+   },
   "boardingPasses": {
     "youareCheckedIn": "¡Listo para abordar!",
     "gate": "SALA",

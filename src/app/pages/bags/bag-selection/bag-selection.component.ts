@@ -60,7 +60,7 @@ export class BagSelectionComponent implements OnInit {
 
   get textContinue(){
     console.log("[BAGSTOPAY]: ", this.bagsToPay,"[HASPASSENGERTOCHECKIN]: " ,this.hasPassengerToCheckIn)
-    return this.bagsToPay ? 'CONTINUAR' : (this.hasPassengerToCheckIn ? 'CONTINUAR' : 'CHECK-IN')
+    return this.bagsToPay ? 'CONTINUAR' : (this.hasPassengerToCheckIn ? 'CHECK-IN' : 'CONTINUAR')
   }
 
   get hasBags20Kg(){
@@ -89,7 +89,7 @@ export class BagSelectionComponent implements OnInit {
   }
 
   get hasPassengerToCheckIn(){
-    let passengersSelect = this.passengerSelected.find(x => x.isSelectedToCheckin == true && !x.checkinStatus);
+    let passengersSelect = this.passengerSelected.find(x => x.checkinSelected == true && !x.checkinStatus);
     return passengersSelect ? true : false;
   }
 
@@ -149,7 +149,7 @@ export class BagSelectionComponent implements OnInit {
   onContinue(){
     if(this.bagsToPay){
       this._router.navigate(['/payment/paymentSelect']);
-    }else if(!this.hasPassengerToCheckIn){
+    }else if(this.hasPassengerToCheckIn){
       this.checkIn();
     }else if(this.hasBagsSelected){
       this._router.navigate(['/review-bags/luggageWeighing']);

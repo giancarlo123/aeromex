@@ -10,6 +10,7 @@ export interface IncidentInt {
     actionable: string;
     msg: string;
     extraInfo: ExtraInfoInt;
+    uuid: string;
 }
 
 export interface ErrorInt {
