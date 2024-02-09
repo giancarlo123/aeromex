@@ -29,7 +29,13 @@
   "iAgree": "我同意",
 
   "privacyPolicy": "隐私政策",
-
+  "flightInfo": {
+    "cancelled": "本次航班已取消。请在墨西哥航空公司柜台获取帮助。",
+    "final": "自助机暂时无法办理登机手续，请前往柜台直接办理!",
+    "tooLateForCheckin": "本次航班的登机手续已经关闭。请在墨西哥航空公司柜台获取帮助。",
+    "tooEarlyForCheckin": "本次航班尚未开放登机手续。",
+    "flightNotOperatedByAm": "本次航班并非由墨西哥航空公司运营。请在 "
+  },
   "importantInfo": {
     "agree": "继续即表示您已阅读并了解上述事项。",
     "bagHeader": "您的行李中不得包含",

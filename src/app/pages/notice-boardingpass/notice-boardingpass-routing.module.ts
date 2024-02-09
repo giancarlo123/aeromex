@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { NoticeChildComponent } from "./notice-child.component";
+import { NoticeBoardingpassComponent } from "./notice-boardingpass.component";
 
 const routes: Routes = [
   {
     path: '',
-    component: NoticeChildComponent
+    component: NoticeBoardingpassComponent
   }
 ];
 
@@ -13,4 +13,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class NoticeChildRoutingModule { }
+export class NoticeBoardingpassRoutingModule { }

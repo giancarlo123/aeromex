@@ -60,7 +60,7 @@ export class BagSelectionComponent implements OnInit {
 
   get textContinue(){
     console.log("[BAGSTOPAY]: ", this.bagsToPay,"[HASPASSENGERTOCHECKIN]: " ,this.hasPassengerToCheckIn)
-    return this.bagsToPay ? 'CONTINUAR' : (this.hasPassengerToCheckIn ? 'CHECK-IN' : 'CONTINUAR')
+    return this.bagsToPay ? 'CONTINUAR' : (this.hasPassengerToCheckIn ? 'CONTINUAR' : 'CHECK-IN')
   }
 
   get hasBags20Kg(){
@@ -139,18 +139,24 @@ export class BagSelectionComponent implements OnInit {
   }
 
   onBack(){
-    this._router.navigate(['/menuPassengerSelection']);
+    if(this.hasPassengerToCheckIn){
+      this._router.navigate(['/seat']);
+    }else{
+      this._router.navigate(['/menuPassengerSelection']);
+    }
   }
 
   onContinue(){
     if(this.bagsToPay){
       this._router.navigate(['/payment/paymentSelect']);
-    }else if(this.hasPassengerToCheckIn){
+    }else if(!this.hasPassengerToCheckIn){
       this.checkIn();
     }else if(this.hasBagsSelected){
       this._router.navigate(['/review-bags/luggageWeighing']);
     }else if(this.hasBagsCarryon){
       this._router.navigate(['/review-bags/bagSelectionCarryon']);
+    }else{
+      this._router.navigate(['/printingBoardinPasses3']);
     }
   }
   //#endregion Events

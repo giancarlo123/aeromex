@@ -1,7 +1,7 @@
 import { formatCurrency } from '@angular/common';
 import { Component, OnInit, LOCALE_ID, Inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { BagsWeight, FARES_FAMILY, StatusBag } from '@app/enums';
+import { BagsWeight, FARES_FAMILY } from '@app/enums';
 import {BagAncillarieInt, BagPassangerInt, BoardingPassResponseInt} from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';

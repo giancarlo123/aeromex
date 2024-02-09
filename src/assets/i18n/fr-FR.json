@@ -29,7 +29,13 @@
   "privacyPolicy": "Politique de confidentialité",
   "goBack": "RETOUR",
   "iAgree": "J'ACCEPTE",
-
+  "flightInfo": {
+    "cancelled": "Ce vol a été annulé. Demandez assistance auprès d'un comptoir Aeromexico.",
+    "final": "Il est impossible de produire votre documentation, veuillez vous rendre à un guichet.",
+    "tooLateForCheckin": "Vérifiez si ce vol a été clôturé. Demandez assistance auprès d'un comptoir Aeromexico.",
+    "tooEarlyForCheckin": "Il n'est pas encore possible de procéder à l'enregistrement pour ce vol.",
+    "flightNotOperatedByAm": "Ce vol n'est pas exploité par Aeromexico. Demandez assistance auprès de "
+  },
   "importantInfo": {
     "agree": "En poursuivant votre navigation, vous confirmez avoir lu et compris les déclarations énoncées ci-dessus.",
     "bagHeader": "Vos bagages ne doivent pas contenir",

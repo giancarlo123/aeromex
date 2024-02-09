@@ -71,7 +71,7 @@ import { BannerIropsViewComponent } from './components/srIrops/banner-irops-view
 import { ErrorsModalComponent } from './modals/errors/errors-modal/errors-modal.component';
 import { ErrorsModalDestinationComponent } from './modals/errors/errors-modal-destination/errors-modal-destination.component';
 import { IropsAfectedNoKioskComponent } from './modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
-
+import { AmFlightInfoBannerComponent } from './components/am-flight-info-banner/am-flight-info-banner.component';
 @NgModule({
   declarations: [
     NavbarComponent,
@@ -148,6 +148,7 @@ import { IropsAfectedNoKioskComponent } from './modals/irops-afected-no-kiosk/ir
     TitleIropsViewComponent,
     BannerIropsViewComponent,
     IropsAfectedNoKioskComponent,
+    AmFlightInfoBannerComponent,
   ],
     exports: [
         NavbarComponent,
@@ -218,6 +219,7 @@ import { IropsAfectedNoKioskComponent } from './modals/irops-afected-no-kiosk/ir
         NewFlightInfoIropsViewComponent,
         BannerIropsViewComponent,
         IropsAfectedNoKioskComponent,
+        AmFlightInfoBannerComponent
     ],
   imports: [
     TranslateModule,
