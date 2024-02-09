@@ -127,20 +127,29 @@ export class ChoosePassagersComponent implements OnInit {
     const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
     console.log(passangerList);
     this._passengerService.setPassengerSelection(passangerList);
-    if (passangerList.length) {
-      if (this.navigateToDocv()) {
-        if (this.hasPassengerToCheckIn) {
-          this.router.navigate(['/information']);
-
-        } else {
-          this.router.navigate(['/pax/scanPassport']);
+    this.apiService.updateCartInfo(this.global.getReservation()).subscribe({
+      next: value => {
+        if (passangerList.length) {
+          if (this.navigateToDocv()) {
+            if (this.hasPassengerToCheckIn) {
+              this.router.navigate(['/information']);
+    
+            } else {
+              this.router.navigate(['/pax/scanPassport']);
+            }
+          } else if (this.navigateFlowInternational()) {
+            this._passengerService.nextPageIntl();
+          } else {
+            this.navigate()
+          }
         }
-      } else if (this.navigateFlowInternational()) {
-        this._passengerService.nextPageIntl();
-      } else {
-        this.navigate()
+      },
+      error: err => {
+      },
+      complete: () => {
       }
-    }
+    });
+   
   }
 
   navigate() {
@@ -236,6 +245,7 @@ export class ChoosePassagersComponent implements OnInit {
       this.setCheckinSelectedInfant(passenger);
     }
     this.updateContinueButton()
+    this.global.setPassenger(passenger)
   }
 
   setCheckedAll(selected: boolean): void {
