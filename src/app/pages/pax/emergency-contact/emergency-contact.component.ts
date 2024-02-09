@@ -141,12 +141,14 @@ export class EmergencyContactComponent implements OnInit {
 
   applyPassenger(value) {
     const passengersSelections = this._passengerService.passengersSelections;
-    passengersSelections.forEach(element => {
-      element.paxInfo.notApplyAllPassengers = value
-      element.paxInfo.contactEmergency = this.contactInfoForm.value
-      element.paxInfo.contactInformation = this.currentPassenger.paxInfo.contactInformation
-      element.paxInfo.destinationAddress = this.currentPassenger.paxInfo.destinationAddress
-    });
+    if(value){
+      passengersSelections.forEach(element => {
+        element.paxInfo.notApplyAllPassengers = value
+        element.paxInfo.contactEmergency = this.contactInfoForm.value
+        element.paxInfo.contactInformation = this.currentPassenger.paxInfo.contactInformation
+        element.paxInfo.destinationAddress = this.currentPassenger.paxInfo.destinationAddress
+      });
+    }
     this.nextPagePassenger()
   }
 

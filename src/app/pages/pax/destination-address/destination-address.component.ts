@@ -29,6 +29,10 @@ export class DestinationAddressComponent implements OnInit {
   ngOnInit() {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
     const destinationAddress = this.currentPassenger?.paxInfo?.destinationAddress || null;
+    const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
+    if (notApplyAllPassengers ) {
+      this._passengerService.nextPageIntl()
+    }
 
     this.destinationAddressForm = this.formBuilder.group({ //es importante el orden en que se declara aqui
       destinationCheck: [destinationAddress ? destinationAddress.destinationCheck : false],
