@@ -371,6 +371,6 @@
     "weatherIn": "WEATHER IN",
     "en": "",
     "printingBoardingPasses": "Printing Boarding Passes",
-    "count": "{{currentNum}} of {{total}}"
+    "count": "of {{total}}"
   }
 }

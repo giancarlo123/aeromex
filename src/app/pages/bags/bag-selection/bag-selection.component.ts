@@ -122,7 +122,12 @@ export class BagSelectionComponent implements OnInit {
     this._apiService.checkin(this.reservation.flightSummary.cartId,null,null,null,null).subscribe({
       next: (res) => {
         console.log('[Checkin]', res);
-        this._globalService.setBoardingPassPrinter((res as BoardingPassResponseInt) );
+        const printingBP: BoardingPassResponseInt = {
+          pectab: res.boardingPassPrinterInit,
+          value: res.boardingPasses,
+          weatherInfo:res.weatherInfo
+        }
+        this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt) );
         this._router.navigate(['/printingBoardinPasses']);
       },
       complete: ()=>{ this.loading= false;},

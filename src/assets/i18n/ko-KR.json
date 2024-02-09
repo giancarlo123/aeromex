@@ -341,6 +341,6 @@
     "weatherIn": "날씨 정보",
     "en": "",
     "printingBoardingPasses": "탑승권 인쇄",
-    "count": "{{currentNum}} / {{total}}"
+    "count": "/ {{total}}"
   }
 }

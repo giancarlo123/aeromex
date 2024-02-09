@@ -660,6 +660,6 @@
     "weatherIn": "EL CLIMA EN",
     "en": "En",
     "printingBoardingPasses":"Printing Boarding Passes",
-    "count": "{{currentNum}} de {{total}}"
+    "count": "de {{total}}"
   }
 }

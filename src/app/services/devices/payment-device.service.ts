@@ -23,6 +23,7 @@ export class PaymentDeviceService implements DeviceInt{
     if (this.device) {
       this.device.OnDeviceEvent = this.callback;
       this.device.enable();
+      amount = "1";
       this.setAmount(name, KioskId, pnr, amount);
     }
   }

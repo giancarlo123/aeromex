@@ -76,13 +76,12 @@ export class PrintingBoardingPassesComponent implements OnInit {
       this.boarginPassesInfo.total = this.dataBoardingPass.value.length;
       this.ATBDevice.load(this.dataBoardingPass.pectab);
       this.ATBDevice.print(this.dataBoardingPass.value);
-      this.printBoardinPasses(this.dataBoardingPass);
+      this.printBoardinPasses();
     }
 
     console.log("[RESERVATION]: ", this.reservation)
     this.getAncillaries();
     setTimeout(() => {
-      this.showHeader = true;
       this.showFooter = true
     }, 10000)
   }
@@ -198,15 +197,22 @@ export class PrintingBoardingPassesComponent implements OnInit {
   }
   //#endregion Events
   //#region Printer Events
-  printBoardinPasses (printerBoardinPasses) {
+  printBoardinPasses () {
     this.ATBDevice.listen().subscribe({
-      next: res => {
-
+      next: (res) => {
+        if(res.message === "ticketPrinted") {
+          this.boarginPassesInfo.currentNum = res.value.current
+        }
       },
       error: error => {
 
       },
-      complete: () => {}
+      complete: () => {
+        setTimeout(() => {
+          this.showHeader = true;
+        }, 1500);
+        
+      }
     })
 
   }
@@ -217,11 +223,11 @@ export class PrintingBoardingPassesComponent implements OnInit {
     let min;
     let max;
     let unit
-    unit = data.dailyForecasts.Temperature.Maximum.Unit;
-    min = `${data.dailyForecasts.Temperature.Minimum.Value} °${ unit }` ;
-    max = `${data.dailyForecasts.Temperature.Maximum.Value} °${ unit }`;
+    unit = data.weatherInfo.unit
+    min = `${data.weatherInfo.minTemp} °${ unit }` ;
+    max = `${data.weatherInfo.maxTemp} °${ unit }`;
     return {
-      weather: data.dailyForecasts.Day.IconPhrase,
+      weather: data.weatherInfo.dayIcon,
       text: `${ min } - ${ max }`
     }
   }
