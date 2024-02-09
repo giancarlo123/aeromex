@@ -1,8 +1,8 @@
-<ng-container *ngIf="showModal">
+<ng-container>
   <div class="modal">
     <div class="modal-body modal-body--{{size}}">
       <div class="{{backGroundColor}} {{classNameContainer}}">
-        <div *ngIf="showImageClose" class="modal-close" (click)="closeModal()">
+        <div *ngIf="showImageClose" class="modal-close" (click)="closeModalIcon()">
           <img src="{{imageClose}}" alt="close">
         </div>
         <div *ngIf="showImage" class="modal-image">

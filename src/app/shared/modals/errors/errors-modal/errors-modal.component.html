@@ -3,12 +3,11 @@
   [backGroundColor]="'am-light'"
   [showImage]="false"
   [imageClose]="'../../../assets/images/CloseMenu.svg'" 
-  [showImageClose]=true 
-  [showModal]="showModal">
-
+  [showImageClose]=true
+  >
   <div body class="containerError">
     <!-- b5347f1a-0735-4b91-b6bc-ee8f7bba1bd1 -->
-    <p class="errorNumber"><b>{{ "errorMsj.error.world" | translate }} {{codeError}} - {{ '2060032345328745' | shortUUID }}</b></p>
+    <p class="errorNumber"><b>{{ "errorMsj.error.world" | translate }} {{codeError}} - {{ uuidError | shortUUID }}</b></p>
     <h1 class="tittleError">{{ titleError | translate }}</h1>
     <p class="fs-28px descError" style="margin-bottom: 0;">{{ subTitleError | translate }} </p>
     <div class="errorsBtnsPnr">
@@ -21,5 +20,4 @@
       </button>
     </div>
   </div>
-
 </app-modal-refactor>

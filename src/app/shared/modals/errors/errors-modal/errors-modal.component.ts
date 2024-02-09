@@ -1,4 +1,5 @@
 import { Component, OnInit,Input, Output,EventEmitter } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-errors-modal',
@@ -6,23 +7,24 @@ import { Component, OnInit,Input, Output,EventEmitter } from '@angular/core';
   styleUrls: ['./errors-modal.component.scss']
 })
 export class ErrorsModalComponent implements OnInit {
-  @Input() public titleError: string = 'errorMsj.error.msj.title';
-  @Input() public subTitleError: string = 'errorMsj.error.msj.desc';
-  @Input() public codeError = '08911';
+  @Input() public titleError: string = '';
+  @Input() public subTitleError: string = '';
+  @Input() public codeError = '';
+  @Input() public uuidError = '';
   @Input() public printCard: string = '';
   @Input() public showButton: boolean = true;
   @Input() public buttonCopy: string = 'errorMsj.error.msj.button';
   @Input() public showIconImage: boolean = true;
-  @Output() OnclickBtnError = new EventEmitter();
-  showModal: boolean = true;
 
-  constructor() { }
+  constructor(
+    private modalService: NgbModal,
+  ) { }
 
   ngOnInit(): void { }
 
   actionBtn() {
-    this.OnclickBtnError.emit();
-    this.showModal = false;
+    this.modalService.dismissAll()
   }
 
 }
+
