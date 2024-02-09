@@ -44,16 +44,17 @@ export class EmergencyContactComponent implements OnInit {
   ngOnInit(): void {
 
     this.currentPassenger = this._passengerService.getCurrentPassenger();
+    const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
+    if (notApplyAllPassengers ) {
+      this._passengerService.nextPageIntl()
+    }
     const contactEmergency = this.currentPassenger?.paxInfo?.contactEmergency || null;
     if (contactEmergency != null && contactEmergency.contactEmergencCheck) {
       this.isChecked = contactEmergency.contactEmergencCheck
-      // if(this.isChecked){
-      //   this.deleteForm();
-      // }
     }
     this.contactInfoForm = this.formBuilder.group({
       contactEmergencCheck: [contactEmergency ? contactEmergency.contactEmergencCheck : false],
-      contactEmergencyName: [contactEmergency ? contactEmergency.contactEmergencyName : '',  [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
+      contactEmergencyName: [contactEmergency ? contactEmergency.contactEmergencyName : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
       contactEmergenPhone: [contactEmergency ? contactEmergency.contactEmergenPhone : '', [Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
       contactEmergenCountry: [contactEmergency ? contactEmergency.contactEmergenCountry : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
       contactEmergenCountryCode: [contactEmergency ? contactEmergency.contactEmergenCountryCode : ''],
@@ -75,9 +76,9 @@ export class EmergencyContactComponent implements OnInit {
     return this.contactInfoForm.controls;
   }
 
-  setDataPhone(phone: any):void {
+  setDataPhone(phone: any): void {
     this.dataPhone = phone;
-    this.contactInfoForm.patchValue({contactEmergenCountryCode: this.dataPhone.country});
+    this.contactInfoForm.patchValue({ contactEmergenCountryCode: this.dataPhone.country });
   }
 
   onBack() {
@@ -87,22 +88,22 @@ export class EmergencyContactComponent implements OnInit {
 
   onSubmit() {
     if (this.contactInfoForm.valid) {
-      this.currentPassenger.paxInfo.contactEmergency = this.contactInfoForm.value;
-      //this._passengerService.setPassenger(this.currentPassenger);
-
-      this._passengerService.nextPageIntl();
-    }
-
-    /*const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
-    if(!notApplyAllPassengers) {
-      this.showModalApplyPassengers = true
-    }else{
-      if (this.contactInfoForm.valid) {
-        this.currentPassenger.paxInfo.destinationAddress = this.contactInfoForm.value;
-        //this._passengerService.setPassenger(this.currentPassenger);
-        this.router.navigate(['/pax/visa']);
+      if (this._passengerService.passengersSelections.length > 1) {
+        const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
+        if (!notApplyAllPassengers || notApplyAllPassengers == undefined) {
+          this.showModalApplyPassengers = true
+        } else {
+          this.nextPagePassenger()
+        }
+      } else {
+        this.nextPagePassenger()
       }
-    }*/
+    }
+  }
+
+  nextPagePassenger() {
+    this.currentPassenger.paxInfo.contactEmergency = this.contactInfoForm.value;
+    this._passengerService.nextPageIntl();
   }
 
   toggleChecked() {
@@ -125,7 +126,7 @@ export class EmergencyContactComponent implements OnInit {
       contactEmergencyName.setValidators([Validators.required, Validators.pattern(REGEX.CHAR_1_30)])
       contactEmergenPhone.setValidators([Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')])
       contactEmergenCountry.setValidators([Validators.required, Validators.pattern(REGEX.CHAR_1_30)])
-      contactEmergenRelationship.setValidators( [Validators.required])
+      contactEmergenRelationship.setValidators([Validators.required])
     }
     contactEmergencyName.updateValueAndValidity();
     contactEmergenPhone.updateValueAndValidity();
@@ -139,8 +140,14 @@ export class EmergencyContactComponent implements OnInit {
   }
 
   applyPassenger(value) {
-    this.currentPassenger.paxInfo.notApplyAllPassengers = value;
-    this._router.navigate(['/pax/visa']);
+    const passengersSelections = this._passengerService.passengersSelections;
+    passengersSelections.forEach(element => {
+      element.paxInfo.notApplyAllPassengers = value
+      element.paxInfo.contactEmergency = this.contactInfoForm.value
+      element.paxInfo.contactInformation = this.currentPassenger.paxInfo.contactInformation
+      element.paxInfo.destinationAddress = this.currentPassenger.paxInfo.destinationAddress
+    });
+    this.nextPagePassenger()
   }
 
 }

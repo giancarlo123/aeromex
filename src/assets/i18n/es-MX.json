@@ -37,13 +37,6 @@
   "continue": "CONTINUAR",
   "continueOrAddBags": "CONTINUAR O AGREGAR MÁS EQUIPAJE",
   "continueToBagsPrePaid": "CONTINUAR A MALETAS PREPAGADAS",
-  "flightInfo": {
-    "cancelled": "Este vuelo fue cancelado. Por favor acude con un agente en el mostrador.",
-    "final": "No es posible realizar tu documentación, por favor acude a un mostrador.",
-    "tooLateForCheckin": "Vuelo cerrado para documentación. Acude con un agente en mostrador.",
-    "tooEarlyForCheckin": "Este vuelo todavía no está abierto para documentación.",
-    "flightNotOperatedByAm": "This flight is not operated by Aeromexico. Get help at "
-  },
   "importantInfo": {
     "agree": "Al continuar esta aceptando que leyó y entendió lo arriba mencionado.",
     "bagHeader": "Tu equipaje no debe contener",
@@ -516,26 +509,27 @@
       "residence_country": "País de residencia"
     },
     "passport": {
-      "home.indications": "Ingresa los datos de tu pasaporte más rápido, fácil y seguro, sólo escaneándolo.",
-      "home.scan_passport": "Escanear pasaporte",
-      "home.capture_passport": "Ingresar datos manualmente",
-      "home.step-scan-passport": "Escaneando pasaporte",
-      "home.step-success-scan-passport": "Pasaporte verificado",
-      "home.step-error-scan-passport": "Error al verficar tu pasaporte",
-      "home.info-success-title": "Pasaporte verificado",
-      "home.info-no-verified-title": "Pasaporte no verificado",
-      "home.info-success-content-text": "Tu pasaporte ha sido escaneado con éxito y ahora es un ",
-      "home.info-success-content-text-strong": "documento verificado que agilizará tu abordaje.",
-      "home.info-success-content-text2": "Si algún dato es incorrecto, puedes volver a escanear tu pasaporte.",
-      "home.info-capture-content-text": "Para que tu pasaporte sea un documento verificado, es necesario escanearlo.",
-      "home.info-capture-content-text2": "Si ingresas tu información de manera manual, deberá ser validada en mostrador.",
-      "home.info-footer-retry": "Escanear de nuevo",
-      "home.info-footer-retry-capture": "O ingresar datos manualmente",
+      "indications": "Ingresa los datos de tu pasaporte más rápido, fácil y seguro, sólo escaneándolo.",
+      "scan_passport": "Escanear pasaporte",
+      "capture_passport": "Ingresar datos manualmente",
+      "step-scan-passport": "Escaneando pasaporte",
+      "step-success-scan-passport": "Pasaporte verificado",
+      "step-error-scan-passport": "Error al verficar tu pasaporte",
+      "info-success-title": "Pasaporte verificado",
+      "info-no-verified-title": "Pasaporte no verificado",
+      "info-success-content-text": "Tu pasaporte ha sido escaneado con éxito y ahora es un ",
+      "info-success-content-text-strong": "documento verificado que agilizará tu abordaje.",
+      "info-success-content-text2": "Si algún dato es incorrecto, puedes volver a escanear tu pasaporte.",
+      "info-capture-content-text": "Para que tu pasaporte sea un documento verificado, es necesario escanearlo.",
+      "info-capture-content-text2": "Si ingresas tu información de manera manual, deberá ser validada en mostrador.",
+      "info-footer-retry": "Escanear de nuevo",
+      "info-footer-retry-capture": "O ingresar datos manualmente",
       "passport_info": "Pasaporte",
-      "passport_issuing_country_title": "País de emisión",
-      "passport_number": "Número",
+      "issuingCountry": "País de emisión",
+      "documentNumber": "Número",
       "passport_issuing_country": "País de emisión",
-      "passport_expiry": "Expiración"
+      "passport_expiry": "Expiración",
+      "nationality":"Nacionalidad"
     },
     "visa": {},
     "timatic": {
@@ -639,19 +633,6 @@
     "IropsBannerButton.title": "Cambiar vuelo",
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo"
   },
-   "errorMsj": {
-     "error.world": "Error",
-     "error.msj.title": "¡Lo sentimos!",
-     "error.msj.desc": "No hemos encontrado tu reserva con la información ingresada. Por favor revisa que sea correcta e inténtalo de nuevo. Recuerda que cuentas con otras opciones para encontrar tu reserva",
-     "error.msj.button": "BUSCAR DE NUEVO"
-   },
-   "errorMsjDestination": {
-    "error.msjDestination.title": "¡Lo sentimos!",
-    "error.msjDestination.subtitle": "Se ha encontrado más de una reserva con el mismo nombre. Realiza tu búsqueda con alguno de los siguientes criterios:",
-    "error.reservation.btn": "BUSCAR POR CÓDIGO DE RESRVACIÓN",
-    "error.passport.btn": "ESCANEAR PASAPORTE",
-    "error.boarding.btn": "ESCANEAR PASE DE ABORDAR"
-   },
   "boardingPasses": {
     "youareCheckedIn": "¡Listo para abordar!",
     "gate": "SALA",
