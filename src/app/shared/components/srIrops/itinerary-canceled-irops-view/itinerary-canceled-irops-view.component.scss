@@ -9,14 +9,13 @@
   background: rgba(11, 35, 67, 0.2);
   border-radius: 7px;
   display: flex;
-  gap: 50px;
   height: 144px;
   justify-content: center;
   width: 1120px;
 }
 
 .srIrops-cancelItinerary {
-  gap: 40px;
+  gap: 60px;
 }
 
 .srIrops-containerItinerary {
@@ -29,6 +28,8 @@
 .srIrops-newItinerary {
   display: flex;
   flex-direction: column;
+  height: 144px;
+  justify-content: center;
   max-width: 162px;
   min-width: 79px;
 }
@@ -53,6 +54,11 @@
   color: #fff;
 }
 
+.srIrops-originDate,
+.srIrops-destinationDate {
+  text-transform: lowercase;
+}
+
 .srIrops-routeOriginDestination {
   display: flex;
   gap: 30px;
@@ -62,6 +68,7 @@
 
 .srIrops-lineRoute {
   height: 100px;
+  margin-top: 5px;
   position: relative;
   width: 500px;
 }
