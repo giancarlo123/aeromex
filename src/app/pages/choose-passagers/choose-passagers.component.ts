@@ -129,9 +129,13 @@ export class ChoosePassagersComponent implements OnInit {
     this._passengerService.setPassengerSelection(passangerList);
     if (passangerList.length) {
       if (this.navigateToDocv()) {
-        this.router.navigate(['/pax/scanPassport']);
-      }
-      if (this.navigateFlowInternational()) {
+        if (this.hasPassengerToCheckIn) {
+          this.router.navigate(['/information']);
+
+        } else {
+          this.router.navigate(['/pax/scanPassport']);
+        }
+      } else if (this.navigateFlowInternational()) {
         this._passengerService.nextPageIntl();
       } else {
         this.navigate()
@@ -147,17 +151,15 @@ export class ChoosePassagersComponent implements OnInit {
     }
   }
 
+
+
   navigateToDocv() {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {
-        if (this.hasPassengerToCheckIn) {
-          this.router.navigate(['/privacy-policy']);
-        } else {
-          if (this.hasPassengerDocv) {
-            const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
-            this._passengerService.setPositionCurrentPassenger(indexPassenger);
-            return true
-          }
+        if (this.hasPassengerDocv) {
+          const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
+          this._passengerService.setPositionCurrentPassenger(indexPassenger);
+          return true
         }
       }
     }
