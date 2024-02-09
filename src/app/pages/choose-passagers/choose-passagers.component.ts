@@ -111,7 +111,7 @@ export class ChoosePassagersComponent implements OnInit {
     return passengersSelect ? true : false;
   }
   get hasPassengerDocv() {
-    let passengersDocv = this.passengers.find((selected) => !selected.travelDocument?.passportScanned);
+    let passengersDocv = this._passengerService.passengersSelections.find((selected) => !selected.travelDocument?.passportScanned);
     return passengersDocv
   }
 
@@ -133,7 +133,7 @@ export class ChoosePassagersComponent implements OnInit {
           if (this.navigateToDocv()) {
             if (this.hasPassengerToCheckIn) {
               this.router.navigate(['/information']);
-    
+
             } else {
               this.router.navigate(['/pax/scanPassport']);
             }
@@ -149,7 +149,7 @@ export class ChoosePassagersComponent implements OnInit {
       complete: () => {
       }
     });
-   
+
   }
 
   navigate() {

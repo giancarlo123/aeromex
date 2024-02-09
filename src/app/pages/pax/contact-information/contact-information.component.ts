@@ -28,7 +28,10 @@ export class ContactInformationComponent implements OnInit {
 
   ngOnInit() {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
-
+    const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
+    if (notApplyAllPassengers ) {
+      this._passengerService.nextPageIntl()
+    }
     const contactInformation = this.currentPassenger?.paxInfo?.contactInformation || null;
     this.contactInfoForm = this.formBuilder.group({
       contactEmail: [contactInformation ? contactInformation.email : '', [Validators.required, FormsValidation.emailContactInformation('paxForms.contactInformation.contactEmail')]],
