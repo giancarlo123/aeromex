@@ -13,6 +13,7 @@
       <div class="AMTimatic-form">
         <form [formGroup]="timaticForm" (ngSubmit)="onSubmit()">
             <am-select-form
+            [errorRequired]="'paxForms.timatic.countryResidence'"
             [formControlName]= "'countryResidence'"
             [label] = "'timatic.countryResidence'"
             [textControl]="formCtrl.countryResidence"
@@ -30,6 +31,7 @@
               [nameList]="'typeStay'"
             ></am-input-form>
                 <am-date-form
+                [errorRequired]="'paxForms.timatic.returnDate'"
                 [label]="'timatic.returnDate'"
                 [formGroup]="timaticForm"
                 [textControlDay]="formCtrl.stayDay"

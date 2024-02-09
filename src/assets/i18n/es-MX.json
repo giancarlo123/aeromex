@@ -512,9 +512,18 @@
     ,
     "residence":{},
     "passport":{},
-    "visa":{},
+    "visa":{
+      "type": "Seleccione un tipo de visa",
+      "numberVisa": "Esta información es requerida.  Por favor ingrésala.",
+      "broadcastDate": "Por favor ingrese una fecha válida",
+      "expirationDate": "Por favor ingrese una fecha válida",
+      "issuingCity": "Esta información es requerida.  Por favor ingrésala.",
+      "destinationCountry": "Esta información es requerida.  Por favor ingrésala."
+    },
     "timatic":{
-      "typeStay":"Esta información es requerida,  favor de ingresarla."
+      "countryResidence": "Esta información es requerida,  favor de ingresarla.",
+      "typeStay":"Esta información es requerida,  favor de ingresarla.",
+      "returnDate":"Por favor ingrese una fecha válida"
     },
     "emergency-contact":{}
   },
