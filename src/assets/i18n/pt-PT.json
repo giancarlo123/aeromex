@@ -369,6 +369,6 @@
     "weatherIn": "TEMPO EM",
     "en": "Partida em",
     "printingBoardingPasses": "Imprimindo Cartões de Embarque",
-    "count": "{{currentNum}} de {{total}}"
+    "count": "de {{total}}"
   }
 }

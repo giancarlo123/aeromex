@@ -352,6 +352,6 @@
     "weatherIn": "の天気",
     "en": "",
     "printingBoardingPasses": "搭乗券の印刷をしています",
-    "count": "{{currentNum}} の {{total}}"
+    "count": "の {{total}}"
   }
 }

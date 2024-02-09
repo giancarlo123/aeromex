@@ -12,7 +12,13 @@ export interface BoardingPassInt {
 export interface BoardingPassResponseInt {
   pectab: string;
   value: Array<string>;
-  dailyForecasts: DailyForecastsInt;
+  weatherInfo?: {
+    unit: string,
+    minTemp: number,
+    maxTemp: number,
+    dayIcon: number,
+    nightIcon: number
+  } //DailyForecastsInt;
 }
 
 interface PectabBoardinPassInt {

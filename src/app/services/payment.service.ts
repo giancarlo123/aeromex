@@ -1,7 +1,10 @@
 import { Injectable } from '@angular/core';
-import {PaymentInfoInt, SaleInt} from "@interfaces/*";
+import {DataSaleInt, PaymentInfoInt, SaleInt} from "@interfaces/*";
 import {HttpClient} from "@angular/common/http";
 import {environment} from "@env/environment";
+import {map} from "rxjs/operators";
+import {PassengerMapper} from "@mappers/passenger.mapper";
+import {GlobalsService} from "@services/globals.service";
 
 
 @Injectable({
@@ -10,7 +13,8 @@ import {environment} from "@env/environment";
 export class PaymentService {
   private paymentInfo: PaymentInfoInt;
   constructor(
-    private http: HttpClient
+    private http: HttpClient,
+    private _globalService: GlobalsService
   ) { }
 
   pay(cartId: string, payData: PaymentInfoInt, currencyCode: string, language = 'ES') {
@@ -33,8 +37,8 @@ export class PaymentService {
         class: "PurchaseOrder"
       },
       cartId,
-      operation: 'EXTRAWEIGHT',
-      codeBagge: '',
+      operation: 'CHECKIN',
+      // codeBagge: '',
       paymentInfo: {_collection: []},
       authorizationResult: {}
     };
@@ -60,14 +64,19 @@ export class PaymentService {
       body.authorizationResult = payData.autInfo;
     }
 
-    return this.http.post(`${ environment.urlApi }/po`, body, { params } );
+    return this.http.post(`${ environment.urlApi }/po`, body, { params } ).pipe(
+      map((res) => {
+        return new PassengerMapper().checkIn(res,this._globalService.getPNRLookup());
+      })
+    );
   }
 
   getPaymentInfo(): PaymentInfoInt {
     return this.paymentInfo;
   }
 
-  setPaymentInfo(value: SaleInt) {
+  setPaymentInfo(value: DataSaleInt) {
+
     this.paymentInfo = this.transformData(value);
   }
 
@@ -84,8 +93,23 @@ export class PaymentService {
     }
   }
 
-  private transformData({SALE}: SaleInt): PaymentInfoInt {
-    // const { SALE } = sale;
+  private getCardCODE(brand) {
+    switch (brand?.toLowerCase()) {
+      case "mastercard":
+        return "MC";
+      case "americanexpress":
+        return "AX";
+      case "visa":
+        return "VI";
+      default:
+        return "";
+    }
+  }
+
+
+
+  private transformData(SALE: DataSaleInt): PaymentInfoInt {
+    console.log("[SALE_transformData]", SALE);
     return {
       autInfo: {
         paymentId: null,
@@ -102,7 +126,7 @@ export class PaymentService {
       },
       cartInfo: {
         cardType: this.getCardType(SALE.CBRAND),
-        cardCode: '',
+        cardCode: this.getCardCODE(SALE.CBRAND),
         cardHolderName: '',
         ccNumber: SALE.CARD,
         expiryDate: ''
