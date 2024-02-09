@@ -4,7 +4,13 @@
   "iAgree": "동의",
 
   "privacyPolicy": "개인정보 보호 정책",
-
+  "flightInfo": {
+    "cancelled": "해당 비행 일정이 취소되었습니다. Aeromexico 카운터에서 도움을 받으십시오.",
+    "final": "자동발권기에서 이용이 불가능한 경우, 카운터로 가십시오.",
+    "tooLateForCheckin": "해당 비행에 대한 체크인이 종료되었습니다. Aeromexico 카운터에서 도움을 받으십시오.",
+    "tooEarlyForCheckin": "해당 비행의 경우 아직 체크인할 수 없습니다.",
+    "flightNotOperatedByAm": "해당 비행은 Aeromexico에서 운항하지 않습니다. 카운터 에서 "
+  },
   "importantInfo": {
     "agree": "계속 진행함으로써 위 진술을 읽고 이해했음에 동의하게 됩니다.",
     "bagHeader": "수하물에 포함되지 않아야 하는 품목",

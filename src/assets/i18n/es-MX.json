@@ -37,6 +37,13 @@
   "continue": "CONTINUAR",
   "continueOrAddBags": "CONTINUAR O AGREGAR MÁS EQUIPAJE",
   "continueToBagsPrePaid": "CONTINUAR A MALETAS PREPAGADAS",
+  "flightInfo": {
+    "cancelled": "Este vuelo fue cancelado. Por favor acude con un agente en el mostrador.",
+    "final": "No es posible realizar tu documentación, por favor acude a un mostrador.",
+    "tooLateForCheckin": "Vuelo cerrado para documentación. Acude con un agente en mostrador.",
+    "tooEarlyForCheckin": "Este vuelo todavía no está abierto para documentación.",
+    "flightNotOperatedByAm": "This flight is not operated by Aeromexico. Get help at "
+  },
   "importantInfo": {
     "agree": "Al continuar esta aceptando que leyó y entendió lo arriba mencionado.",
     "bagHeader": "Tu equipaje no debe contener",

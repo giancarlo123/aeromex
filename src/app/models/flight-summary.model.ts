@@ -78,7 +78,7 @@ export class FlightSummary {
         departureDate = currentSegment.estimatedDepartureTime;
       }
 
-      var flightStatus = currentSegment.flightStatus || currentSegment?.flightStatus;
+      const flightStatus = currentSegment.flightStatus || currentSegment?.flightStatus;
 
       if ( !currentSegment || !flightStatus ) {
         this.flightStatus = FLIGHT_STATUS.UNKNOWN;
