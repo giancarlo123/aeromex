@@ -2,9 +2,10 @@ import { Injectable } from '@angular/core';
 import Swal from 'sweetalert2'
 import {SelectModalComponent} from "@modals/select-modal/select-modal.component";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
-import {SelectModalData} from "@interfaces/*";
+import {SelectModalData, ErrorInt } from "@interfaces/*";
 import { TypesErrors } from '@app/enums/errors.enum';
 import { TranslateService } from '@ngx-translate/core';
+import { ErrorsModalComponent } from '@app/shared/modals/errors/errors-modal/errors-modal.component';
 
 
 @Injectable({
@@ -63,6 +64,32 @@ export class MessagesService {
     .catch( error => {
 
     })
+  }
+
+  error(message:{
+    title?: string, 
+    text?: string, 
+    typesError?: TypesErrors,
+    // printCard?: boolean = false,
+    error?: ErrorInt
+  }, callback: any = () => {} ) {
+    if(message.typesError){
+      Object.assign(message,this.getError(message.typesError));
+    }
+
+    const modalRef = this.modalService.open(ErrorsModalComponent, {
+      fullscreen: true,
+      centered: true,
+      keyboard: false,
+      backdrop: false,
+    });
+    modalRef.componentInstance.titleError = 'errorMsj.error.msj.title';
+    modalRef.componentInstance.subTitleError = 'errorMsj.error.msj.desc';
+    modalRef.componentInstance.printCard = '';
+    modalRef.componentInstance.codeError = '08911';
+    modalRef.componentInstance.uuidError = '2060032345328745';
+    modalRef.componentInstance.uuidError = '2060032345328745';
+    return modalRef.result;
   }
 
   infoMessage(title: string, text: string, callback: any = () => {} ) {

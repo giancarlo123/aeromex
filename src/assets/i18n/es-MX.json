@@ -37,7 +37,13 @@
   "continue": "CONTINUAR",
   "continueOrAddBags": "CONTINUAR O AGREGAR MÁS EQUIPAJE",
   "continueToBagsPrePaid": "CONTINUAR A MALETAS PREPAGADAS",
-
+  "flightInfo": {
+    "cancelled": "Este vuelo fue cancelado. Por favor acude con un agente en el mostrador.",
+    "final": "No es posible realizar tu documentación, por favor acude a un mostrador.",
+    "tooLateForCheckin": "Vuelo cerrado para documentación. Acude con un agente en mostrador.",
+    "tooEarlyForCheckin": "Este vuelo todavía no está abierto para documentación.",
+    "flightNotOperatedByAm": "This flight is not operated by Aeromexico. Get help at "
+  },
   "importantInfo": {
     "agree": "Al continuar esta aceptando que leyó y entendió lo arriba mencionado.",
     "bagHeader": "Tu equipaje no debe contener",
@@ -235,8 +241,6 @@
     "unavailable": "No disponible",
     "payment_is_due_on_seats_review": "Se debe pagar por algunos asientos. Por favor revisa."
   },
-
-
   "bagsSelection": {
     "title": "Revisa tu equipaje documentado",
     "titlePremier": "Equipaje incluido en tu tarifa de 32 kg",
@@ -273,20 +277,20 @@
         "bagsPayment": "Pagados",
         "price": "Precio"
       },
-      "footer-extas":{
+      "footer-extas": {
         "redeem": "Algunos pasajeros cuentan con una maleta sin costo de 25 kg. Redímelas ahora."
       }
     },
-    "bags-payment":{
+    "bags-payment": {
       "bags20Kg": "20 KG",
       "bags25Kg": "25 KG",
       "bags32Kg": "32 KG"
     },
-    "bag-redeem":{
+    "bag-redeem": {
       "redeem": "Redimir",
       "redeemed": "Redimido"
     },
-    "bag-status":{
+    "bag-status": {
       "none": "---",
       "include": "Incluida",
       "paid": "Pagado",
@@ -309,15 +313,15 @@
         "passenger": "Equipaje de mano total",
         "price": "Precio"
       },
-      "footer-extas":{
+      "footer-extas": {
         "redeem": "Algunos pasajeros cuentan con una maleta sin costo de 25 kg. Redímelas ahora."
       }
     },
-    "detail-bags-weight":{
+    "detail-bags-weight": {
       "bags10Kg": "maleta de 10kg",
       "bags15Kg": "maleta de 15kg"
     },
-    "bag-status":{
+    "bag-status": {
       "none": "---",
       "include": "Incluida",
       "document": "Documentada",
@@ -399,12 +403,12 @@
     "issuingCity": "Ciudad emisión",
     "destinationCountry": "País destino"
   },
-  "contactEmergency":{
+  "contactEmergency": {
     "textCheckbox": "No tengo contacto de emergencia",
-    "relationship":"Relación",
-    "country":"País",
-    "phone":"Teléfono",
-    "nameContact":"Nombre del contacto"
+    "relationship": "Relación",
+    "country": "País",
+    "phone": "Teléfono",
+    "nameContact": "Nombre del contacto"
   },
   "ContactInformation": {
     "email": "Correo electrónico",
@@ -415,10 +419,11 @@
     "checkContactInformation": "Verifica tu información de contacto",
     "requiredContact": "Obligatorio"
   },
-  "timatic":{
+  "timatic": {
     "countryResidence": "País de residencia",
-    "typeStay":"Tipo de estancia",
-    "returnDate":"Fecha de regreso"},
+    "typeStay": "Tipo de estancia",
+    "returnDate": "Fecha de regreso"
+  },
   "modalSelect": {
     "residence": {
       "title": "País de residencia",
@@ -433,30 +438,30 @@
       "notice": "Selecciona abajo el tipo de relación"
     }
   },
-  "errors":{
-    "pnrLookup":{
-      "reservationPnrNotFound":{
+  "errors": {
+    "pnrLookup": {
+      "reservationPnrNotFound": {
         "title": "Reservación no encontrada",
         "text": "Estimado cliente, \nEl número de reservación ingresado es incorrecto, recuerda que consta de 6 letras. También puedes escanear tu pase de abordar o buscar tu destino para poder ingresar a tu reservación."
       },
-      "reservationNoFound":{
+      "reservationNoFound": {
         "title": "Reservación no encontrada",
         "text": "Estimado cliente, \nNuestra prioridad es brindarte el mejor servicio. \nPara continuar con el proceso por favor verifica que la información proporcionada sea correcta e intenta nuevamente o imprime tu tarjeta informativa y dirígete a nuestros mostradores."
       }
     }
   },
   "childNotice": {
-   "checkinMessage": "CHECK-IN SOLO EN MOSTRADOR",
-   "checkinTitle": "Por favor, realiza tu Check-in en mostradores",
-   "checkinSubTitlet01": "Para reservaciones con",
-   "checkinSubTitlet02": "menores viajando solos",
-   "checkinSubTitlet03": "deberás presentarte en mostrador con la documentación requerida.",
-   "point1": "Identificación oficial o pasaporte del padre o tutor",
-   "point2": "Acta de nacimiento o identificación escolar del menor para vuelos nacionales",
-   "point3": "Formato de salida de menores (SAM) o documento notariado para viajes internacionales",
-   "point4": "Pasaporte del menor para vuelos internacionales",
-   "vuelo": "vuelo",
-   "abordaje": "abordaje"
+    "checkinMessage": "CHECK-IN SOLO EN MOSTRADOR",
+    "checkinTitle": "Por favor, realiza tu Check-in en mostradores",
+    "checkinSubTitlet01": "Para reservaciones con",
+    "checkinSubTitlet02": "menores viajando solos",
+    "checkinSubTitlet03": "deberás presentarte en mostrador con la documentación requerida.",
+    "point1": "Identificación oficial o pasaporte del padre o tutor",
+    "point2": "Acta de nacimiento o identificación escolar del menor para vuelos nacionales",
+    "point3": "Formato de salida de menores (SAM) o documento notariado para viajes internacionales",
+    "point4": "Pasaporte del menor para vuelos internacionales",
+    "vuelo": "vuelo",
+    "abordaje": "abordaje"
   },
   "admin": {
     "AM_PLUS_UPSELL": "AM Plus Offer",
@@ -492,44 +497,71 @@
     "showUSPerson": "Show USPerson",
     "store": "Store"
   },
-
-  "validationsForms":{
-    "addressMatch":"Ingrese una dirección correcta",
+  "validationsForms": {
+    "addressMatch": "Ingrese una dirección correcta",
     "cityMatch": "Ingrese una ciudad correcta",
-    "dayMatch":"Ingrese una día correcto",
+    "dayMatch": "Ingrese una día correcto",
     "dateRequired": "Por favor ingrese una fecha válida"
   },
-
-  "paxForms":{
-    "destinationAddress":{
-      "addressDestination":"Esta información es requerida,  favor de ingresarla.",
+  "paxForms": {
+    "destinationAddress": {
+      "addressDestination": "Esta información es requerida,  favor de ingresarla.",
       "cityDestination": "Ingrese una ciudad de méxico"
     },
-    "contactInformation":{
+    "contactInformation": {
       "contactEmail": "Esta información es requerida, Por favor ingrésala.",
       "contactPhone": "Esta información es requerida, Por favor ingrésala."
-    }
-    ,
-    "residence":{},
-    "passport":{},
-    "visa":{},
-    "timatic":{
-      "typeStay":"Esta información es requerida,  favor de ingresarla."
     },
-    "emergency-contact":{}
+    "residence": {
+      "residence_country": "País de residencia"
+    },
+    "passport": {
+      "home.indications": "Ingresa los datos de tu pasaporte más rápido, fácil y seguro, sólo escaneándolo.",
+      "home.scan_passport": "Escanear pasaporte",
+      "home.capture_passport": "Ingresar datos manualmente",
+      "home.step-scan-passport": "Escaneando pasaporte",
+      "home.step-success-scan-passport": "Pasaporte verificado",
+      "home.step-error-scan-passport": "Error al verficar tu pasaporte",
+      "home.info-success-title": "Pasaporte verificado",
+      "home.info-no-verified-title": "Pasaporte no verificado",
+      "home.info-success-content-text": "Tu pasaporte ha sido escaneado con éxito y ahora es un ",
+      "home.info-success-content-text-strong": "documento verificado que agilizará tu abordaje.",
+      "home.info-success-content-text2": "Si algún dato es incorrecto, puedes volver a escanear tu pasaporte.",
+      "home.info-capture-content-text": "Para que tu pasaporte sea un documento verificado, es necesario escanearlo.",
+      "home.info-capture-content-text2": "Si ingresas tu información de manera manual, deberá ser validada en mostrador.",
+      "home.info-footer-retry": "Escanear de nuevo",
+      "home.info-footer-retry-capture": "O ingresar datos manualmente",
+      "passport_info": "Pasaporte",
+      "passport_issuing_country_title": "País de emisión",
+      "passport_number": "Número",
+      "passport_issuing_country": "País de emisión",
+      "passport_expiry": "Expiración"
+    },
+    "visa": {},
+    "timatic": {
+      "typeStay": "Esta información es requerida,  favor de ingresarla."
+    },
+    "emergency-contact": {
+      "emergency_info": "Contacto de emergencia",
+      "emergency_info_optional": "Opcional",
+      "emergency_info_mandatory": "Obligatorio",
+      "emergency_info_opt_out": "No tengo contacto de emergencia",
+      "emergency_info_contact_name": "Nombre del contacto",
+      "emergency_info_country": "País",
+      "emergency_info_phine_number": "Teléfono",
+      "emergency_info_relationship": "Relación"
+    }
   },
-
   "usPerson": {
     "pleaseCheckInfoComplete": "Por favor revisa y completa la información de tu pasaporte.",
-    "havanaMng1":"Los viajes a Cuba para actividades turísticas siguen estando prohibidos por ley.",
-    "havanaMng2":"Las personas de EE.UU. no pueden viajar por turismo y tendrán que justificar el motivo de su viaje.",
-    "havanaMng3":"La Oficina de Control de Bienes Extranjeros (OFAC) ha autorizado 12 categorías de viaje a Cuba. No se requiere que el pasajero obtenga autorización de la OFAC en caso de que su viaje quede cubierto por una de las 12 categorías autorizadas.",
-    "yes":"Si, soy una U.S. Person ",
-    "no":"No",
-    "havanaisUs":"¿Es usted una US Person?",
-    "WhTrvlHav":"¿Cuál es el motivo de tu viaje?",
+    "havanaMng1": "Los viajes a Cuba para actividades turísticas siguen estando prohibidos por ley.",
+    "havanaMng2": "Las personas de EE.UU. no pueden viajar por turismo y tendrán que justificar el motivo de su viaje.",
+    "havanaMng3": "La Oficina de Control de Bienes Extranjeros (OFAC) ha autorizado 12 categorías de viaje a Cuba. No se requiere que el pasajero obtenga autorización de la OFAC en caso de que su viaje quede cubierto por una de las 12 categorías autorizadas.",
+    "yes": "Si, soy una U.S. Person ",
+    "no": "No",
+    "havanaisUs": "¿Es usted una US Person?",
+    "WhTrvlHav": "¿Cuál es el motivo de tu viaje?",
     "havanaMng4": "Como ciudadano estadounidense o residente permanente en EE.UU. y pasajero de Aeroméxico, declaro que el propósito de mi viaje a Cuba se encuentra dentro de una categoría autorizada según el Reglamento de Control de Activos Cubanos (CACR, y cuento con los documentos para su acreditación en caso de que sean solicitados por alguna autoridad.",
-
     "mainTitle": "Los viajes a Cuba para actividades turísticas siguen estando prohibidos por ley.",
     "subTitle": "Se considerarán US Persons los siguientes pasajeros:",
     "option1": "Si eres un nacional de los Estados de América (personas que tengan dicha nacionalidad, aun en los casos en que viajen con un pasaporte emitido por otro pais).",
@@ -540,13 +572,11 @@
     "radioYes": "Si",
     "radioNo": "No",
     "reason": "Seleccionar una razón",
-
     "modal": {
       "title": "¿Quién es considerado una U.S. Person?",
       "ok": "ENTENDIDO"
     }
   },
-
   "srIrops": {
     "changeFlight": "Cambio de vuelo",
     "yourItineraryModify": "Tu vuelo se encuentra demorado",
@@ -572,7 +602,6 @@
     "continueToCheckin": "Continuar con check-in",
     "changeIn": "Cambio en",
     "connectingFlights": "escalas",
-
     "yourItineraryCancelled": "Tu vuelo ha sido cancelado",
     "weTriedRearrangeYourItinerary": "Intentamos reacomodar su itinerario, pero lamentablemente no había nungún vuelo disponible",
     "itinerary": "Itinerario",
@@ -583,7 +612,6 @@
     "english": "Ingles",
     "french": "Frances",
     "ifPreferGoServiceDesk": "Si lo prefieres, puedes pasar a mostrador",
-
     "yourFlight": "Tu vuelo",
     "hasBeenModified": "ha sido modificado",
     "notHasBeenChanges": "no ha sufrido cambios",
@@ -600,11 +628,9 @@
     "yourFlights": "Tus vuelos",
     "notHaveBeenChanges": "no han sufrido cambios",
     "connectedIn": "escala en {{ iata }}",
-
     "broughtAhead": "Adelantado",
     "end": "FINALIZAR",
     "goToCounterOrCall": "<b>Importante.</b> Si lo deseas, acude a mostrador para gestionar tus cambios o comunícate a nuestro Call Center al <b>+52 (55) 5133 4000.</b>",
-
     "notHaveAvailableFlights": "Lo sentimos, por el momento no contamos con vuelos disponibles para reasignar tu itinerario.",
     "toChangeYourFlight": "Para cambiar tu vuelo o continuar con tu Check-in, por favor acude a mostrador.",
     "toSelectNewFlight": "Para elegir un nuevo vuelo, por favor acude a mostrador.",
@@ -612,5 +638,28 @@
     "IropsonoElegibleModal.subTitle": "Para asignarte un nuevo vuelo, por favor acude a mostrador o comunícate a nuestro Call Center al +52 (55) 51334000.",
     "IropsBannerButton.title": "Cambiar vuelo",
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo"
+  },
+   "errorMsj": {
+     "error.world": "Error",
+     "error.msj.title": "¡Lo sentimos!",
+     "error.msj.desc": "No hemos encontrado tu reserva con la información ingresada. Por favor revisa que sea correcta e inténtalo de nuevo. Recuerda que cuentas con otras opciones para encontrar tu reserva",
+     "error.msj.button": "BUSCAR DE NUEVO"
+   },
+   "errorMsjDestination": {
+    "error.msjDestination.title": "¡Lo sentimos!",
+    "error.msjDestination.subtitle": "Se ha encontrado más de una reserva con el mismo nombre. Realiza tu búsqueda con alguno de los siguientes criterios:",
+    "error.reservation.btn": "BUSCAR POR CÓDIGO DE RESRVACIÓN",
+    "error.passport.btn": "ESCANEAR PASAPORTE",
+    "error.boarding.btn": "ESCANEAR PASE DE ABORDAR"
+   },
+  "boardingPasses": {
+    "youareCheckedIn": "¡Listo para abordar!",
+    "gate": "SALA",
+    "flight": "VUELO",
+    "flightBoarding": "ABORDANDO",
+    "weatherIn": "EL CLIMA EN",
+    "en": "En",
+    "printingBoardingPasses":"Printing Boarding Passes",
+    "count": "{{currentNum}} de {{total}}"
   }
 }

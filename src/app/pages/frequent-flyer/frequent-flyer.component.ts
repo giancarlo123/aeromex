@@ -17,7 +17,7 @@ export class FrequentFlyerComponent implements OnInit {
     ) {
       let sessiojnPassengers = this.globals.getPassengers();
       sessiojnPassengers.forEach( passenger => {
-        if( passenger.isSelectedToCheckin ){
+        if( passenger.checkinSelected ){
           this.passengers.push( passenger );
         }
       });

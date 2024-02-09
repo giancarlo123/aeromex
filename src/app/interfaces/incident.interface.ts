@@ -10,14 +10,14 @@ export interface IncidentInt {
     actionable: string;
     msg: string;
     extraInfo: ExtraInfoInt;
+    uuid: string;
 }
 
 export interface ErrorInt {
-    error: IncidentInt
-}
-
-export interface ErrorInt {
-    error: IncidentInt
+  error: IncidentInt;
+  statusText: string;
+  message: string;
+  status: string;
 }
 
 export interface KioskProfileInt {

@@ -29,7 +29,13 @@
   "iAgree": "我同意",
 
   "privacyPolicy": "隐私政策",
-
+  "flightInfo": {
+    "cancelled": "本次航班已取消。请在墨西哥航空公司柜台获取帮助。",
+    "final": "自助机暂时无法办理登机手续，请前往柜台直接办理!",
+    "tooLateForCheckin": "本次航班的登机手续已经关闭。请在墨西哥航空公司柜台获取帮助。",
+    "tooEarlyForCheckin": "本次航班尚未开放登机手续。",
+    "flightNotOperatedByAm": "本次航班并非由墨西哥航空公司运营。请在 "
+  },
   "importantInfo": {
     "agree": "继续即表示您已阅读并了解上述事项。",
     "bagHeader": "您的行李中不得包含",
@@ -340,5 +346,28 @@
     "notHaveAvailableFlights": "很抱歉，目前没有航班可以更改您的行程。",
     "toChangeYourFlight": "如需更改航班或继续办理登机手续，请前往柜台。",
     "toSelectNewFlight": "如需选择新航班，请前往柜台。"
+  },
+  "errorMsj": {
+    "error.world": "错误",
+    "error.msj.title": "对不起！",
+    "error.msj.desc": "根据您输入的信息，我们没有找到您的预订。请检查无误后再试或使用其他方式查找预订",
+    "error.msj.button": "扫描护照"
+  },
+  "errorMsjDestination": {
+    "error.msjDestination.title": "对不起！",
+    "error.msjDestination.subtitle": "您已使用同一个名字搜索预订多次。请使用以下方式进行搜索：",
+    "error.reservation.btn": "通过预订代码搜索",
+    "error.passport.btn": "扫描护照",
+    "error.boarding.btn": "扫描登机牌"
+   },
+  "boardingPasses": {
+    "youareCheckedIn": "您已办理登机手续",
+    "gate": "前往登机口",
+    "flight": "航班",
+    "flightBoarding": "登机中",
+    "weatherIn": "因天气恶劣停航",
+    "en": "",
+    "printingBoardingPasses": "正在打印登机牌",
+    "count": "{{currentNum}} / {{total}}张"
   }
 }

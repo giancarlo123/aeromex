@@ -1,8 +1,8 @@
 import { formatCurrency } from '@angular/common';
 import { Component, OnInit, LOCALE_ID, Inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { BagsWeight, FARES_FAMILY, StatusBag } from '@app/enums';
-import { BagAncillarieInt, BagPassangerInt } from '@app/interfaces';
+import { BagsWeight, FARES_FAMILY } from '@app/enums';
+import {BagAncillarieInt, BagPassangerInt, BoardingPassResponseInt} from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
 import { GlobalsService } from '@app/services/globals.service';
@@ -136,7 +136,7 @@ export class LuggageWeighingComponent implements OnInit {
   checkIn() {
     this._apiService.checkin(this.reservation.flightSummary.cartId, null, null, null, null).subscribe({
       next: (res) => {
-        this._globalService.setBoardingPassPrinter(res);
+        this._globalService.setBoardingPassPrinter((res as BoardingPassResponseInt));
         this._router.navigate(['/printingBoardinPasses']);
       },
       complete: () => { this.loading = false; },

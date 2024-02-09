@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { BagsWeight, FARES_FAMILY, StatusBag } from '@app/enums';
-import { BagAncillarieInt } from '@app/interfaces';
+import {BagAncillarieInt, BoardingPassResponseInt} from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
 import { GlobalsService } from '@app/services/globals.service';
@@ -60,6 +59,7 @@ export class BagSelectionComponent implements OnInit {
   }
 
   get textContinue(){
+    console.log("[BAGSTOPAY]: ", this.bagsToPay,"[HASPASSENGERTOCHECKIN]: " ,this.hasPassengerToCheckIn)
     return this.bagsToPay ? 'CONTINUAR' : (this.hasPassengerToCheckIn ? 'CHECK-IN' : 'CONTINUAR')
   }
 
@@ -89,7 +89,7 @@ export class BagSelectionComponent implements OnInit {
   }
 
   get hasPassengerToCheckIn(){
-    let passengersSelect = this.passengerSelected.find(x => x.isSelectedToCheckin == true && !x.checkinStatus);
+    let passengersSelect = this.passengerSelected.find(x => x.checkinSelected == true && !x.checkinStatus);
     return passengersSelect ? true : false;
   }
 
@@ -122,7 +122,7 @@ export class BagSelectionComponent implements OnInit {
     this._apiService.checkin(this.reservation.flightSummary.cartId,null,null,null,null).subscribe({
       next: (res) => {
         console.log('[Checkin]', res);
-        this._globalService.setBoardingPassPrinter(res);
+        this._globalService.setBoardingPassPrinter((res as BoardingPassResponseInt) );
         this._router.navigate(['/printingBoardinPasses']);
       },
       complete: ()=>{ this.loading= false;},
@@ -139,7 +139,11 @@ export class BagSelectionComponent implements OnInit {
   }
 
   onBack(){
-    this._router.navigate(['/menuPassengerSelection']);
+    if(this.hasPassengerToCheckIn){
+      this._router.navigate(['/seat']);
+    }else{
+      this._router.navigate(['/menuPassengerSelection']);
+    }
   }
 
   onContinue(){
@@ -151,6 +155,8 @@ export class BagSelectionComponent implements OnInit {
       this._router.navigate(['/review-bags/luggageWeighing']);
     }else if(this.hasBagsCarryon){
       this._router.navigate(['/review-bags/bagSelectionCarryon']);
+    }else{
+      this._router.navigate(['/printingBoardinPasses3']);
     }
   }
   //#endregion Events

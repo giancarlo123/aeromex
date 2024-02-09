@@ -76,9 +76,8 @@ export class EmergencyContactComponent implements OnInit {
   }
 
   setDataPhone(phone: any):void {
-    console.log(phone);
     this.dataPhone = phone;
-    this.contactInfoForm.patchValue({contactEmergenCountryCode: this.dataPhone.countryCode});
+    this.contactInfoForm.patchValue({contactEmergenCountryCode: this.dataPhone.country});
   }
 
   onBack() {

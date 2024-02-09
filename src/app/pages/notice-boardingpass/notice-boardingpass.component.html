@@ -1,0 +1,70 @@
+<app-navbar [showLanguagesButton]="false" [showShortIcon]="true" [showStartOver]="true"></app-navbar>
+<section class="AMFlightInfo-section" appAmInactive >
+  <div class="AMFlightInfo-image ">
+    <!-- <img #imageRef src="assets/images/lugares/monterrey.png"
+      class="AMFlightInfo-image-destination animate__animated animate__zoomIn animate__slower"> -->
+    <app-am-image [name]="nameImage" [size]="'am-full'" [animated]="true"></app-am-image>
+    <span class="AMFlightInfo-title"> {{ titleDest }} </span>
+  </div>
+  <div class="AMFlightInfo-information">
+    <div class="animate__animated animate__fadeInLeft animate__faster border-AMFlightInfo-right">
+      <div class="opacity-50 fs-22px">Flight</div>
+      <div class="fs-42px">{{ flight }}</div>
+    </div>
+    <div class="inline flight-info-separator"></div>
+    <div class="animate__animated animate__zoomIn animate__faster">
+      <div class="opacity-50 fs-22px">Fecha</div>
+      <div class="fs-42px" *ngIf="selectedTrip?.estimatedDepartureTime">
+        {{ selectedTrip?.estimatedDepartureTime | date:'longDate' }}
+      </div>
+    </div>
+  </div>
+  <div class="AMFlightInfo-segment">
+    <div class="text-center opacity-50 fs-22px mb-4" *ngIf="selectedTrip?.stops?.length > 0">
+      <span> Duration - 6h 5m</span>
+    </div>
+    <div class="d-flex justify-content-center align-items-center mb-3 mt-3">
+      <div class="mx-2" *ngIf="selectedTrip?.estimatedDepartureTime">
+        <div class="fs-42px">{{ selectedTrip?.estimatedDepartureTime | date:'H:mm'}}</div>
+        <div class="fs-22px my-3">{{ selectedTrip?.departureAirport }}</div>
+      </div>
+      <div class="mx-3">
+        <div class="AMFlightInfo-seperatator">
+          <div class="AMFlightInfo-cirle-dot"></div>
+
+          <div style="width: 350px; display: flex;">
+            <div class="AMFlightInfo-line">
+              <span class="AMFlightInfo-circle-conexion" *ngIf="selectedTrip?.stops?.length > 0">
+                1
+              </span>
+            </div>
+
+          </div>
+          <div class="AMFlightInfo-cirle-dot"></div>
+
+        </div>
+        <div class="text-center fs-22px" *ngIf="selectedTrip?.stops?.length > 0">
+          MEX
+        </div>
+      </div>
+      <div class="mx-2">
+        <div class="fs-42px">{{ selectedTrip?.estimatedArrivalTime | date:'H:mm' }}</div>
+        <div class="fs-22px my-3">{{ selectedTrip?.arrivalAirport }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center aling-bp-box">
+    <div class="mess-bp-box text-center text-24-regular">
+      <span class="white-color"> Debido a las características de su reservació, te pedimos presentarte en mostrador.</span>
+    </div>
+  </div>
+
+</section>
+
+<app-am-footer
+  [continueFullSize]="true"
+  [showContinue]="true"
+  [textContinue]="'IMPRIMIR COMPROBANTE'"
+  (continue)="onContinue()"  *ngIf="showFooter">
+</app-am-footer>

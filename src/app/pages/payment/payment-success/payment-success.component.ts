@@ -1,10 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { BagPassangerInt, CartRequestPNRInt } from '@app/interfaces';
+import { CartRequestPNRInt } from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
 import { GlobalsService } from '@app/services/globals.service';
 import { SeatsService } from '@app/services/seats.service';
-import { FLOW_FOOTER, StatusBag } from '@enums/index';
 import { TranslateService } from '@ngx-translate/core';
 import {PaymentDeviceService} from "@services/devices";
 import {PaymentService} from "@services/payment.service";

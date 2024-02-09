@@ -67,6 +67,9 @@ export class PassengerService {
 
   nextPageIntl() {
     const passenger = this.getCurrentPassengerIntl();
+    if(passenger == undefined){
+      this._router.navigate(['/seat']);
+    }
     const nextPage = passenger.internationFlow.nextPage();
     if (nextPage) {
       this._router.navigate([nextPage]);
@@ -101,9 +104,9 @@ export class PassengerService {
     let passportDocument: PassportDocumentInt = {
       documentNumber: passportInfo.number,
       issuingCountry: country[currentLang],
-      issuingCountryCode: country.country3,
+      issuingCountryCode: country.country,
       nationality: nationality[currentLang],
-      nationalityCode: nationality.country3,
+      nationalityCode: nationality.country,
       expDay: passportInfo.expirationDateDay,
       expMonth: passportInfo.expirationDateMonth,
       expYear: passportInfo.expirationDateYear,
@@ -124,6 +127,7 @@ export class PassengerService {
           '0'
         )}-${passportInfo?.expirationDateDay?.padStart(2, '0')}`,
     };
+    console.log('passportDocument',passportDocument)
     return passportDocument;
   }
 

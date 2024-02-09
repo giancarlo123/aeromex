@@ -72,7 +72,9 @@ export interface VisaInfoCaptureInt{
   expirationDateMo?: string;
   expirationDateYe?: string;
   issuingCity?: string;
+  issuingCityCode?: string;
   destinationCountry?: string;
+  destinationCountryCode?: string;
   hasVisa?: boolean;
   visaEta?: boolean;
   broadcastDate?: string;
@@ -82,6 +84,7 @@ export interface VisaInfoCaptureInt{
 export interface TimaticInfoInt {
   typeStay?: string;
   countryResidence?: string;
+  countryResidenceCode?: string;
   stayDay?: string;
   stayMonth?: string;
   stayYear?: string;
@@ -95,11 +98,11 @@ export interface PassengerContactInformationInt {
 }
 
 export interface phoneContactInt {
-  en_US?: String;
-  es_MX?: String;
+  en_US?: string;
+  es_MX?: string;
   countryCode?: any;
-  country?: String;
-  country3?: String;
+  country?: string;
+  country3?: string;
   }
 
   export interface ContactInfoPhoneCode {

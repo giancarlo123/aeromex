@@ -12,8 +12,9 @@ import { PassengerService } from '@app/services/passenger.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { ScanpassportModalComponent } from '@app/shared/modals/scanpassport-modal/scanpassport-modal.component';
-import { OPTION_MODAL_PASSPORT } from '@app/enums';
+import { OPTION_MODAL_PASSPORT, PAX_TYPE } from '@app/enums';
 import { TranslateService } from '@ngx-translate/core';
+import { ApiService } from '@app/services/api.service';
 
 @Component({
   selector: 'app-passport',
@@ -50,6 +51,8 @@ export class PassportComponent implements OnInit {
     public keyboardService: AmKeyboardService,
     private _passengerService: PassengerService,
     private _localeServ: TranslateService,
+    private _globalService: GlobalsService,
+    private _apiService: ApiService
     ) { }
 
   ngOnInit(): void {
@@ -65,6 +68,7 @@ export class PassportComponent implements OnInit {
   this.currentPassenger = this._passengerService.getCurrentPassenger();
   this.initForm();
   this.initSubscriber();
+  this.updateServer();
 }
 
 initForm() {
@@ -136,16 +140,45 @@ openModalScanPassport() {
 
 //#endregion Functions internals
 
+updateServer(){
+  console.log(':::::::UpdateServer:::::::');
+  const reservation = this._globalService.getReservation();
+    this._apiService.updateCartPax(this.currentPassenger,reservation).subscribe({
+      next: ((response:any)=>{
+        console.log('[updateCartPaxApi]',response)
+        let passenger = response.data?.travelerInfo?._collection?.find(x=> x.id == this.currentPassenger.id);
+        if(passenger.timaticInfo?.status === "OK TO BOARD"){
+          let newStackViews = this.currentPassenger.internationFlow.stackViewsInternational.filter(x=> x.view !="/pax/visa" || x.view != "/pax/timatic");
+          this.currentPassenger.internationFlow.stackViewsInternational = newStackViews;
+          //buscamos al infante del pasajero seleccionados
+          let passengers = this._passengerService.getPassengerSelection();
+          let infants:any = passengers.filter(x=> x.paxType == PAX_TYPE.INFANT);
+          let infant = infants.find(x=> x.adultAssociate.id == passenger.id);
+          if(infant){
+            let newStackViews = infant.internationFlow.stackViewsInternational.filter(x=> x.view !="/pax/visa" || x.view != "/pax/timatic");
+            infant.internationFlow.stackViewsInternational = newStackViews;
+          }
+        }
+      }),
+      error: (error=>{
+        console.log('[error - updateCartPaxApi]',error)
+      }),
+      complete: ()=>{
+        console.log('[complete - updateCartPaxApi]')
+      }
+    });
+}
+
 //#region Events
 
 onChangeIssuingCountry(issuingCountry){
-  const {country3} = this.getCountryByName(issuingCountry);
-  this.passportForm.patchValue({issuingCountryCode: country3});
+  const {country} = this.getCountryByName(issuingCountry);
+  this.passportForm.patchValue({issuingCountryCode: country});
 }
 
 onChangeNationality(nationality){
-  const {country3} = this.getCountryByName(nationality);
-  this.passportForm.patchValue({nationalityCode: country3});
+  const {country} = this.getCountryByName(nationality);
+  this.passportForm.patchValue({nationalityCode: country});
 }
 
 onToggleCaptureData() {

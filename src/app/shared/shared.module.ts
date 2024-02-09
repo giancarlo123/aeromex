@@ -25,6 +25,7 @@ import { AmColumnSeatComponent } from '@components/am-column-seat/am-column-seat
 import { WaitModalComponent } from '@modals/wait-modal/wait-modal.component';
 import { AmSelectPassengerComponent } from '@components/am-select-passenger/am-select-passenger.component'
 import { AMPMPipe, LoyaltyProgramsPipe } from '@pipes/loyalty-programs.pipe';
+import { ShortUUIDPipe } from '@pipes/short-uuid.pipe';
 import { AmShowVideoComponent } from './components/am-show-video/am-show-video.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AmScrollComponent } from '@components/am-scroll/am-scroll.component';
@@ -67,8 +68,10 @@ import { NewFlightInfoIropsViewComponent } from './components/srIrops/new-flight
 import { ItineraryAfectedIropsViewComponent } from './components/srIrops/itinerary-afected-irops-view/itinerary-afected-irops-view.component';
 import { ItineraryCanceledIropsViewComponent } from './components/srIrops/itinerary-canceled-irops-view/itinerary-canceled-irops-view.component';
 import { BannerIropsViewComponent } from './components/srIrops/banner-irops-view/banner-irops-view.component';
+import { ErrorsModalComponent } from './modals/errors/errors-modal/errors-modal.component';
+import { ErrorsModalDestinationComponent } from './modals/errors/errors-modal-destination/errors-modal-destination.component';
 import { IropsAfectedNoKioskComponent } from './modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
-
+import { AmFlightInfoBannerComponent } from './components/am-flight-info-banner/am-flight-info-banner.component';
 @NgModule({
   declarations: [
     NavbarComponent,
@@ -94,6 +97,7 @@ import { IropsAfectedNoKioskComponent } from './modals/irops-afected-no-kiosk/ir
     WaitModalComponent,
     AmSelectPassengerComponent,
     LoyaltyProgramsPipe,
+    ShortUUIDPipe,
     AmShowVideoComponent,
     AmScrollComponent,
     AmCounterComponent,
@@ -136,11 +140,15 @@ import { IropsAfectedNoKioskComponent } from './modals/irops-afected-no-kiosk/ir
     ItineraryCanceledIropsViewComponent,
     SubtitleIropsViewComponent,
     TitleIropsViewComponent,
+    BannerIropsViewComponent,
+    ErrorsModalComponent,
+    ErrorsModalDestinationComponent,
     AmpassengerButtonSelectComponent,
     NewFlightInfoIropsViewComponent,
     TitleIropsViewComponent,
     BannerIropsViewComponent,
     IropsAfectedNoKioskComponent,
+    AmFlightInfoBannerComponent,
   ],
     exports: [
         NavbarComponent,
@@ -170,6 +178,7 @@ import { IropsAfectedNoKioskComponent } from './modals/irops-afected-no-kiosk/ir
         AmKeyboardDirective,
         AmInactiveDirective,
         LoyaltyProgramsPipe,
+        ShortUUIDPipe,
         FormsModule,
         ReactiveFormsModule,
         AmShowVideoComponent,
@@ -202,11 +211,15 @@ import { IropsAfectedNoKioskComponent } from './modals/irops-afected-no-kiosk/ir
         ItineraryCanceledIropsViewComponent,
         SubtitleIropsViewComponent,
         TitleIropsViewComponent,
+        BannerIropsViewComponent,
+        ErrorsModalComponent,
+        ErrorsModalDestinationComponent,
         AmpassengerButtonSelectComponent,
         AmpassengerButtonSelectComponent,
         NewFlightInfoIropsViewComponent,
         BannerIropsViewComponent,
         IropsAfectedNoKioskComponent,
+        AmFlightInfoBannerComponent
     ],
   imports: [
     TranslateModule,

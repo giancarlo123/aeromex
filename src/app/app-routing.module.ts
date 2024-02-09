@@ -21,6 +21,10 @@ const routes: Routes = [
     loadChildren: () => import('./pages/notice-child/notice-child.module').then(m => m.NoticeChildModule)
   },
   {
+    path: 'notice-boardingpass',
+    loadChildren: () => import('./pages/notice-boardingpass/notice-boardingpass.module').then(m => m.NoticeBoardingpassModule)
+  },
+  {
     path: 'find-destination',
     loadComponent: () => import('./pages/find-by-destination/find-by-destination.component').then(m => m.FindByDestinationComponent)
   },
@@ -70,7 +74,7 @@ const routes: Routes = [
   },
   {
     path: 'printingBoardinPasses',
-    loadChildren: () => import('./pages/printing-boarding-passes/printing-boarding-passes.module').then(m => m.PrintingBoardingPassesModule)
+    loadComponent: () => import('./pages/printing-boarding-passes/printing-boarding-passes.component').then(m => m.PrintingBoardingPassesComponent)
   },
   {
     path: 'printingBoardinPasses2',

@@ -124,6 +124,7 @@
               [nameInput] = "'issuingCity'"
               [placeholder]="'visaInfo.issuingCity'"
               [textControl]="formCtrl.issuingCity"
+              (ngModelChange)="onChangeIssuingCity($event)"
             ></am-input-form>
 
             <am-select-form
@@ -133,6 +134,7 @@
               [placeholder]="'visaInfo.destinationCountry'"
               [textControl]="formCtrl.destinationCountry"
               [optionsSelect]="optionsSelect"
+              (ngModelChange)="onChangeDestinationCountry($event)"
             ></am-select-form>
           </div>
         </form>
