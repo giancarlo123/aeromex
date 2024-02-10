@@ -368,6 +368,6 @@
     "weatherIn": "因天气恶劣停航",
     "en": "",
     "printingBoardingPasses": "正在打印登机牌",
-    "count": "{{currentNum}} / {{total}}张"
+    "count": "/ {{total}}张"
   }
 }

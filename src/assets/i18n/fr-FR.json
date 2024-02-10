@@ -368,6 +368,6 @@
     "weatherIn": "WEATHER IN",
     "en": "En",
     "printingBoardingPasses": "Impression des cartes d'embarquement",
-    "count": "{{currentNum}} de {{total}}"
+    "count": "de {{total}}"
   }
 }
