@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { getTime } from '@app/utils/functions/srIrops';
 
 @Component({
   selector: 'itinerary-canceled-irops-view',
@@ -9,14 +10,23 @@ export class ItineraryCanceledIropsViewComponent implements OnInit {
 
   /* Hardcore */
   isCancel = true;
-  comodin = false;
   /* end: Hardcore */
 
   @Input() segCancel: any;
+  segment: any;
 
   constructor() { }
 
   ngOnInit() {
+    this.segment = this.segCancel?.segment || {};
+  }
+  
+  get arrivalAirport() {
+    return this.segment?.arrivalAirport;
+  }
+
+  get departureAirport() {
+    return this.segment?.departureAirport;
   }
 
 }
