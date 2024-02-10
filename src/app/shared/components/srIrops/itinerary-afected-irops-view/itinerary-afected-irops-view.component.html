@@ -1,11 +1,11 @@
 <div class="srIrops-itinerary" style="gap: 60px; margin-top: 30px;"> <!-- ngSty: srIropsCtrl.linea == 4 -->
   <div class="srIrops-newItinerary">
-    <div class="srIrops-textNewItinerary text-am-white fs-24px fw-regular lh-30px">
-      <h3>
+    <div class="srIrops-textNewItinerary text-am-white fs-24px fw-regular lh-30px mb-2">
+      <span>
         {{ "srIrops.newItinerary" | translate }}
-      </h3>
+      </span>
     </div>
-    <div class="srIrops-tagTimeChangeSmall" *ngIf="comodin"> <!-- srIropsCtrl.itinerario == 2 -->
+    <div class="srIrops-tagTimeChangeSmall"> <!-- srIropsCtrl.itinerario == 2 -->
       <div class="text-am-blue fs-14px">
         <span *ngIf="isAfected">
           <!-- srIropsCtrl.primerAfectadoTime.hours > 0 || srIropsCtrl.primerAfectadoTime.minutes > 0 -->
@@ -34,12 +34,12 @@
   <div class="srIrops-separatorLine" style="height: 100px;"></div>
   <div class="srIrops-routeOriginDestination">
     <div class="srIrops-origin">
-      <span class="srIrops-originDate text-am-white text-am-white fs-24px fw-regular lh-24px">
+      <span class="srIrops-originDate text-am-white fs-24px fw-regular lh-34px">
         <!-- {{ srIropsCtrl.dayDepartureIti }} {{ srIropsCtrl.monthDepartureIti | month }} -->
         {{ '25' }} {{ 'may' }}
       </span>
       <div class="srIrops-originHour">
-        <div class="text-am-yellow fs-42px fw-medium-x lh-34px"
+        <div class="text-am-yellow fs-32px fw-medium-x lh-42px"
           [ngClass]="{ 'srIrops-textNotAffected': !isAfected }">
           <!-- srIropsCtrl.cancelado , !srIropsCtrl.isAffectedFirstSeg -->
           <span> <!-- !srIropsCtrl.cancelado -->
@@ -49,10 +49,10 @@
         </div>
       </div>
       <div class="srIrops-originDeparture text-am-white fs-24px fw-regular lh-34px">
-        <h3> <!-- !srIropsCtrl.cancelado -->
+        <span> <!-- !srIropsCtrl.cancelado -->
           <!-- {{ srIropsCtrl.primerSegmento['departureCityCode'] }} -->
           {{ 'MTY' }}
-        </h3>
+        </span>
       </div>
     </div>
     <div class="srIrops-lineRoute">
@@ -62,12 +62,12 @@
       <div class="srIrops-lineOne" [ngClass]="{ 'srIrops-isNotAffected': !isAfected }">
       </div><!-- !srIropsCtrl.isAffectedFirstSeg , srIropsCtrl.cancelado -->
 
-      <div class="srIrops-pointConnecting" *ngIf="comodin"> <!-- [3,4].includes(srIropsCtrl.linea) -->
+      <div class="srIrops-pointConnecting" *ngIf="false"> <!-- [3,4].includes(srIropsCtrl.linea) -->
         <!-- {{ srIropsCtrl.segments.length }} -->
         {{ '2' }}
       </div>
 
-      <div class="srIrops-textOneConnecting" *ngIf="comodin"> <!-- srIropsCtrl.linea == 3 -->
+      <div class="srIrops-textOneConnecting" *ngIf="false"> <!-- srIropsCtrl.linea == 3 -->
         <div class="fs-22px text-am-white">
           <!-- {{ srIropsCtrl.primerSegmento.arrivalCityCode }} -->
           {{ 'MEX' }}
@@ -99,11 +99,11 @@
       </div><!-- !srIropsCtrl.isAffectedLastSeg , srIropsCtrl.cancelado -->
     </div>
     <div class="srIrops-destination">
-      <span class="srIrops-destinationDate text-am-white fs-24px fw-regular lh-24px">
+      <span class="srIrops-destinationDate text-am-white fs-24px fw-regular lh-34px">
         <!-- {{ srIropsCtrl.dayArrivalIti }} {{ srIropsCtrl.monthArrivalIti | month }} -->
         {{ '25' }} {{ 'may' }}
       </span>
-      <div class="srIrops-destinationHour text-am-yellow fs-42px fw-medium-x lh-34px"
+      <div class="srIrops-destinationHour text-am-yellow fs-32px fw-medium-x lh-42px"
         [ngClass]="{ 'srIrops-textNotAffected': !isAfected }">
         <!-- srIropsCtrl.cancelado , !srIropsCtrl.isAffectedLastSeg -->
         <span> <!-- !srIropsCtrl.cancelado -->
@@ -112,10 +112,10 @@
         </span>
       </div>
       <div class="srIrops-destinationDeparture text-am-white fs-24px fw-regular lh-34px">
-        <h3> <!-- !srIropsCtrl.cancelado -->
+        <span> <!-- !srIropsCtrl.cancelado -->
           <!-- {{ srIropsCtrl.ultimoSegmento['arrivalCityCode'] }} -->
           {{ 'CDG' }}
-        </h3>
+        </span>
       </div>
     </div>
   </div>
