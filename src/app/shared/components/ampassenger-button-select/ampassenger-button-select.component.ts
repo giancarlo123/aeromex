@@ -11,6 +11,7 @@ import {GlobalsService} from "@services/globals.service";
 export class AmpassengerButtonSelectComponent implements OnInit {
   @Input() passanger: Passenger;
   @Input() fareFamilyTextColor: string;
+  @Input() fareFamily: string;
   @Output() selected: EventEmitter<any> = new EventEmitter<any>();
   iconFareSeat: string = ''
   textFareSeatInfo: string = ''
