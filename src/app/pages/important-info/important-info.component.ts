@@ -109,7 +109,7 @@ export class ImportantInfoComponent implements OnInit {
   initPage() {
     this.pnrLookup = this._globalServ.getPNRLookup();
     this.passengers = this._globalServ.getPassengers();
-    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
   }
 
   hasPassengerToDocumentScan() {
@@ -134,7 +134,6 @@ export class ImportantInfoComponent implements OnInit {
 
   onContinue(): void {
     const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
-    console.log(passangerList);
     this._passengerService.setPassengerSelection(passangerList);
     if (passangerList.length) {
       if (this.navigateToDocv()) {

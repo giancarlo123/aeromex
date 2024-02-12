@@ -44,11 +44,15 @@ export class ResidenceComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
+    const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
+    if (notApplyAllPassengers ) {
+      this._passengerService.nextPageIntl()
+    }
     this.initPage();
   }
 
   initPage() {
-    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
     this.initForm();
   }
 
