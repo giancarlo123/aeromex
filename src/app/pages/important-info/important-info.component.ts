@@ -134,7 +134,6 @@ export class ImportantInfoComponent implements OnInit {
 
   onContinue(): void {
     const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
-    console.log(passangerList);
     this._passengerService.setPassengerSelection(passangerList);
     if (passangerList.length) {
       if (this.navigateToDocv()) {
