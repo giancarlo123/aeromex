@@ -17,6 +17,7 @@
       <div class="d-flex flex-row ml-5 image-size">
         <div class="am-title">
           <img
+          *ngIf="fareFamily"
           class="am-image-title"
           src="../../../assets/images/fares/F_{{fareImage}}.svg"
           alt="fareFamily">
@@ -39,6 +40,7 @@
           </div>
           <div class="am-title">
             <img class="am-image-subtitle"
+            *ngIf="fareFamily"
             src="../../../assets/images/fares/F_{{fareImageIcon}}.svg"
             alt="text">
             <span class="am-text-subtitle">
@@ -56,6 +58,7 @@
         (selected)="validateCheck($event)"
         [passanger]="passanger"
         [fareFamilyTextColor]="fareFamilyTextColor"
+        [fareFamily]="fareFamily"
       ></am-passenger-button-select>
     </form>
 

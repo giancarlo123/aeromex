@@ -39,7 +39,7 @@
                   alt="Child">
               </span>
         </p>
-        <div class="am-information">
+        <div *ngIf="fareFamily" class="am-information">
           <div class="animate__animated_1 animate__zoomIn animate__faster">
                   <span
                     *ngIf="passanger.bagsUsed().length"
@@ -50,7 +50,7 @@
               class="am-image"
               src="./assets/images/{{getImageBagsUsed(passanger.bagsUsed().length)}}.svg"
               alt="text">
-            <span [ngClass]=" passanger.bagsUsed().length > 0 ? fareFamilyTextColor : 'am-text-NoBags' ">
+            <span  [ngClass]=" passanger.bagsUsed().length > 0 ? fareFamilyTextColor : 'am-text-NoBags' ">
                     {{ getCopyBagsUsed(passanger.bagsUsed().length) | translate }}
                   </span>
           </div>
