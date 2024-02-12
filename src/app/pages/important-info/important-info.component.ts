@@ -109,7 +109,7 @@ export class ImportantInfoComponent implements OnInit {
   initPage() {
     this.pnrLookup = this._globalServ.getPNRLookup();
     this.passengers = this._globalServ.getPassengers();
-    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
   }
 
   hasPassengerToDocumentScan() {

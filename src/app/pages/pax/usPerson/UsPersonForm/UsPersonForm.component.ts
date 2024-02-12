@@ -44,12 +44,12 @@ export class UsPersonFormComponent implements OnInit {
     private _traslateService: TranslateService,
     private _localServ: LocalDataService,
   ) { }
-  
+
   ngOnInit() {
     this.currentLang = this._traslateService.currentLang.replace("-", "_");
     console.log('current Lang ', this.currentLang);
-    
-    this.currentPassenger = this._passengerService.getCurrentPassenger();
+
+    this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
 
     this.infoUsPersonForm = this.formBuilder.group({
       usPersonAnswer: [false],
@@ -96,13 +96,13 @@ export class UsPersonFormComponent implements OnInit {
     } else {
       usPersonReason.clearValidators();
     }
-    
+
     if (indexReason == 13) {
       usPersonCheck.setValidators([Validators.requiredTrue]);
     } else {
       usPersonCheck.clearValidators();
     }
-    
+
     usPersonReason.updateValueAndValidity();
     usPersonCheck.updateValueAndValidity();
   }

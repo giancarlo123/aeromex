@@ -50,7 +50,7 @@ export class ScanpassportComponent implements OnInit, OnDestroy {
 
   initPassenger(){
     const passengersSelections = this._passengerService.passengersSelections;
-    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
     this.currentPassenger.paxInfo.passportDocument = undefined;
     //this._passengerService.setPassenger(this.currentPassenger);
   }

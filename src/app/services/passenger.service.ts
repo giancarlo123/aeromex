@@ -38,12 +38,7 @@ export class PassengerService {
   getCurrentPassenger() {
     const position = this.getPositionCurrentPassenger();
     const passagers = this.getPassengerSelection();
-    if(passagers.length <= position){
-      return passagers[position-1];
-    }else{
-      return passagers[position];
-    }
-
+    return passagers[position];
   }
 
   setPassengerSelection(passengers: Array<Passenger>): void {
