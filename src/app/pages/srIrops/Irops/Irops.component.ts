@@ -50,9 +50,6 @@ export class IropsComponent implements OnInit {
     this.segCancel = this.segments._collection.find((element, i) => {
       return element.segment && (element.segment.isCancelOds || element.segment.isCancelOag);
     });
-
-    console.log('segCancel ', this.segCancel);
-    
   }
 
   segmentsAfected() {

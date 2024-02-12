@@ -1,13 +1,13 @@
 <div class="NewFlightInfoIropsView-heads" style="margin-top: 30px;"><!-- !srIropsCtrl.cancelado -->
   <div class="NewFlightInfoIropsView-dateFlight">
-      <div class="fs-24px text-am-white">
-          <h3 class="m-0">{{ "srIrops.dateFlight" | translate }}</h3>
+      <div class="fs-24px fw-regular lh-30px text-am-white">
+          <span>{{ "srIrops.dateFlight" | translate }}</span>
       </div>
       <div>
           <!-- <span>
               {{ srIropsCtrl.dayDepartureAff }} {{ srIropsCtrl.monthDepartureAff | month }}
           </span> -->
-          <span class="fs-40px text-am-white"
+          <span class="fs-32px fw-medium-x lh-42px text-am-white"
             [ngClass]="{ 'text-am-yellow': !comodin }"><!-- srIropsCtrl.changeDay -->
               25 may
           </span>
@@ -15,28 +15,28 @@
   </div>
   <div class="NewFlightInfoIropsView-separatorLine"></div>
   <div class="NewFlightInfoIropsView-flightNumber">
-      <div class="fs-24px text-am-white">
-          <h3 class="m-0">
+      <div class="fs-24px fw-regular lh-30px text-am-white">
+          <span>
               {{ "srIrops.vuelo" | translate }}
-          </h3>
+          </span>
       </div>
-      <div class="fs-40px text-am-yellow">
+      <div class="fs-32px fw-medium-x lh-42px text-am-yellow">
           <!-- <span>{{ srIropsCtrl.primerAfectado['flightNumber'] }}</span> -->
           <span>AM 230</span>
       </div>
   </div>
   <div class="NewFlightInfoIropsView-separatorLine"></div>
   <div class="NewFlightInfoIropsView-hourDeparture">
-      <div class="fs-24px text-am-white">
-          <h3 class="m-0" *ngIf="comodin"><!-- srIropsCtrl.horarios == 1 -->
+      <div class="fs-24px fw-regular lh-30px text-am-white">
+          <span *ngIf="comodin"><!-- srIropsCtrl.horarios == 1 -->
               <!-- <span>{{ "srIrops.prevDeparture" | translate }} <s>{{ srIropsCtrl.primerAfectado.departureTime }}</s></span> -->
               <span>{{ "srIrops.prevDeparture" | translate: { departure: '' } }} <s>09:04</s></span>
-          </h3>
-          <h3 class="m-0" *ngIf="comodin"> <!-- srIropsCtrl.horarios == 2 -->
+          </span>
+          <span *ngIf="comodin"> <!-- srIropsCtrl.horarios == 2 -->
               <!-- <span>{{ "srIrops.prevDeparture" | translate:{ departure: (' ' + srIropsCtrl.primerAfectado.departureCityCode) } }} <s>{{ srIropsCtrl.primerAfectado.departureTime }}</s></span> -->
-          </h3>
+          </span>
       </div>
-      <div class="fs-40px text-am-yellow">
+      <div class="fs-32px fw-medium-x lh-42px text-am-yellow">
           <!-- <span *ngIf="srIropsCtrl.horarios == 1">{{ "srIrops.departure" | translate }} {{ srIropsCtrl.timeAffected.departureTime }}</span> -->
           <span *ngIf="comodin">{{ "srIrops.departure" | translate: { departure: '' } }} {{ '14:20' }}</span> <!-- srIropsCtrl.horarios == 1 -->
           <!-- <span *ngIf="srIropsCtrl.horarios == 2">{{ "srIrops.departure" | translate:{ departure: (' ' + srIropsCtrl.primerAfectado.departureCityCode) } }} {{ srIropsCtrl.timeAffected.departureTime }}</span> -->
@@ -44,16 +44,16 @@
   </div>
   <div class="NewFlightInfoIropsView-separatorLine"></div>
   <div class="NewFlightInfoIropsView-hourArrival">
-      <div class="fs-24px text-am-white">
-          <h3 class="m-0" *ngIf="comodin"> <!-- srIropsCtrl.horarios == 1 -->
+      <div class="fs-24px fw-regular lh-30px text-am-white">
+          <span *ngIf="comodin"> <!-- srIropsCtrl.horarios == 1 -->
               <!-- <span>{{ "srIrops.prevArrival" | translate }} <s>{{ srIropsCtrl.ultimoAfectado.arrivalTime }}</s></span> -->
               <span>{{ "srIrops.prevArrival" | translate: { arrival: '' } }} <s>{{ '17:20' }}</s></span>
-          </h3>
-          <h3 class="m-0" *ngIf="comodin"> <!-- srIropsCtrl.horarios == 2 -->
+          </span>
+          <span *ngIf="comodin"> <!-- srIropsCtrl.horarios == 2 -->
               <!-- <span>{{ "srIrops.prevArrival" | translate:{ arrival: (' ' + srIropsCtrl.ultimoAfectado.arrivalCityCode) } }} <s>{{ srIropsCtrl.ultimoAfectado.arrivalTime }}</s></span> -->
-          </h3>
+          </span>
       </div>
-      <div class="fs-40px text-am-yellow">
+      <div class="fs-32px fw-medium-x lh-42px text-am-yellow">
           <!-- <span *ngIf="srIropsCtrl.horarios == 1">{{ "srIrops.arrival" | translate }} {{ srIropsCtrl.timeAffected.arrivalTime }}</span> -->
           <span *ngIf="comodin">{{ "srIrops.arrival" | translate: { arrival: '' } }} {{ '19:50' }}</span> <!-- srIropsCtrl.horarios == 1 -->
           <!-- <span *ngIf="srIropsCtrl.horarios == 2">{{ "srIrops.arrival" | translate:{ arrival: (' ' + srIropsCtrl.ultimoAfectado.arrivalCityCode) } }} {{ srIropsCtrl.timeAffected.arrivalTime }}</span> -->
