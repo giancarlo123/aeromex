@@ -64,7 +64,7 @@
 
           <div *ngIf="showVisaInfo">
             <am-input-form
-              [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+              [errorRequired]="'paxForms.visa.type'"
               [formControlName]= "'type'"
               [formGroup]="visaForm"
               [label] = "'visaInfo.type'"
@@ -75,7 +75,7 @@
             ></am-input-form>
 
             <am-input-form
-              [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+              [errorRequired]="'paxForms.visa.numberVisa'"
               [formControlName]= "'numberVisa'"
               [formGroup]="visaForm"
               [label] = "'visaInfo.numberVisa'"
@@ -85,6 +85,7 @@
             ></am-input-form>
 
             <am-date-form
+            [errorRequired]="'paxForms.visa.broadcastDate'"
             [label]="'visaInfo.broadcastDate'"
             [formGroup]="visaForm"
             [textControlDay]="formCtrl.broadcastDateDay"
@@ -101,6 +102,7 @@
             ></am-date-form>
 
             <am-date-form
+            [errorRequired]="'paxForms.visa.expirationDate'"
             [label]="'visaInfo.expirationDate'"
             [formGroup]="visaForm"
             [textControlDay]="formCtrl.expirationDateDd"
@@ -117,7 +119,7 @@
             ></am-date-form>
 
             <am-input-form
-              [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+              [errorRequired]="'paxForms.visa.issuingCity'"
               [formControlName]= "'issuingCity'"
               [formGroup]="visaForm"
               [label] = "'visaInfo.issuingCity'"
@@ -128,7 +130,7 @@
             ></am-input-form>
 
             <am-select-form
-              [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+              [errorRequired]="'paxForms.visa.destinationCountry'"
               [formControlName]= "'destinationCountry'"
               [label] = "'visaInfo.destinationCountry'"
               [placeholder]="'visaInfo.destinationCountry'"
