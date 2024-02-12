@@ -122,10 +122,16 @@ export class PnrLookUpMapper {
   }
 
   static mapBoardinPass(data: BoardingPassInt): {pectab: string, value: Array<string> } {
-    const boardinPasesInfo: {pectab: string, value: Array<string>, dailyForecasts: DailyForecastsInt} = {
+    const boardinPasesInfo: {pectab: string, value: Array<string>, weatherInfo} = {
       pectab: data.pectabBoardingPassList[0].value,
       value: [],
-      dailyForecasts: data.dailyForecasts
+      weatherInfo: {
+        unit: data.dailyForecasts.Temperature.Maximum.Unit,
+        minTemp: data.dailyForecasts.Temperature.Minimum.Value,
+        maxTemp: data.dailyForecasts.Temperature.Maximum.Value,
+        dayIcon: data.dailyForecasts.Day.Icon,
+        nightIcon: data.dailyForecasts.Night
+      }
     };
 
     for (const boardinPases of data._collection) {

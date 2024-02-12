@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { AdminService } from '@app/services/admin.service';
 import { CussService } from '@app/services/cuss.service';
 import packageInfo from '../../../package.json';
-
+import { v4 as uuidv4 } from 'uuid';
 @Injectable()
 export class ApiInterceptor implements HttpInterceptor {
 
@@ -45,6 +45,7 @@ export class ApiInterceptor implements HttpInterceptor {
       .set('location',Location)
       .set('currency',currency)
       .set('paymentEnabled',payment)
+      .set('uuid',uuidv4())
     });
   }
 

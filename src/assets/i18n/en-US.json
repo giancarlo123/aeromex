@@ -26,7 +26,13 @@
   "privacyPolicy": "Privacy Policy",
   "goBack": "GO BACK",
   "iAgree": "I AGREE",
-
+  "flightInfo": {
+    "cancelled": "This flight was cancelled. Get help at an Aeromexico counter.",
+    "final": "Your check-in could not be made, please go to a counter.",
+    "tooLateForCheckin": "Check-in for this flight has closed. Get help at an Aeromexico counter.",
+    "tooEarlyForCheckin": "This flight is not open for Check-in yet.",
+    "flightNotOperatedByAm": "Este vuelo no es operado por Aeroméxico. Solicita ayuda en un mostrador de"
+  },
   "importantInfo": {
     "agree": "By continuing, you agree that you have read and understood the above statements.",
     "bagHeader": "Your baggage should not contain",
@@ -344,6 +350,19 @@
     "toChangeYourFlight": "To change your flight or continue with your check-in, please go to a counter.",
     "toSelectNewFlight": "To select a new flight, please go to a counter."
   },
+  "errorMsj": {
+    "error.world": "Error",
+    "error.msj.title": "We are sorry!",
+    "error.msj.desc": "We have not found your booking with the information entered. Please check that it is correct and try again. Remember that you have other options to find your booking.",
+    "error.msj.button": "Search again"
+  },
+  "errorMsjDestination": {
+    "error.msjDestination.title": "We are sorry!",
+    "error.msjDestination.subtitle": "More than one booking was found with the same name. Make your search with any of the following criteria:",
+    "error.reservation.btn": "Search by booking code",
+    "error.passport.btn": "Scan passport",
+    "error.boarding.btn": "Scan boarding pass"
+   },
   "boardingPasses": {
     "youareCheckedIn": "You're Checked in",
     "gate": "HEAD TO GATE",
@@ -352,6 +371,6 @@
     "weatherIn": "WEATHER IN",
     "en": "",
     "printingBoardingPasses": "Printing Boarding Passes",
-    "count": "{{currentNum}} of {{total}}"
+    "count": "of {{total}}"
   }
 }

@@ -6,7 +6,7 @@
 <div class="Irops">
   <div id="srIropsAlertChange col-md-12" class="row w-100" style="position: relative;">
     <flight-status-alert
-      [isCancel]="isCancel"
+      [isCancel]="segCancel ? true : false"
     ></flight-status-alert>
   </div>
   <div id="headerIrops" class="row w-100" style="margin-top: 103px;">
@@ -16,14 +16,14 @@
           <app-am-image
             class="srIrops-img"
             [name]="nameImg"
-            [size]="!isCancel ? 'am-full-brand' : 'am-full-brand--BN'"
+            [size]="!segCancel ? 'am-full-brand' : 'am-full-brand--BN'"
           ></app-am-image>
           <!-- *ngIf="srIropsCtrl.cityErrorImage != null" -->
         </div>
         <div class="srIrops-contentTextHeader">
           <div id="titleHeaderIrops" class="srIrops-title text-am-white fs-64px fw-medium-x lh-74px">
             <title-irops-view
-              [caseTitle]="isCancel ? 1 : 2"
+              [caseTitle]="segCancel ? 1 : 2"
               [data]=""
             ></title-irops-view>
             <!-- <div *ngIf="srIropsCtrl.titulo.caso == 2">
@@ -34,7 +34,7 @@
           <div id="descriptionHeaderIrops" class="srIrops-description text-am-white fs-24px fw-regular lh-34px">
             <!-- srIropsCtrl.subtitulo == 1 -->
             <subtitle-irops-view
-              [subtitle]="isCancel ? 1 : 2"
+              [subtitle]="segCancel ? 1 : 2"
             ></subtitle-irops-view>
           </div>
         </div>
@@ -45,15 +45,15 @@
     <div class="col-md-12">
       <div class="srIrops-headsItinerary">
         <new-flight-info-irops-view
-          *ngIf="!isCancel"
+          *ngIf="!segCancel"
           [segModify]="segModify"
         ></new-flight-info-irops-view>
         <itinerary-canceled-irops-view
-          *ngIf="isCancel"
+          *ngIf="segCancel"
           [segCancel]="segCancel"
         ></itinerary-canceled-irops-view>
         <itinerary-afected-irops-view
-          *ngIf="!isCancel"
+          *ngIf="!segCancel"
           [segModify]="segModify"
         ></itinerary-afected-irops-view>
       </div>
@@ -94,6 +94,6 @@
 <app-am-footer
   (continue)="onCheckIn()"
   [showContinue]="true"
-  [textContinue]="isCancel ? 'ELEGIR OTRO VUELO' : 'CHECK-IN'"
+  [textContinue]="segCancel ? 'ELEGIR OTRO VUELO' : 'CHECK-IN'"
   [continueFullSize]="true"
 ></app-am-footer>

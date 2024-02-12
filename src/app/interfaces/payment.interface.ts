@@ -59,3 +59,29 @@ export interface SaleInt {
     dateOperation: string;
   }
 }
+export interface DataSaleInt {
+  CMDRES: string;
+  TRXDESC: string;
+  ACQNAME: string;
+  MNAME: string;
+  MADDR: string;
+  IDMER: string;
+  CBRAND: string;
+  TAMNT: string;
+  TCCODE: string;
+  TCSYMB: string;
+  TDATE: string;
+  THOUR: string;
+  TAUT: string;
+  CARD: string;
+  CENTRY: string;
+  CINSTR: string;
+  CARQC: string;
+  CCVM: string;
+  TREF: string;
+  TPMODE: string;
+  APPNM: string;
+  SNDEV: string;
+  dateOperation: string;
+
+}

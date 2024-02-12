@@ -41,7 +41,7 @@
       <p>
 
         <img src="./assets/images/weather/Sun.svg" alt="Soleado">
-        <span *ngIf="dataBoardingPass?.dailyForecasts">{{ weatherInfo.text }}</span>
+        <span *ngIf="dataBoardingPass?.weatherInfo">{{ weatherInfo.text }}</span>
         <!--8 C° - 23 °C-->
       </p>
     </div>
@@ -61,14 +61,14 @@
 <div class="AMPrintingBoardingPasses_printing bg-am-darkblue text-am-white" *ngIf="!showHeader">
   <div>
     <p class="fs-36px fw-bold">{{ 'boardingPasses.printingBoardingPasses' | translate }}</p>
-    <p class="fs-25px fw-light">{{ 'boardingPasses.count' | translate: boarginPassesInfo }}</p>
+    <p class="fs-25px fw-light">{{ boarginPassesInfo.currentNum }} {{ 'boardingPasses.count' | translate: boarginPassesInfo }}</p>
   </div>
   <div>
     <img src="./assets/images/boardingpass.png" alt="boardin passes">
   </div>
 </div>
-<app-am-footer
-  *ngIf="showHeader"
-[showContinue]="true"
-[showBack]="true"
+<app-am-footer *ngIf="showFooter"
+  [showContinue]="true" [showOptionalButton]="true" [showBack]="true"
+  [textContinue]="'FINALIZAR'" [textOptionalButton]="'CAMBIAR ASIENTOS'" [textOnBack]="'DOCUMENTAR EQUIPAJE'"
+               (continue)="onFinalize()" (back)="onBags()" (optinalButton)="onSeat()"
 ></app-am-footer>

@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { NoticeChildComponent } from './notice-child.component';
+import { ModalApllyInfoComponent } from './modal-aplly-info.component';
 
-describe('NoticeChildComponent', () => {
-  let component: NoticeChildComponent;
-  let fixture: ComponentFixture<NoticeChildComponent>;
+describe('ModalApllyInfoComponent', () => {
+  let component: ModalApllyInfoComponent;
+  let fixture: ComponentFixture<ModalApllyInfoComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ NoticeChildComponent ]
+      declarations: [ ModalApllyInfoComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(NoticeChildComponent);
+    fixture = TestBed.createComponent(ModalApllyInfoComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

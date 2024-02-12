@@ -4,7 +4,13 @@
   "iAgree": "동의",
 
   "privacyPolicy": "개인정보 보호 정책",
-
+  "flightInfo": {
+    "cancelled": "해당 비행 일정이 취소되었습니다. Aeromexico 카운터에서 도움을 받으십시오.",
+    "final": "자동발권기에서 이용이 불가능한 경우, 카운터로 가십시오.",
+    "tooLateForCheckin": "해당 비행에 대한 체크인이 종료되었습니다. Aeromexico 카운터에서 도움을 받으십시오.",
+    "tooEarlyForCheckin": "해당 비행의 경우 아직 체크인할 수 없습니다.",
+    "flightNotOperatedByAm": "해당 비행은 Aeromexico에서 운항하지 않습니다. 카운터 에서 "
+  },
   "importantInfo": {
     "agree": "계속 진행함으로써 위 진술을 읽고 이해했음에 동의하게 됩니다.",
     "bagHeader": "수하물에 포함되지 않아야 하는 품목",
@@ -314,6 +320,19 @@
     "toChangeYourFlight": "카운터로 가셔서 귀하의 항공편을 변경하거나 체크인 확인하십시오",
     "toSelectNewFlight": "새 항공편을 선택하시려면 카운터로 가십시오"
   },
+  "errorMsj": {
+    "error.world": "오류 발생",
+    "error.msj.title": "미안합니다",
+    "error.msj.desc": "귀하가 입력한 예약정보를 찾을 수 없습니다. 입력하신 정보가 정확한지 확인하시고 새로 입력하십시오. 귀하의 예약번호를 찾을 수 있는 다른 옵션이 있다는 사실을 잊지 마십",
+    "error.msj.button": "다시 찾으십시오"
+  },
+  "errorMsjDestination": {
+    "error.msjDestination.title": "미안합니다",
+    "error.msjDestination.subtitle": "같은 이름으로 하나 이상의 예약이 발견되었습니다. 다음의 기준에 맞추어 찾으십시오.",
+    "error.reservation.btn": "예약번호를 찾으십시오",
+    "error.passport.btn": "여권을 스캐닝하십시오",
+    "error.boarding.btn": "탑승권을 스캐닝하십시오"
+   },
   "boardingPasses": {
     "youareCheckedIn": "체크인되었습니다",
     "gate": "게이트로 이동",
@@ -322,6 +341,6 @@
     "weatherIn": "날씨 정보",
     "en": "",
     "printingBoardingPasses": "탑승권 인쇄",
-    "count": "{{currentNum}} / {{total}}"
+    "count": "/ {{total}}"
   }
 }

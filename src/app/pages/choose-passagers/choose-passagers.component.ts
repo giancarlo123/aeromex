@@ -111,7 +111,7 @@ export class ChoosePassagersComponent implements OnInit {
     return passengersSelect ? true : false;
   }
   get hasPassengerDocv() {
-    let passengersDocv = this.passengers.find((selected) => !selected.travelDocument?.passportScanned);
+    let passengersDocv = this._passengerService.passengersSelections.find((selected) => !selected.travelDocument?.passportScanned);
     return passengersDocv
   }
 
@@ -127,16 +127,29 @@ export class ChoosePassagersComponent implements OnInit {
     const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
     console.log(passangerList);
     this._passengerService.setPassengerSelection(passangerList);
-    if (passangerList.length) {
-      if (this.navigateToDocv()) {
-        this.router.navigate(['/pax/scanPassport']);
+    this.apiService.updateCartInfo(this.global.getReservation()).subscribe({
+      next: value => {
+        if (passangerList.length) {
+          if (this.navigateToDocv()) {
+            if (this.hasPassengerToCheckIn) {
+              this.router.navigate(['/information']);
+
+            } else {
+              this.router.navigate(['/pax/scanPassport']);
+            }
+          } else if (this.navigateFlowInternational()) {
+            this._passengerService.nextPageIntl();
+          } else {
+            this.navigate()
+          }
+        }
+      },
+      error: err => {
+      },
+      complete: () => {
       }
-      if (this.navigateFlowInternational()) {
-        this._passengerService.nextPageIntl();
-      } else {
-        this.navigate()
-      }
-    }
+    });
+
   }
 
   navigate() {
@@ -147,17 +160,15 @@ export class ChoosePassagersComponent implements OnInit {
     }
   }
 
+
+
   navigateToDocv() {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {
-        if (this.hasPassengerToCheckIn) {
-          this.router.navigate(['/privacy-policy']);
-        } else {
-          if (this.hasPassengerDocv) {
-            const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
-            this._passengerService.setPositionCurrentPassenger(indexPassenger);
-            return true
-          }
+        if (this.hasPassengerDocv) {
+          const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
+          this._passengerService.setPositionCurrentPassenger(indexPassenger);
+          return true
         }
       }
     }
@@ -234,6 +245,7 @@ export class ChoosePassagersComponent implements OnInit {
       this.setCheckinSelectedInfant(passenger);
     }
     this.updateContinueButton()
+    this.global.setPassenger(passenger)
   }
 
   setCheckedAll(selected: boolean): void {

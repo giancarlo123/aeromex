@@ -2,7 +2,7 @@ import {
   Component,
   Input,
 } from '@angular/core';
-
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 @Component({
   selector: 'app-modal-refactor',
   templateUrl: './modal-refactor.component.html',
@@ -12,32 +12,16 @@ export class modalRefactorComponent {
   @Input() public size = '';
   @Input() public image = '';
   @Input() public backGroundColor = '';
-  @Input()  public imageClose = '';
-  @Input()  public showImage:boolean = false;
-  @Input()  public showImageClose:boolean = false;
-  @Input()  public isModalWarning:boolean = false;
-  @Input()  public classNameContainer = '';
+  @Input() public imageClose = '';
+  @Input() public showImage:boolean = false;
+  @Input() public showImageClose:boolean = false;
+  @Input() public classNameContainer = '';
 
-  public showModal: boolean = true;
+  constructor( 
+    public modal: NgbActiveModal
+    ) {}
 
-  constructor() {}
-
-//   actionButton1Modal() {
-//     this.actionButton1();
-//   }
-
-//   actionButton2Modal() {
-
-//  this.actionButton2();
-//   }
-
-  openModal() {
-    this.showModal = true
-  }
-
-  closeModal() {
-    this.showModal = false;
-  }
-
-
+   closeModalIcon() {
+    this.modal.close();
+   }
 }

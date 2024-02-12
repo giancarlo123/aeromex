@@ -1,0 +1,18 @@
+<app-modal-refactor
+  [size]="'lg900'"
+  [backGroundColor]="'am-light'"
+  [showImage]="false"
+  [imageClose]="'../../../assets/images/CloseMenu.svg'" 
+  [showImageClose]=true
+  >
+  <div body class="containerError">
+    <p class="errorNumber"><b>{{ "errorMsj.error.world" | translate }} {{codeError}} - {{ '2060032345328745' | shortUUID }}</b></p>
+    <h1 class="tittleError">{{ "errorMsjDestination.error.msjDestination.title" | translate }}</h1>
+    <p class="fs-28px descError" style="margin-bottom: 0;">{{ "errorMsjDestination.error.msjDestination.subtitle" | translate }}</p>
+    <div class="errorsBtns">
+    <button class="btnsErrorDestination" (click)="actionBtnReservation()"><b>{{ "errorMsjDestination.error.reservation.btn" | translate }}</b></button>
+    <button class="btnsErrorDestination" (click)="actionBtnPassport()"><b>{{ "errorMsjDestination.error.passport.btn" | translate }}</b></button>
+    <button class="btnsErrorDestination" (click)="actionBtnBoarding()"><b>{{ "errorMsjDestination.error.boarding.btn" | translate }}</b></button>
+  </div>
+  </div>
+</app-modal-refactor>

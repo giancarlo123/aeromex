@@ -89,7 +89,7 @@ export class BagSelectionComponent implements OnInit {
   }
 
   get hasPassengerToCheckIn(){
-    let passengersSelect = this.passengerSelected.find(x => x.isSelectedToCheckin == true && !x.checkinStatus);
+    let passengersSelect = this.passengerSelected.find(x => x.checkinSelected == true && !x.checkinStatus);
     return passengersSelect ? true : false;
   }
 
@@ -122,7 +122,12 @@ export class BagSelectionComponent implements OnInit {
     this._apiService.checkin(this.reservation.flightSummary.cartId,null,null,null,null).subscribe({
       next: (res) => {
         console.log('[Checkin]', res);
-        this._globalService.setBoardingPassPrinter((res as BoardingPassResponseInt) );
+        const printingBP: BoardingPassResponseInt = {
+          pectab: res.boardingPassPrinterInit,
+          value: res.boardingPasses,
+          weatherInfo:res.weatherInfo
+        }
+        this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt) );
         this._router.navigate(['/printingBoardinPasses']);
       },
       complete: ()=>{ this.loading= false;},
@@ -139,7 +144,11 @@ export class BagSelectionComponent implements OnInit {
   }
 
   onBack(){
-    this._router.navigate(['/menuPassengerSelection']);
+    if(this.hasPassengerToCheckIn){
+      this._router.navigate(['/seat']);
+    }else{
+      this._router.navigate(['/menuPassengerSelection']);
+    }
   }
 
   onContinue(){
@@ -151,6 +160,8 @@ export class BagSelectionComponent implements OnInit {
       this._router.navigate(['/review-bags/luggageWeighing']);
     }else if(this.hasBagsCarryon){
       this._router.navigate(['/review-bags/bagSelectionCarryon']);
+    }else{
+      this._router.navigate(['/printingBoardinPasses3']);
     }
   }
   //#endregion Events

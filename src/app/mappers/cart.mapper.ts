@@ -23,7 +23,7 @@ export class CartMapper {
   static mapPasengerToRequest(resevation: Reservation) {
     const data = {};
     const selected = resevation.passengers
-      .filter((p)=>p.isSelectedToCheckin)
+      .filter((p)=>p.checkinSelected)
       .map((p) => {
         return{
           id: p.id,

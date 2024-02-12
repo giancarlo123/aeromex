@@ -167,6 +167,10 @@
   line-height: 38px;
 }
 
+.lh-42px {
+  line-height: 42px;
+}
+
 .lh-45px {
   line-height: 45px;
 }
@@ -365,12 +369,12 @@
 
 .irops-modal-content {
   border: rgba(2, 12, 65, 1);
-  border-radius: 10px !important;
+  border-radius: 4px !important;
   background: rgba(2, 12, 65, 1);
   width: 800px;
   height: 582px;
   padding: 42px 64px 42px 64px;
-  border-radius: 4px;
+  // border-radius: 4px;
   gap: 32px;
   align-items: center;
 }

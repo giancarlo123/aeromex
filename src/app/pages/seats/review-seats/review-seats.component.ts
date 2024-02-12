@@ -6,6 +6,7 @@ import { SeatPassanger } from '@app/interfaces';
 import { Passenger } from '@app/models/passenger.model';
 import { Reservation } from '@app/models/reservation.model';
 import { GlobalsService } from '@app/services/globals.service';
+import { PassengerService } from '@app/services/passenger.service';
 import { abbreviateString, shortenFfName } from '@app/utils';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -47,6 +48,7 @@ export class ReviewSeatsComponent implements OnInit {
     private _router: Router,
     private _globalService: GlobalsService,
     private _traslateService: TranslateService,
+    private _passengerService: PassengerService
   ) { }
 
   ngOnInit(): void {
@@ -66,7 +68,7 @@ export class ReviewSeatsComponent implements OnInit {
 
   preparePassengers() {
     const segments = this.reservation.segments;
-    this.passengers = this.reservation.passengers//?.filter(x=> x.checkinSelected && x.isEligibleToCheckin);
+    this.passengers = this._passengerService.getPassengerSelection();//?.filter(x=> x.checkinSelected && x.isEligibleToCheckin);
     //vm.missingSomeSeats = false;
     for (let passenger of this.passengers) {
       passenger.displayName = abbreviateString(passenger.displayName, 26);
@@ -131,7 +133,7 @@ export class ReviewSeatsComponent implements OnInit {
   }
 
   get hasPassengerToCheckIn(){
-    let passengersSelect = this.passengers.find((selected) => selected.isSelectedToCheckin == true && !selected.checkinStatus);
+    let passengersSelect = this.passengers.find((selected) => selected.checkinSelected == true && !selected.checkinStatus);
     return passengersSelect ? true : false;
   }
   //#endregion Functions internals
@@ -143,9 +145,9 @@ export class ReviewSeatsComponent implements OnInit {
   //#region Events
 
   onBack() {
-    if(this.hasPassengerToCheckIn){
+    if (this.hasPassengerToCheckIn) {
       this._router.navigate(['/choose-passagers']);
-    }else{
+    } else {
       this._router.navigate(['/menuPassengerSelection']);
     }
   }
@@ -159,6 +161,10 @@ export class ReviewSeatsComponent implements OnInit {
   }
 
   onContinue(){
-    this._router.navigate(['/review-bags/bagSelection']);
+    if(this.hasPassengerToCheckIn){
+      this._router.navigate(['/review-bags/bagSelection']);
+    }else{
+      this._router.navigate(['/printingBoardinPasses2']);
+    }
   }
 }

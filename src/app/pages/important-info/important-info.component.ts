@@ -82,7 +82,7 @@ export class ImportantInfoComponent implements OnInit {
 
 
   get hasPassengerDocv() {
-    let passengersDocv = this.passengers.find((selected) => !selected.travelDocument?.passportScanned);
+    let passengersDocv = this._passengerService.passengersSelections.find((selected) => !selected.travelDocument?.passportScanned);
     return passengersDocv
   }
 
@@ -139,8 +139,7 @@ export class ImportantInfoComponent implements OnInit {
     if (passangerList.length) {
       if (this.navigateToDocv()) {
         this._router.navigate(['/pax/scanPassport']);
-      }
-      if(this.navigateFlowInternational()){
+      }else if(this.navigateFlowInternational()){
         this._passengerService.nextPageIntl();
       }else {
         this.navigate()
