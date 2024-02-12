@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { TYPE_IROPS } from '@app/enums/irops.enum';
 
 @Component({
   selector: 'title-irops-view',
@@ -6,8 +7,9 @@ import { Component, Input, OnInit } from '@angular/core';
   styleUrls: ['./title-irops-view.component.scss']
 })
 export class TitleIropsViewComponent implements OnInit {
+  typeIrops = TYPE_IROPS;
 
-  @Input() caseTitle = 0;
+  @Input() caseTitle = this.typeIrops.DELAYED;
   @Input() data = '';
 
   constructor() { }

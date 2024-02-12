@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { TYPE_IROPS } from '@app/enums/irops.enum';
 
 @Component({
   selector: 'flight-status-alert',
@@ -6,7 +7,8 @@ import { Component, Input, OnInit } from '@angular/core';
   styleUrls: ['./flight-status-alert.component.scss']
 })
 export class FlightStatusAlertComponent implements OnInit {
-  @Input() isCancel = false;
+  typeIrops = TYPE_IROPS;
+  @Input() typeAlert = this.typeIrops.DELAYED;
 
   constructor() { }
 

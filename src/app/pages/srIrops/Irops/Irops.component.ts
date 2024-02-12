@@ -3,6 +3,7 @@ import { Passenger, Reservation } from '@app/models';
 import { GlobalsService } from '@app/services/globals.service';
 import { IropsAfectedNoKioskComponent } from '@app/shared/modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TYPE_IROPS } from '@app/enums/irops.enum';
 
 @Component({
   selector: 'app-Irops',
@@ -10,9 +11,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
   styleUrls: ['./Irops.component.scss']
 })
 export class IropsComponent implements OnInit {
-
-  comodin = false;
-  isCancel = false;
   segCancel: any;
   escalas = [];
   segModify = [];
@@ -25,6 +23,7 @@ export class IropsComponent implements OnInit {
     case: 1,
     data: null
   };
+  typeIrops = TYPE_IROPS;
 
   constructor(
     private _globalService: GlobalsService,

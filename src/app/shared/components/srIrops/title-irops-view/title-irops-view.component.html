@@ -1,6 +1,6 @@
-<div *ngIf="caseTitle == 1"> <!-- srIropsCtrl.titulo.caso == 1 -->
+<div *ngIf="caseTitle == typeIrops.CANCELED"> <!-- srIropsCtrl.titulo.caso == 1 -->
   {{ "srIrops.yourItineraryCancelled" | translate }}
 </div>
-<div *ngIf="caseTitle == 2">
+<div *ngIf="caseTitle == typeIrops.DELAYED">
   {{ "srIrops.yourItineraryModify" | translate }}
 </div>
