@@ -39,8 +39,8 @@ export class LookUpPnrService {
         }  if (this.reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
           this._router.navigate(['/notice-boardingpass']);
         } else {
-          //this._router.navigate(['/notice-boardingpass']);
-          this._router.navigate(['/flight-info']);
+          this._router.navigate(['/notice-boardingpass']);
+          //this._router.navigate(['/flight-info']);
         }
         break;
       case FLIGHT_ITINERARY_TYPE.ROUNDTRIP: case FLIGHT_ITINERARY_TYPE.MULTICITY:
@@ -57,8 +57,8 @@ export class LookUpPnrService {
           }if (this.reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
             this._router.navigate(['/notice-boardingpass']);
           } else {
-            //this._router.navigate(['/notice-boardingpass']);
-            this._router.navigate(['/flight-info']);
+            this._router.navigate(['/notice-boardingpass']);
+            //this._router.navigate(['/flight-info']);
           }
           //vallidacion
           if(validateIropsFlow(this.reservation)){ //propuesta

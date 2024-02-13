@@ -86,6 +86,7 @@ export class NoticeBoardingpassComponent implements OnInit{
 
   ngOnInit(): void {
     this.getPassengers(this.global.getPNRLookup());
+    this.reservation = this._globalService.getReservation();
     this.getSeapMap();
   }
   onContinue(): void {
@@ -101,7 +102,11 @@ export class NoticeBoardingpassComponent implements OnInit{
         //imprimir pase de abordar
         console.log('imprimir pase de abordar');
       },
-      error: (error)=>{}
+      error: (error)=>{
+        console.log('[Checkin]', error);
+        //imprimir pase de abordar
+        console.log('imprimir pase de abordar');
+      }
     });
   }
 
