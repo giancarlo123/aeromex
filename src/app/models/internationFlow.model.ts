@@ -208,4 +208,22 @@ export class InternationFlow {
     return postData;
   }
 
+  deletemCRFFlow(list){
+    let order = 1;
+    this.stackViewsInternational = [];
+    this.mCRFFlow.forEach(flow => {
+      for (let mcr of list) {
+        const existFlow = flow.find(y => y.order = mcr);
+        if (existFlow) {
+          this.stackViewsInternational.push({ view: flow.view, order, active: order == 1 ? true : false });
+          order++;
+          break;
+        }
+      }
+    });
+
+    console.log(this.stackViewsInternational)
+    this.mCRFFlow = this.stackViewsInternational
+  }
+
 }

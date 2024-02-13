@@ -27,7 +27,7 @@ export class DestinationAddressComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
     const destinationAddress = this.currentPassenger?.paxInfo?.destinationAddress || null;
     const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
     if (notApplyAllPassengers ) {

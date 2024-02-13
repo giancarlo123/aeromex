@@ -65,7 +65,7 @@ export class PassportComponent implements OnInit {
 
  //#region Functions internals
  initPage() {
-  this.currentPassenger = this._passengerService.getCurrentPassenger();
+  this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
   this.initForm();
   this.initSubscriber();
   this.updateServer();
