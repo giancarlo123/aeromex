@@ -27,7 +27,7 @@ export class ContactInformationComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
     const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
     if (notApplyAllPassengers ) {
       this._passengerService.nextPageIntl()

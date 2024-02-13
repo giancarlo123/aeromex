@@ -140,7 +140,11 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
     this.numberKeyboard.forEach((row)=>{
       let record = row.map((k: string) => {
         let code = k.charCodeAt(0);
-        return new KeyModel(k, k, code);
+        const key = new KeyModel(k, k, code);
+        if(k === 'ABC'){
+          key.disabled = true;
+        }
+        return key
       })
       aux.push(record);
     });
