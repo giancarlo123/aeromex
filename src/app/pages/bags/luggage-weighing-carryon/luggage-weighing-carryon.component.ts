@@ -1,7 +1,7 @@
 import { formatCurrency } from '@angular/common';
 import { Component, OnInit, LOCALE_ID, Inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { BagsWeight, FARES_FAMILY, StatusBag } from '@app/enums';
+import { TypeBagsWeight, FARES_FAMILY, StatusBag } from '@app/enums';
 import { BagAncillarieInt, BagPassangerInt } from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
@@ -138,13 +138,13 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
   }
 
   /* get hasBags20Kg() {
-    this.passengerSelected.forEach(x => x.bagStack.forEach(bag => bag.bagWeight == BagsWeight._20KG ? this.countBags20KG += 1 : this.countBags20KG += 0));
+    this.passengerSelected.forEach(x => x.bagStack.forEach(bag => bag.bagWeight == TypeBagsWeight._20KG ? this.countBags20KG += 1 : this.countBags20KG += 0));
 
     return this.countBags20KG > 0;
   }
 
   get hasBags25Kg() {
-    this.passengerSelected.forEach(x => x.bagStack.forEach(bag => bag.bagWeight == BagsWeight._25KG ? this.countBags25KG += 1 : this.countBags25KG += 0));
+    this.passengerSelected.forEach(x => x.bagStack.forEach(bag => bag.bagWeight == TypeBagsWeight._25KG ? this.countBags25KG += 1 : this.countBags25KG += 0));
 
     return this.countBags25KG > 0;
   } */
@@ -159,13 +159,13 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
   }
 
   get maxWeight() {
-    if (this.currentBag.bagWeight == BagsWeight._10KG) {
+    if (this.currentBag.typeBagWeight == TypeBagsWeight._10KG) {
       const lbs = 10 * 2.205;
 
       this.limitWeight = 10;
 
       return `10 KG / ${Math.trunc(lbs)} LB`;
-    } else if (this.currentBag.bagWeight == BagsWeight._15KG) {
+    } else if (this.currentBag.typeBagWeight == TypeBagsWeight._15KG) {
       const lbs = 15 * 2.205;
 
       this.limitWeight = 15;

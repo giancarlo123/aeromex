@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { BagsWeight } from '@app/enums';
+import { TypeBagsWeight } from '@app/enums';
 
 @Component({
   selector: 'am-bags-footer-count-bags',
@@ -8,7 +8,7 @@ import { BagsWeight } from '@app/enums';
 })
 export class AmBagsFooterCountBagsComponent implements OnInit {
 
-  @Input() bagWeight: BagsWeight = BagsWeight._20KG;
+  @Input() bagWeight: TypeBagsWeight = TypeBagsWeight._20KG;
   @Input() count: number = 0;
 
   labelWeight:string = '';
@@ -21,7 +21,7 @@ export class AmBagsFooterCountBagsComponent implements OnInit {
 
   init(){
     this.labelWeight = 'bagsSelection.table.footer.'
-    this.labelWeight += this.bagWeight == BagsWeight._20KG ? 'bags20Kg' : this.bagWeight == BagsWeight._25KG? 'bags25Kg' : 'bags32Kg';
+    this.labelWeight += this.bagWeight == TypeBagsWeight._20KG ? 'bags20Kg' : this.bagWeight == TypeBagsWeight._25KG? 'bags25Kg' : 'bags32Kg';
   }
 
 }

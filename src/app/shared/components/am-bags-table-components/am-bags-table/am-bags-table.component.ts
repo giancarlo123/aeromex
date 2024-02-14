@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {BagsWeight, FARES_FAMILY, StatusBag} from "@app/enums";
+import {TypeBagsWeight, FARES_FAMILY, StatusBag} from "@app/enums";
 import { BagAncillarieInt, BagPassangerInt, ExtrasBagsAncillarieInt } from '@app/interfaces';
 import { Passenger } from '@app/models';
 import { Bags20kgOnlyWebAppModalComponent } from '@app/shared/modals/bags-20kg-only-web-app-modal/bags-20kg-only-web-app-modal.component';
@@ -35,7 +35,7 @@ export class AmBagsTableComponent implements OnInit {
   bags20KGPaid:BagPassangerInt[];
   bags25KGPaid:BagPassangerInt[];
   bags32KGPaid:BagPassangerInt[];
-  BagsWeight = BagsWeight; //Enumeracion para usar en el html
+  BagsWeight = TypeBagsWeight; //Enumeracion para usar en el html
   currencyCodeBags: string;
   isViewPremier: boolean = false;
   StatusBag = StatusBag; //Enumeracion para usar en el html
@@ -94,11 +94,11 @@ export class AmBagsTableComponent implements OnInit {
   }
 
   //Función que permite tener el tota de maletas seleccionadas por tipo de peso
-  totalBagsForWeight(bagWeight: BagsWeight){
+  totalBagsForWeight(bagWeight: TypeBagsWeight){
     let total = 0;
 
     this.passengers.map(passenger => {
-      total += passenger.bagStack.filter(bag=> bag.bagWeight == bagWeight && bag.selected)?.length || 0
+      total += passenger.bagStack.filter(bag=> bag.typeBagWeight == bagWeight && bag.selected)?.length || 0
     });
 
     return total;
@@ -112,9 +112,9 @@ export class AmBagsTableComponent implements OnInit {
     this.passengers.forEach((passenger, index) => {
       console.log(`pasajero ${index}`, passenger);
 
-      this.bags20KGPaid.push(...passenger.bagsPrePaid(BagsWeight._20KG));
-      this.bags25KGPaid.push(...passenger.bagsPrePaid(BagsWeight._25KG));
-      this.bags32KGPaid.push(...passenger.bagsPrePaid(BagsWeight._32KG));
+      this.bags20KGPaid.push(...passenger.bagsPrePaid(TypeBagsWeight._20KG));
+      this.bags25KGPaid.push(...passenger.bagsPrePaid(TypeBagsWeight._25KG));
+      this.bags32KGPaid.push(...passenger.bagsPrePaid(TypeBagsWeight._32KG));
     });
   }
 

@@ -47,10 +47,10 @@
 <app-am-footer
     (back)="onBack()"
     (continue)="onContinue()"
-    [isDisbaleContinue]="weight <= 0 ? true : false"
+    [isDisbaleContinue]="isDisabledContinue"
     [showBack]="true"
     [showContinue]="true"
-    textContinue="CONTINUAR"
+    [textContinue]="textButtonContinue"
     textOnBack="REGRESAR"
     [weightBag]="true"
     [totalWeigthBag]="totalWeigthBag"

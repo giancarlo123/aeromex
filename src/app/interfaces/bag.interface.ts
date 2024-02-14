@@ -1,15 +1,15 @@
-import { BagsWeight, StatusBag } from "@app/enums";
+import { TypeBagsWeight, StatusBag } from "@app/enums";
 import { AncillaryInt, CurrencyValueInt, TaxDetails } from "./api-response.interface";
 
 export interface BagStackInt {
-  bagWeight?: BagsWeight;
+  bagWeight?: TypeBagsWeight;
   legCode: string;
   weight?: string;
 }
 
 export interface BagPassangerInt extends AncillaryInt {
   idBag: string;
-  bagWeight: BagsWeight;
+  typeBagWeight: TypeBagsWeight;
   paid: boolean;
   statusBag: StatusBag;
   isExtraWeight?: boolean;
