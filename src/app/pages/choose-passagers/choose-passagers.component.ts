@@ -166,8 +166,8 @@ export class ChoosePassagersComponent implements OnInit {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {
         if (this.hasPassengerDocv) {
-          const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
-          this._passengerService.setPositionCurrentPassenger(indexPassenger);
+          const indexPassenger = this.passengerToSeleccion.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
+          this._passengerService.setPositionCurrentPassenger(indexPassenger -1);
           return true
         }
       }
@@ -179,8 +179,8 @@ export class ChoosePassagersComponent implements OnInit {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {
         if (this.hasPassengerFlowInternational) {
-          const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
-          this._passengerService.setPositionCurrentPassenger(indexPassenger);
+          const indexPassenger = this.passengerToSeleccion.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
+          this._passengerService.setPositionCurrentPassenger(indexPassenger -1);
           return true
         }
       }
