@@ -11,7 +11,6 @@ import {GlobalsService} from "@services/globals.service";
 export class AmpassengerButtonSelectComponent implements OnInit {
   @Input() passanger: Passenger;
   @Input() fareFamilyTextColor: string;
-  @Input() fareFamily: string;
   @Output() selected: EventEmitter<any> = new EventEmitter<any>();
   iconFareSeat: string = ''
   textFareSeatInfo: string = ''
@@ -23,11 +22,13 @@ export class AmpassengerButtonSelectComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.getSeatFare(this.passanger.seats[0]?.code, this.passanger.checkinSelected)
+    this.getSeatFare(this.passanger.seats[0]?.code)
   }
+
   onSelect(passenger: Passenger) {
     this.selected.emit(passenger);
   }
+
   getImageBagsUsed(quantity) {
     if (quantity > 0) {
       return 'Checked_Bag_Used'
@@ -40,26 +41,26 @@ export class AmpassengerButtonSelectComponent implements OnInit {
     return quantity > 0 ? 'Equipaje documentado': 'Sin equipaje documentado';
 
   }
-  getSeatFare(codeSeat, checkinSelected) {
+  getSeatFare(codeSeat) {
     const getSeatInformation = this.seatMap[0]?.getInfoSeat(codeSeat)
-    this.getInformationSeat(getSeatInformation, checkinSelected);
+    this.getInformationSeat(getSeatInformation);
   }
 
-  getInformationSeat(seat, checkinSelected) {
+  getInformationSeat(seat) { 
     if (seat.section == 1) {
-      this.iconFareSeat = checkinSelected ? 'F_PREMIER_ICON_2' : 'F_PREMIER_ICON';
+      this.iconFareSeat = 'F_PREMIER';
       this.textFareSeatInfo = 'Premiere ' + seat.code;
     } else if (seat.section == 2) {
-      this.iconFareSeat = checkinSelected ? 'seat_selection_amplus' : 'seat_selection';
+      this.iconFareSeat = 'F_AMPLUS';
       this.textFareSeatInfo = 'AM Plus ' + seat.code;
     } else if (seat.section == 3) {
-      this.iconFareSeat = checkinSelected ? 'seat_selection_amplus' : 'seat_selection';
+      this.iconFareSeat = 'F_AMPLUS';
       this.textFareSeatInfo = 'Preferred ' + seat.code;
     } else if (seat.section == 4) {
-      this.iconFareSeat = checkinSelected ? 'F_CLASSIC_ICON' : 'seat_selection';
+      this.iconFareSeat = 'F_CLASSIC';
       this.textFareSeatInfo = 'Asiento regular ' + seat.code;
     } else {
-      this.iconFareSeat = checkinSelected ? 'seat_selection_amplus' : 'seat_selection';
+      this.iconFareSeat = 'seat_selection';
       this.textFareSeatInfo = 'Asiento regular incluido';
     }
   }

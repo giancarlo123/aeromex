@@ -17,9 +17,8 @@
       <div class="d-flex flex-row ml-5 image-size">
         <div class="am-title">
           <img
-          *ngIf="fareFamily"
           class="am-image-title"
-          src="../../../assets/images/fares/F_{{fareImage}}.svg"
+          src="../../../assets/images/fares/F_{{fareImage}}_w.svg"
           alt="fareFamily">
           <span class="am-text-title">
             {{ fareFamily | translate }}
@@ -40,8 +39,7 @@
           </div>
           <div class="am-title">
             <img class="am-image-subtitle"
-            *ngIf="fareFamily"
-            src="../../../assets/images/fares/F_{{fareImageIcon}}.svg"
+            src="../../../assets/images/fares/F_{{fareImageIcon}}_w.svg"
             alt="text">
             <span class="am-text-subtitle">
               {{text2 | translate}}
@@ -58,12 +56,11 @@
         (selected)="validateCheck($event)"
         [passanger]="passanger"
         [fareFamilyTextColor]="fareFamilyTextColor"
-        [fareFamily]="fareFamily"
       ></am-passenger-button-select>
     </form>
 
   </div>
-  <div [ngStyle]="{'position':'absolute','bottom': passengers.length >= 3 ? 'calc(40% - 340px)' : '15%' }" style=" bottom: calc(40% - 340px);">
+  <div [ngStyle]="{'position':'absolute','bottom': passengerLength >= 3 ? 'calc(40% - 340px)' : '15%' }">
   <button class="btnFrecuentFlyer" (click)="openFrecuentFlyerModal()">
     AGREGAR NÚMERO DE VIAJERO FRECUENTE
   </button>
