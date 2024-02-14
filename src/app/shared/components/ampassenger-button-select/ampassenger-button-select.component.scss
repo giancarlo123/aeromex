@@ -87,6 +87,9 @@
   .am-text{
     color:#004990
   }
+  .fs-26px {
+    font-size: 26px;
+  }
 
   .am-text-PREMIER {
     color:rgba(86, 66, 147, 1);
@@ -172,6 +175,7 @@
   text-overflow: ellipsis;
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
 .am-text-PREMIER {
@@ -213,4 +217,9 @@
   height: 30px;
   margin-right: 10px;
   margin-bottom: 5px;
+}
+
+.am-image-child {
+  height: 27px;
+  width: 27px;
 }
