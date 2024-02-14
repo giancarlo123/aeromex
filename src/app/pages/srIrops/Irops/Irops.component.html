@@ -6,7 +6,7 @@
 <div class="Irops">
   <div id="srIropsAlertChange col-md-12" class="row w-100" style="position: relative;">
     <flight-status-alert
-      [isCancel]="segCancel ? true : false"
+      [typeAlert]="segCancel ? typeIrops.CANCELED : typeIrops.DELAYED"
     ></flight-status-alert>
   </div>
   <div id="headerIrops" class="row w-100" style="margin-top: 103px;">
@@ -23,7 +23,7 @@
         <div class="srIrops-contentTextHeader">
           <div id="titleHeaderIrops" class="srIrops-title text-am-white fs-64px fw-medium-x lh-74px">
             <title-irops-view
-              [caseTitle]="segCancel ? 1 : 2"
+              [caseTitle]="segCancel ? typeIrops.CANCELED : typeIrops.DELAYED"
               [data]=""
             ></title-irops-view>
             <!-- <div *ngIf="srIropsCtrl.titulo.caso == 2">
@@ -34,7 +34,7 @@
           <div id="descriptionHeaderIrops" class="srIrops-description text-am-white fs-24px fw-regular lh-34px">
             <!-- srIropsCtrl.subtitulo == 1 -->
             <subtitle-irops-view
-              [subtitle]="segCancel ? 1 : 2"
+              [subtitle]="segCancel ? typeIrops.CANCELED : typeIrops.DELAYED"
             ></subtitle-irops-view>
           </div>
         </div>
