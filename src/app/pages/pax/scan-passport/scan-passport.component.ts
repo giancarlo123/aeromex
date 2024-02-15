@@ -49,7 +49,8 @@ export class ScanpassportComponent implements OnInit, OnDestroy {
   }
 
   initPassenger(){
-    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    const passengersSelections = this._passengerService.passengersSelections;
+    this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
     this.currentPassenger.paxInfo.passportDocument = undefined;
     //this._passengerService.setPassenger(this.currentPassenger);
   }
@@ -79,7 +80,7 @@ export class ScanpassportComponent implements OnInit, OnDestroy {
   }
 
   onBack() {
-    this._router.navigate(['/flight-info'])
+    this._router.navigate(['/choose-passagers'])
   }
   //#endregion Events
 

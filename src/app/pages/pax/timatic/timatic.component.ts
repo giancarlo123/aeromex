@@ -35,7 +35,7 @@ export class TimaticComponent implements OnInit {
     ) { }
 
   ngOnInit(): void {
-    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
     const timaticInformation = this.currentPassenger?.paxInfo?.timaticInformation || null;
 
     this.timaticForm = this.formBuilder.group({

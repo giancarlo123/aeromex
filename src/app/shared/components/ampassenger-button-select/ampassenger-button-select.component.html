@@ -12,6 +12,7 @@
       Check-in Completo
     </label>
   </div>
+
   <label class="am-checkbox-wrapper">
     <input
       type="checkbox"
@@ -34,12 +35,24 @@
           <span
             class="am-child"
             *ngIf="passanger.hasInfant"> +1
-                <img
+                  <img 
+                  class="am-image-child" 
+                  *ngIf="passanger.checkinSelected" 
+                  src="./assets/images/infant_b.svg" 
+                  alt="infant">
+                  <img
+                 *ngIf="!passanger.checkinSelected"
+                  class="am-image-child"
                   src="./assets/images/child.svg"
-                  alt="Child">
+                  alt="infant">
+              </span>
+              <span *ngIf="passanger.classificationPaxType == 'CHILD'" class="am-child fs-26px">
+                Menor
+                <img *ngIf="passanger.checkinSelected" class="am-image-child" src="./assets/images/child_b.svg" alt="">
+                <img *ngIf="!passanger.checkinSelected" class="am-image-child" src="./assets/images/child_w.svg" alt="">
               </span>
         </p>
-        <div *ngIf="fareFamily" class="am-information">
+        <div class="am-information">
           <div class="animate__animated_1 animate__zoomIn animate__faster">
                   <span
                     *ngIf="passanger.bagsUsed().length"
@@ -55,16 +68,19 @@
                   </span>
           </div>
           <div class="animate__animated animate__zoomIn animate__faster">
-           <!-- <ng-container >
-              {{getSeatFare(passanger.seats[0]?.code, passanger.checkinSelected)}}
-            </ng-container>-->
             <img
+              *ngIf="passanger.checkinSelected"
               class="am-image-icon-seat"
-              src="./assets/images/fares/{{iconFareSeat}}.svg"
+              src="./assets/images/fares/{{iconFareSeat}}_b.svg"
+              alt="text">
+              <img
+              *ngIf="!passanger.checkinSelected"
+              class="am-image-icon-seat"
+              src="./assets/images/fares/{{iconFareSeat}}_w.svg"
               alt="text">
             <span [ngClass]="fareFamilyTextColor">
                     {{textFareSeatInfo}}
-                    </span>
+             </span>
           </div>
         </div>
       </div>

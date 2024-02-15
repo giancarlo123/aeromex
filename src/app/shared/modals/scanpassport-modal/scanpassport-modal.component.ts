@@ -50,7 +50,7 @@ export class ScanpassportModalComponent implements OnInit, OnDestroy {
 
   //#region Functions internals
   initPage() {
-    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
     this.initDevice();
     this.readPassport();
   }

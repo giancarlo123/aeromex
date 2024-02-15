@@ -61,8 +61,8 @@ export class ChoosePassagersComponent implements OnInit {
 
   ngOnInit(): void {
     this.fareWeight = this.passengers[0]?.freeBaggageAllowance?.carryOnWeightKG;
-    this.fareImage = this.selectedTrip.fareFamily;
-    this.fareImageIcon = this.selectedTrip.fareFamily !== 'PREMIER' ? this.selectedTrip.fareFamily : 'PREMIER_ICON';
+    this.fareImage = this.selectedTrip.fareFamily != null ? this.selectedTrip.fareFamily : 'CLASSIC';
+    this.fareImageIcon = this.selectedTrip.fareFamily !== 'PREMIER' ? this.fareImage : 'PREMIER_CROWN';
     this.continue = true;
     this.isDisable = false;
     this.selectedTrip.fareFamily
@@ -94,6 +94,11 @@ export class ChoosePassagersComponent implements OnInit {
         this.text2 = 'fares.AMPlus.fareAMPlusSeat';
         this.fareFamilyTextColor = 'am-text';
         break;
+        default:
+          this.fareFamily = 'fares.Classic.fareFamily';
+          this.text1 = 'fares.Classic.fareClassicBenefit';
+          this.text2 = 'fares.Classic.fareClassicSeat';
+          this.fareFamilyTextColor = 'am-text';
     }
   }
 
@@ -121,7 +126,9 @@ export class ChoosePassagersComponent implements OnInit {
     return passengersSelect
   }
 
-
+  get passengerLength() {
+    return this.passengers.filter(x => x.paxType !== "INFANT").length;
+  }
 
   doContinue(): void {
     const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
@@ -166,8 +173,8 @@ export class ChoosePassagersComponent implements OnInit {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {
         if (this.hasPassengerDocv) {
-          const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
-          this._passengerService.setPositionCurrentPassenger(indexPassenger);
+          const indexPassenger = this.passengerToSeleccion.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
+          this._passengerService.setPositionCurrentPassenger(indexPassenger -1);
           return true
         }
       }
@@ -179,8 +186,8 @@ export class ChoosePassagersComponent implements OnInit {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {
         if (this.hasPassengerFlowInternational) {
-          const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
-          this._passengerService.setPositionCurrentPassenger(indexPassenger);
+          const indexPassenger = this.passengerToSeleccion.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
+          this._passengerService.setPositionCurrentPassenger(indexPassenger -1);
           return true
         }
       }
@@ -289,50 +296,5 @@ export class ChoosePassagersComponent implements OnInit {
     });
     this.isDisable = numSelected <= 0;
   }
-
-  /*getCopyBagsUsed(quantity) {
-    if (quantity > 0) {
-      return 'Equipaje documentado'
-    } else {
-      return 'Sin equipaje documentado'
-    }
-  }*/
-
-  /*getImageBagsUsed(quantity) {
-    if (quantity > 0) {
-      return 'Checked_Bag_Used'
-    } else {
-      return 'Checked_Bag_none'
-    }
-  }*/
-
-  /*getSeatFare(codeSeat, checkinSelected) {
-    const getSeatInformation = this.seatMap[0]?.getInfoSeat(codeSeat)
-    return this.getInformationSeat(getSeatInformation, checkinSelected);
-  }
-
-  getInformationSeat(seat, checkinSelected) {
-    if (seat.section == 1) {
-      this.iconFareSeat = checkinSelected ? 'F_PREMIER_ICON_2' : 'F_PREMIER_ICON';
-      this.textFareSeatInfo = 'Premiere ' + seat.code;
-    } else if (seat.section == 2) {
-      this.iconFareSeat = checkinSelected ? 'seat_selection_amplus' : 'seat_selection';
-      this.textFareSeatInfo = 'AM Plus ' + seat.code;
-    } else if (seat.section == 3) {
-      this.iconFareSeat = checkinSelected ? 'seat_selection_amplus' : 'seat_selection';
-      this.textFareSeatInfo = 'Preferred ' + seat.code;
-    } else if (seat.section == 4) {
-      this.iconFareSeat = checkinSelected ? 'F_CLASSIC_ICON' : 'seat_selection';
-      this.textFareSeatInfo = 'Asiento regular ' + seat.code;
-    } else {
-      this.iconFareSeat = checkinSelected ? 'seat_selection_amplus' : 'seat_selection';
-      this.textFareSeatInfo = 'Asiento regular incluido';
-    }
-  }*/
-
-  /*getClassFareSeat() {
-    return this.fareFamilyTextColor;
-  }*/
-
 }
 

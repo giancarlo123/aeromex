@@ -87,12 +87,12 @@ export class ImportantInfoComponent implements OnInit {
   }
 
   get hasPassengerToCheckIn() {
-    let passengersSelect = this.passengers.find((selected) => selected.checkinSelected == true && !selected.checkinStatus);
+    let passengersSelect = this._passengerService.passengersSelections.find((selected) => selected.checkinSelected == true && !selected.checkinStatus);
     return passengersSelect ? true : false;
   }
 
   get hasPassengerFlowInternational() {
-    let passengersSelect = this.passengers.find((selected) => selected.internationFlow.stackViewsInternational.length > 0);
+    let passengersSelect = this._passengerService.passengersSelections.find((selected) => selected.internationFlow.stackViewsInternational.length > 0);
     return passengersSelect
   }
 
@@ -109,7 +109,7 @@ export class ImportantInfoComponent implements OnInit {
   initPage() {
     this.pnrLookup = this._globalServ.getPNRLookup();
     this.passengers = this._globalServ.getPassengers();
-    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
   }
 
   hasPassengerToDocumentScan() {
@@ -134,7 +134,6 @@ export class ImportantInfoComponent implements OnInit {
 
   onContinue(): void {
     const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
-    console.log(passangerList);
     this._passengerService.setPassengerSelection(passangerList);
     if (passangerList.length) {
       if (this.navigateToDocv()) {
@@ -161,7 +160,7 @@ export class ImportantInfoComponent implements OnInit {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {
         if (this.hasPassengerDocv) {
-          const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
+          const indexPassenger = this._passengerService.passengersSelections.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
           this._passengerService.setPositionCurrentPassenger(indexPassenger);
           return true
         }
@@ -174,7 +173,7 @@ export class ImportantInfoComponent implements OnInit {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {
         if (this.hasPassengerFlowInternational) {
-          const indexPassenger = this.passengers.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
+          const indexPassenger = this._passengerService.passengersSelections.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
           this._passengerService.setPositionCurrentPassenger(indexPassenger);
           return true
         }
