@@ -31,6 +31,10 @@ export class LookUpPnrService {
     const { flightItineraryType } = this.reservation;
     switch (flightItineraryType) {
       case FLIGHT_ITINERARY_TYPE.ONEWAY:
+        if(validateIropsFlow(this.reservation)){ //propuesta
+          //mostrar modal
+          // this.showModalIrops = true;
+        }
         this._globalService.setReservation(this.reservation);
         let trip: any = lookUp[0].segments[0];
         this._globalService.setSelectedTrip(trip);

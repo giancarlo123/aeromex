@@ -10,7 +10,7 @@ export class ItineraryAfectedIropsViewComponent implements OnInit {
   /* Hardcore */
   isAfected = true;
   comodin = true;
-  iropEligibility = true;
+  iropEligibility = false;
   /* end: Hardcore */
 
   @Input() segModify: any;
