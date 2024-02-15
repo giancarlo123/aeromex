@@ -63,7 +63,7 @@ export class GlobalsService {
   pnrLookUpApi: PNRCollectionInt;
   pnrLookUp: Array<Reservation> = [];
   selectedTrip: Segment | null = null;
-  passengersTrip: Array<Passenger> = [];
+  //passengersTrip: Array<Passenger> = [];
   seapMapInfoArray: Array<SeatMap> = [];
   passengerSelected: Passenger | null = null;
   passportInfoToPnrLookUp: PassportInfoInt;
@@ -178,18 +178,18 @@ export class GlobalsService {
   }
 
   getPassengers(): Array<Passenger> {
-    if (this.passengersTrip.length > 0) {
-      return this.passengersTrip;
+    if (this.reservation?.passengers?.length > 0) {
+      return this.reservation.passengers;
     }
     let sessionPassengerTrip = this.getReservation().passengers;//sessionStorage.getItem('passengers') || '';
     //sessionPassengerTrip = sessionPassengerTrip ? JSON.parse(sessionPassengerTrip) : [];
-    this.passengersTrip = [];
+    let passengersTrip = [];
     for(let passenger of sessionPassengerTrip){
       let passenger_ = new Passenger();
       Object.assign(passenger_,passenger);
-      this.passengersTrip.push(passenger_);
+      passengersTrip.push(passenger_);
     }
-    return this.passengersTrip;
+    return passengersTrip;
   }
 
   //set boardingPass
@@ -230,15 +230,15 @@ export class GlobalsService {
     this.selectedTrip = null;
     sessionStorage.removeItem('selectedTrip');
   }
-  clearPassengers(): void {
+  /*clearPassengers(): void {
     this.passengersTrip = [];
     sessionStorage.removeItem('passengers');
-  }
+  }*/
 
   clearAll() {
     this.clearPNRLookUp();
     this.clearSelectTrip();
-    this.clearPassengers();
+    //this.clearPassengers();
     this.clearDataPassportInfoToPnrLookUp();
   }
 

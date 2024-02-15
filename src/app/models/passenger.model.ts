@@ -213,6 +213,7 @@ export class Passenger {
 
   //Función que permite generar la pila de maletas
   private getStackBags() {
+    this.bagsMaxAllowableWeight = 45;
     //region maletas incluidas
     const includeBags = this.getBagsInclude(this.freeBaggageAllowancePerLegsArray, this.freeBaggageAllowance);
     const {bagsChecked,bagsCarryOn} = includeBags;
