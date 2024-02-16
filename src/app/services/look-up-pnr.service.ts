@@ -29,48 +29,44 @@ export class LookUpPnrService {
     this._globalService.setPNRLookUp(lookUp);
     this.reservation = lookUp[0];
     const { flightItineraryType } = this.reservation;
-    switch (flightItineraryType) {
-      case FLIGHT_ITINERARY_TYPE.ONEWAY:
-        if(validateIropsFlow(this.reservation)){ //propuesta
-          //mostrar modal
-          // this.showModalIrops = true;
-        }
-        this._globalService.setReservation(this.reservation);
-        let trip: any = lookUp[0].segments[0];
-        this._globalService.setSelectedTrip(trip);
-        if (this.reservation.passengers[0].paxType == PAX_TYPE.CHILD) {
-          this._router.navigate(['notice-child']);
-        }  if (this.reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
-          this._router.navigate(['/notice-boardingpass']);
-        } else {
-          //this._router.navigate(['/notice-boardingpass']);
-          this._router.navigate(['/flight-info']);
-        }
-        break;
-      case FLIGHT_ITINERARY_TYPE.ROUNDTRIP: case FLIGHT_ITINERARY_TYPE.MULTICITY:
-        let tripSelected: Segment | null;
-        //busqueda de reservaciones abiertas
-        const openTrips = lookUp.filter(x => x.checkinStatus === CHECKIN_STATUS.OPEN);
-        tripSelected = openTrips?.reverse()[0].segments[0];
-        this._globalService.setSelectedTrip(tripSelected);
-        if (openTrips?.length > 1) {
-          this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
-        } else {
+
+    if (validateIropsFlow(this.reservation)) {
+      this._router.navigate(['/srIrops/iropsView']);
+    } else {
+      switch (flightItineraryType) {
+        case FLIGHT_ITINERARY_TYPE.ONEWAY:
+          this._globalService.setReservation(this.reservation);
+          let trip: any = lookUp[0].segments[0];
+          this._globalService.setSelectedTrip(trip);
           if (this.reservation.passengers[0].paxType == PAX_TYPE.CHILD) {
             this._router.navigate(['notice-child']);
-          }if (this.reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
+          } if (this.reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
             this._router.navigate(['/notice-boardingpass']);
           } else {
             //this._router.navigate(['/notice-boardingpass']);
             this._router.navigate(['/flight-info']);
           }
-          //vallidacion
-          if(validateIropsFlow(this.reservation)){ //propuesta
-            //mostrar modal
-            this.showModalIrops = true;
+          break;
+        case FLIGHT_ITINERARY_TYPE.ROUNDTRIP: case FLIGHT_ITINERARY_TYPE.MULTICITY:
+          let tripSelected: Segment | null;
+          //busqueda de reservaciones abiertas
+          const openTrips = lookUp.filter(x => x.checkinStatus === CHECKIN_STATUS.OPEN);
+          tripSelected = openTrips?.reverse()[0].segments[0];
+          this._globalService.setSelectedTrip(tripSelected);
+          if (openTrips?.length > 1) {
+            this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
+          } else {
+            if (this.reservation.passengers[0].paxType == PAX_TYPE.CHILD) {
+              this._router.navigate(['notice-child']);
+            } if (this.reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
+              this._router.navigate(['/notice-boardingpass']);
+            } else {
+              //this._router.navigate(['/notice-boardingpass']);
+              this._router.navigate(['/flight-info']);
+            }
           }
-        }
-        break;
+          break;
+      }
     }
   }
 
