@@ -1,17 +1,18 @@
 import { Reservation } from "@app/models";
 
 function validateIropsFlow(pnr: Reservation): Boolean {
-  let arrayAffects = [];
+  const SEGMENT_STATUS = ['SC', 'WK'];
+  let arrayAfects = [];
   let isElegible = false;
 
-  console.log('PNR ', pnr);
+  arrayAfects = pnr?.flightSummary.segments._collection.filter(
+    (seg) => ((((seg.segment.isChangeOds || seg.segment.isChangeOag) || SEGMENT_STATUS.includes(seg.segment.segmentStatus)) && (seg.segment.iropEligibility != null))
+              || (((seg.segment.isCancelOds || seg.segment.isCancelOag) || SEGMENT_STATUS.includes(seg.segment.segmentStatus)) && (seg.segment.iropEligibility != null && seg.segment.iropEligibility.isEligibility))
+  ));
 
-  arrayAffects = pnr.segments.filter(
-    (seg) => console.log('seg ', seg)
-    // (seg.isChangeOds || seg.isChangeOag || seg.isCancelOds || seg.isCancelOag || (seg.segmentStatus === 'WK' || seg.segmentStatus === 'SC'))
-  );
-
-  isElegible = arrayAffects.length > 0 && arrayAffects.find((fight) => fight.iropEligibility);
+  console.log('arrayAfects ', arrayAfects);
+  
+  isElegible = arrayAfects.length > 0 ? true : false;
 
   return isElegible;
 }

@@ -11,6 +11,7 @@ import { TYPE_IROPS } from '@app/enums/irops.enum';
   styleUrls: ['./Irops.component.scss']
 })
 export class IropsComponent implements OnInit {
+  typeIrops = TYPE_IROPS;
   segCancel: any;
   escalas = [];
   segModify = [];
@@ -19,11 +20,18 @@ export class IropsComponent implements OnInit {
   passegers: Passenger[] = [];
   reservation: Reservation;
   segments: any;
-  title = {
+  /* title = {
     case: 1,
     data: null
-  };
-  typeIrops = TYPE_IROPS;
+  }; */
+  firstSegment: any;
+  lastSegment: any;
+  firstAfected: any;
+  lastAfected: any;
+  // horarios: any;
+
+  isAfectedFirstSeg: any;
+  isAfectedLastSeg: any;
 
   constructor(
     private _globalService: GlobalsService,
@@ -33,9 +41,9 @@ export class IropsComponent implements OnInit {
   ngOnInit() {
     this.reservation = this._globalService.getReservation();
     this.passegers = this._globalService.getPassengers();
-    this.nameImg = this.reservation.flightSummary.arrivalAirport + '_large';
+    this.nameImg = this.reservation?.flightSummary?.arrivalAirport + '_large';
 
-    this.segments = this.reservation.flightSummary.segments;
+    this.segments = this.reservation?.flightSummary?.segments;
 
     this.segmentCanceled();
     if (!this.segCancel) {
@@ -44,41 +52,44 @@ export class IropsComponent implements OnInit {
   }
 
   segmentCanceled() {
-    console.log('Entre en segmentCanceled');
-
-    this.segCancel = this.segments._collection.find((element, i) => {
-      return element.segment && (element.segment.isCancelOds || element.segment.isCancelOag);
+    this.segCancel = this.segments?._collection.find((element, i) => {
+      return element?.segment && (element?.segment?.isCancelOds || element?.segment?.isCancelOag);
     });
   }
 
   segmentsAfected() {
-    console.log('Entre en segmentsAfected');
-
-    this.segments._collection.forEach((segmento, index) => {
-      const segment = segmento.segment;
+    this.segments?._collection.forEach((segmento, index) => {
+      const segment = segmento?.segment;
 
       if (this.checkSegmentIsAffected(segment)) {
         this.segModify.push(segment);
       } else {
-        const cityCode1 = segment.departureCityCode;
-        const cityCode2 = segment.arrivalCityCode;
+        const cityCode1 = segment?.departureCityCode;
+        const cityCode2 = segment?.arrivalCityCode;
 
         this.segNotModify.push(`${cityCode1}-${cityCode2}`);
       }
 
-      if (index > 0 && index <= (this.segments._collection.length - 1)) {
+      if (index > 0 && index <= (this.segments?._collection?.length - 1)) {
         this.escalas.push({
-          iataDeparture: segment.departureCityCode,
+          iataDeparture: segment?.departureCityCode,
           isAffected: this.checkSegmentIsAffected(segment) ? true : false,
         });
       }
     });
 
-    console.log('segModify ', this.segModify);
+    this.firstSegment = this.segments?._collection[0]?.segment;
+    this.lastSegment = this.segments?._collection[this.segments?._collection?.length - 1]?.segment;
+    this.firstAfected = this.segments?._collection.find((s) => this.checkSegmentIsAffected(s?.segment));
+    this.lastAfected = this.segModify?.length > 0 ? this.segModify[this.segModify?.length - 1] : null;
+    // horarios = getHorario(modificados, segments);
+
+    this.isAfectedFirstSeg = this.checkSegmentIsAffected(this.firstSegment);
+    this.isAfectedLastSeg = this.checkSegmentIsAffected(this.lastSegment);
   }
 
   checkSegmentIsAffected(segment) {
-    return segment && segment.flightsNewInfo;
+    return segment && segment?.flightsNewInfo;
   }
 
   onCheckIn() {
