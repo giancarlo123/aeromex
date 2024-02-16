@@ -7,7 +7,10 @@ import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE, PAX_TYPE } from '@app/enums';
 import { Router } from '@angular/router';
 import { MessagesService } from './messages.service';
 import { CodesError, TypesErrors } from '@app/enums/errors.enum';
-import { validateIropsFlow } from "@utils/functions/srIrops";
+import { validateIropsFlow, showIropCancel } from "@utils/functions/srIrops";
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { IropsonoElegibleModalComponent } from '@app/shared/modals/irops/IropsonoElegibleModal.component';
+import { AdminService } from './admin.service';
 
 @Injectable({
   providedIn: 'root'
@@ -23,6 +26,8 @@ export class LookUpPnrService {
     private _globalService: GlobalsService,
     private _router: Router,
     private _message: MessagesService,
+    private modalService: NgbModal,
+    private _adminService: AdminService
   ) { }
 
   successLookUpPnr = (lookUp: Reservation[]) => {
@@ -30,7 +35,19 @@ export class LookUpPnrService {
     this.reservation = lookUp[0];
     const { flightItineraryType } = this.reservation;
 
-    if (validateIropsFlow(this.reservation)) {
+    if (showIropCancel(this.reservation) && this._adminService.admin.showIrops) {
+      const modalRef = this.modalService.open(IropsonoElegibleModalComponent,
+        {
+          centered: true,
+          size: 'lg',
+          backdrop : 'static',
+          keyboard : false,
+        });
+      // modalRef.result.then(res => {
+      //   this._router.navigate(['/'])
+      // })
+    }
+    else if (validateIropsFlow(this.reservation) && this._adminService.admin.showIrops) {
       this._router.navigate(['/srIrops/iropsView']);
     } else {
       switch (flightItineraryType) {

@@ -32,7 +32,18 @@ function getTime(dateTime): String {
   return time;
 }
 
+function showIropCancel(pnr: Reservation): Boolean {
+  const SEGMENT_STATUS = ['SC', 'WK'];
+  const arrayCollection = pnr?.flightSummary?.segments?._collection;
+  const passengersNotEligible =  pnr?.passengers?.find((p) => !p.isEligibleToCheckin);
+  const filterIropEligibility = arrayCollection.filter(x => !x.segment.iropEligibility?.isEligibility || passengersNotEligible);
+  const isIropCancel = filterIropEligibility.some(x => (x.segment.isCancelOds || x.segment.isCancelOag) || SEGMENT_STATUS.includes(x.segment.segmentStatus))
+
+  return isIropCancel;
+}
+
 export {
   validateIropsFlow,
-  getTime
+  getTime,
+  showIropCancel
 };

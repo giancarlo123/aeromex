@@ -131,6 +131,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
         this.pnrLookupFailureCount++;
       },
       complete: ()=> {
+        this.loading = false;
       },
     });
     this.suscribtions.push(suscribeMember);
