@@ -1,17 +1,15 @@
 import { Reservation } from "@app/models";
 
 function validateIropsFlow(pnr: Reservation): Boolean {
-  let arrayAffects = [];
+  const SEGMENT_STATUS = ['SC', 'WK'];
+  let arrayAfects = [];
   let isElegible = false;
 
-  console.log('PNR ', pnr);
-
-  arrayAffects = pnr.segments.filter(
-    (seg) => console.log('seg ', seg)
-    // (seg.isChangeOds || seg.isChangeOag || seg.isCancelOds || seg.isCancelOag || (seg.segmentStatus === 'WK' || seg.segmentStatus === 'SC'))
+  arrayAfects = pnr?.flightSummary?.segments?._collection.filter(
+    (seg) => ((seg.segment.isChangeOds || seg.segment.isChangeOag || seg.segment.isCancelOds || seg.segment.isCancelOag) || SEGMENT_STATUS.includes(seg.segment.segmentStatus)) && (seg.segment.iropEligibility != null)
   );
 
-  isElegible = arrayAffects.length > 0 && arrayAffects.find((fight) => fight.iropEligibility);
+  isElegible = arrayAfects.length > 0 ? true : false;
 
   return isElegible;
 }
@@ -31,7 +29,18 @@ function getTime(dateTime): String {
   return time;
 }
 
+function showIropCancel(pnr: Reservation): Boolean {
+  const SEGMENT_STATUS = ['SC', 'WK'];
+  const arrayCollection = pnr?.flightSummary?.segments?._collection;
+  const passengersNotEligible =  pnr?.passengers?.find((p) => !p.isEligibleToCheckin);
+  const filterIropEligibility = arrayCollection.filter(x => !x.segment.iropEligibility?.isEligibility || passengersNotEligible);
+  const isIropCancel = filterIropEligibility.some(x => (x.segment.isCancelOds || x.segment.isCancelOag) || SEGMENT_STATUS.includes(x.segment.segmentStatus))
+
+  return isIropCancel;
+}
+
 export {
   validateIropsFlow,
-  getTime
+  getTime,
+  showIropCancel
 };

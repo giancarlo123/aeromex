@@ -131,6 +131,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
         this.pnrLookupFailureCount++;
       },
       complete: ()=> {
+        this.loading = false;
       },
     });
     this.suscribtions.push(suscribeMember);
@@ -174,24 +175,4 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
     }
   }
   //#endregion Events
-
-  showModalIrops(){
-    const modalRef = this.modalService.open(IropsonoElegibleModalComponent,
-      {
-        centered: true,
-        size: 'lg',
-        backdrop : 'static',
-        keyboard : false,
-        //windowClass: 'irops-modal'
-      }
-    );
-    modalRef.result
-      .then((res)=>{
-        console.log('es si');
-      });
-}
-
-  closeModal() {
-    //this.showModal = false;
-  }
 }
