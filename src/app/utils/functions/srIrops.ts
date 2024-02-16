@@ -5,13 +5,10 @@ function validateIropsFlow(pnr: Reservation): Boolean {
   let arrayAfects = [];
   let isElegible = false;
 
-  arrayAfects = pnr?.flightSummary.segments._collection.filter(
-    (seg) => ((((seg.segment.isChangeOds || seg.segment.isChangeOag) || SEGMENT_STATUS.includes(seg.segment.segmentStatus)) && (seg.segment.iropEligibility != null))
-              || (((seg.segment.isCancelOds || seg.segment.isCancelOag) || SEGMENT_STATUS.includes(seg.segment.segmentStatus)) && (seg.segment.iropEligibility != null && seg.segment.iropEligibility.isEligibility))
-  ));
+  arrayAfects = pnr?.flightSummary?.segments?._collection.filter(
+    (seg) => ((seg.segment.isChangeOds || seg.segment.isChangeOag || seg.segment.isCancelOds || seg.segment.isCancelOag) || SEGMENT_STATUS.includes(seg.segment.segmentStatus)) && (seg.segment.iropEligibility != null)
+  );
 
-  console.log('arrayAfects ', arrayAfects);
-  
   isElegible = arrayAfects.length > 0 ? true : false;
 
   return isElegible;
