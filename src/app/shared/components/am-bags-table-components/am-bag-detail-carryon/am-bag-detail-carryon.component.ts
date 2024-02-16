@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { BagsWeight, StatusBag } from '@app/enums';
+import { TypeBagsWeight, StatusBag } from '@app/enums';
 
 @Component({
   selector: 'am-bag-detail-carryon',
@@ -8,10 +8,10 @@ import { BagsWeight, StatusBag } from '@app/enums';
 })
 export class AmBagDetailCarryonComponent implements OnInit {
 
-  @Input() bagWeight: BagsWeight = BagsWeight._10KG;
+  @Input() bagWeight: TypeBagsWeight = TypeBagsWeight._10KG;
   @Input() count: number = 1;
 
-  BagsWeight = BagsWeight;
+  BagsWeight = TypeBagsWeight;
   constructor() { }
 
   ngOnInit(): void {

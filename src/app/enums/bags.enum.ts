@@ -3,7 +3,7 @@ export enum WeightUnit {
   KG = 'KG',
 }
 
-export enum BagsWeight {
+export enum TypeBagsWeight {
   _10KG = 1,
   _15KG,
   _20KG,
