@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {BagsWeight, FARES_FAMILY, StatusBag} from "@app/enums";
+import {TypeBagsWeight, FARES_FAMILY, StatusBag} from "@app/enums";
 import { BagAncillarieInt, BagPassangerInt, ExtrasBagsAncillarieInt } from '@app/interfaces';
 import { Passenger } from '@app/models';
 
@@ -18,7 +18,7 @@ export class AmBagsTableCarryonComponent implements OnInit {
    @Output() updateBags: EventEmitter<any> = new EventEmitter();
   // #endregion Vars input
 
-  BagsWeight = BagsWeight; //Enumeracion para usar en el html
+  BagsWeight = TypeBagsWeight; //Enumeracion para usar en el html
   currencyCodeBags: string;
   isViewPremier: boolean = false;
   StatusBag = StatusBag; //Enumeracion para usar en el html
@@ -72,11 +72,11 @@ export class AmBagsTableCarryonComponent implements OnInit {
   }
 
   //Función que permite tener el tota de maletas seleccionadas por tipo de peso
-  totalBagsForWeight(bagWeight: BagsWeight){
+  totalBagsForWeight(bagWeight: TypeBagsWeight){
     let total = 0;
 
     this.passengers.map(passenger => {
-      total += passenger.bagStackCarryon.filter(bag=> bag.bagWeight == bagWeight && bag.selected)?.length || 0
+      total += passenger.bagStackCarryon.filter(bag=> bag.typeBagWeight == bagWeight && bag.selected)?.length || 0
     });
 
     return total;

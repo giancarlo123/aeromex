@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BagsWeight, StatusBag } from '@app/enums';
+import { TypeBagsWeight, StatusBag } from '@app/enums';
 import { PnrLookUpMapper } from '@app/mappers';
 import { Segment } from '@app/models/cart/segment.model';
 import { Passenger } from '@app/models/passenger.model';
@@ -63,7 +63,7 @@ export class GlobalsService {
   pnrLookUpApi: PNRCollectionInt;
   pnrLookUp: Array<Reservation> = [];
   selectedTrip: Segment | null = null;
-  passengersTrip: Array<Passenger> = [];
+  //passengersTrip: Array<Passenger> = [];
   seapMapInfoArray: Array<SeatMap> = [];
   passengerSelected: Passenger | null = null;
   passportInfoToPnrLookUp: PassportInfoInt;
@@ -178,18 +178,18 @@ export class GlobalsService {
   }
 
   getPassengers(): Array<Passenger> {
-    if (this.passengersTrip.length > 0) {
-      return this.passengersTrip;
+    if (this.reservation?.passengers?.length > 0) {
+      return this.reservation.passengers;
     }
     let sessionPassengerTrip = this.getReservation().passengers;//sessionStorage.getItem('passengers') || '';
     //sessionPassengerTrip = sessionPassengerTrip ? JSON.parse(sessionPassengerTrip) : [];
-    this.passengersTrip = [];
+    let passengersTrip = [];
     for(let passenger of sessionPassengerTrip){
       let passenger_ = new Passenger();
       Object.assign(passenger_,passenger);
-      this.passengersTrip.push(passenger_);
+      passengersTrip.push(passenger_);
     }
-    return this.passengersTrip;
+    return passengersTrip;
   }
 
   //set boardingPass
@@ -230,15 +230,15 @@ export class GlobalsService {
     this.selectedTrip = null;
     sessionStorage.removeItem('selectedTrip');
   }
-  clearPassengers(): void {
+  /*clearPassengers(): void {
     this.passengersTrip = [];
     sessionStorage.removeItem('passengers');
-  }
+  }*/
 
   clearAll() {
     this.clearPNRLookUp();
     this.clearSelectTrip();
-    this.clearPassengers();
+    //this.clearPassengers();
     this.clearDataPassportInfoToPnrLookUp();
   }
 
@@ -282,7 +282,7 @@ export class GlobalsService {
     const reservation = this.getReservation();
     let existsPremierBags = undefined;
     if (reservation.flightSummary.fareFamily === 'PREMIER') {
-      existsPremierBags = passengers.find(x => x.bagStack.find(y => y.bagWeight == BagsWeight._32KG && !y.used));
+      existsPremierBags = passengers.find(x => x.bagStack.find(y => y.typeBagWeight == TypeBagsWeight._32KG && !y.used));
     }
     return existsPremierBags ? true : false;
   }
@@ -383,11 +383,11 @@ export class GlobalsService {
 
   buildCardBags(): CartRequestPNRInt {
     const bookedCartInts = this.getPassengers().map(x => {
-      const bags25kgToPay = x.bagStack.filter(x=> x.bagWeight == BagsWeight._25KG && x.statusBag == StatusBag.TO_PAY);
+      const bags25kgToPay = x.bagStack.filter(x=> x.typeBagWeight == TypeBagsWeight._25KG && x.statusBag == StatusBag.TO_PAY);
       let {extraBags} = this.getAncillaries();
       let ancillaries: AncillariesCartInt={_meta:{class: 'BookedTravelerAncillaryCollection'} ,_collection: []};
       for(let extra of extraBags){
-        const bagToPay = bags25kgToPay.find(x=> x.order == extra.order && x.bagWeight == BagsWeight._25KG && x.statusBag == StatusBag.TO_PAY);
+        const bagToPay = bags25kgToPay.find(x=> x.order == extra.order && x.typeBagWeight == TypeBagsWeight._25KG && x.statusBag == StatusBag.TO_PAY);
         const ancillariesCartInt: AncillaryCardInt = {
           _meta: {class:'TravelerAncillary'},
           legCode: '',
@@ -423,12 +423,12 @@ export class GlobalsService {
   buildCarryOnExraWeight(): CartRequestPNRInt {
     const bookedCartInts = this.getPassengers().map(x => {
 
-      const bagsCarryOnExtraWeight = x.bagStackCarryon.filter(x => (x.bagWeight == BagsWeight._10KG || x.bagWeight == BagsWeight._15KG ) && x.isExtraWeight);
+      const bagsCarryOnExtraWeight = x.bagStackCarryon.filter(x => (x.typeBagWeight == TypeBagsWeight._10KG || x.typeBagWeight == TypeBagsWeight._15KG ) && x.isExtraWeight);
       let { extraBags, extraBags20KG, carryOn } = this.getAncillaries();
       let ancillaries: AncillariesCartInt = { _meta:{ class: 'BookedTravelerAncillaryCollection' } ,_collection: [] };
 
       for(let extra of extraBags) {
-        const bagExtraCarryOn = bagsCarryOnExtraWeight.find(x => x.order == extra.order && (x.bagWeight == BagsWeight._10KG || x.bagWeight == BagsWeight._15KG )  && x.isExtraWeight);
+        const bagExtraCarryOn = bagsCarryOnExtraWeight.find(x => x.order == extra.order && (x.typeBagWeight == TypeBagsWeight._10KG || x.typeBagWeight == TypeBagsWeight._15KG )  && x.isExtraWeight);
 
         const ancillariesCartInt: AncillaryCardInt = {
           _meta: {class:'TravelerAncillary'},

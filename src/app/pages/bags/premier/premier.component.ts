@@ -6,7 +6,7 @@ import { Passenger, Reservation } from '@app/models';
 import { Router } from '@angular/router';
 import { GlobalsService } from '@app/services/globals.service';
 import { TranslateService } from '@ngx-translate/core';
-import { BagsWeight, StatusBag } from '@app/enums';
+import { TypeBagsWeight, StatusBag } from '@app/enums';
 import { ApiService } from '@app/services/api.service';
 import { BagAncillarieInt } from '@app/interfaces';
 import { PassengerService } from '@app/services/passenger.service';
@@ -52,32 +52,32 @@ export class PremierComponent implements OnInit {
   }
 
   get hasBags32Kg(){
-    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._32KG && !bag.used));
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.typeBagWeight == TypeBagsWeight._32KG && !bag.used));
     return existsBags ? true : false;
   }
 
   get existsBagsNotSelected(){
-    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._32KG && !bag.selected && !bag.used));
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.typeBagWeight == TypeBagsWeight._32KG && !bag.selected && !bag.used));
     return existsBags ? true : false;
   }
 
   get countBagsSelected(){
-    const existsBags = this.passengerSelected.filter(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._32KG && bag.selected && !bag.used));
+    const existsBags = this.passengerSelected.filter(x=> x.bagStack.find(bag=> bag.typeBagWeight == TypeBagsWeight._32KG && bag.selected && !bag.used));
     return existsBags?.length || 0;
   }
 
   get hasBags25KgNoPaid(){
-    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._25KG && !bag.used && !bag.redeemed && bag.statusBag == StatusBag.TO_PAY));
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.typeBagWeight == TypeBagsWeight._25KG && !bag.used && !bag.redeemed && bag.statusBag == StatusBag.TO_PAY));
     return existsBags ? true : false;
   }
 
   get hasBags25KgPrePaid(){
-    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._25KG && !bag.used && !bag.redeemed && bag.statusBag == StatusBag.PAID));
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.typeBagWeight == TypeBagsWeight._25KG && !bag.used && !bag.redeemed && bag.statusBag == StatusBag.PAID));
     return existsBags ? true : false;
   }
 
   get hasBags20Kg(){
-    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._20KG && !bag.used && bag.statusBag == StatusBag.PAID));
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.typeBagWeight == TypeBagsWeight._20KG && !bag.used && bag.statusBag == StatusBag.PAID));
     return existsBags ? true : false;
   }
 
@@ -86,10 +86,10 @@ export class PremierComponent implements OnInit {
     return existsBags ? true: false;
   }
 
-  getTotalBagsgSelected(bagWeight: BagsWeight) {
+  getTotalBagsgSelected(bagWeight: TypeBagsWeight) {
     let totalBags = 0;
     this.passengerSelected.map((passenger) => {
-      totalBags += passenger.bagStack.filter((bag) => bag.bagWeight == bagWeight && bag.selected)?.length || 0;
+      totalBags += passenger.bagStack.filter((bag) => bag.typeBagWeight == bagWeight && bag.selected)?.length || 0;
     });
 
     return totalBags;
@@ -151,7 +151,7 @@ export class PremierComponent implements OnInit {
     modalRef.componentInstance.options = {
       buyMoreBags: typeModal,
       hasPrePaidBags: this.hasBags25KgPrePaid || this.hasBags20Kg,
-      totalBags32: this.getTotalBagsgSelected(BagsWeight._32KG)
+      totalBags32: this.getTotalBagsgSelected(TypeBagsWeight._32KG)
     };
 
     if (typeModal) {

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { BagsWeight, FARES_FAMILY, StatusBag } from '@app/enums';
+import { TypeBagsWeight, FARES_FAMILY, StatusBag } from '@app/enums';
 import {BagAncillarieInt, BoardingPassResponseInt} from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
@@ -64,12 +64,12 @@ export class BagSelectionComponent implements OnInit {
   }
 
   get hasBags20Kg(){
-    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._20KG));
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.typeBagWeight == TypeBagsWeight._20KG));
     return existsBags ? true: false;
   }
 
   get hasBags32Kg(){
-    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._32KG));
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.typeBagWeight == TypeBagsWeight._32KG));
     return existsBags ? true: false;
   }
 
