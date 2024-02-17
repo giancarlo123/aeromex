@@ -47,6 +47,12 @@
         <new-flight-info-irops-view
           *ngIf="!segCancel"
           [segModify]="segModify"
+          [firstSegment]="firstSegment"
+          [lastSegment]="lastSegment"
+          [firstAfected]="firstAfected"
+          [lastAfected]="lastAfected"
+          [isAfectedFirstSeg]="isAfectedFirstSeg"
+          [isAfectedLastSeg]="isAfectedLastSeg"
         ></new-flight-info-irops-view>
         <itinerary-canceled-irops-view
           *ngIf="segCancel"
