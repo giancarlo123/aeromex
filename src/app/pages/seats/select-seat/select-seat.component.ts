@@ -55,7 +55,7 @@ export class SelectSeatComponent implements OnInit {
       (error: ErrorInt) => this.messages.errorMessage({title:`Code: ${error.error.code}`,text:error.error.msg}),
       () => {
         this.global.setSeatMap(resp);
-        let airplane = resp[0].segment.aircraftType;
+        let airplane = '7378'//resp[0].segment.aircraftType;
         airplane = this.airplaneMap = this.seatsServ.aircraftTypeMap(airplane)
         this.setAirplane(airplane);
         // ._collection[0].segment.aircraftType
