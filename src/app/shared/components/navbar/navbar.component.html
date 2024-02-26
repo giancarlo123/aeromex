@@ -12,7 +12,7 @@
     <div class="d-flex align-items-center">
       <div *ngIf="showStartOver" class="mx-2">
         <button class="AMNavbar_button-startover d-flex flex-row fs-20px text-center fw-regular align-items-center ml-3" (click)="onStarOver()" *ngIf="showStartOver">
-          <span class="mx-2"> <i class="fas fa-undo fa-rotate-90"></i></span><span>Start over</span>
+          <span class="mx-2"> <i class="fas fa-undo fa-rotate-90"></i></span><span>{{ 'startOver' | translate}}</span>
         </button>
       </div>
       <div class="divs-am-row mx-3" *ngIf="showLanguagesButton">

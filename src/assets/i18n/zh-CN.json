@@ -21,6 +21,8 @@
   "example": "Exemplo",
   "ticketNumber": "Número do bilhete",
   "space": "Espaço",
+  "startOver": "重新开始",
+
   "menuPassengerSelection": {
     "title": "您想做什么？"
   },
