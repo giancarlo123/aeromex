@@ -8,15 +8,15 @@ import { AirplaneBlock, SeatDivsInt } from '@interfaces/';
 })
 export class AmRowSeatComponent implements OnInit {
   @Input() seatDiv: AirplaneBlock
-  divs: SeatDivsInt[] = [];
-  styles = '';
+  divs: SeatDivsInt[] = [];  styles = '';
   rowsOfBlock: Array<any> = [];
   @Input() index
   constructor() {
   }
 
   ngOnInit(): void {
-    // console.log('[seatinfo]: ', this.seatDiv);
+    console.log('[seatinfo]: ', this.seatDiv);
+
     this.getSeats();
 
     const { sectionStyle } = this.seatDiv

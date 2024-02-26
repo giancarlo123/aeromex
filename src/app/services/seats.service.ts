@@ -108,13 +108,13 @@ export class SeatsService {
       case "773":
         return "77E";
       case "7M8":
-        return "738-M";
-        case "7378":
-        return "B737-8-166";
+        //return "738-M";
+      case "7378":
+          return "B737-8-166";
       case "7S8":
       case "38S":
       case "3S8":
-        return "738";
+       // return "738";
       case "77L":
         return "777";
       case "73H":
