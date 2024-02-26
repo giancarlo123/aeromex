@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Passenger, Reservation } from '@app/models';
+import { CartService } from '@app/services/cart.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { SeatsService } from '@app/services/seats.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -27,6 +28,7 @@ export class PaymentErrorComponent implements OnInit {
      private _seatService: SeatsService,
      private paymentService: PaymentDeviceService,
      private _passengerService: PassengerService,
+     private _cartService: CartService,
    ) {}
 
    ngOnInit(): void {
@@ -39,9 +41,6 @@ export class PaymentErrorComponent implements OnInit {
      this.reservation = this._globalService.getReservation();
      this.passengerSelected = this._passengerService.getPassengerSelection();
      this.language = this._traslateService.currentLang;
-     this.cart = this._globalService.getCart();
-     this.paymentService.clearTransactionData()
-     this.paymentService.cancelTransaction();
    }
 
    //#endregion Functions internals

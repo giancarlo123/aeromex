@@ -67,6 +67,7 @@
     <img src="./assets/images/boardingpass.png" alt="boardin passes">
   </div>
 </div>
+<app-am-loading *ngIf="loading"></app-am-loading>
 <app-am-footer *ngIf="showFooter"
   [showContinue]="true" [showOptionalButton]="true" [showBack]="true"
   [textContinue]="'FINALIZAR'" [textOptionalButton]="'CAMBIAR ASIENTOS'" [textOnBack]="'DOCUMENTAR EQUIPAJE'"

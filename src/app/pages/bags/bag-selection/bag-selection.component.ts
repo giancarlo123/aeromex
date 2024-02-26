@@ -60,7 +60,7 @@ export class BagSelectionComponent implements OnInit {
 
   get textContinue(){
     console.log("[BAGSTOPAY]: ", this.bagsToPay,"[HASPASSENGERTOCHECKIN]: " ,this.hasPassengerToCheckIn)
-    return this.bagsToPay ? 'CONTINUAR' : (this.hasPassengerToCheckIn ? 'CHECK-IN' : 'CONTINUAR')
+    return (this.bagsToPay || this.hasBagsCarryon) ? 'CONTINUAR' : (this.hasPassengerToCheckIn ? 'CHECK-IN' : 'CONTINUAR')
   }
 
   get hasBags20Kg(){
