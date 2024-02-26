@@ -602,6 +602,7 @@ export class Passenger {
       bag.commercialName= extraBags?.commercialName || '',
       bag.type= extraBags?.type || '',
       bag.currency= extraBags?.currency || undefined
+      bag.order = extraBags.order
     }else{
       if(bag.used){
         bag.statusBag = StatusBag.DOCUMENT;

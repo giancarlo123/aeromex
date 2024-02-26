@@ -39,9 +39,10 @@ export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
       }
   }
   disable(): void {
-    if (this.device)
+    if (this.device){
       this.device.OnDeviceEvent = null;
       this.device.disable();
+    }
   }
   listen(): Observable<any> {
     return this.listen$.asObservable();

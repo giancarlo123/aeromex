@@ -13,6 +13,7 @@ import {CommonModule} from "@angular/common";
 import {ATBPrinterDeviceService} from "@services/devices";
 import {BoardingPassResponseInt} from "@interfaces/*";
 import {PassengerService} from "@services/passenger.service";
+import { CartService } from '@app/services/cart.service';
 
 @Component({
   standalone: true,
@@ -43,6 +44,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
     private _apiService: ApiService,
     private ATBDevice: ATBPrinterDeviceService,
     private _passengerService: PassengerService,
+    private _cartService: CartService
   ) { }
 
   ngOnInit(): void {
@@ -80,7 +82,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
   }
 
   toSeats() {
-    this.cartPnrUpdate(this._globalService.buildCardPnr());
+    this.cartPnrUpdate(this._cartService.buildCartInit());
   }
 
   toBags() {
@@ -96,7 +98,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
     else {
         updateCartSelectedForCheckin().then(baggageDropOff, updateSelectedForCheckinFailure);
     }*/
-    this.cartPnrUpdate(this._globalService.buildCardPnr());
+    this.cartPnrUpdate(this._cartService.buildCartInit());
   }
 
   toBoardingPassesSuccess(response: BoardingPassResponseInt){

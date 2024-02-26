@@ -52,7 +52,7 @@ export class PaymentService {
             class: 'CurrencyValue'
           },
           currencyCode,
-          paymentAmount: payData.autInfo.approvedAmount
+          total: payData.autInfo.approvedAmount
         },
         cardHolderName: payData.cartInfo.cardHolderName,
         cardType: payData.cartInfo.cardType,
@@ -76,7 +76,6 @@ export class PaymentService {
   }
 
   setPaymentInfo(value: DataSaleInt) {
-
     this.paymentInfo = this.transformData(value);
   }
 
@@ -105,8 +104,6 @@ export class PaymentService {
         return "";
     }
   }
-
-
 
   private transformData(SALE: DataSaleInt): PaymentInfoInt {
     console.log("[SALE_transformData]", SALE);
