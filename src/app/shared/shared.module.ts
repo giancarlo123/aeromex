@@ -73,6 +73,9 @@ import { ErrorsModalDestinationComponent } from './modals/errors/errors-modal-de
 import { IropsAfectedNoKioskComponent } from './modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
 import { AmFlightInfoBannerComponent } from './components/am-flight-info-banner/am-flight-info-banner.component';
 import { ModalApllyInfoComponent } from './modals/modal-aplly-info/modal-aplly-info.component';
+import { AmRowPlaneComponent } from '@components/am_plane_config/am-row-plane/am-row-plane.component';
+import { AmSeatPlaneComponent } from './components/am_plane_config/am-seat-plane/am-seat-plane.component';
+import { AmMapPlaneComponent } from './components/am_plane_config/am-map-plane/am-map-plane.component';
 @NgModule({
   declarations: [
     NavbarComponent,
@@ -150,7 +153,10 @@ import { ModalApllyInfoComponent } from './modals/modal-aplly-info/modal-aplly-i
     BannerIropsViewComponent,
     IropsAfectedNoKioskComponent,
     AmFlightInfoBannerComponent,
-    ModalApllyInfoComponent
+    ModalApllyInfoComponent,
+    AmRowPlaneComponent,
+    AmSeatPlaneComponent,
+    AmMapPlaneComponent
   ],
     exports: [
         NavbarComponent,
@@ -222,7 +228,9 @@ import { ModalApllyInfoComponent } from './modals/modal-aplly-info/modal-aplly-i
         BannerIropsViewComponent,
         IropsAfectedNoKioskComponent,
         AmFlightInfoBannerComponent,
-        ModalApllyInfoComponent
+        ModalApllyInfoComponent,
+        AmRowPlaneComponent,
+        AmMapPlaneComponent
     ],
   imports: [
     TranslateModule,
