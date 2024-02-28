@@ -105,10 +105,46 @@ footer {
   right: 660px;
 }
 
+.am-plane2 {
+  position: relative;
+  right: 1100px;
+  width: 230%;
+  z-index: 0;
+}
+
+.am-seati{
+  position: relative;
+  right: 1100px;
+  width: 230%;
+  z-index: 10;
+}
+
 .am-seats {
   position: relative;
-  top: 412px;
-  left: 115px;
+  width: 45px;
+  height: 57px;
+  top: 555px;
+  left: 245px;
+  z-index: 10;
+}
+
+.am-seats-row {
+  position: relative;
+  width: 285px;
+  height: 57px;
+  top: 555px;
+  left: 245px;
+  justify: space-between;
+  z-index: 10;
+}
+
+.am-seats-row1 {
+  position: relative;
+  width: 285px;
+  height: 57px;
+  top: 600px;
+  left: 245px;
+  justify: space-between;
   z-index: 10;
 }
 

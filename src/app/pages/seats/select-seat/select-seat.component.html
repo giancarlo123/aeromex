@@ -58,14 +58,13 @@
 
 
 <section class="am-seat-view">
-  <div id="airplane" #airplane>
-    <div class="am-map">
-      <div class="am-seats d-flex flex-column" *ngIf="seatMap && seatMap.seatBlocks">
+    <!--<div id="airplane" #airplane> -->
+    <div>
+        <app-am-map-plane [id]=""></app-am-map-plane>
+     <!--<div class="am-seats d-flex flex-column" *ngIf="seatMap && seatMap.seatBlocks">
         <app-am-row-seat [seatDiv]='row' [index]="i"  *ngFor="let row of seatMap.seatBlocks ; index as i"></app-am-row-seat>
-      </div>
-
+     </div>-->
       <!-- <img class="am-plane" src="../../../assets/images/planes/38A.png" alt="plane38A"> -->
-
     </div>
     <div class="am-class-boxes" id="rateBox">
       <!-- <app-am-seat-circle classType="EXIT"></app-am-seat-circle>
@@ -91,15 +90,13 @@
 
       </app-booking-class-boxes>
     </div>
-  </div>
 </section>
+
 <div id="Bloquear" *ngIf="showDiv==true"></div>
 <footer class="fs-26px am-footer">
   <div class="footer-passengers am-footer-he  am-footer-class">
     Passanger 1 of {{passengers.length}}
-
   </div>
-
   <div class="main footer-current-passengers am-footer-he ">
     <div class="header bg-white am-footer-list">
       <div class="px-2 header-class  am-footer-class-name">
