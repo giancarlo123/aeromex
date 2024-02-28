@@ -73,11 +73,13 @@ export class PaymentComponent implements OnInit,OnDestroy {
   }
 
   startTransitionPayment(){
-    if(this._adminService.admin.Payment_And_Weighing_Test){
-      this._paymentDevice.startTransactionDummy(this.cart.total);
-    }else if(this._adminService.admin.Payment){
-      this._paymentDevice.startTransaction();
-    }
+    setTimeout(()=>{
+      if(this._adminService.admin.Payment_And_Weighing_Test){
+        this._paymentDevice.startTransactionDummy(this.cart.total);
+      }else if(this._adminService.admin.Payment){
+        this._paymentDevice.startTransaction();
+      }
+    },2000);
   }
 
   disablePaymentDevice() {
