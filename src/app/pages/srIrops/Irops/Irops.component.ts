@@ -86,8 +86,6 @@ export class IropsComponent implements OnInit {
 
     this.isAfectedFirstSeg = this.checkSegmentIsAffected(this.firstSegment);
     this.isAfectedLastSeg = this.checkSegmentIsAffected(this.lastSegment);
-
-    console.log('values ', this.firstSegment, this.lastSegment, this.firstAfected, this.lastAfected, this.isAfectedFirstSeg, this.isAfectedLastSeg);
   }
 
   checkSegmentIsAffected(segment) {

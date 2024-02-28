@@ -7,10 +7,11 @@ import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE, PAX_TYPE } from '@app/enums';
 import { Router } from '@angular/router';
 import { MessagesService } from './messages.service';
 import { CodesError, TypesErrors } from '@app/enums/errors.enum';
-import { validateIropsFlow, showIropCancel } from "@utils/functions/srIrops";
+import { validateIropsFlow, showIropCancel, showIropDeleyed } from "@utils/functions/srIrops";
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IropsonoElegibleModalComponent } from '@app/shared/modals/irops/IropsonoElegibleModal.component';
 import { AdminService } from './admin.service';
+import { IropsAfectedNoKioskComponent } from '@app/shared/modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
 
 @Injectable({
   providedIn: 'root'
@@ -46,6 +47,14 @@ export class LookUpPnrService {
       // modalRef.result.then(res => {
       //   this._router.navigate(['/'])
       // })
+    } else if (showIropDeleyed(this.reservation) && this._adminService.admin.showIrops) {
+      const modalRef = this.modalService.open(IropsAfectedNoKioskComponent,
+        {
+          centered: true,
+          size: 'lg',
+          backdrop : 'static',
+          keyboard : false,
+        });
     }
     else if (validateIropsFlow(this.reservation) && this._adminService.admin.showIrops) {
       this._router.navigate(['/srIrops/iropsView']);

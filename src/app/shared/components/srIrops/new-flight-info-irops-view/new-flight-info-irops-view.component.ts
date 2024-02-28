@@ -20,6 +20,7 @@ export class NewFlightInfoIropsViewComponent implements OnInit {
   constructor() { }
 
   ngOnInit() {
+    console.log('values ', this.firstSegment, this.lastSegment, this.firstAfected, this.lastAfected, this.isAfectedFirstSeg, this.isAfectedLastSeg);
   }
 
 }
