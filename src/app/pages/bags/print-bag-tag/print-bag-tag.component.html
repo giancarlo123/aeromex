@@ -17,10 +17,10 @@
             <img alt="" class="PrintBagTag-checked" *ngIf="!printingTag" src="../../../../assets/images/checked.svg" />
         </div>
     </div>
-    <div class="PrintBagTag-descriptionBag row w-100">
+    <div class="PrintBagTag-descriptionBag row w-100" *ngIf="totalBagsByPassenger as counter">
         <span class="PrintBagTag-textDescription">
             <span class="fs-45px">
-                <b>Alejandro Vega</b> Maleta 1 de 2
+                <b>{{ passenger.displayName }}</b> Maleta {{ counter.count }} de {{ counter.total }}
             </span>
             <span class="fs-28px" style="width: 716px;">
                 Consulta los vídeos en las pantallas para saber cómo colocar correctamente la etiqueta en tu equipaje
@@ -30,6 +30,7 @@
 </div>
 <app-am-footer
     (back)="onBack()"
+    (continue)="onContinue()"
     [isDisbaleContinue]="printingTag"
     [flow]="flowFooter.PRINT_TAG"
     [showBack]="printingTag"
