@@ -2,7 +2,7 @@ import {formatCurrency} from '@angular/common';
 import {Component, Inject, LOCALE_ID, OnDestroy, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
 import {FARES_FAMILY, TypeBagsWeight} from '@app/enums';
-import {BagAncillarieInt, BagPassangerInt, BoardingPassResponseInt} from '@app/interfaces';
+import {BagAncillarieInt, BagPassangerInt, BoardingPassResponseInt, ErrorInt} from '@app/interfaces';
 import {Passenger, Reservation} from '@app/models';
 import {ApiService} from '@app/services/api.service';
 import {GlobalsService} from '@app/services/globals.service';
@@ -11,6 +11,8 @@ import {PassengerService} from "@services/passenger.service";
 import {ScaleDeviceService} from '@services/devices/scale-device.service'
 import {unsubscribe} from '@app/utils';
 import {Subscription} from 'rxjs';
+import {BagsService} from "@services/bags.service";
+import {MessagesService} from "@services/messages.service";
 
 
 @Component({
@@ -52,7 +54,9 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
     private _traslateService: TranslateService,
     private _apiService: ApiService,
     private _passengerService: PassengerService,
-    private _scaleService: ScaleDeviceService
+    private _scaleService: ScaleDeviceService,
+    private _bagService: BagsService,
+    private _message: MessagesService,
   ) {
   }
 
@@ -100,11 +104,11 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   }
 
   getCurrentPassenger() {
-    this.currentPassenger = this.passengerSelected.filter(x => x.bagStack.find(bag => bag.selected))[this.currentNumberWeightBag - 1];
+    this.currentPassenger = this.passengerSelected.filter(x => x.bagStack.find(bag => bag.selected && !bag.used))[this.currentNumberWeightBag - 1];
   }
 
   getCurrentBag() {
-    this.currentBag = this.currentPassenger.bagStack.find(bag => bag.selected);
+    this.currentBag = this.currentPassenger.bagStack.find(bag => bag.selected && !bag.used);
   }
 
   get bagLimit() {
@@ -151,7 +155,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
 
   saveBag() {
     this.currentBag.isExtraWeight = false;
-    this.currentBag.used = true;
+    // this.currentBag.used = true;
   }
 
   saveExtraWeightBag(weight) {
@@ -159,10 +163,11 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
     this.currentBag.weightDifference = weightDifference;
     this.currentBag.extraWeight = weightDifference;
     this.currentBag.isExtraWeight = true;
-    this.currentBag.used = false;
+    // this.currentBag.used = false;
   }
 
   readWeight(weight) {
+    console.log('[CURRENT_BAGTAB]: ', this.currentBag);
     if (weight > 0) {
       if (weight > this.bagLimit) {
         this.saveExtraWeightBag(weight)
@@ -171,7 +176,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
             this.currentBag.currency = this.extrasWeight.find(x => x.type == 'OW2').currency;
           } else if (weight > 25 && weight < 33) {
             this.currentBag.currency = this.extrasWeight.find(x => x.type == '0C6').currency;
-          } else if (weight > 33) {
+          } else if (weight >= 33) {
             this.currentBag.currency = this.extrasWeight.find(x => x.type == '0C9').currency;
           }
           this.disabledContinue(false)
@@ -227,14 +232,35 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   }
 
   onContinue() {
+
     if(this.currentBag.isExtraWeight){
       this._router.navigate(['/payment/paymentSelect']);
     }else if (this.currentNumberWeightBag < this.passengerSelected?.length) {
-      this.nextBag();
+      this.currentBag.weightBag = this.weight
+      this.getIssueBagTag(this.currentPassenger, this.currentBag, this.reservation.flightSummary.cartId)
+      //this.nextBag();
     } else {
       this._router.navigate(['/printingBoardinPasses']);
     }
   }
   //#endregion Events
+
+  getIssueBagTag( passenger: Passenger, bag: BagPassangerInt, cartId: string) {
+    this.isDisabledContinue = true;
+    this._bagService.getissueBagTag( passenger, bag, cartId ).subscribe({
+      next: (value) => {
+        this._bagService.issueBagTag = value
+        this._router.navigate(['review-bags/print-bagtag'])
+      },
+      error: (error: ErrorInt) => {
+        this._message.error({
+          error,
+        }, () => {})
+      },
+      complete: () => {
+
+      }
+    })
+  }
 
 }
