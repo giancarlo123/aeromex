@@ -27,10 +27,10 @@
   <div class="AMPrintingDropOfResult_information text-center">
     <div>
       <p class="fs-18px">
-        PASAJEROS
+        {{ 'seatReview.titlePassengers' | translate }}
       </p>
       <p class="fs-85px">
-        2
+        {{ countPassengerSelected }}
       </p>
     </div>
     <div>
@@ -38,23 +38,26 @@
         MALETAS DOCUMENTADAS
       </p>
       <p class="fs-85px">
-        5
+        {{  countBagsDropOff }}
       </p>
     </div>
-    <div>
+    <div *ngIf="flightSummary">
       <p class="fs-18px m-0 p-0">
         DESTINO FINAL
       </p>
       <p class="fs-85px m-0 p-0">
-        MTY
+        {{ flightSummary.arrivalAirport }}
       </p>
       <p class="fs-18px m-0 p-0 opacity-60">
-        Monterrey
+        {{ flightSummary.arrivalAirport }}
       </p>
     </div>
   </div>
 </div>
 <app-am-footer
   [showContinue]="true"
+  [showBack]="true"
+  [showFinish]="true"
+  (continue)="onContinue()"
 >
 </app-am-footer>

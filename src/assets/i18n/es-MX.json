@@ -674,5 +674,8 @@
     "en": "En",
     "printingBoardingPasses":"Printing Boarding Passes",
     "count": "de {{total}}"
+  },
+  "baggageDropOff": {
+    "title":
   }
 }
