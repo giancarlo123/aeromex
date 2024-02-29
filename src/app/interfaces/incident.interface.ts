@@ -17,7 +17,10 @@ export interface ErrorInt {
   error: IncidentInt;
   statusText: string;
   message: string;
+  msg: string;
   status: string;
+  code: string;
+  uuid: string;
 }
 
 export interface KioskProfileInt {
@@ -30,4 +33,21 @@ export interface KioskProfileInt {
 export interface ItemKioskProfileInt {
     name: string;
     value: boolean;
+}
+
+export interface OptsErrorModal {
+    backgroundColorModal?: string;
+    showButton?: boolean;
+    buttonCopy?: string;
+    showIconImage?: boolean;
+    urlIconImage?: string;
+    colorFontButton?: string;
+    backGroundButton?: string;
+    sizeModal?: string;
+    fontWeightTitleError? : string;
+}
+
+export interface SubjectError {
+    titleError?: string;
+    messageError?: string;
 }

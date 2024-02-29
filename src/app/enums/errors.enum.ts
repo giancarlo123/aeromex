@@ -58,4 +58,7 @@ export enum CodesError{
   RESERVATION_PNR_NOT_FOUND = '206003',
 }
 
+export enum CodesErrorJSON{
+  ERROR_FROM_JSON = 'ERROR_FROM_JSON',
+}
 

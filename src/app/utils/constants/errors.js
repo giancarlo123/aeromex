@@ -1,4 +1,4 @@
-[
+export const errors = [
   {
     "_errorDescription": "Generic system error",
     "code": "0",
@@ -14,7 +14,7 @@
       "title": "申し訳ございません。",
       "message": "不明なエラー."
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "알수없는 오류."
     },
@@ -22,11 +22,11 @@
       "title": "很抱歉！",
       "message": "未知错误."
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Onbekende fout."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "Erro desconhecido."
     },
@@ -50,7 +50,7 @@
       "title": "Validation Error!",
       "message": "不明なエラー."
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "Validation Error!",
       "message": "알수없는 오류."
     },
@@ -58,11 +58,11 @@
       "title": "Validation Error!",
       "message": "未知错误."
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Validation Error!",
       "message": "Onbekende fout."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Validation Error!",
       "message": "Erro desconhecido."
     },
@@ -85,7 +85,7 @@
       "title": "申し訳ございません。",
       "message": "You can't add more bags, because payment is not enabled."
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "You can't add more bags, because payment is not enabled."
     },
@@ -93,11 +93,11 @@
       "title": "很抱歉！",
       "message": "You can't add more bags, because payment is not enabled."
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "You can't add more bags, because payment is not enabled."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "You can't add more bags, because payment is not enabled."
     },
@@ -107,38 +107,143 @@
     }
   },
   {
-    "code": "204131",
+    "code": "206003",
     "en_US": {
-      "title": "Reservation not found",
-      "message": "We couldn’t locate your itinerary. Check if the information you entered is correct and try again."
+      "title": "We are sorry!",
+      "message": "We have not found your booking with the information entered. Please check that it is correct and try again. Remember that you have other options to find your booking."
     },
     "es_MX": {
-      "title": "Reservación no encontrada",
-      "message": "No pudimos encontrar tu itinerario. Revisa si la información que ingresaste es correcta e inténtalo de nuevo."
+      "title": "¡Lo sentimos!",
+      "message": "No hemos encontrado tu reserva con la información ingresada. Por favor revisa que sea correcta e inténtalo de nuevo. Recuerda que cuentas con otras opciones para encontrar tu reserva"
     },
     "ja_JP": {
-      "title": "ご予約が見つかりません",
-      "message": "ご旅程が見つかりませんでした。入力した情報が正しいか確認し、再びお試しください。"
+      "title": "申し訳ございません。",
+      "message": "入力された情報ではご予約が見つかりませんでした。入力された内容が正しいことをご確認し、もう一度ご入力ください。ご予約を検索する方法はまだ他にもあります。"
     },
-    "kr_KR": {
-      "title": "예약 결과를 찾을 수 없음",
-      "message": "귀하의 여행 일정을 찾을 수 없습니다. 입력한 정보가 올바른지 확인하고 다시 시도하십시오."
+    "ko_KR": {
+      "title": "미안합니다",
+      "message": "귀하가 입력한 예약정보를 찾을 수 없습니다. 입력하신 정보가 정확한지 확인하시고 새로 입력하십시오. 귀하의 예약번호를 찾을 수 있는 다른 옵션이 있다는 사실을 잊지 마십시오."
     },
     "zh_CN": {
-      "title": "找不到预约",
-      "message": "找不到您的行程计划。请检查您输入的信息是否正确，然后重试。"
+      "title": "对不起！",
+      "message": "根据您输入的信息，我们没有找到您的预订。请检查无误后再试或使用其他方式查找预订"
     },
-    "du_NL": {
-      "title": "Reservering niet gevonden",
-      "message": "Uw reisroute is niet gevonden. Controleer of de door u ingevoerde gegevens correct zijn en probeer opnieuw."
+    "nl_NL": {
+      "title": "¡Het spijt ons!",
+      "message": "We hebben je reservering niet gevonden met de opgegeven informatie. Controleer of de informatie correct is en probeer het opnieuw. Onthoud dat je andere opties hebt om je reservering te vinden."
     },
-    "pt_PT": {
-      "title": "Reserva não encontrada",
-      "message": "Não foi possível localizar seu itinerário. Verifique se as informações inseridas estão corretas e tente novamente."
+    "pt_BR": {
+      "title": "Desculpe!",
+      "message": "Não encontramos sua reserva com as informações digitadas. Revise que os dados sejam corretos e tente novamente. Lembre-se que existem diversas opções para encontrar sua reserva."
     },
     "fr_FR": {
-      "title": "La réservation n'apparaît pas",
-      "message": "Nous n'avons pas pu répertorier votre itinéraire. Vérifiez l'exactitude des informations saisies et réessayez."
+      "title": "Désolé !",
+      "message": "Nous n'avons pas trouvé votre réservation avec les informations que vous avez saisies. Veuillez vérifier qu'elles sont correctes et réessayer. N'oubliez pas que vous disposez d'autres moyens pour trouver votre réservation."
+    }
+  },
+  {
+    "code": "204131",
+    "en_US": {
+      "title": "We are sorry!",
+      "message": "We have not found your booking with the information entered. Please check that it is correct and try again. Remember that you have other options to find your booking."
+    },
+    "es_MX": {
+      "title": "¡Lo sentimos!",
+      "message": "No hemos encontrado tu reserva con la información ingresada. Por favor revisa que sea correcta e inténtalo de nuevo. Recuerda que cuentas con otras opciones para encontrar tu reserva"
+    },
+    "ja_JP": {
+      "title": "申し訳ございません。",
+      "message": "入力された情報ではご予約が見つかりませんでした。入力された内容が正しいことをご確認し、もう一度ご入力ください。ご予約を検索する方法はまだ他にもあります。"
+    },
+    "ko_KR": {
+      "title": "미안합니다",
+      "message": "귀하가 입력한 예약정보를 찾을 수 없습니다. 입력하신 정보가 정확한지 확인하시고 새로 입력하십시오. 귀하의 예약번호를 찾을 수 있는 다른 옵션이 있다는 사실을 잊지 마십시오."
+    },
+    "zh_CN": {
+      "title": "对不起！",
+      "message": "根据您输入的信息，我们没有找到您的预订。请检查无误后再试或使用其他方式查找预订"
+    },
+    "nl_NL": {
+      "title": "¡Het spijt ons!",
+      "message": "We hebben je reservering niet gevonden met de opgegeven informatie. Controleer of de informatie correct is en probeer het opnieuw. Onthoud dat je andere opties hebt om je reservering te vinden."
+    },
+    "pt_BR": {
+      "title": "Desculpe!",
+      "message": "Não encontramos sua reserva com as informações digitadas. Revise que os dados sejam corretos e tente novamente. Lembre-se que existem diversas opções para encontrar sua reserva."
+    },
+    "fr_FR": {
+      "title": "Désolé !",
+      "message": "Nous n'avons pas trouvé votre réservation avec les informations que vous avez saisies. Veuillez vérifier qu'elles sont correctes et réessayer. N'oubliez pas que vous disposez d'autres moyens pour trouver votre réservation."
+    }
+  },
+  {
+    "code": "204131-1",
+    "en_US": {
+      "title": "We are sorry!",
+      "message": "More than one booking was found with the same name. Make your search with any of the following criteria:"
+    },
+    "es_MX": {
+      "title": "¡Lo sentimos!",
+      "message": "Se ha encontrado más de una reserva con el mismo nombre. Realiza tu búsqueda con alguno de los siguientes criterios:"
+    },
+    "ja_JP": {
+      "title": "申し訳ございません。",
+      "message": "同じお名前で予約が複数見つかりました。次のいずれかの条件で検索してください。"
+    },
+    "ko_KR": {
+      "title": "미안합니다",
+      "message": "같은 이름으로 하나 이상의 예약이 발견되었습니다. 다음의 기준에 맞추어 찾으십시오."
+    },
+    "zh_CN": {
+      "title": "对不起！",
+      "message": "您已使用同一个名字搜索预订多次。请使用以下方式进行搜索："
+    },
+    "nl_NL": {
+      "title": "¡Het spijt ons!",
+      "message": "Er is meer dan één reservering gevonden met dezelfde naam. Voer de zoekopdracht uit met een van de volgende criteria:"
+    },
+    "pt_BR": {
+      "title": "Desculpe!",
+      "message": "Mais de uma reserva sob o mesmo nome foi encontrada. Busque com algum dos seguintes critérios:"
+    },
+    "fr_FR": {
+      "title": "Désolé !",
+      "message": "Plus d'une réservation a été trouvée sous le même nom. Veuillez effectuer votre recherche en utilisant l'un des critères suivants :"
+    }
+  },
+  {
+    "code": "204092",
+    "en_US": {
+      "title": "System Error!",
+      "message": "Dear Client,\nOur priority is to provide you with the best service; your flight is presenting high demand and an additional process is needed to conclude your seat assignment;please proceed to our counters"
+    },
+    "es_MX": {
+      "title": "¡Lo sentimos!",
+      "message": "Estimado cliente,\nNuestra prioridad es brindarte el mejor servicio; tu vuelo presenta alta demanda y es necesario un proceso adicional para concluir con la asignación de tus asientos, por favor pasa a nuestros mostradores"
+    },
+    "ja_JP": {
+      "title": "申し訳ございません。",
+      "message": "お客さま 私たちは、お客様に最高のサービスを提供することを第一に考えています。お客様のフライトが混雑しており、座席指定に追加手続きが必要です。カウンターまでお越しください。"
+    },
+    "ko_KR": {
+      "title": "죄송합니다!",
+      "message": "승객여러분, 저희는 여러분께 최상의 서비스를 제공하고자 합니다; 귀하가 이용하는 항공편이 만석으로 귀하의 좌석을 지정하기 위해 추가 절차가 필요합니다. 저희 카운터로  오시기 바랍니다."
+    },
+    "zh_CN": {
+      "title": "很抱歉！",
+      "message": "各位乘客：\n乘客至上是我们的服务宗旨，鉴于本次航班座位的需求量很大，请到柜台再次办理座位分配。"
+    },
+    "nl_NL": {
+      "title": "Het spijt ons!",
+      "message": "Beste klant,\nHet is onze prioriteit u een zo goed mogelijke service te bieden; er is veel vraag naar uw vlucht en we moeten een extra procedure uitvoeren om uw stoelen toe te wijzen. We verzoeken u naar onze balies te gaan."
+    },
+    "pt_BR": {
+      "title": "Lamentamos!",
+      "message": "Estimado cliente,\nA nossa prioridade é prestar-lhe o melhor serviço. Seu voo está em alta demanda e é necessário um processo adicional para concluir com a atribuição de seus assentos. Dirija-se aos nossos balcões"
+    },
+    "fr_FR": {
+      "title": "Nous sommes désolés !",
+      "message": "Cher client,\nNotre priorité est de vous offrir le meilleur service. Votre vol est très demandé et une démarche supplémentaire est nécessaire pour finaliser l'attribution de vos sièges. Merci de vous présenter à nos guichets"
     }
   },
   {
@@ -155,7 +260,7 @@
       "title": "申し訳ございません。",
       "message": "常連番号はこの航空会社のものではありません。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "멤버쉽(마일리지)번호를 잘 못 입력하셨습니다."
     },
@@ -163,11 +268,11 @@
       "title": "很抱歉！",
       "message": "飞行常客号码不属于我航空公司。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "FREQUENT TRAVELER NUMMER BESTAAT NIET VOOR DEZE VLIEGTUIGMAATSCHAPPIJ."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "NÚMERO DO PROGRAMA DE FIDELIDADE NÃO EXISTE PARA ESTA COMPANHIA AÉREA."
     },
@@ -190,7 +295,7 @@
       "title": "申し訳ございません。",
       "message": "氏名は常連客の所有者と一致しません."
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "탑승자명이 멤버쉽 이름과 상이합니다."
     },
@@ -198,11 +303,11 @@
       "title": "很抱歉！",
       "message": "姓名不符合飞行常客的所有者."
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "NAAM KOMT NIET OVEREEN MET EIGENAAR VAN FREQUENT TRAVELER NUMMER."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "NOME NÃO CORRESPONDE AO TITULAR DO NÚMERO DO PROGRAMA DE FIDELIDADE."
     },
@@ -225,7 +330,7 @@
       "title": "",
       "message": "搭乗券の印刷ができません。チェックインカウンターのスタッフにご相談ください。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "",
       "message": "탑승권을 재인쇄할 수 없습니다. 카운터에서 여행사 직원에게 문의할 수 있습니다."
     },
@@ -233,11 +338,11 @@
       "title": "",
       "message": "无法重新打印登机牌。请前往柜台寻找代理人。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "",
       "message": "Instapkaart kan niet opnieuw afgedrukt worden. Vraag hulp aan een baliemedewerker."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "",
       "message": "Não foi possível reimprimir o cartão de embarque. Procure um funcionário da empresa no balcão de atendimento."
     },
@@ -260,7 +365,7 @@
       "title": "",
       "message": "優先リストに追加された乗客."
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "",
       "message": "우선순위 리스트에 탑승객이 추가되었습니다."
     },
@@ -268,11 +373,11 @@
       "title": "",
       "message": "加入优先名单的乘客."
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "",
       "message": "PASSAGIERS DIE AAN DE PRIORITYLIJST ZIJN TOEGEVOEGD."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "",
       "message": "PASSAGEIROS ADICIONADOS À LISTA PRIORITÁRIA."
     },
@@ -295,7 +400,7 @@
       "title": "",
       "message": "チェックインを続行できません"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "",
       "message": "체크인을 계속할 수 없습니다."
     },
@@ -303,11 +408,11 @@
       "title": "",
       "message": "无法继续办理登机手续"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "",
       "message": "Kan het inchecken niet voortzetten"
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "",
       "message": "Não é possível continuar o check-in"
     },
@@ -330,7 +435,7 @@
       "title": "",
       "message": "!PRE-RESERVED SEAT NOT SUCCESSFUL"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "",
       "message": "!PRE-RESERVED SEAT NOT SUCCESSFUL"
     },
@@ -338,11 +443,11 @@
       "title": "",
       "message": "!PRE-RESERVED SEAT NOT SUCCESSFUL"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "",
       "message": "!PRE-RESERVED SEAT NOT SUCCESSFUL"
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "",
       "message": "!PRE-RESERVED SEAT NOT SUCCESSFUL"
     },
@@ -365,7 +470,7 @@
       "title": "",
       "message": "現時点では、キオスク（自動チェックインスクリーン）でお荷物はお預かり出来ません。お手数ですが、後程またおいで下さるか、カウンターまでお越しください。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "",
       "message": "현재 귀하의 수하물을 무인 탑승권발매대에서 등록할 수 없습니다. 나중에 다시 오시거나 카운터로 가십시오"
     },
@@ -373,11 +478,11 @@
       "title": "",
       "message": "很抱歉，现在暂时不能通过自助机器办理托运行李。请晚一些时候过来或直接到柜台办理！"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "",
       "message": "Op dit moment is het niet mogelijk je bagage te documenteren bij de kiosk. Kom later terug of ga naar een van de incheckbalies."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "",
       "message": "No momento, você não pode despachar sua bagagem em totens. Por favor, volte mais tarde ou dirige-se aos balcões."
     },
@@ -400,7 +505,7 @@
       "title": "",
       "message": "UNABLE TO CONTACT TIMATIC"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "",
       "message": "UNABLE TO CONTACT TIMATIC"
     },
@@ -408,11 +513,11 @@
       "title": "",
       "message": "UNABLE TO CONTACT TIMATIC"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "",
       "message": "UNABLE TO CONTACT TIMATIC"
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "",
       "message": "UNABLE TO CONTACT TIMATIC"
     },
@@ -436,7 +541,7 @@
       "title": "チェックインはカウンターへ",
       "message": "この旅程はご同伴者なしの未成年者のものです。認証フォームをお持ちの上、アエロメヒコ航空のカウンターでチェックインしてください。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "카운터에서 체크인하십시오",
       "message": "이 여행 일정에 보호자가 동행하지 않은 미성년자가 있습니다. 승인 양식을 가지고 Aeromexico 카운터에서 체크인하십시오."
     },
@@ -444,11 +549,11 @@
       "title": "在柜台办理登机手续",
       "message": "本行程计划中有无人陪伴的儿童。请在墨西哥航空公司柜台使用授权表办理。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Check in bij een balie",
       "message": "In dit vluchtplan bevinden zich een of meer minderjarige passagiers zonder begeleiding. U kunt bij een balie van Aeroméxico inchecken met uw autorisatieformulier."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Faça seu heck-in em um balcão de atendimento",
       "message": "Neste itinerário, há menor(es) desacompanhado(s). Por favor faça seu check-in no balcão de atendimento da Aeroméxico com seu formulário de autorização."
     },
@@ -472,7 +577,7 @@
       "title": "旅券が読み取れません",
       "message": "旅券情報の読み込みエラー"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "여권을 판독할 수 없습니다",
       "message": "여권 정보를 판독하는 중 오류가 발생했습니다."
     },
@@ -480,11 +585,11 @@
       "title": "无法读取护照",
       "message": "读取护照信息时出错。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Uw paspoort kan niet gelezen worden",
       "message": "Bij het lezen van de gegevens van uw paspoort is iets misgegaan."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Não foi possível fazer a leitura de seu passporte",
       "message": "Erro de leitura das informações de seu passaporte."
     },
@@ -508,7 +613,7 @@
       "title": "申し訳ございません。",
       "message": "何かがうまくいきません、キオスクでのチェックインは不可能です。認証フォームをお持ちの上、アエロメヒコのカウンターでチェックインしてください。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "오류가 발생하여 발권기에서 체크인할 수 없습니다. 승인 양식을 가지고 Aeromexico 카운터에서 체크인하십시오."
     },
@@ -516,11 +621,11 @@
       "title": "很抱歉！",
       "message": "发生错误，我们无法在售票处为您办理登机手续。请在墨西哥航空公司柜台使用授权表办理。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Nous sommes désolés !",
       "message": "Er is iets misgegaan. U kunt bij de kiosk niet inchecken. U kunt bij een balie van Aeroméxico inchecken met uw autorisatieformulier."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "Aconteceu algum problema, e não é possível fazer seu check-in no terminal de autoatendimento. Por favor faça seu check-in no balcão de atendimento da Aeroméxico com seu formulário de autorização."
     },
@@ -544,7 +649,7 @@
       "title": "申し訳ございません。",
       "message": "プロファイルの編集がで不可能."
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "고정 프로필을 편집할 수 없습니다."
     },
@@ -552,11 +657,11 @@
       "title": "很抱歉！",
       "message": "无法编辑静态配置文件."
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Nous sommes désolés !",
       "message": "Statische profielen kunnen niet bewerkt worden"
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "Não é possível editar perfis estáticos."
     },
@@ -580,7 +685,7 @@
       "title": "申し訳ございません。",
       "message": "ただいまシードマップがご利用いただけません。チェックインしてみてください"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "좌석 맵을 현재 이용할 수 없습니다. 체크인을 시도하십시오."
     },
@@ -588,11 +693,11 @@
       "title": "很抱歉！",
       "message": "目前座位图不可用。请尝试进行登机手续."
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Nous sommes désolés !",
       "message": "Stoelindeling momenteel niet beschikbaar. Probeer in te checken."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "No momento, o mapa de assentos não está disponível. Por favor, tente fazer o check-in."
     },
@@ -616,7 +721,7 @@
       "title": "申し訳ございません。",
       "message": "無効な認証コード"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "유효하지 않은 승인 코드"
     },
@@ -624,11 +729,11 @@
       "title": "很抱歉！",
       "message": "无效的授权代码"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Nous sommes désolés !",
       "message": "Onjuiste autorisatiecode."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "Código de autorização inválido."
     },
@@ -652,7 +757,7 @@
       "title": "申し訳ございません。",
       "message": "常連客番号を追加エラー"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "상용 고객 우대 번호를 추가하는 중 오류 발생"
     },
@@ -660,11 +765,11 @@
       "title": "很抱歉！",
       "message": "添加飞行常客人数时出错"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Nous sommes désolés !",
       "message": "Fout bij invoeren frequent flyer nummer"
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "Erro ao adicionar número do programa de fidelidade"
     },
@@ -688,7 +793,7 @@
       "title": "申し訳ございません。",
       "message": "何かがうまくいきません、お客様のお支払いを処理することができませんでした。再度お試しください"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "Something went wrong and we weren’t able to process your payment. Please try again."
     },
@@ -696,11 +801,11 @@
       "title": "Nous sommes désolés !",
       "message": "发生错误，我们无法处理您的支付。请重试。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Er is iets misgegaan. Uw betaalopdracht kan niet verwerkt worden. Probeer het opnieuw."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Sentimos Muito!",
       "message": "Aconteceu algum problema, e não é possível processar seu pagamento. Tente novamente, por favor."
     },
@@ -724,7 +829,7 @@
       "title": "申し訳ございません。",
       "message": "何かがうまくいきません、このキオスクでお客様のお支払いを処理することができません。認証フォームをお持ちの上、アエロメヒコ航空のカウンターでチェックインしてください。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "오류가 발생하여 발권기에서 결제를 처리할 수 없습니다. 승인 양식을 가지고 Aeromexico 카운터에서 체크인하십시오."
     },
@@ -732,11 +837,11 @@
       "title": "Nous sommes désolés !",
       "message": "发生错误，我们无法在售票处处理您的支付。请在墨西哥航空公司柜台使用授权表办理。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Er is iets misgegaan. Uw betaalopdracht kan niet verwerkt worden. U kunt bij een balie van Aeroméxico inchecken met uw autorisatieformulier."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Sentimos Muito!",
       "message": "Aconteceu algum problema, e não é possível processar seu pagamento no terminal de autoatendimento. Por favor faça seu check-in no balcão de atendimento da Aeroméxico com seu formulário de autorização."
     },
@@ -760,7 +865,7 @@
       "title": "チェックインはカウンターへ",
       "message": "この旅程はご同伴者なしの未成年者のものです。認証フォームをお持ちの上、アエロメヒコ航空のカウンターでチェックインしてください。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "카운터에서 체크인하십시오",
       "message": "이 여행 일정에 보호자가 동행하지 않은 미성년자가 있습니다. 승인 양식을 가지고 Aeromexico 카운터에서 체크인하십시오."
     },
@@ -768,11 +873,11 @@
       "title": "在柜台办理登机手续",
       "message": "本行程计划中有无人陪伴的儿童。请在墨西哥航空公司柜台使用授权表办理。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Check in bij een balie",
       "message": "In dit vluchtplan bevinden zich een of meer minderjarige passagiers zonder begeleiding. U kunt bij een balie van Aeroméxico inchecken met uw autorisatieformulier."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Faça seu heck-in em um balcão de atendimento",
       "message": "Neste itinerário, há menor(es) desacompanhado(s). Por favor faça seu check-in no balcão de atendimento da Aeroméxico com seu formulário de autorização."
     },
@@ -796,7 +901,7 @@
       "title": "申し訳ございません。",
       "message": "クレジットカード読み取りアラー,再度お試ししますか？"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "신용 카드 정보를 판독하는 중 오류가 발생했습니다. 다시 시도해 주시겠습니까?"
     },
@@ -804,11 +909,11 @@
       "title": "很抱歉！",
       "message": "信用卡信息读取失败。要重试吗？"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Bij het lezen van de gegevens van uw creditcard is iets misgegaan. Wilt u het opnieuw proberen?"
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "Erro de leitura das informações de seu cartão de crédito. Gostaria de tentar novamente?"
     },
@@ -832,7 +937,7 @@
       "title": "決済が拒否されました",
       "message": "再度お試しください、もしくは追加料金なしのオプションに変更してみてください。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "결제가 거부되었습니다",
       "message": "다시 시도하거나 여행 옵션을 변경하여 추가적인 비용 없이 계속 진행하십시오."
     },
@@ -840,11 +945,11 @@
       "title": "支付被拒绝",
       "message": "请重试或更改您的旅程选项，以便在没有额外附加的情况下继续。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Betaling geweigerd",
       "message": "Probeer opnieuw of wijzig uw reisopties door verder te gaan zonder verdere extra's toe te voegen."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Pagamento recusado",
       "message": "Por favor, tente novamente ou altere suas opções de viagem para continuar sem a incidência de custos adicionais."
     },
@@ -868,7 +973,7 @@
       "title": "申し訳ございません。",
       "message": "旅券情報の読み込みエラー"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "여권 정보를 판독하는 중 오류가 발생했습니다."
     },
@@ -876,11 +981,11 @@
       "title": "很抱歉！",
       "message": "读取护照信息时出错。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Bij het lezen van de gegevens van uw paspoort is iets misgegaan."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "Erro de leitura das informações de seu passaporte."
     },
@@ -904,7 +1009,7 @@
       "title": "ご予約が見つかりません",
       "message": "ご旅程が見つかりませんでした。入力した情報が正しいか確認し、再びお試しください。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "예약 결과를 찾을 수 없음",
       "message": "귀하의 여행 일정을 찾을 수 없습니다. 입력한 정보가 올바른지 확인하고 다시 시도하십시오."
     },
@@ -912,11 +1017,11 @@
       "title": "找不到预约",
       "message": "找不到您的行程计划。请检查您输入的信息是否正确，然后重试。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Reservering niet gevonden",
       "message": "Uw reisroute is niet gevonden. Controleer of de door u ingevoerde gegevens correct zijn en probeer opnieuw."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Reserva não encontrada",
       "message": "Não foi possível localizar seu itinerário. Verifique se as informações inseridas estão corretas e  tente novamente."
     },
@@ -940,7 +1045,7 @@
       "title": "空港のチェックインカウンターでチェックしてください",
       "message": "TSA空港のチェックインカウンターでチェックインし、搭乗券をお受取りください"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "공항 체크인 카운터에서 체크인하십시요",
       "message": "TSA 공항 카운터에서 체크인하시고 보딩패스를 받으십시요"
     },
@@ -948,11 +1053,11 @@
       "title": "请前往机场前台办理登机手续",
       "message": "请前往TSA机场前台办理登机手续并领取登机牌"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Ga naar de balie om in te checken",
       "message": "Ga naar de TSA-balie om in te checken en haal uw boardingpass"
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Dirija-se ao balcão de atendimento para fazer seu check-in",
       "message": "Dirija-se ao  balcão de atendimento da TSA para fazer seu check-in e imprimir seus cartões de embarque"
     },
@@ -976,7 +1081,7 @@
       "title": "申し訳ございません。",
       "message": "カートからアイテムを除くことができません。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "카트에서 품목을 제거할 수 없습니다."
     },
@@ -984,11 +1089,11 @@
       "title": "很抱歉！",
       "message": "无法从购物车中移除物品。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Item kan niet uit winkelwagentje verwijderd worden."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "Não foi possível remover item do carrinho de compras."
     },
@@ -1012,7 +1117,7 @@
       "title": "申し訳ございません。",
       "message": "トランザクションが完了できません、追加料金なしのオプションに変更してみてください。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "거래를 완료할 수 없습니다. 다시 시도하거나 여행 옵션을 변경하여 추가적인 비용 없이 계속 진행하십시오."
     },
@@ -1020,11 +1125,11 @@
       "title": "很抱歉！",
       "message": "无法完成交易，请重试或更改您的旅程选项，以便在没有额外附加的情况下继续。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Transactie kan niet afgerond worden. Probeer opnieuw of wijzig uw reisopties door verder te gaan zonder verdere extra's toe te voegen."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Sentimos Muito!",
       "message": "Não foi possível completar a transação. Por favor, tente novamente ou altere suas opções de viagem para continuar sem a incidência de custos adicionais."
     },
@@ -1048,7 +1153,7 @@
       "title": "申し訳ございません。",
       "message": "お客様のチェックインが完了できませんでした。チェックインカウンターへお越しください。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "체크인을 완료할 수 없습니다. 카운터에서 체크인을 계속 진행하십시오."
     },
@@ -1056,11 +1161,11 @@
       "title": "很抱歉！",
       "message": "无法完成您的登机手续。请前往登机手续柜台办理。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Transactie kan niet afgerond worden. Begeef u naar de balie om het inchecken af te ronden."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Sentimos Muito!",
       "message": "Não foi possível completar a transação. Por favor, dirija-se até o balcão de atendimento para finalizar o check-in."
     },
@@ -1084,7 +1189,7 @@
       "title": "申し訳ございません。",
       "message": "お客様のチェックインが完了できませんでした。チェックインカウンターへお越しください。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "체크인을 완료할 수 없습니다. 카운터에서 체크인을 계속 진행하십시오."
     },
@@ -1092,11 +1197,11 @@
       "title": "很抱歉！",
       "message": "无法完成您的登机手续。请前往登机手续柜台办理。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Transactie kan niet afgerond worden. Begeef u naar de balie om het inchecken af te ronden."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Sentimos Muito!",
       "message": "Não foi possível completar a transação. Por favor, dirija-se até o balcão de atendimento para finalizar o check-in."
     },
@@ -1120,7 +1225,7 @@
       "title": "申し訳ございません。",
       "message": "プレミアクラスへのアップグレード予約に失敗"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "프리미에르 업그레이드 예약에 실패했습니다."
     },
@@ -1128,11 +1233,11 @@
       "title": "很抱歉！",
       "message": "头等舱升级预约失败"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Premiere upgrade is niet geboekt"
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "Erro na reserva de upgrade para Clase Premier"
     },
@@ -1156,7 +1261,7 @@
       "title": "申し訳ございません。",
       "message": "このシステムでお客様の搭乗券の印刷することができません。チェックインカウンターへお越しください。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "시스템이 탑승권을 재인쇄할 수 없습니다. 지원을 받으려면 당사 서비스 카운터에 문의하시기 바랍니다."
     },
@@ -1164,11 +1269,11 @@
       "title": "很抱歉！",
       "message": "系统无法重新打印您的登机牌。请前往柜台寻求帮助"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Het systeem kan uw boardingpas(sen) niet opnieuw afdrukken. Ga naar een balie voor hulp"
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": " Não é possível reimprimir seu(s) cartão(ões) de embarque. Por favor, dirija-se ao balcão de atendimento para obter ajuda"
     },
@@ -1192,7 +1297,7 @@
       "title": "申し訳ございません。",
       "message": "プロファイルのアップデーターに失敗"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "프로필 업데이트에 실패했습니다."
     },
@@ -1200,11 +1305,11 @@
       "title": "很抱歉！",
       "message": "未能更新配置文件"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Update profiel mslukt"
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "Erro ao atualizar o perfil"
     },
@@ -1228,7 +1333,7 @@
       "title": "申し訳ございません。",
       "message": "端末の初期化に失敗、再びお試しください。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "단말기 초기화에 실패했습니다. 다시 시도하십시오."
     },
@@ -1236,11 +1341,11 @@
       "title": "很抱歉！",
       "message": "未能初始化终端，请重试。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Pinpad kan niet geïnitialiseerd worden."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "Erro ao iniciar o terminal. Por favor, tente novamente."
     },
@@ -1264,7 +1369,7 @@
       "title": "申し訳ございません。",
       "message": "メールの送信ができませんでした"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "이메일 전송 실패"
     },
@@ -1272,11 +1377,11 @@
       "title": "很抱歉！",
       "message": "无法发送电子邮件"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "E-mail is niet verzonden"
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "Erro ao enviar e-mail"
     },
@@ -1300,7 +1405,7 @@
       "title": "申し訳ございません。",
       "message": "端末がまだ準備できていません、カードを外し、再試行してください。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "단말기가 준비되지 않았습니다. 단말기에 삽입되어 있는 신용 카드를 빼내 다시 시도하십시오."
     },
@@ -1308,11 +1413,11 @@
       "title": "很抱歉！",
       "message": "终端没有准备好，请取出仍在终端中的信用卡并重试。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Terminal niet gereed. Verwijder creditcards die nog in de terminal liggen en probeer opnieuw."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "O terminal não está pronto. Remova os cartões que ainda estejam no terminal e tente novamente."
     },
@@ -1336,7 +1441,7 @@
       "title": "申し訳ございません。",
       "message": "手動でクレジットカードの情報を入力できません。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "신용 카드 정보를 수동으로 입력할 수 없습니다."
     },
@@ -1344,11 +1449,11 @@
       "title": "很抱歉！",
       "message": "信用卡信息无法手动输入。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Creditcard gegevens kunnen niet handmatig ingevoerd worden"
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "Não é possível inserir manualmente as informações do cartão de crédito."
     },
@@ -1372,7 +1477,7 @@
       "title": "申し訳ございません。",
       "message": "お荷物が重量オーバーです。再試行してみますか。いいえの場合は、カウンターへお越しください。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "백이 중량을 초과했습니다.  다시 시도해 주시겠습니까? '아니요'를 선택한 경우, 카운터에 문의하십시오."
     },
@@ -1380,11 +1485,11 @@
       "title": "很抱歉！",
       "message": "您的行李超重。要重试吗？如果选择“否”，请前往柜台。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Uw koffer heeft overgewicht.  Wilt u het opnieuw proberen? Indien 'Nee', ga naar de balie."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "Sua bagagem excede o limite de peso.  Deseja tentar novamente? Se a resposta for 'Não', por favor dirija-se até o balcão de atendimento."
     },
@@ -1408,7 +1513,7 @@
       "title": "申し訳ございません。",
       "message": "未払いなので、カウンターへお越しください"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "잔액이 부족합니다. 카운터에 문의하십시오."
     },
@@ -1416,11 +1521,11 @@
       "title": "很抱歉！",
       "message": "存在尚欠余额，请前往柜台"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Er is een debetsaldo, ga naar de balie"
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "Há um saldo devedor, por favor dirija-se ao balcão de atendimento"
     },
@@ -1444,7 +1549,7 @@
       "title": "申し訳ございません。",
       "message": "このシステムではお客様の要求を処理することができません。カウンターへ助けをお求めください。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "시스템이 귀하의 요청을 처리할 수 없습니다. 지원을 받으려면 당사 서비스 카운터에 문의하시기 바랍니다."
     },
@@ -1452,11 +1557,11 @@
       "title": "很抱歉！",
       "message": "系统无法处理您的请求。请前往柜台寻求帮助"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Het systeem kan uw verzoek niet verwerken. Ga naar een balie voor hulp"
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "Não foi possível processar sua solicitação através do sistema. Por favor, dirija-se ao balcão de atendimento para obter ajuda"
     },
@@ -1480,7 +1585,7 @@
       "title": "申し訳ございません。",
       "message": "バッグタグの印刷できません。カウンターで受託手続きをしてください。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "백 태그를 인쇄할 수 없습니다. 백을 드롭하려면 카운터로 이동하십시오."
     },
@@ -1488,11 +1593,11 @@
       "title": "很抱歉！",
       "message": "无法打印行李标签。请在前台办理托运手续。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Bagagelabels kunnen niet afgedrukt worden. Ga naar de balie om uw bagage af te geven."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "Não é possível imprimir as etiquetas de bagagem. Por favor, dirija-se ao balcão de atendimento para despachar sua bagagem."
     },
@@ -1516,7 +1621,7 @@
       "title": "申し訳ございません。",
       "message": "オーバーブッキング補償を更新することができませんでした、もう一度お試しください。"
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "죄송합니다!",
       "message": "오버부킹 보상 관련, 업데이트가 불가능합니다. 다시 시도해 주세요."
     },
@@ -1524,11 +1629,11 @@
       "title": "很抱歉！",
       "message": "无法更新超额订票补偿，请再试一次。"
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Het spijt ons!",
       "message": "Update vergoeding overboeking mislukt. Probeer opnieuw."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Lamentamos!",
       "message": "Não foi possível atualizar a compensação por overbooking. Por favor, tente novamente."
     },
@@ -1552,7 +1657,7 @@
       "title": "Input Error!",
       "message": "INVALID EXP DATE , UNKNOWN CODE."
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "Input Error!",
       "message": "INVALID EXP DATE , UNKNOWN CODE."
     },
@@ -1560,11 +1665,11 @@
       "title": "Input Error!",
       "message": "INVALID EXP DATE , UNKNOWN CODE."
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Input Error!",
       "message": "INVALID EXP DATE , UNKNOWN CODE."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Input Error!",
       "message": "INVALID EXP DATE , UNKNOWN CODE."
     },
@@ -1588,7 +1693,7 @@
       "title": "Input Error!",
       "message": "Visa issuing date is not valid."
     },
-    "kr_KR": {
+    "ko_KR": {
       "title": "Input Error!",
       "message": "Visa issuing date is not valid."
     },
@@ -1596,17 +1701,53 @@
       "title": "Input Error!",
       "message": "Visa issuing date is not valid."
     },
-    "du_NL": {
+    "nl_NL": {
       "title": "Input Error!",
       "message": "Visa issuing date is not valid."
     },
-    "pt_PT": {
+    "pt_BR": {
       "title": "Input Error!",
       "message": "Visa issuing date is not valid."
     },
     "fr_FR": {
       "title": "Input Error!",
       "message": "Visa issuing date is not valid."
+    }
+  },
+  {
+    "_errorDescription": "CHECKIN_ERROR",
+    "code": "204020",
+    "en_US": {
+      "title": "We're Sorry!",
+      "message": "Dear Client,\nOur priority is to provide you with the best service; your flight is presenting high demand and an additional process is needed to conclude your seat assignment; please proceed to our counters"
+    },
+    "es_MX": {
+      "title": "¡Lo sentimos!",
+      "message": "Estimado cliente,\nNuestra prioridad es brindarte el mejor servicio; tu vuelo presenta alta demanda y es necesario un proceso adicional para concluir con la asignación de tus asientos, por favor pasa a nuestros mostradores"
+    },
+    "ja_JP": {
+      "title": "申し訳ございません。",
+      "message": "お客さま                              私たちは、お客様に最高のサービスを提供することを第一に考えています。お客様のフライトが混雑しており、座席指定に追加手続きが必要です。カウンターまでお越しください。"
+    },
+    "ko_KR": {
+      "title": "죄송합니다!",
+      "message": "승객여러분, 저희는 여러분께 최상의 서비스를 제공하고자 합니다; 귀하가 이용하는 항공편이 만석으로 귀하의 좌석을 지정하기 위해 추가 절차가 필요합니다. 저희 카운터로  오시기 바랍니다."
+    },
+    "zh_CN": {
+      "title": "很抱歉！",
+      "message": "各位乘客：\n乘客至上是我们的服务宗旨，鉴于本次航班座位的需求量很大，请到柜台再次办理座位分配。"
+    },
+    "nl_NL": {
+      "title": "Het spijt ons!",
+      "message": "Beste klant,\nHet is onze prioriteit u een zo goed mogelijke service te bieden; er is veel vraag naar uw vlucht en we moeten een extra procedure uitvoeren om uw stoelen toe te wijzen. We verzoeken u naar onze balies te gaan."
+    },
+    "pt_BR": {
+      "title": "Sentimos Muito!",
+      "message": "Estimado cliente,\nA nossa prioridade é prestar-lhe o melhor serviço. Seu voo está em alta demanda e é necessário um processo adicional para concluir com a atribuição de seus assentos. Dirija-se aos nossos balcões"
+    },
+    "fr_FR": {
+      "title": "Nous sommes désolés !",
+      "message": "Cher client,\nNotre priorité est de vous offrir le meilleur service. Votre vol est très demandé et une démarche supplémentaire est nécessaire pour finaliser l'attribution de vos sièges. Merci de vous présenter à nos guichets"
     }
   }
 ]
