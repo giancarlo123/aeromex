@@ -14,6 +14,7 @@ import {CommonModule} from "@angular/common";
 import {SeatsService} from "@services/seats.service";
 import {SeatMap} from '@app/models/seatMap.model';
 import {FLIGHT_STATUS} from "@app/enums";
+import {FlightSummary} from "@app/models";
 
 @Component({
   standalone: true,
@@ -35,6 +36,7 @@ export class FlightInfoComponent implements OnInit {
   flight = '';
   multiple = true;
   nameImage=''
+  flightSummary: FlightSummary;
   isChecked = false;
   isCheckedd = false;
   passengersList:any;
@@ -50,6 +52,8 @@ export class FlightInfoComponent implements OnInit {
       // obtenemos el trip seleccionado
       // console.log(global.getSelectedTrip(), 'global.getSelectedTrip();')
       this.selectedTrip = global.getSelectedTrip();
+      this.flightSummary = this.global.reservation.flightSummary;
+    console.log("[FLIGHTSUMMARY]: ", this.flightSummary)
       // obtenemos lenguaje
       this.language = traslateService.currentLang;
       //obtenemos los aeropuertos
@@ -179,6 +183,10 @@ this.getSeapMap();
       return this.setupFlightErrorMessageByIneligible(ineligibleReasons);
     }
     return null;
+  }
+
+  get connectionCities(): string {
+    return this.flightSummary?.segments._collection.filter((p,j)=> j>0 ).map( (m, i, array) => i === 0 ? m.segment.arrivalAirport : m.segment.departureAirport)?.join(", ") ?? "";
   }
 
   private setupFlightErrorMessageByIneligible(ineligibleReasons) {
