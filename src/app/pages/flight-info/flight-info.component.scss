@@ -1,3 +1,4 @@
+@import "variables";
 .AMFlightInfo-section {
   color: #FFFFFF;
   display: flex;
@@ -23,16 +24,20 @@
   justify-content: center;
   margin-top: -47px;
   font-size: 100px;
+  height: 50px;
 }
 .AMFlightInfo-information {
   align-items: center;
   display: flex;
   flex-direction: row;
   font-size: 100px;
-  height: 73px;
+  height: 121px;
   justify-content: center;
   margin-top: 19px;
   line-height: 1.9625rem;
+}
+.AMFlightInfo-dot-10 {
+  height: 10px;
 }
 .AMFlightInfo-information div {
   // align-items: center;
@@ -138,4 +143,10 @@ padding-bottom: 50px;
 input[type=radio] { border: 0px; width: 100%; height: 2em; }
 .AMFlightInfo-origin{
   margin-left: -80px;
+}
+
+.separator {
+  border-left: 1px solid rgba($white,  0.5);
+  border-right: 1px solid rgba($white,  0.5);
+
 }

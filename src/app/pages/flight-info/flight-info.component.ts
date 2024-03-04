@@ -74,6 +74,7 @@ export class FlightInfoComponent implements OnInit {
           }
         });
       this.status = this.selectedTrip.flightStatus.replace('_', ' ')
+      console.log("[STATUS]: ", this.status)
       this.flight = `${ this.selectedTrip.flightNumber}`
       // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
 
