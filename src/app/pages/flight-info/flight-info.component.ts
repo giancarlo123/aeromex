@@ -6,7 +6,7 @@ import {AirportsService} from '@services/airports.service';
 import {GlobalsService} from '@services/globals.service';
 import {MessagesService} from '@services/messages.service';
 import {environment} from '@env/environment';
-import {AirportsInt, ErrorInt} from '../../interfaces'
+import {AirportsInt, ErrorInt} from '@interfaces/'
 import {Reservation} from '@app/models/reservation.model';
 import {Segment} from '@app/models/cart/segment.model';
 import {SharedModule} from "@shared/shared.module";
@@ -74,6 +74,7 @@ export class FlightInfoComponent implements OnInit {
           }
         });
       this.status = this.selectedTrip.flightStatus.replace('_', ' ')
+      console.log("[STATUS]: ", this.status)
       this.flight = `${ this.selectedTrip.flightNumber}`
       // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
 
@@ -112,8 +113,7 @@ this.getSeapMap();
   }
 
   getPassengers(pnrLookUp: Reservation[]) {
-    const passengers = pnrLookUp[0].passengers;
-    this.passengersList = passengers;
+    this.passengersList = pnrLookUp[0].passengers;
   }
 
   loadImage(arrival: DestinationModel) {
