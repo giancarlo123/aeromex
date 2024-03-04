@@ -45,7 +45,7 @@
             'AmFooter-changeSizeTotal': showTotal,
             'AmFooter-positionRight': flow === flowType.PRINT_TAG && !showBack
         }">
-        {{ textFinish }}
+        {{ textFinish |translate }}
     </button>
     <button class="am-button am-button-red" (click)="onAddToCar()" *ngIf="showAddToCar">
         ADD TO CAR
