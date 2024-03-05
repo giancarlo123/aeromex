@@ -37,6 +37,7 @@ export class FlightInfoComponent implements OnInit {
   multiple = true;
   nameImage=''
   flightSummary: FlightSummary;
+  connections = '';
   isChecked = false;
   isCheckedd = false;
   passengersList:any;
@@ -53,7 +54,11 @@ export class FlightInfoComponent implements OnInit {
       // console.log(global.getSelectedTrip(), 'global.getSelectedTrip();')
       this.selectedTrip = global.getSelectedTrip();
       this.flightSummary = this.global.reservation.flightSummary;
-    console.log("[FLIGHTSUMMARY]: ", this.flightSummary)
+      console.log("[FLIGHTSUMMARY]: ", this.flightSummary)
+    if ( this.flightSummary.segments.legType !== 'NON-STOP') {
+      this.connections = this.connectionCities;
+    }
+
       // obtenemos lenguaje
       this.language = traslateService.currentLang;
       //obtenemos los aeropuertos
@@ -186,7 +191,10 @@ this.getSeapMap();
   }
 
   get connectionCities(): string {
-    return this.flightSummary?.segments._collection.filter((p,j)=> j>0 ).map( (m, i, array) => i === 0 ? m.segment.arrivalAirport : m.segment.departureAirport)?.join(", ") ?? "";
+    const filter = this.flightSummary?.segments._collection.filter((p,j)=> j > 0 );
+    const map = filter.map( (m) =>  m.segment.departureAirport);
+    console.log("[FILTRADO]: ", filter, map)
+    return map?.join(", ") ?? "";
   }
 
   private setupFlightErrorMessageByIneligible(ineligibleReasons) {

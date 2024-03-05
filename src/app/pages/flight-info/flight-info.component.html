@@ -38,42 +38,11 @@
       <div class="fs-42px">{{ getDateAbording() | date:'H:mm' }}</div>
     </div>
   </div>
-  <!-- ############ Con Conexión ############### -->
-  <div class="AMFlightInfo-segment">
-    <div class="text-center opacity-50 fs-22px mb-4" *ngIf="flightSummary?.segments._collection.length > 0">
-      <span> Duration - 6h 5m</span>
+  <!--Itinerary Component-->
 
-    </div>
-    <div class="d-flex justify-content-center align-items-center mb-3 mt-3">
-      <div class="mx-2" *ngIf="selectedTrip?.estimatedDepartureTime">
-        <div class="fs-42px">{{ selectedTrip?.estimatedDepartureTime | date:'H:mm'}}</div>
-        <div class="fs-22px my-3">{{ selectedTrip?.departureAirport }}</div>
-      </div>
-      <div class="mx-3">
-        <div class="AMFlightInfo-seperatator">
-          <div class="AMFlightInfo-cirle-dot"></div>
+  <app-am-flight-itinerary [segments]="flightSummary.segments"
+      ></app-am-flight-itinerary>
 
-          <div style="width: 350px; display: flex;">
-            <div class="AMFlightInfo-line">
-              <span class="AMFlightInfo-circle-conexion" *ngIf="flightSummary?.segments._collection.length > 0 ">
-                {{ flightSummary?.segments._collection.length -1}}
-              </span>
-            </div>
-
-          </div>
-          <div class="AMFlightInfo-cirle-dot"></div>
-
-        </div>
-        <div class="text-center fs-22px" *ngIf="flightSummary?.segments._collection.length > 0">
-          {{ connectionCities }}
-        </div>
-      </div>
-      <div class="mx-2" *ngIf="flightSummary?.segments._collection.reverse()[0] as lastSegment">
-        <div class="fs-42px">{{ lastSegment.segment?.estimatedArrivalTime ?? lastSegment.segment?.arrivalDateTime | date:'H:mm' }}</div>
-        <div class="fs-22px my-3">{{ lastSegment.segment?.arrivalAirport }}</div>
-      </div>
-    </div>
-  </div>
 </section>
 <am-flight-info-banner
   class="w-100"
