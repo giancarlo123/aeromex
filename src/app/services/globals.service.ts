@@ -182,7 +182,7 @@ export class GlobalsService {
       return this.reservation.passengers;
     }
     let sessionPassengerTrip = this.getReservation().passengers;//sessionStorage.getItem('passengers') || '';
-    //sessionPassengerTrip = sessionPassengerTrip ? JSON.parse(sessionPassengerTrip) : [];
+    sessionPassengerTrip = sessionPassengerTrip || [];
     let passengersTrip = [];
     for(let passenger of sessionPassengerTrip){
       let passenger_ = new Passenger();

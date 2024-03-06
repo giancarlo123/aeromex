@@ -430,7 +430,7 @@ export class Passenger {
   }
 
    //Función que permite obtener las maletas usadas/documentadas
-   public bagsUsed(){
+   public get bagsUsed(){
     return this.bagStack.filter(x => x.used);
   }
 

@@ -1,4 +1,5 @@
 import { TypesErrors } from '@app/enums/errors.enum';
+import { ContentHeaderErrorProps } from '@app/interfaces';
 
 const format = ""
 /*start headers*/
@@ -44,7 +45,7 @@ const format = ""
 + "^2216P56L"
 + "^23B6H321231^";
 
-function prepPectabDynamicContent(id, code, reservation, passenger,langLocal) {  
+function prepPectabDynamicContent(id, error,pnr, reservation, passenger,langLocal) {  
   const currentTime = new Date();
   let data: any = {
       code: "",
@@ -64,21 +65,22 @@ function prepPectabDynamicContent(id, code, reservation, passenger,langLocal) {
   }
 
   data.messages = getErrorCardMessage(id,langLocal);
-  data.code = code && code;
-  data.pnr = reservation?.pnrCode;
-  data.from = reservation?.flightSummary?.departureAirport;
-  data.to =   reservation?.flightSummary?.arrivalAirport;
-  data.departure = reservation?.flightSummary?.estimatedDepartureDateTime;
-  data.flight = reservation?.flightSummary?.number;
-  data.passenger = passenger?.id
-  data.passenger += data.passenger && ": ";
-  data.passenger += passenger && passenger.id && passenger.name && passenger.name;
+  data.code = error?.code || '';
+  data.messages.messageLong = error?.msg?.replace(',','') || '';
+  data.pnr = pnr || '';
+  data.from = reservation?.departureAirport || '';
+  data.to = reservation?.arrivalAirport || '';
+  data.departure = reservation?.estimatedDepartureDateTime || '';
+  data.flight = reservation?.number || '';
+  data.passenger += passenger && passenger[0]?.id || '';
+  data.passenger += data.passenger && ": " || '';
+  data.passenger += passenger && passenger[0]?.displayName || '';
 
   const content = ""
   /*start headers*/
   + "CP^A^01B^CP^01W^021"
   /*end headers*/
-  + "^03 " + data.messages.header1;
+  + "^03 " + data.messages.header1
   + "^04 " + data.messages.header2
   + "^05 " + data.messages.header3
   + "^06 " + data.messages.header4
@@ -105,13 +107,14 @@ function prepPectabDynamicContent(id, code, reservation, passenger,langLocal) {
   + "^21" + data.currentTime
   + "^22" + data.passenger
   + "^23" + data.pnr + "^";
+
   return content;
 }
 
-function getErrorCardMessage(id: number,lang: string) {
-  const defaultKey = 'default'
-  const contentsErrors = {
-     [TypesErrors.UNACCOMPANIED_MINOR]:{
+function getErrorCardMessage(id: number, lang: string): ContentHeaderErrorProps {
+    const defaultKey = 'default'
+    const contentsErrors = {
+        [TypesErrors.UNACCOMPANIED_MINOR]: {
             es_MX: {
                 header1: "                        TARJETA DE INFORMACIÓN                       ",
                 header2: "                    ESTO NO ES UN PASE DE ABORDAR                    ",
@@ -129,7 +132,7 @@ function getErrorCardMessage(id: number,lang: string) {
                 messageLong: "UNACCOMPANIED_MINOR"
             }
         },
-     [TypesErrors.LOAD_BALANCER]:{
+        [TypesErrors.LOAD_BALANCER]: {
             es_MX: {
                 header1: "                        TARJETA DE INFORMACIÓN                       ",
                 header2: "                    ESTO NO ES UN PASE DE ABORDAR                    ",
@@ -146,8 +149,8 @@ function getErrorCardMessage(id: number,lang: string) {
                 code: "LOAD_BALANCER",
                 messageLong: "Please try again later."
             }
-          },
-     [TypesErrors.PNR_LOOKUP_FAILURE]:{
+        },
+        [TypesErrors.PNR_LOOKUP_FAILURE]: {
             es_MX: {
                 header1: "                        TARJETA DE INFORMACIÓN                       ",
                 header2: "                    ESTO NO ES UN PASE DE ABORDAR                    ",
@@ -165,7 +168,7 @@ function getErrorCardMessage(id: number,lang: string) {
                 messageLong: "Failed to find the pnr."
             }
         },
-     [TypesErrors.PP_SCAN_FAIL]:{
+        [TypesErrors.PP_SCAN_FAIL]: {
             es_MX: {
                 header1: "                        TARJETA DE INFORMACIÓN                       ",
                 header2: "                    ESTO NO ES UN PASE DE ABORDAR                    ",
@@ -183,7 +186,7 @@ function getErrorCardMessage(id: number,lang: string) {
                 messageLong: "Reservation not found by scanning passport."
             }
         },
-    [TypesErrors.DEST_SEARCH_FAIL]:{
+        [TypesErrors.DEST_SEARCH_FAIL]: {
             es_MX: {
                 header1: "                        TARJETA DE INFORMACIÓN                       ",
                 header2: "                    ESTO NO ES UN PASE DE ABORDAR                    ",
@@ -201,7 +204,7 @@ function getErrorCardMessage(id: number,lang: string) {
                 messageLong: "Failed to find reservation by destination."
             }
         },
-     [TypesErrors.FLIGHT_SEARCH_FAIL]:{
+        [TypesErrors.FLIGHT_SEARCH_FAIL]: {
             es_MX: {
                 header1: "                        TARJETA DE INFORMACIÓN                       ",
                 header2: "                    ESTO NO ES UN PASE DE ABORDAR                    ",
@@ -219,7 +222,7 @@ function getErrorCardMessage(id: number,lang: string) {
                 messageLong: "Failed to find reservation by flight number."
             }
         },
-     [TypesErrors.PAID_SEAT_AT_COUNTER]: {
+        [TypesErrors.PAID_SEAT_AT_COUNTER]: {
             es_MX: {
                 header1: "                        TARJETA DE INFORMACIÓN                       ",
                 header2: "                    ESTO NO ES UN PASE DE ABORDAR                    ",
@@ -237,7 +240,7 @@ function getErrorCardMessage(id: number,lang: string) {
                 messageLong: "Opted to pay for seat at counter."
             }
         },
-     [TypesErrors.NO_ELIGIBLE_PASSENGERS]: {
+        [TypesErrors.NO_ELIGIBLE_PASSENGERS]: {
             es_MX: {
                 header1: "                        TARJETA DE INFORMACIÓN                       ",
                 header2: "                    ESTO NO ES UN PASE DE ABORDAR                    ",
@@ -255,7 +258,7 @@ function getErrorCardMessage(id: number,lang: string) {
                 messageLong: "No passengers eligible for kiosk checkin."
             }
         },
-     [TypesErrors.ALL_SEATS_SELECTED]: {
+        [TypesErrors.ALL_SEATS_SELECTED]: {
             es_MX: {
                 header1: "                        TARJETA DE INFORMACIÓN                       ",
                 header2: "                    ESTO NO ES UN PASE DE ABORDAR                    ",
@@ -273,7 +276,7 @@ function getErrorCardMessage(id: number,lang: string) {
                 messageLong: "No seat map available now. Please try to check in"
             }
         },
-     [TypesErrors.REPRINT_BOARDING_PASSES_ERROR]:{
+        [TypesErrors.REPRINT_BOARDING_PASSES_ERROR]: {
             es_MX: {
                 header1: "                        TARJETA DE INFORMACIÓN                       ",
                 header2: "                    ESTO NO ES UN PASE DE ABORDAR                    ",
@@ -291,7 +294,7 @@ function getErrorCardMessage(id: number,lang: string) {
                 messageLong: "The system can not reprint your boarding pass(es). Please proceed to a counter for help"
             }
         },
-     [TypesErrors.OVERBOOKING_CONFIRMATION]:{
+        [TypesErrors.OVERBOOKING_CONFIRMATION]: {
             es_MX: {
                 header1: "                    CONFIRMACIÓN DE VOLUNTARIADO                     ",
                 header2: "Gracias por aplicar como voluntario para viajar en un siguiente vuelo",
@@ -309,7 +312,7 @@ function getErrorCardMessage(id: number,lang: string) {
                 messageLong: ""
             }
         },
-     [TypesErrors.WARNING_CONECCTION_BAGGAGE]: {
+        [TypesErrors.WARNING_CONECCTION_BAGGAGE]: {
             es_MX: {
                 header1: "                        TARJETA DE INFORMACIÓN                       ",
                 header2: "                    ESTO NO ES UN PASE DE ABORDAR                    ",
@@ -327,7 +330,7 @@ function getErrorCardMessage(id: number,lang: string) {
                 messageLong: "Go to the counter for more information"
             }
         },
-     [TypesErrors.CHECKIN_OVS_ERROR]:{
+        [TypesErrors.CHECKIN_OVS_ERROR]: {
             es_MX: {
                 header1: "                        TARJETA DE INFORMACIÓN OVS                   ",
                 header2: "                    ESTO NO ES UN PASE DE ABORDAR                    ",
@@ -345,7 +348,7 @@ function getErrorCardMessage(id: number,lang: string) {
                 messageLong: "Go to the counter for more information"
             }
         },
-     [TypesErrors.CHECKIN_ABOVE_AUTHORIZATION_ERROR]:{
+        [TypesErrors.CHECKIN_ABOVE_AUTHORIZATION_ERROR]: {
             es_MX: {
                 header1: "                        TARJETA DE INFORMACIÓN                   ",
                 header2: "                    ESTO NO ES UN PASE DE ABORDAR                    ",
@@ -363,7 +366,7 @@ function getErrorCardMessage(id: number,lang: string) {
                 messageLong: "Go to the counter for more information"
             }
         },
-    ['default']: {
+        ['default']: {
             es_MX: {
                 header1: "                        TARJETA DE INFORMACIÓN                       ",
                 header2: "                     ESTO NO ES UN PASE DE ABORDAR                   ",
@@ -381,11 +384,138 @@ function getErrorCardMessage(id: number,lang: string) {
                 messageLong: id
             }
         }
+    }
+    return contentsErrors[id]?.[lang] ?? contentsErrors[defaultKey]?.[lang];
 }
-return id ? contentsErrors[id][lang] : contentsErrors[defaultKey][lang];
+
+function getTextError(id){
+    const errors = {
+        [TypesErrors.UNACCOMPANIED_MINOR]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.unaccompanied_minor'
+        },
+        [TypesErrors.ALL_SEATS_SELECTED]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.all_seats_selected'
+        },
+        [TypesErrors.REPRINT_BOARDING_PASSES_ERROR]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.reprint_boarding_passes'
+        },
+        [TypesErrors.GENERIC_ERROR]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.generic_message'
+        },
+        [TypesErrors.PAYMENT_ERROR_RETRY]: {
+            title:'errorMsj.payment_header',
+            text:'errorMsj.payment_retry_message'
+        },
+        [TypesErrors.PAYMENT_ERROR_COUNTER]: {
+            title:'errorMsj.payment_header',
+            text:'errorMsj.payment_counter_message'
+        },
+        [TypesErrors.CREDIT_CARD_READ_ERROR]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.reading_credit_card'
+        },
+        [TypesErrors.PASSPORT_SCAN_ERROR]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.scan_passport'
+        },
+        [TypesErrors.RESERVATION_NOT_FOUND]: {
+            title:'errors.pnrLookup.reservationNoFound.title',
+            text:'errors.pnrLookup.reservationNoFound.text'
+        },
+        [TypesErrors.UNABLE_TO_REMOVE_ITEM]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.edit_cart.unable_to_remove'
+        },
+        [TypesErrors.CREDIT_CARD_DECLINED]: {
+            title:'errorMsj.credit_card_declined_header',
+            text:'errorMsj.credit_card_declined'
+        },
+        [TypesErrors.CREDIT_CARD_HOST_ERROR]: {
+            title:'errorMsj.credit_card_host_error_header',
+            text:'errorMsj.credit_card_host_error'
+        },
+        [TypesErrors.CHECKIN_ERROR]: {
+            title:'errorMsj.checkin_error_header',
+            text:'errorMsj.checkin_error_message'
+        },
+        [TypesErrors.CHECKIN_OVI_ERROR]: {
+            title:'errorMsj.checkin_error_header',
+            text:'errorMsj.checkin_ovi_error_message'
+        },
+        [TypesErrors.SCAN_PASSPORT_ERROR]: {
+            title:'errorMsj.Unable_to_read_passport',
+            text:'errorMsj.Unable_to_read_passport.description'
+        },
+        [TypesErrors.PINPAD_NOT_READY_ERROR]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.pinpad_not_read_error.description'
+        },
+        [TypesErrors.TSA_VALIDATION]: {
+            title:'errorMsj.TSA_VALIDATION_header',
+            text:'errorMsj.TSA_VALIDATION_message'
+        },
+        [TypesErrors.STATIC_PROFILE_UPDATE]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.static_profile_update'
+        },
+        [TypesErrors.PROFILE_UPDATE]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.profile_update'
+        },
+        [TypesErrors.PINPAD_INIT_FAIL]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.pinpad-init-fail'
+        },
+        [TypesErrors.MANUALLY_ENTERED_CARD_ERROR]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.pinpad_manually_entered_error'
+        },
+        [TypesErrors.EMAIL_ERROR]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.email-error'
+        },
+        [TypesErrors.FAILED_TO_RESERVE_PREMIERE_UPGRADE]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.FAILED_TO_RESERVE_PREMIERE_UPGRADE'
+        },
+        [TypesErrors.OVERWEIGHT_BAG_CHECKIN_ERROR]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.overweight_bag_checkin_error'
+        },
+        [TypesErrors.PAYMENT_NOT_SUPPORTED]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.PAYMENT_NOT_SUPPORTED'
+        },
+        [TypesErrors.CART_UPDATE_FAILED]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.CART_UPDATE_FAILED'
+        },
+        [TypesErrors.AGENT_SCAN_FAILED]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.AGENT_SCAN_FAILED'
+        },
+        [TypesErrors.FREQUENT_FLIER_ERROR]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.FREQUENT_FLIER_ERROR'
+        },
+        [TypesErrors.BAG_TAG_ERROR]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.BAG_TAG_ERROR'
+        },
+        [TypesErrors.OVER_BOOKING_UPDATE_ERROR]: {
+            title:'errorMsj.generic_header',
+            text:'errorMsj.OVER_BOOKING_UPDATE_ERROR'
+        },
+    }
+    return errors[id] || '';
 }
 
 export {
   format,
-  prepPectabDynamicContent
+  prepPectabDynamicContent,
+  getTextError
 };

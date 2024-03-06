@@ -1,3 +1,5 @@
+@import 'variables';
+
 .containerError {
   border-radius: 4px;
   padding: 66px 32px;
@@ -8,7 +10,7 @@
 
 .errorNumber {
   font-size: 14px;
-  color: rgba(11, 35, 67, 1);
+  color: $font-title-error;
 }
 
 .secondError {
@@ -18,21 +20,21 @@
 
 .tittleError {
   font-size: 54px;
-  color: rgba(11, 35, 67, 1);
+  color: $font-title-error;
 }
 
 .descError {
     font-size: 24px;
     line-height: 32px;
-    color: rgb(11 35 67 / 76%);
+    color: $desc-error-search;
 }
 
 .btnsErrorDestination {
-  background-color: white;
-  color: #007CC2;
+  background-color: $white;
+  color: $blue-light;
   font-size: 14px;
   border-radius: 100px;
-  border: 1px solid rgba(229, 229, 229, 1);
+  border: 1px solid $border-button-error;
   padding: 0px 24px;
   overflow: hidden;
   height: 70px;
@@ -48,7 +50,7 @@
   font-size: 14px;
   border-radius: 100px;
   padding:0px 24px;
-  border: 1px solid rgba(229, 229, 229, 1);
+  border: 1px solid $border-button-error;
   width: 270px;
   height: 70px;
   &-container {
@@ -68,4 +70,12 @@
   display: flex;
   justify-content: center;
   margin-top: 20px;
+}
+
+.search-bg {
+  background-color: $bg-button-search;
+}
+
+.white-font {
+  color: $white;
 }

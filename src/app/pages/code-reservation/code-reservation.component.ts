@@ -118,20 +118,20 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
         this.loading = false;
         this.pnrLookupFailureCount++;
         if (this.pnrLookupFailureCount >= 2) {
-            this.message.printErrorCard(TypesErrors.PNR_LOOKUP_FAILURE , error?.error?.code);
+            this.message.printErrorCard(TypesErrors.PNR_LOOKUP_FAILURE , error?.error,pnr);
         }
         if (error?.error?.code == CodesError.RESERVATION_PNR_NOT_FOUND) {
           this.message.error({
             error:error
-          },{messageError: CodesErrorJSON.ERROR_FROM_JSON},
+          },error?.error?.code, CodesErrorJSON.ERROR_FROM_JSON,
           {
             backgroundColorModal: 'am-light',
             showButton: true,
             showIconImage: true,
             urlIconImage: '../../../../../assets/images/Reload_Search.svg',
-            buttonCopy: 'errorMsj.error.msj.button',
-            colorFontButton: 'white',
-            backGroundButton: 'rgba(0, 124, 194, 1)',
+            buttonCopy: 'errorMsj.msj.button',
+            colorFontButton: 'white-font',
+            backGroundButton:'search-bg',
             fontWeightTitleError: '600'
           })
           //this.message.errorMessage({ typesError: TypesErrors.RESERVATION_PNR_NOT_FOUND }, this.setFocusPnr);

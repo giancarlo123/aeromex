@@ -35,19 +35,24 @@ export interface ItemKioskProfileInt {
     value: boolean;
 }
 
+type BackgroundClassButton = "search-bg" | "danger-bg" | "warning-bg";
+type FontColorClassButton = "white-font" | "dark-font" | "blue-font";
 export interface OptsErrorModal {
     backgroundColorModal?: string;
     showButton?: boolean;
     buttonCopy?: string;
     showIconImage?: boolean;
     urlIconImage?: string;
-    colorFontButton?: string;
-    backGroundButton?: string;
+    colorFontButton?: FontColorClassButton;
+    backGroundButton?: BackgroundClassButton;
     sizeModal?: string;
     fontWeightTitleError? : string;
 }
-
-export interface SubjectError {
-    titleError?: string;
-    messageError?: string;
+export interface ContentHeaderErrorProps {
+    header1: string;
+    header2: string;
+    header3: string;
+    header4: string;
+    code: string;
+    messageLong: string;
 }

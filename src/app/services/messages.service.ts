@@ -2,14 +2,14 @@ import { Injectable } from '@angular/core';
 import Swal from 'sweetalert2'
 import {SelectModalComponent} from "@modals/select-modal/select-modal.component";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
-import {SelectModalData, ErrorInt, OptsErrorModal, SubjectError } from "@interfaces/*";
+import {SelectModalData, ErrorInt, OptsErrorModal } from "@interfaces/*";
 import { CodesErrorJSON, TypesErrors } from '@app/enums/errors.enum';
-import { format, prepPectabDynamicContent } from "@utils/formats/printFormat";
+import { format, prepPectabDynamicContent,getTextError } from "@utils/formats/printFormat";
 import { TranslateService } from '@ngx-translate/core';
 import { ErrorsModalComponent } from '@app/shared/modals/errors/errors-modal/errors-modal.component';
 import { ATBPrinterDeviceService } from './devices';
-import { GlobalsService } from './globals.service';
 import { errors } from '@utils/constants/errors'
+import { Passenger, Reservation } from '@app/models';
 
 @Injectable({
   providedIn: 'root'
@@ -34,7 +34,6 @@ export class MessagesService {
     private modalService: NgbModal,
     private _translateService: TranslateService,
     private ATBPrinter: ATBPrinterDeviceService,
-    private _globalService: GlobalsService,
   ) {}
 
   successMessage(title: string, text: string, callback: any = () => {} ) {
@@ -75,33 +74,32 @@ export class MessagesService {
     typesError?: TypesErrors,
     // printCard?: boolean = false,
     error?: ErrorInt
-  }, 
-   subject: SubjectError,
+  },
+   code: string, 
+   subject: any,
    opts: OptsErrorModal 
    ) {
 
-
-    const code = message && message.error.error.code;
     const msg = message && message.error.error.msg;
     const uuid = message && message.error.error.uuid;
  
-    this.showErrorMessage(code,uuid,subject,msg,opts);
+   return this.showErrorMessage(code,uuid,subject,msg,opts);
   }
 
-    showErrorMessage(code,uuid,subject:SubjectError,msg,opts: OptsErrorModal) {
+    showErrorMessage(code:string,uuid: string,subject:any = '',msg: any = '',opts: OptsErrorModal) {
           let titleError = '';
           let messageError = '';
-          if(subject.messageError == CodesErrorJSON.ERROR_FROM_JSON) { 
+          if(subject == CodesErrorJSON.ERROR_FROM_JSON) {
             const currentLanguage = this._translateService.currentLang.replace("-", "_")
             const arrayCode = code && errors.filter(x => x.code == code)
              titleError = arrayCode && arrayCode[0][currentLanguage].title;
              messageError = arrayCode && arrayCode[0][currentLanguage].message;
-          }else if(subject == null){
+          }else if(subject == '' || subject == null){
             titleError = '';
             messageError = msg;
           } else {
-            titleError = subject.titleError;
-            messageError = subject.messageError;
+            titleError = getTextError(subject).title;
+            messageError = getTextError(subject).text;
           }
 
           const modalRef = this.modalService.open(ErrorsModalComponent, {
@@ -128,12 +126,10 @@ export class MessagesService {
           return modalRef.result;
         }
 
-  printErrorCard(id, error) {
+  printErrorCard(id:number, error: any, pnr: string = '', reservation:Reservation | null = null, passengersSelection: Array<Passenger> | null = null ) {
     const currentLanguage = this._translateService.currentLang.replace("-", "_")
-    const reservation = this._globalService.getReservation();
-    const passenger =  this._globalService.getPassengers();
     const formatPrinter = format;
-    const content = prepPectabDynamicContent(id, error,reservation,passenger,currentLanguage);
+    const content = prepPectabDynamicContent(id, error,pnr,reservation?.flightSummary,passengersSelection,currentLanguage);
     this.ATBPrinter.load(formatPrinter)
     setTimeout(() => this.ATBPrinter.print(content), 800);
   }
