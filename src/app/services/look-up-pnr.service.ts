@@ -44,9 +44,6 @@ export class LookUpPnrService {
           backdrop : 'static',
           keyboard : false,
         });
-      // modalRef.result.then(res => {
-      //   this._router.navigate(['/'])
-      // })
     } else if (showIropDeleyed(this.reservation) && this._adminService.admin.showIrops) {
       const modalRef = this.modalService.open(IropsAfectedNoKioskComponent,
         {
@@ -57,6 +54,8 @@ export class LookUpPnrService {
         });
     }
     else if (validateIropsFlow(this.reservation) && this._adminService.admin.showIrops) {
+      this._globalService.setReservation(this.reservation);
+
       this._router.navigate(['/srIrops/iropsView']);
     } else {
       switch (flightItineraryType) {

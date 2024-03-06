@@ -1,3 +1,5 @@
+@import 'variables';
+
 .srIrops-separatorLine {
   background: rgba(255, 255, 255, 0.2);
   height: 85px;
@@ -35,7 +37,7 @@
 
 .srIrops-tagTimeChangeSmall {
   align-items: center;
-  background: #fecb2f;
+  background: $yellow-sr;
   border-radius: 5px;
   display: flex;
   height: 30px;
@@ -45,7 +47,7 @@
 
 .srIrops-tagTimeChangeLarge {
   align-items: center;
-  background: #fecb2f;
+  background: $yellow-sr;
   border-radius: 5px;
   display: flex;
   height: 30px;
@@ -54,7 +56,7 @@
 }
 
 .srIrops-textNotAffected {
-  color: #fff;
+  color: $white;
 }
 
 .srIrops-routeOriginDestination {
@@ -74,7 +76,7 @@
 .srIrops-pointOrigin,
 .srIrops-pointConnecting,
 .srIrops-pointDestination {
-  background: #FECB2F;
+  background: $yellow-sr;
   border-radius: 50%;
   height: 20px;
   position: absolute;
@@ -89,7 +91,7 @@
 
 .srIrops-lineOne,
 .srIrops-lineTwo {
-  background: #FECB2F;
+  background: $yellow-sr;
   height: 3px;
   position: absolute;
   width: 230px;
@@ -113,11 +115,11 @@
 }
 
 .srIrops-isNotAffected {
-  background: #fff;
+  background: $white;
 }
 
 .srIrops-isCancelled {
-  background: #fff;
+  background: $white;
   opacity: 0.5;
 }
 

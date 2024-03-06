@@ -639,7 +639,8 @@ export interface SegmentInt {
     daysBeforeDeparture: number;
     passFlight: boolean;
     isStandbySeatAviable: boolean;
-    iropEligibility: iropEligibility;
+    flightsNewInfo: flightsNewInfoInt;
+    iropEligibility: iropEligibilityInt;
     isCancelOag: boolean;
     isCancelOds: boolean;
     isChangeOag: boolean;
@@ -768,7 +769,14 @@ export interface CabinUpgradeAncillary {
 
 }
 
-export interface iropEligibility {
+export interface flightsNewInfoInt {
+  arrivalDateTime: string;
+  departureDateTime: string;
+  flightNumber: string;
+  status: string;
+}
+
+export interface iropEligibilityInt {
   isEligibility: boolean;
   cartId: string;
   restriction: string;

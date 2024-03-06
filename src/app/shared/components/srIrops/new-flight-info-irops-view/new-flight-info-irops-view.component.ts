@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { checkSegmentIsAffected, parseTime } from '@app/utils/functions/srIrops';
 
 @Component({
   selector: 'new-flight-info-irops-view',
@@ -7,20 +8,30 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class NewFlightInfoIropsViewComponent implements OnInit {
 
-  comodin = true;
-
   @Input() segModify: any;
   @Input() firstSegment: any;
   @Input() lastSegment: any;
   @Input() firstAfected: any;
   @Input() lastAfected: any;
-  @Input() isAfectedFirstSeg: any;
-  @Input() isAfectedLastSeg: any;
+  @Input() schedules: any;
 
   constructor() { }
 
   ngOnInit() {
-    console.log('values ', this.firstSegment, this.lastSegment, this.firstAfected, this.lastAfected, this.isAfectedFirstSeg, this.isAfectedLastSeg);
+  }
+
+  get flightNumber() {
+    const operatingCarrier = this.firstAfected?.operatingCarrier;
+    const operatingCode = parseInt(this.firstAfected?.operatingFlightCode);
+
+    return `${operatingCarrier} ${operatingCode}`;
+  }
+
+  get timeAfected() { 
+    return parseTime(
+      checkSegmentIsAffected(this.firstSegment) ? this.firstSegment?.flightsNewInfo?.departureDateTime : this.firstAfected?.flightsNewInfo?.departureDateTime,
+      checkSegmentIsAffected(this.lastSegment) ? this.lastSegment?.flightsNewInfo?.arrivalDateTime : this.lastAfected?.flightsNewInfo?.arrivalDateTime
+    );
   }
 
 }

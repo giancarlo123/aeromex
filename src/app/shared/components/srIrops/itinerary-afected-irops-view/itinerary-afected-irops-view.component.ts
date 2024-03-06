@@ -8,23 +8,33 @@ import { Component, Input, OnInit } from '@angular/core';
 export class ItineraryAfectedIropsViewComponent implements OnInit {
 
   /* Hardcore */
-  isAfected = true;
   comodin = true;
-  iropEligibility = false;
   /* end: Hardcore */
 
   @Input() segModify: any;
+  @Input() firstSegment: any;
+  @Input() lastSegment: any;
+  @Input() firstAfected: any;
+  @Input() lastAfected: any;
+  @Input() itinerary: any;
+  @Input() lineRoute: any;
+  @Input() firstAfectedTime: any;
+  @Input() scales: any;
+  @Input() isAfectedFirstSeg: any;
+  @Input() isAfectedLastSeg: any;
+  @Input() segments: any;
 
   constructor() { }
 
   ngOnInit() {
+    console.log('values ItineraryAfectedIrops ', 'firstSegment ', this.firstSegment, 'lastSegment ', this.lastSegment, 'itinerary', this.itinerary, 'lineRoute ', this.lineRoute, 'firstAfectedTime ', this.firstAfectedTime, 'scales ', this.scales, 'segments ', this.segments);
   }
 
   get changeCopyBanner() {
-    if(this.iropEligibility){
-      return 'srIrops.IropsBannerChngeYourFlight'
+    if(this.firstSegment?.iropEligibility?.isEligibility){
+      return 'srIrops.IropsBannerChngeYourFlight';
     } else {
-      return 'srIrops.goToCounterOrCall'
+      return 'srIrops.goToCounterOrCall';
     }
   }
 
