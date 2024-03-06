@@ -14,7 +14,7 @@ import { TimerEnum } from "@enums/timer.enum";
 import { Reservation } from '@app/models/reservation.model';
 import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE } from '@app/enums';
 import { Segment } from '@app/models/cart/segment.model';
-import { CodesError, TypesErrors } from '@app/enums/errors.enum';
+import { CodesError, CodesErrorJSON, TypesErrors } from '@app/enums/errors.enum';
 import { TranslateService } from '@ngx-translate/core';
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
@@ -36,7 +36,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
   inactiveTimer = TimerEnum
   language: string = '';
   isFocusInput = false;
-  pnrLookupFailureCount:1;
+  pnrLookupFailureCount: number = 0;
 
   lookup: Reservation[];
   suscribtions: Subscription[] = [];
@@ -116,19 +116,28 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
       next: this._lookUpPnrService.successLookUpPnr,
       error: (error: ErrorInt) => {
         this.loading = false;
-        console.log('Error: ',error)
+        this.pnrLookupFailureCount++;
         if (this.pnrLookupFailureCount >= 2) {
-            //this.message.printErrorCard({ typesError: TypesErrors.PNR_LOOKUP_FAILURE }, response.dat);
+            this.message.printErrorCard(TypesErrors.PNR_LOOKUP_FAILURE , error?.error,pnr);
         }
         if (error?.error?.code == CodesError.RESERVATION_PNR_NOT_FOUND) {
           this.message.error({
             error:error
-          }, this.setFocusPnr)
+          },error?.error?.code, CodesErrorJSON.ERROR_FROM_JSON,
+          {
+            backgroundColorModal: 'am-light',
+            showButton: true,
+            showIconImage: true,
+            urlIconImage: '../../../../../assets/images/Reload_Search.svg',
+            buttonCopy: 'errorMsj.msj.button',
+            colorFontButton: 'white-font',
+            backGroundButton:'search-bg',
+            fontWeightTitleError: '600'
+          })
           //this.message.errorMessage({ typesError: TypesErrors.RESERVATION_PNR_NOT_FOUND }, this.setFocusPnr);
         } else {
           this.message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND }, this.setFocusPnr);
         }
-        this.pnrLookupFailureCount++;
       },
       complete: ()=> {
         this.loading = false;

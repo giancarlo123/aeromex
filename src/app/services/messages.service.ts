@@ -2,11 +2,14 @@ import { Injectable } from '@angular/core';
 import Swal from 'sweetalert2'
 import {SelectModalComponent} from "@modals/select-modal/select-modal.component";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
-import {SelectModalData, ErrorInt } from "@interfaces/*";
-import { TypesErrors } from '@app/enums/errors.enum';
+import {SelectModalData, ErrorInt, OptsErrorModal } from "@interfaces/*";
+import { CodesErrorJSON, TypesErrors } from '@app/enums/errors.enum';
+import { format, prepPectabDynamicContent,getTextError } from "@utils/formats/printFormat";
 import { TranslateService } from '@ngx-translate/core';
 import { ErrorsModalComponent } from '@app/shared/modals/errors/errors-modal/errors-modal.component';
-
+import { ATBPrinterDeviceService } from './devices';
+import { errors } from '@utils/constants/errors'
+import { Passenger, Reservation } from '@app/models';
 
 @Injectable({
   providedIn: 'root'
@@ -30,6 +33,7 @@ export class MessagesService {
   constructor(
     private modalService: NgbModal,
     private _translateService: TranslateService,
+    private ATBPrinter: ATBPrinterDeviceService,
   ) {}
 
   successMessage(title: string, text: string, callback: any = () => {} ) {
@@ -67,29 +71,67 @@ export class MessagesService {
   }
 
   error(message:{
-    title?: string, 
-    text?: string, 
     typesError?: TypesErrors,
     // printCard?: boolean = false,
     error?: ErrorInt
-  }, callback: any = () => {} ) {
-    if(message.typesError){
-      Object.assign(message,this.getError(message.typesError));
-    }
+  },
+   code: string, 
+   subject: any,
+   opts: OptsErrorModal 
+   ) {
 
-    const modalRef = this.modalService.open(ErrorsModalComponent, {
-      fullscreen: true,
-      centered: true,
-      keyboard: false,
-      backdrop: false,
-    });
-    modalRef.componentInstance.titleError = 'errorMsj.error.msj.title';
-    modalRef.componentInstance.subTitleError = 'errorMsj.error.msj.desc';
-    modalRef.componentInstance.printCard = '';
-    modalRef.componentInstance.codeError = '08911';
-    modalRef.componentInstance.uuidError = '2060032345328745';
-    modalRef.componentInstance.uuidError = '2060032345328745';
-    return modalRef.result;
+    const msg = message && message.error.error.msg;
+    const uuid = message && message.error.error.uuid;
+ 
+   return this.showErrorMessage(code,uuid,subject,msg,opts);
+  }
+
+    showErrorMessage(code:string,uuid: string,subject:any = '',msg: any = '',opts: OptsErrorModal) {
+          let titleError = '';
+          let messageError = '';
+          if(subject == CodesErrorJSON.ERROR_FROM_JSON) {
+            const currentLanguage = this._translateService.currentLang.replace("-", "_")
+            const arrayCode = code && errors.filter(x => x.code == code)
+             titleError = arrayCode && arrayCode[0][currentLanguage].title;
+             messageError = arrayCode && arrayCode[0][currentLanguage].message;
+          }else if(subject == '' || subject == null){
+            titleError = '';
+            messageError = msg;
+          } else {
+            titleError = getTextError(subject).title;
+            messageError = getTextError(subject).text;
+          }
+
+          const modalRef = this.modalService.open(ErrorsModalComponent, {
+            fullscreen: true,
+            centered: true,
+            keyboard: false,
+            backdrop: false,
+          });
+
+          modalRef.componentInstance.titleError = titleError;
+          modalRef.componentInstance.msgError = messageError;
+          modalRef.componentInstance.printCard = '';
+          modalRef.componentInstance.codeError = code;
+          modalRef.componentInstance.uuidError = uuid;
+          modalRef.componentInstance.backgroundColorModal = opts.backgroundColorModal;
+          modalRef.componentInstance.showButton = opts.showButton;
+          modalRef.componentInstance.buttonCopy = opts.buttonCopy;
+          modalRef.componentInstance.showIconImage = opts.showIconImage;
+          modalRef.componentInstance.urlIconImage = opts.urlIconImage;
+          modalRef.componentInstance.colorFontButton = opts.colorFontButton;
+          modalRef.componentInstance.backGroundButton = opts.backGroundButton;
+          modalRef.componentInstance.sizeModal = opts.sizeModal;
+          modalRef.componentInstance.fontWeightTitleError= opts.fontWeightTitleError;
+          return modalRef.result;
+        }
+
+  printErrorCard(id:number, error: any, pnr: string = '', reservation:Reservation | null = null, passengersSelection: Array<Passenger> | null = null ) {
+    const currentLanguage = this._translateService.currentLang.replace("-", "_")
+    const formatPrinter = format;
+    const content = prepPectabDynamicContent(id, error,pnr,reservation?.flightSummary,passengersSelection,currentLanguage);
+    this.ATBPrinter.load(formatPrinter)
+    setTimeout(() => this.ATBPrinter.print(content), 800);
   }
 
   infoMessage(title: string, text: string, callback: any = () => {} ) {
@@ -214,5 +256,4 @@ export class MessagesService {
       text
     }
   }
-
 }

@@ -342,7 +342,7 @@
     "connectedIn": "correspondance à {{ iata }}",
 
     "broughtAhead": "Anticipé",
-    "end": "TERMINER",
+    "end": "Terminer",
     "goToCounterOrCall": "Vous pouvez, à votre guise, vous rendre au guichet pour gérer vos changements ou contacter notre centre d'appel au +52 (55) 5133 4000.",
 
     "notHaveAvailableFlights": "Malheureusement, il n'y a pas de vols disponibles pour modifier votre itinéraire.",
@@ -350,10 +350,55 @@
     "toSelectNewFlight": "Pour choisir un nouveau vol, veuillez vous rendre au guichet."
   },
   "errorMsj": {
-    "error.world": "Erreur",
-    "error.msj.title": "Désolé !",
-    "error.msj.desc": "Nous n'avons pas trouvé votre réservation avec les informations que vous avez saisies. Veuillez vérifier qu'elles sont correctes et réessayer. N'oubliez pas que vous disposez d'autres",
-    "error.msj.button": "Rechercher à nouveau"
+    "world": "Erreur",
+    "msj.title": "Désolé !",
+    "msj.desc": "Nous n'avons pas trouvé votre réservation avec les informations que vous avez saisies. Veuillez vérifier qu'elles sont correctes et réessayer. N'oubliez pas que vous disposez d'autres",
+    "msj.button": "Rechercher à nouveau",
+    "generic_header": "System Error!",
+  "payment_header": "Nous sommes désolés !",
+  "timeout_header": "Avez-vous besoin d'un peu plus de temps ?",
+  "counter_checkin": "Enregistrez-vous auprès d'un comptoir de service",
+
+  "generic_message": "Une erreur est survenue et nous ne pouvons pas procéder à votre enregistrement auprès de ce kiosque. Veuillez vous enregistrer auprès d'un comptoir Aeromexico en présentant votre formulaire d'autorisation.",
+  "payment_retry_message": "Une erreur est survenue et nous ne pouvons pas procéder à votre enregistrement auprès de ce kiosque. Veuillez réessayer.",
+  "payment_counter_message": "Une erreur est survenue et nous ne pouvons pas procéder au paiement auprès de ce kiosque. Veuillez vous enregistrer auprès d'un comptoir Aeromexico en présentant votre formulaire d'autorisation.",
+  "unaccompanied_minor": "Un mineur non-accompagné est présent sur cet itinéraire. Veuillez vous enregistrer auprès d'un comptoir Aeromexico en présentant votre formulaire d'autorisation.",
+  "reading_credit_card": "Une erreur est survnue lors de la lecture des informations de votre carte de crédit. Veuillez réessayer.",
+  "edit_cart.unable_to_remove": "Impossible d'enlever de votre panier les éléments sélectionnés.",
+  "credit_card_declined_header": "Paiement refusé",
+  "credit_card_declined": "Veuillez réessayer ou bien changez les options de voyage afin de continuer sans supplément additionnel.",
+  "credit_card_host_error_header": "Nous sommes désolés !",
+  "credit_card_host_error": "Impossible de finaliser la transaction. Veuillez réessayer ou bien changez les options de voyage afin de continuer sans supplément additionnel.",
+  "checkin_error_header": "Nous sommes désolés !",
+  "checkin_error_message": " Impossible de finaliser la transaction. Veuillez vous rendre au comptoir afin de finaliser votre enregistrement.",
+  "checkin_ovi_error_message": "Votre vol fait l'objet d'une forte demande et un processus supplémentaire est nécessaire pour vous attribuer un siège. Veuillez vous arrêter à nos comptoirs",
+  "scan_passport": "Une erreur est survnue lors de la lecture des informations de votre passeport.",
+  "scan_visa": "Erreur de lecture de vos informations de visa.",
+  "Unable_to_read_passport": "Lecture du passeport impossible",
+  "Unable_to_read_passport.description": "Veuillez retirer votre passeport du lecteur et réessayez.",
+  "timeout_error1" : "Votre session expirera dans",
+  "timeout_error2" : "secondes.",
+  "reprint_boarding_passes": "Impossible pour le système de réimprimer votre/vos carte(s) d'embarquement. Veuillez solliciter de l'aide auprès de l'un de nos comptoirs",
+  "FAILED_TO_RESERVE_PREMIERE_UPGRADE": "Échec de la réservation de surclassement.",
+  "all_seats_selected": "Aucun plan de cabine n'est disponible pour l'instant. Veuillez essayer de vous enregistrer",
+  "PAYMENT_NOT_SUPPORTED": "Un solde dû nous apparaît. Veuillez solliciter de l'aide auprès d'un comptoir",
+  "CART_UPDATE_FAILED": "Le système n'a pu traiter votre demande. Veuillez solliciter de l'aide auprès de l'un de nos comptoirs",
+  "AGENT_SCAN_FAILED": "Code d'autorisation non valide",
+  "FREQUENT_FLIER_ERROR": "Une erreur est survenue lors de la saisie du numéro FF de passager régulier",
+
+  "yes" : "Oui",
+  "no" : "Non",
+  "endsession" : "Terminer la session",
+  "continue" : "Continuer",
+
+  "static_profile_update": "Les profils statiques des utilisateurs ne peuvent être modifiés",
+  "profile_update": "La miise à jour du profil a échoué",
+  "pinpad-init-fail": "Echec d'initialisation du clavier",
+  "pinpad_not_read_error": "Le terminal n'est pas prêt. Veuillez retirer votre carte insérée dans le terminal et réssayez.",
+  "pinpad_manually_entered_error": "Les données de la carte de crédit ne peuvent être saisies manuellement.",
+  "overweight_bag_checkin_error": "Votre bagage présente un excédent de poids.  Souhaitez-vous essayer de nouveau ? Sinon, veuillez vous rendre au comptoir d'enregistrement.",
+
+  "email-error": "Échec de l'envoi de courriel"
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "Désolé !",
