@@ -1,5 +1,6 @@
 import { TypeBagsWeight, StatusBag } from "@app/enums";
-import { AncillaryInt, CurrencyValueInt, TaxDetails } from "./api-response.interface";
+import { AncillaryInt, CurrencyValueInt } from "./api-response.interface";
+import {Passenger} from "@app/models";
 
 export interface BagStackInt {
   bagWeight?: TypeBagsWeight;
@@ -65,4 +66,21 @@ export interface BagAncillarieInt {
   currencyPerLegArray: any
   isChubbPrice: boolean
   currencyPerPassengerArray: any
+}
+
+export interface IssueBagsDTO {
+  _meta:{
+    class:string
+  },
+  bagTagInfo: string,
+  bagTagNumber: string,
+  priorityCode: string,
+  arnk:boolean
+}
+
+export interface IssueBagInt {
+  bagTagInfo: string,
+  bagTagNumber: string,
+  currentBag: BagPassangerInt,
+  passenger?: Passenger
 }

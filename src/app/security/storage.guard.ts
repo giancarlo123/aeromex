@@ -33,8 +33,6 @@ export class StorageGuard implements CanActivate,CanActivateChild {
 
   savePassengerSelections() {
     let passengers = this._passengerService.getPassengerSelection(true);
-    for (let passenger of passengers) {
-      this._globalService.setPassenger(passenger);
-    }
+    passengers?.map(passenger=> this._globalService.setPassenger(passenger));
   }
 }

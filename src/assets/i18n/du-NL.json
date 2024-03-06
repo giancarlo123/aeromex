@@ -21,6 +21,8 @@
   "example": "Voorbeeld",
   "ticketNumber": "Ticket nummer",
   "space": "Ruimte",
+  "startOver": "Begin opnieuw",
+
   "menuPassengerSelection": {
     "title": "Wat wilt u doen"
   },

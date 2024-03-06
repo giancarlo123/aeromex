@@ -10,6 +10,12 @@ export class NewFlightInfoIropsViewComponent implements OnInit {
   comodin = true;
 
   @Input() segModify: any;
+  @Input() firstSegment: any;
+  @Input() lastSegment: any;
+  @Input() firstAfected: any;
+  @Input() lastAfected: any;
+  @Input() isAfectedFirstSeg: any;
+  @Input() isAfectedLastSeg: any;
 
   constructor() { }
 

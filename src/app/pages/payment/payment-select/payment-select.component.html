@@ -12,7 +12,7 @@
     <form action="" class="w-100 d-flex flex-column">
       <label class="fs-28px">
         <div>
-          <input type="radio" id="visa" class="AMPaymenSelect_radio am mx-2" name="option"value="visaMaster"> Visa <span class=" opacity-60 fw-ultra-light">|</span> Mastercard
+          <input type="radio" id="visa" [(ngModel)]="typePaymentCard" class="AMPaymenSelect_radio am mx-2" name="option"value="visaMaster"> Visa <span class=" opacity-60 fw-ultra-light">|</span> Mastercard
         </div>
         <div class="AMPaymenSelect_cards">
           <img src="./assets/images/masterCard.svg" alt="MasterCard">
@@ -21,7 +21,7 @@
       </label>
       <label class="fs-28px">
         <div>
-          <input type="radio" id="amex" class="AMPaymenSelect_radio mx-3" name="option" value="amex">Amercian Express
+          <input type="radio" id="amex" [(ngModel)]="typePaymentCard" class="AMPaymenSelect_radio mx-3" name="option" value="amex">American Express
         </div>
         <div>
           <img src="./assets/images/amex.svg" alt="American Express">
@@ -46,11 +46,10 @@
 </div>
 <app-am-footer
   [showBack]="true"
-  [showContinue]="true"
+  [showContinue]="isEnableContinue"
   (continue)="onContinuar()"
   (back)="onBack()"
   [showTotal]="true"
-  textOnBack="REGRESAR"
   [totalFooter]="this.cart?.total"
   [currencyCode]="this.cart?.currencyCode"
 ></app-am-footer>

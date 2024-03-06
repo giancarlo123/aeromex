@@ -31,6 +31,8 @@
   "ticketNumber": "Número de boleto",
   "space": "Espacio",
   "close": "Cerrar",
+  "startOver": "Volver a empezar",
+
   "goBack": "REGRESAR",
   "iAgree": "SÍ, ESTOY DE ACUERDO",
   "privacyPolicy": "Política de privacidad",
@@ -719,5 +721,8 @@
     "en": "En",
     "printingBoardingPasses":"Printing Boarding Passes",
     "count": "de {{total}}"
+  },
+  "baggageDropOff": {
+    "title": ""
   }
 }

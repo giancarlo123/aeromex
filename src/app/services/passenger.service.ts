@@ -23,6 +23,12 @@ export class PassengerService {
     private _apiService: ApiService
   ) { }
 
+  updateSelectionsPassenger(lookUp: Reservation[]){
+    this._globalService.setPNRLookUp(lookUp);
+    this._globalService.setReservation(lookUp[0]);
+    this.setPassengerSelection(this.passengersSelections);
+  }
+
   getPositionCurrentPassenger() {
     const positionPax = sessionStorage.getItem('positionCurrentPassenger');
     return positionPax ? JSON.parse(positionPax) : undefined;
