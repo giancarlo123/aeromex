@@ -713,3 +713,24 @@ ngb-progressbar {
 }
 
 /* Fin: Estilos checkbox */
+.carousel-control-prev
+{
+  display:none;
+}
+.carousel-control-next {
+  display: none;
+}
+.carousel-indicators {
+  align-items: end !important;
+  position: absolute;
+  flex-direction: column;
+  justify-content: center !important;
+  margin: 145px 90px ;
+
+  button {
+    margin: -7px;
+    border-radius: 50% !important;
+    height: 12px !important;
+    width: 12px !important;
+  }
+}

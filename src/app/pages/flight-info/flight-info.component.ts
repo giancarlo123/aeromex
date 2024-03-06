@@ -6,7 +6,7 @@ import {AirportsService} from '@services/airports.service';
 import {GlobalsService} from '@services/globals.service';
 import {MessagesService} from '@services/messages.service';
 import {environment} from '@env/environment';
-import {AirportsInt, ErrorInt} from '../../interfaces'
+import {AirportsInt, ErrorInt} from '@interfaces/'
 import {Reservation} from '@app/models/reservation.model';
 import {Segment} from '@app/models/cart/segment.model';
 import {SharedModule} from "@shared/shared.module";
@@ -14,6 +14,7 @@ import {CommonModule} from "@angular/common";
 import {SeatsService} from "@services/seats.service";
 import {SeatMap} from '@app/models/seatMap.model';
 import {FLIGHT_STATUS} from "@app/enums";
+import {FlightSummary} from "@app/models";
 
 @Component({
   standalone: true,
@@ -35,6 +36,8 @@ export class FlightInfoComponent implements OnInit {
   flight = '';
   multiple = true;
   nameImage=''
+  flightSummary: FlightSummary;
+  connections = '';
   isChecked = false;
   isCheckedd = false;
   passengersList:any;
@@ -50,6 +53,12 @@ export class FlightInfoComponent implements OnInit {
       // obtenemos el trip seleccionado
       // console.log(global.getSelectedTrip(), 'global.getSelectedTrip();')
       this.selectedTrip = global.getSelectedTrip();
+      this.flightSummary = this.global.reservation.flightSummary;
+      console.log("[FLIGHTSUMMARY]: ", this.flightSummary)
+    if ( this.flightSummary.segments.legType !== 'NON-STOP') {
+      this.connections = this.connectionCities;
+    }
+
       // obtenemos lenguaje
       this.language = traslateService.currentLang;
       //obtenemos los aeropuertos
@@ -74,6 +83,7 @@ export class FlightInfoComponent implements OnInit {
           }
         });
       this.status = this.selectedTrip.flightStatus.replace('_', ' ')
+      console.log("[STATUS]: ", this.status)
       this.flight = `${ this.selectedTrip.flightNumber}`
       // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
 
@@ -112,8 +122,7 @@ this.getSeapMap();
   }
 
   getPassengers(pnrLookUp: Reservation[]) {
-    const passengers = pnrLookUp[0].passengers;
-    this.passengersList = passengers;
+    this.passengersList = pnrLookUp[0].passengers;
   }
 
   loadImage(arrival: DestinationModel) {
@@ -179,6 +188,13 @@ this.getSeapMap();
       return this.setupFlightErrorMessageByIneligible(ineligibleReasons);
     }
     return null;
+  }
+
+  get connectionCities(): string {
+    const filter = this.flightSummary?.segments._collection.filter((p,j)=> j > 0 );
+    const map = filter.map( (m) =>  m.segment.departureAirport);
+    console.log("[FILTRADO]: ", filter, map)
+    return map?.join(", ") ?? "";
   }
 
   private setupFlightErrorMessageByIneligible(ineligibleReasons) {

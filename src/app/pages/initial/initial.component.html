@@ -15,7 +15,11 @@
   </div>
   <!--  -->
 
-  <ngb-carousel  #carousel [interval]="10000">
+  <ngb-carousel  #carousel
+                 [interval]="10000"
+                 [keyboard]="false"
+
+  >
     <ng-template ngbSlide>
       <div class="d-flex flex-row border-am am-message-info line">
         <div class="d-flex flex-row ml-5 image-size">
