@@ -245,9 +245,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
         this._router.navigate(['review-bags/print-bagtag'])
       },
       error: (error: ErrorInt) => {
-        this._message.error({
-          error,
-        }, () => {})
+        this._message.error({ error: error },error?.error?.code,'',{})
       },
       complete: () => {
 

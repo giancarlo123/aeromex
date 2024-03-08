@@ -143,6 +143,13 @@ $seatmap-exit-row-color: $teal;
 $seatmap-preferred-color: $green;
 $seatmap-premier-color: $purple;
 
+//error
+$bg-button-search:rgba(0, 124, 194, 1);
+$font-title-error:rgba(11, 35, 67, 1);
+$bg-modal-purple: rgba(86, 66, 147, 1);
+$border-button-error: rgba(229, 229, 229, 1);
+$desc-error-search:rgb(11 35 67 / 76%);
+
 // Grid
 //
 // $bp-small - Small breakpoint size
@@ -296,5 +303,3 @@ $transitionColor: color 0.1s $ease-cubic;
 $content-component-max-width: 1280px;
 $content-component-medium-width: 800px;
 $content-component-small-width: 520px;
-
-$bg-modal-purple: rgba(86, 66, 147, 1);

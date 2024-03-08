@@ -110,7 +110,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       },
       error: (error: ErrorInt) => {
         if (error?.error?.code == CodesError.RESERVATION_PNR_NOT_FOUND) {
-          this.message.error({ error: error })
+          this.message.error({ error: error },error?.error?.code,'',{})
         } else {
           this.message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
         }

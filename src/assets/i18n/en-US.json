@@ -344,7 +344,7 @@
     "connectedIn": "layover in {{ iata }}",
 
     "broughtAhead": "Brought ahead",
-    "end": "END",
+    "end": "End",
     "goToCounterOrCall": "If you wish, go to the counter to process your changes or call our Call Center at +52 (55) 5133 4000.",
 
     "notHaveAvailableFlights": "We are sorry! At this moment, we do not have available flights to reassign your itinerary.",
@@ -352,10 +352,55 @@
     "toSelectNewFlight": "To select a new flight, please go to a counter."
   },
   "errorMsj": {
-    "error.world": "Error",
-    "error.msj.title": "We are sorry!",
-    "error.msj.desc": "We have not found your booking with the information entered. Please check that it is correct and try again. Remember that you have other options to find your booking.",
-    "error.msj.button": "Search again"
+    "world": "Error",
+    "msj.title": "We are sorry!",
+    "msj.desc": "We have not found your booking with the information entered. Please check that it is correct and try again. Remember that you have other options to find your booking.",
+    "msj.button": "Search again",
+    "generic_header": "System Error!",
+  "payment_header": "We're Sorry!",
+  "timeout_header": "Need more time?",
+  "counter_checkin": "Check-in at a counter",
+
+  "generic_message": "Something went wrong and we are not able to checkin you at the kiosk. Please check-in at an Aeromexico counter with your authorization form.",
+  "payment_retry_message": "Something went wrong and we weren’t able to process your payment. Please try again.",
+  "payment_counter_message": "Something went wrong and we are not able to process your payment at the kiosk. Please check-in at an Aeromexico counter with your authorization form.",
+  "unaccompanied_minor": "This itinerary has an unacommpanied minor(s). Please check-in at an Aeromexico counter with your authorization form.",
+  "reading_credit_card": "Error reading your credit card information. Would you like to retry?",
+  "edit_cart.unable_to_remove": "Unable to remove item from cart.",
+  "credit_card_declined_header": "Payment declined",
+  "credit_card_declined": "Please try again or change your trip options to continue without any additional extras.",
+  "credit_card_host_error_header": "We're Sorry!",
+  "credit_card_host_error": "Unable to complete the transaction, please try again or change your trip options to continue without any additional extras.",
+  "checkin_error_header": "We're Sorry!",
+  "checkin_error_message": "Your check-in could not be completed. Please proceed to a check-in counter.",
+  "checkin_ovi_error_message": "Your flight is in high demand and an additional process is required to assign your seat. Please approach the counters",
+  "scan_passport": "Error reading your passport information.",
+  "scan_visa": "Error reading your visa information.",
+  "Unable_to_read_passport": "Unable to read passport",
+  "Unable_to_read_passport.description": "Please remove your passport from the reader and try again.",
+  "timeout_error1" : "Your session will expire in",
+  "timeout_error2" : "seconds.",
+  "reprint_boarding_passes": "The system can not reprint your boarding pass(es). Please proceed to a counter for help",
+  "FAILED_TO_RESERVE_PREMIERE_UPGRADE": "Failed to reserve the premiere upgrade",
+  "all_seats_selected": "No seat map available now. Please try to check in",
+  "PAYMENT_NOT_SUPPORTED": "There is a balance due, please go to the counter",
+  "CART_UPDATE_FAILED": "The system could not process your request. Please proceed to a counter for help",
+  "AGENT_SCAN_FAILED": "Invalid authorization code",
+  "FREQUENT_FLIER_ERROR": "Error adding frequent flyer number",
+
+  "yes" : "Yes",
+  "no" : "No",
+  "endsession" : "End Session",
+  "continue" : "Continue",
+
+  "static_profile_update": "Static profiles can not be edited",
+  "profile_update": "Failed to update profile",
+  "pinpad-init-fail": "Failed to initialize the terminal, please try again.",
+  "pinpad_not_read_error": "Terminal not ready, remove any credit cards that might still be in the terminal and try again.",
+  "pinpad_manually_entered_error": "Credit card information cannot be entered manually.",
+  "overweight_bag_checkin_error": "Your bag is overweight.  Would you like to try again? If 'No', please proceed to the counter.",
+
+  "email-error": "Failed to send email"
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "We are sorry!",
