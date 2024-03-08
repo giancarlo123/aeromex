@@ -32,7 +32,7 @@
   "space": "Espacio",
   "close": "Cerrar",
   "startOver": "Volver a empezar",
-  
+
   "goBack": "REGRESAR",
   "iAgree": "SÍ, ESTOY DE ACUERDO",
   "privacyPolicy": "Política de privacidad",
@@ -533,23 +533,6 @@
       "passport_expiry": "Expiración",
       "nationality":"Nacionalidad"
     },
-    "visa": {},
-    "timatic": {
-      "typeStay": "Esta información es requerida,  favor de ingresarla."
-    },
-    "emergency-contact": {
-      "emergency_info": "Contacto de emergencia",
-      "emergency_info_optional": "Opcional",
-      "emergency_info_mandatory": "Obligatorio",
-      "emergency_info_opt_out": "No tengo contacto de emergencia",
-      "emergency_info_contact_name": "Nombre del contacto",
-      "emergency_info_country": "País",
-      "emergency_info_phine_number": "Teléfono",
-      "emergency_info_relationship": "Relación"
-    }
-    ,
-    "residence":{},
-    "passport":{},
     "visa":{
       "type": "Seleccione un tipo de visa",
       "numberVisa": "Esta información es requerida.  Por favor ingrésala.",
@@ -676,6 +659,25 @@
     "count": "de {{total}}"
   },
   "baggageDropOff": {
-    "title":
+    "title": ""
+  },
+  "frequent-flyer":{
+    "listPassenger":{
+      "title": "Programa de viajero frecuente",
+      "subtitle": "Elige los pasajeros que deseas ingresar al programa de viajero frecuente",
+      "header.table.colum1": "Pasajeros",
+      "header.table.colum2": "Programa de viajero frecuente",
+      "header.table.colum3": "Modificar",
+      "no.frequent.flyer.mumber": "No hay número de viajero frecuente",
+      "add": "Agregar"
+    },
+    "detail":{
+
+    }
+  },
+  "footer":{
+    "back": "REGRESAR",
+    "continue": "CONTINUAR",
+    "finish": "FINALIZAR"
   }
 }

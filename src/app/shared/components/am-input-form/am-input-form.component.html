@@ -1,5 +1,5 @@
 <div class="AmInputForm {{className}}" [formGroup]="formGroup">
-  <div class="AmInputForm-label fs-22px">
+  <div class="AmInputForm-label fs-22px" [ngClass]="{ 'AmInputForm-label--fullSize': inputFullSize }">
       {{ label | translate }}
   </div>
   <div class="AmInputForm-input" [ngClass]="{ 'AmInputForm-input--fullSize': inputFullSize }">
@@ -31,7 +31,7 @@
       [fieldInput]="textControl"
       *ngIf="!inputFullSize"
   ></app-icon-form-correct>
-  <app-form-error-message style="width: 24%;"
+  <app-form-error-message [ngStyle]="{'width': inputFullSize ? '100%': '24%'}"
       [fieldInput]="textControl"
       [errorRequired]="errorRequired"
       [errorPattern]="errorPattern"

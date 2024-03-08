@@ -297,7 +297,7 @@ export class GlobalsService {
     sessionStorage.setItem('ancillaries', JSON.stringify(ancillaries));
   }
 
-  getAncillaries() {
+  getAncillaries(): ExtrasBagsAncillarieInt {
     if (this.ancillaries) { return this.ancillaries; }
     let ancillariesStorage = sessionStorage.getItem('ancillaries');
     this.ancillaries = {}

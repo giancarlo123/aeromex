@@ -75,7 +75,8 @@ export class PaymentComponent implements OnInit,OnDestroy {
   startTransitionPayment(){
     setTimeout(()=>{
       if(this._adminService.admin.Payment_And_Weighing_Test){
-        this._paymentDevice.startTransactionDummy(this.cart.total);
+        const dataTransaccion: DataSaleInt = this._paymentDevice.startTransactionDummy(this.cart.total);
+        this.approvedPayment(dataTransaccion);
       }else if(this._adminService.admin.Payment){
         this._paymentDevice.startTransaction();
       }

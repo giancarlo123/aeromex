@@ -17,9 +17,9 @@ export class AmFooterComponent implements OnInit {
   @Input() showFinish = false;
   @Input() showOptionalButton = false;
   @Input() showTotal = false;
-  @Input() textContinue = 'CONTINUE';
-  @Input() textFinish = 'TERMINAR';
-  @Input() textOnBack = 'GO BACK';
+  @Input() textContinue = 'footer.continue';
+  @Input() textFinish = 'footer.finish';
+  @Input() textOnBack = 'footer.back';
   @Input() textOptionalButton = 'CHANGE SEATS';
   @Input() themeDark = false;
   @Input() weightBag = false;
