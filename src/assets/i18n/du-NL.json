@@ -234,7 +234,8 @@
     "scale": "Scale",
     "showIrops": "Show IROP",
     "showUSPerson": "Show USPerson",
-    "store": "Store"
+    "store": "Store",
+    "showSeatMap": "Show Seat Map"
   },
   "passengerSelection": {
     "select_pax_checking_in": "Toets namen passagiers om te selecteren",
