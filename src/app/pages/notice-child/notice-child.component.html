@@ -43,27 +43,10 @@
 
 <div class="notice-child-bottom">
   <div class="notice-child-bottom-section1">
-    <div class="notice-child-bottom-section1-leg">
-      <span class="notice-child-bottom-section1-startTime">
-        {{reservation?.segments[0]?.departureTime | AMPM}}
-        <!--<span class="notice-child-bottom-section1-startTime--time">AM</span>-->
-      </span>
-      <span class="notice-child-bottom-section1-iata">
-        {{reservation?.segments[0]?.departureAirport}}
-      </span>
-    </div>
-    <div class="notice-child-bottom-section1-imgSeparator">
-      <img src="assets/images/lineSeparator.png" alt="separator">
-    </div>
-    <div class="notice-child-bottom-section1-leg">
-      <span class="notice-child-bottom-section1-startTime">
-        {{reservation?.segments[0]?.arrivalTime | AMPM}}
-        <!--<span class="notice-child-bottom-section1-startTime--time">AM</span>-->
-      </span>
-      <span class="notice-child-bottom-section1-iata">
-        {{reservation?.segments[0]?.arrivalAirport}}
-      </span>
-    </div>
+    <app-am-flight-itinerary
+      [segments]="reservation.flightSummary.segments"
+      [showDuration]="false"
+    ></app-am-flight-itinerary>
   </div>
   <div class="notice-child-bottom-section2">
     <div class="notice-child-bottom-section2-numberFlight">
