@@ -5,7 +5,8 @@
         'AmFooter-adapterCart': showTotal,
         'AmFooter-onlyBack': showTotal && !showContinue,
         'AmFooter-threeButton': showBack && showContinue && showOptionalButton,
-        'AmFooter-borderTop': borderTop
+        'AmFooter-borderTop': borderTop,
+        'AmFooter-onlyContinue': !showBack
     }">
     <button class="am-button am-button-ligth" (click)="onBack()" *ngIf="showBack"
         [ngClass]="{

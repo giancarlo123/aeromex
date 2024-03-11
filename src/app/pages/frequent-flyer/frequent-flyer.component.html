@@ -7,7 +7,8 @@
             <div>{{'frequent-flyer.listPassenger.header.table.colum2' | translate}}</div>
             <div>{{'frequent-flyer.listPassenger.header.table.colum3' | translate}}</div>
         </div>
-        <div class="am-body scroll">
+        <app-am-scroll [scrollSpeed]="1.5">
+          <div class="am-body">
             <div class="am-body-row" *ngFor="let item of passengers">
                 <div class="am-column fs-24px">{{ item.displayName }}</div>
                 <div class="am-column">
@@ -29,15 +30,16 @@
                     </button>
                 </div>
             </div>
-
+            <div class="am-body-row" *ngFor="let item of [1,2,4,5,6,7,8,9,10,11,12]"></div>
         </div>
+        </app-am-scroll>
+
     </div>
-    <app-am-scroll></app-am-scroll>
 </div>
+<app-am-loading *ngIf="loading"></app-am-loading>
 <app-am-footer
-    [showBack]="true"
+    [showBack]="false"
     [showContinue]="true"
     [themeDark]="true"
-    (back)="onBack()"
     (continue)="onSave()"
 ></app-am-footer>

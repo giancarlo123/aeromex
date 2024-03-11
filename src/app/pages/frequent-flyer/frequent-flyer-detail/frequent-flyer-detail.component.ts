@@ -105,16 +105,32 @@ export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
         next: (value) => {
           console.log('[updateFrequentFlyerNumber]',value);
           this.router.navigate(['/frequent-flyer']);
+          this._globals.reloadPnr = true;
+
+          /*let warningList = res.data._warnings && typeof res.data._warnings._collection === "object" && res.data._warnings._collection.length > 0 && res.data._warnings._collection || [] ;
+
+          if (warningList.length > 0 && warningList[0].actionable === 'FIX') {
+              this.message.error(null, warningList[0].msg, null, warningList[0].code);
+              this.passenger.frequentFlyerProgram = null;
+              return;
+          } else if (warningList.length > 0 && warningList[0].actionable === 'CONTINUE') {
+              this.message.error(null, warningList[0].msg,() => {
+                  this.passenger.needToReloadPnr = true;
+                  this._router.navigate(["/frequent-flyer"]);
+              }, warningList[0].code);
+              return;
+          }*/
+
+
         },
         error: (error: ErrorInt) => {
-          this._message.error({
-            error,
-          }, () => {})
+          //this._message.error({error,}, () => {})
+          //this._message.error({error:error},error?.error?.code,()=>{});
         },
         complete: () => {
 
         }
-      })
+      });
 
       /*setTimeout(() => {
         this.router.navigate(['/frequent-flyer']);

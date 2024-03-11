@@ -15,7 +15,7 @@ import { FrequentFlyerDetailComponent } from './frequent-flyer-detail/frequent-f
   imports: [
     CommonModule,
     FrequentFlyerRoutingModule,
-    SharedModule
+    SharedModule,
   ]
 })
 export class FrequentFlyerModule { }

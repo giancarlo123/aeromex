@@ -23,7 +23,7 @@ import { Subscription } from 'rxjs';
 import { unsubscribe } from '@app/utils';
 import { ApiService } from '@app/services/api.service';
 import { MessagesService } from '@app/services/messages.service';
-import { CodesError, TypesErrors } from '@app/enums/errors.enum';
+import { CodesError, CodesErrorJSON, TypesErrors } from '@app/enums/errors.enum';
 import { OPERATION_PAY, TYPE_CART_PURCHARSE } from '@app/enums/cart.enum';
 import { BagsService } from '@app/services/bags.service';
 
@@ -204,11 +204,22 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       next: successLookUpPnr,
       error: (error: ErrorInt) => {
         if (error?.error?.code == CodesError.RESERVATION_PNR_NOT_FOUND) {
-          this.message.error({ error: error });
+          this.message.error({
+            error:error
+          },error?.error?.code, CodesErrorJSON.ERROR_FROM_JSON,
+          {
+            backgroundColorModal: 'am-light',
+            showButton: true,
+            showIconImage: true,
+            urlIconImage: '../../../../../assets/images/Reload_Search.svg',
+            buttonCopy: 'errorMsj.msj.button',
+            colorFontButton: 'white-font',
+            backGroundButton:'search-bg',
+            fontWeightTitleError: '600'
+          })
+          //this.message.errorMessage({ typesError: TypesErrors.RESERVATION_PNR_NOT_FOUND }, this.setFocusPnr);
         } else {
-          this.message.errorMessage({
-            typesError: TypesErrors.RESERVATION_NOT_FOUND,
-          });
+          this.message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
         }
         this.loading = false;
       },

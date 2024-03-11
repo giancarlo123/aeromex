@@ -1,31 +1,91 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { CodesError, TypesErrors } from '@app/enums/errors.enum';
+import { Reservation } from '@app/models';
 import { Passenger } from '@app/models/passenger.model';
+import { ApiService } from '@app/services/api.service';
+import { MessagesService } from '@app/services/messages.service';
 import { PassengerService } from '@app/services/passenger.service';
-import { BookedTravelerInt } from '@interfaces/';
+import { unsubscribe } from '@app/utils';
+import { ErrorInt } from '@interfaces/';
 import { GlobalsService } from '@services/globals.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-frequent-flyer',
   templateUrl: './frequent-flyer.component.html',
   styleUrls: ['./frequent-flyer.component.scss']
 })
-export class FrequentFlyerComponent implements OnInit {
+export class FrequentFlyerComponent implements OnInit, OnDestroy {
+
   passengers: Array<Passenger> = [];
+  loading: boolean = false;
+  reservation: Reservation;
+  subs: Subscription[] = [];
 
   constructor(
     private _router: Router,
     private _globals: GlobalsService,
-    private _passengerService: PassengerService
+    private _passengerService: PassengerService,
+    private _apiService: ApiService,
+    private _message: MessagesService,
     ) {}
 
   ngOnInit(): void {
     this.initPage();
   }
 
+  ngOnDestroy(): void {
+    unsubscribe(this.subs);
+  }
+
+  //#region Functions internals
   initPage(){
     this.passengers = this._passengerService.getPassengerSelection();
   }
+
+  successLookUpPnr(lookUp: Reservation[]) {
+    this.reservation = lookUp[0];
+    this._passengerService.updateSelectionsPassenger(lookUp);
+    this._globals.reloadPnr = false;
+  }
+
+  goToChoosePassengers() {
+    const main = document.getElementsByClassName('am-container')[0];
+    main.classList.remove('animate__fadeInUp');
+    main.classList.add('animate__fadeOutDown');
+    setTimeout(() => {
+      this._router.navigate(['/choose-passagers'])
+    }, 1300);
+  }
+  //#endregion Functions internals
+
+  //#region Apis
+
+  apiLookupPNR(pnr) {
+    this.loading = true;
+    const suscribeMember = this._apiService.lookupPNR(pnr).subscribe({
+      next: (response) => {
+        this.successLookUpPnr(response);
+      },
+      error: (error: ErrorInt) => {
+        if (error?.error?.code == CodesError.RESERVATION_PNR_NOT_FOUND) {
+          this._message.error({ error: error },error?.error?.code,'',{})
+        } else {
+          this._message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
+        }
+        this.loading = false;
+      },
+      complete: () => {
+        this.loading = false;
+        setTimeout(() => {
+          this.goToChoosePassengers();
+        }, 1500);
+      },
+    });
+    this.subs.push(suscribeMember);
+  }
+  //#endregion Apis
 
   onAdd(item: Passenger) {
     if ( item) {
@@ -35,17 +95,10 @@ export class FrequentFlyerComponent implements OnInit {
   }
 
   onSave() {
-    this._router.navigate(['/choose-passagers'])
-  }
-
-  onBack() {
-    const main = document.getElementsByClassName('am-container')[0];
-    main.classList.remove('animate__fadeInUp');
-    main.classList.add('animate__fadeOutDown');
-    setTimeout(() => {
-      this._router.navigate(['/choose-passagers'])
-
-    }, 1300);
-
+    if(this._globals.reloadPnr){
+      this.apiLookupPNR(this.reservation.pnr);
+    }else{
+      this.goToChoosePassengers();
+    }
   }
 }

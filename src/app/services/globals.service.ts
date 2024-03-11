@@ -67,6 +67,9 @@ export class GlobalsService {
   selectedSegment: Segment | null = null;
   ancillaries: ExtrasBagsAncillarieInt;
 
+  /* */
+  reloadPnr:boolean;
+
   constructor(
     private _traslateService: TranslateService,
   ) { }
