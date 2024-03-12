@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { calculateTimeFlight, checkSegmentIsAffected, getSegmentArrivalDate, getSegmentDepartureDate, parseTime } from '@app/utils/functions/srIrops';
 
 @Component({
   selector: 'itinerary-afected-irops-view',
@@ -7,15 +8,10 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class ItineraryAfectedIropsViewComponent implements OnInit {
 
-  /* Hardcore */
-  comodin = true;
-  /* end: Hardcore */
-
   @Input() segModify: any;
   @Input() firstSegment: any;
   @Input() lastSegment: any;
   @Input() firstAfected: any;
-  @Input() lastAfected: any;
   @Input() itinerary: any;
   @Input() lineRoute: any;
   @Input() firstAfectedTime: any;
@@ -27,7 +23,6 @@ export class ItineraryAfectedIropsViewComponent implements OnInit {
   constructor() { }
 
   ngOnInit() {
-    console.log('values ItineraryAfectedIrops ', 'firstSegment ', this.firstSegment, 'lastSegment ', this.lastSegment, 'itinerary', this.itinerary, 'lineRoute ', this.lineRoute, 'firstAfectedTime ', this.firstAfectedTime, 'scales ', this.scales, 'segments ', this.segments);
   }
 
   get changeCopyBanner() {
@@ -36,6 +31,28 @@ export class ItineraryAfectedIropsViewComponent implements OnInit {
     } else {
       return 'srIrops.goToCounterOrCall';
     }
+  }
+
+  get dateDeparture() {
+    return getSegmentDepartureDate(this.firstSegment);
+  }
+
+  get dateArrival() {
+    return getSegmentArrivalDate(this.lastSegment);
+  }
+
+  get timeItinerary() {
+    return parseTime(
+      checkSegmentIsAffected(this.firstSegment) ? this.firstSegment?.flightsNewInfo?.departureDateTime : this.firstSegment?.departureDateTime,
+      checkSegmentIsAffected(this.lastSegment) ? this.lastSegment?.flightsNewInfo?.arrivalDateTime : this.lastSegment?.arrivalDateTime
+    );
+  }
+
+  get timeConnecting() {
+    return calculateTimeFlight(
+      checkSegmentIsAffected(this.firstSegment) ? this.firstSegment?.flightsNewInfo?.arrivalDateTime : this.firstSegment?.arrivalDateTime,
+      checkSegmentIsAffected(this.lastSegment) ? this.lastSegment?.flightsNewInfo?.departureDateTime : this.lastSegment?.departureDateTime
+    );
   }
 
 }

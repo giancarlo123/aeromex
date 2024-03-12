@@ -8,7 +8,7 @@
     <div class="srIrops-tagTimeChangeSmall text-am-blue fs-14px" *ngIf="itinerary == 2"> <!-- srIropsCtrl.itinerario == 2 -->
       <span *ngIf="firstAfectedTime?.hours > 0 || firstAfectedTime?.minutes > 0">
         <!-- srIropsCtrl.primerAfectadoTime.hours > 0 || srIropsCtrl.primerAfectadoTime.minutes > 0 -->
-        + {{ firstAfectedTime?.hours }}h {{ firstAfectedTime?.minutes }}m
+        + <span *ngIf="firstAfectedTime?.hours > 0">{{ firstAfectedTime?.hours }}h</span> {{ firstAfectedTime?.minutes }}m
       </span>
     </div>
     <div class="srIrops-tagTimeChangeLarge" *ngIf="[3,4,5].includes(itinerary)"> <!-- [3,4,5].includes(srIropsCtrl.itinerario) -->
@@ -33,7 +33,7 @@
     <div class="srIrops-origin">
       <span class="srIrops-originDate text-am-white fs-24px fw-regular lh-34px">
         <!-- {{ srIropsCtrl.dayDepartureIti }} {{ srIropsCtrl.monthDepartureIti | month }} -->
-        {{ '25' }} {{ 'may' }}
+        {{ dateDeparture | date:'dd MMM' }}
       </span>
       <div class="srIrops-originHour">
         <div class="text-am-yellow fs-32px fw-medium-x lh-42px"
@@ -41,7 +41,7 @@
           <!-- srIropsCtrl.cancelado , !srIropsCtrl.isAffectedFirstSeg -->
           <span> <!-- !srIropsCtrl.cancelado -->
             <!-- {{ srIropsCtrl.timeItinerary.departureTime }} -->
-            {{ '14:20' }}
+            {{ timeItinerary.departureTime }}
           </span>
         </div>
       </div>
@@ -61,7 +61,7 @@
 
       <div class="srIrops-pointConnecting" *ngIf="[3,4].includes(lineRoute)"> <!-- [3,4].includes(srIropsCtrl.linea) -->
         <!-- {{ srIropsCtrl.segments.length }} -->
-        {{ segments?.length }}
+        {{ segments?.length - 1 }}
       </div>
 
       <div class="srIrops-textOneConnecting" *ngIf="lineRoute == 3"> <!-- srIropsCtrl.linea == 3 -->
@@ -69,22 +69,20 @@
           <!-- {{ srIropsCtrl.primerSegmento.arrivalCityCode }} -->
           {{ firstSegment?.arrivalAirport }}
         </div>
-        <div class="fs-22px text-am-yellow" *ngIf="comodin"> <!-- srIropsCtrl.timeConnecting.hours > 0 || srIropsCtrl.timeConnecting.minutes > 0 -->
+        <div class="fs-22px text-am-yellow" *ngIf="timeConnecting.hours > 0 || timeConnecting.minutes > 0"><!-- srIropsCtrl.timeConnecting.hours > 0 || srIropsCtrl.timeConnecting.minutes > 0 -->
           <!-- {{ srIropsCtrl.timeConnecting.hours }}h {{ srIropsCtrl.timeConnecting.minutes }}m -->
-          {{ '2' }}h {{ '10' }}m
+          <span *ngIf="timeConnecting.hours > 0">{{ timeConnecting.hours }}h</span> {{ timeConnecting.minutes }}m
         </div>
       </div>
 
       <div class="srIrops-textTwoConnecting" *ngIf="lineRoute == 4">
-          <div *ngFor="let scale of scales; let i = index;">
-              <div class="fs-22px text-am-white"
-                [ngClass]="{ 'fs-22px text-am-yellow': scale.isAffected }"
-                style="display: flex;">
+          <div class="fs-22px text-am-white" *ngFor="let scale of scales; let i = index;">
+              <span [ngClass]="{ 'fs-22px text-am-yellow': scale.isAffected }">
                   {{ scale.iataDeparture }}
-                  <div class="srIrops-comma fs-22px text-am-white" *ngIf="i < (scales.length - 1)">
-                    ,
-                  </div>
-            </div>
+                  <span class="srIrops-comma text-am-white" *ngIf="i < (scales.length - 1)">
+                  , 
+                  </span>
+              </span>
           </div>
       </div>
 
@@ -97,14 +95,14 @@
     <div class="srIrops-destination">
       <span class="srIrops-destinationDate text-am-white fs-24px fw-regular lh-34px">
         <!-- {{ srIropsCtrl.dayArrivalIti }} {{ srIropsCtrl.monthArrivalIti | month }} -->
-        {{ '25' }} {{ 'may' }}
+        {{ dateArrival | date:'dd MMM' }}
       </span>
       <div class="srIrops-destinationHour text-am-yellow fs-32px fw-medium-x lh-42px"
         [ngClass]="{ 'srIrops-textNotAffected': !isAfectedLastSeg }">
         <!-- srIropsCtrl.cancelado , !srIropsCtrl.isAffectedLastSeg -->
         <span> <!-- !srIropsCtrl.cancelado -->
           <!-- {{ srIropsCtrl.timeItinerary.arrivalTime }} -->
-          {{ '19:50' }}
+          {{ timeItinerary.arrivalTime }}
         </span>
       </div>
       <div class="srIrops-destinationDeparture text-am-white fs-24px fw-regular lh-34px">

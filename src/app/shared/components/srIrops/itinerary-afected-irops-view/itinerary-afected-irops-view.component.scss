@@ -134,9 +134,10 @@
 .srIrops-textTwoConnecting {
   display: flex;
   gap: 5px;
-  left: 39%;
+  left: 50%;
   position: absolute;
-  top: 70px;
+  top: 84px;
+  transform: translate(-50%, -50%);
 }
 
 .srIrops-lineTwo {

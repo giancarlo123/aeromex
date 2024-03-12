@@ -99,6 +99,22 @@ function parseTime(departureDateTime, arrivalDateTime) {
   };
 }
 
+function getSegmentDepartureDate(segment) {
+  if (checkSegmentIsAffected(segment)) {
+    return segment?.flightsNewInfo?.departureDateTime;
+  }
+
+  return segment?.departureDateTime;
+}
+
+function getSegmentArrivalDate(segment) {
+  if (checkSegmentIsAffected(segment)) {
+    return segment?.flightsNewInfo?.arrivalDateTime;
+  }
+
+  return segment?.arrivalDateTime;
+}
+
 /* End: Parse Functions */
 
 /* General Functions */
@@ -116,5 +132,7 @@ export {
   getTime,
   calculateTimeFlight,
   parseTime,
+  getSegmentDepartureDate,
+  getSegmentArrivalDate,
   checkSegmentIsAffected,
 };
