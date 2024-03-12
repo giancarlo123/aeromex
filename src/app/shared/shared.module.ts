@@ -77,6 +77,7 @@ import { AmRowPlaneComponent } from '@components/am_plane_config/am-row-plane/am
 import { AmSeatPlaneComponent } from './components/am_plane_config/am-seat-plane/am-seat-plane.component';
 import { AmMapPlaneComponent } from './components/am_plane_config/am-map-plane/am-map-plane.component';
 import { AmFlightItineraryComponent } from './components/am-flight-itinerary/am-flight-itinerary.component';
+import { AmScrollDirective } from '@app/directives/am-scroll-directive';
 @NgModule({
   declarations: [
     NavbarComponent,
@@ -159,6 +160,7 @@ import { AmFlightItineraryComponent } from './components/am-flight-itinerary/am-
     AmSeatPlaneComponent,
     AmMapPlaneComponent,
     AmFlightItineraryComponent,
+    AmScrollDirective
   ],
     exports: [
         NavbarComponent,
@@ -233,7 +235,8 @@ import { AmFlightItineraryComponent } from './components/am-flight-itinerary/am-
         ModalApllyInfoComponent,
         AmRowPlaneComponent,
         AmMapPlaneComponent,
-        AmFlightItineraryComponent
+        AmFlightItineraryComponent,
+        AmScrollDirective
     ],
   imports: [
     TranslateModule,

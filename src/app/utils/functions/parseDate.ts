@@ -65,7 +65,6 @@ function unsubscribe (subs: Subscription[]) {
   subs.map((sub) => {
     if (sub){
       sub.unsubscribe();
-      console.log('[sub]',sub)
     }
   });
 }

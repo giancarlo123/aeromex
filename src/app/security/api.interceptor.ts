@@ -45,6 +45,9 @@ export class ApiInterceptor implements HttpInterceptor {
       .set('location',Location)
       .set('currency',currency)
       .set('paymentEnabled',payment)
+      .set('uiVersion','4.5.19-109')
+      .set('languageUI','es_MX')
+      .set('language','ES')
       .set('uuid',uuidv4())
     });
   }

@@ -22,7 +22,6 @@ export class BagsService {
     const data = this.mapper.dataBagToReqtIssueBagTag(passenger, bag);
     return this.http.put<IssueBagsDTO>(`${ this.url}/issueBagTag/${cartId}`, data).pipe(
       map( (response): IssueBagInt => {
-        console.log("[isuebagrag]", response)
         return {
           bagTagInfo: response.bagTagInfo,
           bagTagNumber: response.bagTagNumber,

@@ -13,6 +13,7 @@ import {unsubscribe} from '@app/utils';
 import {Subscription} from 'rxjs';
 import {BagsService} from "@services/bags.service";
 import {MessagesService} from "@services/messages.service";
+import { CartService } from '@app/services/cart.service';
 
 
 @Component({
@@ -33,7 +34,6 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   bagsToPay: boolean = false;
   totalAmountBags: number = 0;
   currencyCodeBags: string = 'MXN';
-  currentNumberWeightBag = 1;
   currentPassenger: Passenger;
   currentBag: BagPassangerInt;
   loading: boolean = false;
@@ -57,6 +57,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
     private _scaleService: ScaleDeviceService,
     private _bagService: BagsService,
     private _message: MessagesService,
+    private _cartService: CartService
   ) {
   }
 
@@ -103,8 +104,16 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
     return total;
   }
 
+  get currentNumberWeightBag(){
+    let total = 1;
+    this.passengerSelected.map(x => {
+      total += x.bagStack.filter(bag => bag.selected && bag.used)?.length
+    });
+    return total;
+  }
+
   getCurrentPassenger() {
-    this.currentPassenger = this.passengerSelected.filter(x => x.bagStack.find(bag => bag.selected && !bag.used))[this.currentNumberWeightBag - 1];
+    this.currentPassenger = this.passengerSelected.filter(x => x.bagStack.find(bag => bag.selected && !bag.used))[0];
   }
 
   getCurrentBag() {
@@ -147,50 +156,44 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
     this.subs.push(subsScale);
   }
 
-  nextBag() {
-    this.currentNumberWeightBag += 1;
-    this.getInitBag();
-    this.disabledContinue();
-  }
-
-  saveBag() {
-    this.currentBag.isExtraWeight = false;
-    // this.currentBag.used = true;
+  printBag() {
+    this.currentBag.weightBag = this.weight
+    this.getIssueBagTag(this.currentPassenger, this.currentBag, this.reservation.flightSummary.cartId)
   }
 
   saveExtraWeightBag(weight) {
     const weightDifference = weight - this.bagLimit;
     this.currentBag.weightDifference = weightDifference;
-    this.currentBag.extraWeight = weightDifference;
+    this.currentBag.extraWeight = this.weight;
     this.currentBag.isExtraWeight = true;
-    // this.currentBag.used = false;
   }
 
   readWeight(weight) {
-    console.log('[CURRENT_BAGTAB]: ', this.currentBag);
     if (weight > 0) {
       if (weight > this.bagLimit) {
         this.saveExtraWeightBag(weight)
         if (weight <= this.currentPassenger.bagsMaxAllowableWeight) {
           if (this.currentBag.typeBagWeight == TypeBagsWeight._20KG && weight < 25) {
             this.currentBag.currency = this.extrasWeight.find(x => x.type == 'OW2').currency;
+            this.currentBag.extraWeightType = 'OW2'
           } else if (weight > 25 && weight < 33) {
             this.currentBag.currency = this.extrasWeight.find(x => x.type == '0C6').currency;
+            this.currentBag.extraWeightType = '0C6'
           } else if (weight >= 33) {
             this.currentBag.currency = this.extrasWeight.find(x => x.type == '0C9').currency;
+            this.currentBag.extraWeightType = '0C9'
           }
           this.disabledContinue(false)
         } else {
           this.disabledContinue()
         }
-      } else {//si no es sobre peso, se marca la maleta sin sobrepreso y como usada
-        this.saveBag();
+      } else {//si no es sobre peso, se marca la maleta sin sobrepreso, y hasta q se imprime se marca como usada
+        this.currentBag.isExtraWeight = false;
         this.disabledContinue(false)
       }
     } else {
       this.disabledContinue()
     }
-    console.log('[currentBag]', this.currentBag);
   }
 
   disabledContinue(disabled = true,textContinue="CONTINUE") {
@@ -204,18 +207,8 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   //#region Apis
 
   getAncillaries() {
-    this.loading = true;
-    const cartId = this.reservation.apiCart.cartId;
-    this._apiService.getAncillaries(cartId).subscribe({
-      next: (res) => {
-        this.extrasWeight = res.extraWeight;
-      },
-      complete: () => {
-        this.loading = false;
-      },
-      error: (error) => {
-      }
-    });
+    const {extraWeight} = this._globalService.getAncillaries();
+    this.extrasWeight = extraWeight;
   }
   //#endregion Apis
 
@@ -232,13 +225,12 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   }
 
   onContinue() {
-
     if(this.currentBag.isExtraWeight){
+      //this.currentBag.weightBag = this.weight
+      this._cartService.setBagExtraWeight(this.currentBag,this.currentPassenger);
       this._router.navigate(['/payment/paymentSelect']);
-    }else if (this.currentNumberWeightBag < this.passengerSelected?.length) {
-      this.currentBag.weightBag = this.weight
-      this.getIssueBagTag(this.currentPassenger, this.currentBag, this.reservation.flightSummary.cartId)
-      //this.nextBag();
+    }else if (this.currentNumberWeightBag <= this.totalWeigthBag) {
+      this.printBag();
     } else {
       this._router.navigate(['/printingBoardinPasses']);
     }
