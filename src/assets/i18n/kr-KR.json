@@ -208,7 +208,8 @@
     "scale": "Scale",
     "showIrops": "Show IROP",
     "showUSPerson": "Show USPerson",
-    "store": "Store"
+    "store": "Store",
+    "showSeatMap": "Show Seat Map"
   },
   "passengerSelection": {
     "select_pax_checking_in": "탑승객 이름을 선택하십시오",

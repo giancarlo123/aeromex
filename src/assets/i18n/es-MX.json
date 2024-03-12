@@ -490,7 +490,8 @@
     "scale": "Scale",
     "showIrops": "Show IROP",
     "showUSPerson": "Show USPerson",
-    "store": "Store"
+    "store": "Store",
+    "showSeatMap": "Show Seat Map"
   },
   "validationsForms": {
     "addressMatch": "Ingrese una dirección correcta",

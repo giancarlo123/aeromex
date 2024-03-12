@@ -5,28 +5,25 @@
         {{ "srIrops.newItinerary" | translate }}
       </span>
     </div>
-    <div class="srIrops-tagTimeChangeSmall"> <!-- srIropsCtrl.itinerario == 2 -->
-      <div class="text-am-blue fs-14px">
-        <span *ngIf="isAfected">
-          <!-- srIropsCtrl.primerAfectadoTime.hours > 0 || srIropsCtrl.primerAfectadoTime.minutes > 0 -->
-          <!-- + {{ srIropsCtrl.primerAfectadoTime.hours }}h {{ srIropsCtrl.primerAfectadoTime.minutes }}m -->
-          + 2h 5m
-        </span>
-      </div>
+    <div class="srIrops-tagTimeChangeSmall text-am-blue fs-14px" *ngIf="itinerary == 2"> <!-- srIropsCtrl.itinerario == 2 -->
+      <span *ngIf="firstAfectedTime?.hours > 0 || firstAfectedTime?.minutes > 0">
+        <!-- srIropsCtrl.primerAfectadoTime.hours > 0 || srIropsCtrl.primerAfectadoTime.minutes > 0 -->
+        + <span *ngIf="firstAfectedTime?.hours > 0">{{ firstAfectedTime?.hours }}h</span> {{ firstAfectedTime?.minutes }}m
+      </span>
     </div>
-    <div class="srIrops-tagTimeChangeLarge" *ngIf="false"> <!-- [3,4,5].includes(srIropsCtrl.itinerario) -->
-      <div class="text-am-blue fs-14px" *ngIf="comodin"> <!-- srIropsCtrl.itinerario == 3 -->
+    <div class="srIrops-tagTimeChangeLarge" *ngIf="[3,4,5].includes(itinerary)"> <!-- [3,4,5].includes(srIropsCtrl.itinerario) -->
+      <div class="text-am-blue fs-14px" *ngIf="itinerary == 3"> <!-- srIropsCtrl.itinerario == 3 -->
         <!-- {{ "srIrops.changeIn" | translate }} <b>{{ srIropsCtrl.modificados.length }} {{ "srIrops.connectingFlights" | translate }}</b> -->
-        {{ "srIrops.changeIn" | translate }} <b>{{ '2' }} {{ "srIrops.connectingFlights" | translate }}</b>
+        {{ "srIrops.changeIn" | translate }} <b>{{ segModify?.length }} {{ "srIrops.connectingFlights" | translate }}</b>
       </div>
-      <div class="text-am-blue fs-14px" *ngIf="comodin"> <!-- srIropsCtrl.itinerario == 4 -->
+      <div class="text-am-blue fs-14px" *ngIf="itinerary == 4"> <!-- srIropsCtrl.itinerario == 4 -->
         <!-- {{ "srIrops.changeIn" | translate }} <b>{{ srIropsCtrl.primerAfectado.departureCityCode }}-{{ srIropsCtrl.primerAfectado.arrivalCityCode }}</b> -->
-        {{ "srIrops.changeIn" | translate }} <b>{{ 'MEX' }}-{{ 'CDG' }}</b>
+        {{ "srIrops.changeIn" | translate }} <b>{{ firstAfected?.departureAirport }}-{{ firstAfected?.arrivalAirport }}</b>
       </div>
-      <div class="text-am-blue fs-14px" *ngIf="comodin"> <!-- srIropsCtrl.itinerario == 5 -->
+      <div class="text-am-blue fs-14px" *ngIf="itinerary == 5"> <!-- srIropsCtrl.itinerario == 5 -->
         <span>
           <!-- {{ "srIrops.broughtAhead" | translate }} <span *ngIf="srIropsCtrl.primerAfectadoTime.hours < 0">{{ srIropsCtrl.primerAfectadoTime.hours * -1 }}h</span> {{ srIropsCtrl.primerAfectadoTime.minutes * -1 }}m -->
-          {{ "srIrops.broughtAhead" | translate }} <span *ngIf="comodin">{{ '1' }}h</span> {{ '20' }}m
+          {{ "srIrops.broughtAhead" | translate }} <span *ngIf="firstAfectedTime?.hours < 0">{{ firstAfectedTime?.hours * -1 }}h</span> {{ firstAfectedTime?.minutes * -1 }}m
         </span> <!-- srIropsCtrl.primerAfectadoTime.hours < 0 -->
       </div>
     </div>
@@ -36,85 +33,82 @@
     <div class="srIrops-origin">
       <span class="srIrops-originDate text-am-white fs-24px fw-regular lh-34px">
         <!-- {{ srIropsCtrl.dayDepartureIti }} {{ srIropsCtrl.monthDepartureIti | month }} -->
-        {{ '25' }} {{ 'may' }}
+        {{ dateDeparture | date:'dd MMM' }}
       </span>
       <div class="srIrops-originHour">
         <div class="text-am-yellow fs-32px fw-medium-x lh-42px"
-          [ngClass]="{ 'srIrops-textNotAffected': !isAfected }">
+          [ngClass]="{ 'srIrops-textNotAffected': !isAfectedFirstSeg }">
           <!-- srIropsCtrl.cancelado , !srIropsCtrl.isAffectedFirstSeg -->
           <span> <!-- !srIropsCtrl.cancelado -->
             <!-- {{ srIropsCtrl.timeItinerary.departureTime }} -->
-            {{ '14:20' }}
+            {{ timeItinerary.departureTime }}
           </span>
         </div>
       </div>
       <div class="srIrops-originDeparture text-am-white fs-24px fw-regular lh-34px">
         <span> <!-- !srIropsCtrl.cancelado -->
           <!-- {{ srIropsCtrl.primerSegmento['departureCityCode'] }} -->
-          {{ 'MTY' }}
+          {{ firstSegment?.departureAirport }}
         </span>
       </div>
     </div>
     <div class="srIrops-lineRoute">
       <div class="srIrops-pointOrigin"
-        [ngClass]="{ 'srIrops-isNotAffected': !isAfected }">
+        [ngClass]="{ 'srIrops-isNotAffected': !isAfectedFirstSeg }">
       </div><!-- !srIropsCtrl.isAffectedFirstSeg , srIropsCtrl.cancelado -->
-      <div class="srIrops-lineOne" [ngClass]="{ 'srIrops-isNotAffected': !isAfected }">
+      <div class="srIrops-lineOne" [ngClass]="{ 'srIrops-isNotAffected': !isAfectedFirstSeg }">
       </div><!-- !srIropsCtrl.isAffectedFirstSeg , srIropsCtrl.cancelado -->
 
-      <div class="srIrops-pointConnecting" *ngIf="false"> <!-- [3,4].includes(srIropsCtrl.linea) -->
+      <div class="srIrops-pointConnecting" *ngIf="[3,4].includes(lineRoute)"> <!-- [3,4].includes(srIropsCtrl.linea) -->
         <!-- {{ srIropsCtrl.segments.length }} -->
-        {{ '2' }}
+        {{ segments?.length - 1 }}
       </div>
 
-      <div class="srIrops-textOneConnecting" *ngIf="false"> <!-- srIropsCtrl.linea == 3 -->
+      <div class="srIrops-textOneConnecting" *ngIf="lineRoute == 3"> <!-- srIropsCtrl.linea == 3 -->
         <div class="fs-22px text-am-white">
           <!-- {{ srIropsCtrl.primerSegmento.arrivalCityCode }} -->
-          {{ 'MEX' }}
+          {{ firstSegment?.arrivalAirport }}
         </div>
-        <div class="fs-22px text-am-yellow" *ngIf="comodin">
-          <!-- srIropsCtrl.timeConnecting.hours > 0 || srIropsCtrl.timeConnecting.minutes > 0 -->
+        <div class="fs-22px text-am-yellow" *ngIf="timeConnecting.hours > 0 || timeConnecting.minutes > 0"><!-- srIropsCtrl.timeConnecting.hours > 0 || srIropsCtrl.timeConnecting.minutes > 0 -->
           <!-- {{ srIropsCtrl.timeConnecting.hours }}h {{ srIropsCtrl.timeConnecting.minutes }}m -->
-          {{ '2' }}h {{ '10' }}m
+          <span *ngIf="timeConnecting.hours > 0">{{ timeConnecting.hours }}h</span> {{ timeConnecting.minutes }}m
         </div>
       </div>
 
-      <!-- <div class="srIrops-textTwoConnecting" *ngIf="srIropsCtrl.linea == 4">
-                            <div ng-repeat="(i, escala) in srIropsCtrl.escalas">
-                                <div class="fs-22px text-am-white"
-                                    [ngClass]="{ 'fs-22px text-am-yellow': escala.isAffected }"
-                                    style="display: flex;">
-                                    {{ escala.iataDeparture }}
-                                    <div class="srIrops-comma fs-22px text-am-white" *ngIf="i < (srIropsCtrl.escalas.length - 1)">
-                                        ,
-                                    </div>
-                                </div>
-                            </div>
-                        </div> -->
+      <div class="srIrops-textTwoConnecting" *ngIf="lineRoute == 4">
+          <div class="fs-22px text-am-white" *ngFor="let scale of scales; let i = index;">
+              <span [ngClass]="{ 'fs-22px text-am-yellow': scale.isAffected }">
+                  {{ scale.iataDeparture }}
+                  <span class="srIrops-comma text-am-white" *ngIf="i < (scales.length - 1)">
+                  , 
+                  </span>
+              </span>
+          </div>
+      </div>
 
-      <div class="srIrops-lineTwo" [ngClass]="{ 'srIrops-isNotAffected': !isAfected }">
+      <div class="srIrops-lineTwo" [ngClass]="{ 'srIrops-isNotAffected': !isAfectedLastSeg }">
       </div><!-- !srIropsCtrl.isAffectedLastSeg , srIropsCtrl.cancelado -->
       <div class="srIrops-pointDestination"
-        [ngClass]="{ 'srIrops-isNotAffected': !isAfected }">
+        [ngClass]="{ 'srIrops-isNotAffected': !isAfectedLastSeg }">
       </div><!-- !srIropsCtrl.isAffectedLastSeg , srIropsCtrl.cancelado -->
     </div>
     <div class="srIrops-destination">
       <span class="srIrops-destinationDate text-am-white fs-24px fw-regular lh-34px">
         <!-- {{ srIropsCtrl.dayArrivalIti }} {{ srIropsCtrl.monthArrivalIti | month }} -->
-        {{ '25' }} {{ 'may' }}
+        {{ dateArrival | date:'dd MMM' }}
       </span>
       <div class="srIrops-destinationHour text-am-yellow fs-32px fw-medium-x lh-42px"
-        [ngClass]="{ 'srIrops-textNotAffected': !isAfected }">
+        [ngClass]="{ 'srIrops-textNotAffected': !isAfectedLastSeg }">
         <!-- srIropsCtrl.cancelado , !srIropsCtrl.isAffectedLastSeg -->
         <span> <!-- !srIropsCtrl.cancelado -->
           <!-- {{ srIropsCtrl.timeItinerary.arrivalTime }} -->
-          {{ '19:50' }}
+          {{ timeItinerary.arrivalTime }}
         </span>
       </div>
       <div class="srIrops-destinationDeparture text-am-white fs-24px fw-regular lh-34px">
         <span> <!-- !srIropsCtrl.cancelado -->
           <!-- {{ srIropsCtrl.ultimoSegmento['arrivalCityCode'] }} -->
-          {{ 'CDG' }}
+          {{ lastSegment?.arrivalAirport }}
         </span>
       </div>
     </div>
@@ -123,5 +117,5 @@
 <app-banner-irops-view 
  copyButtonBanner="srIrops.IropsBannerButton.title"
  [copyTextMain]="changeCopyBanner"
- [showButtonChangeFlight]="iropEligibility">
+ [showButtonChangeFlight]="firstSegment?.iropEligibility?.isEligibility">
 </app-banner-irops-view>
