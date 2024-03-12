@@ -234,7 +234,8 @@
     "scale": "Scale",
     "showIrops": "Show IROP",
     "showUSPerson": "Show USPerson",
-    "store": "Store"
+    "store": "Store",
+    "showSeatMap": "Show Seat Map"
   },
   "passengerSelection": {
     "select_pax_checking_in": "Toets namen passagiers om te selecteren",
@@ -340,7 +341,7 @@
     "connectedIn": "overstap in {{ iata }}",
 
     "broughtAhead": "Vervroegd",
-    "end": "AFRONDEN",
+    "end": "Afronden",
     "goToCounterOrCall": "Ga naar de balie om je wijzigingen te regelen of bel ons callcenter op +52 (55) 5133 4000.",
 
     "notHaveAvailableFlights": "Op dit moment zijn er helaas geen vluchten beschikbaar om je een nieuwe route toe te wijzen.",
@@ -348,10 +349,55 @@
     "toSelectNewFlight": "Ga naar de balie om een nieuwe vlucht te kiezen."
   },
   "errorMsj": {
-    "error.world": "Error",
-    "error.msj.title": "¡Het spijt ons!",
-    "error.msj.desc": "We hebben je reservering niet gevonden met de opgegeven informatie. Controleer of de informatie correct is en probeer het opnieuw. Onthoud dat je andere opties hebt om je ",
-    "error.msj.button": "Opnieuw zoeken"
+    "world": "Error",
+    "msj.title": "¡Het spijt ons!",
+    "msj.desc": "We hebben je reservering niet gevonden met de opgegeven informatie. Controleer of de informatie correct is en probeer het opnieuw. Onthoud dat je andere opties hebt om je ",
+    "msj.button": "Opnieuw zoeken",
+    "generic_header": "System Error!",
+    "payment_header": "Het spijt ons!",
+    "timeout_header": "Hebt u meer tijd nodig?",
+    "counter_checkin": "Check in bij een balie",
+  
+    "generic_message": "Er is iets misgegaan. U kunt bij de kiosk niet inchecken. U kunt bij een balie van Aeroméxico inchecken met uw autorisatieformulier.",
+    "payment_retry_message": "Er is iets misgegaan. Uw betaalopdracht kan niet verwerkt worden. Probeer het opnieuw.",
+    "payment_counter_message": "Er is iets misgegaan. Uw betaalopdracht kan niet verwerkt worden. U kunt bij een balie van Aeroméxico inchecken met uw autorisatieformulier.",
+    "unaccompanied_minor": "In dit vluchtplan bevinden zich een of meer minderjarige passagiers zonder begeleiding. U kunt bij een balie van Aeroméxico inchecken met uw autorisatieformulier.",
+    "reading_credit_card": "Bij het lezen van de gegevens van uw creditcard is iets misgegaan. Wilt u het opnieuw proberen?",
+    "edit_cart.unable_to_remove": "Item kan niet uit winkelwagentje verwijderd worden.",
+    "credit_card_declined_header": "Betaling geweigerd",
+    "credit_card_declined": "Probeer opnieuw of wijzig uw reisopties door verder te gaan zonder verdere extra's toe te voegen.",
+    "credit_card_host_error_header": "Het spijt ons!",
+    "credit_card_host_error": "Transactie kan niet afgerond worden. Probeer opnieuw of wijzig uw reisopties door verder te gaan zonder verdere extra's toe te voegen.",
+    "checkin_error_header": "Het spijt ons!",
+    "checkin_error_message": "Transactie kan niet afgerond worden. Begeef u naar de balie om het inchecken af te ronden.",
+    "checkin_ovi_error_message": "Er zijn veel boekingen voor je vlucht en er is een aanvullende procedure nodig om je een stoel toe te wijzen. Ga naar onze balies",
+    "scan_passport": "Bij het lezen van de gegevens van uw paspoort is iets misgegaan.",
+    "scan_visa": "Fout bij het lezen van uw visumgegevens.",
+    "Unable_to_read_passport": "Uw paspoort kan niet gelezen worden",
+    "Unable_to_read_passport.description": "Verwijder uw paspoort van de lezer en probeer opnieuw.",
+    "timeout_error1" : "Uw sessie verloopt over",
+    "timeout_error2" : "seconden.",
+    "reprint_boarding_passes": "Het systeem kan uw boardingpas(sen) niet opnieuw afdrukken. Ga naar een balie voor hulp",
+    "FAILED_TO_RESERVE_PREMIERE_UPGRADE": "Premiere upgrade is niet geboekt",
+    "all_seats_selected": "Stoelindeling momenteel niet beschikbaar. Probeer in te checken",
+    "PAYMENT_NOT_SUPPORTED": "Er is een debetsaldo, ga naar de balie",
+    "CART_UPDATE_FAILED": "Het systeem kan uw verzoek niet verwerken. Ga naar een balie voor hulp",
+    "AGENT_SCAN_FAILED": "Onjuiste autorisatiecode",
+    "FREQUENT_FLIER_ERROR": "Fout bij invoeren frequent flyer nummer",
+  
+    "yes" : "Ja",
+    "no" : "Nee",
+    "endsession" : "Einde sessie",
+    "continue" : "Ga verder",
+  
+    "static_profile_update": "Statische profielen kunnen niet bewerkt worden",
+    "profile_update": "Update profiel mslukt",
+    "pinpad-init-fail": "Pinpad kan niet geïnitialiseerd worden.",
+    "pinpad_not_read_error": "Terminal niet gereed. Verwijder creditcards die nog in de terminal liggen en probeer opnieuw.",
+    "pinpad_manually_entered_error": "Creditcard gegevens kunnen niet handmatig ingevoerd worden",
+    "overweight_bag_checkin_error": "Uw koffer heeft overgewicht.  Wilt u het opnieuw proberen? Indien 'Nee', ga naar de balie.",
+  
+    "email-error": "E-mail is niet verzonden"
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "¡Het spijt ons!",

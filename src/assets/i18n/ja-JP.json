@@ -218,7 +218,8 @@
     "scale": "Scale",
     "showIrops": "Show IROP",
     "showUSPerson": "Show USPerson",
-    "store": "Store"
+    "store": "Store",
+    "showSeatMap": "Show Seat Map"
   },
   "passengerSelection": {
     "select_pax_checking_in": "お客様の氏名をタップ",
@@ -333,10 +334,55 @@
     "toSelectNewFlight": "新しいフライトを選択するには、カウンターまでお越しください。"
   },
   "errorMsj": {
-    "error.world": "エラー",
-    "error.msj.title": "申し訳ございません。",
-    "error.msj.desc": "入力された情報ではご予約が見つかりませんでした。入力された内容が正しいことをご確認し、もう一度ご入力ください。ご予約を検索する方法はまだ他にもあります。",
-    "error.msj.button": "再度検索する"
+    "world": "エラー",
+    "msj.title": "申し訳ございません。",
+    "msj.desc": "入力された情報ではご予約が見つかりませんでした。入力された内容が正しいことをご確認し、もう一度ご入力ください。ご予約を検索する方法はまだ他にもあります。",
+    "msj.button": "再度検索する",
+    "generic_header": "System Error!",
+  "payment_header": "申し訳ございません。",
+  "timeout_header": "より多くの時間が必要ですか？",
+  "counter_checkin": "チェックインはカウンターへ",
+
+  "generic_message": "何かがうまくいきません、キオスクでのチェックインは不可能です。認証フォームをお持ちの上、アエロメヒコのカウンターでチェックインしてください。",
+  "payment_retry_message": "何かがうまくいきません、お客様のお支払いを処理することができませんでした。再度お試しください",
+  "payment_counter_message": "何かがうまくいきません、このキオスクでお客様のお支払いを処理することができません。認証フォームをお持ちの上、アエロメヒコ航空のカウンターでチェックインしてください。",
+  "unaccompanied_minor": "この旅程はご同伴者なしの未成年者のものです。認証フォームをお持ちの上、アエロメヒコ航空のカウンターでチェックインしてください。",
+  "reading_credit_card": "クレジットカード読み取りアラー,再度お試ししますか？",
+  "edit_cart.unable_to_remove": "カートからアイテムを除くことができません。",
+  "credit_card_declined_header": "決済が拒否されました",
+  "credit_card_declined": "再度お試しください、もしくは追加料金なしのオプションに変更してみてください。",
+  "credit_card_host_error_header": "申し訳ございません。",
+  "credit_card_host_error": "トランザクションが完了できません、追加料金なしのオプションに変更してみてください。",
+  "checkin_error_header": "申し訳ございません。",
+  "checkin_error_message": "お客様のチェックインが完了できませんでした。チェックインカウンターへお越しください。",
+  "checkin_ovi_error_message": "お客様のフライトは需要が高く、座席を指定するために追加プロセスが必要となります。是非、カウンターまでお越しください。",
+  "scan_passport": "旅券情報の読み込みエラー",
+  "scan_visa": "ビザ情報の読み込み中にエラーが発生しました",
+  "Unable_to_read_passport": "旅券が読み取れません",
+  "Unable_to_read_passport.description": "旅券を読み取り機から除き、もう一度お試しください。",
+  "timeout_error1" : "お客様のセッションは ",
+  "timeout_error2" : "秒で時間切れになります。",
+  "reprint_boarding_passes": "このシステムでお客様の搭乗券の印刷することができません。チェックインカウンターへお越しください。",
+  "FAILED_TO_RESERVE_PREMIERE_UPGRADE": "プレミアクラスへのアップグレード予約に失敗",
+  "all_seats_selected": "ただいまシードマップがご利用いただけません。チェックインしてみてください",
+  "PAYMENT_NOT_SUPPORTED": "未払いなので、カウンターへお越しください",
+  "CART_UPDATE_FAILED": "このシステムではお客様の要求を処理することができません。カウンターへ助けをお求めください。",
+  "AGENT_SCAN_FAILED": "無効な認証コード",
+  "FREQUENT_FLIER_ERROR": "常連客番号を追加エラー",
+
+  "yes" : "はい",
+  "no" : "いいえ",
+  "endsession" : "セッション終了",
+  "continue" : "続ける",
+
+  "static_profile_update": "プロファイルの編集がで不可能",
+  "profile_update": "プロファイルのアップデーターに失敗",
+  "pinpad-init-fail": "端末の初期化に失敗、再びお試しください。",
+  "pinpad_not_read_error": "端末がまだ準備できていません、カードを外し、再試行してください。",
+  "pinpad_manually_entered_error": "手動でクレジットカードの情報を入力できません。",
+  "overweight_bag_checkin_error": "お荷物が重量オーバーです。再試行してみますか。いいえの場合は、カウンターへお越しください。",
+
+  "email-error": "メールの送信ができませんでした"
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "申し訳ございません。",

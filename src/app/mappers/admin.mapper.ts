@@ -1,5 +1,4 @@
 import {AdminDataInt, AdminOptionInt, AdminResponseInt} from "@app/interfaces/admin.interface";
-import { Admin } from '@enums/index'
 export class AdminMapper {
   constructor() {
   }
@@ -28,7 +27,7 @@ export class AdminMapper {
       if(row[0] === "LOCALES") {
         values.push({name: row[0],value: row[1].join('~') })
       }
-    })
+    });
 
     return {
       maletas25KG: data.maletas25KG,

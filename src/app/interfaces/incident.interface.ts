@@ -17,7 +17,10 @@ export interface ErrorInt {
   error: IncidentInt;
   statusText: string;
   message: string;
+  msg: string;
   status: string;
+  code: string;
+  uuid: string;
 }
 
 export interface KioskProfileInt {
@@ -30,4 +33,26 @@ export interface KioskProfileInt {
 export interface ItemKioskProfileInt {
     name: string;
     value: boolean;
+}
+
+type BackgroundClassButton = "search-bg" | "danger-bg" | "warning-bg";
+type FontColorClassButton = "white-font" | "dark-font" | "blue-font";
+export interface OptsErrorModal {
+    backgroundColorModal?: string;
+    showButton?: boolean;
+    buttonCopy?: string;
+    showIconImage?: boolean;
+    urlIconImage?: string;
+    colorFontButton?: FontColorClassButton;
+    backGroundButton?: BackgroundClassButton;
+    sizeModal?: string;
+    fontWeightTitleError? : string;
+}
+export interface ContentHeaderErrorProps {
+    header1: string;
+    header2: string;
+    header3: string;
+    header4: string;
+    code: string;
+    messageLong: string;
 }
