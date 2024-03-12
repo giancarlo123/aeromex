@@ -46,7 +46,7 @@ export class AmScrollComponent implements AfterViewInit {
   @Input() scrollSpeed: number = 1;
   @Output() scrolled = new EventEmitter<number>();
   @ViewChild('scrollContainer') scrollContainer!: ElementRef;
-  showScroll:boolean = true
+  showScroll:boolean = false
   activeUp:boolean = false;
   activeDown:boolean = false;
   offsetWidth: 0;

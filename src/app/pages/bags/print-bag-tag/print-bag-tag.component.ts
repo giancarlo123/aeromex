@@ -49,7 +49,7 @@ export class PrintBagTagComponent implements OnInit, OnDestroy {
     const isueBagTag = this._bagsServ.isueBagTag;
     const { bagTagInfo, currentBag , passenger} = isueBagTag
     this.passenger = passenger;
-    console.log('[isueBagTag]',isueBagTag);
+    //console.log('[isueBagTag]',isueBagTag);
     this.currentBagTag = currentBag;
     this._bagTagPrinterService.enable();
     this._bagTagPrinterService.load(pectabBagTag[this.segmentsAmOperation]);

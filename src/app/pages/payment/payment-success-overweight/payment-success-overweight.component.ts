@@ -29,6 +29,6 @@ export class PaymentSuccessOverweightComponent implements OnInit {
     this.bagExtraWeight = bag;
     setTimeout(() => {
       this._router.navigate(['review-bags/print-bagtag'])
-    }, 3000);
+    }, 4000);
   }
 }

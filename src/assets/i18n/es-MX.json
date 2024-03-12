@@ -725,6 +725,8 @@
   "footer":{
     "back": "REGRESAR",
     "continue": "CONTINUAR",
-    "finish": "FINALIZAR"
+    "finish": "FINALIZAR",
+    "changeSeats": "CAMBIAR ASIENTOS",
+    "printingBoardingPasses": "IMPRIMIR PASE DE ABORDAR"
   }
 }
