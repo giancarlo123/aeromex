@@ -6,6 +6,7 @@ export const environment = {
   production: false,
   cmsUrl: 'https://live-content-stage.pantheonsite.io',
   urlApi: 'https://cert-am-kiosk.amlab7.com/checkIn',
+  urlWeb: 'https://mad.amlab7.com',
   languages: {
     'es-MX': 'Español',
     'en-US': 'English',

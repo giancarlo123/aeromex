@@ -1,0 +1,13 @@
+<app-navbar
+  [showStartOver]="true"
+  [showShortIcon]="true"
+></app-navbar>
+<div id="wrapperIrop">
+  <iframe
+    #iframeWrapper
+    class="bg-light"
+    id="iframeWrapper"
+    [src]="urlSafe"
+    sandbox="allow-scripts allow-top-navigation allow-same-origin"
+  ></iframe>
+</div>
