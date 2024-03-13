@@ -3,9 +3,11 @@ import {HttpClient} from "@angular/common/http";
 import {environment} from "@env/environment";
 import {Passenger} from "@app/models";
 import {BagAncillarieInt, BagPassangerInt, IssueBagInt, IssueBagsDTO} from "@interfaces/*";
-import {BagMapper} from "@app/mappers";
+import {BagMapper, CartMapper} from "@app/mappers";
 import {map} from "rxjs/operators";
 import {Observable} from "rxjs";
+import {GlobalsService} from "@services/globals.service";
+import {ResponsePNRUdateInt} from "@app/interfaces/responsePNRUpdate.interface";
 
 @Injectable({
   providedIn: 'root'
@@ -15,7 +17,7 @@ export class BagsService {
   private mapper = new BagMapper();
   private  _issueBagTag: IssueBagInt;
   constructor(
-    private http: HttpClient
+    private http: HttpClient,
   ) { }
 
   getissueBagTag(passenger: Passenger, bag: BagPassangerInt, cartId: string): Observable<IssueBagInt> {
@@ -37,5 +39,13 @@ export class BagsService {
   }
   get isueBagTag(): IssueBagInt {
     return this._issueBagTag;
+  }
+
+  bagRedeem(passenger:Passenger,cartId: string,extraAncillaries, tierLevel: string,legCode:string){
+    return this.http.put<ResponsePNRUdateInt>(`${this.url}/carts/${cartId}`,
+      this.mapper.mapRedeemBagResponse(passenger, extraAncillaries, tierLevel,legCode))
+      .pipe(
+        map(response => this.mapper.mapRedeemBagDTOtoResponse(response, passenger.id))
+      )
   }
 }

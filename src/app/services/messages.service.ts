@@ -75,14 +75,14 @@ export class MessagesService {
     // printCard?: boolean = false,
     error?: ErrorInt
   },
-   code: string, 
+   code: string,
    subject: any,
-   opts: OptsErrorModal 
+   opts: OptsErrorModal
    ) {
 
     const msg = message && message.error.error.msg;
     const uuid = message && message.error.error.uuid;
- 
+
    return this.showErrorMessage(code,uuid,subject,msg,opts);
   }
 

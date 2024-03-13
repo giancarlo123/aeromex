@@ -21,6 +21,7 @@ import {AdminModel, Passenger} from "@app/models";
 import {Admin} from "@app/enums";
 import { CartMapper } from '@app/mappers/cart.mapper';
 import { PaxMapper } from '@app/mappers/pax.mapper';
+import {ResponsePNRUdateInt} from "@app/interfaces/responsePNRUpdate.interface";
 
 @Injectable({
   providedIn: 'root',
@@ -214,7 +215,7 @@ export class ApiService {
   }
 
   updateFrequentFlyerNumber(passenger:Passenger,cartId){
-    return this.http.put(`${this.url}/carts/${cartId}`,CartMapper.mapPasengerToRequestFrequentFly(passenger))
+    return this.http.put<ResponsePNRUdateInt>(`${this.url}/carts/${cartId}`,CartMapper.mapPasengerToRequestFrequentFly(passenger))
   }
 
 }

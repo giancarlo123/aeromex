@@ -8,6 +8,7 @@ import { Passenger } from '@app/models/passenger.model';
 import { ApiService } from '@app/services/api.service';
 import { ErrorInt } from '@app/interfaces';
 import { MessagesService } from '@app/services/messages.service';
+import {ResponsePNRUdateInt} from "@app/interfaces/responsePNRUpdate.interface";
 
 @Component({
   selector: 'app-frequent-flyer-detail',
@@ -74,53 +75,42 @@ export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
     }
   }
 
-  /*getLoyaltyProgram() {
-    const program = this.formGroup.get('program');
-    const numberFlayer = this.formGroup.get('frequentFlyer');
-    program?.valueChanges.subscribe((value) => {
-      if (value){
-        const loyaltyProgram = LoyaltyPrograms.findByName(value);
-
-        numberFlayer?.setValidators([
-          Validators.required,
-          Validators.pattern(loyaltyProgram.pattern),
-          Validators.maxLength(Number(loyaltyProgram.max))
-        ])
-        // corporarteNum?.setValidators([])
-        this.loyaltyProgram = loyaltyProgram;
-      }
-      else {
-        numberFlayer?.clearValidators();
-        // corporarteNum?.clearValidators();
-      }
-    })
-  }*/
-
   onSave() {
     if ( this.formGroup.valid && this.passenger) {
       this.passenger.frequentFlyerProgram = this.loyaltyProgram.id;
       this.passenger.frequentFlyerNumber = this.formGroup.get('frequentFlyer')?.value;
       this.passenger.corporateFrequentFlyerNumber = this.formGroup.get('corporarteNumber')?.value;
       this._apiService.updateFrequentFlyerNumber(this.passenger,this.reservation.flightSummary.cartId).subscribe({
-        next: (value) => {
-          console.log('[updateFrequentFlyerNumber]',value);
-          this.router.navigate(['/frequent-flyer']);
-          this._globals.reloadPnr = true;
+        next: (res: ResponsePNRUdateInt) => {
+          console.log('[updateFrequentFlyerNumber]',res);
+          // this.router.navigate(['/frequent-flyer'])
 
-          /*let warningList = res.data._warnings && typeof res.data._warnings._collection === "object" && res.data._warnings._collection.length > 0 && res.data._warnings._collection || [] ;
+          let [warning] = res._warnings._collection;
+          if (warning) {
+            this._message.error({
+                error: (warning as ErrorInt)
+              },
+              warning.code,
+              '',
+              {
+                showButton: true,
 
-          if (warningList.length > 0 && warningList[0].actionable === 'FIX') {
-              this.message.error(null, warningList[0].msg, null, warningList[0].code);
-              this.passenger.frequentFlyerProgram = null;
-              return;
-          } else if (warningList.length > 0 && warningList[0].actionable === 'CONTINUE') {
-              this.message.error(null, warningList[0].msg,() => {
-                  this.passenger.needToReloadPnr = true;
-                  this._router.navigate(["/frequent-flyer"]);
-              }, warningList[0].code);
-              return;
-          }*/
+              }
+            ).then(() => {
+              if (  warning?.actionable === "FIX") {
+                this.passenger.frequentFlyerNumber = '';
+                this.passenger.frequentFlyerProgram = '';
 
+              }
+              else if(warning?.actionable === "CONTINUE" ) {
+                this._globals.reloadPnr = true;
+              }
+            })
+          }
+          else {
+            this.router.navigate(['/frequent-flyer']);
+            this._globals.reloadPnr = true;
+          }
 
         },
         error: (error: ErrorInt) => {

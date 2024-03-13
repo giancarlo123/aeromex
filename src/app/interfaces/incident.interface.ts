@@ -9,7 +9,7 @@ export interface IncidentInt {
     code: string;
     actionable: string;
     msg: string;
-    extraInfo: ExtraInfoInt;
+    extraInfo?: ExtraInfoInt;
     uuid: string;
 }
 
