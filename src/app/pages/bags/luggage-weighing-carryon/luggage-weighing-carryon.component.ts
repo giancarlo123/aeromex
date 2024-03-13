@@ -5,6 +5,7 @@ import { TypeBagsWeight, FARES_FAMILY, StatusBag } from '@app/enums';
 import { BagAncillarieInt, BagPassangerInt } from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
+import { CartService } from '@app/services/cart.service';
 import { ScaleDeviceService } from '@app/services/devices/scale-device.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -58,6 +59,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
     private _apiService: ApiService,
     private _scaleService: ScaleDeviceService,
     private _passengerService: PassengerService,
+    private _cartService: CartService
   ) { }
 
   //#region Functions internals
@@ -223,6 +225,8 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
 
       if (this.weight > 10 && this.weight <= 15) {
         this.currentBag.currency = this.extraBagsCarryon[0].currency;
+        this.currentBag.isExtraWeight = true;
+        this._cartService.setBagExtraWeight(this.currentBag,this.currentPassenger);
         this.routeExtraWeight = '/payment/paymentSelect';
       }
 

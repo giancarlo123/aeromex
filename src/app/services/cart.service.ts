@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CART_ITEM_ID, TYPE_CART_PURCHARSE } from '../enums/cart.enum';
+import { TYPE_CART_PURCHARSE } from '../enums/cart.enum';
 import { CartRequestPNRInt, BagPassangerInt, AncillariesCartInt, AncillaryCartInt, BookedCartInt } from '@interfaces/';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '@env/environment';

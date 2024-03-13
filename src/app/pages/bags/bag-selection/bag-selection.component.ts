@@ -64,8 +64,8 @@ export class BagSelectionComponent implements OnInit {
   }
 
   get textContinue(){
-    console.log("[BAGSTOPAY]: ", this.bagsToPay,"[HASPASSENGERTOCHECKIN]: " ,this.hasPassengerToCheckIn)
-    return (this.bagsToPay || this.hasBagsCarryon) ? 'CONTINUAR' : (this.hasPassengerToCheckIn ? 'CHECK-IN' : 'CONTINUAR')
+    console.log("[BAGSTOPAY]: ", this.bagsToPay,"[HASPASSENGERTOCHECKIN]: " ,this._passengerService.hasPassengerToCheckIn)
+    return (this.bagsToPay || this.hasBagsCarryon) ? 'CONTINUAR' : (this._passengerService.hasPassengerToCheckIn ? 'CHECK-IN' : 'CONTINUAR')
   }
 
   get hasBags20Kg(){
@@ -93,18 +93,14 @@ export class BagSelectionComponent implements OnInit {
     return existsBags && this.fareFamily === this.FARES_FAMILY.BASIC ? true: false;
   }
 
-  get hasPassengerToCheckIn(){
-    let passengersSelect = this.passengerSelected.find(x => x.checkinSelected == true && !x.checkinStatus);
-    return passengersSelect ? true : false;
-  }
-
   get isDisableContinue(){
     //Si hay un pasajero con check-in
-    return !this.hasPassengerToCheckIn &&
+    return !this._passengerService.hasPassengerToCheckIn &&
     //Si no hay pasajeros con checkin, evalua que por lo menos exista una maleta seleccionada o ya sea que el siguiente paso sea carryon
-    (this.hasPassengerToCheckIn && (!this.hasBagsSelected || !this.hasBagsCarryon))
+    (this._passengerService.hasPassengerToCheckIn && (!this.hasBagsSelected || !this.hasBagsCarryon))
   }
-   getBagByPassenger( passenger) {
+
+  getBagByPassenger( passenger) {
      return !!(passenger.bagStack.find(bag => bag.used || bag.statusBag === StatusBag.REDEEMED_APPLIED || bag.statusBag === StatusBag.PAID ))
    }
 
@@ -153,7 +149,7 @@ export class BagSelectionComponent implements OnInit {
   }
 
   onBack(){
-    if(this.hasPassengerToCheckIn){
+    if(this._passengerService.hasPassengerToCheckIn){
       this._router.navigate(['/seat']);
     }else{
       this._router.navigate(['/menuPassengerSelection']);
@@ -163,12 +159,12 @@ export class BagSelectionComponent implements OnInit {
   onContinue(){
     if(this.bagsToPay){
       this._router.navigate(['/payment/paymentSelect']);
-    }else if(this.hasPassengerToCheckIn){
+    }else if(this.hasBagsCarryon){
+      this._router.navigate(['/review-bags/bagSelectionCarryon']);
+    }else if(this._passengerService.hasPassengerToCheckIn){
       this.checkIn();
     }else if(this.hasBagsSelected){
       this._router.navigate(['/review-bags/luggageWeighing']);
-    }else if(this.hasBagsCarryon){
-      this._router.navigate(['/review-bags/bagSelectionCarryon']);
     }else{
       this._router.navigate(['/printingBoardinPasses3']);
     }

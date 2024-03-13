@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { FARES_FAMILY } from '@app/enums';
-import { BagAncillarieInt } from '@app/interfaces';
+import { BagAncillarieInt, BoardingPassResponseInt } from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
 import { GlobalsService } from '@app/services/globals.service';
@@ -58,6 +58,10 @@ export class BagSelectionCarryonComponent implements OnInit {
     return !!existsBags;//  ? true: false;
   }
 
+  get textContinue(){
+    console.log("[BAGSTOPAY]: ", this.bagsToPay,"[HASPASSENGERTOCHECKIN]: " ,this._passengerService.hasPassengerToCheckIn)
+    return (this.bagsToPay) ? 'CONTINUAR' : (this._passengerService.hasPassengerToCheckIn ? 'CHECK-IN' : 'CONTINUAR')
+  }
   //#endregion Functions internals
 
   //#region Apis
@@ -73,6 +77,22 @@ export class BagSelectionCarryonComponent implements OnInit {
       error: (error)=>{}
     });
   }
+
+  checkIn(){
+    this._apiService.checkin(this.reservation.flightSummary.cartId,null,null,null,null).subscribe({
+      next: (res) => {
+        const printingBP: BoardingPassResponseInt = {
+          pectab: res.boardingPassPrinterInit,
+          value: res.boardingPasses,
+          weatherInfo:res.weatherInfo
+        }
+        this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt) );
+        this._router.navigate(['/printingBoardinPasses']);
+      },
+      complete: ()=>{ this.loading= false;},
+      error: (error)=>{}
+    });
+  }
   //#endregion Apis
 
   //#region Events
@@ -80,8 +100,6 @@ export class BagSelectionCarryonComponent implements OnInit {
     this.totalAmountBags = data?.totalAmountBags || 0;
     this.currencyCodeBags = data?.currencyCodeBags;
     this.bagsToPay = this.totalAmountBags > 0
-
-    console.log('totalAmountBags ', this.totalAmountBags);
   }
 
   onBack(){
@@ -89,7 +107,9 @@ export class BagSelectionCarryonComponent implements OnInit {
   }
 
   onContinue(){
-    if(this.bagsToPay){
+    if(this._passengerService.hasPassengerToCheckIn){
+      this.checkIn();
+    }else if(this.bagsToPay){
       this._router.navigate(['/payment/paymentSelect']);
     }else if(this.hasBagsSelected){
       this._router.navigate(['/review-bags/luggageWeighingCarryOn']);
