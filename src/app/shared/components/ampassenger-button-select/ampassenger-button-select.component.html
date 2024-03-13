@@ -29,16 +29,16 @@
         </div>
         <!--  -->
         <p
-          class="name fs-32px"
+          class="name fs-32px text-truncate"
           [ngClass]="{'m-0': passanger.frequentFlyerNumber && passanger.frequentFlyerProgram}" >
           {{ passanger.displayName }}
           <span
             class="am-child"
             *ngIf="passanger.hasInfant"> +1
-                  <img 
-                  class="am-image-child" 
-                  *ngIf="passanger.checkinSelected" 
-                  src="./assets/images/infant_b.svg" 
+                  <img
+                  class="am-image-child"
+                  *ngIf="passanger.checkinSelected"
+                  src="./assets/images/infant_b.svg"
                   alt="infant">
                   <img
                  *ngIf="!passanger.checkinSelected"
@@ -84,12 +84,12 @@
           </div>
         </div>
       </div>
-      <div *ngIf="passanger.frequentFlyerNumber && passanger.frequentFlyerProgram">
+      <!--<div *ngIf="passanger.frequentFlyerNumber && passanger.frequentFlyerProgram">
         <p class="fs-18px text-am-light-gray">
           {{ passanger.frequentFlyerProgram | loyaltyPrograms }}: {{
             passanger.frequentFlyerNumber }}
         </p>
-      </div>
+      </div>-->
       <div *ngIf="!passanger.isEligibleToCheckin">
         <p class="fs-18px text-am-light-gray text-am-red">
           {{ 'passengerSelection.not_eligible' | translate }}

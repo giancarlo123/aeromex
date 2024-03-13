@@ -1,4 +1,5 @@
 import { Meta } from "./api-response.interface";
+import {Optional} from "@angular/core";
 
 export interface ExtraInfoInt {
         extra: string;
@@ -6,14 +7,14 @@ export interface ExtraInfoInt {
 }
 
 export interface IncidentInt {
-    code: string;
-    actionable: string;
-    msg: string;
-    extraInfo: ExtraInfoInt;
-    uuid: string;
+    code?: string;
+    actionable?: string;
+    msg?: string;
+    extraInfo?: ExtraInfoInt;
+    uuid?: string;
 }
 
-export interface ErrorInt {
+export interface ErrorInt extends IncidentInt {
   error: IncidentInt;
   statusText: string;
   message: string;
@@ -22,6 +23,7 @@ export interface ErrorInt {
   code: string;
   uuid: string;
 }
+
 
 export interface KioskProfileInt {
     _collection: ItemKioskProfileInt[];

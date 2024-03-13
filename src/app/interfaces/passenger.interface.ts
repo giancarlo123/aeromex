@@ -133,4 +133,24 @@ export interface ResidenceInfo {
   countryOfResidence: string;
 }
 
+export interface BenefitInt {
+  _collection: TierBenefitInt[],
+}
+
+export interface TierBenefitInt {
+  bagBenefit: BagBenefitInt;
+  bagBenefitCobrand: BagBenefitCobrantInt;
+}
+
+export interface BagBenefitInt {
+  reason:  string;
+}
+
+export interface BagBenefitCobrantInt {
+  freeBagAllowanceByCardList: freeBagAllowanceByCardListInt[];
+
+}
+export interface freeBagAllowanceByCardListInt {
+  cobrandCode: string;
+}
 //#region FlowInternation
