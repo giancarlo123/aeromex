@@ -6,10 +6,12 @@ import { SharedModule } from '@app/shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 
 import { IropsComponent } from './Irops/Irops.component';
+import { WrapperIropsComponent } from './wrapperIrops/wrapperIrops.component';
 
 @NgModule({
   declarations: [
-    IropsComponent
+    IropsComponent,
+    WrapperIropsComponent
   ],
   imports: [
     CommonModule,
