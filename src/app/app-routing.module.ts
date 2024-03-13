@@ -50,17 +50,17 @@ const routes: Routes = [
   },
   {
     path: 'information',
-    canActivate: [StorageGuard],
+    canActivateChild: [StorageGuard],
     loadChildren: () => import('./pages/important-info/important-info.module').then(m => m.ImportantInfoModule)
   },
   {
     path: 'payment',
-    canActivate: [StorageGuard],
+    canActivateChild: [StorageGuard],
     loadChildren: () => import('./pages/payment/payment.module').then(m => m.PaymentModule)
   },
   {
     path: 'seat',
-    canActivate: [StorageGuard],
+    canActivateChild: [StorageGuard],
     loadChildren: () => import('pages/seats/seats.module').then(m => m.SeatsModule)
   },
   {
@@ -69,7 +69,7 @@ const routes: Routes = [
   },
   {
     path: 'review-bags',
-    canActivate: [StorageGuard],
+    canActivateChild: [StorageGuard],
     loadChildren: () => import('./pages/bags/bags.module').then(m => m.BagsModule)
   },
   {

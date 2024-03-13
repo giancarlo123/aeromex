@@ -1,17 +1,31 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import {BoardingPassResponseInt, CartRequestPNRInt, CheckInResultInt} from '@app/interfaces';
+import {
+  BagPassangerInt,
+  BoardingPassResponseInt,
+  CartRequestPNRInt,
+  CheckInResultInt,
+  ErrorInt,
+} from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
 import { GlobalsService } from '@app/services/globals.service';
 import { SeatsService } from '@app/services/seats.service';
 import { TranslateService } from '@ngx-translate/core';
-import {ATBPrinterDeviceService, PaymentDeviceService} from "@services/devices";
-import {PaymentService} from "@services/payment.service";
-import {PassengerService} from "@services/passenger.service";
+import {
+  ATBPrinterDeviceService,
+  PaymentDeviceService,
+} from '@services/devices';
+import { PaymentService } from '@services/payment.service';
+import { PassengerService } from '@services/passenger.service';
 import { CartService } from '@app/services/cart.service';
 import { AdminService } from '@app/services/admin.service';
 import { Subscription } from 'rxjs';
 import { unsubscribe } from '@app/utils';
+import { ApiService } from '@app/services/api.service';
+import { MessagesService } from '@app/services/messages.service';
+import { CodesError, CodesErrorJSON, TypesErrors } from '@app/enums/errors.enum';
+import { OPERATION_PAY, TYPE_CART_PURCHARSE } from '@app/enums/cart.enum';
+import { BagsService } from '@app/services/bags.service';
 
 @Component({
   selector: 'app-payment-success',
@@ -24,6 +38,9 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   cart: any;
   printigRecipt = true;
   subs: Subscription[] = [];
+  loading: boolean;
+  typeCartPurcharse:TYPE_CART_PURCHARSE;
+  issuedBagTags;
   //#endregion Vars
 
   constructor(
@@ -33,8 +50,12 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     private PaymentDevice: PaymentDeviceService,
     private ATBPrinter: ATBPrinterDeviceService,
     private _cartService: CartService,
-    private _adminService: AdminService
-  ) {}
+    private _adminService: AdminService,
+    private _apiService: ApiService,
+    private _passengerService: PassengerService,
+    private _bagService: BagsService,
+    private message: MessagesService
+  ) { }
 
   ngOnInit(): void {
     this.initPage();
@@ -51,60 +72,162 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   initPage() {
     this.reservation = this._globalService.getReservation();
     this.cart = this._cartService.getCart();
+    this.typeCartPurcharse = this._cartService.getTypeCartPurchase();
     this.PaymentDevice.clearTransactionData();
-    this.printRecipt()
+    this.printRecipt();
     this.pay();
   }
 
-  goToContinue(){
-    this._router.navigate(['/printingBoardinPasses'])
+  getOperationPay(){
+    const typeCartPurcharse = this._cartService.getTypeCartPurchase();
+    if(typeCartPurcharse == TYPE_CART_PURCHARSE.ONLY_BAGS){
+      return OPERATION_PAY.CHECKIN
+    }else if(typeCartPurcharse == TYPE_CART_PURCHARSE.EXTRA_WEIGHT){
+      return OPERATION_PAY.EXTRA_WEIGHT
+    }else{
+      return OPERATION_PAY.CHECKIN
+    }
+  }
+
+  getCurrentBagExtraWeight(){
+    const bag = this._cartService.getBagExtraWeight()?.bag || undefined;
+    return bag
+  }
+
+  getCurrentPassengerExtraWeight(){
+    const passenger = this._cartService.getBagExtraWeight()?.passenger;
+    return passenger
+  }
+
+  getTypeBagExtraWeight(){
+    return this.getCurrentBagExtraWeight()?.type || '';
+  }
+
+  goToContinue() {
+    switch (this.typeCartPurcharse) {
+      case TYPE_CART_PURCHARSE.ONLY_BAGS:
+        this.doBagDropOff();
+        break;
+      case TYPE_CART_PURCHARSE.EXTRA_WEIGHT:
+        const currentBag:BagPassangerInt = this.getCurrentBagExtraWeight();
+        currentBag.weightBag = currentBag.extraWeight;
+        this._cartService.setBagExtraWeight(currentBag,this.getCurrentPassengerExtraWeight());
+        if(this.issuedBagTags){
+          const issuedBagTags = {
+            bagTagInfo: this.issuedBagTags.bagTagInfo,
+            bagTagNumber: this.issuedBagTags.bagTagNumber,
+            currentBag,
+            passenger: this.getCurrentPassengerExtraWeight()
+          }
+          this._bagService.issueBagTag = issuedBagTags
+        }
+        this._router.navigate(['/payment/payment-success-overweight']);
+        break;
+
+      case TYPE_CART_PURCHARSE.ONLY_SEATS:
+        //dataStore.setNewSeat(false);
+        //$location.path("/printingBoardingPasses2").replace();
+        break;
+
+      case TYPE_CART_PURCHARSE.SEATS_AND_BAGS:
+        /*dataStore.setBothPay(false);
+        //$location.path("/menuPassengerSelection").replace();
+        doToMenu();*/
+        break;
+    }
+    /*else if(carryOn){
+        dataStore.getNewCarryon(false);
+        carryOnBags();
+        //$location.path("/printingBoardingPasses3").replace();
+    }*/
+  }
+
+  doBagDropOff() {
+    this.apiLookupPNR(this.reservation.pnr, this.successDoBagDropOff);
+  }
+
+  successDoBagDropOff = (lookUp) => {
+    this._passengerService.updateSelectionsPassenger(lookUp);
+    this._router.navigate(['/review-bags/bagSelection']);
   }
   //#endregion Functions internals
 
   //#region Apis
   pay() {
-    const subsPay =  this._paymentServ.pay(
-      this.reservation.flightSummary.cartId,
-      this._paymentServ.getPaymentInfo(),
-      'MXN'
-    ).subscribe({
-      next: res => {
-        const printingBP: BoardingPassResponseInt = {
-          pectab: res.boardingPassPrinterInit,
-          value: res.boardingPasses,
-          weatherInfo:res.weatherInfo
-        }
-        if (res.receiptPrinterInit) {
-          const {receiptPrinterInit, receipt } = res
-          this.ATBPrinter.load(receiptPrinterInit);
-          this.ATBPrinter.print(receipt);
-          if(this._adminService.admin.Payment_And_Weighing_Test){
-            this.goToContinue();
+    const subsPay = this._paymentServ
+      .pay(
+        this.reservation.flightSummary.cartId,
+        this._paymentServ.getPaymentInfo(),
+        'MXN',
+        this.getOperationPay(),
+        this.getTypeBagExtraWeight()
+      )
+      .subscribe({
+        next: (res) => {
+          const printingBP: BoardingPassResponseInt = {
+            pectab: res.boardingPassPrinterInit,
+            value: res.boardingPasses,
+            weatherInfo: res.weatherInfo,
+          };
+          this.issuedBagTags = res.issuedBagTags;
+          if (res.receiptPrinterInit) {
+            const { receiptPrinterInit, receipt } = res;
+            this.ATBPrinter.load(receiptPrinterInit);
+            this.ATBPrinter.print(receipt);
+            if (this._adminService.admin.Payment_And_Weighing_Test) {
+              this.goToContinue();
+            }
           }
-        }
-        else {
-          this.goToContinue();
-        }
-        this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt) );
-      },
-      error: err => {},
-      complete: () => {}
-    });
+          this._globalService.setBoardingPassPrinter(printingBP as BoardingPassResponseInt);
+        },
+        error: (err) => { },
+        complete: () => { },
+      });
     this.subs.push(subsPay);
   }
 
   printRecipt() {
-    const subsAtbPrinter = this.ATBPrinter.listen().subscribe(
-      {
-        next: value => {},
-        error: err => {},
-        complete: () => {
-          this.printigRecipt = false;
-          this.goToContinue();
-        }
-      }
-    )
+    const subsAtbPrinter = this.ATBPrinter.listen().subscribe({
+      next: (value) => { },
+      error: (err) => { },
+      complete: () => {
+        this.printigRecipt = false;
+        this.goToContinue();
+      },
+    });
     this.subs.push(subsAtbPrinter);
+  }
+
+  apiLookupPNR(pnr, successLookUpPnr) {
+    this.loading = true;
+    const suscribeMember = this._apiService.lookupPNR(pnr).subscribe({
+      next: successLookUpPnr,
+      error: (error: ErrorInt) => {
+        if (error?.error?.code == CodesError.RESERVATION_PNR_NOT_FOUND) {
+          this.message.error({
+            error:error
+          },error?.error?.code, CodesErrorJSON.ERROR_FROM_JSON,
+          {
+            backgroundColorModal: 'am-light',
+            showButton: true,
+            showIconImage: true,
+            urlIconImage: '../../../../../assets/images/Reload_Search.svg',
+            buttonCopy: 'errorMsj.msj.button',
+            colorFontButton: 'white-font',
+            backGroundButton:'search-bg',
+            fontWeightTitleError: '600'
+          })
+          //this.message.errorMessage({ typesError: TypesErrors.RESERVATION_PNR_NOT_FOUND }, this.setFocusPnr);
+        } else {
+          this.message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
+        }
+        this.loading = false;
+      },
+      complete: () => {
+        this.loading = false;
+      },
+    });
+    this.subs.push(suscribeMember);
   }
 
   //#endregion Apis

@@ -1,4 +1,4 @@
-<div id="contascroll" class="scrollable-area-content" ng-style="{height: vm.scrollableAreaHeight}">
+<!--<div id="contascroll" class="scrollable-area-content" ng-style="{height: vm.scrollableAreaHeight}">
 	<div ng-transclude></div>
 </div>
 
@@ -16,4 +16,13 @@
 	<button class="arrow-btn" ng-click="vm.scrollDown()" ng-disabled="!vm.canScrollDown">
 		<img ng-src="images/arrow-down.svg" alt="down">
 	</button>
+</div>-->
+<div class="scroll-container" #scrollContainer>
+  <button *ngIf="showScroll" class="scroll-button up" [ngStyle]="{'left': offsetWidth+'px'}" [ngClass]="{'active': activeUp}" (click)="scroll(-100)">
+    <i class="fa fa-chevron-up"></i>
+  </button>
+  <ng-content></ng-content>
+  <button *ngIf="showScroll" class="scroll-button down" [ngStyle]="{'left': offsetWidth+'px'}" [ngClass]="{'active': activeDown}" (click)="scroll(100)">
+    <i class="fa fa-chevron-down"></i>
+  </button>
 </div>

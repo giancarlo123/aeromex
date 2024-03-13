@@ -56,11 +56,13 @@ export class PassengerService {
         passenger.checkinSelected = true
         this.passengersSelections.push(passenger);
       }
+      this._globalService.setPassenger(passenger)
     }
   }
 
   getPassengerSelection(includeInfant = false): Array<Passenger> {
-    return includeInfant ? this.passengersSelections : this.passengersSelections.filter(x => x.paxType != PAX_TYPE.INFANT);
+    const allPassengers = this._globalService.getPassengers()
+    return includeInfant ?  allPassengers.filter(x=> x.checkinSelected): allPassengers.filter(x => x.checkinSelected && x.paxType != PAX_TYPE.INFANT);
   }
 
   //#region International

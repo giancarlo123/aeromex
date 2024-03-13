@@ -9,6 +9,9 @@ import { AirportsService } from '@services/airports.service';
 import { ApiService } from '@services/api.service';
 import { CussService } from '@services/cuss.service';
 import {AdminService} from "@services/admin.service";
+import { NavigationEnd, Router } from '@angular/router';
+import { filter } from 'rxjs';
+import { UrlService } from './services/url.service';
 
 @Component({
   selector: 'app-root',
@@ -18,15 +21,19 @@ import {AdminService} from "@services/admin.service";
 export class AppComponent implements OnInit, OnDestroy {
   title = 'kioskos';
   isReady = false;
-  constructor(
+  previousUrl: string;
+  currentUrl: string;
 
+  constructor(
+      private _router: Router,
       private cussServ: CussService,
       translate: TranslateService,
       private imageService: ImagesCmsService,
       private localServ: LocalDataService,
       private airportServ: AirportsService,
       private apiServ: ApiService,
-      private adminServ: AdminService
+      private adminServ: AdminService,
+      private urlService: UrlService
   ) {
     const idByURL = this.getKioskIDByURL();
     if(idByURL) {
@@ -51,7 +58,18 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.initListenUrl()
+  }
 
+
+  initListenUrl(){
+    this._router.events.pipe(
+      filter((event) => event instanceof NavigationEnd)
+  ).subscribe((event: any) => {
+     this.previousUrl = this.currentUrl;
+     this.currentUrl = event.url;
+    this.urlService.setPreviousUrl(this.previousUrl);
+  });
   }
 
   loadLoyaltyPrograms() {

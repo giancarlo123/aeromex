@@ -32,15 +32,17 @@ export interface BookedCartInt {
 
   export interface AncillariesCartInt {
     _meta: Meta;
-    _collection: AncillaryCardInt[];
+    _collection: AncillaryCartInt[];
 }
 
-  export interface AncillaryCardInt {
+  export interface AncillaryCartInt {
     _meta: Meta;
     legCode: string;
     quantity: number;
     type?: string;
-    ancillary?: BagAncillarieInt
+    ancillary?: BagAncillarieInt,
+    totalWeight?:number,
+    weightUnit?: string
   }
 
   export interface AncillaryCompleteInt {

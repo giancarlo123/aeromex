@@ -9,6 +9,9 @@
 
   &-label {
     width: 27%;//250px;
+    &--fullSize{
+      width: 100%;
+    }
   }
 
   .AmInputForm-input {

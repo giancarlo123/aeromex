@@ -27,71 +27,75 @@
       </div>
     </div>
     <!-- table body -->
-    <div class="AmBagsTable-body">
-      <div *ngFor="let item of passengers" class="tr">
-        <div class="td">
-          <am-bags-passenger class="w-100"
-            [passenger]="item"
+    <app-am-scroll [scrollSpeed]="1.5">
+      <div class="AmBagsTable-body">
+        <div *ngFor="let item of passengers" class="tr">
+          <div class="td">
+            <am-bags-passenger class="w-100"
+              [passenger]="item"
+            >
+            </am-bags-passenger>
+          </div>
+          <div *ngIf="hasRedeeme" class="td">
+            <am-bag-redeemed *ngIf="item.hasRedeeme"
+              [active]="item.hasRedeemed"
+              (onRedeeme)="onRedeemed($event)"
+            ></am-bag-redeemed>
+          </div>
+          <div
+            class="td"
+            *ngIf="isReviewBags"
           >
-          </am-bags-passenger>
+            <am-bags-payment
+              [bags20kg]="item.bagsPrePaid(BagsWeight._20KG)"
+              [bags25kg]="item.bagsPrePaid(BagsWeight._25KG)"
+              [bags32kg]="item.bagsPrePaid(BagsWeight._32KG)"
+            ></am-bags-payment>
+          </div>
+          <div *ngIf="hasBags32Kg" class="td">
+            <am-counter
+              (handleCount)="handleCountBags($event)"
+              (minus)="item.onMinusBag($event, BagsWeight._32KG)"
+              (plus)="item.onPlus32kg($event)"
+              [count]="item.bags32Kg"
+              [enablePlus]="item.availableBagsAdd(BagsWeight._32KG)"
+            >
+            </am-counter>
+          </div>
+          <div *ngIf="hasBags20Kg" class="td">
+            <am-counter
+              (handleCount)="handleCountBags($event)"
+              (minus)="item.onMinusBag($event, BagsWeight._20KG)"
+              (plus)="item.onPlus20kg($event)"
+              (onPlusLimit)="handleOpenModal20kg()"
+              [count]="item.bags20Kg"
+              [enablePlus]="item.availableBagsAdd(BagsWeight._20KG)"
+            >
+            </am-counter>
+          </div>
+          <div *ngIf="hasBags25Kg" class="td">
+            <am-counter
+              (handleCount)="handleCountBags($event)"
+              (minus)="item.onMinusBag($event, BagsWeight._25KG)"
+              (plus)="item.onPlus25kg($event,extraBags)"
+              [count]="item.bags25Kg"
+              [enablePlus]="item.availableBagsAdd(BagsWeight._25KG)"
+            >
+            </am-counter>
+          </div>
+          <div class="td">
+            <am-bag-status
+            [currencyCode]= "item.getCurrencyCodeBagsToPay"
+            [statusBag]="getStatusBagColumnPassenger(item)"
+            [totalAmount]="item.getTotalAmountBagColumn"
+            >
+          </am-bag-status>
+          </div>
         </div>
-        <div *ngIf="hasRedeeme" class="td">
-          <am-bag-redeemed *ngIf="item.hasRedeeme"
-            [active]="item.hasRedeemed"
-            (onRedeeme)="onRedeemed($event)"
-          ></am-bag-redeemed>
-        </div>
-        <div
-          class="td"
-          *ngIf="isReviewBags"
-        >
-          <am-bags-payment
-            [bags20kg]="item.bagsPrePaid(BagsWeight._20KG)"
-            [bags25kg]="item.bagsPrePaid(BagsWeight._25KG)"
-            [bags32kg]="item.bagsPrePaid(BagsWeight._32KG)"
-          ></am-bags-payment>
-        </div>
-        <div *ngIf="hasBags32Kg" class="td">
-          <am-counter
-            (handleCount)="handleCountBags($event)"
-            (minus)="item.onMinusBag($event, BagsWeight._32KG)"
-            (plus)="item.onPlus32kg($event)"
-            [count]="item.bags32Kg"
-            [enablePlus]="item.availableBagsAdd(BagsWeight._32KG)"
-          >
-          </am-counter>
-        </div>
-        <div *ngIf="hasBags20Kg" class="td">
-          <am-counter
-            (handleCount)="handleCountBags($event)"
-            (minus)="item.onMinusBag($event, BagsWeight._20KG)"
-            (plus)="item.onPlus20kg($event)"
-            (onPlusLimit)="handleOpenModal20kg()"
-            [count]="item.bags20Kg"
-            [enablePlus]="item.availableBagsAdd(BagsWeight._20KG)"
-          >
-          </am-counter>
-        </div>
-        <div *ngIf="hasBags25Kg" class="td">
-          <am-counter
-            (handleCount)="handleCountBags($event)"
-            (minus)="item.onMinusBag($event, BagsWeight._25KG)"
-            (plus)="item.onPlus25kg($event,extraBags)"
-            [count]="item.bags25Kg"
-            [enablePlus]="item.availableBagsAdd(BagsWeight._25KG)"
-          >
-          </am-counter>
-        </div>
-        <div class="td">
-          <am-bag-status
-          [currencyCode]= "item.getCurrencyCodeBagsToPay"
-          [statusBag]="getStatusBagColumnPassenger(item)"
-          [totalAmount]="item.getTotalAmountBagColumn"
-          >
-        </am-bag-status>
-        </div>
+        <div *ngFor="let item of [1,2,4,5,6]" class="tr"></div>
       </div>
-    </div>
+    </app-am-scroll>
+
   </div>
   <!-- table footer -->
   <div class="AmBagsTable-footer">

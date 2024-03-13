@@ -102,6 +102,10 @@ export class PassengerMapper {
       this.checkinResult.weatherInfo.nightIcon = response.dailyForecasts.Night.Icon;
     }
 
+    if(response.issuedBagTags){
+      this.checkinResult.issuedBagTags = response.issuedBagTags[0];
+    }
+
     return this.checkinResult;
   }
 }

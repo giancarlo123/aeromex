@@ -16,6 +16,7 @@ export interface BagPassangerInt extends AncillaryInt {
   isExtraWeight?: boolean;
   weightDifference?: number;
   weightBag?: number;
+  extraWeightType?: string
 }
 
 export interface ExtrasBagsAncillarieInt{
@@ -26,46 +27,46 @@ export interface ExtrasBagsAncillarieInt{
 }
 
 export interface BagAncillarieInt {
-  type: string
-  order: number
-  currency: CurrencyValueInt
-  currencyEquivalent: any
-  priceCalcList: any
-  farelogixPrice: boolean
-  discountPrice: any
-  offerCode: any
-  points: number
-  unitIdCP: any
-  originTotalCost: any
-  groupCode: string
-  commercialName: string
-  rficCode: string
-  rficSubcode: string
-  ssrCode: string
-  vendor: string
-  emdType: string
-  emdConsummedAtIssuance: any
-  owningCarrierCode: string
-  feeApplicationIndicator: string
-  segmentIndicator: string
-  refundIndicator: any
-  refundFormIndicator: any
-  commisionIndicator: string
-  interlineIndicator: string
-  bookingIndicator: string
-  fareGuaranteedIndicator: any
-  ticketingIndicator: any
-  taxExemption: any
-  bookingSource: any
-  ticketUsedForEMDPricing: any
-  equipmentType: any
-  perUnit: boolean
-  redeemed: boolean
-  redeemedCP: boolean
-  purchaseIdCP: any
-  currencyPerLegArray: any
-  isChubbPrice: boolean
-  currencyPerPassengerArray: any
+  type?: string
+  order?: number
+  currency?: CurrencyValueInt
+  currencyEquivalent?: any
+  priceCalcList?: any
+  farelogixPrice?: boolean
+  discountPrice?: any
+  offerCode?: any
+  points?: number
+  unitIdCP?: any
+  originTotalCost?: any
+  groupCode?: string
+  commercialName?: string
+  rficCode?: string
+  rficSubcode?: string
+  ssrCode?: string
+  vendor?: string
+  emdType?: string
+  emdConsummedAtIssuance?: any
+  owningCarrierCode?: string
+  feeApplicationIndicator?: string
+  segmentIndicator?: string
+  refundIndicator?: any
+  refundFormIndicator?: any
+  commisionIndicator?: string
+  interlineIndicator?: string
+  bookingIndicator?: string
+  fareGuaranteedIndicator?: any
+  ticketingIndicator?: any
+  taxExemption?: any
+  bookingSource?: any
+  ticketUsedForEMDPricing?: any
+  equipmentType?: any
+  perUnit?: boolean
+  redeemed?: boolean
+  redeemedCP?: boolean
+  purchaseIdCP?: any
+  currencyPerLegArray?: any
+  isChubbPrice?: boolean
+  currencyPerPassengerArray?: any
 }
 
 export interface IssueBagsDTO {

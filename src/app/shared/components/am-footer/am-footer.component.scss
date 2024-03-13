@@ -11,6 +11,7 @@
   position: absolute;
   width: 100%;
   z-index: 10;
+  gap: 10px;
 }
 
 .am-price {
@@ -117,6 +118,10 @@
 
 .AmFooter-onlyBack {
   padding: 0 0 0 80px;
+}
+
+.AmFooter-onlyContinue{
+  justify-content: end;
 }
 
 .AmFooter-changeSizeWeight {

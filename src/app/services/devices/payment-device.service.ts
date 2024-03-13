@@ -65,7 +65,7 @@ export class PaymentDeviceService implements DeviceInt{
         dateOperation: dateReference
       }
     };
-    this.listen$.next({event, action: 'approved',data: SALE.SALE})
+    return SALE.SALE;
   }
 
   startTransaction(){

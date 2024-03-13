@@ -466,7 +466,6 @@ export class Passenger {
     if(count > bags.length){
       this.addBagToPay(TypeBagsWeight._32KG);
     }
-    console.log('bagStack',this.bagStack)
   }
 
   //Función que se usa al momento de quitar una maleta en el contador de cualquier columna, y se especifica sobre que columna ocurrio el evento
@@ -480,7 +479,6 @@ export class Passenger {
         lastBag.selected = false;
       }
     }
-    console.log('bagStack',this.bagStack)
   }
 
   //Función que se permite determinar si habilita el boton de agregar maletas en el contador de acuerdo a la columna indicada
