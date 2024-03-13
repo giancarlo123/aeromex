@@ -1,0 +1,23 @@
+.FlightStatusAlert-containerAlert {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  border-radius: 0px 0px 10px 10px;
+  border-style: solid;
+  border-width: 0px 2px 2px 2px;
+  color: #fff;
+  display: flex;
+  font-size: 20px;
+  gap: 6px;
+  height: 55px;
+  justify-content: center;
+  left: 954px;
+  position: absolute;
+  top: 0px;
+  width: 246px;
+}
+
+.FlightStatusAlert-iconAlert {
+  height: 26px;
+  width: 30px;
+}

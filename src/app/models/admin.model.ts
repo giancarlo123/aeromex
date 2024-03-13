@@ -1,6 +1,9 @@
-import {AdminResponseInt} from "@app/interfaces/admin.interface";
+import {AdminDataInt, AdminInt, AdminResponseInt} from "@app/interfaces/admin.interface";
+import {Admin} from "@app/enums";
+import {AdminMapper} from "@app/mappers";
 
 export class AdminModel {
+  private mapperAdmin = new AdminMapper();
   //#region "strings"
   private _currency: string = "MXN";
   private _currencyCode: string = "$";
@@ -34,9 +37,40 @@ export class AdminModel {
   private _usaRequeriments: boolean = false;
   private _showIrops: boolean = false;
   private _showUSPerson: boolean = false;
+
+  private _rawData: AdminDataInt;
   //#endregion "flags"
 
-  constructor() {
+  constructor(data: AdminDataInt) {
+    /*console.log("[DOCV]", data);
+    this.rawData = data;
+    this.maletas25KG = data.maletas25KG;
+    this.location = data[Admin.LOCATION];
+    this.store = data[Admin.STORE];
+    this.country = data[Admin.COUNTRY];
+    this.currency = data[Admin.CURRENCY];
+    this.currencyCode = data[Admin.CURRENCYCODE];
+    this.defaultLanguage = data[Admin.DEFAULT_LANGUAGE];
+    this.HomeMessage_en = data[Admin.HOMEMESSAGE_EN];
+    this.HomeMessage_es = data[Admin.HOMEMESSAGE_ES];
+    //
+    this.amPlusSell = this.mapperAdmin.determinateValue(data[Admin.AM_PLUS_UPSELL]);
+    this.bagTag = data[Admin.BAGTAG]
+    this.tsa = this.mapperAdmin.determinateValue(data[Admin.TSA]);
+    this.DOCV = this.mapperAdmin.determinateValue(data[Admin.DOCV]);
+    this.payment = this.mapperAdmin.determinateValue(data[Admin.PAYMENT]);
+    this.paymentAndWheihtTest = this.mapperAdmin.determinateValue(data[Admin.PAYMENT_AND_WHEIHT_TEST]);
+    this.scale = this.mapperAdmin.determinateValue(data[Admin.SCALE]);
+    this.showUSPerson = this.mapperAdmin.determinateValue(data[Admin.SHOW_USPERSON]);
+    this.noPassportScanner = this.mapperAdmin.determinateValue(data[Admin.NO_PASSPORT_SCANNER]);
+    this.showOverbookingVolunteerOffer = this.mapperAdmin.determinateValue(data[Admin.SHOW_OVER_BOOKING_VOLUNTEER_OFFER]);
+    this.showIrops = this.mapperAdmin.determinateValue(data[Admin.SHOW_IROPS]);
+    this.waitForAgent = this.mapperAdmin.determinateValue(data[Admin.WAIT_FOR_AGENT]);
+    this.disableSeatMap =this.mapperAdmin.determinateValue(data[Admin.DISABLE_SEAT_MAP]);
+    this.handleOverweightBag = this.mapperAdmin.determinateValue(data[Admin.HANDLE_OVER_WEIGHT_BAG]);
+    this.internationalRoutes = this.mapperAdmin.determinateValue(data[Admin.INTERNATIONAL_ROUTES]);
+    this.outOfService = this.mapperAdmin.determinateValue(data[Admin.OUT_OF_SERVICE]);
+    this.showPremiereOffer = this.mapperAdmin.determinateValue(data[Admin.SHOW_PREMIERE_OFFER]);*/
     return this;
   }
   get currency(): string {
@@ -414,6 +448,14 @@ export class AdminModel {
   buildShowUSPerson(value: boolean) {
     this._showUSPerson = value;
     return this;
+  }
+
+  set rawData (value: AdminDataInt) {
+    this._rawData = value;
+  }
+
+  get rawData() {
+    return this._rawData;
   }
 
 }

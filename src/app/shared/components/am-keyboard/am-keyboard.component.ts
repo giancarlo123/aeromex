@@ -4,6 +4,8 @@ import { UntypedFormControl } from '@angular/forms';
 import { LoyaltyPrograms, LoyaltyProgramsModel, KeyModel } from '@models/index';
 import {AmKeyboardService} from "@components/am-keyboard/am-keyboard.service";
 import {ListInt} from "@interfaces/*";
+import { LocalDataService } from '@app/services/local-data.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-am-keyboard',
@@ -35,13 +37,18 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
   keyBoard: Array<Array<KeyModel>> = [];
 
   optionsList: Array<any> = [];
+  currentLang:string;
+
   constructor(
-    private keboardServ: AmKeyboardService
+    private keboardServ: AmKeyboardService,
+    private _localServ: LocalDataService,
+    private _traslateService: TranslateService,
   ) {}
   ngOnDestroy(): void {}
 
   ngOnInit(): void {
     this.loadKeyboard();
+    this.currentLang = this._traslateService.currentLang.replace("-", "_");
   }
 
   onNext() {
@@ -133,7 +140,11 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
     this.numberKeyboard.forEach((row)=>{
       let record = row.map((k: string) => {
         let code = k.charCodeAt(0);
-        return new KeyModel(k, k, code);
+        const key = new KeyModel(k, k, code);
+        if(k === 'ABC'){
+          key.disabled = true;
+        }
+        return key
       })
       aux.push(record);
     });
@@ -146,12 +157,33 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
       case 'loyaltyPrograms':
         list = LoyaltyPrograms.getloyaltyProgram();
         break;
+      case 'visaType':
+        this._localServ.getVisaType().subscribe(res=> {
+          this.optionsList = res.map((item, index: number) => ({value: item.id, description: item[this.currentLang], selected: index === 0} ))
+        });
+        break;
+        case 'typeStay':
+        this._localServ.getTimaticStay().subscribe(res=> {
+          this.optionsList = res.map((item, index: number) => ({value: item.id, description: item[this.currentLang], selected: index === 0} ))
+        });
+        break;
+        case 'relationType':
+        this._localServ.getRelationShipType().subscribe(res=> {
+          this.optionsList = res.map((item, index: number) => ({value: item.id, description: item[this.currentLang], selected: index === 0} ))
+        });
+        break;
+        case 'answersHavana':
+        this._localServ.getAnswersHavanaType().subscribe(res=> {
+          this.optionsList = res.map((item, index: number) => ({value: item.id, description: item[this.currentLang], selected: index === 0} ))
+        });
+        break;
 
       default:
         break;
     }
     return list.map((item, index: number) => ({value: item.id, description: item.name, selected: index === 0} ));
   }
+
   onSelectItem (item: ListInt, index: number) {
     console.log("[ITEM]: ", item)
     switch (this.nameList) {
@@ -165,8 +197,23 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
 
         break;
 
+      case 'visaType':
+          this.currentFormCtr.setValue(item.description);
+        break;
+
+        case 'typeStay':
+          this.currentFormCtr.setValue(item.description);
+        break;
+
+        case 'relationType':
+          this.currentFormCtr.setValue(item.description);
+        break;
+      case 'answersHavana':
+        this.currentFormCtr.setValue(item.description);
+      break;
       default:
         break;
     }
+    this.keboardServ.destroy(true);
   }
 }

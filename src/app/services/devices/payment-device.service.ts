@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {DeviceInt} from "@interfaces/*";
+import {DeviceInt, SaleInt} from "@interfaces/*";
 import {Observable, BehaviorSubject} from "rxjs";
 import {CussService} from "@services/cuss.service";
 import { Device, deviceIds, TraceLevels } from 'src/embross-device-manager'
@@ -19,17 +19,53 @@ export class PaymentDeviceService implements DeviceInt{
     }
 
   }
-  enable(name: string, KioskId: string, pnr: string, amount: string): void {
+  enable(name: string, pnr: string, amount: string): void {
     if (this.device) {
       this.device.OnDeviceEvent = this.callback;
       this.device.enable();
-      this.setAmount(name, KioskId, pnr, amount);
+      amount = "1";
+      this.setAmount(name,this.cussServ.KioskID, pnr, amount);
     }
   }
 
   disable(): void {
     this.device.OnDeviceEvent = null;
     this.device.disable();
+  }
+
+  startTransactionDummy(total){
+    let today = new Date();
+    let dateOp = today.toISOString();
+    let dateReference = dateOp.replace(/[T:]/g, '');
+    dateReference = dateOp.replace(/[/]/g, '-');
+    let SALE: SaleInt = {
+      SALE: {
+        CMDRES: '',
+        TRXDESC: '',
+        ACQNAME: '',
+        MNAME: '',
+        MADDR: '',
+        IDMER: '87628471',
+        CBRAND: 'visa',
+        TAMNT: '' + total,
+        TCCODE: '',
+        TCSYMB: '',
+        TDATE: '',
+        THOUR: '',
+        TAUT: '' + this.getRandomInt(100000, 1000000),
+        CARD: '444433******1111',
+        CENTRY: '',
+        CINSTR: '',
+        CARQC: '',
+        CCVM: '',
+        TREF: '',
+        TPMODE: '',
+        APPNM: '',
+        SNDEV: '',
+        dateOperation: dateReference
+      }
+    };
+    return SALE.SALE;
   }
 
   startTransaction(){
@@ -98,7 +134,7 @@ export class PaymentDeviceService implements DeviceInt{
           approved: null,
           message: null
         };
-        const { SALE } = getDataOperation(xmlResponse);
+        const { SALE } = getDataOperation(xmlResponse) as SaleInt;
         console.log("[SALE]", SALE);
 
         const xmlNode = new DOMParser().parseFromString(xmlResponse, 'text/xml');
@@ -144,6 +180,7 @@ export class PaymentDeviceService implements DeviceInt{
   listen(): Observable<any> {
     return this.listen$.asObservable();
   }
+
   setAmount = (name, KioskID, PNR, amount) => {
     const reference = this.getReference(name, KioskID, PNR);
     console.log('[PAYMENT_AMOUNT]', reference, amount, this );
@@ -152,6 +189,7 @@ export class PaymentDeviceService implements DeviceInt{
     this.device.set('OPCODE', reference.substring(0, 27));
     this.device.set('AMOUNT', amount);
   }
+
   getReference = (name: string, KioskID: string, pnr: string) => {
     const nameLen = name.length;
     const nameOwner = name && name.length > 0 ? name.substring(0, nameLen > 10 ? 10 : nameLen).toUpperCase() : "";
@@ -164,5 +202,11 @@ export class PaymentDeviceService implements DeviceInt{
 
     const KioskIDSub = sanitizeKiosk.substring(0, KioskLen > 10 ? 10 : KioskLen);
     return `${nameOwner}${KioskIDSub}${pnr}${dateSplit[0]}`;
+  }
+
+  getRandomInt(min, max) {
+    min = Math.ceil(min);
+    max = Math.floor(max);
+    return Math.floor(Math.random() * (max - min) + min);
   }
 }

@@ -3,11 +3,8 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '@env/environment';
 import {
-  AdminDataInt,
-  AdminResponseInt,
   AncillariesInt, BoardingPassInt,
   ExtrasBagsAncillarieInt,
-  KioskProfileInt,
   PNRLookupInt
 } from '@interfaces/';
 import { map } from 'rxjs/operators';
@@ -20,17 +17,18 @@ import { CheckInResultInt } from '@app/interfaces/passenger.interface';
 import { ProfileMapper } from '@app/mappers/profile.mapper';
 import { AncillariesMapper } from '@app/mappers/ancillaries.mapper';
 import { GlobalsService } from './globals.service';
-import {AdminModel} from "@app/models";
+import {AdminModel, Passenger} from "@app/models";
 import {Admin} from "@app/enums";
 import { CartMapper } from '@app/mappers/cart.mapper';
+import { PaxMapper } from '@app/mappers/pax.mapper';
+import {ResponsePNRUdateInt} from "@app/interfaces/responsePNRUpdate.interface";
 
 @Injectable({
   providedIn: 'root',
 })
 export class ApiService {
   url = `${environment.urlApi}`;
-  mapperAdmin = new AdminMapper();
-  kioskProfile: KioskProfileInt;
+
   constructor(
     private http: HttpClient,
     private _globalService: GlobalsService
@@ -78,63 +76,7 @@ export class ApiService {
     );
   }
 
-  getKioskProfile(kioskId: string = 'ATOMEXK01'): Observable<AdminModel> {
-    const timeOfRequest = new Date().getTime().toString();
-    const p = {
-      timeOfRequest,
-      pos: 'kiosk',
-      store: 'MX',
-      overrideTsa: 'true',
-      overrideDocv: 'false',
-      kioskId,
-      uiVersion: '4.5.19-109',
-      location: 'MEX',
-      currency: 'MXN',
-      paymentEnabled: 'true',
-      premiereUpgrade: 'false',
-      volunteerOffer: 'false',
-      id: kioskId,
-    };
 
-    const params = new HttpParams({ fromObject: p });
-
-    return this.http
-      .get<AdminResponseInt>(`${this.url}/kiosk-profile`, { params })
-      .pipe(
-        map((res: AdminResponseInt) => this.mapperAdmin.mapDTOModel(res)),
-        map((data: AdminDataInt) => {
-          const admin = new AdminModel();
-          admin.maletas25KG = data.maletas25KG;
-          admin.location = data[Admin.LOCATION];
-          admin.store = admin[Admin.STORE];
-          admin.country = admin[Admin.COUNTRY];
-          admin.currency = admin[Admin.CURRENCY];
-          admin.currencyCode = admin[Admin.CURRENCYCODE];
-          admin.defaultLanguage = admin[Admin.DEFAULT_LANGUAGE];
-          admin.HomeMessage_en = admin[Admin.HOMEMESSAGE_EN];
-          admin.HomeMessage_es = admin[Admin.HOMEMESSAGE_ES];
-          //
-          admin.amPlusSell = this.mapperAdmin.determinateValue(admin[Admin.AM_PLUS_UPSELL]);
-          admin.bagTag = admin[Admin.BAGTAG]
-          admin.tsa = this.mapperAdmin.determinateValue(data[Admin.TSA]);
-          admin.DOCV = this.mapperAdmin.determinateValue(data[Admin.DOCV]);
-          admin.payment = this.mapperAdmin.determinateValue(data[Admin.PAYMENT]);
-          admin.paymentAndWheihtTest = this.mapperAdmin.determinateValue(data[Admin.PAYMENT_AND_WHEIHT_TEST]);
-          admin.scale = this.mapperAdmin.determinateValue(data[Admin.SCALE]);
-          admin.showUSPerson = this.mapperAdmin.determinateValue(data[Admin.SHOW_USPERSON]);
-          admin.noPassportScanner = this.mapperAdmin.determinateValue(data[Admin.NO_PASSPORT_SCANNER]);
-          admin.showOverbookingVolunteerOffer = this.mapperAdmin.determinateValue(data[Admin.SHOW_OVER_BOOKING_VOLUNTEER_OFFER]);
-          admin.showIrops = this.mapperAdmin.determinateValue(data[Admin.SHOW_IROPS]);
-          admin.waitForAgent = this.mapperAdmin.determinateValue(data[Admin.WAIT_FOR_AGENT]);
-          admin.disableSeatMap =this.mapperAdmin.determinateValue(data[Admin.DISABLE_SEAT_MAP]);
-          admin.handleOverweightBag = this.mapperAdmin.determinateValue(data[Admin.HANDLE_OVER_WEIGHT_BAG]);
-          admin.internationalRoutes = this.mapperAdmin.determinateValue(data[Admin.INTERNATIONAL_ROUTES]);
-          admin.outOfService = this.mapperAdmin.determinateValue(data[Admin.OUT_OF_SERVICE]);
-          admin.showPremiereOffer = this.mapperAdmin.determinateValue(data[Admin.SHOW_PREMIERE_OFFER]);
-          return admin;
-        }),
-      );
-  }
 
   reprintBoardingPasses(parameters: {
     pnrCode: string;
@@ -146,7 +88,7 @@ export class ApiService {
     let paxId = '';
     let paramsConcat = '';
     const params = new HttpParams({
-      fromObject: { language: language.toUpperCase(), legCode }
+      fromObject: { language: "ES", legCode }
     });
     for (let id of passengerIds) {
       paxId += `&paxId=${id}`;
@@ -203,6 +145,7 @@ export class ApiService {
 
   getAncillaries(cartId): Observable<ExtrasBagsAncillarieInt> {
     const timeOfRequest = new Date().getTime().toString();
+    const reservation = this._globalService.getReservation();
     const p = {
       timeOfRequest,
       pos: 'kiosk',
@@ -223,7 +166,7 @@ export class ApiService {
       .get<AncillariesInt>(`${this.url}/ancillaries`, { params })
       .pipe(
         map((res) => {
-          const ancillaries =  AncillariesMapper.getAncillaries(res);
+          const ancillaries =  AncillariesMapper.getAncillaries(res,reservation);
           this._globalService.setAncillaries(ancillaries);
           return ancillaries;
         })
@@ -250,4 +193,29 @@ export class ApiService {
 
     return this.http.put(`${this.url}/carts/${cartId}`,CartMapper.mapPasengerToRequest(resevation), {params: p})
   }
+
+  updateCartPax(passenger: Passenger,reservation:Reservation) {
+    const cartId = reservation.flightSummary.cartId
+    const postData = passenger.internationFlow.getRequestCartPnrUpdate(passenger,reservation);
+    const timeOfRequest = new Date().getTime().toString();
+    const p = {
+      timeOfRequest,
+      pos: 'kiosk',
+      store: 'mx',
+      overrideTsa: 'true',
+      overrideDocv: 'true',
+      uiVersion: 'E1.6.3-956',
+      location: 'MEX',
+      currency: 'MXN',
+      paymentEnabled: 'true',
+      languageUI: 'es_MX',
+      cartId,
+    };
+    return this.http.put(`${this.url}/carts/${cartId}`,postData, {params: p})
+  }
+
+  updateFrequentFlyerNumber(passenger:Passenger,cartId){
+    return this.http.put<ResponsePNRUdateInt>(`${this.url}/carts/${cartId}`,CartMapper.mapPasengerToRequestFrequentFly(passenger))
+  }
+
 }

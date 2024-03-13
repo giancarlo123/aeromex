@@ -1,0 +1,16 @@
+<ng-container>
+  <div class="modal">
+    <div class="modal-body modal-body--{{size}}">
+      <div class="{{backGroundColor}} {{classNameContainer}}">
+        <div *ngIf="showImageClose" class="modal-close" (click)="closeModalIcon()">
+          <img src="{{imageClose}}" alt="close">
+        </div>
+        <div *ngIf="showImage" class="modal-image">
+          <img src="{{image}}" alt="img">
+        </div>
+        <ng-content select="[body]"></ng-content>
+        <ng-content select="[footer]"></ng-content>
+      </div>
+    </div>
+  </div>
+</ng-container>

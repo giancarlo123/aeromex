@@ -1,9 +1,10 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit,Output,EventEmitter } from '@angular/core';
 import { AbstractControl, ControlValueAccessor, FormControl, FormGroup, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors } from '@angular/forms';
-import { CountriesInt, SelectModalData } from '@app/interfaces';
+import { CountriesInt, SelectModalData, phoneContactInt } from '@app/interfaces';
 import { LocalDataService } from '@app/services/local-data.service';
 import { MessagesService } from '@app/services/messages.service';
 import { TranslateService } from '@ngx-translate/core';
+import { AmKeyboardService } from '../am-keyboard/am-keyboard.service';
 
 @Component({
   selector: 'app-phone-input',
@@ -15,7 +16,7 @@ import { TranslateService } from '@ngx-translate/core';
       multi: true,
       useExisting: PhoneInputComponent
     },
-    { 
+    {
       provide: NG_VALIDATORS,
       multi: true,
       useExisting: PhoneInputComponent
@@ -23,35 +24,50 @@ import { TranslateService } from '@ngx-translate/core';
   ]
 })
 export class PhoneInputComponent implements OnInit, ControlValueAccessor {
-
+  @Output() dataPhoneInformation = new EventEmitter<any>();
   @Input() className = '';
+  @Input() formControl = '';
+  @Input() textControl;
+  @Input() errorPattern = '';
+  @Input() errorRequired = '';
+  @Input() formGroup: FormGroup;
+  @Input() nameInput= '';
+  @Input() label= '';
+  @Input() maxlength;
+  @Input() iconDelete = true;
+  @Input() placeholder = '';
+  @Input() typeInput = 'text';
+  @Input() classNameMessage = 'AmInputForm-formCorrect';
+  @Input() classNameIcon = 'AmInputForm-formCorrect';
+  @Input() nameList;
+  @Input() styleInput= '';
+  val:string;
 
   formPhone = new FormGroup({
     phone: new FormControl()
   });
 
-  countrySelected = 'MEX';
-  countryCode = '+52';
+  countrySelected = '';
+  countryCode = '';
   phone = '';
 
   currentLang = '';
   countries: CountriesInt[] = [];
 
-  private onChange: any = (val) => {};
-  private onTouched: any = (val) => {};
+
 
   constructor(
     private messageServ: MessagesService,
     private localServ: LocalDataService,
+    private _keyboardService: AmKeyboardService,
     localeServ: TranslateService )
   {
     this.currentLang = localeServ.currentLang.replace("-", "_");
   }
 
   writeValue(value: any): void {
-    this.phone = value;
+    this.value = value;
   }
-
   registerOnChange(fn: any): void {
     this.onChange = fn;
   }
@@ -68,12 +84,12 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
       next: (val) => this.inputPhone = val
     });
 
-    const { country3, countryCode } = this.localServ.countries.find(country => country.country3 === 'MEX');
+    const { country3, countryCode,country } = this.localServ.countries.find(country => country.country3 === 'MEX');
 
     this.countrySelected = country3;
     this.countryCode = `+${countryCode}`;
-
     this.inputPhone = '';
+    this.inputDataPhone = {country,country3,countryCode};
   }
 
   showModal() {
@@ -91,7 +107,7 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
       .then(res => {
         this.countrySelected = res.country3;
         this.countryCode = `+${res.countryCode}`;
-
+        this.inputDataPhone =res;
         this.inputPhone = this.phone;
       })
       .catch(() => {
@@ -99,7 +115,9 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
           this.countries.push(backup);
         }
       })
-      .finally()
+      .finally(() => {
+        this._keyboardService.hide();
+      })
   }
 
   validate(control: AbstractControl): ValidationErrors | null
@@ -114,12 +132,30 @@ export class PhoneInputComponent implements OnInit, ControlValueAccessor {
       countryCode: this.countryCode,
       phone: this.phone || this.control.value
     };
-
-    this.onChange(dataPhone);
-    this.onTouched(dataPhone);
   }
+
+  set inputDataPhone(val: phoneContactInt) {
+    this.dataPhoneInformation.emit(val);
+  }
+
 
   get control() {
     return this.formPhone.get('phone');
+  }
+
+  onChange: any = (val) => {};
+  onTouched: any = (val) => {};
+
+  set value(val){
+    this.val = val
+    this.onChange(val)
+    if(val){
+      this.onTouched(val)
+    }
+  }
+
+  onDelete(){
+    // this.formGroup.get('contactPhone')?.setValue('');
+    this.value = ''
   }
 }

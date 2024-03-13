@@ -25,6 +25,7 @@ import { AmColumnSeatComponent } from '@components/am-column-seat/am-column-seat
 import { WaitModalComponent } from '@modals/wait-modal/wait-modal.component';
 import { AmSelectPassengerComponent } from '@components/am-select-passenger/am-select-passenger.component'
 import { AMPMPipe, LoyaltyProgramsPipe } from '@pipes/loyalty-programs.pipe';
+import { ShortUUIDPipe } from '@pipes/short-uuid.pipe';
 import { AmShowVideoComponent } from './components/am-show-video/am-show-video.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AmScrollComponent } from '@components/am-scroll/am-scroll.component';
@@ -53,8 +54,30 @@ import { AmCheckBoxComponent } from './components/am-check-box/am-check-box.comp
 import { AmBagsFooterResumeComponent } from './components/am-bags-table-components/am-bags-footer-resume/am-bags-footer-resume.component';
 import { Bags20kgOnlyWebAppModalComponent } from './modals/bags-20kg-only-web-app-modal/bags-20kg-only-web-app-modal.component';
 import { AmStatusPaymentComponent } from './components/am-status-payment/am-status-payment.component';
-
-
+import { modalRefactorComponent } from './modals/modal-refactor/modal-refactor.component';
+import { FormErrorMessageComponent } from './components/form-error-message/form-error-message.component';
+import { AmInputFormComponent } from './components/am-input-form/am-input-form.component';
+import { AmSelectFormComponent } from './components/am-select-form/am-select-form.component';
+import { AmDateFormComponent } from './components/am-date-form/am-date-form.component';
+import {IropsonoElegibleModalComponent} from "./modals/irops/IropsonoElegibleModal.component";
+import { FlightStatusAlertComponent } from './components/srIrops/flight-status-alert/flight-status-alert.component';
+import { TitleIropsViewComponent } from './components/srIrops/title-irops-view/title-irops-view.component';
+import { SubtitleIropsViewComponent } from './components/srIrops/subtitle-irops-view/subtitle-irops-view.component';
+import { AmpassengerButtonSelectComponent } from './components/ampassenger-button-select/ampassenger-button-select.component';
+import { NewFlightInfoIropsViewComponent } from './components/srIrops/new-flight-info-irops-view/new-flight-info-irops-view.component';
+import { ItineraryAfectedIropsViewComponent } from './components/srIrops/itinerary-afected-irops-view/itinerary-afected-irops-view.component';
+import { ItineraryCanceledIropsViewComponent } from './components/srIrops/itinerary-canceled-irops-view/itinerary-canceled-irops-view.component';
+import { BannerIropsViewComponent } from './components/srIrops/banner-irops-view/banner-irops-view.component';
+import { ErrorsModalComponent } from './modals/errors/errors-modal/errors-modal.component';
+import { ErrorsModalDestinationComponent } from './modals/errors/errors-modal-destination/errors-modal-destination.component';
+import { IropsAfectedNoKioskComponent } from './modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
+import { AmFlightInfoBannerComponent } from './components/am-flight-info-banner/am-flight-info-banner.component';
+import { ModalApllyInfoComponent } from './modals/modal-aplly-info/modal-aplly-info.component';
+import { AmRowPlaneComponent } from '@components/am_plane_config/am-row-plane/am-row-plane.component';
+import { AmSeatPlaneComponent } from './components/am_plane_config/am-seat-plane/am-seat-plane.component';
+import { AmMapPlaneComponent } from './components/am_plane_config/am-map-plane/am-map-plane.component';
+import { AmFlightItineraryComponent } from './components/am-flight-itinerary/am-flight-itinerary.component';
+import { AmScrollDirective } from '@app/directives/am-scroll-directive';
 @NgModule({
   declarations: [
     NavbarComponent,
@@ -80,6 +103,7 @@ import { AmStatusPaymentComponent } from './components/am-status-payment/am-stat
     WaitModalComponent,
     AmSelectPassengerComponent,
     LoyaltyProgramsPipe,
+    ShortUUIDPipe,
     AmShowVideoComponent,
     AmScrollComponent,
     AmCounterComponent,
@@ -110,7 +134,33 @@ import { AmStatusPaymentComponent } from './components/am-status-payment/am-stat
     AmCheckBoxComponent,
     AmBagsFooterResumeComponent,
     Bags20kgOnlyWebAppModalComponent,
-    AmStatusPaymentComponent
+    modalRefactorComponent,
+    AmStatusPaymentComponent,
+    FormErrorMessageComponent,
+    AmInputFormComponent,
+    AmSelectFormComponent,
+    AmDateFormComponent,
+    IropsonoElegibleModalComponent,
+    FlightStatusAlertComponent,
+    ItineraryAfectedIropsViewComponent,
+    ItineraryCanceledIropsViewComponent,
+    SubtitleIropsViewComponent,
+    TitleIropsViewComponent,
+    BannerIropsViewComponent,
+    ErrorsModalComponent,
+    ErrorsModalDestinationComponent,
+    AmpassengerButtonSelectComponent,
+    NewFlightInfoIropsViewComponent,
+    TitleIropsViewComponent,
+    BannerIropsViewComponent,
+    IropsAfectedNoKioskComponent,
+    AmFlightInfoBannerComponent,
+    ModalApllyInfoComponent,
+    AmRowPlaneComponent,
+    AmSeatPlaneComponent,
+    AmMapPlaneComponent,
+    AmFlightItineraryComponent,
+    AmScrollDirective
   ],
     exports: [
         NavbarComponent,
@@ -140,6 +190,7 @@ import { AmStatusPaymentComponent } from './components/am-status-payment/am-stat
         AmKeyboardDirective,
         AmInactiveDirective,
         LoyaltyProgramsPipe,
+        ShortUUIDPipe,
         FormsModule,
         ReactiveFormsModule,
         AmShowVideoComponent,
@@ -160,7 +211,32 @@ import { AmStatusPaymentComponent } from './components/am-status-payment/am-stat
         AmCheckBoxComponent,
         AmBagsFooterResumeComponent,
         Bags20kgOnlyWebAppModalComponent,
-        AmStatusPaymentComponent
+        modalRefactorComponent,
+        AmStatusPaymentComponent,
+        FormErrorMessageComponent,
+        AmInputFormComponent,
+        AmSelectFormComponent,
+        AmDateFormComponent,
+        IropsonoElegibleModalComponent,
+        FlightStatusAlertComponent,
+        ItineraryAfectedIropsViewComponent,
+        ItineraryCanceledIropsViewComponent,
+        SubtitleIropsViewComponent,
+        TitleIropsViewComponent,
+        BannerIropsViewComponent,
+        ErrorsModalComponent,
+        ErrorsModalDestinationComponent,
+        AmpassengerButtonSelectComponent,
+        AmpassengerButtonSelectComponent,
+        NewFlightInfoIropsViewComponent,
+        BannerIropsViewComponent,
+        IropsAfectedNoKioskComponent,
+        AmFlightInfoBannerComponent,
+        ModalApllyInfoComponent,
+        AmRowPlaneComponent,
+        AmMapPlaneComponent,
+        AmFlightItineraryComponent,
+        AmScrollDirective
     ],
   imports: [
     TranslateModule,

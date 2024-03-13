@@ -1,0 +1,114 @@
+<app-navbar
+  [showStartOver]="true"
+  [showShortIcon]="true"
+></app-navbar>
+<!-- Page -->
+<div class="Irops">
+  <div id="srIropsAlertChange col-md-12" class="row w-100" style="position: relative;">
+    <flight-status-alert
+      [typeAlert]="segCancel ? typeIrops.CANCELED : typeIrops.DELAYED"
+    ></flight-status-alert>
+  </div>
+  <div id="headerIrops" class="row w-100" style="margin-top: 103px;">
+    <div class="col-md-12" style="display: flex; justify-content: center;">
+      <div class="srIrops-containerImageText">
+        <div style="height: 256px; width: 256px;">
+          <app-am-image
+            class="srIrops-img"
+            [name]="nameImg"
+            [size]="!segCancel ? 'am-full-brand' : 'am-full-brand--BN'"
+          ></app-am-image>
+          <!-- *ngIf="srIropsCtrl.cityErrorImage != null" -->
+        </div>
+        <div class="srIrops-contentTextHeader">
+          <div id="titleHeaderIrops" class="srIrops-title text-am-white fs-64px fw-medium-x lh-74px">
+            <title-irops-view
+              [caseTitle]="segCancel ? typeIrops.CANCELED : typeIrops.DELAYED"
+              [data]=""
+            ></title-irops-view>
+            <!-- <div *ngIf="srIropsCtrl.titulo.caso == 2">
+                        {{ "srIrops.yourItineraryModify" | translate }}
+                    </div>
+            -->
+          </div>
+          <div id="descriptionHeaderIrops" class="srIrops-description text-am-white fs-24px fw-regular lh-34px">
+            <!-- srIropsCtrl.subtitulo == 1 -->
+            <subtitle-irops-view
+              [subtitle]="segCancel ? typeIrops.CANCELED : typeIrops.DELAYED"
+            ></subtitle-irops-view>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row w-100">
+    <div class="col-md-12">
+      <div class="srIrops-headsItinerary">
+        <new-flight-info-irops-view
+          *ngIf="!segCancel"
+          [segModify]="segModify"
+          [firstSegment]="firstSegment"
+          [lastSegment]="lastSegment"
+          [firstAfected]="firstAfected"
+          [lastAfected]="lastAfected"
+          [schedules]="schedules"
+        ></new-flight-info-irops-view>
+        <itinerary-canceled-irops-view
+          *ngIf="segCancel"
+          [segCancel]="segCancel"
+        ></itinerary-canceled-irops-view>
+        <itinerary-afected-irops-view
+          *ngIf="!segCancel"
+          [segModify]="segModify"
+          [firstSegment]="firstSegment"
+          [lastSegment]="lastSegment"
+          [firstAfected]="firstAfected"
+          [itinerary]="itinerary"
+          [lineRoute]="lineRoute"
+          [firstAfectedTime]="firstAfectedTime"
+          [scales]="scales"
+          [isAfectedFirstSeg]="isAfectedFirstSeg"
+          [isAfectedLastSeg]="isAfectedLastSeg"
+          [segments]="segments?._collection"
+        ></itinerary-afected-irops-view>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <!-- <div class="srIrops-modal" id="modalIropsLangs" *ngIf="true">
+    <div class="srIrops-modalLanguages">
+        <div>
+    <label class="text-32-medium text-am-white" style="width: 636px;">
+      {{ "srIrops.screensChangesAvailableLanguages" | translate }}
+    </label>
+            <img alt="" class="srIrops-closeButton"
+                ng-click="srIropsCtrl.closeModalLangs()" src="../images/close.svg" />
+  </div>
+        <div style="display: flex; justify-content: space-between;">
+            <button class="srIrops-langButton"
+                    ng-click="srIropsCtrl.selectLangIrops(lang)"
+                    ng-repeat="lang in srIropsCtrl.arrayLangs">
+                <img class="srIrops-imgFlag"
+                     ng-src="{{lang.imgFlag}}"/>
+                <span class="text-22-medium text-am-white">
+                    {{lang.language}}
+                </span>
+            </button>
+        </div>
+        <div class="srIrops-footerModal">
+            <label class="fs-24px" style="color: #FFF; opacity: 0.7;">
+      {{ "srIrops.ifPreferGoServiceDesk" | translate }}
+    </label>
+        </div>
+    </div>
+  </div> -->
+  <!-- end: Modal -->
+</div>
+<!-- end: Page -->
+<app-am-footer
+  (continue)="onCheckIn()"
+  [showContinue]="true"
+  [textContinue]="segCancel ? 'ELEGIR OTRO VUELO' : 'CHECK-IN'"
+  [continueFullSize]="true"
+></app-am-footer>

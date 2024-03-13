@@ -1,0 +1,40 @@
+<div class="AmInputForm {{className}}" [formGroup]="formGroup">
+  <div class="AmInputForm-label fs-22px" [ngClass]="{ 'AmInputForm-label--fullSize': inputFullSize }">
+      {{ label | translate }}
+  </div>
+  <div class="AmInputForm-input" [ngClass]="{ 'AmInputForm-input--fullSize': inputFullSize }">
+      <input
+          [formControl]="textControl"
+          [placeholder]="placeholder | translate"
+          [currentFormGroup]="formGroup"
+          [formControlName]="nameInput"
+          [id]="nameInput"
+          [isFloat]="false"
+          [showNav]="true"
+          appAmKeyboard
+          autocomplete="off"
+          class="form-control"
+          [maxlength]="maxlength"
+          [ngClass]="{
+              'input--error': (textControl?.touched && textControl.invalid)
+          }"
+          [type]="typeInput"
+          [(ngModel)]="val"
+          [nameList]="nameList"
+          [readOnly]="readOnly"
+      >
+      <img (click)="onDelete()" class="icon-close" *ngIf="!inputFullSize" src="./assets/images/forms/am-delete.svg" alt="delete">
+      <img class="AmInputForm-arrowRed" *ngIf="showArrowRed" src="./assets/images/arrowRedSelect.svg" alt="arrow">
+  </div>
+  <app-icon-form-correct
+      [className]="classNameIcon"
+      [fieldInput]="textControl"
+      *ngIf="!inputFullSize"
+  ></app-icon-form-correct>
+  <app-form-error-message [ngStyle]="{'width': inputFullSize ? '100%': '24%'}"
+      [fieldInput]="textControl"
+      [errorRequired]="errorRequired"
+      [errorPattern]="errorPattern"
+      [className]="classNameMessage"
+  ></app-form-error-message>
+</div>

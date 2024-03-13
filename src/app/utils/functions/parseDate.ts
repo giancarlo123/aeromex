@@ -63,8 +63,9 @@ function validatePNR(pnr) {
 
 function unsubscribe (subs: Subscription[]) {
   subs.map((sub) => {
-    if (sub)
-      sub.unsubscribe()
+    if (sub){
+      sub.unsubscribe();
+    }
   });
 }
 

@@ -1,4 +1,4 @@
-export interface PassportInfoInt {
+export interface PassportInfoInt { //interfaz para el escaneo de pasaporte
   country?: string,
   lastName?: string,
   firstName?: string,

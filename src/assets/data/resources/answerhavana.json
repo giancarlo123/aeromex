@@ -1,0 +1,145 @@
+[
+  {
+    "id": "1",
+    "es_MX": "Visita a familiares",
+    "fr_FR": "Family visits",
+    "pt_PT": "Family visits",
+    "du_NL": "Family visits",
+    "zh_CN": "Family visits",
+    "ja_JP": "Family visits",
+    "en_US": "Family visits",
+    "kr_KR": "Family visits"
+  },
+  {
+    "id": "2",
+    "es_MX": "Asunto oficial del Gobierno de los Estados Unidos, de algún Gobierno extranjero o de ciertas organizaciones intergubernamentales",
+    "fr_FR": "Official business of the U.S. government, foreign governments, and certain intergovernmental organizations",
+    "pt_PT": "Official business of the U.S. government, foreign governments, and certain intergovernmental organizations",
+    "du_NL": "Official business of the U.S. government, foreign governments, and certain intergovernmental organizations",
+    "zh_CN": "Official business of the U.S. government, foreign governments, and certain intergovernmental organizations",
+    "ja_JP": "Official business of the U.S. government, foreign governments, and certain intergovernmental organizations",
+    "en_US": "Official business of the U.S. government, foreign governments, and certain intergovernmental organizations",
+    "kr_KR": "Official business of the U.S. government, foreign governments, and certain intergovernmental organizations"
+  },
+  {
+    "id": "3",
+    "es_MX": "Actividad periodística",
+    "fr_FR": "Journalistic activity",
+    "pt_PT": "Journalistic activity",
+    "du_NL": "Journalistic activity",
+    "zh_CN": "Journalistic activity",
+    "ja_JP": "Journalistic activity",
+    "en_US": "Journalistic activity",
+    "kr_KR": "Journalistic activity"
+  },
+  {
+    "id": "4",
+    "es_MX": "Investigación y reuniones, ambas de carácter profesional. Por el momento, requieren de una autorización específica",
+    "fr_FR": "Professional research and professional meeting",
+    "pt_PT": "Professional research and professional meeting",
+    "du_NL": "Professional research and professional meeting",
+    "zh_CN": "Professional research and professional meeting",
+    "ja_JP": "Professional research and professional meeting",
+    "en_US": "Professional research and professional meeting",
+    "kr_KR": "Professional research and professional meeting"
+  },
+  {
+    "id": "5",
+    "es_MX": "Actividades educativas",
+    "fr_FR": "Educational activities",
+    "pt_PT": "Educational activities",
+    "du_NL": "Educational activities",
+    "zh_CN": "Educational activities",
+    "ja_JP": "Educational activities",
+    "en_US": "Educational activities",
+    "kr_KR": "Educational activities"
+  },
+  {
+    "id": "6",
+    "es_MX": "Actividades religiosas",
+    "fr_FR": "Religious activities",
+    "pt_PT": "Religious activities",
+    "du_NL": "Religious activities",
+    "zh_CN": "Religious activities",
+    "ja_JP": "Religious activities",
+    "en_US": "Religious activities",
+    "kr_KR": "Religious activities"
+  },
+  {
+    "id": "7",
+    "es_MX": "Actividades artísticas públicas, clínicas, talleres, competencias de atletismo y de otros tipos, y actividades de exhibición",
+    "fr_FR": "Public performances, clinics, workshops, athletic and other competitions, and exhibitions",
+    "pt_PT": "Public performances, clinics, workshops, athletic and other competitions, and exhibitions",
+    "du_NL": "Public performances, clinics, workshops, athletic and other competitions, and exhibitions",
+    "zh_CN": "Public performances, clinics, workshops, athletic and other competitions, and exhibitions",
+    "ja_JP": "Public performances, clinics, workshops, athletic and other competitions, and exhibitions",
+    "en_US": "Public performances, clinics, workshops, athletic and other competitions, and exhibitions",
+    "kr_KR": "Public performances, clinics, workshops, athletic and other competitions, and exhibitions"
+  },
+  {
+    "id": "8",
+    "es_MX": "Apoyo para el pueblo cubano",
+    "fr_FR": "Support for the Cuban people",
+    "pt_PT": "Support for the Cuban people",
+    "du_NL": "Support for the Cuban people",
+    "zh_CN": "Support for the Cuban people",
+    "ja_JP": "Support for the Cuban people",
+    "en_US": "Support for the Cuban people",
+    "kr_KR": "Support for the Cuban people"
+  },
+  {
+    "id": "9",
+    "es_MX": "Proyectos humanitarios",
+    "fr_FR": "Humanitarian projects",
+    "pt_PT": "Humanitarian projects",
+    "du_NL": "Humanitarian projects",
+    "zh_CN": "Humanitarian projects",
+    "ja_JP": "Humanitarian projects",
+    "en_US": "Humanitarian projects",
+    "kr_KR": "Humanitarian projects"
+  },
+  {
+    "id": "10",
+    "es_MX": "Actividades de fundaciones privadas, de investigación, o de institutos educativos",
+    "fr_FR": "Activities of private foundations or research or educational institutes",
+    "pt_PT": "Activities of private foundations or research or educational institutes",
+    "du_NL": "Activities of private foundations or research or educational institutes",
+    "zh_CN": "Activities of private foundations or research or educational institutes",
+    "ja_JP": "Activities of private foundations or research or educational institutes",
+    "en_US": "Activities of private foundations or research or educational institutes",
+    "kr_KR": "Activities of private foundations or research or educational institutes"
+  },
+  {
+    "id": "11",
+    "es_MX": "Exportación, importación o transmisión de información o de materiales informativos",
+    "fr_FR": "Exportation, importation, or transmission of information or informational materials certain authorizedexport transactions",
+    "pt_PT": "Exportation, importation, or transmission of information or informational materials certain authorizedexport transactions",
+    "du_NL": "Exportation, importation, or transmission of information or informational materials certain authorizedexport transactions",
+    "zh_CN": "Exportation, importation, or transmission of information or informational materials certain authorizedexport transactions",
+    "ja_JP": "Exportation, importation, or transmission of information or informational materials certain authorizedexport transactions",
+    "en_US": "Exportation, importation, or transmission of information or informational materials certain authorizedexport transactions",
+    "kr_KR": "Exportation, importation, or transmission of information or informational materials certain authorizedexport transactions"
+  },
+  {
+    "id": "12",
+    "es_MX": "Ciertas operaciones de exportación autorizadas",
+    "fr_FR": "Certain authorized export transactions",
+    "pt_PT": "Certain authorized export transactions",
+    "du_NL": "Certain authorized export transactions",
+    "zh_CN": "Certain authorized export transactions",
+    "ja_JP": "Certain authorized export transactions",
+    "en_US": "Certain authorized export transactions",
+    "kr_KR": "Certain authorized export transactions"
+  },
+  {
+    "id": "13",
+    "es_MX": "No viajo por ninguno de estos motivos.",
+    "fr_FR": "I don't travel for any of these reasons",
+    "pt_PT": "I don't travel for any of these reasons",
+    "du_NL": "I don't travel for any of these reasons",
+    "zh_CN": "I don't travel for any of these reasons",
+    "ja_JP": "I don't travel for any of these reasons",
+    "en_US": "I don't travel for any of these reasons",
+    "kr_KR": "I don't travel for any of these reasons"
+  }
+]

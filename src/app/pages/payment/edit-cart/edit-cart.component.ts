@@ -1,11 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { BagPassangerInt, CartRequestPNRInt } from '@app/interfaces';
+import { CartRequestPNRInt } from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
+import { CartService } from '@app/services/cart.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { SeatsService } from '@app/services/seats.service';
 import { FLOW_FOOTER } from '@enums/index';
 import { TranslateService } from '@ngx-translate/core';
+import {PassengerService} from "@services/passenger.service";
 
 @Component({
   selector: 'app-edit-cart',
@@ -29,6 +31,8 @@ export class EditCartComponent implements OnInit {
     private _globalService: GlobalsService,
     private _traslateService: TranslateService,
     private _seatService: SeatsService,
+    private _passengerService: PassengerService,
+    private _cartService: CartService,
   ) {}
 
   ngOnInit(): void {
@@ -39,9 +43,9 @@ export class EditCartComponent implements OnInit {
 
   initPage() {
     this.reservation = this._globalService.getReservation();
-    this.passengerSelected = this._globalService.getPassengers();
+    this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
-    this.cart = this._globalService.getCart();
+    this.cart = this._cartService.getCart();
   }
 
   //#endregion Functions internals
@@ -68,12 +72,12 @@ export class EditCartComponent implements OnInit {
   handleDelete(item) {
     switch(item.type){
       case "Maleta extra":
-        this.cart = this._globalService.removeBagsToCart();
-        this.cartPnrUpdate(this._globalService.buildCardBags());
+        this.cart = this._cartService.removeBagsToCart();
+        this.cartPnrUpdate(this._cartService.buildCartBags());
       break;
       case "Sobre-peso":
-        this.cart = this._globalService.removeStackBagsCarryOnExtraWeight();
-        this.cartPnrUpdate(this._globalService.buildCarryOnExraWeight());
+        this.cart = this._cartService.removeStackBagsCarryOnExtraWeight();
+        //this.cartPnrUpdate(this._cartService.buildCarryOnExraWeight());
       break;
     }
     if(this.cart.items?.length == 0){

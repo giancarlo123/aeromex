@@ -9,14 +9,17 @@ import { FLOW_FOOTER } from '@enums/index'
 export class AmFooterComponent implements OnInit {
   @Input() borderTop = false;
   @Input() flow = "";
+  @Input() continueFullSize = false;
   @Input() isDisbaleContinue = false;
   @Input() showAddToCar = false;
   @Input() showBack = false;
   @Input() showContinue = false;
+  @Input() showFinish = false;
   @Input() showOptionalButton = false;
   @Input() showTotal = false;
-  @Input() textContinue = 'CONTINUE';
-  @Input() textOnBack = 'GO BACK';
+  @Input() textContinue = 'footer.continue';
+  @Input() textFinish = 'footer.finish';
+  @Input() textOnBack = 'footer.back';
   @Input() textOptionalButton = 'CHANGE SEATS';
   @Input() themeDark = false;
   @Input() weightBag = false;
@@ -30,6 +33,7 @@ export class AmFooterComponent implements OnInit {
   @Output() private continue: EventEmitter<any>;
   @Output() private optinalButton: EventEmitter<any>;
   @Output() private reviewCart: EventEmitter<any>;
+  @Output() private finish: EventEmitter<any>;
 
   flowType = FLOW_FOOTER;
 
@@ -41,6 +45,7 @@ export class AmFooterComponent implements OnInit {
     this.continue = new EventEmitter();
     this.optinalButton = new EventEmitter();
     this.reviewCart = new EventEmitter();
+    this.finish = new EventEmitter();
   }
 
   ngOnInit(): void {
@@ -65,6 +70,10 @@ export class AmFooterComponent implements OnInit {
 
   onReviewCart(): void {
     this.reviewCart.emit();
+  }
+
+  onFinish(): void {
+    this.finish.emit();
   }
 
 }

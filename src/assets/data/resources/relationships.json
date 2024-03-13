@@ -1,0 +1,211 @@
+[
+  {
+    "id": "1",
+    "es_MX": "Padre",
+    "fr_FR": "Père",
+    "pt_PT": "Pai",
+    "du_NL": "Vader",
+    "zh_CN": "父亲",
+    "ja_JP": "父親",
+    "en_US": "Father",
+    "kr_KR": "아버지"
+  },
+  {
+    "id": "2",
+    "es_MX": "Madre",
+    "fr_FR": "Mère",
+    "pt_PT": "Mãe",
+    "du_NL": "Moeder",
+    "zh_CN": "母亲",
+    "ja_JP": "母親",
+    "en_US": "Mother",
+    "kr_KR": "어머니"
+  },
+  {
+    "id": "3",
+        "es_MX": "Hermano",
+        "fr_FR": "Frère",
+        "pt_PT": "Irmão",
+        "du_NL": "Broer",
+        "zh_CN": "兄弟",
+        "ja_JP": "兄弟",
+        "en_US": "Brother",
+        "kr_KR": "형제"
+  },
+  {
+    "id": "4",
+        "es_MX": "Hermana",
+        "fr_FR": "Sœur",
+        "pt_PT": "Irmã",
+        "du_NL": "Zus",
+        "zh_CN": "姐妹",
+        "ja_JP": "姉妹",
+        "en_US": "Sister",
+        "kr_KR": "자매"
+  },
+  {
+    "id": "5",
+        "es_MX": "Hijo",
+        "fr_FR": "Fils",
+        "pt_PT": "Filho",
+        "du_NL": "Zoon",
+        "zh_CN": "儿子",
+        "ja_JP": "息子",
+        "en_US": "Son",
+        "kr_KR": "아들"
+  },
+  {
+    "id": "6",
+        "es_MX": "Hija",
+        "fr_FR": "Fille",
+        "pt_PT": "Filha",
+        "du_NL": "Dochter",
+        "zh_CN": "女儿",
+        "ja_JP": "娘",
+        "en_US": "Daughter",
+        "kr_KR": "딸"
+  },
+  {
+    "id": "7",
+        "es_MX": "Abuela",
+        "fr_FR": "Grand-mère",
+        "pt_PT": "Avó",
+        "du_NL": "Grootmoeder",
+        "zh_CN": "祖母",
+        "ja_JP": "祖母",
+        "en_US": "Grandmother",
+        "kr_KR": "할머니"
+  },
+  {
+    "id": "8",
+        "es_MX": "Abuelo",
+        "fr_FR": "Grand-père",
+        "pt_PT": "Avô",
+        "du_NL": "Grootvader",
+        "zh_CN": "祖父",
+        "ja_JP": "祖父",
+        "en_US": "Grandfather",
+        "kr_KR": "할아버지"
+  },
+  {
+    "id": "9",
+        "es_MX": "Nieto",
+        "fr_FR": "Petit fils",
+        "pt_PT": "Neto",
+        "du_NL": "Kleinzoon",
+        "zh_CN": "孙子",
+        "ja_JP": "孫",
+        "en_US": "Grandson",
+        "kr_KR": "손자"
+  },
+  {
+    "id": "10",
+        "es_MX": "Nieta",
+        "fr_FR": "Petite fille",
+        "pt_PT": "Neta",
+        "du_NL": "Kleindochter",
+        "zh_CN": "孙女",
+        "ja_JP": "孫娘",
+        "en_US": "Granddaughter",
+        "kr_KR": "손녀"
+  },
+  {
+    "id": "11",
+        "es_MX": "Tío",
+        "fr_FR": "Oncle",
+        "pt_PT": "Tio",
+        "du_NL": "Oom",
+        "zh_CN": "叔叔",
+        "ja_JP": "叔父",
+        "en_US": "Uncle",
+        "kr_KR": "삼촌"
+  },
+  {
+    "id": "12",
+        "es_MX": "Tía",
+        "fr_FR": "Tante",
+        "pt_PT": "Tia",
+        "du_NL": "Tante",
+        "zh_CN": "姨姨",
+        "ja_JP": "叔母",
+        "en_US": "Aunt",
+        "kr_KR": "고모/이모"
+  },
+  {
+    "id": "13",
+        "es_MX": "Primo",
+        "fr_FR": "Cousin",
+        "pt_PT": "Primo",
+        "du_NL": "Neef",
+        "zh_CN": "堂兄",
+        "ja_JP": "従兄弟",
+        "en_US": "Cousin",
+        "kr_KR": "사촌"
+  },
+  {
+    "id": "14",
+        "es_MX": "Sobrino",
+        "fr_FR": "Neveu",
+        "pt_PT": "Sobrinho",
+        "du_NL": "Neef",
+        "zh_CN": "侄子",
+        "ja_JP": "甥",
+        "en_US": "Nephew",
+        "kr_KR": "남자 조카"
+  },
+  {
+    "id": "15",
+        "es_MX": "Sobrina",
+        "fr_FR": "Nièce",
+        "pt_PT": "Sobrinha",
+        "du_NL": "Nicht",
+        "zh_CN": "侄女",
+        "ja_JP": "姪",
+        "en_US": "Niece",
+        "kr_KR": "여자 조카"
+  },
+  {
+    "id": "16",
+        "es_MX": "Amigo",
+        "fr_FR": "Ami",
+        "pt_PT": "Amigos",
+        "du_NL": "Vriend",
+        "zh_CN": "朋友",
+        "ja_JP": "友達",
+        "en_US": "Friend",
+        "kr_KR": "친구"
+  },
+  {
+    "id": "17",
+        "es_MX": "Colega",
+        "fr_FR": "Collègue",
+        "pt_PT": "Colega",
+        "du_NL": "Collega",
+        "zh_CN": "同事",
+        "ja_JP": "同僚",
+        "en_US": "Colleague",
+        "kr_KR":  "동료"
+  },
+  {
+    "id": "18",
+        "es_MX": "Otra relación",
+        "fr_FR": "Autres relations",
+        "pt_PT": "Outro relacionamento",
+        "du_NL": "andere Relationship",
+        "zh_CN": "其他关系",
+        "ja_JP": "その他の関係",
+        "en_US": "Other Relationship",
+        "kr_KR": "기타 관계"
+  },
+  {
+    "id": "19",
+        "es_MX": "Cónyuge",
+        "fr_FR": "Époux",
+        "pt_PT": "Cônjuge",
+        "du_NL": "Echtgenoot",
+        "zh_CN": "配偶",
+        "ja_JP": "配偶者",
+        "en_US": "Spouse",
+        "kr_KR": "배우자"
+  }
+]

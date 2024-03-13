@@ -1,17 +1,20 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
-import { DestinationModel, Destinations } from '@models/destinations.model';
-import { AirportsService } from '@services/airports.service';
-import { GlobalsService } from '@services/globals.service';
-import { MessagesService } from '@services/messages.service';
-import { environment } from '@env/environment';
-import { AirportsInt, BookedSegmentInt, ErrorInt, PNRLookupInt } from '../../interfaces'
-import { Reservation } from '@app/models/reservation.model';
-import { Segment } from '@app/models/cart/segment.model';
+import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
+import {Router} from '@angular/router';
+import {TranslateService} from '@ngx-translate/core';
+import {DestinationModel, Destinations} from '@models/destinations.model';
+import {AirportsService} from '@services/airports.service';
+import {GlobalsService} from '@services/globals.service';
+import {MessagesService} from '@services/messages.service';
+import {environment} from '@env/environment';
+import {AirportsInt, ErrorInt} from '@interfaces/'
+import {Reservation} from '@app/models/reservation.model';
+import {Segment} from '@app/models/cart/segment.model';
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
-import { SeatsService } from "@services/seats.service";
+import {SeatsService} from "@services/seats.service";
+import {SeatMap} from '@app/models/seatMap.model';
+import {FLIGHT_STATUS} from "@app/enums";
+import {FlightSummary} from "@app/models";
 
 @Component({
   standalone: true,
@@ -33,6 +36,8 @@ export class FlightInfoComponent implements OnInit {
   flight = '';
   multiple = true;
   nameImage=''
+  flightSummary: FlightSummary;
+  connections = '';
   isChecked = false;
   isCheckedd = false;
   passengersList:any;
@@ -48,6 +53,12 @@ export class FlightInfoComponent implements OnInit {
       // obtenemos el trip seleccionado
       // console.log(global.getSelectedTrip(), 'global.getSelectedTrip();')
       this.selectedTrip = global.getSelectedTrip();
+      this.flightSummary = this.global.reservation.flightSummary;
+      console.log("[FLIGHTSUMMARY]: ", this.flightSummary)
+    if ( this.flightSummary.segments.legType !== 'NON-STOP') {
+      this.connections = this.connectionCities;
+    }
+
       // obtenemos lenguaje
       this.language = traslateService.currentLang;
       //obtenemos los aeropuertos
@@ -72,6 +83,7 @@ export class FlightInfoComponent implements OnInit {
           }
         });
       this.status = this.selectedTrip.flightStatus.replace('_', ' ')
+      console.log("[STATUS]: ", this.status)
       this.flight = `${ this.selectedTrip.flightNumber}`
       // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
 
@@ -86,7 +98,7 @@ export class FlightInfoComponent implements OnInit {
 this.getSeapMap();
   }
   onContinue(): void {
-    this.router.navigate(['choose-passagers']);
+    this.router.navigate(['choose-passagers'])//(['/pax/usPerson/questionUsPerson']);
   }
   onBack() {
     this.router.navigate(['pnr-lookup']);
@@ -110,9 +122,7 @@ this.getSeapMap();
   }
 
   getPassengers(pnrLookUp: Reservation[]) {
-    const passengers = pnrLookUp[0].passengers;
-    this.passengersList = passengers;
-    this.global.setPassengers(passengers);
+    this.passengersList = pnrLookUp[0].passengers;
   }
 
   loadImage(arrival: DestinationModel) {
@@ -135,6 +145,8 @@ this.getSeapMap();
 
     this.seatsServ.getSeatMap(this.global.getPNRLookup()[0].flightSummary.cartId).subscribe({
       next: (response) => {
+        new SeatMap(response[0])
+       this.global.setSeatMapInfo(response);
       },
       error: (error: ErrorInt) => {
         this.messages.errorMessage({title: error.error.code, text: error.error.msg})
@@ -142,5 +154,51 @@ this.getSeapMap();
       complete() { }
     });
     // dataStore.setSeatMapsPromise(seatMapPromise);
+  }
+
+  get flightStatus() {
+    var reservation = this.global.getReservation();
+
+    var summary = reservation.flightSummary;
+
+    if (summary.flightStatus ===  FLIGHT_STATUS.CANCELLED) return 'flightInfo.cancelled';
+
+    if (summary.flightStatus === FLIGHT_STATUS.FINAL) return 'flightInfo.final';
+
+    if (summary.operatedByAm === false) {
+      // $rootScope.operatingCarrier = summary.operatingCarrier;
+      return 'flightInfo.flightNotOperatedByAm';
+    }
+
+    if (summary.flightStatus === 'CLOSED') {
+      return 'flightInfo.checkinNotAvailable';
+    }
+
+    if (summary.checkInRestrictedByStandbyConstraint) {
+      return 'flightInfo.tooRestictedForCheckin';
+      // $location.path("/noticeStandBy");
+    }
+
+    if (summary.flightStatus === 'FLOWN') {
+      return 'flightInfo.tooLateForCheckin';
+    }
+
+    if (summary.checkinStatus === 'CLOSED') {
+      var ineligibleReasons = reservation.passengers[0].ineligibleReasons;
+      return this.setupFlightErrorMessageByIneligible(ineligibleReasons);
+    }
+    return null;
+  }
+
+  get connectionCities(): string {
+    const filter = this.flightSummary?.segments._collection.filter((p,j)=> j > 0 );
+    const map = filter.map( (m) =>  m.segment.departureAirport);
+    console.log("[FILTRADO]: ", filter, map)
+    return map?.join(", ") ?? "";
+  }
+
+  private setupFlightErrorMessageByIneligible(ineligibleReasons) {
+    const isEarlyCheckin = ineligibleReasons.find(ic => ic === 'TOO_EARLY_FOR_CHECKIN')
+    return isEarlyCheckin? 'flightInfo.tooEarlyForCheckin': 'flightInfo.tooLateForCheckin';
   }
 }

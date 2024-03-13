@@ -1,0 +1,121 @@
+.srIrops-separatorLine {
+  background: rgba(255, 255, 255, 0.2);
+  height: 85px;
+  width: 1px;
+}
+
+.srIrops-itinerary {
+  align-items: center;
+  background: rgba(11, 35, 67, 0.2);
+  border-radius: 7px;
+  display: flex;
+  height: 144px;
+  justify-content: center;
+  width: 1120px;
+}
+
+.srIrops-cancelItinerary {
+  gap: 60px;
+}
+
+.srIrops-containerItinerary {
+  align-items: center;
+  display: flex;
+  height: 100px;
+  justify-content: space-evenly;
+}
+
+.srIrops-newItinerary {
+  display: flex;
+  flex-direction: column;
+  height: 144px;
+  justify-content: center;
+  max-width: 162px;
+  min-width: 79px;
+}
+
+.srIrops-tagCancelled {
+  align-items: center;
+  background: #E91B2F;
+  border-radius: 5px;
+  display: flex;
+  height: 30px;
+  justify-content: center;
+  width: 135px;
+}
+
+.srIrops-textCancel {
+  color: #fff;
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.srIrops-textNotAffected {
+  color: #fff;
+}
+
+.srIrops-originDate,
+.srIrops-destinationDate {
+  text-transform: lowercase;
+}
+
+.srIrops-routeOriginDestination {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  width: auto;
+}
+
+.srIrops-lineRoute {
+  height: 100px;
+  margin-top: 5px;
+  position: relative;
+  width: 500px;
+}
+
+.srIrops-pointOrigin,
+.srIrops-pointConnecting,
+.srIrops-pointDestination {
+  background: #FECB2F;
+  border-radius: 50%;
+  height: 20px;
+  position: absolute;
+  top: 41px;
+  width: 20px;
+  z-index: 5;
+}
+
+.srIrops-pointOrigin {
+  left: 0;
+}
+
+.srIrops-lineOne,
+.srIrops-lineTwo {
+  background: #FECB2F;
+  height: 3px;
+  position: absolute;
+  width: 230px;
+}
+
+.srIrops-lineOne {
+  left: 20px;
+  top: 50px;
+}
+
+.srIrops-isNotAffected {
+  background: #fff;
+}
+
+.srIrops-isCancelled {
+  background: #fff;
+  opacity: 0.5;
+}
+
+.srIrops-lineTwo {
+  right: 20px;
+  top: 50px;
+}
+
+.srIrops-pointDestination {
+  right: 0;
+}

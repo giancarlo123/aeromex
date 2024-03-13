@@ -39,9 +39,10 @@ export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
       }
   }
   disable(): void {
-    if (this.device)
+    if (this.device){
       this.device.OnDeviceEvent = null;
       this.device.disable();
+    }
   }
   listen(): Observable<any> {
     return this.listen$.asObservable();
@@ -76,8 +77,8 @@ export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
             break;
         case 'ticketPrinted':
             console.log('[ticketPrinted]', event);
-
-            this.listen$.next({succes: true, message: "se imprimio"});
+            const [current, total]= event.value
+            this.listen$.next({succes: true, message: "ticketPrinted", value: {current, total}});
             break;
         case 'ticketPrintingComplete':
             console.log('[ticketPrintingComplete]', event);

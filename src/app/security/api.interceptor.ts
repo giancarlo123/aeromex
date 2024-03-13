@@ -1,31 +1,65 @@
 import { Injectable } from '@angular/core';
 import { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-
+import { AdminService } from '@app/services/admin.service';
+import { CussService } from '@app/services/cuss.service';
+import packageInfo from '../../../package.json';
+import { v4 as uuidv4 } from 'uuid';
 @Injectable()
 export class ApiInterceptor implements HttpInterceptor {
+
+  urlCheckin = 'checkIn';
+
+  constructor(
+    private _adminService: AdminService,
+    private _cussService: CussService
+  ){}
+
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 
-    const paramsHttp = this.addParameters(req);
-    return next.handle(paramsHttp);
+    const {url} = req;
+    let paramsHttp;
 
+    if(url.includes(this.urlCheckin) && this._adminService.admin){
+      paramsHttp = this.addParametersCheckIn(req);
+      return next.handle(paramsHttp);
+    }else{
+      paramsHttp = this.addParameterIdKiosk(req);
+      return next.handle(req.clone());
+    }
   }
 
-  addParameters(req:HttpRequest<any>){
+
+  addParametersCheckIn(req:HttpRequest<any>){
+    const {store,TSA,DOCV,Location,currency,payment} = this._adminService.admin;
+
     const timeOfRequest = new Date().getTime().toString();
     return req.clone({params:
       req.params.set('timeOfRequest',timeOfRequest)
       .set('pos','kiosk')
-      .set('store','MX')
-      .set('overrideTsa','true')
-      .set('overrideDocv','true')
-      .set('kioskId','ATOMEXK02')
+      .set('store',store)
+      .set('overrideTsa',TSA)
+      .set('overrideDocv',DOCV)
+      .set('kioskId',this._cussService.KioskID)
+      .set('uiVersion',packageInfo.version)
+      .set('location',Location)
+      .set('currency',currency)
+      .set('paymentEnabled',payment)
       .set('uiVersion','4.5.19-109')
-      .set('location','MEX')
-      .set('currency','MXN')
-      .set('paymentEnabled','true')
-      //.set('premiereUpgrade','false')
-      //  .set('volunteerOffer','false')
+      .set('languageUI','es_MX')
+      .set('language','ES')
+      .set('uuid',uuidv4())
+    });
+  }
+
+  addParameterIdKiosk(req:HttpRequest<any>){
+    const timeOfRequest = new Date().getTime().toString();
+    return req.clone({params:
+      req.params
+      .set('timeOfRequest',timeOfRequest)
+      .set('pos','kiosk')
+      .set('kioskId', this._cussService.KioskID)
+      .set('id', this._cussService.KioskID)
     });
   }
 

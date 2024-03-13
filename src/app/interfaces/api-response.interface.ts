@@ -1,4 +1,4 @@
-import {BagsWeight, CHECKIN_STATUS, FARES_FAMILY, FLIGHT_STATUS, GROUP_CODE, MARKET_FLIGHT, REGION_KEY} from "@app/enums";
+import {TypeBagsWeight, CHECKIN_STATUS, FARES_FAMILY, FLIGHT_STATUS, GROUP_CODE, MARKET_FLIGHT, PAX_TYPE, REGION_KEY} from "@app/enums";
 
 export interface Meta {
     class: string;
@@ -513,7 +513,8 @@ export interface BookedTravelerInt {
     onwardTravelDate?: any;
     overBookingInfo?: any;
     passengerType: string;
-    paxType: string;
+    paxInfo?: any;
+    paxType: PAX_TYPE;
     phones: Phones;
     prefix?: any;
     priorityBySegmentCollection?: any;
@@ -637,6 +638,13 @@ export interface SegmentInt {
     codeShare: boolean;
     daysBeforeDeparture: number;
     passFlight: boolean;
+    isStandbySeatAviable: boolean;
+    flightsNewInfo: flightsNewInfoInt;
+    iropEligibility: iropEligibilityInt;
+    isCancelOag: boolean;
+    isCancelOds: boolean;
+    isChangeOag: boolean;
+    isChangeOds: boolean;
 }
 
 export interface BookedSegmentInt {
@@ -715,7 +723,7 @@ export interface PNRCollectionInt {
     formOfPayment: string[];
     tsaRequired: boolean;
     manageStatus: string;
-    corporateRecognition?: any;
+    corporateRecognition?: CorporateRecognitionInt | null;
     autoCheckin: string;
     _meta: Meta;
     pnr: string;
@@ -726,6 +734,14 @@ export interface PNRCollectionInt {
     ticketDocumentDate: string;
     flightItineraryType: string;
     globalMarketFlight: string;
+}
+
+export interface CorporateRecognitionInt {
+  companyName: string;
+  corporateMessage: string;
+  logo: boolean;
+  preferredSear: boolean;
+  spid: string;
 }
 
 export interface PNRLookupInt {
@@ -751,5 +767,18 @@ export interface CabinUpgradeAncillary {
   };
   seatsRemaining: number;
 
+}
+
+export interface flightsNewInfoInt {
+  arrivalDateTime: string;
+  departureDateTime: string;
+  flightNumber: string;
+  status: string;
+}
+
+export interface iropEligibilityInt {
+  isEligibility: boolean;
+  cartId: string;
+  restriction: string;
 }
 

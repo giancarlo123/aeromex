@@ -1,5 +1,5 @@
 import { CartRequestPNRInt } from "@app/interfaces/cart.interface";
-import {Passenger, Reservation} from "@app/models";
+import { Passenger, Reservation } from "@app/models";
 
 export class CartMapper {
 
@@ -22,22 +22,50 @@ export class CartMapper {
 
   static mapPasengerToRequest(resevation: Reservation) {
     const data = {};
-    const selected = resevation.passengers
-      .filter((p)=>p.isSelectedToCheckin)
+    const selected = resevation.passengers.filter(x => x.id)
+      .filter((p) => p.checkinSelected)
       .map((p) => {
-        return{
+        return {
           id: p.id,
           isSelectedToCheckin: p.isSelectedToCheckin,
           _meta: {
             class: 'BookedTraveler'
           }
-      }
-    });
+        }
+      });
 
     return {
       cartId: resevation.flightSummary.cartId,
       travelerInfo: {
         _collection: selected,
+        _meta: {
+          class: 'BookedTravelerCollection'
+        }
+      },
+      _meta: {
+        class: 'CartPNRUpdate'
+      }
+
+    }
+  }
+
+  static mapPasengerToRequestFrequentFly(passenger: Passenger) {
+    const selected = {
+      id: passenger.id,
+      isSelectedToCheckin: passenger.checkinSelected,
+      frequentFlyerNumber: passenger.frequentFlyerNumber,
+      frequentFlyerProgram: passenger.frequentFlyerProgram,
+      ancillaries: null,
+      segmentChoices: null,
+      _meta: {
+        class: 'BookedTraveler'
+      }
+    }
+
+    return {
+      cartId: null,
+      travelerInfo: {
+        _collection: [selected],
         _meta: {
           class: 'BookedTravelerCollection'
         }

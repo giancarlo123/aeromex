@@ -13,6 +13,7 @@ import {CommonModule} from "@angular/common";
 import { Reservation } from '@app/models/reservation.model';
 import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE } from '@app/enums';
 import { Segment } from '@app/models/cart/segment.model';
+import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 
 @Component({
   standalone: true,
@@ -41,18 +42,29 @@ export class FindByDestinationComponent implements OnInit {
   lookup: Reservation[];
 
   constructor(
-    private router: Router,
-    private airportsService: AirportsService,
-    private messages: MessagesService,
-    private apiService: ApiService,
-    private global: GlobalsService,
-    private keyboardServ: AmKeyboardService
+    private _router: Router,
+    private _airportsService: AirportsService,
+    private _messages: MessagesService,
+    private _apiService: ApiService,
+    private _globalService: GlobalsService,
+    private _keyboardServ: AmKeyboardService,
+    private _lookUpPnrService: LookUpPnrService
   ) { }
 
   ngOnInit(): void {
     this.destinationFromGroup.get('pnr')?.valueChanges.subscribe(value => this.onChangeAirport(value))
+    const passportData = this._globalService.getDataPassportInfoToPnrLookUp()
+    if(passportData){
+      this.firstNameValue = passportData.firstName;
+      this.lastNameValue = passportData.lastName;
+    }
   }
-  onLookupPNR() {
+
+  //#region Functions internals
+
+  //#endregion Functions internals
+
+  lookupPNR() {
     const form = this.destinationFromGroup;
     const toArray = this.pnrValue.split(' ');
     const to: string = toArray ? this.pnrValue.split(' ')[toArray.length - 1] : '';
@@ -60,42 +72,16 @@ export class FindByDestinationComponent implements OnInit {
 
     const from = 'MEX'
     const postData = { from, to, fname: this.firstNameValue.toLocaleUpperCase(), lname: this.lastNameValue.toLocaleUpperCase() }
-    this.apiService.lookupPNRByDestination(postData).subscribe({
-      next: (response) => {
-        this.lookup = response;
-        this.global.setPNRLookUp(response);
-        const PNRCollection = this.lookup[0];
-        const { flightItineraryType } = PNRCollection;
-        if (flightItineraryType === FLIGHT_ITINERARY_TYPE.ONEWAY) {
-          let trip: any = this.lookup[0].segments[0];
-          this.global.setSelectedTrip(trip);
-          this.router.navigate(['/flight-info']);
-        }
-        else {
-          if (flightItineraryType === FLIGHT_ITINERARY_TYPE.ROUNDTRIP) {
-            let trips = this.lookup;
-            let tripSelected: null | Segment = null
-            for (const trip of trips) {
-              if (trip.checkinStatus === CHECKIN_STATUS.OPEN) {
-                tripSelected = trip.segments[0];
-              }
-            }
-            if (tripSelected) {
-              this.global.setSelectedTrip(tripSelected);
-              this.router.navigate(['/flight-info']);
-            }
-          }
-        }
-      },
+    this._apiService.lookupPNRByDestination(postData).subscribe({
+      next: this._lookUpPnrService.successLookUpPnr,
       error: (error: ErrorInt) => {
-        this.messages.errorMessage({title: error.error.code, text: error.error.msg})
+        this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
       },
       complete() { }
     });
   }
 
   onChangeAirport(value: string) {
-
     if (value) {
       let tag = value.toLocaleUpperCase();
       this.airportsFinder = this.filterAirport(tag);
@@ -103,8 +89,8 @@ export class FindByDestinationComponent implements OnInit {
     else {
       this.cleanAirports();
     }
-
   }
+
   onSelectAirport(airport: AirportModel) {
     this.isSelectAirport = true;
     this.pnrValue = airport.code;
@@ -116,6 +102,7 @@ export class FindByDestinationComponent implements OnInit {
     }, 1000);
     this.cleanAirports();
   }
+
   onClearTag() {
     this.pnrValue = '';
     this.cleanAirports();
@@ -128,9 +115,10 @@ export class FindByDestinationComponent implements OnInit {
     }, 1000);
 
   }
+
   onBack() {
-    this.router.navigate(['/pnr-lookup']);
-    this.keyboardServ.destroy();
+    this._router.navigate(['/pnr-lookup']);
+    this._keyboardServ.destroy();
   }
 
   filterAirport(tag: string): AirportModel[] {
@@ -143,6 +131,7 @@ export class FindByDestinationComponent implements OnInit {
   cleanAirports() {
     this.airportsFinder = [];
   }
+
   get pnrValue(): string {
     return this.destinationFromGroup.get('pnr')?.value || '';
   }

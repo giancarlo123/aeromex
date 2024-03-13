@@ -1,0 +1,22 @@
+.NewFlightInfoIropsView-heads {
+  align-items: center;
+  display: flex;
+  height: auto;
+  justify-content: space-evenly;
+  width: 1120px;
+}
+
+.NewFlightInfoIropsView-separatorLine {
+  background: rgba(255, 255, 255, 0.2);
+  height: 85px;
+  width: 1px;
+}
+
+.NewFlightInfoIropsView-dateFlight,
+.NewFlightInfoIropsView-flightNumber,
+.NewFlightInfoIropsView-hourDeparture,
+.NewFlightInfoIropsView-hourArrival {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}

@@ -2,7 +2,7 @@
 
 .am-footer {
   align-items: center;
-  bottom: 0;
+  bottom: 0px;
   display: flex;
   justify-content: space-between;
   height: 125px;
@@ -11,6 +11,7 @@
   position: absolute;
   width: 100%;
   z-index: 10;
+  gap: 10px;
 }
 
 .am-price {
@@ -66,6 +67,15 @@
   border: none;
 }
 
+.am-button-finish {
+  border-radius: 100px;
+  font-size: 24px;
+  height: 80px;
+  width: 100%;
+  color: #fff;
+  border: none;
+}
+
 .am-button-red {
   background: #E91B2F;
 }
@@ -110,12 +120,21 @@
   padding: 0 0 0 80px;
 }
 
+.AmFooter-onlyContinue{
+  justify-content: end;
+}
+
 .AmFooter-changeSizeWeight {
   max-width: 416px;
 }
 
 .AmFooter-changeSizeTotal {
   max-width: 364px;
+}
+
+.AmFooter-fullSize {
+  max-width: 1120px;
+  width: 1120px;
 }
 
 .AmFooter-positionRight {

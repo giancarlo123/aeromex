@@ -1,0 +1,81 @@
+@import 'variables';
+
+.containerError {
+  border-radius: 4px;
+  padding: 66px 32px;
+  margin: 0 auto;
+  width: 95%;
+  text-align: center;
+}
+
+.errorNumber {
+  font-size: 14px;
+  color: $font-title-error;
+}
+
+.secondError {
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.tittleError {
+  font-size: 54px;
+  color: $font-title-error;
+}
+
+.descError {
+    font-size: 24px;
+    line-height: 32px;
+    color: $desc-error-search;
+}
+
+.btnsErrorDestination {
+  background-color: $white;
+  color: $blue-light;
+  font-size: 14px;
+  border-radius: 100px;
+  border: 1px solid $border-button-error;
+  padding: 0px 24px;
+  overflow: hidden;
+  height: 70px;
+}
+
+.errorsBtns {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.error-btn {
+  font-size: 14px;
+  border-radius: 100px;
+  padding:0px 24px;
+  border: 1px solid $border-button-error;
+  width: 270px;
+  height: 70px;
+  &-container {
+    display: flex; 
+    justify-content: center;
+  }
+}
+
+.error-btn-img {
+  align-self: flex-start;
+  margin-right: 10px;
+  width: 20px;
+  height: 20px;
+}
+
+.errorsBtnsPnr {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.search-bg {
+  background-color: $bg-button-search;
+}
+
+.white-font {
+  color: $white;
+}

@@ -1,12 +1,14 @@
+import { PAX_TYPE } from "@app/enums";
 import {
   BoardingPassInt,
   BookedLegInt,
-  BookedTravelerCollectionInt,
+  BookedTravelerCollectionInt, DailyForecastsInt,
   PNRCollectionInt,
   PNRLookupInt
 } from "@app/interfaces";
 import { CartPNRUpdate } from "@app/models/cart/cart-pnr-update.model";
 import { Segment } from "@app/models/cart/segment.model";
+import { Infant } from "@app/models/infant.model";
 import { Passenger } from "@app/models/passenger.model";
 import { Reservation } from "@app/models/reservation.model";
 
@@ -97,6 +99,10 @@ export class PnrLookUpMapper {
         passengerInfo.legCode = cart.legCode;
         let passenger  = new Passenger(passengerInfo);
         passengers.push(passenger);
+        if(passengerInfo.infant?.paxType == PAX_TYPE.INFANT){
+          let infant  = new Infant(passengerInfo.infant,passenger);
+          passengers.push(infant);
+        }
       }
     }
     return passengers;
@@ -116,9 +122,16 @@ export class PnrLookUpMapper {
   }
 
   static mapBoardinPass(data: BoardingPassInt): {pectab: string, value: Array<string> } {
-    const boardinPasesInfo: {pectab: string, value: Array<string>} = {
+    const boardinPasesInfo: {pectab: string, value: Array<string>, weatherInfo} = {
       pectab: data.pectabBoardingPassList[0].value,
-      value: []
+      value: [],
+      weatherInfo: {
+        unit: data.dailyForecasts.Temperature.Maximum.Unit,
+        minTemp: data.dailyForecasts.Temperature.Minimum.Value,
+        maxTemp: data.dailyForecasts.Temperature.Maximum.Value,
+        dayIcon: data.dailyForecasts.Day.Icon,
+        nightIcon: data.dailyForecasts.Night
+      }
     };
 
     for (const boardinPases of data._collection) {

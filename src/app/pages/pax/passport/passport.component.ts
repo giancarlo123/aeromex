@@ -2,7 +2,19 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
-import { parseDate } from '@app/utils';
+import { unsubscribe } from '@app/utils';
+import { PassportDocumentInt, SelectModalData } from '@app/interfaces';
+import { LocalDataService } from '@app/services/local-data.service';
+import FormsValidation from '@app/utils/validations/forms.validation';
+import { Passenger } from '@app/models';
+import { Subscription } from 'rxjs';
+import { PassengerService } from '@app/services/passenger.service';
+import { GlobalsService } from '@app/services/globals.service';
+import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { ScanpassportModalComponent } from '@app/shared/modals/scanpassport-modal/scanpassport-modal.component';
+import { OPTION_MODAL_PASSPORT, PAX_TYPE } from '@app/enums';
+import { TranslateService } from '@ngx-translate/core';
+import { ApiService } from '@app/services/api.service';
 
 @Component({
   selector: 'app-passport',
@@ -11,62 +23,184 @@ import { parseDate } from '@app/utils';
 })
 export class PassportComponent implements OnInit {
 
+  //#region Vars
+  isShowKeyboard: boolean = false;
   passportForm: FormGroup;
-  scanPassport = true;
-  genders = ['Hombre', 'Mujer'];
-
-  public isShowKeyboard: boolean = false;
+  genders = [{label: 'Hombre',value: 'M'}, {label: 'Mujer', value: 'F'}];
+  optionsSelect: SelectModalData = {
+    title: 'modalSelect.residence.title',
+    subtitle: 'modalSelect.residence.subtitle',
+    notice: 'modalSelect.residence.notice',
+    list: this._localDataServ.countries,
+  };
+  optionsModal: NgbModalOptions = {
+    centered: true,
+    size: 'xl',
+    backdrop: 'static',
+    keyboard: false
+  }
+  currentPassenger: Passenger;
+  subs: Subscription[] = [];
+  //#endregion Vars
 
   constructor(
-    private router: Router,
-    private formBuilder: FormBuilder,
-    public keyboardService: AmKeyboardService
-  ) { }
+    private _router: Router,
+    private _modalService: NgbModal,
+    private _formBuilder: FormBuilder,
+    private _localDataServ: LocalDataService,
+    public keyboardService: AmKeyboardService,
+    private _passengerService: PassengerService,
+    private _localeServ: TranslateService,
+    private _globalService: GlobalsService,
+    private _apiService: ApiService
+    ) { }
 
-  ngOnInit() {
-    this.passportForm = this.formBuilder.group({
-      passportNumber: ['', Validators.required],
-      countryOfIssue: ['', Validators.required],
-      nationality: ['', Validators.required],
-      expDay: ['', Validators.required],
-      expMonth: ['', Validators.required],
-      expYear: ['', Validators.required],
-      selectedGender: ['', Validators.required],
-      birthDay: ['', Validators.required],
-      birthMonth: ['', Validators.required],
-      birthYear: ['', Validators.required],
-      numberKTN: [''],
-    });
+  ngOnInit(): void {
+    this.initPage();
+  }
 
-    this.keyboardService.getStatusKeyboard().subscribe({
-      next: res => {
-        this.isShowKeyboard = res
+  ngOnDestroy(): void {
+    unsubscribe(this.subs);
+  }
+
+ //#region Functions internals
+ initPage() {
+  this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
+  this.initForm();
+  this.initSubscriber();
+  this.updateServer();
+}
+
+initForm() {
+  const passportCapture:PassportDocumentInt = this.currentPassenger?.paxInfo.passportDocument;
+  this.passportForm = this._formBuilder.group({
+    documentNumber: [passportCapture?.documentNumber, Validators.required],
+    issuingCountry: [passportCapture?.issuingCountry, Validators.required],
+    issuingCountryCode: [passportCapture?.issuingCountryCode],
+    nationality: [passportCapture?.nationality, Validators.required],
+    nationalityCode: [passportCapture?.nationalityCode],
+    expDay: [passportCapture?.expDay, [Validators.required, FormsValidation.dayMatch()]],
+    expMonth: [passportCapture?.expMonth, [Validators.required, FormsValidation.monthMatch()]],
+    expYear: [passportCapture?.expYear, [Validators.required, FormsValidation.yearMatch()]],
+    selectedGender: [passportCapture?.selectedGender, Validators.required],
+    birthDay: [passportCapture?.birthDay, [Validators.required, FormsValidation.dayMatch()]],
+    birthMonth: [passportCapture?.birthMonth, [Validators.required, FormsValidation.monthMatch()]],
+    birthYear: [passportCapture?.birthYear, [Validators.required, FormsValidation.yearMatch()]],
+    numberKTN: [passportCapture?.numberKTN],
+    expirationDate: [passportCapture?.expirationDate,[Validators.required, FormsValidation.expireDate()]],
+    birthDate: [passportCapture?.birthDate,[Validators.required, FormsValidation.birthDate(this.currentPassenger)]],
+    passportScanned: [passportCapture?.passportScanned || false]
+  });
+}
+
+initSubscriber(){
+ const subsKeyboard = this.keyboardService.getStatusKeyboard().subscribe({
+    next: (res) => {
+      this.isShowKeyboard = res;
+    },
+  });
+  this.subs.push(subsKeyboard);
+}
+
+get formCtrl() {
+  return this.passportForm?.controls;
+}
+
+get isDisableContinue(){
+  return this.passportForm?.invalid
+}
+
+get isScannPassport(){
+  return this.formCtrl?.passportScanned.value;
+}
+
+getCountryByName(name){
+  const currentLang = this._localeServ.currentLang.replace("-", "_");
+  const country = this._localDataServ.countries.find(
+    (x) => x[currentLang] == name
+  );
+  return country;
+}
+
+openModalScanPassport() {
+  const modalRef = this._modalService.open(ScanpassportModalComponent, this.optionsModal);
+  modalRef.result.then(result => {
+    const {infoPassport,option} = result;
+    if(option == OPTION_MODAL_PASSPORT.READ_SUCCESS){
+      const passDocument =  this._passengerService.mapPassportInfoToPassportDocument(infoPassport);
+      this.currentPassenger.paxInfo.passportDocument = passDocument;
+      //this._passengerService.setPassenger(this.currentPassenger);
+      this.passportForm.patchValue(passDocument);
+    }
+    if(option == OPTION_MODAL_PASSPORT.WRITE_MANUAL_DATA){
+      this.onToggleCaptureData();
+    }
+  });
+}
+
+//#endregion Functions internals
+
+updateServer(){
+  console.log(':::::::UpdateServer:::::::');
+  const reservation = this._globalService.getReservation();
+    this._apiService.updateCartPax(this.currentPassenger,reservation).subscribe({
+      next: ((response:any)=>{
+        console.log('[updateCartPaxApi]',response)
+        let passenger = response.data?.travelerInfo?._collection?.find(x=> x.id == this.currentPassenger.id);
+        if(passenger.timaticInfo?.status === "OK TO BOARD"){
+          let newStackViews = this.currentPassenger.internationFlow.stackViewsInternational.filter(x=> x.view !="/pax/visa" || x.view != "/pax/timatic");
+          this.currentPassenger.internationFlow.stackViewsInternational = newStackViews;
+          //buscamos al infante del pasajero seleccionados
+          let passengers = this._passengerService.getPassengerSelection();
+          let infants:any = passengers.filter(x=> x.paxType == PAX_TYPE.INFANT);
+          let infant = infants.find(x=> x.adultAssociate.id == passenger.id);
+          if(infant){
+            let newStackViews = infant.internationFlow.stackViewsInternational.filter(x=> x.view !="/pax/visa" || x.view != "/pax/timatic");
+            infant.internationFlow.stackViewsInternational = newStackViews;
+          }
+        }
+      }),
+      error: (error=>{
+        console.log('[error - updateCartPaxApi]',error)
+      }),
+      complete: ()=>{
+        console.log('[complete - updateCartPaxApi]')
       }
     });
+}
+
+//#region Events
+
+onChangeIssuingCountry(issuingCountry){
+  const {country} = this.getCountryByName(issuingCountry);
+  this.passportForm.patchValue({issuingCountryCode: country});
+}
+
+onChangeNationality(nationality){
+  const {country} = this.getCountryByName(nationality);
+  this.passportForm.patchValue({nationalityCode: country});
+}
+
+onToggleCaptureData() {
+  this.passportForm.patchValue({passportScanned: false});
+}
+
+onToScannPassport(){
+  this.openModalScanPassport();
+  //this._router.navigate(['/pax/scanPassport'])
+}
+
+onBack() {
+  this._router.navigate(['/pax/scanPassport'])
+}
+
+onSubmit() {
+  if (this.passportForm.valid) {
+    this.currentPassenger.paxInfo.passportDocument = this.passportForm.value;
+    this._passengerService.nextPageIntl();
   }
+}
 
-  onBack() {
-    this.router.navigate(['/scanPassport'])
-  }
+//#endregion Events
 
-  onSubmit() {
-    if (this.passportForm.valid) {
-      console.log('valores Form ', this.passportForm.value);
-
-      const expDay = this.passportForm.get('expDay').value;
-      const expMonth = this.passportForm.get('expMonth').value;
-      const expYear = this.passportForm.get('expYear').value;
-
-      const selectedGender = this.passportForm.value.selectedGender;
-
-      const birthDay = this.passportForm.get('birthDay').value;
-      const birthMonth = this.passportForm.get('birthMonth').value;
-      const birthYear = this.passportForm.get('birthYear').value;
-
-      const expDate = parseDate(expDay, expMonth, expYear);
-      const birthDate = parseDate(birthDay, birthMonth, birthYear);
-
-      console.log('Fechas ', expDate, birthDate);
-    }
-  }
 }

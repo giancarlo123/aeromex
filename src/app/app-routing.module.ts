@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { StorageGuard } from './security/storage.guard';
 
 const routes: Routes = [
   {
@@ -14,6 +15,14 @@ const routes: Routes = [
   {
     path: 'pnr-lookup',
     loadComponent: () => import('./pages/code-reservation/code-reservation.component').then(m => m.CodeReservationComponent)
+  },
+  {
+    path: 'notice-child',
+    loadChildren: () => import('./pages/notice-child/notice-child.module').then(m => m.NoticeChildModule)
+  },
+  {
+    path: 'notice-boardingpass',
+    loadChildren: () => import('./pages/notice-boardingpass/notice-boardingpass.module').then(m => m.NoticeBoardingpassModule)
   },
   {
     path: 'find-destination',
@@ -41,14 +50,17 @@ const routes: Routes = [
   },
   {
     path: 'information',
+    canActivateChild: [StorageGuard],
     loadChildren: () => import('./pages/important-info/important-info.module').then(m => m.ImportantInfoModule)
   },
   {
     path: 'payment',
+    canActivateChild: [StorageGuard],
     loadChildren: () => import('./pages/payment/payment.module').then(m => m.PaymentModule)
   },
   {
     path: 'seat',
+    canActivateChild: [StorageGuard],
     loadChildren: () => import('pages/seats/seats.module').then(m => m.SeatsModule)
   },
   {
@@ -57,11 +69,12 @@ const routes: Routes = [
   },
   {
     path: 'review-bags',
+    canActivateChild: [StorageGuard],
     loadChildren: () => import('./pages/bags/bags.module').then(m => m.BagsModule)
   },
   {
     path: 'printingBoardinPasses',
-    loadChildren: () => import('./pages/printing-boarding-passes/printing-boarding-passes.module').then(m => m.PrintingBoardingPassesModule)
+    loadComponent: () => import('./pages/printing-boarding-passes/printing-boarding-passes.component').then(m => m.PrintingBoardingPassesComponent)
   },
   {
     path: 'printingBoardinPasses2',
@@ -73,7 +86,12 @@ const routes: Routes = [
   },
   {
     path: 'pax',
+    canActivateChild: [StorageGuard],
     loadChildren: () => import('./pages/pax/pax.module').then(m => m.PaxModule)
+  },
+  {
+    path: 'srIrops',
+    loadChildren: () => import('./pages/srIrops/srIrops.module').then(m => m.SrIropsModule)
   },
   {
     path: 'admin',

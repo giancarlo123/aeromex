@@ -9,38 +9,39 @@ export interface  AdminOptionInt {
   name: string;
   value: string
 }
-export interface AdminDataInt extends OptionAdmin{
+export interface AdminDataInt extends OptionAdmin, Partial<AdminInt>{
   maletas25KG?: boolean;
 }
 
 export interface AdminInt {
   currency: string;
   currencyCode: string;
-  defaultLanguage: string;
+  DEFAULT_LANGUAGE: string;
   HomeMessage_en: string;
   HomeMessage_es: string;
   store: string;
-  location: string;
-  locales: string;
+  Location: string;
+  LOCALES: Array<string>;
   maletas25KG: boolean;
   bagTag: boolean;
-  disableSeatMap: boolean;
+  DISABLE_SEAT_MAP: boolean;
   DOCV: boolean;
-  handleOverweightBag: boolean;
+  HANDLE_OVERWEIGHT_BAG: boolean;
   noPassportScanner: boolean;
   outOfService: boolean;
-  payment: boolean;
+  Payment: boolean;
   scale: boolean;
-  showOverbookingVolunteerOffer: boolean;
-  showPremiereOffer: boolean;
-  showSeatSelectPremiereOffer:boolean;
-  tsa: boolean;
-  waitForAgent: boolean;
-  amPlusSell: boolean;
-  paymentAndWheihtTest: boolean;
+  SHOW_OVERBOOKING_VOLUNTEER_OFFER: boolean;
+  SHOW_PREMIERE_OFFER: boolean;
+  SHOW_SEAT_SELECT_PREMIERE_OFFER:boolean;
+  TSA: boolean;
+  WAIT_FOR_AGENT: boolean;
+  AM_PLUS_UPSELL: boolean;
+  Payment_And_Weighing_Test: boolean;
   country: string;
-  internationalRoutes: boolean;
-  usaRequeriments: boolean;
+  INTERNATIONALROUTES: boolean;
+  USA_REQUIREMENTS: boolean;
   showIrops: boolean;
   showUSPerson: boolean;
+  showSeatMap: boolean;
 }

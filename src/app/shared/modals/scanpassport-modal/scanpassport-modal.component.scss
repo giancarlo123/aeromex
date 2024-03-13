@@ -1,34 +1,47 @@
 @import 'variables';
 
-.AMScannPassportModal_container {
+.AMScannPassportModal {
   border-radius: 6px;
   width: 100%;
-  .AMScannPassportModal_info {
+  background-color: rgba($color: #000000, $alpha: 0.5);
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.2s ease-in-out;
+
+  &-video{
+    width: 100%;
+    height: 600px;
+  }
+
+  &-info {
     align-items: center;
-    border-radius: 0 0 10px 10px;
     display: flex;
     height: 62px;
     justify-content: center;
-    margin-top: -10px;
-    margin-left: 100px;
-    width: 928px;
-
+    //margin-top: -10px;
+    width: 100%;
   }
-}
 
-.am-footer {
-  align-items: center;
-  bottom: 0;
-  display: flex;
-  justify-content: space-between;
-  height: 100px;
-  left: 100px;
-  padding: 0 80px;
-  position: absolute;
-  width: 82%;
-  z-index: 10;
-  background-color: $white;
-  top: 570px;
+  &-footer {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    height: 100px;
+    width: 100%;
+    transition: all 0.2s ease-in-out;
+
+    &-reset{
+      display: flex;
+      gap: 35px;
+      width: 100%;
+      height: 100%;
+      justify-content: center;
+      background: white;
+      align-items: center;
+    }
+  }
 }
 
 .am-theme-blue {
@@ -37,15 +50,14 @@
 
 .am-button-red {
   background: $red;
+  color: $white;
 }
 
 .am-button {
   border-radius: 100px;
   font-size: 24px;
   height: 80px;
-  width: 347px;
-  max-width: 540px;
-  min-width: 364px;
+  width: 43%;
   border: none;
 }
 
@@ -55,3 +67,50 @@
   border: 1px solid $grey-with-background;
   box-sizing: border-box;
 }
+
+.process{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes ldio-lr2dvv8fpg {
+  0% { opacity: 1 }
+  50% { opacity: .5 }
+  100% { opacity: 1 }
+}
+.ldio-lr2dvv8fpg div {
+  width: 10px;
+  height: 20px;
+  border-radius: 10px;
+  margin-left: 3px;
+  animation: ldio-lr2dvv8fpg 3.125s cubic-bezier(0.5,0,0.5,1) infinite;
+}.ldio-lr2dvv8fpg div:nth-child(1) {
+  background: #ffffff;
+  animation-delay: -1.875s;
+}.ldio-lr2dvv8fpg div:nth-child(2) {
+  background: #f8f8f8;
+  animation-delay: -1.25s;
+}.ldio-lr2dvv8fpg div:nth-child(3) {
+  background: #f0f0f0;
+  animation-delay: -0.625s;
+}.ldio-lr2dvv8fpg div:nth-child(4) {
+  background: #ebebeb;
+  animation-delay: -3.125s;
+}
+.loadingio-spinner-bars {
+  height: 40px;
+  overflow: hidden;
+  background: none;
+  position: relative;
+  margin-right: 15px;
+}
+.ldio-lr2dvv8fpg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.ldio-lr2dvv8fpg div { box-sizing: content-box; }

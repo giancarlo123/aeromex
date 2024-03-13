@@ -9,13 +9,14 @@ import { FormGroup } from '@angular/forms';
 export class IconFormCorrectComponent implements OnInit {
 
   @Input() className = ''
-  @Input() idField = ''
+  @Input() fieldInput;
   @Input() idD = ''
   @Input() idM = ''
   @Input() idY = ''
   @Input() image = '../../../assets/images/checkSimple.svg'
   @Input() nameForm: FormGroup;
   @Input() typeDate = false;
+  @Input() typeTimaticResidence = false;
 
   constructor() { }
 

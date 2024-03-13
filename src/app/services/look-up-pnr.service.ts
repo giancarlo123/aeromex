@@ -1,0 +1,99 @@
+import { Injectable } from '@angular/core';
+import { Segment } from '@app/models/cart/segment.model';
+import { Reservation } from '@app/models/reservation.model';
+import { GlobalsService } from './globals.service';
+import { ErrorInt, PNRCollectionInt } from '@app/interfaces';
+import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE, PAX_TYPE } from '@app/enums';
+import { Router } from '@angular/router';
+import { MessagesService } from './messages.service';
+import { CodesError, TypesErrors } from '@app/enums/errors.enum';
+import { validateIropsFlow, showIropCancel, showIropDeleyed } from "@utils/functions/srIrops";
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { IropsonoElegibleModalComponent } from '@app/shared/modals/irops/IropsonoElegibleModal.component';
+import { AdminService } from './admin.service';
+import { IropsAfectedNoKioskComponent } from '@app/shared/modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class LookUpPnrService {
+
+  reservation: Reservation | null = null;
+  selectedSegment: Segment | null = null;
+  pnrLookupFailureCount = 0;
+  showModalIrops = false;
+
+  constructor(
+    private _globalService: GlobalsService,
+    private _router: Router,
+    private _message: MessagesService,
+    private modalService: NgbModal,
+    private _adminService: AdminService
+  ) { }
+
+  successLookUpPnr = (lookUp: Reservation[]) => {
+    this._globalService.setPNRLookUp(lookUp);
+    this.reservation = lookUp[0];
+    const { flightItineraryType } = this.reservation;
+    if (showIropCancel(this.reservation) && this._adminService.admin.showIrops) {
+      const modalRef = this.modalService.open(IropsonoElegibleModalComponent,
+        {
+          centered: true,
+          size: 'lg',
+          backdrop : 'static',
+          keyboard : false,
+        });
+      
+      modalRef.result.then(this.goHome.bind(this))
+    } else if (showIropDeleyed(this.reservation) && this._adminService.admin.showIrops) {
+      const modalRef = this.modalService.open(IropsAfectedNoKioskComponent,
+        {
+          centered: true,
+          size: 'lg',
+          backdrop : 'static',
+          keyboard : false,
+        });
+    }
+    else if (validateIropsFlow(this.reservation) && this._adminService.admin.showIrops) {
+      this._globalService.setReservation(this.reservation);
+
+      this._router.navigate(['/srIrops/iropsView']);
+    } else {
+      switch (flightItineraryType) {
+        case FLIGHT_ITINERARY_TYPE.ONEWAY:
+          this._globalService.setReservation(this.reservation);
+          let trip: any = lookUp[0].segments[0];
+          this._globalService.setSelectedTrip(trip);
+
+          this._router.navigate([this.redirectCases(this.reservation)])
+          break;
+        case FLIGHT_ITINERARY_TYPE.ROUNDTRIP: case FLIGHT_ITINERARY_TYPE.MULTICITY:
+          let tripSelected: Segment | null;
+          //busqueda de reservaciones abiertas
+          const openTrips = lookUp.filter(x => x.checkinStatus === CHECKIN_STATUS.OPEN);
+          tripSelected = openTrips?.reverse()[0].segments[0];
+          this._globalService.setSelectedTrip(tripSelected);
+          if (openTrips?.length > 1) {
+            this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
+          } else {
+            this._router.navigate([this.redirectCases(this.reservation)])
+          }
+          break;
+      }
+    }
+  }
+
+  private redirectCases(reservation) {
+    if (reservation.passengers[0].paxType === PAX_TYPE.CHILD || reservation.passengers[0].classificationPaxType === PAX_TYPE.CHILD) {
+      return '/notice-child';
+    } if (reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
+      return '/notice-boardingpass';
+    } else {
+      return  '/flight-info';
+    }
+  }
+
+  goHome() {
+    this._router.navigate(['/'])
+  }
+}

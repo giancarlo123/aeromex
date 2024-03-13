@@ -17,11 +17,12 @@ export class ChangeLangService {
     this.change = timer(0, 28000 ).pipe( map (() => new Date()));
   }
   changeLang(reset: number = 0): Observable<any> {
+    const keys = Object.keys(this.languages)
     this.change.subscribe( () => {
       this.index++;
-      const lang = this.languages[this.index];
+      const lang = keys[this.index];
       this.infoLang$.next(lang);
-      if(this.index === this.languages.length) {
+      if(this.index === keys.length) {
         this.index = reset;
       }
     });

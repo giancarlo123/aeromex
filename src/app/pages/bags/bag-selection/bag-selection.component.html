@@ -43,6 +43,7 @@
   <div class="row">
     <div class="col-md-12 mt-4">
       <am-bags-table
+        (redeem)="onRedeem($event)"
         (updateBags)= "onUpdateBags($event)"
         [extraBags]= "extraBags"
         [hasBags20Kg]= "hasBags20Kg"

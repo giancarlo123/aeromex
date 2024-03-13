@@ -1,41 +1,41 @@
 <app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
 <!-- appAmInactive -->
-<section class="am-section py-5 px-70px">
-  <div class="my-4">
-    <p class="fs-52px">{{ 'scanPassportInfo.infoPass' | translate}} Homero</p>
-  </div>
-  <div class="am-checkAll-wrapper">
-    <!-- <div class="row"> -->
-    <p class="fs-28px">{{ 'scanPassportInfo.revInfoPass' | translate}}</p>
-  </div>
-  <div class="am-checkAll-wrapper">
-    <!-- <div class="row"> -->
-    <p class="fs-28pxn">{{ 'scanPassportInfo.chInfoPass' | translate}}</p>
-
-    <div class="btn-center">
-      <button class="btn am-btn-scan am-btn-layout" type="button" id="button-modal" (click)="openModal()">
-        <div>
-           <img alt="" class="circle-im size-im-cir" src="../../../../assets/images/scan-passport.gif" />
-        </div>
-        <div class="am-btn-img-div">
-          <img alt="" class="sta-im" src="../../../../assets/images/passportScanHand.svg" />
-        <p class="fs-32spx">{{ 'scanPassportInfo.scanPass' | translate}}</p>
-        </div>
-      </button>
+<div class="Passport-scan text-am-white">
+  <div class="Passport-scan-container">
+    <div class="Passport-scan-title fs-64px">
+      {{ "scanPassportInfo.infoPass" | translate }} {{currentPassenger?.firstName}}
     </div>
+    <div class="Passport-scan-description fs-28px fw-light-x lh-38px">
+        {{ 'scanPassportInfo.revInfoPass' | translate }}
+        <p class="fs-28pxn">{{ 'scanPassportInfo.chInfoPass' | translate}}</p>
+    </div>
+    <div class="Passport-scan-content">
+      <div class="btn-center">
+        <button class="btn am-btn-scan am-btn-layout" type="button" id="button-modal" (click)="onToScanPassport()">
+          <div>
+             <img alt="" class="circle-im size-im-cir" src="../../../../assets/images/AmKioskoPasaporteEmbross_.gif" />
+          </div>
+          <div class="am-btn-img-div">
+            <img alt="" class="sta-im" src="../../../../assets/images/passportScanHand.svg" />
+          <p class="fs-32spx">{{ 'scanPassportInfo.scanPass' | translate}}</p>
+          </div>
+        </button>
+      </div>
 
-    <div class="btn-center">
-      <button class="btn am-checkAll-wrapper am-btn-scan am-btn2-layout" type="button" id="button-page" (click)="openModal()">
-        <p class="fs-32px">{{ 'scanPassportInfo.dataPass' | translate}}</p>
-      </button>
+      <div class="btn-center">
+        <button class="btn  am-btn-scan am-btn2-layout" type="button" id="button-page" (click)="onToCapturePassport()">
+          <p class="fs-32px mb-0">{{ 'scanPassportInfo.dataPass' | translate}}</p>
+        </button>
+      </div>
     </div>
   </div>
+</div>
 
-</section>
 <app-am-footer
     (back)="onBack()"
     [showBack]="true"
     [showContinue]="true"
+    [isDisbaleContinue]="true"
     textContinue="SIGUENTE"
     textOnBack="REGRESAR"
 ></app-am-footer>

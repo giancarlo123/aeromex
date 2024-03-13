@@ -44,9 +44,9 @@
             ],
             "styles": [
               "src/assets/theme/_variables.scss",
-              "src/styles.scss",
               "node_modules/bootstrap/dist/css/bootstrap.css",
-              "src/assets/fonts/fontawesome/css/all.css"
+              "src/assets/fonts/fontawesome/css/all.css",
+              "src/styles.scss"
             ],
             "scripts": [
               "node_modules/@popperjs/core/dist/umd/popper.js",
@@ -128,9 +128,10 @@
               "src/assets"
             ],
             "styles": [
-              "src/styles.scss",
+              "src/assets/theme/_variables.scss",
               "node_modules/bootstrap/dist/css/bootstrap.css",
-              "src/assets/fonts/fontawesome/css/all.css"
+              "src/assets/fonts/fontawesome/css/all.css",
+              "src/styles.scss"
             ],
             "scripts": [
               "node_modules/@popperjs/core/dist/umd/popper.js",

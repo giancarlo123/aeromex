@@ -1,31 +1,80 @@
 <app-navbar
-  [status]="75"
+  [status]="100"
   [showLanguagesButton]="false"
   [showShortIcon]="true"
   [showStartOver]="true"
 ></app-navbar>
-<div class="AMAdminComponent p-5 text-am-white">
+<div class="AMAdminComponent p-5 text-am-white" [ngClass]="{ 'AMAdminComponent--keyboard-active': isShowKeyboard }">
   <h1>Kiosk Settings</h1>
 
-  <form >
-    <div class="row">
-      <div class="col-auto label">
-        <label for="exampleFormControlInput1" class="form-label fs-24px">LOCATION</label>
-      </div>
-      <div class="col-auto  w-50">
-       <input type="email" class="form-control w-50 ms-5" id="exampleFormControlInput1" placeholder="name@example.com">
+  <form [formGroup]="form" class="w-100">
+    <div class="row my-1 border-light border-bottom py-2 d-flex justify-content-around align-items-center">
+      <h4>{{ 'admin.LOCALES' | translate }}</h4>
+      <div class="d-flex px-3 flex-wrap justify-content-around">
+
+        <div class="form-check mx-2 my-2" *ngFor="let locale of localesAll; let i = index" formArrayName="locales">
+          <input class="form-check-input me-3" type="checkbox"
+                 [value]="locale"
+                 [id]="locale"
+                 [checked]="localesSelected.includes(locale)"
+                 [formControlName]="i"
+          >
+          <label class="form-check-label" [for]="locale">
+            {{locale}}
+          </label>
+        </div>
       </div>
     </div>
+    <div class="row my-1 border-light border-bottom py-2" *ngFor="let key of keys">
+      <div class="col-auto w-50">
+        <label class="form-check-label fs-24px" [for]="key[0]">{{ 'admin.'+ key[0]  | translate }}</label>
+      </div>
+      <ng-container *ngIf="key[1] === true || key[1] === false; else isText">
+        <div class="col-auto justify-content-end form-check form-switch d-flex">
+          <input
+            appAmKeyboard
+            autocomplete="off"
+            class="form-check-input ms-5"
+            type="checkbox" role="switch"
+            [id]="key[0]"
+            [formControlName]="key[0]"
+            [name]="key[0]"
+            [currentFormGroup]="form"
+            [isFloat]="false"
+            [showNav]="true"
+          >
+        </div>
+      </ng-container>
+      <ng-template #isText>
+        <div class="col-auto  w-50 justify-content-start d-flex">
+          <input
+            *ngIf="!staticFileds.includes(key[0])"
+            type="text"
+            appAmKeyboard
+            autocomplete="off"
+            class="form-control w-50 ms-5"
+            [id]="key[0]"
+            [formControlName]="key[0]"
+            [name]="key[0]"
+            [currentFormGroup]="form"
+            [isFloat]="false"
+            [showNav]="true"
+          >
+          <label  *ngIf="staticFileds.includes(key[0])">
+            {{ key[1] }}
+          </label>
+        </div>
+      </ng-template>
+
+    </div>
     <div class="row my-4">
-      <div class="col-auto">
-        <label class="form-check-label fs-24px" for="flexSwitchCheckDefault">SHOWIROPS</label>
-      </div>
-      <div class="col-auto form-check form-switch">
-        <input class="form-check-input ms-5" type="checkbox" role="switch" id="flexSwitchCheckDefault">
-      </div>
+
 
     </div>
   </form>
+
+</div>
+<div id="keyboard-content">
 </div>
 <app-am-footer
   (back)="onBack()"

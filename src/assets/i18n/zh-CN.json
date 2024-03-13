@@ -21,6 +21,8 @@
   "example": "Exemplo",
   "ticketNumber": "Número do bilhete",
   "space": "Espaço",
+  "startOver": "重新开始",
+
   "menuPassengerSelection": {
     "title": "您想做什么？"
   },
@@ -29,7 +31,13 @@
   "iAgree": "我同意",
 
   "privacyPolicy": "隐私政策",
-
+  "flightInfo": {
+    "cancelled": "本次航班已取消。请在墨西哥航空公司柜台获取帮助。",
+    "final": "自助机暂时无法办理登机手续，请前往柜台直接办理!",
+    "tooLateForCheckin": "本次航班的登机手续已经关闭。请在墨西哥航空公司柜台获取帮助。",
+    "tooEarlyForCheckin": "本次航班尚未开放登机手续。",
+    "flightNotOperatedByAm": "本次航班并非由墨西哥航空公司运营。请在 "
+  },
   "importantInfo": {
     "agree": "继续即表示您已阅读并了解上述事项。",
     "bagHeader": "您的行李中不得包含",
@@ -194,7 +202,47 @@
     "additionalItems" : "追加物品",
     "infants" : "携带幼儿的旅行"
   },
-
+  "admin": {
+    "AM_PLUS_UPSELL": "AM Plus Offer",
+    "DEFAULT_LANGUAGE": "Default Language",
+    "DISABLE_SEAT_MAP": "Show Seatmap",
+    "DOCV": "Show DOCV",
+    "HANDLE_OVERWEIGHT_BAG": "Overweight Bag",
+    "Handle Overweight bag": "",
+    "HomeMessage_en": "Home Message EN",
+    "HomeMessage_es": "Home Message ES",
+    "INTERNATIONALROUTES": "Show Carryon International",
+    "LOCALES": "Locales",
+    "Location": "Location",
+    "Payment": "Payment",
+    "Payment_And_Weighing_Test": "Test Pay and Weight",
+    "SHOW_OVERBOOKING_VOLUNTEER_OFFER": "Overbooking",
+    "SHOW_PREMIERE_OFFER": "Premiere Offer",
+    "SHOW_SEAT_SELECT_PREMIERE_OFFER": "Premiere Seatmap Offer",
+    "TSA": "Override TSA",
+    "Terminal": "Terminal",
+    "USA_REQUIREMENTS": "Show USA requirements page",
+    "WAIT_FOR_AGENT": "Wait For Agent",
+    "bagTag": "Bag Tag",
+    "country": "Country",
+    "currency": "Currency",
+    "currencyCode": "Currency Code",
+    "maletas25KG": "Maletas 25KG",
+    "noPassportScanner": "Show Passport Scanner",
+    "outOfService": "Out of Service",
+    "portPinpad": "PuertoCOM",
+    "scale": "Scale",
+    "showIrops": "Show IROP",
+    "showUSPerson": "Show USPerson",
+    "store": "Store",
+    "showSeatMap": "Show Seat Map"
+  },
+  "passengerSelection": {
+    "select_pax_checking_in": "触摸乘客姓名以选择",
+    "add_FF_number": "请输入个人或公司的飞行常客号码",
+    "ADD": "追加",
+    "not_eligible": "不可在售票处办理登机。请前往柜台。"
+  },
   "errors":{
     "pnrLookup":{
       "reservationPnrNotFound":{
@@ -206,5 +254,168 @@
         "text": "各位乘客：\n乘客至上是我们的服务宗旨，请核实所提供信息是否正确后，再继续办理；或打印信息凭条后到柜台办理。"
       }
     }
+  },
+
+  "usPerson": {
+    "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
+    "havanaMng1":"Travel to Cuba for tourist activities remains prohibited by statute.",
+    "havanaMng2":"People from the US cannot travel for tourism and will have to justify the reason for their travel.",
+    "havanaMng3":"The U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) has issued general licenses for 12 categories of travel. Individuals are not required to obtain licenses from OFAC if their respective travel is covered by a general license.",
+    "yes":"Yes, I am a U.S. Person",
+    "no":"No",
+    "havanaisUs":"Are you a U.S. person?",
+    "WhTrvlHav":"What is the reason of your travel?",
+    "havanaMng4": "As a U.S. citizen or permanent resident in the U.S. and an Aeromexico passenger, I declare that the purpose of my travel to Cuba falls under an authorized category according to the Cuban Assets Control Regulations, and I have the documents for accreditation in the event they are requested by an authority.",
+    "havanaBanner1": "Important",
+    "havanaBanner2": "According to sanctions regulations, anyone who engages in any travel-related transactions without authorization from a general or specific license is in violation of the regulations and may face civil and criminal penalties.",
+
+    "mainTitle": "Travel to Cuba for tourist activities remains prohibited by statute.",
+    "subTitle": "For traveling purposes, the following will be considered U.S. persons:",
+    "option1": "United States citizens (persons with U.S. nationanlity even if traveling with a passport from another country)",
+    "option2": "United States residents (including green card holders)",
+    "option3": "Persons of any nationality who purchase their ticket to Cuba while phisically in the United States",
+    "option4": "Persons of any nationality who transit the United States in route to Cuba.",
+    "passengersConsidered": "Are there any passengers on the reservation who are considered U.S. person?",
+    "radioYes": "Yes",
+    "radioNo": "No",
+    "reason": "选择原因",
+
+    "modal": {
+      "title": "Who is considered a U.S. Person?",
+      "ok": "UNDERSTOOD"
+    }
+  },
+
+  "srIrops": {
+    "changeFlight": "航班变更",
+    "yourItineraryModify": "您的行程有变更",
+    "sorryForInconveniences": "因此造成的不便，我们深表遗憾，谢谢您的理解。",
+    "protectionItinerary": "我们已经为您选择了一个保护性的行程",
+    "dateFlight": "日期",
+    "vuelo": "航班",
+    "prevDeparture": "前一次出发地{{ departure }}",
+    "prevArrival": "前一次抵达地{{ arrival }}",
+    "departure": "出发{{ departure }}",
+    "arrival": "抵达{{ arrival }}",
+    "newItinerary": "新行程",
+    "otherFlight": "选择其他航班",
+    "acceptItinerary": "我接受行程",
+
+    "yourFlightModified": "您的航班有所变更",
+    "yourFlightNotModified": "您的航班没有变更 {{ routes }}",
+    "yourConnectingFlightModified": "您在[...]的中转地点有所变更",
+    "yourConnectingFlightNotModified": "您的中转地点没有变更",
+    "yourConnectingFlightsModified": "您的中转地点（多个）有所变更",
+    "yourConnectingFlightsNotModified": "您的中转地点（多个）没有变更",
+    "yourFlightsNotModified": "您的航班（多次）没有变更 {{ routes }}",
+    "yourFlightsModified": "您的航班（多次）有所变更",
+
+    "continueToCheckin": "继续办理登机手续",
+    "changeIn": "更改为",
+    "connectingFlights": "中转",
+
+    "yourItineraryCancelled": "您的行程已被取消",
+    "weTriedRearrangeYourItinerary": "我们在重新安排您的行程，但目前还没有合适的航班。",
+    "itinerary": "行程",
+    "cancelledFlight": "航班被取消",
+    "cancelled": "被取消",
+    "screensChangesAvailableLanguages": "可通过自助值机调整您的航班，自助机提供如下语种",
+    "spanish": "西班牙文",
+    "english": "英文",
+    "french": "法文",
+    "ifPreferGoServiceDesk": "也可以到柜台办理",
+
+    "yourFlight": "您的航班",
+    "hasBeenModified": "已变更",
+    "notHasBeenChanges": "保持不变",
+    "before": "上一页",
+    "yourConnectingIn": "您的转机地点",
+    "hasBeenModifieda": "已变更",
+    "yourConnecting": "您的转机地点",
+    "notBeenModified": "保持不变",
+    "yours": "您的",
+    "your": "您的",
+    "connecting": "一个转机地点",
+    "connectings": "多个转机地点",
+    "haveBeenModified": "已变更",
+    "yourFlights": "您的航班",
+    "notHaveBeenChanges": "保持不变",
+    "connectedIn": "您的换乘地点在 {{ iata }}",
+
+    "broughtAhead": "已提前",
+    "end": "结束",
+    "goToCounterOrCall": "请到柜台办理变更手续，或拨打+52 (55) 5133 4000联系呼叫中心。",
+
+    "notHaveAvailableFlights": "很抱歉，目前没有航班可以更改您的行程。",
+    "toChangeYourFlight": "如需更改航班或继续办理登机手续，请前往柜台。",
+    "toSelectNewFlight": "如需选择新航班，请前往柜台。"
+  },
+  "errorMsj": {
+    "world": "错误",
+    "msj.title": "对不起！",
+    "msj.desc": "根据您输入的信息，我们没有找到您的预订。请检查无误后再试或使用其他方式查找预订",
+    "msj.button": "扫描护照",
+    "generic_header": "System Error!",
+  "payment_header": "很抱歉！",
+  "timeout_header": "需要更多时间？",
+  "counter_checkin": "在柜台办理登机手续",
+
+  "generic_message": "发生错误，我们无法在售票处为您办理登机手续。请在墨西哥航空公司柜台使用授权表办理。",
+  "payment_retry_message": "发生错误，我们无法处理您的支付。请重试。",
+  "payment_counter_message": "发生错误，我们无法在售票处处理您的支付。请在墨西哥航空公司柜台使用授权表办理。",
+  "unaccompanied_minor": "本行程计划中有无人陪伴的儿童。请在墨西哥航空公司柜台使用授权表办理。",
+  "reading_credit_card": "信用卡信息读取失败。要重试吗？",
+  "edit_cart.unable_to_remove": "无法从购物车中移除物品。",
+  "credit_card_declined_header": "支付被拒绝",
+  "credit_card_declined": "请重试或更改您的旅程选项，以便在没有额外附加的情况下继续。",
+  "credit_card_host_error_header": "很抱歉！",
+  "credit_card_host_error": "无法完成交易，请重试或更改您的旅程选项，以便在没有额外附加的情况下继续。",
+  "checkin_error_header": "很抱歉！",
+  "checkin_error_message": "无法完成您的登机手续。请前往登机手续柜台办理。",
+  "checkin_ovi_error_message": "由于乘坐本航班的旅客较多，请到柜台办理座位分配。",
+  "scan_passport": "读取护照信息时出错。",
+  "scan_visa": "读取签证信息时出错",
+  "Unable_to_read_passport": "无法读取护照",
+  "Unable_to_read_passport.description": "请从读取器取出护照并重试。",
+  "timeout_error1" : "距您的会话过期还有 ",
+  "timeout_error2" : "秒。",
+  "reprint_boarding_passes": "系统无法重新打印您的登机牌。请前往柜台寻求帮助",
+  "FAILED_TO_RESERVE_PREMIERE_UPGRADE": "头等舱升级预约失败",
+  "all_seats_selected": "目前座位图不可用。请尝试进行登机手续",
+  "PAYMENT_NOT_SUPPORTED": "存在尚欠余额，请前往柜台",
+  "CART_UPDATE_FAILED": "系统无法处理您的请求。请前往柜台寻求帮助",
+  "AGENT_SCAN_FAILED": "无效的授权代码",
+  "FREQUENT_FLIER_ERROR": "添加飞行常客人数时出错",
+
+  "yes" : "是",
+  "no" : "否",
+  "endsession" : "结束会话",
+  "continue" : "继续",
+
+  "static_profile_update": "无法编辑静态配置文件",
+  "profile_update": "未能更新配置文件",
+  "pinpad-init-fail": "未能初始化终端，请重试。",
+  "pinpad_not_read_error": "终端没有准备好，请取出仍在终端中的信用卡并重试。",
+  "pinpad_manually_entered_error": "信用卡信息无法手动输入。",
+  "overweight_bag_checkin_error": "您的行李超重。要重试吗？如果选择“否”，请前往柜台。",
+
+  "email-error": "无法发送电子邮件"
+  },
+  "errorMsjDestination": {
+    "error.msjDestination.title": "对不起！",
+    "error.msjDestination.subtitle": "您已使用同一个名字搜索预订多次。请使用以下方式进行搜索：",
+    "error.reservation.btn": "通过预订代码搜索",
+    "error.passport.btn": "扫描护照",
+    "error.boarding.btn": "扫描登机牌"
+   },
+  "boardingPasses": {
+    "youareCheckedIn": "您已办理登机手续",
+    "gate": "前往登机口",
+    "flight": "航班",
+    "flightBoarding": "登机中",
+    "weatherIn": "因天气恶劣停航",
+    "en": "",
+    "printingBoardingPasses": "正在打印登机牌",
+    "count": "/ {{total}}张"
   }
 }

@@ -1,14 +1,28 @@
+@import 'variables';
 .AMPayment{
   &--wrapper {
     height: calc(100vh - 125px);
     width: 100%;
     margin: auto;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
   }
 
   &--status{
-    width: 70%;
+    width: 100%;
+    padding: 0px 10%;
   }
+}
+
+.printing-tag{
+  width: 100%;
+  height: 200px;
+  background-color: $blue-dark;
+  display: flex;
+  align-items: center;
+  padding: 10px 30px;
+  position: absolute;
+  bottom: 0;
 }

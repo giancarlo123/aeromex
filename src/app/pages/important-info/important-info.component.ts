@@ -1,8 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { PAX_TYPE } from '@app/enums';
+import { Passenger, Reservation } from '@app/models';
+import { Infant } from '@app/models/infant.model';
 import { ApiService } from '@app/services/api.service';
 import { GlobalsService } from '@app/services/globals.service';
+import { PassengerService } from '@app/services/passenger.service';
+import { unsubscribe } from '@app/utils';
 import { ProhibitedObjectsInt } from '@interfaces/';
+import { Subscription } from 'rxjs';
+import { AdminService } from "@services/admin.service";
 
 @Component({
   selector: 'app-important-info',
@@ -10,6 +17,7 @@ import { ProhibitedObjectsInt } from '@interfaces/';
   styleUrls: ['./important-info.component.scss']
 })
 export class ImportantInfoComponent implements OnInit {
+
   important: Array<ProhibitedObjectsInt> = [
     {
       description: "importantInfo.bagNotContaint.flammable",
@@ -52,48 +60,131 @@ export class ImportantInfoComponent implements OnInit {
       image: 'gases',
     }
   ];
-  pnrLookup: any;
-  cartId: string;
+
+
+  //#region Vars
+  pnrLookup: Reservation[];
+  passengers: Array<Passenger> = [];
+  currentPassenger: Passenger;
+  subs: Subscription[] = [];
+  reservation: Reservation;
+  //#endregion Vars
 
   constructor(
-    private router: Router,
-    private apiServ: ApiService,
-    private globalServ: GlobalsService
+    private _router: Router,
+    private _apiServ: ApiService,
+    private _passengerService: PassengerService,
+    private _globalServ: GlobalsService,
+    private adminService: AdminService
   ) {
-    this.pnrLookup = this.globalServ.getPNRLookup();
-    this.cartId = this.pnrLookup[0]?._apiCart?._cartId;
+    this.reservation = _globalServ.getReservation();
   }
 
-  ngOnInit(): void {
+
+  get hasPassengerDocv() {
+    let passengersDocv = this._passengerService.passengersSelections.find((selected) => !selected.travelDocument?.passportScanned);
+    return passengersDocv
+  }
+
+  get hasPassengerToCheckIn() {
+    let passengersSelect = this._passengerService.passengersSelections.find((selected) => selected.checkinSelected == true && !selected.checkinStatus);
+    return passengersSelect ? true : false;
+  }
+
+  get hasPassengerFlowInternational() {
+    let passengersSelect = this._passengerService.passengersSelections.find((selected) => selected.internationFlow.stackViewsInternational.length > 0);
+    return passengersSelect
+  }
+
+
+  ngOnInit(): void { //A esta vista solo se llega si hay pasajeros para checkin
+    this.initPage();
+  }
+
+  ngOnDestroy(): void {
+    unsubscribe(this.subs);
+  }
+
+  //#region Functions internals
+  initPage() {
+    this.pnrLookup = this._globalServ.getPNRLookup();
+    this.passengers = this._globalServ.getPassengers();
+    this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
+  }
+
+  hasPassengerToDocumentScan() {
+    //se evaluan los pasajeros seleccionados y los infantes de los pasajeros seleccionados
+    let passengersToScan = this._passengerService.getPassengerSelection().filter(x => !x.travelDocument?.passportScanned);
+    let passengersWhitInfants = this._passengerService.getPassengerSelection().filter(x => x.hasInfant);
+    let infantsToScan = [];
+    for (let passenger of passengersWhitInfants) {
+      const allInfants = this.passengers.filter(x => x.paxType == PAX_TYPE.INFANT);
+      const infantToScan = allInfants?.find((x: any) => x.adultAssociate.id == passenger.id);
+      if (infantToScan) {
+        infantsToScan.push(infantToScan);
+      }
+    }
+    return passengersToScan ? true : (infantsToScan.length > 0 ? true : false);
   }
 
   onBack() {
-    this.router.navigate(['/choose-passagers']);
+    this._router.navigate(['/choose-passagers']);
   }
 
-  onContinue() {
-    this.router.navigate(['/seat']);
 
-    /*this.apiServ.checkin(this.cartId).subscribe({
-      next: (res) => {
-        console.log('res checkin ', res);
-
-        if (res.mustOfferOverbooking) {
-          this.globalServ.setOverbookingFlow(true);
-        } else {
-          this.globalServ.setOverbookingFlow(false);
-        }
-
-        if (res.issuedBagTags && res.issuedBagTags.length > 0) {
-          this.globalServ.setCurrentBagTag(res.issuedBagTags[0]);
-        }
-
+  onContinue(): void {
+    const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
+    this._passengerService.setPassengerSelection(passangerList);
+    if (passangerList.length) {
+      if (this.navigateToDocv()) {
+        this._router.navigate(['/pax/scanPassport']);
+      }else if(this.navigateFlowInternational()){
+        this._passengerService.nextPageIntl();
+      }else {
+        this.navigate()
       }
-    });*/
+    }
   }
+
+  navigate() {
+    if (this.hasPassengerToCheckIn) {
+      this._router.navigate(['/seat']);
+    } else {
+      this._router.navigate(['/menuPassengerSelection']);
+
+    }
+  }
+
+
+  navigateToDocv() {
+    if (!this.reservation.flightSummary.isDomestic) {
+      if (this.adminService.admin.DOCV) {
+        if (this.hasPassengerDocv) {
+          const indexPassenger = this._passengerService.passengersSelections.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
+          this._passengerService.setPositionCurrentPassenger(indexPassenger);
+          return true
+        }
+      }
+    }
+    return false
+  }
+
+  navigateFlowInternational() {
+    if (!this.reservation.flightSummary.isDomestic) {
+      if (this.adminService.admin.DOCV) {
+        if (this.hasPassengerFlowInternational) {
+          const indexPassenger = this._passengerService.passengersSelections.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
+          this._passengerService.setPositionCurrentPassenger(indexPassenger);
+          return true
+        }
+      }
+    }
+    return false
+  }
+
 
   onViewPrivacy() {
-    this.router.navigate(['/information/privacy-policy'])
+    this._router.navigate(['/information/privacy-policy'])
   }
 
 }

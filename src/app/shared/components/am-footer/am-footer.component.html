@@ -5,7 +5,8 @@
         'AmFooter-adapterCart': showTotal,
         'AmFooter-onlyBack': showTotal && !showContinue,
         'AmFooter-threeButton': showBack && showContinue && showOptionalButton,
-        'AmFooter-borderTop': borderTop
+        'AmFooter-borderTop': borderTop,
+        'AmFooter-onlyContinue': !showBack
     }">
     <button class="am-button am-button-ligth" (click)="onBack()" *ngIf="showBack"
         [ngClass]="{
@@ -34,11 +35,19 @@
         [ngClass]="{
             'AmFooter-changeSizeWeight': weightBag,
             'AmFooter-changeSizeTotal': showTotal,
-            'AmFooter-positionRight': flow === flowType.PRINT_TAG && !showBack
+            'AmFooter-positionRight': flow === flowType.PRINT_TAG && !showBack,
+            'AmFooter-fullSize': continueFullSize
         }">
         {{ textContinue | translate }}
     </button>
-
+    <button class="am-button-finish am-button-red" (click)="onFinish()" *ngIf="showFinish"
+        [ngClass]="{
+            'AmFooter-changeSizeWeight': weightBag,
+            'AmFooter-changeSizeTotal': showTotal,
+            'AmFooter-positionRight': flow === flowType.PRINT_TAG && !showBack
+        }">
+        {{ textFinish |translate }}
+    </button>
     <button class="am-button am-button-red" (click)="onAddToCar()" *ngIf="showAddToCar">
         ADD TO CAR
     </button>

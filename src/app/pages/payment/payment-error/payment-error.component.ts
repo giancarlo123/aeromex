@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { BagPassangerInt, CartRequestPNRInt } from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
+import { CartService } from '@app/services/cart.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { SeatsService } from '@app/services/seats.service';
-import { FLOW_FOOTER, StatusBag } from '@enums/index';
 import { TranslateService } from '@ngx-translate/core';
+import {PaymentDeviceService} from "@services/devices";
+import {PassengerService} from "@services/passenger.service";
 
 @Component({
   selector: 'app-payment-error',
@@ -25,6 +26,9 @@ export class PaymentErrorComponent implements OnInit {
      private _globalService: GlobalsService,
      private _traslateService: TranslateService,
      private _seatService: SeatsService,
+     private paymentService: PaymentDeviceService,
+     private _passengerService: PassengerService,
+     private _cartService: CartService,
    ) {}
 
    ngOnInit(): void {
@@ -35,9 +39,8 @@ export class PaymentErrorComponent implements OnInit {
 
    initPage() {
      this.reservation = this._globalService.getReservation();
-     this.passengerSelected = this._globalService.getPassengers();
+     this.passengerSelected = this._passengerService.getPassengerSelection();
      this.language = this._traslateService.currentLang;
-     this.cart = this._globalService.getCart();
    }
 
    //#endregion Functions internals

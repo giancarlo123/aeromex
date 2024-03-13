@@ -1,7 +1,7 @@
-import { AfterViewInit, Component, ElementRef, OnInit, QueryList, ViewChildren } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { OPTIONS_MENU } from '@app/enums';
-import { BookedCartInt, CartRequestPNRInt } from '@app/interfaces/cart.interface';
+import { CartRequestPNRInt } from '@app/interfaces/cart.interface';
 import { Passenger } from '@app/models';
 import { Reservation } from '@app/models/reservation.model';
 import { ApiService } from '@app/services/api.service';
@@ -12,6 +12,8 @@ import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import {ATBPrinterDeviceService} from "@services/devices";
 import {BoardingPassResponseInt} from "@interfaces/*";
+import {PassengerService} from "@services/passenger.service";
+import { CartService } from '@app/services/cart.service';
 
 @Component({
   standalone: true,
@@ -40,7 +42,9 @@ export class MenuPassengerSelectionComponent implements OnInit {
     private _seatService: SeatsService,
     private _traslateService: TranslateService,
     private _apiService: ApiService,
-    private ATBDevice: ATBPrinterDeviceService
+    private ATBDevice: ATBPrinterDeviceService,
+    private _passengerService: PassengerService,
+    private _cartService: CartService
   ) { }
 
   ngOnInit(): void {
@@ -52,7 +56,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
   initPage() {
     const pnrLookUp = this._globalService.getPNRLookup();
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
-    this.passengerSelected = this._globalService.getPassengers();
+    this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     //console.log('[pnrLookUp]', pnrLookUp)
     console.log('[reservation]', this.reservation)
@@ -78,7 +82,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
   }
 
   toSeats() {
-    this.cartPnrUpdate(this._globalService.buildCardPnr());
+    this.cartPnrUpdate(this._cartService.buildCartInit());
   }
 
   toBags() {
@@ -94,13 +98,15 @@ export class MenuPassengerSelectionComponent implements OnInit {
     else {
         updateCartSelectedForCheckin().then(baggageDropOff, updateSelectedForCheckinFailure);
     }*/
-    this.cartPnrUpdate(this._globalService.buildCardPnr());
+    this.cartPnrUpdate(this._cartService.buildCartInit());
   }
 
   toBoardingPassesSuccess(response: BoardingPassResponseInt){
+    console.log("[RESPONSE_REPRINT]: ", response)
+    this._globalService.setBoardingPassPrinter((response as BoardingPassResponseInt));
 
-    this.ATBDevice.load(response.pectab)
-    this.ATBDevice.print(response.pectab);
+    // this.ATBDevice.load(response.pectab)
+    // this.ATBDevice.print(response.pectab);
     this._router.navigate(['/printingBoardinPasses']);
   }
 

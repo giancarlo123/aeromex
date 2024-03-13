@@ -21,6 +21,8 @@
   "example": "Exemple",
   "ticketNumber": "Numéro de billet",
   "space": "Espace",
+  "startOver": "Recommencer",
+
   "menuPassengerSelection": {
     "title": "Que voulez-vous faire?"
   },
@@ -29,7 +31,13 @@
   "privacyPolicy": "Politique de confidentialité",
   "goBack": "RETOUR",
   "iAgree": "J'ACCEPTE",
-
+  "flightInfo": {
+    "cancelled": "Ce vol a été annulé. Demandez assistance auprès d'un comptoir Aeromexico.",
+    "final": "Il est impossible de produire votre documentation, veuillez vous rendre à un guichet.",
+    "tooLateForCheckin": "Vérifiez si ce vol a été clôturé. Demandez assistance auprès d'un comptoir Aeromexico.",
+    "tooEarlyForCheckin": "Il n'est pas encore possible de procéder à l'enregistrement pour ce vol.",
+    "flightNotOperatedByAm": "Ce vol n'est pas exploité par Aeromexico. Demandez assistance auprès de "
+  },
   "importantInfo": {
     "agree": "En poursuivant votre navigation, vous confirmez avoir lu et compris les déclarations énoncées ci-dessus.",
     "bagHeader": "Vos bagages ne doivent pas contenir",
@@ -194,7 +202,47 @@
     "additionalItems" : "Objets additionnels",
     "infants" : "Voyage avec un bébé"
   },
-
+  "admin": {
+    "AM_PLUS_UPSELL": "AM Plus Offer",
+    "DEFAULT_LANGUAGE": "Default Language",
+    "DISABLE_SEAT_MAP": "Show Seatmap",
+    "DOCV": "Show DOCV",
+    "HANDLE_OVERWEIGHT_BAG": "Overweight Bag",
+    "Handle Overweight bag": "",
+    "HomeMessage_en": "Home Message EN",
+    "HomeMessage_es": "Home Message ES",
+    "INTERNATIONALROUTES": "Show Carryon International",
+    "LOCALES": "Locales",
+    "Location": "Location",
+    "Payment": "Payment",
+    "Payment_And_Weighing_Test": "Test Pay and Weight",
+    "SHOW_OVERBOOKING_VOLUNTEER_OFFER": "Overbooking",
+    "SHOW_PREMIERE_OFFER": "Premiere Offer",
+    "SHOW_SEAT_SELECT_PREMIERE_OFFER": "Premiere Seatmap Offer",
+    "TSA": "Override TSA",
+    "Terminal": "Terminal",
+    "USA_REQUIREMENTS": "Show USA requirements page",
+    "WAIT_FOR_AGENT": "Wait For Agent",
+    "bagTag": "Bag Tag",
+    "country": "Country",
+    "currency": "Currency",
+    "currencyCode": "Currency Code",
+    "maletas25KG": "Maletas 25KG",
+    "noPassportScanner": "Show Passport Scanner",
+    "outOfService": "Out of Service",
+    "portPinpad": "PuertoCOM",
+    "scale": "Scale",
+    "showIrops": "Show IROP",
+    "showUSPerson": "Show USPerson",
+    "store": "Store",
+    "showSeatMap": "Show Seat Map"
+  },
+  "passengerSelection": {
+    "select_pax_checking_in": "Touchez les noms à sélectionner",
+    "add_FF_number": "Ajouter un numéro d'identification de voyageur individuel ou d'entreprise",
+    "ADD": "Ajouter",
+    "not_eligible": "Inéligible à l'enregistrement au kiosque. Veuillez consulter un comptoir de service."
+  },
   "errors":{
     "pnrLookup":{
       "reservationPnrNotFound":{
@@ -206,5 +254,168 @@
         "text": "Cher client,\nNotre priorité est de vous offrir le meilleur service. Pour continuer avec la démarche, merci de vérifier que vos données sont correctes et réessayer, ou bien imprimer votre carte d'information et vous présenter à nos guichets"
       }
     }
+  },
+
+  "usPerson": {
+    "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
+    "havanaMng1":"Travel to Cuba for tourist activities remains prohibited by statute.",
+    "havanaMng2":"People from the US cannot travel for tourism and will have to justify the reason for their travel.",
+    "havanaMng3":"The U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) has issued general licenses for 12 categories of travel. Individuals are not required to obtain licenses from OFAC if their respective travel is covered by a general license.",
+    "yes":"Yes, I am a U.S. Person",
+    "no":"No",
+    "havanaisUs":"Are you a U.S. person?",
+    "WhTrvlHav":"What is the reason of your travel?",
+    "havanaMng4": "As a U.S. citizen or permanent resident in the U.S. and an Aeromexico passenger, I declare that the purpose of my travel to Cuba falls under an authorized category according to the Cuban Assets Control Regulations, and I have the documents for accreditation in the event they are requested by an authority.",
+    "havanaBanner1": "Important",
+    "havanaBanner2": "According to sanctions regulations, anyone who engages in any travel-related transactions without authorization from a general or specific license is in violation of the regulations and may face civil and criminal penalties.",
+
+    "mainTitle": "Travel to Cuba for tourist activities remains prohibited by statute.",
+    "subTitle": "For traveling purposes, the following will be considered U.S. persons:",
+    "option1": "United States citizens (persons with U.S. nationanlity even if traveling with a passport from another country)",
+    "option2": "United States residents (including green card holders)",
+    "option3": "Persons of any nationality who purchase their ticket to Cuba while phisically in the United States",
+    "option4": "Persons of any nationality who transit the United States in route to Cuba.",
+    "passengersConsidered": "Are there any passengers on the reservation who are considered U.S. person?",
+    "radioYes": "Yes",
+    "radioNo": "No",
+    "reason": "Choisir une raison",
+
+    "modal": {
+      "title": "Who is considered a U.S. Person?",
+      "ok": "UNDERSTOOD"
+    }
+  },
+
+  "srIrops": {
+    "changeFlight": "Changement de vol",
+    "yourItineraryModify": "Votre itinéraire a été modifié",
+    "sorryForInconveniences": "Nous sommes désolés de ce désagrément et vous remercions de votre compréhension.",
+    "protectionItinerary": "Nous vous proposons un itinéraire de protection.",
+    "dateFlight": "Date de départ",
+    "vuelo": "Voyage",
+    "prevDeparture": "Départ{{ departure }} précédent",
+    "prevArrival": "Arrivée{{ arrival }} précédente",
+    "departure": "Départ{{ departure }}",
+    "arrival": "Arrivée{{ arrival }}",
+    "newItinerary": "Nouvel itinéraire",
+    "otherFlight": "CHOISIR UN AUTRE VOL",
+    "acceptItinerary": "JE CONFIRME L'ITINÉRAIRE",
+
+    "yourFlightModified": "Votre vol a été modifié",
+    "yourFlightNotModified": "Votre vol {{ routes }} n'a pas été modifié",
+    "yourConnectingFlightModified": "Votre étape à [...] a été modifiée",
+    "yourConnectingFlightNotModified": "L'étape n'a pas été modifiée",
+    "yourConnectingFlightsModified": "Votre étape a été modifiée",
+    "yourConnectingFlightsNotModified": "Votre étape n'a pas été modifiée",
+    "yourFlightsNotModified": "Vos vols {{ routes }} restent inchangés",
+    "yourFlightsModified": "Vos vols ont été modifiés",
+
+    "continueToCheckin": "Poursuivre l'enregistrement",
+    "changeIn": "Modifier",
+    "connectingFlights": "arrêts",
+
+    "yourItineraryCancelled": "Votre itinéraire a été annulé",
+    "weTriedRearrangeYourItinerary": "Nous avons essayé de réorganiser votre itinéraire, mais malheureusement il n'y avait pas de vols disponibles",
+    "itinerary": "Itinéraire",
+    "cancelledFlight": "Vol annulé",
+    "cancelled": "Annulation",
+    "screensChangesAvailableLanguages": "Les écrans permettant d'effectuer des modifications ne sont disponibles que dans les langues suivantes",
+    "spanish": "Espagnol",
+    "english": "Anglais",
+    "french": "Français",
+    "ifPreferGoServiceDesk": "Vous pouvez, si vous le souhaitez, vous rendre au guichet",
+
+    "yourFlight": "Votre vol",
+    "hasBeenModified": "a été modifié",
+    "notHasBeenChanges": "pas de changement",
+    "before": "Précédent",
+    "yourConnectingIn": "Votre correspondance à",
+    "hasBeenModifieda": "a été modifiée",
+    "yourConnecting": "Votre correspondance",
+    "notBeenModified": "demeure inchangée",
+    "yours": "Votre",
+    "your": "Votre",
+    "connecting": "correspondance",
+    "connectings": "correspondances",
+    "haveBeenModified": "ont été modifiées",
+    "yourFlights": "Vos vols",
+    "notHaveBeenChanges": "non pas été changés",
+    "connectedIn": "correspondance à {{ iata }}",
+
+    "broughtAhead": "Anticipé",
+    "end": "Terminer",
+    "goToCounterOrCall": "Vous pouvez, à votre guise, vous rendre au guichet pour gérer vos changements ou contacter notre centre d'appel au +52 (55) 5133 4000.",
+
+    "notHaveAvailableFlights": "Malheureusement, il n'y a pas de vols disponibles pour modifier votre itinéraire.",
+    "toChangeYourFlight": "Si vous souhaitez changer de vol ou poursuivre votre enregistrement, veuillez vous rendre au guichet.",
+    "toSelectNewFlight": "Pour choisir un nouveau vol, veuillez vous rendre au guichet."
+  },
+  "errorMsj": {
+    "world": "Erreur",
+    "msj.title": "Désolé !",
+    "msj.desc": "Nous n'avons pas trouvé votre réservation avec les informations que vous avez saisies. Veuillez vérifier qu'elles sont correctes et réessayer. N'oubliez pas que vous disposez d'autres",
+    "msj.button": "Rechercher à nouveau",
+    "generic_header": "System Error!",
+  "payment_header": "Nous sommes désolés !",
+  "timeout_header": "Avez-vous besoin d'un peu plus de temps ?",
+  "counter_checkin": "Enregistrez-vous auprès d'un comptoir de service",
+
+  "generic_message": "Une erreur est survenue et nous ne pouvons pas procéder à votre enregistrement auprès de ce kiosque. Veuillez vous enregistrer auprès d'un comptoir Aeromexico en présentant votre formulaire d'autorisation.",
+  "payment_retry_message": "Une erreur est survenue et nous ne pouvons pas procéder à votre enregistrement auprès de ce kiosque. Veuillez réessayer.",
+  "payment_counter_message": "Une erreur est survenue et nous ne pouvons pas procéder au paiement auprès de ce kiosque. Veuillez vous enregistrer auprès d'un comptoir Aeromexico en présentant votre formulaire d'autorisation.",
+  "unaccompanied_minor": "Un mineur non-accompagné est présent sur cet itinéraire. Veuillez vous enregistrer auprès d'un comptoir Aeromexico en présentant votre formulaire d'autorisation.",
+  "reading_credit_card": "Une erreur est survnue lors de la lecture des informations de votre carte de crédit. Veuillez réessayer.",
+  "edit_cart.unable_to_remove": "Impossible d'enlever de votre panier les éléments sélectionnés.",
+  "credit_card_declined_header": "Paiement refusé",
+  "credit_card_declined": "Veuillez réessayer ou bien changez les options de voyage afin de continuer sans supplément additionnel.",
+  "credit_card_host_error_header": "Nous sommes désolés !",
+  "credit_card_host_error": "Impossible de finaliser la transaction. Veuillez réessayer ou bien changez les options de voyage afin de continuer sans supplément additionnel.",
+  "checkin_error_header": "Nous sommes désolés !",
+  "checkin_error_message": " Impossible de finaliser la transaction. Veuillez vous rendre au comptoir afin de finaliser votre enregistrement.",
+  "checkin_ovi_error_message": "Votre vol fait l'objet d'une forte demande et un processus supplémentaire est nécessaire pour vous attribuer un siège. Veuillez vous arrêter à nos comptoirs",
+  "scan_passport": "Une erreur est survnue lors de la lecture des informations de votre passeport.",
+  "scan_visa": "Erreur de lecture de vos informations de visa.",
+  "Unable_to_read_passport": "Lecture du passeport impossible",
+  "Unable_to_read_passport.description": "Veuillez retirer votre passeport du lecteur et réessayez.",
+  "timeout_error1" : "Votre session expirera dans",
+  "timeout_error2" : "secondes.",
+  "reprint_boarding_passes": "Impossible pour le système de réimprimer votre/vos carte(s) d'embarquement. Veuillez solliciter de l'aide auprès de l'un de nos comptoirs",
+  "FAILED_TO_RESERVE_PREMIERE_UPGRADE": "Échec de la réservation de surclassement.",
+  "all_seats_selected": "Aucun plan de cabine n'est disponible pour l'instant. Veuillez essayer de vous enregistrer",
+  "PAYMENT_NOT_SUPPORTED": "Un solde dû nous apparaît. Veuillez solliciter de l'aide auprès d'un comptoir",
+  "CART_UPDATE_FAILED": "Le système n'a pu traiter votre demande. Veuillez solliciter de l'aide auprès de l'un de nos comptoirs",
+  "AGENT_SCAN_FAILED": "Code d'autorisation non valide",
+  "FREQUENT_FLIER_ERROR": "Une erreur est survenue lors de la saisie du numéro FF de passager régulier",
+
+  "yes" : "Oui",
+  "no" : "Non",
+  "endsession" : "Terminer la session",
+  "continue" : "Continuer",
+
+  "static_profile_update": "Les profils statiques des utilisateurs ne peuvent être modifiés",
+  "profile_update": "La miise à jour du profil a échoué",
+  "pinpad-init-fail": "Echec d'initialisation du clavier",
+  "pinpad_not_read_error": "Le terminal n'est pas prêt. Veuillez retirer votre carte insérée dans le terminal et réssayez.",
+  "pinpad_manually_entered_error": "Les données de la carte de crédit ne peuvent être saisies manuellement.",
+  "overweight_bag_checkin_error": "Votre bagage présente un excédent de poids.  Souhaitez-vous essayer de nouveau ? Sinon, veuillez vous rendre au comptoir d'enregistrement.",
+
+  "email-error": "Échec de l'envoi de courriel"
+  },
+  "errorMsjDestination": {
+    "error.msjDestination.title": "Désolé !",
+    "error.msjDestination.subtitle": "Plus d'une réservation a été trouvée sous le même nom. Veuillez effectuer votre recherche en utilisant l'un des critères suivants :",
+    "error.reservation.btn": "Recherche par code de réservation",
+    "error.passport.btn": "Scanner le passeport",
+    "error.boarding.btn": "Scannage de la carte d'embarquement"
+   },
+  "boardingPasses": {
+    "youareCheckedIn": "Vous êtes enregistré(e)",
+    "gate": "DIRIGEZ-VOUS VERS LA PORTE",
+    "flight": "VOYAGE",
+    "flightBoarding": "EMBARQUEMENT EN COURS",
+    "weatherIn": "WEATHER IN",
+    "en": "En",
+    "printingBoardingPasses": "Impression des cartes d'embarquement",
+    "count": "de {{total}}"
   }
 }

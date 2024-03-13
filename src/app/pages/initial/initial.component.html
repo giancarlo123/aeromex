@@ -1,4 +1,6 @@
-<app-navbar [showLanguagesButton]="false"></app-navbar>
+<app-navbar
+  [showLanguagesButton]="true"
+></app-navbar>
 <section class="bg-am-medium-blue am-article" (click)="onClick()">
   <div class="d-flex flex-row text-am-white border-am am-message-info-init">
     <div>
@@ -15,7 +17,11 @@
   </div>
   <!--  -->
 
-  <ngb-carousel  #carousel [interval]="10000">
+  <ngb-carousel  #carousel
+                 [interval]="10000"
+                 [keyboard]="false"
+
+  >
     <ng-template ngbSlide>
       <div class="d-flex flex-row border-am am-message-info line">
         <div class="d-flex flex-row ml-5 image-size">

@@ -1,13 +1,14 @@
 import { formatCurrency } from '@angular/common';
 import { Component, OnInit, LOCALE_ID, Inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { BagsWeight, FARES_FAMILY, StatusBag } from '@app/enums';
+import { TypeBagsWeight, FARES_FAMILY, StatusBag } from '@app/enums';
 import { BagAncillarieInt, BagPassangerInt } from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
 import { ScaleDeviceService } from '@app/services/devices/scale-device.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { TranslateService } from '@ngx-translate/core';
+import {PassengerService} from "@services/passenger.service";
 // import { error } from 'console';
 
 @Component({
@@ -30,6 +31,10 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
   extraBags20KG: BagAncillarieInt[] = [];
   extraBagsCarryon: BagAncillarieInt[]=[];
 
+  fareFam: any;
+  bagStack: BagPassangerInt[] = [];
+  bagsPaidorRedem: BagPassangerInt[] = [];
+
   routeExtraWeight = '';
 
   /* countBags20KG: number = 0;
@@ -51,7 +56,8 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
     private _globalService: GlobalsService,
     private _traslateService: TranslateService,
     private _apiService: ApiService,
-    private _scaleService: ScaleDeviceService
+    private _scaleService: ScaleDeviceService,
+    private _passengerService: PassengerService,
   ) { }
 
   //#region Functions internals
@@ -72,7 +78,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
   initPage() {
     this.reservation = this._globalService.getReservation();// pnrLookUp[0];
     this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
-    this.passengerSelected = this._globalService.getPassengers();
+    this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     this.getInitBag();
   }
@@ -132,13 +138,13 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
   }
 
   /* get hasBags20Kg() {
-    this.passengerSelected.forEach(x => x.bagStack.forEach(bag => bag.bagWeight == BagsWeight._20KG ? this.countBags20KG += 1 : this.countBags20KG += 0));
+    this.passengerSelected.forEach(x => x.bagStack.forEach(bag => bag.bagWeight == TypeBagsWeight._20KG ? this.countBags20KG += 1 : this.countBags20KG += 0));
 
     return this.countBags20KG > 0;
   }
 
   get hasBags25Kg() {
-    this.passengerSelected.forEach(x => x.bagStack.forEach(bag => bag.bagWeight == BagsWeight._25KG ? this.countBags25KG += 1 : this.countBags25KG += 0));
+    this.passengerSelected.forEach(x => x.bagStack.forEach(bag => bag.bagWeight == TypeBagsWeight._25KG ? this.countBags25KG += 1 : this.countBags25KG += 0));
 
     return this.countBags25KG > 0;
   } */
@@ -153,13 +159,13 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
   }
 
   get maxWeight() {
-    if (this.currentBag.bagWeight == BagsWeight._10KG) {
+    if (this.currentBag.typeBagWeight == TypeBagsWeight._10KG) {
       const lbs = 10 * 2.205;
 
       this.limitWeight = 10;
 
       return `10 KG / ${Math.trunc(lbs)} LB`;
-    } else if (this.currentBag.bagWeight == BagsWeight._15KG) {
+    } else if (this.currentBag.typeBagWeight == TypeBagsWeight._15KG) {
       const lbs = 15 * 2.205;
 
       this.limitWeight = 15;
@@ -208,29 +214,29 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
   */
   compareBags() {
     if (this.weight > this.limitWeight) {
-      const fareFamily: any = this.reservation?.flightSummary?.fareFamily || '';
-      const bagStack = this.currentPassenger?.bagStack || [];
+      this.fareFam = this.reservation?.flightSummary?.fareFamily || '';
+      this.bagStack = this.currentPassenger?.bagStack || [];
 
-      console.log('bagStack ', bagStack, 'fareFamily ', fareFamily, 'FARES_FAMILY ', FARES_FAMILY.AMPLUS);
-      const bagsPaidorRedem = bagStack.filter(b => b.statusBag != StatusBag.INCLUDE);
-      console.log('bagsPaidorRedem ', bagsPaidorRedem);
+      console.log('bagStack ', this.bagStack, 'fareFamily ', this.fareFam, 'FARES_FAMILY ', FARES_FAMILY.AMPLUS);
+      this.bagsPaidorRedem = this.bagStack.filter(b => b.statusBag != StatusBag.INCLUDE);
+      console.log('bagsPaidorRedem ', this.bagsPaidorRedem);
 
       if (this.weight > 10 && this.weight <= 15) {
         this.currentBag.currency = this.extraBagsCarryon[0].currency;
         this.routeExtraWeight = '/payment/paymentSelect';
       }
 
-      if (fareFamily == FARES_FAMILY.BASIC || fareFamily == FARES_FAMILY.CLASSIC) {
+      if (this.fareFam == FARES_FAMILY.BASIC || this.fareFam == FARES_FAMILY.CLASSIC) {
         console.log('*********** BASIC CLASSIC **********');
 
         if (this.weight > 15 && this.weight <= 20) {
           console.log('Comprar de 20KG ', this.extraBags20KG);
-          this.currentBag.currency = bagStack?.length > 0 ? this.extraBags20KG[bagStack.length].currency : this.extraBags20KG[0].currency;
+          this.currentBag.currency = this.bagStack?.length > 0 ? this.extraBags20KG[this.bagStack.length].currency : this.extraBags20KG[0].currency;
           this.routeExtraWeight = '/review-bags/bagSelection';
         }
         else if (this.weight > 20) {
           console.log('Comprar de 25KG ', this.extraBags);
-          this.currentBag.currency = bagStack?.length > 0 ? this.extraBags[bagStack.length].currency : this.extraBags[0].currency;
+          this.currentBag.currency = this.bagStack?.length > 0 ? this.extraBags[this.bagStack.length].currency : this.extraBags[0].currency;
           this.routeExtraWeight = '/review-bags/bagSelection';
         }
       }
@@ -239,12 +245,12 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
 
         if (this.weight > 15 && this.weight <= 20) {
           console.log('Comprar de 20KG ', this.extraBags20KG);
-          this.currentBag.currency = bagsPaidorRedem?.length > 0 ? this.extraBags20KG[bagsPaidorRedem.length - 1].currency : this.extraBags20KG[0].currency;
+          this.currentBag.currency = this.bagsPaidorRedem?.length > 0 ? this.extraBags20KG[this.bagsPaidorRedem.length].currency : this.extraBags20KG[0].currency;
           this.routeExtraWeight = '/review-bags/bagSelection';
         }
         else if (this.weight > 20) {
           console.log('Comprar de 25KG ', this.extraBags);
-          this.currentBag.currency = bagsPaidorRedem?.length > 0 ? this.extraBags[bagsPaidorRedem.length - 1].currency : this.extraBags[0].currency;
+          this.currentBag.currency = this.bagsPaidorRedem?.length > 0 ? this.extraBags[this.bagsPaidorRedem.length].currency : this.extraBags[0].currency;
           this.routeExtraWeight = '/review-bags/bagSelection';
         }
       }
@@ -270,10 +276,14 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
     this.currentBag.weightBag = this.weight;
     this.currentBag.used = true;
 
-    this.currentNumberWeightBag += 1;
-    this.getCurrentPassenger();
-    this.getCurrentBag();
-    this.weight = 0;
+    if (this.currentNumberWeightBag < this.passengerSelected?.length) {
+      this.currentNumberWeightBag += 1;
+      this.getCurrentPassenger();
+      this.getCurrentBag();
+      this.weight = 0;
+    } else {
+      console.log('Ultimo pasajero');
+    }
   }
 
   onBack() {

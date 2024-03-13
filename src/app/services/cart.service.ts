@@ -1,0 +1,427 @@
+import { Injectable } from '@angular/core';
+import { CART_ITEM_ID, TYPE_CART_PURCHARSE } from '../enums/cart.enum';
+import { CartRequestPNRInt, BagPassangerInt, AncillariesCartInt, AncillaryCartInt, BookedCartInt } from '@interfaces/';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '@env/environment';
+import { GlobalsService } from './globals.service';
+import { StatusBag, TypeBagsWeight } from '@app/enums';
+import { PassengerService } from './passenger.service';
+import { Passenger, Reservation } from '@app/models';
+@Injectable({
+  providedIn: 'root'
+})
+
+export class CartService {
+  url = `${environment.urlApi}`;
+
+  stackBagsToPay: BagPassangerInt[];
+  stackBagsCarryOnExtraWeight: BagPassangerInt[];
+  cart: any;
+  cartTypeSelect: string;
+  bagExtraWeight;
+
+  constructor(
+    private _globalService: GlobalsService,
+    private _passengerService: PassengerService,
+    private http: HttpClient
+  ) { }
+
+
+  private getStackBagsToPay() {
+    this.stackBagsToPay = [];
+    this._passengerService.getPassengerSelection().map(x => {
+      this.stackBagsToPay.push(...x.bagStack.filter(y => y.statusBag == StatusBag.TO_PAY))
+    });
+    return this.stackBagsToPay;
+  }
+
+  private getStackBagsToPayCarryOn() {
+    this.stackBagsToPay = [];
+    this._passengerService.getPassengerSelection().map(x => {
+      this.stackBagsToPay.push(...x.bagStackCarryon.filter(y => y.statusBag == StatusBag.TO_PAY))
+    });
+    return this.stackBagsToPay;
+  }
+
+  /* Con la propiedad del sobrePeso, filtrar las maletas para armar el Stack */
+  private getStackBagsExtraWeight() {
+    let stackBagsExtraWeight = [];
+    this._passengerService.getPassengerSelection().forEach(x => {
+      stackBagsExtraWeight.push(...x.bagStack.filter(y => y.isExtraWeight && !y.used))
+    });
+
+    return stackBagsExtraWeight;
+  }
+
+  private getStackBagsCarryOnExtraWeight() {
+    this.stackBagsCarryOnExtraWeight = [];
+    this._passengerService.getPassengerSelection().forEach(x => {
+      this.stackBagsCarryOnExtraWeight.push(...x.bagStackCarryon.filter(y => y.isExtraWeight && !y.used))
+    });
+    return this.stackBagsCarryOnExtraWeight;
+  }
+
+  addItem(item:{type,quantity,subtotal,currencyCode}){
+    this.cart.items.push(item)
+  }
+
+  getTypeCartPurchase(): TYPE_CART_PURCHARSE{
+    let typeCartPurcharse = TYPE_CART_PURCHARSE.ONLY_BAGS;
+    const hasBagsToPay = this.getStackBagsToPay()?.length > 0;
+    const hasBagsToPayCarryOn = this.getStackBagsToPayCarryOn()?.length > 0;
+    const hasBagsExtraWeight = this.getStackBagsExtraWeight()?.length > 0;
+    const hasBagsCarryOnExtraWeight = this.getStackBagsCarryOnExtraWeight()?.length > 0;
+
+    if(hasBagsToPay || hasBagsToPayCarryOn){
+      typeCartPurcharse =  TYPE_CART_PURCHARSE.ONLY_BAGS
+    }else if(hasBagsExtraWeight || hasBagsCarryOnExtraWeight){
+      typeCartPurcharse = TYPE_CART_PURCHARSE.EXTRA_WEIGHT
+    }
+
+    return typeCartPurcharse
+  }
+
+  /* Eliminar el sobrePeso de las maletas carry On */
+  removeStackBagsCarryOnExtraWeight() {
+    this.stackBagsCarryOnExtraWeight = [];
+    this._passengerService.getPassengerSelection().forEach(x => {
+      x.bagStack = x.bagStack.filter(y => y.isExtraWeight)
+    });
+  }
+
+  getCart() {
+    this.cart = { items: [], total: 0 };
+    const bagsToPay = this.getStackBagsToPay();
+    const bagsToPayCarryOn = this.getStackBagsToPayCarryOn();
+    const bagsExtraWeight = this.getStackBagsExtraWeight();
+    const bagsCarryOnExtraWeight = this.getStackBagsCarryOnExtraWeight();
+    /*
+      Pila de maletas a comprar
+    */
+    if (bagsToPay?.length > 0 || bagsToPayCarryOn?.length > 0) {
+      let total = 0;
+      this.cart.currencyCode = bagsToPay[0]?.currency?.currencyCode || bagsToPayCarryOn[0]?.currency?.currencyCode;
+
+      bagsToPay.forEach(x => total += x?.currency?.total || 0);
+      bagsToPayCarryOn.forEach(x => total += x?.currency?.total || 0);
+
+      this.addItem({
+        type: 'Maleta extra',
+        quantity: bagsToPay?.length + bagsToPayCarryOn?.length,
+        subtotal: total,
+        currencyCode: this.cart.currencyCode
+      })
+    }
+
+    /*
+      Pila de maletas con sobrePeso
+    */
+    if (bagsExtraWeight?.length > 0 || bagsCarryOnExtraWeight?.length > 0) {
+      let total = 0;
+      this.cart.currencyCode = bagsExtraWeight[0]?.currency.currencyCode || bagsCarryOnExtraWeight[0]?.currency?.currencyCode;
+
+      bagsExtraWeight.forEach(x => total += x?.currency?.total || 0);
+      bagsCarryOnExtraWeight.forEach(x => total += x?.currency?.total || 0);
+
+      this.addItem({
+        type: 'Sobre-peso',
+        quantity: bagsExtraWeight?.length + bagsCarryOnExtraWeight?.length,
+        subtotal: total,
+        currencyCode: this.cart?.currencyCode
+      })
+    }
+
+    this.cart.items.map(x => this.cart.total += x.subtotal);
+    return this.cart;
+  }
+
+  buildCartInit(): CartRequestPNRInt {
+    const bookedCartInts = this._passengerService.getPassengerSelection()?.map(x => {
+      const bookedCartInt: BookedCartInt = {
+        _meta: {
+          class: 'BookedTraveler',
+        },
+        id: x.id,
+        isSelectedToCheckin: true,
+        ancillaries: null,
+        segmentChoices: null,
+      }
+      return bookedCartInt;
+    });
+
+    let postData: CartRequestPNRInt = {
+      cartId: null,
+      travelerInfo: {
+        _collection: bookedCartInts,
+        _meta: { class: 'BookedTravelerCollection' }
+      },
+      _meta: { class: 'CartPNRUpdate' }
+    };
+    return postData;
+  }
+
+  buildCartBags(): CartRequestPNRInt {
+    let { extraBags, carryOn } = this._globalService.getAncillaries();
+
+    const bookedCartInts = this._passengerService.getPassengerSelection().map(passenger => {
+      let ancillaries: AncillariesCartInt = { _meta: { class: 'BookedTravelerAncillaryCollection' }, _collection: [] };
+      let bags = passenger.bagStack.filter(x => x.statusBag == StatusBag.TO_PAY);
+      let bagsCarryOn = passenger.bagStackCarryon.filter(x => x.statusBag == StatusBag.TO_PAY);
+      let bagsToExtaWeiht = passenger.bagStack.filter(x => x.isExtraWeight);
+      let bagsToExtaWeihtCarryon = passenger.bagStackCarryon.filter(x => x.isExtraWeight);
+      let bagsToPay = [...bags, ...bagsCarryOn, ...bagsToExtaWeiht, ...bagsToExtaWeihtCarryon]
+      let bagsAncillaries = [...extraBags, ...carryOn]
+      let bagsToPnr = [];
+      for (let bag of bagsAncillaries) { ///omitimos las maletas pagadas para que no se envien en el payload
+        if (!passenger.bagStack.find(x => x.type == bag.type && x.paid) &&
+          !passenger.bagStackCarryon.find(x => x.type == bag.type && x.paid)) {
+          bagsToPnr.push(bag);
+        }
+      }
+
+      for (let extra of bagsToPnr) {
+        const bagToPay = bagsToPay.find(x => x.order == extra.order && x.type == extra.type);
+        const ancillariesCartInt: AncillaryCartInt = {
+          _meta: { class: 'TravelerAncillary' },
+          legCode: '',
+          quantity: bagToPay ? 1 : 0,
+          ancillary: extra,
+        };
+        ancillaries._collection.push(ancillariesCartInt);
+      }
+      const bookedCartInt: BookedCartInt = {
+        _meta: {
+          class: 'BookedTraveler',
+        },
+        id: passenger.id,
+        isSelectedToCheckin: true,
+        ancillaries: ancillaries,
+        segmentChoices: null,
+      }
+      return bookedCartInt;
+    });
+
+    let postData: CartRequestPNRInt = {
+      cartId: null,//this.reservation.flightSummary.cartId,
+      travelerInfo: {
+        _collection: bookedCartInts,
+        _meta: { class: 'BookedTravelerCollection' }
+      },
+      _meta: { class: 'CartPNRUpdate' }
+    };
+    return postData;
+  }
+
+  setBagExtraWeight(bag: BagPassangerInt,passenger:Passenger){
+    this.bagExtraWeight = {bag,passenger};
+  }
+
+  getBagExtraWeight(){
+    return this.bagExtraWeight;
+  }
+
+  buildCartExtraWeight(reservation: Reservation):CartRequestPNRInt{
+    let bookedCartInts = [];
+    let ancillaries: AncillariesCartInt = { _meta: { class: 'BookedTravelerAncillaryCollection' }, _collection: [] };
+      const ancillariesCartInt: AncillaryCartInt = {
+        _meta: { class: 'ExtraWeightAncillary' },
+        legCode: reservation.flightSummary.legCode,
+        quantity: this.bagExtraWeight.bag.weightDifference,
+        ancillary: {
+          groupCode: this.bagExtraWeight.bag.groupCode,
+          type: this.bagExtraWeight.bag.extraWeightType,
+
+        },
+        totalWeight: this.bagExtraWeight.bag.extraWeight,
+        weightUnit: 'KG'
+      };
+      ancillaries._collection.push(ancillariesCartInt);
+      const bookedCartInt: BookedCartInt = {
+        _meta: {
+          class: 'BookedTraveler',
+        },
+        id: this.bagExtraWeight.passenger.id,
+        isSelectedToCheckin: true,
+        ancillaries: ancillaries,
+        segmentChoices: null,
+      }
+      bookedCartInts.push(bookedCartInt);
+
+      let postData: CartRequestPNRInt = {
+        cartId: null,//this.reservation.flightSummary.cartId,
+        travelerInfo: {
+          _collection: bookedCartInts,
+          _meta: { class: 'BookedTravelerCollection' }
+        },
+        _meta: { class: 'CartPNRUpdate' }
+      };
+      return postData;
+  }
+
+  buildCartExtraWeight2(): CartRequestPNRInt {
+    let reservation = this._globalService.getReservation();
+    let bookedCartInts = [];
+    this._passengerService.getPassengerSelection().map(passenger => {
+      let ancillaries: AncillariesCartInt = { _meta: { class: 'BookedTravelerAncillaryCollection' }, _collection: [] };
+      let bagsToExtaWeight = passenger.bagStack.filter(x => x.isExtraWeight && !x.used);
+      let bagsToExtaWeightCarryon = passenger.bagStackCarryon.filter(x => x.isExtraWeight && !x.used);
+      let bagsToExtraWeight = [...bagsToExtaWeight, ...bagsToExtaWeightCarryon]
+      for (let extra of bagsToExtraWeight) {
+        const ancillariesCartInt: AncillaryCartInt = {
+          _meta: { class: 'ExtraWeightAncillary' },
+          legCode: reservation.flightSummary.legCode,
+          quantity: extra.weightDifference,
+          ancillary: {
+            groupCode: extra.groupCode,
+            type: extra.extraWeightType,
+
+          },
+          totalWeight: extra.extraWeight,
+          weightUnit: 'KG'
+        };
+        ancillaries._collection.push(ancillariesCartInt);
+      }
+      if(ancillaries._collection.length > 0){
+        const bookedCartInt: BookedCartInt = {
+          _meta: {
+            class: 'BookedTraveler',
+          },
+          id: passenger.id,
+          isSelectedToCheckin: true,
+          ancillaries: ancillaries,
+          segmentChoices: null,
+        }
+        bookedCartInts.push(bookedCartInt);
+      }
+    });
+
+    let postData: CartRequestPNRInt = {
+      cartId: null,//this.reservation.flightSummary.cartId,
+      travelerInfo: {
+        _collection: bookedCartInts,
+        _meta: { class: 'BookedTravelerCollection' }
+      },
+      _meta: { class: 'CartPNRUpdate' }
+    };
+    return postData;
+  }
+
+  /*
+  buildCartBags(): CartRequestPNRInt {
+    let { extraBags } = this._globalService.getAncillaries();
+
+    const bookedCartInts = this._passengerService.getPassengerSelection().map(passenger => {
+      let ancillaries: AncillariesCartInt = { _meta: { class: 'BookedTravelerAncillaryCollection' }, _collection: [] };
+      const bags25kgToPay = passenger.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._25KG && x.statusBag == StatusBag.TO_PAY);
+
+      for (let extra of extraBags) {
+        const bagToPay = bags25kgToPay.find(x => x.order == extra.order && x.typeBagWeight == TypeBagsWeight._25KG && x.statusBag == StatusBag.TO_PAY);
+        const ancillariesCartInt: AncillaryCardInt = {
+          _meta: { class: 'TravelerAncillary' },
+          legCode: '',
+          quantity: bagToPay ? 1 : 0,
+          ancillary: extra,
+        };
+        const bagPaid = passenger.bagStack.find(bag=> bag.commercialName == extra.commercialName && bag.paid)
+        if(!bagPaid){ // si ya esta pagada se omite enviar en el arreglo
+          ancillaries._collection.push(ancillariesCartInt);
+        }
+      }
+      const bookedCartInt: BookedCartInt = {
+        _meta: {
+          class: 'BookedTraveler',
+        },
+        id: passenger.id,
+        isSelectedToCheckin: true,
+        ancillaries: ancillaries,
+        segmentChoices: null,
+      }
+      return bookedCartInt;
+    });
+
+    let postData: CartRequestPNRInt = {
+      cartId: null,//this.reservation.flightSummary.cartId,
+      travelerInfo: {
+        _collection: bookedCartInts,
+        _meta: { class: 'BookedTravelerCollection' }
+      },
+      _meta: { class: 'CartPNRUpdate' }
+    };
+    return postData;
+  }*/
+
+
+  removeBagsToCart() {
+    this.removeStackBagsToPay();
+    return this.getCart();
+  }
+
+  removeStackBagsToPay() {
+    this.stackBagsToPay = [];
+    this._passengerService.getPassengerSelection().map(x => {
+      x.bagStack = x.bagStack.filter(y => y.statusBag != StatusBag.TO_PAY)
+    });
+  }
+
+  removeStackBagsExtraWeight() {
+    this.stackBagsToPay = [];
+    this._passengerService.getPassengerSelection().map(x => {
+      x.bagStack.map(bag=> {
+        bag.isExtraWeight = false;
+        bag.extraWeight = 0;
+        bag.weightDifference = 0;
+      })
+    });
+  }
+
+
+  //#endregion Cart
+
+
+  /***********OLD */
+  /*addItem(id: string, typeId: string, cost: number, tax: number, count: number, revertData: any): void {
+    let item: any = {};
+    item.cost = cost;
+    item.tax = tax;
+    item.id = id;
+    item.typeId = typeId;
+    item.count = count;
+    if (revertData != null)
+      item.revertData = revertData;
+    this.cart.push(item);
+  }
+
+  removeItem(id: string, typeId: string) {
+    for (const [index, _] of this.cart.entries()) {
+      let item = this.cart[index];
+      if (item.id == id && item.typeId == typeId) {
+        this.cart.splice(index, 1);
+        break;
+      }
+    }
+    this.updateFooterCart();
+  }
+
+  clearItem(typeId: string, skipUpdates: boolean): Observable<any> {
+    let promises = [];
+    let newCart = [];
+    for (let index = 0; index < this.cart.length; index++) {
+      let item = this.cart[index];
+      if (item.typeId == typeId) {
+        if (!skipUpdates) {
+          const promise = this.updatesForRemoval(item, newCart);
+          promises.push(promise);
+        }
+      } else {
+        newCart.push(item);
+      }
+    }
+    this.cart = newCart;
+    this.updateFooterCart();
+    return forkJoin([promises]);
+  }
+  */
+
+}
+
+

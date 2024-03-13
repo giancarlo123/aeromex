@@ -4,6 +4,7 @@
   flex-wrap: nowrap;
   justify-content: stretch;
   height: 800px;
+  width: 100%;
   h1 {
     margin-bottom: 30px;
   }
@@ -16,7 +17,12 @@
     width: 75%;
   }
   .form-check-input{
-    transform: scale(2.1);
+    transform: scale(2);
   }
+}
+
+.AMAdminComponent--keyboard-active{
+  height: 350px;
+  overflow-y: scroll;
 }
 

@@ -1,12 +1,16 @@
-import { Component, OnInit } from '@angular/core';
-import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
-import { BagsWeight, FARES_FAMILY, StatusBag } from '@app/enums';
-import { BagAncillarieInt } from '@app/interfaces';
-import { Passenger, Reservation } from '@app/models';
-import { ApiService } from '@app/services/api.service';
-import { GlobalsService } from '@app/services/globals.service';
-import { TranslateService } from '@ngx-translate/core';
+import {Component, OnInit} from '@angular/core';
+import {Router} from '@angular/router';
+import {FARES_FAMILY, GROUP_CODE, StatusBag, TypeBagsWeight} from '@app/enums';
+import {BagAncillarieInt, BagPassangerInt, BoardingPassResponseInt, ErrorInt, CurrencyValueInt} from '@app/interfaces';
+import {Passenger, Reservation} from '@app/models';
+import {ApiService} from '@app/services/api.service';
+import {GlobalsService} from '@app/services/globals.service';
+import {TranslateService} from '@ngx-translate/core';
+import {AdminService} from "@services/admin.service";
+import {PassengerService} from "@services/passenger.service";
+import {BagsService} from "@services/bags.service";
+import {MessagesService} from "@services/messages.service";
+import {getUniqueId} from "@app/utils";
 
 @Component({
   selector: 'app-bag-selection',
@@ -35,6 +39,10 @@ export class BagSelectionComponent implements OnInit {
      private _globalService: GlobalsService,
      private _traslateService: TranslateService,
      private _apiService: ApiService,
+     private _admin: AdminService,
+     private _passengerService: PassengerService,
+    private _bags: BagsService,
+     private _messages: MessagesService
    ) { }
 
    ngOnInit(){
@@ -46,7 +54,7 @@ export class BagSelectionComponent implements OnInit {
    initPage() {
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
     this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
-    this.passengerSelected = this._globalService.getPassengers();
+    this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     this.getAncillaries();
   }
@@ -56,16 +64,17 @@ export class BagSelectionComponent implements OnInit {
   }
 
   get textContinue(){
-    return this.bagsToPay ? 'CONTINUAR' : (this.hasPassengerToCheckIn ? 'CHECK-IN' : 'CONTINUAR')
+    console.log("[BAGSTOPAY]: ", this.bagsToPay,"[HASPASSENGERTOCHECKIN]: " ,this.hasPassengerToCheckIn)
+    return (this.bagsToPay || this.hasBagsCarryon) ? 'CONTINUAR' : (this.hasPassengerToCheckIn ? 'CHECK-IN' : 'CONTINUAR')
   }
 
   get hasBags20Kg(){
-    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._20KG));
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.typeBagWeight == TypeBagsWeight._20KG));
     return existsBags ? true: false;
   }
 
   get hasBags32Kg(){
-    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.bagWeight == BagsWeight._32KG));
+    const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.typeBagWeight == TypeBagsWeight._32KG));
     return existsBags ? true: false;
   }
 
@@ -81,11 +90,11 @@ export class BagSelectionComponent implements OnInit {
 
   get hasBagsCarryon(){
     const existsBags = this.passengerSelected.find(x=> x.bagStackCarryon.find(bag=> bag.selected));
-    return existsBags ? true: false;
+    return existsBags && this.fareFamily === this.FARES_FAMILY.BASIC ? true: false;
   }
 
   get hasPassengerToCheckIn(){
-    let passengersSelect = this.passengerSelected.find(x => x.isSelectedToCheckin == true && !x.checkinStatus);
+    let passengersSelect = this.passengerSelected.find(x => x.checkinSelected == true && !x.checkinStatus);
     return passengersSelect ? true : false;
   }
 
@@ -95,6 +104,10 @@ export class BagSelectionComponent implements OnInit {
     //Si no hay pasajeros con checkin, evalua que por lo menos exista una maleta seleccionada o ya sea que el siguiente paso sea carryon
     (this.hasPassengerToCheckIn && (!this.hasBagsSelected || !this.hasBagsCarryon))
   }
+   getBagByPassenger( passenger) {
+     return !!(passenger.bagStack.find(bag => bag.used || bag.statusBag === StatusBag.REDEEMED_APPLIED || bag.statusBag === StatusBag.PAID ))
+   }
+
 
   //#endregion Functions internals
 
@@ -117,7 +130,13 @@ export class BagSelectionComponent implements OnInit {
   checkIn(){
     this._apiService.checkin(this.reservation.flightSummary.cartId,null,null,null,null).subscribe({
       next: (res) => {
-        this._globalService.setBoardingPassPrinter(res);
+        console.log('[Checkin]', res);
+        const printingBP: BoardingPassResponseInt = {
+          pectab: res.boardingPassPrinterInit,
+          value: res.boardingPasses,
+          weatherInfo:res.weatherInfo
+        }
+        this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt) );
         this._router.navigate(['/printingBoardinPasses']);
       },
       complete: ()=>{ this.loading= false;},
@@ -134,7 +153,11 @@ export class BagSelectionComponent implements OnInit {
   }
 
   onBack(){
-    this._router.navigate(['/menuPassengerSelection']);
+    if(this.hasPassengerToCheckIn){
+      this._router.navigate(['/seat']);
+    }else{
+      this._router.navigate(['/menuPassengerSelection']);
+    }
   }
 
   onContinue(){
@@ -146,7 +169,93 @@ export class BagSelectionComponent implements OnInit {
       this._router.navigate(['/review-bags/luggageWeighing']);
     }else if(this.hasBagsCarryon){
       this._router.navigate(['/review-bags/bagSelectionCarryon']);
+    }else{
+      this._router.navigate(['/printingBoardinPasses3']);
     }
   }
+  onRedeem( { event, passenger}) {
+    const  validate = this.getBagByPassenger(passenger);
+    console.log("[VALIDATE]: ", validate,  passenger)
+     if (this.getBagByPassenger(passenger)) {
+       this._messages.error({
+         typesError: null,
+         error: {
+           error: {
+            code: '',
+            actionable: '',
+             uuid: '',
+             msg: 'El usuario no tiene permiso para redimir'
+           },
+           statusText: '',
+           message:'El usuario no tiene permiso para redimir',
+           msg: 'El usuario no tiene permiso para redimir',
+           status: '500',
+           code: '',
+           uuid: '',
+         }
+       },'',
+         'El usuario no tiene permoso pararedimir', {
+           backgroundColorModal: 'am-light',
+           showButton: true,
+           showIconImage: true,
+           buttonCopy: 'errorMsj.msj.button',
+           colorFontButton: 'white-font',
+           backGroundButton:'search-bg',
+           fontWeightTitleError: '600'
+       })
+     }
+     else {
+       const  flightSummary = this.reservation.flightSummary;
+        this.bagRedeem(
+          passenger,
+          flightSummary.cartId,
+          this.extraBags,
+          passenger.benefitCode,
+          flightSummary.legCode
+          )
+     }
+  }
   //#endregion Events
+
+  private bagRedeem(passenger:Passenger,cartId: string, extraAncillaries: BagAncillarieInt[], tierLevel: string,legCode:string) {
+     debugger;
+     this._bags.bagRedeem(passenger, cartId, extraAncillaries, tierLevel, legCode).subscribe({
+       next: (res) => {
+         const warning = res.warning;
+         if (warning) {
+           this._messages.error({
+               error: (warning as ErrorInt)
+             },
+             warning.code,
+             '',
+             {
+               showButton: true,
+
+             }
+           )
+         }
+       },
+       complete: () => {
+         let [acillary] = extraAncillaries;
+         let newAncillary: BagPassangerInt = {
+           idBag: getUniqueId(4),
+           commercialName: acillary?.commercialName || '',
+           emdConsummedAtIssuance: '',
+           legCode: '',
+           quantity: 1,
+           order: acillary.order,
+           used: false,
+           groupCode: GROUP_CODE.BAGS,
+           selected: true,
+           type: acillary?.type || '',
+           rficSubcode: '',
+           typeBagWeight: TypeBagsWeight._25KG,
+           paid: false,
+           statusBag: StatusBag.TO_PAY,
+           currency: acillary?.currency || undefined
+         }
+         passenger.bagStack.push(newAncillary)
+       }
+     })
+  }
 }
