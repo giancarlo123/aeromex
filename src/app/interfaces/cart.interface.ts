@@ -40,9 +40,11 @@ export interface BookedCartInt {
     legCode: string;
     quantity: number;
     type?: string;
-    ancillary?: BagAncillarieInt,
-    totalWeight?:number,
-    weightUnit?: string
+    benefitCodeId?: string;
+    ancillary?: BagAncillarieInt;
+    totalWeight?:number;
+    weightUnit?: string;
+    options?: any[];
   }
 
   export interface AncillaryCompleteInt {

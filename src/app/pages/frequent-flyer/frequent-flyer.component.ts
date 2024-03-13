@@ -41,6 +41,7 @@ export class FrequentFlyerComponent implements OnInit, OnDestroy {
 
   //#region Functions internals
   initPage(){
+    this.reservation =  this._globals.reservation;
     this.passengers = this._passengerService.getPassengerSelection();
   }
 

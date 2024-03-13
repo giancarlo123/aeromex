@@ -30,6 +30,7 @@ export class AmBagsTableComponent implements OnInit {
    }
 
    @Output() updateBags: EventEmitter<any> = new EventEmitter();
+  @Output() redeem: EventEmitter<any> = new EventEmitter();
   // #endregion Vars input
 
   bags20KGPaid:BagPassangerInt[];
@@ -133,8 +134,8 @@ export class AmBagsTableComponent implements OnInit {
   // #endregion Functions internals
 
   // #region Events
-  onRedeemed(event){
-    console.log(event)
+  onRedeemed(event, passenger){
+    this.redeem.emit({event, passenger})
   }
   handleCountBags($event){
     this.getStatusGlobalBags();

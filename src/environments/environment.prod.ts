@@ -1,7 +1,7 @@
 export const environment = {
   production: true,
   cmsUrl: 'https://live-content-stage.pantheonsite.io',
-  urlApi: 'https://cert-am-kiosk.amlab7.com/checkIn',
+  urlApi: 'https://am-kiosk.amlab7.com/checkIn',
   languages: {
     'es-MX': 'Español',
     'en-US': 'English',
