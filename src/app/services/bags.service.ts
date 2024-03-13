@@ -41,9 +41,9 @@ export class BagsService {
     return this._issueBagTag;
   }
 
-  bagRedeem(passenger:Passenger,cartId: string,extraAncillaries, tierLevel: string,legCode:string){
+  bagRedeem(passenger:Passenger,cartId: string,extraAncillaries: BagAncillarieInt[], tierLevel: string,legCode:string){
     return this.http.put<ResponsePNRUdateInt>(`${this.url}/carts/${cartId}`,
-      this.mapper.mapRedeemBagResponse(passenger, extraAncillaries, tierLevel,legCode))
+      this.mapper.mapRedeemBagRquest(passenger, extraAncillaries, tierLevel,legCode))
       .pipe(
         map(response => this.mapper.mapRedeemBagDTOtoResponse(response, passenger.id))
       )

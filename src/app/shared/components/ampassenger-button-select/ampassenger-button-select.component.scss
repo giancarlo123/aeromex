@@ -170,12 +170,14 @@
 }
 
 .name{
-  text-wrap: avoid;
+  // text-wrap: avoid;
   width: 100%;
   text-overflow: ellipsis;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  max-width: 425px;
+  height: 25px;
 }
 
 .am-text-PREMIER {

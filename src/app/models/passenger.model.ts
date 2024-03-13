@@ -18,7 +18,7 @@ import {
   SegmentChoicesInt,
   TierBenefit,
   VisaInfoCaptureInt,
-  ResidenceInfo
+  ResidenceInfo, BenefitInt, TierBenefitInt
 } from "@interfaces/*";
 import { TypeBagsWeight, BagsWeightCode, BagsWeightForWeight, GROUP_CODE, PAX_TYPE, SeatPassangerEstatus, StatusBag, WeightUnit } from "@app/enums";
 import { getUniqueId } from "@app/utils";
@@ -891,6 +891,23 @@ export class Passenger {
     });
     //#endregion Maletas
 
+  }
+
+  public get benefitCode(): string{
+    let code = null
+    const benefit = this.benefit as BenefitInt;
+    const [ element] = benefit?._collection;
+    if ( element ) {
+      const { bagBenefitCobrand, bagBenefit} = element;
+      if ( bagBenefitCobrand ) {
+        code = bagBenefitCobrand.freeBagAllowanceByCardList[0].cobrandCode;
+      }
+      else {
+        code = bagBenefit.reason
+      }
+
+    }
+    return code;
   }
 
 }

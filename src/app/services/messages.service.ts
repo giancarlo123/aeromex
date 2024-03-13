@@ -80,8 +80,8 @@ export class MessagesService {
    opts: OptsErrorModal
    ) {
 
-    const msg = message && message.error.error.msg;
-    const uuid = message && message.error.error.uuid;
+    const msg = (message && message.error?.error?.msg)  ?? message.error.msg;
+    const uuid = (message && message.error?.error?.uuid) ?? message.error?.uuid;
 
    return this.showErrorMessage(code,uuid,subject,msg,opts);
   }
@@ -114,15 +114,15 @@ export class MessagesService {
           modalRef.componentInstance.printCard = '';
           modalRef.componentInstance.codeError = code;
           modalRef.componentInstance.uuidError = uuid;
-          modalRef.componentInstance.backgroundColorModal = opts.backgroundColorModal;
-          modalRef.componentInstance.showButton = opts.showButton;
-          modalRef.componentInstance.buttonCopy = opts.buttonCopy;
-          modalRef.componentInstance.showIconImage = opts.showIconImage;
+          modalRef.componentInstance.backgroundColorModal = opts.backgroundColorModal || 'am-light';
+          modalRef.componentInstance.showButton = opts.showButton || true;
+          modalRef.componentInstance.buttonCopy = opts.buttonCopy || 'errorMsj.msj.button' ;
+          modalRef.componentInstance.showIconImage = opts.showIconImage || false;
           modalRef.componentInstance.urlIconImage = opts.urlIconImage;
-          modalRef.componentInstance.colorFontButton = opts.colorFontButton;
-          modalRef.componentInstance.backGroundButton = opts.backGroundButton;
+          modalRef.componentInstance.colorFontButton = opts.colorFontButton ||"blue-font";
+          modalRef.componentInstance.backGroundButton = opts.backGroundButton || 'search-bg';
           modalRef.componentInstance.sizeModal = opts.sizeModal;
-          modalRef.componentInstance.fontWeightTitleError= opts.fontWeightTitleError;
+          modalRef.componentInstance.fontWeightTitleError= opts.fontWeightTitleError || '500';
           return modalRef.result;
         }
 

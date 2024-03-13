@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
-import {FARES_FAMILY, StatusBag, TypeBagsWeight} from '@app/enums';
-import {BagAncillarieInt, BagPassangerInt, BoardingPassResponseInt, ErrorInt, IncidentInt} from '@app/interfaces';
+import {FARES_FAMILY, GROUP_CODE, StatusBag, TypeBagsWeight} from '@app/enums';
+import {BagAncillarieInt, BagPassangerInt, BoardingPassResponseInt, ErrorInt, CurrencyValueInt} from '@app/interfaces';
 import {Passenger, Reservation} from '@app/models';
 import {ApiService} from '@app/services/api.service';
 import {GlobalsService} from '@app/services/globals.service';
@@ -10,6 +10,7 @@ import {AdminService} from "@services/admin.service";
 import {PassengerService} from "@services/passenger.service";
 import {BagsService} from "@services/bags.service";
 import {MessagesService} from "@services/messages.service";
+import {getUniqueId} from "@app/utils";
 
 @Component({
   selector: 'app-bag-selection',
@@ -104,7 +105,7 @@ export class BagSelectionComponent implements OnInit {
     (this.hasPassengerToCheckIn && (!this.hasBagsSelected || !this.hasBagsCarryon))
   }
    getBagByPassenger( passenger) {
-     return !!(passenger.bagStack.find(bag => bag.used || StatusBag.REDEEMED_APPLIED || StatusBag.PAID ))
+     return !!(passenger.bagStack.find(bag => bag.used || bag.statusBag === StatusBag.REDEEMED_APPLIED || bag.statusBag === StatusBag.PAID ))
    }
 
 
@@ -173,6 +174,8 @@ export class BagSelectionComponent implements OnInit {
     }
   }
   onRedeem( { event, passenger}) {
+    const  validate = this.getBagByPassenger(passenger);
+    console.log("[VALIDATE]: ", validate,  passenger)
      if (this.getBagByPassenger(passenger)) {
        this._messages.error({
          typesError: null,
@@ -192,8 +195,13 @@ export class BagSelectionComponent implements OnInit {
          }
        },'',
          'El usuario no tiene permoso pararedimir', {
-
-         showButton: true
+           backgroundColorModal: 'am-light',
+           showButton: true,
+           showIconImage: true,
+           buttonCopy: 'errorMsj.msj.button',
+           colorFontButton: 'white-font',
+           backGroundButton:'search-bg',
+           fontWeightTitleError: '600'
        })
      }
      else {
@@ -202,17 +210,18 @@ export class BagSelectionComponent implements OnInit {
           passenger,
           flightSummary.cartId,
           this.extraBags,
-          '',
+          passenger.benefitCode,
           flightSummary.legCode
           )
      }
   }
   //#endregion Events
 
-  private bagRedeem(passenger:Passenger,cartId: string,extraAncillaries, tierLevel: string,legCode:string) {
+  private bagRedeem(passenger:Passenger,cartId: string, extraAncillaries: BagAncillarieInt[], tierLevel: string,legCode:string) {
+     debugger;
      this._bags.bagRedeem(passenger, cartId, extraAncillaries, tierLevel, legCode).subscribe({
        next: (res) => {
-         let [warning] = res.warnings;
+         const warning = res.warning;
          if (warning) {
            this._messages.error({
                error: (warning as ErrorInt)
@@ -227,12 +236,23 @@ export class BagSelectionComponent implements OnInit {
          }
        },
        complete: () => {
-         let [acillary] = extraAncillaries.extraBags;
+         let [acillary] = extraAncillaries;
          let newAncillary: BagPassangerInt = {
-           ...acillary,
-           statusBag: StatusBag.REDEEMED_APPLIED,
-           typeBagWeight: TypeBagsWeight._25KG
-
+           idBag: getUniqueId(4),
+           commercialName: acillary?.commercialName || '',
+           emdConsummedAtIssuance: '',
+           legCode: '',
+           quantity: 1,
+           order: acillary.order,
+           used: false,
+           groupCode: GROUP_CODE.BAGS,
+           selected: true,
+           type: acillary?.type || '',
+           rficSubcode: '',
+           typeBagWeight: TypeBagsWeight._25KG,
+           paid: false,
+           statusBag: StatusBag.TO_PAY,
+           currency: acillary?.currency || undefined
          }
          passenger.bagStack.push(newAncillary)
        }

@@ -40,11 +40,11 @@ export class BagMapper {
     };
   }
 
-  mapRedeemBagResponse(passenger: Passenger, extraAncillaries: ExtrasBagsAncillarieInt, tierLevel: string, legCode: string): CartRequestPNRInt {
-    let { extraBags } = extraAncillaries
-
+  mapRedeemBagRquest(passenger: Passenger, extraAncillaries: BagAncillarieInt[], tierLevel: string, legCode: string): CartRequestPNRInt {
+    let  [ firstBag ]  = extraAncillaries;
+    debugger;
     let ancillaries: AncillariesCartInt = { _meta: { class: 'BookedTravelerAncillaryCollection' }, _collection: [] };
-    const bagToRedeemed =  extraBags[0];
+    const bagToRedeemed =  firstBag;
     const ancillariesCartInt: AncillaryCartInt = {
       _meta: { class: 'TravelerAncillary' },
       legCode,
@@ -77,11 +77,11 @@ export class BagMapper {
   }
 
   mapRedeemBagDTOtoResponse(data: ResponsePNRUdateInt, passengerId) {
-      let [warnings] = data._warnings._collection;
+      let [warning] = data._warnings._collection;
       let passenger = data.travelerInfo._collection.find(p => p.id === passengerId );
 
     return {
-      warnings,
+      warning,
       passenger,
     }
   }
