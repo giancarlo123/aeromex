@@ -1,5 +1,6 @@
 import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { GlobalsService } from '@services/globals.service';
+import { PassengerService } from '@services/passenger.service';
 import { SeatMapsInt } from '@interfaces/*';
 import { Passenger } from '@app/models/passenger.model';
 @Component({
@@ -40,9 +41,9 @@ export class AmSeatCircleComponent implements OnInit {
     },
   ];
 
-  constructor(private global: GlobalsService,) {
+  constructor(private global: GlobalsService,private passengerSelect: PassengerService) {
     this.seatMap = this.global.getSeatMap();
-    this.passengers = global.getPassengers();
+    this.passengers = this.passengerSelect.getPassengerSelection();
   }
 
   ngOnInit(): void {
