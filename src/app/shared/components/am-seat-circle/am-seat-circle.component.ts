@@ -60,35 +60,39 @@ export class AmSeatCircleComponent implements OnInit {
   }
 
   asignateClass() {
+    // console.log(this.seatMap[0].seatMap[this.name], ' dskfnksjfksdf')
     let nameClass = '';
-
-      switch (this.seatMap[0].seatMap[this.name].section) {
-        case 1:
-          nameClass = 'bg-class-premier';
-          this.class = 1
-          this.type = 'Premier'
-          break;
-        case 2:
-          nameClass = 'bg-class-plus';
-          this.class = 2
-          this.type = 'AM Plus'
-          break;
-        case 3:
-          nameClass = 'bg-class-pref';
-          this.class = 3
-          this.type = 'Preferente'
-          break;
-        case 5:
-          nameClass = 'bg-class-exit';
-          this.class = 5
-          this.type = 'Premier'
-          break;
-        case 4:
-          nameClass = 'bg-class-classic';
-          this.class = 4
-          this.type = 'Regular'
-      }
+    switch (this.seatMap[0].seatMap[this.name].section) {
+      case 1:
+        nameClass = 'bg-class-premier';
+        this.class = 1
+        this.type = 'Premier'
+        break;
+      case 2:
+        nameClass = 'bg-class-plus';
+        this.class = 2
+        this.type = 'AM Plus'
+        break;
+      case 3:
+        nameClass = 'bg-class-pref';
+        this.class = 3
+        this.type = 'Preferente'
+        break;
+      case 5:
+        nameClass = 'bg-class-exit';
+        this.class = 5
+        this.type = 'Premier'
+        break;
+      case 4:
+        nameClass = 'bg-class-classic';
+        this.class = 4
+        this.type = 'Regular'
+    }
     return nameClass;
+  }
+
+  validateCost() {
+    console.log('this.seatMap[0].seatMap[this.name] ', this.seatMap[0].seatMap[this.name])
   }
 
 }
