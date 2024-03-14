@@ -3,6 +3,7 @@ import { Passenger, Reservation } from '@app/models';
 import { GlobalsService } from '@app/services/globals.service';
 import { TYPE_IROPS } from '@app/enums/irops.enum';
 import { calculateTimeFlight, checkSegmentIsAffected } from '@app/utils/functions/srIrops';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-Irops',
@@ -38,6 +39,7 @@ export class IropsComponent implements OnInit {
 
   constructor(
     private _globalService: GlobalsService,
+    private _router: Router,
   ) { }
 
   ngOnInit() {
@@ -191,5 +193,6 @@ export class IropsComponent implements OnInit {
 
   onCheckIn() {
     console.log('click Check-In');
+    this._router.navigate(['/srIrops/wrapperIrops']);
   }
 }
