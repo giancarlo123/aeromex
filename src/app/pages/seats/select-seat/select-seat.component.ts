@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AirplaneStyle, ErrorInt, SeatAirplanes, SeatMapsInt, SeatmapCollectionInt } from '@interfaces/*';
 import { GlobalsService } from '@services/globals.service';
+import { PassengerService } from '@services/passenger.service';
 import { MessagesService } from '@services/messages.service';
 import { SeatsService } from '@services/seats.service';
 import { BookedTravelerInt } from '@interfaces/*';
@@ -26,9 +27,10 @@ export class SelectSeatComponent implements OnInit {
     private seatsServ: SeatsService,
     private global: GlobalsService,
     private messages: MessagesService,
+    private passengerSelect: PassengerService
   ) {
      const cartId = this.global.getPNRLookup()[0].flightSummary.cartId;    this.setSiteMap(cartId);
-    this.passengers = global.getPassengers();
+    this.passengers = this.passengerSelect.getPassengerSelection();
    /* this.passengers = global.getPassengers(); */
     // this.setSiteMap(cartId);
     // console.log('this.global.getPNRLookup()',this.global.getPNRLookup())
@@ -55,7 +57,7 @@ export class SelectSeatComponent implements OnInit {
       (error: ErrorInt) => this.messages.errorMessage({title:`Code: ${error.error.code}`,text:error.error.msg}),
       () => {
         this.global.setSeatMap(resp);
-        let airplane = '7378'//resp[0].segment.aircraftType;
+        let airplane = resp[0].segment.aircraftType;
         airplane = this.airplaneMap = this.seatsServ.aircraftTypeMap(airplane)
         this.setAirplane(airplane);
         // ._collection[0].segment.aircraftType

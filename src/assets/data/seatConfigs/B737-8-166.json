@@ -167,6 +167,7 @@
           ],
           "rowStart": 14,
           "rowEnd": 15,
+          "rowSkip": [13],
           "style": {
             "padding-top": "20px",
             "padding-right": "32px"
@@ -186,6 +187,7 @@
             "F"
           ],
           "rowStart": 14,
+          "rowSkip": [13],
           "rowEnd": 15,
           "style": {
             "padding-top": "20px"
