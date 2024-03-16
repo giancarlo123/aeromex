@@ -193,7 +193,6 @@ export class MenuPassengerSelectionComponent implements OnInit {
   }
 
   validateOnSelectedBags(passengers: Passenger[]) {
-    debugger;
     if (validateLimitBag(passengers)) {
       this._messages.error({
       },'',TypesErrors.LIMIT_BAGS, {

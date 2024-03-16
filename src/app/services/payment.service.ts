@@ -18,7 +18,7 @@ export class PaymentService {
     private _globalService: GlobalsService,
   ) { }
 
-  pay(cartId: string, payData: PaymentInfoInt, currencyCode: string,operation=OPERATION_PAY.CHECKIN,codeBagge='') {
+  pay(cartId: string, payData: PaymentInfoInt, currencyCode: string,operation=OPERATION_PAY.CHECKIN,codeBagge='', amount: string) {
     const body = {
       _meta: {
         class: "PurchaseOrder"
@@ -39,7 +39,7 @@ export class PaymentService {
             class: 'CurrencyValue'
           },
           currencyCode,
-          total: payData.autInfo.approvedAmount
+          total: amount
         },
         cardHolderName: payData.cartInfo.cardHolderName,
         cardType: payData.cartInfo.cardType,
