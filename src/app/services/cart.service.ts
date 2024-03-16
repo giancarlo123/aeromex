@@ -4,7 +4,7 @@ import { CartRequestPNRInt, BagPassangerInt, AncillariesCartInt, AncillaryCartIn
 import { HttpClient } from '@angular/common/http';
 import { environment } from '@env/environment';
 import { GlobalsService } from './globals.service';
-import { StatusBag, TypeBagsWeight } from '@app/enums';
+import { SeatPassangerEstatus, StatusBag, TypeBagsWeight } from '@app/enums';
 import { PassengerService } from './passenger.service';
 import { Passenger, Reservation } from '@app/models';
 @Injectable({
@@ -61,21 +61,31 @@ export class CartService {
     return this.stackBagsCarryOnExtraWeight;
   }
 
-  addItem(item:{type,quantity,subtotal,currencyCode}){
+  private getStackSeatsToPay(){
+    let stackSeatsToPay = [];
+    this._passengerService.getPassengerSelection().map(x => {
+      stackSeatsToPay.push(...x.seats.filter(y => y.status == SeatPassangerEstatus.PENDING_PAYMENT))
+    });
+    return stackSeatsToPay;
+  }
+
+  addItem(item: { type, quantity, subtotal, currencyCode }) {
     this.cart.items.push(item)
   }
 
-  getTypeCartPurchase(): TYPE_CART_PURCHARSE{
+  getTypeCartPurchase(): TYPE_CART_PURCHARSE {
     let typeCartPurcharse = TYPE_CART_PURCHARSE.ONLY_BAGS;
     const hasBagsToPay = this.getStackBagsToPay()?.length > 0;
     const hasBagsToPayCarryOn = this.getStackBagsToPayCarryOn()?.length > 0;
     const hasBagsExtraWeight = this.getStackBagsExtraWeight()?.length > 0;
     const hasBagsCarryOnExtraWeight = this.getStackBagsCarryOnExtraWeight()?.length > 0;
 
-    if(hasBagsToPay || hasBagsToPayCarryOn){
-      typeCartPurcharse =  TYPE_CART_PURCHARSE.ONLY_BAGS
-    }else if(hasBagsExtraWeight || hasBagsCarryOnExtraWeight){
+    if (hasBagsToPay || hasBagsToPayCarryOn) {
+      typeCartPurcharse = TYPE_CART_PURCHARSE.ONLY_BAGS
+    } else if (hasBagsExtraWeight) {
       typeCartPurcharse = TYPE_CART_PURCHARSE.EXTRA_WEIGHT
+    } else if (hasBagsCarryOnExtraWeight){
+      typeCartPurcharse = TYPE_CART_PURCHARSE.EXTRA_WEIGHT_CARRY_ON
     }
 
     return typeCartPurcharse
@@ -95,6 +105,8 @@ export class CartService {
     const bagsToPayCarryOn = this.getStackBagsToPayCarryOn();
     const bagsExtraWeight = this.getStackBagsExtraWeight();
     const bagsCarryOnExtraWeight = this.getStackBagsCarryOnExtraWeight();
+
+    const seatsToPay = this.getStackSeatsToPay();
     /*
       Pila de maletas a comprar
     */
@@ -126,6 +138,23 @@ export class CartService {
       this.addItem({
         type: 'Sobre-peso',
         quantity: bagsExtraWeight?.length + bagsCarryOnExtraWeight?.length,
+        subtotal: total,
+        currencyCode: this.cart?.currencyCode
+      })
+    }
+
+    /*
+      Pila de asientos
+    */
+    if(seatsToPay?.length > 0){
+      let total = 0;
+      this.cart.currencyCode = seatsToPay[0]?.currency.currencyCode;
+
+      seatsToPay.forEach(x => total += x?.currency?.total || 0);
+
+      this.addItem({
+        type: 'Asiento',
+        quantity: seatsToPay?.length,
         subtotal: total,
         currencyCode: this.cart?.currencyCode
       })
@@ -212,53 +241,93 @@ export class CartService {
     return postData;
   }
 
-  setBagExtraWeight(bag: BagPassangerInt,passenger:Passenger){
-    this.bagExtraWeight = {bag,passenger};
+  setBagExtraWeight(bag: BagPassangerInt, passenger: Passenger) {
+    this.bagExtraWeight = { bag, passenger };
   }
 
-  getBagExtraWeight(){
+  getBagExtraWeight() {
     return this.bagExtraWeight;
   }
 
-  buildCartExtraWeight(reservation: Reservation):CartRequestPNRInt{
+  buildCartExtraWeight(reservation: Reservation): CartRequestPNRInt {
     let bookedCartInts = [];
     let ancillaries: AncillariesCartInt = { _meta: { class: 'BookedTravelerAncillaryCollection' }, _collection: [] };
-      const ancillariesCartInt: AncillaryCartInt = {
-        _meta: { class: 'ExtraWeightAncillary' },
-        legCode: reservation.flightSummary.legCode,
-        quantity: this.bagExtraWeight.bag.weightDifference,
-        ancillary: {
-          groupCode: this.bagExtraWeight.bag.groupCode,
-          type: this.bagExtraWeight.bag.extraWeightType,
+    const ancillariesCartInt: AncillaryCartInt = {
+      _meta: { class: 'ExtraWeightAncillary' },
+      legCode: reservation.flightSummary.legCode,
+      quantity: this.bagExtraWeight.bag.weightDifference,
+      ancillary: {
+        groupCode: this.bagExtraWeight.bag.groupCode,
+        type: this.bagExtraWeight.bag.extraWeightType,
 
-        },
-        totalWeight: this.bagExtraWeight.bag.extraWeight,
-        weightUnit: 'KG'
-      };
-      ancillaries._collection.push(ancillariesCartInt);
-      const bookedCartInt: BookedCartInt = {
-        _meta: {
-          class: 'BookedTraveler',
-        },
-        id: this.bagExtraWeight.passenger.id,
-        isSelectedToCheckin: true,
-        ancillaries: ancillaries,
-        segmentChoices: null,
-      }
-      bookedCartInts.push(bookedCartInt);
+      },
+      totalWeight: this.bagExtraWeight.bag.extraWeight,
+      weightUnit: 'KG'
+    };
+    ancillaries._collection.push(ancillariesCartInt);
+    const bookedCartInt: BookedCartInt = {
+      _meta: {
+        class: 'BookedTraveler',
+      },
+      id: this.bagExtraWeight.passenger.id,
+      isSelectedToCheckin: true,
+      ancillaries: ancillaries,
+      segmentChoices: null,
+    }
+    bookedCartInts.push(bookedCartInt);
 
-      let postData: CartRequestPNRInt = {
-        cartId: null,//this.reservation.flightSummary.cartId,
-        travelerInfo: {
-          _collection: bookedCartInts,
-          _meta: { class: 'BookedTravelerCollection' }
-        },
-        _meta: { class: 'CartPNRUpdate' }
-      };
-      return postData;
+    let postData: CartRequestPNRInt = {
+      cartId: null,//this.reservation.flightSummary.cartId,
+      travelerInfo: {
+        _collection: bookedCartInts,
+        _meta: { class: 'BookedTravelerCollection' }
+      },
+      _meta: { class: 'CartPNRUpdate' }
+    };
+    return postData;
   }
 
-  buildCartExtraWeight2(): CartRequestPNRInt {
+  /* Crear Build de sobrePeso en maletas Carry On  */
+  buildCarryOnExraWeight(reservation: Reservation): CartRequestPNRInt {
+    let { extraBags,carryOn } = this._globalService.getAncillaries();
+    const bags = [...extraBags,...carryOn]
+    let ancillaries: AncillariesCartInt = { _meta: { class: 'BookedTravelerAncillaryCollection' }, _collection: [] };
+    const bagsCarryOnExtraWeight = this.bagExtraWeight.bag////passenger.bagStackCarryon.filter(x => (x.typeBagWeight == TypeBagsWeight._10KG || x.typeBagWeight == TypeBagsWeight._15KG) && x.isExtraWeight);
+    debugger
+    for (let extra of bags) {
+      const bagExtraCarryOn = extra.type == bagsCarryOnExtraWeight?.type;
+      const ancillariesCartInt: AncillaryCartInt = {
+        _meta: { class: 'TravelerAncillary' },
+        legCode: reservation.flightSummary.legCode,
+        quantity: bagExtraCarryOn ? 1 : 0,
+        ancillary: extra,
+      };
+
+      ancillaries._collection.push(ancillariesCartInt);
+    }
+
+    const bookedCartInts: BookedCartInt[] = [{
+      _meta: {
+        class: 'BookedTraveler',
+      },
+      id: this.bagExtraWeight.passenger.id,
+      isSelectedToCheckin: true,
+      ancillaries: ancillaries,
+      segmentChoices: null,
+    }]
+
+    let postData: CartRequestPNRInt = {
+      cartId: null,
+      travelerInfo: {
+        _collection: bookedCartInts,
+        _meta: { class: 'BookedTravelerCollection' }
+      },
+      _meta: { class: 'CartPNRUpdate' }
+    };
+    return postData;
+  }
+
+  buildCartExtraWeight2(): CartRequestPNRInt { //deprecada
     let reservation = this._globalService.getReservation();
     let bookedCartInts = [];
     this._passengerService.getPassengerSelection().map(passenger => {
@@ -281,7 +350,7 @@ export class CartService {
         };
         ancillaries._collection.push(ancillariesCartInt);
       }
-      if(ancillaries._collection.length > 0){
+      if (ancillaries._collection.length > 0) {
         const bookedCartInt: BookedCartInt = {
           _meta: {
             class: 'BookedTraveler',
@@ -306,50 +375,6 @@ export class CartService {
     return postData;
   }
 
-  /*
-  buildCartBags(): CartRequestPNRInt {
-    let { extraBags } = this._globalService.getAncillaries();
-
-    const bookedCartInts = this._passengerService.getPassengerSelection().map(passenger => {
-      let ancillaries: AncillariesCartInt = { _meta: { class: 'BookedTravelerAncillaryCollection' }, _collection: [] };
-      const bags25kgToPay = passenger.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._25KG && x.statusBag == StatusBag.TO_PAY);
-
-      for (let extra of extraBags) {
-        const bagToPay = bags25kgToPay.find(x => x.order == extra.order && x.typeBagWeight == TypeBagsWeight._25KG && x.statusBag == StatusBag.TO_PAY);
-        const ancillariesCartInt: AncillaryCardInt = {
-          _meta: { class: 'TravelerAncillary' },
-          legCode: '',
-          quantity: bagToPay ? 1 : 0,
-          ancillary: extra,
-        };
-        const bagPaid = passenger.bagStack.find(bag=> bag.commercialName == extra.commercialName && bag.paid)
-        if(!bagPaid){ // si ya esta pagada se omite enviar en el arreglo
-          ancillaries._collection.push(ancillariesCartInt);
-        }
-      }
-      const bookedCartInt: BookedCartInt = {
-        _meta: {
-          class: 'BookedTraveler',
-        },
-        id: passenger.id,
-        isSelectedToCheckin: true,
-        ancillaries: ancillaries,
-        segmentChoices: null,
-      }
-      return bookedCartInt;
-    });
-
-    let postData: CartRequestPNRInt = {
-      cartId: null,//this.reservation.flightSummary.cartId,
-      travelerInfo: {
-        _collection: bookedCartInts,
-        _meta: { class: 'BookedTravelerCollection' }
-      },
-      _meta: { class: 'CartPNRUpdate' }
-    };
-    return postData;
-  }*/
-
 
   removeBagsToCart() {
     this.removeStackBagsToPay();
@@ -366,7 +391,7 @@ export class CartService {
   removeStackBagsExtraWeight() {
     this.stackBagsToPay = [];
     this._passengerService.getPassengerSelection().map(x => {
-      x.bagStack.map(bag=> {
+      x.bagStack.map(bag => {
         bag.isExtraWeight = false;
         bag.extraWeight = 0;
         bag.weightDifference = 0;

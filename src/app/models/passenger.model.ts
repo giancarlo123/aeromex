@@ -672,7 +672,7 @@ export class Passenger {
         seat.code = seat_.code.charAt(0) == "0" ? seat_.code.substring(1, seat_.code.length) : seat_.code;
         seat.paidSeat = x.paidSeat;
         if (seat.paidSeat) { //Asiento pagado
-          seat.currency = x.seatCost.currencyCode;
+          //seat.currency = x.seatCost.currencyCode;
           seat.status = SeatPassangerEstatus.PAID;
         } else {
           seat.status = SeatPassangerEstatus.ASSIGNED;
@@ -713,6 +713,30 @@ export class Passenger {
       var seat = this.seats[seatIndex];
       this.apiSeats.push({ "code": seat.code });
     }
+
+    this.seats = [{
+      "code": "7D",
+      "currency": {
+          "_meta": {
+              "class": "CurrencyValue"
+          },
+          "currencyCode": "MXN",
+          "base": 491,
+          "taxDetails": {
+              "MXA": 79
+          },
+          "totalTax": 79,
+          "taxDetailsRefundable": {},
+          "totalTaxRefundable": 0,
+          "subTotal": 0,
+          "total": 570,
+          "totalCPPoints": 0
+      },
+      "status": 3,
+      "paidSeat": false,
+      "paymentDue": false,
+      "segmentCode": "MEX_CUN_AM_2024-03-16_1055"
+  }]
   }
 
   public getStatusSeatPreview() {

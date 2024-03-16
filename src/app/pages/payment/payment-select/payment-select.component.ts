@@ -96,8 +96,8 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
     this.subs.push(subsPaymentDevice);
   }
 
-  initListenUrl(){
-    this._urlService.previousUrl$.subscribe(url=>{
+  initListenUrl() {
+    this._urlService.previousUrl$.subscribe(url => {
       this.previousUrl = url;
     })
   }
@@ -111,7 +111,9 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
       case TYPE_CART_PURCHARSE.EXTRA_WEIGHT:
         this.buildCartExtraWeight();
         break;
-
+      case TYPE_CART_PURCHARSE.EXTRA_WEIGHT_CARRY_ON:
+        this.buildCarryOnExraWeight();
+        break;
       case TYPE_CART_PURCHARSE.ONLY_SEATS:
 
         break;
@@ -130,6 +132,10 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
     this.cartPnrUpdate(this._cartService.buildCartExtraWeight(this.reservation));
   }
 
+  buildCarryOnExraWeight() {
+    this.cartPnrUpdate(this._cartService.buildCarryOnExraWeight(this.reservation));
+  }
+
   sendRemoveCartPurcharse() {
     const typeCartPurcharse = this._cartService.getTypeCartPurchase();
     switch (typeCartPurcharse) {
@@ -141,7 +147,10 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
         this.cartPnrUpdate(this._cartService.buildCartExtraWeight(this.reservation));
         this._cartService.removeStackBagsExtraWeight();
         break;
-
+      case TYPE_CART_PURCHARSE.EXTRA_WEIGHT_CARRY_ON:
+        this.cartPnrUpdate(this._cartService.buildCarryOnExraWeight(this.reservation));
+        //this._cartService.removeStackBagsExtraWeight();
+        break;
       case TYPE_CART_PURCHARSE.ONLY_SEATS:
 
         break;

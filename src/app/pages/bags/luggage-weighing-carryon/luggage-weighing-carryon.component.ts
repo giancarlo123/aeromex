@@ -2,12 +2,14 @@ import { formatCurrency } from '@angular/common';
 import { Component, OnInit, LOCALE_ID, Inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { TypeBagsWeight, FARES_FAMILY, StatusBag } from '@app/enums';
-import { BagAncillarieInt, BagPassangerInt } from '@app/interfaces';
+import { BagAncillarieInt, BagPassangerInt, ErrorInt } from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
+import { BagsService } from '@app/services/bags.service';
 import { CartService } from '@app/services/cart.service';
 import { ScaleDeviceService } from '@app/services/devices/scale-device.service';
 import { GlobalsService } from '@app/services/globals.service';
+import { MessagesService } from '@app/services/messages.service';
 import { TranslateService } from '@ngx-translate/core';
 import {PassengerService} from "@services/passenger.service";
 // import { error } from 'console';
@@ -59,7 +61,9 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
     private _apiService: ApiService,
     private _scaleService: ScaleDeviceService,
     private _passengerService: PassengerService,
-    private _cartService: CartService
+    private _cartService: CartService,
+    private _bagService: BagsService,
+    private _message: MessagesService
   ) { }
 
   //#region Functions internals
@@ -111,20 +115,22 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
     });
   }
 
-  /* checkIn() {
-    this._apiService.checkin(this.reservation.flightSummary.cartId, null, null, null, null).subscribe({
-      next: (res) => {
-        this._globalService.setBoardingPassPrinter(res);
-        this._router.navigate(['/printingBoardinPasses']);
+  getIssueBagTag( passenger: Passenger, bag: BagPassangerInt, cartId: string) {
+    this._bagService.getissueBagTag( passenger, bag, cartId ).subscribe({
+      next: (value) => {
+        this._bagService.issueBagTag = value
+        this._router.navigate(['review-bags/print-bagtag'])
       },
-      complete: () => { this.loading = false; },
-      error: (error) => { }
-    });
-  } */
+      error: (error: ErrorInt) => {
+        this._message.error({ error: error },error?.error?.code,'',{})
+      },
+      complete: () => {}
+    })
+  }
   //#endregion Apis
 
   getCurrentPassenger() {
-    this.currentPassenger = this.passengerSelected.filter(x => x.bagStackCarryon.find(bag => bag.selected))[this.currentNumberWeightBag - 1];
+    this.currentPassenger = this.passengerSelected.filter(x => x.bagStackCarryon.find(bag => bag.selected && !bag.used))[this.currentNumberWeightBag - 1];
   }
 
   getCurrentBag() {
@@ -225,6 +231,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
 
       if (this.weight > 10 && this.weight <= 15) {
         this.currentBag.currency = this.extraBagsCarryon[0].currency;
+        this.currentBag.type = this.extraBagsCarryon[0].type;
         this.currentBag.isExtraWeight = true;
         this._cartService.setBagExtraWeight(this.currentBag,this.currentPassenger);
         this.routeExtraWeight = '/payment/paymentSelect';
@@ -280,14 +287,15 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
     this.currentBag.weightBag = this.weight;
     this.currentBag.used = true;
 
-    if (this.currentNumberWeightBag < this.passengerSelected?.length) {
+    this.getIssueBagTag(this.currentPassenger,this.currentBag,this.reservation.flightSummary.cartId)
+    /*if (this.currentNumberWeightBag < this.passengerSelected?.length) {
       this.currentNumberWeightBag += 1;
       this.getCurrentPassenger();
       this.getCurrentBag();
       this.weight = 0;
     } else {
       console.log('Ultimo pasajero');
-    }
+    }*/
   }
 
   onBack() {
