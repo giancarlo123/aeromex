@@ -1,0 +1,9 @@
+<button
+  class="AmCalendarItem"
+  [disabled]="objCalendar.disabled"
+  [ngClass]="{'AmCalendarItem-currentDay': objCalendar.selected }"
+>
+  <span class="AmCalendarItem-number fs-24px fw-medium-x">
+    {{ objCalendar.date.toDate() | date: 'd' }}
+  </span>
+</button>

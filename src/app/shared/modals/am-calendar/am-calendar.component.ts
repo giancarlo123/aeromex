@@ -1,0 +1,94 @@
+import { Component, OnInit } from '@angular/core';
+import { Calendar } from '@app/interfaces/calendar.interface';
+import moment from 'moment';
+
+@Component({
+  selector: 'am-calendar',
+  templateUrl: './am-calendar.component.html',
+  styleUrls: ['./am-calendar.component.scss']
+})
+export class AmCalendarComponent implements OnInit {
+
+  calendarMatrix: Calendar[][];
+  currentDate: Date;
+  /* currentMonth: number;
+  currentYear: number; */
+  // months: string[];
+
+  dayOfMonth: Array<Calendar>;
+
+  constructor() {
+  }
+
+  ngOnInit() {
+    this.currentDate = new Date;
+   /*  this.currentMonth = currentDate.month();
+    this.currentYear = currentDate.year(); */
+
+    const firstDay = this.onSelectDay();
+    this.dayOfMonth = this.onSelectMonth(firstDay);
+    this.calendarMatrix = this.transformMatrix(this.dayOfMonth, 7);
+  }
+
+  onSelectDay() {
+    const date = moment();
+    const newDate = moment({day: 1, month: moment().month(), year: date.year()});
+    const array = [moment(newDate)];
+    
+    /* for (let i = 0; i <= 10; i++) {
+      newDate.add(1, "month");
+      array.push(moment(newDate));
+    } */
+
+    return newDate;
+  }
+
+  onSelectMonth(firstDay): Array<Calendar> {
+    const date = moment(firstDay);
+    const calendar = date.daysInMonth();
+    const initDay = date.weekday();
+    const complete = initDay - 1;
+
+    const initDate = moment(firstDay).subtract(complete, "d");
+    const array = [moment(initDate)];
+    const lastDay = moment(firstDay).add((calendar - 1), "d");
+
+    while (initDate.toDate() <= lastDay.toDate()) {
+      initDate.add(1, 'd');
+      array.push(moment(initDate));
+    }
+
+    const x = 35 - array.length;
+
+    for (let i = 0; i < x; i++) {
+      array.push(null);
+    }
+
+    return array.map((m) => {
+      if (m) {
+        console.log('objCalendar +++++ ', m);
+    
+        console.log('this.currentDate  ++++++ ', this.currentDate);
+        
+        return {
+          selected: this.currentDate == m.toDate(),
+          disabled: m.toDate() < this.currentDate,
+          date: m,
+        }
+      }
+
+      return null;
+    });
+  }
+
+  transformMatrix(array, columns) {
+    let matrix = [];
+
+    while (array.length) {
+      matrix.push(array.splice(0, columns));
+    } 
+
+    return matrix;
+  }
+
+}

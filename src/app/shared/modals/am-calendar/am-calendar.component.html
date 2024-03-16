@@ -1,0 +1,37 @@
+<div class="AmCalendar">
+  <div class="AmCalendar-header">
+    <span class="fs-32px fw-medium-x lh-42px">{{ 'Selecciona una fecha, para tu nuevo vuelo' }}</span>
+    <img alt="" src="../../../../assets/images/close-X.svg" />
+  </div>
+  <div class="AmCalendar-body">
+    <div class="AmCalendar-months">
+    </div>
+    <div class="AmCalendar-days">
+      <h3>Marzo</h3>
+      <div class="AmCalendar-contentDays">
+        <table class="AmCalendar-table">
+          <thead>
+            <tr>
+              <th class="fs-24px fw-regular lh-32px"
+                *ngFor="let dayWeek of ['Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab', 'Dom']"
+              >
+                {{ dayWeek }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let week of calendarMatrix">
+              <td *ngFor="let day of week">
+                <am-calendar-item
+                  class="AmCalendar-dayItem"
+                  [calendar]="day"
+                  [currentDate]="currentDate"
+                ></am-calendar-item>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

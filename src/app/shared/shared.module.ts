@@ -78,6 +78,10 @@ import { AmSeatPlaneComponent } from './components/am_plane_config/am-seat-plane
 import { AmMapPlaneComponent } from './components/am_plane_config/am-map-plane/am-map-plane.component';
 import { AmFlightItineraryComponent } from './components/am-flight-itinerary/am-flight-itinerary.component';
 import { AmScrollDirective } from '@app/directives/am-scroll-directive';
+import { AmCalendarComponent } from './modals/am-calendar/am-calendar.component';
+import { AmCalendarItemComponent } from './components/am-calendar/am-calendar-item/am-calendar-item.component';
+import { AmCalendarMonthComponent } from './components/am-calendar/am-calendar-month/am-calendar-month.component';
+
 @NgModule({
   declarations: [
     NavbarComponent,
@@ -160,7 +164,10 @@ import { AmScrollDirective } from '@app/directives/am-scroll-directive';
     AmSeatPlaneComponent,
     AmMapPlaneComponent,
     AmFlightItineraryComponent,
-    AmScrollDirective
+    AmScrollDirective,
+    AmCalendarComponent,
+    AmCalendarItemComponent,
+    AmCalendarMonthComponent
   ],
     exports: [
         NavbarComponent,
@@ -236,7 +243,10 @@ import { AmScrollDirective } from '@app/directives/am-scroll-directive';
         AmRowPlaneComponent,
         AmMapPlaneComponent,
         AmFlightItineraryComponent,
-        AmScrollDirective
+        AmScrollDirective,
+        AmCalendarComponent,
+        AmCalendarItemComponent,
+        AmCalendarMonthComponent
     ],
   imports: [
     TranslateModule,
