@@ -13,6 +13,7 @@ export class PaymentDeviceService implements DeviceInt{
   device: Device;
   listen$: BehaviorSubject<any> = new BehaviorSubject(null);
   errorTypes: Array<string> = ['DECLINED', 'FAILURE', 'CANCEL'];
+
   constructor(private cussServ: CussService) {
     if (cussServ.getDeviceManager()){
       this.device = cussServ.getDeviceManager().getDevice(deviceIds.PAYMENT);
@@ -185,7 +186,6 @@ export class PaymentDeviceService implements DeviceInt{
     const reference = this.getReference(name, KioskID, PNR);
     console.log('[PAYMENT_AMOUNT]', reference, amount, this );
 
-    // amount = 1;
     this.device.set('OPCODE', reference.substring(0, 27));
     this.device.set('AMOUNT', amount);
   }

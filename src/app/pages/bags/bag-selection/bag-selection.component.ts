@@ -250,10 +250,10 @@ export class BagSelectionComponent implements OnInit {
            rficSubcode: '',
            typeBagWeight: TypeBagsWeight._25KG,
            paid: false,
-           statusBag: StatusBag.TO_PAY,
+           statusBag: StatusBag.REDEEMED_APPLIED,
            currency: acillary?.currency || undefined
          }
-         passenger.bagStack.push(newAncillary)
+         passenger.bagStack.push(newAncillary);
        }
      })
   }

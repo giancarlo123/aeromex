@@ -97,7 +97,6 @@ export class FlightInfoComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    debugger
     this.getPassengers(this.global.getPNRLookup());
     this.getSeapMap();
     this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary)
@@ -211,7 +210,6 @@ export class FlightInfoComponent implements OnInit {
   }
 
   validateShowBannerFrontDesk(passengers, flightSummary) {
-    debugger
     let statusOnClosed = flightSummary.checkinStatus === CHECKIN_STATUS.CLOSED;
     let airport = Airports.findAriportByCode(flightSummary.departureAirport);
     let nationalAirport = airport && airport.country3 === "MEX";
@@ -226,7 +224,6 @@ export class FlightInfoComponent implements OnInit {
   }
 
   findPaxMexInternationalDestinatination(passengers: Passenger[]) {
-    debugger
     return !!passengers.find((pax) => pax.travelDocument && pax.travelDocument.nationality === "MX");
   }
 

@@ -173,8 +173,8 @@ export class CartService {
       let bagsAncillaries = [...extraBags, ...carryOn]
       let bagsToPnr = [];
       for (let bag of bagsAncillaries) { ///omitimos las maletas pagadas para que no se envien en el payload
-        if (!passenger.bagStack.find(x => x.type == bag.type && x.paid) &&
-          !passenger.bagStackCarryon.find(x => x.type == bag.type && x.paid)) {
+        if (!passenger.bagStack.find(x => x.type == bag.type && (x.paid || x.statusBag == StatusBag.REDEEMED_APPLIED)) &&
+          !passenger.bagStackCarryon.find(x => x.type == bag.type && (x.paid || x.statusBag == StatusBag.REDEEMED_APPLIED))) {
           bagsToPnr.push(bag);
         }
       }
