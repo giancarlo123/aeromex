@@ -57,15 +57,22 @@
   }
 
   &-close {
-    position: absolute;
+    /*position: absolute;
     right: 35px;
-    top: 35px;
+    top: 35px;*/
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    padding: 10px 20px;
   }
 
   &-image {
-    margin: 30px auto;
+    margin: 10px auto;
     height: 180px;
     width: 180px;
+    img {
+      width: 180px;
+    }
   }
 }
 

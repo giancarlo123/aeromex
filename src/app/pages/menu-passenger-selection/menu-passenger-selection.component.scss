@@ -1,3 +1,4 @@
+@import 'variables';
 .AMMenuPassengerSelecction_content_title {
   height: 90px;
   padding: 10px 80px 10px 80px;
@@ -26,7 +27,26 @@
     align-self: stretch;
     flex-direction: column;
     transition: all 0.2s ease-in-out;
+    .banner_card{
+      align-items: center;
+      background: rgb($blue-dark, 0.8);
+      border-radius: 4px 4px 0 0;
+      display: flex;
+      height: 44px;
+      left: 0;
+      padding: 0 10px;
+      position: absolute;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
 
+      img {
+        display: inline-block;
+        margin-right: 10px;
+        width: 18px;
+
+      }
+    }
     .image_card {
       display: flex;
       justify-content: center;
@@ -53,6 +73,10 @@
   }
 }
 
+.AMMenuPassengerSelecction_card_bags {
+  position: relative
+}
+
 .AMMenuPassengerSelecction_flyInfo_container {
   display: flex;
   padding: 20px 80px;
@@ -71,5 +95,8 @@
   width: 1px;
   background: #F7F7F7;
   height: 100%;
+}
 
+.disabled {
+  filter: grayscale(0.45);
 }

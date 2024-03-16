@@ -3,6 +3,7 @@ import {Observable, Subject, timer} from 'rxjs';
 import {map } from 'rxjs/operators';
 import {GlobalsService} from "./globals.service";
 import { environment } from '@env/environment';
+import {AdminService} from "@services/admin.service";
 @Injectable({
   providedIn: 'root'
 })
@@ -10,17 +11,21 @@ export class ChangeLangService {
   change: Observable <Date>;
   infoLang$ = new Subject<any>();
   index = 0;
-  languages = environment.languages;
+  languages = [];
   constructor(
-    // private globalServ: GlobalsService
+    private _globals: GlobalsService,
+    private _admin: AdminService
   ) {
+    const langAccepted = this._admin.admin.LOCALES;
+    this.languages = this._globals.languages
+      .filter((res) => langAccepted.indexOf(res.text) > -1);
     this.change = timer(0, 28000 ).pipe( map (() => new Date()));
   }
   changeLang(reset: number = 0): Observable<any> {
-    const keys = Object.keys(this.languages)
+    const keys = this.languages
     this.change.subscribe( () => {
       this.index++;
-      const lang = keys[this.index];
+      const lang = keys[this.index].id;
       this.infoLang$.next(lang);
       if(this.index === keys.length) {
         this.index = reset;

@@ -52,6 +52,7 @@ export enum TypesErrors {
   PREMIER_TYPE_WITHOUT_BAGGAGE,
   PREMIER_TYPE_WITH_BAGGAGE,
   PREMIER_TYPE_ADD,
+  LIMIT_BAGS,
 }
 
 export enum CodesError{

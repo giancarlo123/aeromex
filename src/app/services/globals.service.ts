@@ -50,7 +50,7 @@ export class GlobalsService {
       }
       ,
       {
-        id: 'ko-KR',
+        id: 'kr-KR',
         text: '한국어'
       }
     ];
