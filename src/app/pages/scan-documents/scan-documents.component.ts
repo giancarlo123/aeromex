@@ -84,7 +84,8 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
       const passportSub = this._passportReaderServ.listen().subscribe({
         next: (passportInfo) => { this.successReadPassport(passportInfo) },
         error: (err) => {
-          this._messages.errorMessage({ title: 'Errror', text: err.toString(), typesError: TypesErrors.PP_SCAN_FAIL })
+          //this._messages.errorMessage({ title: 'Errror', text: err.toString(), typesError: TypesErrors.PP_SCAN_FAIL })
+          this._messages.errorMessage({ title: err.error.code, text: err.error.msg })
         }
       });
       this.subs.push(passportSub);

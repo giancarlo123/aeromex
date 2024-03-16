@@ -21,6 +21,7 @@ export class MessagesService {
     confirmButtonText: 'OK',
     focusConfirm: true,
     customClass: {
+      container: 'am-alert-container',
       actions: 'am-alert-footer',
       content: 'am-alert-content',
       confirmButton: 'am-alert-button am-alert-button-confirm',
