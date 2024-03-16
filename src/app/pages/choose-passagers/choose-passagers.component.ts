@@ -14,6 +14,7 @@ import { ApiService } from "@services/api.service";
 import { PassengerService } from '@app/services/passenger.service';
 import { PAX_TYPE } from '@app/enums';
 import { AdminService } from "@services/admin.service";
+
 @Component({
   standalone: true,
   selector: 'app-choose-passagers',
@@ -24,6 +25,7 @@ import { AdminService } from "@services/admin.service";
     CommonModule
   ]
 })
+
 export class ChoosePassagersComponent implements OnInit {
   continue: boolean;
   fareFamily: string = '';
@@ -51,21 +53,23 @@ export class ChoosePassagersComponent implements OnInit {
     private apiService: ApiService,
     private _passengerService: PassengerService,
     private adminService: AdminService
-  ) {
-    this.passengers = global.getPassengers();
-    this.selectedTrip = global.getSelectedTrip();
-    this.pnr = global.getPNRLookup();
-    this.reservation = global.getReservation();
-
-  }
+  ) {}
 
   ngOnInit(): void {
+    this.initPage();
+  }
+
+  initPage(){
+    this.passengers = this.global.getPassengers();
+    this.selectedTrip = this.global.getSelectedTrip();
+    this.pnr = this.global.getPNRLookup();
+    this.reservation = this.global.getReservation();
+
     this.fareWeight = this.passengers[0]?.freeBaggageAllowance?.carryOnWeightKG;
     this.fareImage = this.selectedTrip.fareFamily != null ? this.selectedTrip.fareFamily : 'CLASSIC';
     this.fareImageIcon = this.selectedTrip.fareFamily !== 'PREMIER' ? this.fareImage : 'PREMIER_CROWN';
     this.continue = true;
     this.isDisable = false;
-    this.selectedTrip.fareFamily
     this.updateContinueButton();
     this._passengerService.setPositionCurrentPassenger(0);
 
