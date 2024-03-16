@@ -80,8 +80,8 @@ export class MessagesService {
    opts: OptsErrorModal
    ) {
 
-    const msg = (message && message.error?.error?.msg)  ?? message.error.msg;
-    const uuid = (message && message.error?.error?.uuid) ?? message.error?.uuid;
+    const msg = message && message.error?.error?.msg;
+    const uuid = message && message.error?.error?.uuid;
 
    return this.showErrorMessage(code,uuid,subject,msg,opts);
   }
@@ -94,12 +94,15 @@ export class MessagesService {
             const arrayCode = code && errors.filter(x => x.code == code)
              titleError = arrayCode && arrayCode[0][currentLanguage].title;
              messageError = arrayCode && arrayCode[0][currentLanguage].message;
-          }else if(subject == '' || subject == null){
+          }else if(subject === '' || subject === null){
             titleError = '';
             messageError = msg;
-          } else {
+          } else if(getTextError(subject)){
             titleError = getTextError(subject).title;
             messageError = getTextError(subject).text;
+          } else {
+            titleError = getTextError(TypesErrors.GENERIC_ERROR).title;
+            messageError = subject;
           }
 
           const modalRef = this.modalService.open(ErrorsModalComponent, {

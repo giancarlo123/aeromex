@@ -189,7 +189,18 @@ this._globalService.language$.subscribe( {
         this.slidesLang = res[lang];
       },
       error: (err) => {
-        // this._messages.error(error);
+         this._messages.error(null,null,err.message,
+         {
+           backgroundColorModal: 'am-light',
+           showButton: true,
+           showIconImage: false,
+           urlIconImage: '',
+           buttonCopy: 'Ok',
+           colorFontButton: 'white-font',
+           backGroundButton:'search-bg',
+           fontWeightTitleError: '600',
+           sizeModal:'lg900'
+         });
       }
     })
   }
