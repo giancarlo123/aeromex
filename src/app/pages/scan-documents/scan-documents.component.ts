@@ -63,7 +63,7 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     this.fileVideo =
       this.typeDocument === DocumentTypeScan.PASSPORT
         ? 'AmKioskoPasaporteEmbross_'
-        : 'AmKioskoBoletoEmbross';
+        : 'AmKioskoBoletoEmbross_cel';
     this.initDevice();
   }
 
