@@ -26,7 +26,9 @@ export class ChangeLangService {
     this.change.subscribe( () => {
       this.index++;
       const lang = keys[this.index].id;
-      this.infoLang$.next(lang);
+      if(lang){
+        this.infoLang$.next(lang);
+      }
       if(this.index === keys.length) {
         this.index = reset;
       }

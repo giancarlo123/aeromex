@@ -103,10 +103,10 @@ export class FlightInfoComponent implements OnInit {
     this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary)
   }
   onContinue(): void {
-    this.router.navigate(['choose-passagers'])//(['/pax/usPerson/questionUsPerson']);
+    this.router.navigate(['/choose-passagers'])//(['/pax/usPerson/questionUsPerson']);
   }
   onBack() {
-    this.router.navigate(['pnr-lookup']);
+    this.router.navigate(['/pnr-lookup']);
   }
   getAirports() {
 
