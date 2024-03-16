@@ -70,7 +70,6 @@ export class ChoosePassagersComponent implements OnInit {
     this.fareImageIcon = this.selectedTrip.fareFamily !== 'PREMIER' ? this.fareImage : 'PREMIER_CROWN';
     this.continue = true;
     this.isDisable = false;
-    this.selectedTrip.fareFamily
     this.updateContinueButton();
     this._passengerService.setPositionCurrentPassenger(0);
 
