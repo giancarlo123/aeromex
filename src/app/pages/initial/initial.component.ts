@@ -19,6 +19,8 @@ import { TypesErrors } from "@enums/errors.enum";
 import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE } from '@app/enums';
 import { Segment } from '@app/models/cart/segment.model';
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
+import { AdvertisingService } from '@app/services/advertising.service';
+
 
 @Component({
   standalone: true,
@@ -32,7 +34,7 @@ import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 })
 export class InitialComponent implements OnInit, OnDestroy {
   changeLangSub: Subscription;
-  image = `${environment.cmsUrl}/sites/default/files/CheckedBaggage_totem-v2_0.png`;
+  image = environment.urlWeb;
   image1 = `../../../assets/images/home/Ellipse25Image1.png`;
   image2 = `../../../assets/images/home/Ellipse2526.png`;
   image3 = `../../../assets/images/home/Ellipse2527.png`;
@@ -46,6 +48,8 @@ export class InitialComponent implements OnInit, OnDestroy {
   interval: any;
   cmsSuscribe: Subscription;
   subs: Subscription[] = [];
+  slidesLang = [];
+
   constructor(
     private _router: Router,
     private imagesServ: ImagesCmsService,
@@ -57,14 +61,21 @@ export class InitialComponent implements OnInit, OnDestroy {
     private _messages: MessagesService,
     private _barcodeServ: BarcodeDeviceService,
     private _passportReaderServ: PassportReaderDeviceService,
-    private _lookUpPnrService: LookUpPnrService
+    private _lookUpPnrService: LookUpPnrService,
+    private _advertising: AdvertisingService,
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
     }) */
   }
-
+ 
   ngOnInit(): void {
+this._globalService.language$.subscribe( {
+  next: (id )=> {
+    this.advertising(id)
+    }
+})
+
     this._globalService.clearAll()
     this.keyboardServ.destroy();
     const cmsSuscribe = this.imagesServ.connectCms().subscribe(res => {
@@ -172,6 +183,20 @@ export class InitialComponent implements OnInit, OnDestroy {
     })
   }
 
+  advertising(lang: string) {
+    this._advertising.getAdvertising().subscribe({
+      next:(res) => {
+        this.slidesLang = res[lang];
+      },
+      error: (err) => {
+        // this._messages.error(error);
+      }
+    })
+  }
+
+  removeElementsString(eleString) {
+    return eleString.replace(/<\/?[^>]+(>|$)/g, "")
+  }
   //#endregion Apis
 
 

@@ -51,20 +51,19 @@ p.checkin-title {
 }
 
  .am-message-info {
-  justify-content: space-between;
-  width: 88.282%;
-  height: 430px;
+ 
+  display: flex;
+ gap: 14px;
   // margin: 80px auto;
   // padding: 62px;
-  margin-left: 80px;
-  margin-right: 80px;
-  padding-left: 62px;
-  padding-right: 62px;
+ margin: 0 80px;
+  // padding-left: 62px;
+  // padding-right: 62px;
   border-style:none;
 }
 
 .image-size{
-  margin-right: -10px;
+  margin-bottom: 20px;
 }
 
 .text-formart{
@@ -72,7 +71,22 @@ p.checkin-title {
 }
 
 .line {
-  border-bottom: 1px solid white;
-  height: 320px;
+  border-top: 1px solid white;
+    padding: 30px 0;
+    width: 84%;
+    margin: 0 auto;
 }
 
+.fs-27px {
+  font-size: 27px;
+}
+
+.fs-46px {
+  font-size: 46px;
+}
+
+.slider-subTitle {
+  width: 80%;
+  display: flex;
+  align-items: center;
+}

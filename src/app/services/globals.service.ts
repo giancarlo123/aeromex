@@ -13,11 +13,13 @@ import {
   BoardingPassResponseInt
 } from '@interfaces/';
 import { TranslateService } from '@ngx-translate/core';
+import {  BehaviorSubject } from "rxjs";
 
 @Injectable({
   providedIn: 'root'
 })
 export class GlobalsService {
+  language$ = new BehaviorSubject<string>('es_MX');
   languages: Array<LanguagesInt> =
     [
       {
