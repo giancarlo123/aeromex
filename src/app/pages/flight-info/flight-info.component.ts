@@ -13,8 +13,8 @@ import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import {SeatsService} from "@services/seats.service";
 import {SeatMap} from '@app/models/seatMap.model';
-import {FLIGHT_STATUS} from "@app/enums";
-import {FlightSummary} from "@app/models";
+import {CHECKIN_STATUS, FLIGHT_STATUS} from "@app/enums";
+import {Airports, FlightSummary, Passenger} from "@app/models";
 
 @Component({
   standalone: true,
@@ -35,9 +35,11 @@ export class FlightInfoComponent implements OnInit {
   status = '';
   flight = '';
   multiple = true;
-  nameImage=''
+  nameImage='';
+  reservation: Reservation;
   flightSummary: FlightSummary;
   connections = '';
+  showGoCouter: boolean = false;
   isChecked = false;
   isCheckedd = false;
   passengersList:any;
@@ -53,7 +55,8 @@ export class FlightInfoComponent implements OnInit {
       // obtenemos el trip seleccionado
       // console.log(global.getSelectedTrip(), 'global.getSelectedTrip();')
       this.selectedTrip = global.getSelectedTrip();
-      this.flightSummary = this.global.reservation.flightSummary;
+      this.reservation =  this.global.reservation;
+      this.flightSummary = this.reservation.flightSummary;
       console.log("[FLIGHTSUMMARY]: ", this.flightSummary)
     if ( this.flightSummary.segments.legType !== 'NON-STOP') {
       this.connections = this.connectionCities;
@@ -94,8 +97,10 @@ export class FlightInfoComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    debugger
     this.getPassengers(this.global.getPNRLookup());
-this.getSeapMap();
+    this.getSeapMap();
+    this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary)
   }
   onContinue(): void {
     this.router.navigate(['choose-passagers'])//(['/pax/usPerson/questionUsPerson']);
@@ -201,4 +206,25 @@ this.getSeapMap();
     const isEarlyCheckin = ineligibleReasons.find(ic => ic === 'TOO_EARLY_FOR_CHECKIN')
     return isEarlyCheckin? 'flightInfo.tooEarlyForCheckin': 'flightInfo.tooLateForCheckin';
   }
+
+  validateShowBannerFrontDesk(passengers, flightSummary) {
+    debugger
+    let statusOnClosed = flightSummary.checkinStatus === CHECKIN_STATUS.CLOSED;
+    let airport = Airports.findAriportByCode(flightSummary.departureAirport);
+    let nationalAirport = airport && airport.country3 === "MEX";
+    let isDomesticFlight = flightSummary.isDomestic;
+    let hasPaxMex = true;
+    let hasCheckin = passengers.find( pax => pax.checkinStatus);
+    if (hasCheckin){
+      hasPaxMex = this.findPaxMexInternationalDestinatination(passengers);
+    }
+    var showBannerFrontDesk = nationalAirport && !isDomesticFlight && !statusOnClosed;
+    return showBannerFrontDesk && hasPaxMex;
+  }
+
+  findPaxMexInternationalDestinatination(passengers: Passenger[]) {
+    debugger
+    return !!passengers.find((pax) => pax.travelDocument && pax.travelDocument.nationality === "MX");
+  }
+
 }

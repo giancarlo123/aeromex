@@ -1,4 +1,5 @@
-<app-navbar [showLanguagesButton]="false" [showShortIcon]="true" [showStartOver]="true"></app-navbar>
+<app-navbar [showLanguagesButton]="false" [showShortIcon]="true" [showStartOver]="true"
+            xmlns="http://www.w3.org/1999/html"></app-navbar>
 <section class="AMFlightInfo-section" appAmInactive >
   <div class="AMFlightInfo-image ">
     <!-- <img #imageRef src="assets/images/lugares/monterrey.png"
@@ -37,23 +38,29 @@
       <div class="opacity-50 fs-22px">Aborde</div>
       <div class="fs-42px">{{ getDateAbording() | date:'H:mm' }}</div>
     </div>
+
   </div>
   <!--Itinerary Component-->
 
   <app-am-flight-itinerary [segments]="flightSummary.segments"
       ></app-am-flight-itinerary>
-
+  <!-- Formato de estadística para mexicanos -->
+  <div *ngIf="showGoCouter && !flightStatus"
+       class="AMBannerMexicansDisclaimer d-flex flex-row justify-content-start align-items-center bg-am-darkblue py-3 px-5 text-am-white fs-22px">
+    <img src="../../../assets/images/infoBlue.svg" alt="info">
+    <label>
+      Al terminar de utilizar el quiosco, deberás dirigirte con un agente ubicado cerca del mostrador para llenar un formato estadístico. Solo aplica para viajeros mexicanos.
+    </label>
+  </div>
 </section>
 <am-flight-info-banner
   class="w-100"
-  *ngIf="flightStatus"
+  *ngIf="flightStatus && !showGoCouter"
   [typeError]="flightStatus"
 >
 
 </am-flight-info-banner>
-
 <app-am-footer
-
   [showBack]="true"
   [showContinue]="true"
   (continue)="onContinue()"

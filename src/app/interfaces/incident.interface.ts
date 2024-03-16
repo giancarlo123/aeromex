@@ -15,13 +15,13 @@ export interface IncidentInt {
 }
 
 export interface ErrorInt extends IncidentInt {
-  error: IncidentInt;
-  statusText: string;
-  message: string;
-  msg: string;
-  status: string;
-  code: string;
-  uuid: string;
+  error ?: IncidentInt;
+  statusText?: string;
+  message?: string;
+  msg?: string;
+  status?: string;
+  code?: string;
+  uuid?: string;
 }
 
 
@@ -49,6 +49,7 @@ export interface OptsErrorModal {
     backGroundButton?: BackgroundClassButton;
     sizeModal?: string;
     fontWeightTitleError? : string;
+    image?: string
 }
 export interface ContentHeaderErrorProps {
     header1: string;
