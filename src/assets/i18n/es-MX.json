@@ -31,8 +31,10 @@
   "ticketNumber": "Número de boleto",
   "space": "Espacio",
   "close": "Cerrar",
+  "accept": "Aceptar",
   "startOver": "Volver a empezar",
-
+  "important": "Importante",
+  "nextToCounter": "Para continuar con la documentación de tu equipaje acude a mostrador.",
   "goBack": "REGRESAR",
   "iAgree": "SÍ, ESTOY DE ACUERDO",
   "privacyPolicy": "Política de privacidad",

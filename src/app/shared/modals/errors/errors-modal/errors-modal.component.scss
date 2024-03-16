@@ -2,7 +2,7 @@
 
 .containerError {
   border-radius: 4px;
-  padding: 66px 32px;
+  padding: 40px 32px;
   margin: 0 auto;
   width: 95%;
   text-align: center;
@@ -54,7 +54,7 @@
   width: 270px;
   height: 70px;
   &-container {
-    display: flex; 
+    display: flex;
     justify-content: center;
   }
 }

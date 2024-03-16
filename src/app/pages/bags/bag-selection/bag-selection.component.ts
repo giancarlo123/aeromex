@@ -218,7 +218,6 @@ export class BagSelectionComponent implements OnInit {
   //#endregion Events
 
   private bagRedeem(passenger:Passenger,cartId: string, extraAncillaries: BagAncillarieInt[], tierLevel: string,legCode:string) {
-     debugger;
      this._bags.bagRedeem(passenger, cartId, extraAncillaries, tierLevel, legCode).subscribe({
        next: (res) => {
          const warning = res.warning;
