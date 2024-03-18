@@ -26,15 +26,9 @@ export class BagsDropOffResultComponent implements OnInit {
     this.passengerSelected = this._passegersServ.getPassengerSelection()
   }
 
-  onContinue() {
-    const flightSummary = this.flightSummary;
-    if (flightSummary.fareFamily === FARES_FAMILY.BASIC){
-      this._route.navigate(['/review-bags/bagSelectionCarryon'])
-    }
-
-  }
   get countPassengerSelected (): number {
-    return this.passengerSelected.length;
+    const totalPassenger = this.passengerSelected.filter(x=> x.bagStack.find(bag=> bag.selected && bag.used))?.length
+    return totalPassenger;
   }
 
   get countBagsDropOff ():  number {
@@ -46,4 +40,20 @@ export class BagsDropOffResultComponent implements OnInit {
   }
 
 
+  onBack(){
+    this._route.navigate(['/seat'])
+  }
+
+  onContinue() {
+    const flightSummary = this.flightSummary;
+    if (flightSummary.fareFamily === FARES_FAMILY.BASIC){
+      this._route.navigate(['/review-bags/bagSelectionCarryon'])
+    }else{
+      this._route.navigate(['/printingBoardinPasses'])
+    }
+  }
+
+  onFinish(){
+    this._route.navigate(['/'])
+  }
 }

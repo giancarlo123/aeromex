@@ -31,8 +31,10 @@
   "ticketNumber": "Número de boleto",
   "space": "Espacio",
   "close": "Cerrar",
+  "accept": "Aceptar",
   "startOver": "Volver a empezar",
-
+  "important": "Importante",
+  "nextToCounter": "Para continuar con la documentación de tu equipaje acude a mostrador.",
   "goBack": "REGRESAR",
   "iAgree": "SÍ, ESTOY DE ACUERDO",
   "privacyPolicy": "Política de privacidad",
@@ -490,7 +492,8 @@
     "scale": "Scale",
     "showIrops": "Show IROP",
     "showUSPerson": "Show USPerson",
-    "store": "Store"
+    "store": "Store",
+    "showSeatMap": "Show Seat Map"
   },
   "validationsForms": {
     "addressMatch": "Ingrese una dirección correcta",
@@ -533,23 +536,6 @@
       "passport_expiry": "Expiración",
       "nationality":"Nacionalidad"
     },
-    "visa": {},
-    "timatic": {
-      "typeStay": "Esta información es requerida,  favor de ingresarla."
-    },
-    "emergency-contact": {
-      "emergency_info": "Contacto de emergencia",
-      "emergency_info_optional": "Opcional",
-      "emergency_info_mandatory": "Obligatorio",
-      "emergency_info_opt_out": "No tengo contacto de emergencia",
-      "emergency_info_contact_name": "Nombre del contacto",
-      "emergency_info_country": "País",
-      "emergency_info_phine_number": "Teléfono",
-      "emergency_info_relationship": "Relación"
-    }
-    ,
-    "residence":{},
-    "passport":{},
     "visa":{
       "type": "Seleccione un tipo de visa",
       "numberVisa": "Esta información es requerida.  Por favor ingrésala.",
@@ -724,5 +710,26 @@
   },
   "baggageDropOff": {
     "title": ""
+  },
+  "frequent-flyer":{
+    "listPassenger":{
+      "title": "Programa de viajero frecuente",
+      "subtitle": "Elige los pasajeros que deseas ingresar al programa de viajero frecuente",
+      "header.table.colum1": "Pasajeros",
+      "header.table.colum2": "Programa de viajero frecuente",
+      "header.table.colum3": "Modificar",
+      "no.frequent.flyer.mumber": "No hay número de viajero frecuente",
+      "add": "Agregar"
+    },
+    "detail":{
+
+    }
+  },
+  "footer":{
+    "back": "REGRESAR",
+    "continue": "CONTINUAR",
+    "finish": "FINALIZAR",
+    "changeSeats": "CAMBIAR ASIENTOS",
+    "printingBoardingPasses": "IMPRIMIR PASE DE ABORDAR"
   }
 }

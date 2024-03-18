@@ -1,18 +1,20 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import { CartRequestPNRInt } from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
 import { GlobalsService } from '@app/services/globals.service';
 import { SeatsService } from '@app/services/seats.service';
 import { FLOW_FOOTER } from '@enums/index';
 import { TranslateService } from '@ngx-translate/core';
-import {PaymentDeviceService} from "@services/devices";
-import {CussService} from "@services/cuss.service";
-import {PassengerService} from "@services/passenger.service";
+import { PaymentDeviceService } from "@services/devices";
+import { CussService } from "@services/cuss.service";
+import { PassengerService } from "@services/passenger.service";
 import { CartService } from '@app/services/cart.service';
 import { unsubscribe } from '@app/utils';
-import { Subscription } from 'rxjs';
+import { Subscription, filter } from 'rxjs';
 import { AdminService } from '@app/services/admin.service';
+import { TYPE_CART_PURCHARSE } from '@app/enums/cart.enum';
+import { UrlService } from '@app/services/url.service';
 
 @Component({
   selector: 'app-payment-select',
@@ -28,7 +30,8 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
   cart: any;
   bagsCarryOnExtraWeight: any;
   subs: Subscription[] = [];
-  typePaymentCard:string;
+  typePaymentCard: string;
+  previousUrl: string = null;
   //#endregion Vars
 
   constructor(
@@ -39,10 +42,9 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
     private _paymentDevice: PaymentDeviceService,
     private _passengerService: PassengerService,
     private _cartService: CartService,
-    private _adminService: AdminService
-  ) {
-    this.reservation = _globalService.getReservation();
-  }
+    private _adminService: AdminService,
+    private _urlService: UrlService
+  ) { }
 
   ngOnInit(): void {
     this.initPage();
@@ -60,15 +62,15 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     this.cart = this._cartService.getCart();
-    console.log('cart ', this.cart);
-    this.sendBagsToCart();
+    this.sendCartPurcharse();
     this.enablePaymentDevice();
     this.initListenPaymentDevice();
+    this.initListenUrl()
   }
 
   enablePaymentDevice() {
     const name = this.passengerSelected[0].lastName
-    this._paymentDevice.enable(name,this.reservation.pnr,'1')
+    this._paymentDevice.enable(name, this.reservation.pnr, this.cart.total)
   }
 
   disablePaymentDevice() {
@@ -80,7 +82,7 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
   initListenPaymentDevice() {
     const subsPaymentDevice = this._paymentDevice.listen().subscribe({
       next: (event) => {
-        if(event?.action === '' || this._adminService.admin.Payment_And_Weighing_Test) {
+        if (event?.action === 'startTransaction' || this._adminService.admin.Payment_And_Weighing_Test) {
           this.enableContinue = true;
         }
       },
@@ -94,11 +96,65 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
     this.subs.push(subsPaymentDevice);
   }
 
+  initListenUrl(){
+    this._urlService.previousUrl$.subscribe(url=>{
+      this.previousUrl = url;
+    })
+  }
+
+  sendCartPurcharse() {
+    const typeCartPurcharse = this._cartService.getTypeCartPurchase();
+    switch (typeCartPurcharse) {
+      case TYPE_CART_PURCHARSE.ONLY_BAGS:
+        this.sendBagsToCart();
+        break;
+      case TYPE_CART_PURCHARSE.EXTRA_WEIGHT:
+        this.buildCartExtraWeight();
+        break;
+
+      case TYPE_CART_PURCHARSE.ONLY_SEATS:
+
+        break;
+
+      case TYPE_CART_PURCHARSE.SEATS_AND_BAGS:
+
+        break;
+    }
+  }
+
   sendBagsToCart() {
     this.cartPnrUpdate(this._cartService.buildCartBags());
   }
 
-  get isEnableContinue(){
+  buildCartExtraWeight() {
+    this.cartPnrUpdate(this._cartService.buildCartExtraWeight(this.reservation));
+  }
+
+  sendRemoveCartPurcharse() {
+    const typeCartPurcharse = this._cartService.getTypeCartPurchase();
+    switch (typeCartPurcharse) {
+      case TYPE_CART_PURCHARSE.ONLY_BAGS:
+        this._cartService.removeBagsToCart();
+        this.cartPnrUpdate(this._cartService.buildCartBags());
+        break;
+      case TYPE_CART_PURCHARSE.EXTRA_WEIGHT:
+        this.cartPnrUpdate(this._cartService.buildCartExtraWeight(this.reservation));
+        this._cartService.removeStackBagsExtraWeight();
+        break;
+
+      case TYPE_CART_PURCHARSE.ONLY_SEATS:
+
+        break;
+
+      case TYPE_CART_PURCHARSE.SEATS_AND_BAGS:
+
+        break;
+    }
+    const urlBack = this.previousUrl || '/review-bags/bagSelection';
+    this._router.navigate([urlBack]);
+  }
+
+  get isEnableContinue() {
     return (this.enableContinue && this.typePaymentCard) ? true : false
   }
   //#endregion Functions internals
@@ -109,7 +165,7 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
       next: (response) => {
         this.enableContinue = true;
       },
-      error:(error: any)=> {
+      error: (error: any) => {
         this.enableContinue = false;
       },
       complete: () => { },
@@ -122,11 +178,11 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
     this._router.navigate(['/payment/editCart']);
   }
 
-  onBack(){
-    this._router.navigate(['/review-bags/bagSelection']);
+  onBack() {
+    this.sendRemoveCartPurcharse();
   }
 
-  onContinuar(){
+  onContinuar() {
     this._router.navigate(['/payment/payment']);
   }
   //#endregion Events

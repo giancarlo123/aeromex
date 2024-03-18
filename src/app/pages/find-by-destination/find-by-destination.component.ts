@@ -65,11 +65,11 @@ export class FindByDestinationComponent implements OnInit {
   //#endregion Functions internals
 
   lookupPNR() {
+    this._keyboardServ.destroy();
     const form = this.destinationFromGroup;
     const toArray = this.pnrValue.split(' ');
     const to: string = toArray ? this.pnrValue.split(' ')[toArray.length - 1] : '';
     console.log(to);
-
     const from = 'MEX'
     const postData = { from, to, fname: this.firstNameValue.toLocaleUpperCase(), lname: this.lastNameValue.toLocaleUpperCase() }
     this._apiService.lookupPNRByDestination(postData).subscribe({

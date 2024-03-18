@@ -50,7 +50,7 @@ export class GlobalsService {
       }
       ,
       {
-        id: 'ko-KR',
+        id: 'kr-KR',
         text: '한국어'
       }
     ];
@@ -66,6 +66,9 @@ export class GlobalsService {
   reservation: Reservation | null = null;
   selectedSegment: Segment | null = null;
   ancillaries: ExtrasBagsAncillarieInt;
+
+  /* */
+  reloadPnr:boolean;
 
   constructor(
     private _traslateService: TranslateService,
@@ -297,7 +300,7 @@ export class GlobalsService {
     sessionStorage.setItem('ancillaries', JSON.stringify(ancillaries));
   }
 
-  getAncillaries() {
+  getAncillaries(): ExtrasBagsAncillarieInt {
     if (this.ancillaries) { return this.ancillaries; }
     let ancillariesStorage = sessionStorage.getItem('ancillaries');
     this.ancillaries = {}

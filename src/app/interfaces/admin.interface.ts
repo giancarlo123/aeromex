@@ -43,4 +43,5 @@ export interface AdminInt {
   USA_REQUIREMENTS: boolean;
   showIrops: boolean;
   showUSPerson: boolean;
+  showSeatMap: boolean;
 }

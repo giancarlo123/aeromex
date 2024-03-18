@@ -5,6 +5,6 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class ShortUUIDPipe implements PipeTransform {
   transform(uuid: string) {
-    return uuid.substr(0,16)
+    return uuid?.substring(0,16) ?? '';
   }
 }

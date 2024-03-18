@@ -5,6 +5,7 @@ import {environment} from "@env/environment";
 import {map} from "rxjs/operators";
 import {PassengerMapper} from "@mappers/passenger.mapper";
 import {GlobalsService} from "@services/globals.service";
+import { OPERATION_PAY } from '@app/enums/cart.enum';
 
 
 @Injectable({
@@ -14,31 +15,17 @@ export class PaymentService {
   private paymentInfo: PaymentInfoInt;
   constructor(
     private http: HttpClient,
-    private _globalService: GlobalsService
+    private _globalService: GlobalsService,
   ) { }
 
-  pay(cartId: string, payData: PaymentInfoInt, currencyCode: string, language = 'ES') {
-    const params = {
-      timeOfRequest: new Date().getTime().toString(),
-      pos: 'kiosk',
-      store: 'MX',
-      overrideTsa: 'true',
-      overrideDocv: 'true',
-      kioskId: 'ATOMEXK01',
-      uiVersion: '4.5.19-109',
-      languageUI: 'es_MX',
-      location: 'MEX',
-      currency: 'MXN',
-      paymentEnabled: 'true',
-      language
-    }
+  pay(cartId: string, payData: PaymentInfoInt, currencyCode: string,operation=OPERATION_PAY.CHECKIN,codeBagge='', amount: string) {
     const body = {
       _meta: {
         class: "PurchaseOrder"
       },
       cartId,
-      operation: 'CHECKIN',
-      // codeBagge: '',
+      operation,
+      codeBagge,
       paymentInfo: {_collection: []},
       authorizationResult: {}
     };
@@ -52,7 +39,7 @@ export class PaymentService {
             class: 'CurrencyValue'
           },
           currencyCode,
-          total: payData.autInfo.approvedAmount
+          total: amount
         },
         cardHolderName: payData.cartInfo.cardHolderName,
         cardType: payData.cartInfo.cardType,
@@ -64,7 +51,7 @@ export class PaymentService {
       body.authorizationResult = payData.autInfo;
     }
 
-    return this.http.post(`${ environment.urlApi }/po`, body, { params } ).pipe(
+    return this.http.post(`${ environment.urlApi }/po`, body).pipe(
       map((res) => {
         return new PassengerMapper().checkIn(res,this._globalService.getPNRLookup());
       })

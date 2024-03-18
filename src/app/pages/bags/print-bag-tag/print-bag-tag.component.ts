@@ -10,6 +10,7 @@ import {BagPassangerInt} from "@interfaces/*";
 import {Subscription} from "rxjs";
 import {unsubscribe} from "@app/utils";
 import {PassengerService} from "@services/passenger.service";
+import { CartService } from '@app/services/cart.service';
 
 @Component({
   selector: 'app-print-bag-tag',
@@ -22,7 +23,8 @@ export class PrintBagTagComponent implements OnInit, OnDestroy {
   flowFooter = FLOW_FOOTER;
   passenger: Passenger;
   currentBagTag: BagPassangerInt;
-  // totalBagsByPassenger: number = 0;
+  totalBags = 0;
+  countBag = 1;
   subs: Array<Subscription> = []
 
   constructor(
@@ -31,44 +33,46 @@ export class PrintBagTagComponent implements OnInit, OnDestroy {
     private _bagsServ: BagsService,
     private _global: GlobalsService,
     private _passengerServ: PassengerService,
-
+    private _cartService: CartService
   ) {
-
-    this._bagTagPrinterService.enable();
-    setTimeout( ()=>{
-      this.printingTag = false;
-    },3000)
     const sub = this._bagTagPrinterService.listen().subscribe({
-
       error: err => {},
       complete: () => {
-          this.printingTag = false;
+        this.printingTag = false;
+        this.currentBagTag.used = true
       }
     })
-
+    this.subs.push(sub);
   }
 
   ngOnInit(): void {
     const isueBagTag = this._bagsServ.isueBagTag;
     const { bagTagInfo, currentBag , passenger} = isueBagTag
     this.passenger = passenger;
+    //console.log('[isueBagTag]',isueBagTag);
     this.currentBagTag = currentBag;
+    this._bagTagPrinterService.enable();
     this._bagTagPrinterService.load(pectabBagTag[this.segmentsAmOperation]);
     this._bagTagPrinterService.print(bagTagInfo);
-    /*setTimeout(() => {
+    this.initTotalBagsByPassenger();
+    ///
+    setTimeout( ()=>{
       this.printingTag = false;
-    }, 3000);*/
+      this.currentBagTag.used = true
+      if(currentBag.isExtraWeight){
+        this._cartService.setBagExtraWeight(undefined,undefined); //se limpia la maleta extraWeight
+      }
+    },3000)
   }
 
   ngOnDestroy(): void {
     unsubscribe(this.subs)
     this._bagTagPrinterService.disable()
   }
+
   onContinue() {
     const hasPassengers = this.hasPassenger;
-    console.log("[CURRENTBAGTAG]: ", this.currentBagTag)
     if(hasPassengers) {
-      this.currentBagTag.used = true
       this._router.navigate(['/review-bags/luggageWeighing'])
     }
     else {
@@ -86,23 +90,20 @@ export class PrintBagTagComponent implements OnInit, OnDestroy {
     }).length || 0;
   }
 
-  get totalBagsByPassenger () {
-    let total = 0;
-    let  count = 1;
+  initTotalBagsByPassenger() {
     const { bagStack } = this.passenger;
     for (const bag of bagStack) {
       if (bag.selected) {
-        total++;
+        this.totalBags++;
         if ( bag.used) {
-          count++;
+          this.countBag++;
         }
       }
     }
-    return {total, count}
   }
+
   get hasPassenger() {
     return this._passengerServ.getPassengerSelection().find(pas => pas.bagStack.find(bag => bag.selected && !bag.used  )) || false
-
   }
 
 }

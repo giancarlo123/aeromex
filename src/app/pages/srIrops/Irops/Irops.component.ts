@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { Passenger, Reservation } from '@app/models';
 import { GlobalsService } from '@app/services/globals.service';
-import { IropsAfectedNoKioskComponent } from '@app/shared/modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TYPE_IROPS } from '@app/enums/irops.enum';
+import { calculateTimeFlight, checkSegmentIsAffected } from '@app/utils/functions/srIrops';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-Irops',
@@ -13,7 +13,7 @@ import { TYPE_IROPS } from '@app/enums/irops.enum';
 export class IropsComponent implements OnInit {
   typeIrops = TYPE_IROPS;
   segCancel: any;
-  escalas = [];
+  scales = [];
   segModify = [];
   nameImg = '';
   segNotModify = [];
@@ -28,14 +28,18 @@ export class IropsComponent implements OnInit {
   lastSegment: any;
   firstAfected: any;
   lastAfected: any;
-  // horarios: any;
+
+  schedules: any;
+  firstAfectedTime: any;
+  itinerary: Number;
+  lineRoute: Number;
 
   isAfectedFirstSeg: any;
   isAfectedLastSeg: any;
 
   constructor(
     private _globalService: GlobalsService,
-    private modalService: NgbModal,
+    private _router: Router,
   ) { }
 
   ngOnInit() {
@@ -61,50 +65,134 @@ export class IropsComponent implements OnInit {
     this.segments?._collection.forEach((segmento, index) => {
       const segment = segmento?.segment;
 
-      if (this.checkSegmentIsAffected(segment)) {
+      if (checkSegmentIsAffected(segment)) {
         this.segModify.push(segment);
       } else {
-        const cityCode1 = segment?.departureCityCode;
-        const cityCode2 = segment?.arrivalCityCode;
+        const cityCode1 = segment?.departureAirport;
+        const cityCode2 = segment?.arrivalAirport;
 
         this.segNotModify.push(`${cityCode1}-${cityCode2}`);
       }
 
       if (index > 0 && index <= (this.segments?._collection?.length - 1)) {
-        this.escalas.push({
-          iataDeparture: segment?.departureCityCode,
-          isAffected: this.checkSegmentIsAffected(segment) ? true : false,
+        this.scales.push({
+          iataDeparture: segment?.departureAirport,
+          isAffected: checkSegmentIsAffected(segment) ? true : false,
         });
       }
     });
 
     this.firstSegment = this.segments?._collection[0]?.segment;
     this.lastSegment = this.segments?._collection[this.segments?._collection?.length - 1]?.segment;
-    this.firstAfected = this.segments?._collection.find((s) => this.checkSegmentIsAffected(s?.segment));
+
+    this.firstAfected = this.segments?._collection.find((s) => checkSegmentIsAffected(s?.segment))?.segment;
     this.lastAfected = this.segModify?.length > 0 ? this.segModify[this.segModify?.length - 1] : null;
-    // horarios = getHorario(modificados, segments);
+    this.schedules = this.getSchedule(this.segModify, this.segments);
 
-    this.isAfectedFirstSeg = this.checkSegmentIsAffected(this.firstSegment);
-    this.isAfectedLastSeg = this.checkSegmentIsAffected(this.lastSegment);
+    this.isAfectedFirstSeg = checkSegmentIsAffected(this.firstSegment);
+    this.isAfectedLastSeg = checkSegmentIsAffected(this.lastSegment);
 
-    console.log('values ', this.firstSegment, this.lastSegment, this.firstAfected, this.lastAfected, this.isAfectedFirstSeg, this.isAfectedLastSeg);
+    if (this.firstAfected) {
+      this.firstAfectedTime = calculateTimeFlight(this.firstAfected?.departureDateTime, this.firstAfected?.flightsNewInfo?.departureDateTime);
+    }
+
+    this.itinerary = this.getItinerary(this.segModify, this.segments?._collection, this.firstAfectedTime);
+    this.lineRoute = this.getLinea(this.segments?._collection);
   }
 
-  checkSegmentIsAffected(segment) {
-    return segment && segment?.flightsNewInfo;
+  /**
+   * Horario / Schedule.
+   * 1. sin nombre.
+   *  - 1 de 1.
+   *  - 2 de 2.
+   * 2. con nombre.
+   *  - 1 de 2
+   *  - 2 o mas de 3 o mas.
+   *  - 1 de 3 o mas.
+   */
+  getSchedule(segModify, segments) {
+    return (
+      segModify.length == 1 && segments?._collection?.length == 1 ||
+      segModify.length == 2 && segments?._collection?.length == 2
+    ) ? 1 : 2;
+  }
+
+  /**
+   * Itinerario.
+   * 1. Cancelado
+   * 2. Demorado/atrasado (+ 1h 5m).
+   *  - 1 de 1.
+   *  - 1 de 2.
+   *  - 2 de 2.
+   * 3. Cambio en [2] escalas.
+   *  - 2 o mas de 3 o mas.
+   * 4. Cambio en MTY-MEX.
+   *  - 1 de 3 o mas.
+   * 5. Adelantado 30m.
+   *  - 1 de 1.
+   *  - 1 de 2.
+   *  - 2 de 2.
+   *  - notice: mismas condiciones que en el 2. La diferencia la hace el tiempo
+   *    si es negativo o positivo.
+   */
+  getItinerary(segModified, segments, timeDif) {
+    if (
+      (segModified.length == 1 && segments.length == 1) ||
+      (segModified.length == 1 && segments.length == 2) ||
+      (segModified.length == 2 && segments.length == 2)
+    ) {
+      return timeDif.hours < 0 || timeDif.minutes < 0 ? 5 : 2;
+    } else if (segModified.length >= 2 && segments.length >= 3) {
+      return 3;
+    } else if (segModified.length == 1 && segments.length >= 3) {
+      return 4;
+    } else {
+      return 0;
+    }
+  }
+
+  /**
+   * Linea.
+   * 1. cancelado.
+   * ----------------------------------------------------------------------
+   * 2. 1 de 1
+   *   - todo esta amarillo.
+   *   - sin bolita en medio.
+   * ----------------------------------------------------------------------
+   * 3.1 - 2 de 2
+   *   - todo amarillo. con bolita
+   *   - muestra tiempo de escala: salida del segundo, menos llegada del primero.
+   *   - muestra lugar de escala: llegada del primero.
+   * 3.2 - 1 de 2 posicion 0.
+   *   - amarillo la primera parte. con bolita
+   *   - muestra tiempo de escala: salida del segundo, menos llegada del primero.
+   *   - muestra lugar de escala: llegada del primero.
+   * 3.3 - 1 de 2 posicion 1.
+   *   - amarillo la primera parte. con bolita
+   *   - muestra tiempo de escala: salida del segundo, menos llegada del primero.
+   *   - muestra lugar de escala: llegada del primero.
+   * ----------------------------------------------------------------------
+   * 4.1 - 2 o mas de 3 o mas. con afectacion en la orilla.
+   *   - muestra los lugares de salida de las escalas del medio.
+   *   - pinta de amarillo las afectadas.
+   * 4.2 - 2 o mas de 3 o mas. sin afectacion en la orilla.
+   *   - muestra los lugares de salida de las escalas del medio.
+   *   - pinta de amarillo las afectadas.
+   */
+  getLinea(segments) {
+    if (segments.length == 1) {
+      return 2;
+    } else if (segments.length == 2) {
+      return 3;
+    } else if (segments.length > 2) {
+      return 4;
+    } else {
+      return 0;
+    }
   }
 
   onCheckIn() {
-    console.log('click');
-
-    const modalRef = this.modalService.open(IropsAfectedNoKioskComponent,
-      {
-        centered: true,
-        size: 'lg',
-        backdrop : 'static',
-        keyboard : false,
-        windowClass: 'Irops-modal'
-      }
-    );
+    console.log('click Check-In');
+    this._router.navigate(['/srIrops/wrapperIrops']);
   }
 }

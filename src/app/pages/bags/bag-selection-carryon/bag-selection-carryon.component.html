@@ -34,8 +34,8 @@
   <div class="row">
     <div class="col-md-12 mt-4">
       <am-bags-table-carryon
-        (updateBags)= "onUpdateBags($event)"
-        [passengers]= "passengerSelected"
+        (updateBags)="onUpdateBags($event)"
+        [passengers]="passengerSelected"
         [extraBagsCarryon]="extraBagsCarryon"
       >
       </am-bags-table-carryon>
@@ -52,7 +52,7 @@
 [showContinue]="true"
 [isDisbaleContinue]="!hasBagsSelected"
 [showTotal]="bagsToPay"
-textContinue="CONTINUAR"
+[textContinue]="textContinue"
 [totalFooter]="totalAmountBags"
 textOnBack= "REGRESAR"
 >

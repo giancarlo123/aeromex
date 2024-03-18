@@ -1,7 +1,7 @@
 <ng-container>
   <div class="modal">
     <div class="modal-body modal-body--{{size}}">
-      <div class="{{backGroundColor}} {{classNameContainer}}">
+      <div class="{{backGroundColor}} {{classNameContainer}} d-flex flex-column align-items-center justify-content-center">
         <div *ngIf="showImageClose" class="modal-close" (click)="closeModalIcon()">
           <img src="{{imageClose}}" alt="close">
         </div>

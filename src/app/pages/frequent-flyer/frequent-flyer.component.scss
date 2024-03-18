@@ -17,8 +17,8 @@
 .am-body {
   display: flex;
   flex-direction: column;
-  height: 570px;
-  overflow: scroll
+  height: 550px;
+  //overflow-y: auto;
 }
 .am-head-row, .am-body-row {
   align-items: center;

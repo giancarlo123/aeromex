@@ -6,7 +6,7 @@
 <div
   class="AMPrintingBoardingPasses_container d-flex flex-column align-items-center justify-content-center text-am-white">
   <div class="AMPrintingBoardingPasses_image">
-    <img src="./assets/images/lugares/monterrey.png" alt="Monterrey">
+    <app-am-image [name]="nameImage" [size]="'am-full'" [animated]="true"></app-am-image>
   </div>
   <p class="AMPrintingBoardingPasses_title fs-100px fw-regular"> {{ 'boardingPasses.youareCheckedIn' | translate }} </p>
   <div class="AMPrintingBoardingPasses_information">
@@ -58,7 +58,7 @@
     </p>
   </div>
 </div>
-<div class="AMPrintingBoardingPasses_printing bg-am-darkblue text-am-white" *ngIf="!showHeader">
+<div class="AMPrintingBoardingPasses_printing bg-am-darkblue text-am-white" *ngIf="showPrintingBoardingPasess">
   <div>
     <p class="fs-36px fw-bold">{{ 'boardingPasses.printingBoardingPasses' | translate }}</p>
     <p class="fs-25px fw-light">{{ boarginPassesInfo.currentNum }} {{ 'boardingPasses.count' | translate: boarginPassesInfo }}</p>

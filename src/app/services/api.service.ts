@@ -21,6 +21,7 @@ import {AdminModel, Passenger} from "@app/models";
 import {Admin} from "@app/enums";
 import { CartMapper } from '@app/mappers/cart.mapper';
 import { PaxMapper } from '@app/mappers/pax.mapper';
+import {ResponsePNRUdateInt} from "@app/interfaces/responsePNRUpdate.interface";
 
 @Injectable({
   providedIn: 'root',
@@ -144,6 +145,7 @@ export class ApiService {
 
   getAncillaries(cartId): Observable<ExtrasBagsAncillarieInt> {
     const timeOfRequest = new Date().getTime().toString();
+    const reservation = this._globalService.getReservation();
     const p = {
       timeOfRequest,
       pos: 'kiosk',
@@ -164,7 +166,7 @@ export class ApiService {
       .get<AncillariesInt>(`${this.url}/ancillaries`, { params })
       .pipe(
         map((res) => {
-          const ancillaries =  AncillariesMapper.getAncillaries(res);
+          const ancillaries =  AncillariesMapper.getAncillaries(res,reservation);
           this._globalService.setAncillaries(ancillaries);
           return ancillaries;
         })
@@ -212,27 +214,8 @@ export class ApiService {
     return this.http.put(`${this.url}/carts/${cartId}`,postData, {params: p})
   }
 
-  updateServerTimaticInfo(passenger: Passenger) {
-    const lookupPNR = this._globalService.getPNRLookup();
-    const reservation = lookupPNR[0];
-    const cartId = reservation.flightSummary.cartId
-    const updatePaxDetailsInput = PaxMapper.mapUpdateServerTimaticInfoRequest(reservation,passenger);
-    const timeOfRequest = new Date().getTime().toString();
-    const p = {
-      timeOfRequest,
-      pos: 'kiosk',
-      store: 'mx',
-      overrideTsa: 'true',
-      overrideDocv: 'true',
-      uiVersion: 'E1.6.3-956',
-      location: 'MEX',
-      currency: 'MXN',
-      paymentEnabled: 'true',
-      languageUI: 'es_MX',
-      cartId,
-    };
-    return this.http.put(`${this.url}/carts/${cartId}`,updatePaxDetailsInput, {params: p})
+  updateFrequentFlyerNumber(passenger:Passenger,cartId){
+    return this.http.put<ResponsePNRUdateInt>(`${this.url}/carts/${cartId}`,CartMapper.mapPasengerToRequestFrequentFly(passenger))
   }
-
 
 }

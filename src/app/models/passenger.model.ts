@@ -18,7 +18,7 @@ import {
   SegmentChoicesInt,
   TierBenefit,
   VisaInfoCaptureInt,
-  ResidenceInfo
+  ResidenceInfo, BenefitInt, TierBenefitInt
 } from "@interfaces/*";
 import { TypeBagsWeight, BagsWeightCode, BagsWeightForWeight, GROUP_CODE, PAX_TYPE, SeatPassangerEstatus, StatusBag, WeightUnit } from "@app/enums";
 import { getUniqueId } from "@app/utils";
@@ -466,7 +466,6 @@ export class Passenger {
     if(count > bags.length){
       this.addBagToPay(TypeBagsWeight._32KG);
     }
-    console.log('bagStack',this.bagStack)
   }
 
   //Función que se usa al momento de quitar una maleta en el contador de cualquier columna, y se especifica sobre que columna ocurrio el evento
@@ -480,7 +479,6 @@ export class Passenger {
         lastBag.selected = false;
       }
     }
-    console.log('bagStack',this.bagStack)
   }
 
   //Función que se permite determinar si habilita el boton de agregar maletas en el contador de acuerdo a la columna indicada
@@ -599,10 +597,10 @@ export class Passenger {
     const extraBags = extraBagsCarryon.find(x=> x.order == (this.bagStackCarryon.length))//solo se selecciona 1 de momento en la vista
     if(add){
       bag.statusBag = StatusBag.TO_PAY;
-      bag.commercialName= extraBags?.commercialName || '',
-      bag.type= extraBags?.type || '',
-      bag.currency= extraBags?.currency || undefined
-      bag.order = extraBags.order
+      bag.commercialName = extraBags?.commercialName || '';
+      bag.type = extraBags?.type || '';
+      bag.currency = extraBags?.currency || undefined;
+      bag.order = extraBags.order;
     }else{
       if(bag.used){
         bag.statusBag = StatusBag.DOCUMENT;
@@ -627,7 +625,7 @@ export class Passenger {
     }else if(bagsInclude)
       return StatusBag.INCLUDE;
     else
-      return StatusBag.NONE
+      return StatusBag.NONE;
   }
 
   public get getTotalAmountBagColumnCarryon(){
@@ -893,6 +891,23 @@ export class Passenger {
     });
     //#endregion Maletas
 
+  }
+
+  public get benefitCode(): string{
+    let code = null
+    const benefit = this.benefit as BenefitInt;
+    const [ element] = benefit?._collection;
+    if ( element ) {
+      const { bagBenefitCobrand, bagBenefit} = element;
+      if ( bagBenefitCobrand ) {
+        code = bagBenefitCobrand.freeBagAllowanceByCardList[0].cobrandCode;
+      }
+      else {
+        code = bagBenefit.reason
+      }
+
+    }
+    return code;
   }
 
 }

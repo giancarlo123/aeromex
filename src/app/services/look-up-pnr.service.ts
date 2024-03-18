@@ -7,10 +7,11 @@ import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE, PAX_TYPE } from '@app/enums';
 import { Router } from '@angular/router';
 import { MessagesService } from './messages.service';
 import { CodesError, TypesErrors } from '@app/enums/errors.enum';
-import { validateIropsFlow, showIropCancel } from "@utils/functions/srIrops";
+import { validateIropsFlow, showIropCancel, showIropDeleyed } from "@utils/functions/srIrops";
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IropsonoElegibleModalComponent } from '@app/shared/modals/irops/IropsonoElegibleModal.component';
 import { AdminService } from './admin.service';
+import { IropsAfectedNoKioskComponent } from '@app/shared/modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
 
 @Injectable({
   providedIn: 'root'
@@ -34,7 +35,6 @@ export class LookUpPnrService {
     this._globalService.setPNRLookUp(lookUp);
     this.reservation = lookUp[0];
     const { flightItineraryType } = this.reservation;
-
     if (showIropCancel(this.reservation) && this._adminService.admin.showIrops) {
       const modalRef = this.modalService.open(IropsonoElegibleModalComponent,
         {
@@ -43,11 +43,20 @@ export class LookUpPnrService {
           backdrop : 'static',
           keyboard : false,
         });
-      // modalRef.result.then(res => {
-      //   this._router.navigate(['/'])
-      // })
+      
+      modalRef.result.then(this.goHome.bind(this))
+    } else if (showIropDeleyed(this.reservation) && this._adminService.admin.showIrops) {
+      const modalRef = this.modalService.open(IropsAfectedNoKioskComponent,
+        {
+          centered: true,
+          size: 'lg',
+          backdrop : 'static',
+          keyboard : false,
+        });
     }
     else if (validateIropsFlow(this.reservation) && this._adminService.admin.showIrops) {
+      this._globalService.setReservation(this.reservation);
+
       this._router.navigate(['/srIrops/iropsView']);
     } else {
       switch (flightItineraryType) {
@@ -55,14 +64,8 @@ export class LookUpPnrService {
           this._globalService.setReservation(this.reservation);
           let trip: any = lookUp[0].segments[0];
           this._globalService.setSelectedTrip(trip);
-          if (this.reservation.passengers[0].paxType == PAX_TYPE.CHILD) {
-            this._router.navigate(['notice-child']);
-          } if (this.reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
-            this._router.navigate(['/notice-boardingpass']);
-          } else {
-            //this._router.navigate(['/notice-boardingpass']);
-            this._router.navigate(['/flight-info']);
-          }
+
+          this._router.navigate([this.redirectCases(this.reservation)])
           break;
         case FLIGHT_ITINERARY_TYPE.ROUNDTRIP: case FLIGHT_ITINERARY_TYPE.MULTICITY:
           let tripSelected: Segment | null;
@@ -73,30 +76,24 @@ export class LookUpPnrService {
           if (openTrips?.length > 1) {
             this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
           } else {
-            if (this.reservation.passengers[0].paxType == PAX_TYPE.CHILD) {
-              this._router.navigate(['notice-child']);
-            } if (this.reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
-              this._router.navigate(['/notice-boardingpass']);
-            } else {
-              //this._router.navigate(['/notice-boardingpass']);
-              this._router.navigate(['/flight-info']);
-            }
+            this._router.navigate([this.redirectCases(this.reservation)])
           }
           break;
       }
     }
   }
 
-  /*errorLookUpPnr(error: ErrorInt){
-    console.log('Error: ',error)
-    if (this.pnrLookupFailureCount >= 2) {
-        //this.message.printErrorCard({ typesError: TypesErrors.PNR_LOOKUP_FAILURE }, response.dat);
-    }
-    if (error?.error?.code == CodesError.RESERVATION_PNR_NOT_FOUND) {
-      this._message.errorMessage({ typesError: TypesErrors.RESERVATION_PNR_NOT_FOUND }, this.setFocusPnr);
+  private redirectCases(reservation) {
+    if (reservation.passengers[0].paxType === PAX_TYPE.CHILD || reservation.passengers[0].classificationPaxType === PAX_TYPE.CHILD) {
+      return '/notice-child';
+    } if (reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
+      return '/notice-boardingpass';
     } else {
-      this._message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND }, this.setFocusPnr);
+      return  '/flight-info';
     }
-    this.pnrLookupFailureCount++;
-  }*/
+  }
+
+  goHome() {
+    this._router.navigate(['/'])
+  }
 }

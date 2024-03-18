@@ -1,8 +1,9 @@
-<app-modal-refactor 
+<app-modal-refactor
   [size]="sizeModal || 'lg'"
   [backGroundColor]="backgroundColorModal"
-  [showImage]="false"
-  [imageClose]="'../../../assets/images/CloseMenu.svg'" 
+  [showImage]="!!image"
+  [image]="image"
+  [imageClose]="'../../../assets/images/CloseMenu.svg'"
   [showImageClose]=true
   >
   <div body class="containerError">

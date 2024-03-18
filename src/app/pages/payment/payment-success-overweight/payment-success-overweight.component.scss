@@ -1,0 +1,45 @@
+.AMPrintingDropOfResult_container {
+  padding: 40px 80px;
+  .AMPrintingDropOfResult_image {
+    border-radius: 100%;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    position: relative;
+    height: 260px;
+    width: 260px;
+    z-index: -1;
+    img {
+      left: -32px;
+      height: 350px;
+      position: relative;
+      top: 109px;
+    }
+  }
+  .AMPrintingDropOfResult_title {
+    margin-top: -70px;
+  }
+  .AMPrintingDropOfResult_subtitle {
+    margin-top: -5px;
+  }
+
+  .AMPrintingDropOfResult_information {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+    height: 140px;
+    margin-top: 80px;
+    width: 100%;
+    div{
+      flex: .6;
+      border-right: 1px solid #0B2343;
+      padding: 0 20px;
+      white-space: nowrap;
+    }
+
+    div:last-child {
+      border-right: none;
+    }
+  }
+}
