@@ -60,11 +60,9 @@
 <section class="am-seat-view">
     <!--<div id="airplane" #airplane> -->
     <div>
-        <app-am-map-plane [id]=""></app-am-map-plane>
-     <!--<div class="am-seats d-flex flex-column" *ngIf="seatMap && seatMap.seatBlocks">
-        <app-am-row-seat [seatDiv]='row' [index]="i"  *ngFor="let row of seatMap.seatBlocks ; index as i"></app-am-row-seat>
-     </div>-->
-      <!-- <img class="am-plane" src="../../../assets/images/planes/38A.png" alt="plane38A"> -->
+      <div class="am-seats d-flex flex-column" *ngIf="seatMapSections && seatMapSections">
+        <app-am-map-plane [seatDiv]='row' [index]="i"  *ngFor="let row of seatMapSections ; index as i"></app-am-map-plane>
+      </div>
     </div>
     <div class="am-class-boxes" id="rateBox">
       <!-- <app-am-seat-circle classType="EXIT"></app-am-seat-circle>

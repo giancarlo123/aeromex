@@ -1,0 +1,250 @@
+.Plane-B737-9 {
+  background: url("/assets/images/planes/B737-9.svg");
+  background-size: 4600px;
+  background-repeat: no-repeat;
+  width: 100%;
+  height: 4450px;
+  background-position: -1900px 50px;
+
+}
+
+.Text-color-B737-9 {
+  color: black;
+}
+  //Seat
+  .Seat-row-B737-9{
+    width: 400px;
+    height: 108px;
+    padding: 13px;
+    //justify-content: space-between;
+  }
+.Seat-row2-B737-9{
+  width: 400px;
+  height: 88px;
+  padding: 8px;
+  //justify-content: space-between;
+}
+.Seat-row3-B737-9{
+  width: 400px;
+  height: 88px;
+  padding: 10px;
+  //justify-content: space-between;
+}
+
+  .Seat-size-B737-9{
+    width: 50px;
+    height: 80px;
+    border-radius: 2px;
+    gap: 2px;
+  }
+
+.Seat-size2-B737-9{
+  width: 70px;
+  height: 80px;
+  border-radius: 2px;
+  gap: 2px;
+}
+
+
+.Premier-B737-9{
+  width: 400px;
+  height: 465px;
+  gap: 34px;
+  padding-left: 10px;
+  padding-top: 10px;
+}
+
+  .Seat-left-premier-B737-9{
+    background: url("/assets/images/seat/B-737-L-premier.svg");
+    background-size: 47px;
+    background-repeat: no-repeat;
+  }
+  .Seat-right-premier-B737-9{
+    background: url("/assets/images/seat/B-737-R-premier.svg");
+    background-size: 47px;
+    background-repeat: no-repeat;
+  }
+  .Seat-center-premier-B737-9{
+    background: url("/assets/images/seat/B-737-C-premier.svg");
+    background-size: 40px;
+    background-repeat: no-repeat;
+  }
+
+.Seat-left-pr-B737-9{
+  background: url("/assets/images/seat/B-737-9-L-premier.svg");
+  background-size: 67px;
+  background-repeat: no-repeat;
+}
+
+.Seat-right-pr-B737-9{
+  background: url("/assets/images/seat/B-737-9-R-premier.svg");
+  background-size: 67px;
+  background-repeat: no-repeat;
+}
+
+
+.Am-plus-B737-9{
+  width: 400px;
+  height: 340px;
+  gap: 24px;
+  padding-left: 10px;
+  padding-top: 10px;
+}
+
+  .Seat-left-amplus-B737-9{
+    background: url("/assets/images/seat/B-737-L-amplus.svg");
+    background-size: 47px;
+    background-repeat: no-repeat;
+  }
+  .Seat-right-amplus-B737-9{
+    background: url("/assets/images/seat/B-737-R-amplus.svg");
+    background-size: 47px;
+    background-repeat: no-repeat;
+  }
+  .Seat-center-amplus-B737-9{
+    background: url("/assets/images/seat/B-737-C-amplus.svg");
+    background-size: 40px;
+    background-repeat: no-repeat;
+  }
+
+.Preferred-B737-9{
+  width: 400px;
+  height: 355px;
+  gap: 16px;
+  padding-left: 10px;
+}
+  .Seat-left-preferred-B737-9{
+    background: url("/assets/images/seat/B-737-L-prefer.svg");
+    background-size: 47px;
+    background-repeat: no-repeat;
+  }
+  .Seat-right-preferred-B737-9{
+    background: url("/assets/images/seat/B-737-R-prefer.svg");
+    background-size: 47px;
+    background-repeat: no-repeat;
+  }
+  .Seat-center-preferred-B737-9{
+    background: url("/assets/images/seat/B-737-C-prefer.svg");
+    background-size: 40px;
+    background-repeat: no-repeat;
+  }
+
+.Emergency-exit-B737-9{
+  width: 400px;
+  height: 65px;
+  padding-left: 10px;
+}
+
+.General-B737-9{
+  width: 400px;
+  height: 1180px;
+  gap: 16px;
+  padding-left: 10px;
+}
+
+  .Seat-left-standar-B737-9{
+    background: url("/assets/images/seat/B-737-L-standar.svg");
+    background-size: 47px;
+    background-repeat: no-repeat;
+  }
+  .Seat-right-standar-B737-9{
+    background: url("/assets/images/seat/B-737-R-standar.svg");
+    background-size: 47px;
+    background-repeat: no-repeat;
+  }
+  .Seat-center-standar-B737-9{
+    background: url("/assets/images/seat/B-737-C-standar.svg");
+    background-size: 40px;
+    background-repeat: no-repeat;
+  }
+
+.Ps_premier-B737-9{
+  position: relative;
+  top: 740px; left: 210px;
+}
+
+.Ps_amplus-B737-9{
+  position: relative;
+  top: 750px; left: 210px;
+}
+
+.Ps_preferente-B737-9{
+  position: relative;
+  top: 820px; left: 210px;
+}
+.Ps_emergency-exit-B737-9{
+  position: relative;
+  top: 900px; left: 210px;
+}
+.Ps_emergency-exit2-B737-9{
+  position: relative;
+  top: 960px; left: 210px;
+}
+.Ps_preferente2-B737-9{
+  position: relative;
+  top: 1010px; left: 210px;
+}
+.Ps_general-B737-9{
+  position: relative;
+  top: 1030px; left: 210px;
+}
+.Ps_final-B737-9{
+  position: relative;
+  top: 1105px; left: 210px;
+  padding-left: 20px;
+}
+.Text-row-B737-9{
+  width: 400px;
+  height: 21px;
+  top: 10px;
+  left: 210px;
+}
+.Ps-row-pf-B737-9{
+  position: relative;
+  top: 930px;
+  left: 240px;
+}
+.Ps-row-am-B737-9{
+  position: relative;
+  top: 890px;
+  left: 270px;
+}
+.Ps-row-pr-B737-9{
+  position: relative;
+  top: 910px;
+  left: 240px;
+}
+.Ps-row-exit-B737-9{
+  position: relative;
+  top: 950px;
+  left: 240px;
+}
+.Ps-row-exit2-B737-9{
+  position: relative;
+  top: 1010px;
+  left: 240px;
+}
+
+.Ps-row-general-B737-9{
+  position: relative;
+  top: 1140px;
+  left: 240px;
+}
+.Center-B737-9{
+  text-align: center;
+}
+.Ps-rows-pre-B737-9{
+  position: relative;
+  top: 740px;
+  left: 240px;
+}
+.Ps-rows-am-B737-9{
+  position: relative;
+  top: 750px;
+  left: 240px;
+}
+.Ps-rows-pf-B737-9{
+  position: relative;
+  top: 1000px;
+  left: 240px;
+}

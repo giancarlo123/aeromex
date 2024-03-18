@@ -1,6 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { AirplaneStyle, ErrorInt, SeatAirplanes, SeatMapsInt, SeatmapCollectionInt } from '@interfaces/*';
+import {
+  AirplaneStyle,
+  ErrorInt,
+  SeatAirplanes,
+  SeatMapsInt,
+  SeatmapCollectionInt,
+  SeatmapSectionInt
+} from '@interfaces/*';
 import { GlobalsService } from '@services/globals.service';
 import { MessagesService } from '@services/messages.service';
 import { SeatsService } from '@services/seats.service';
@@ -16,6 +23,8 @@ export class SelectSeatComponent implements OnInit {
   // passengers: Array<BookedTravelerInt> = [];
   airplaneMap: null | SeatmapCollectionInt = null;
   seatMap: null | SeatAirplanes;
+  seatMapsInt: null | SeatMapsInt;
+  seatMapSections: Array<SeatmapSectionInt> = [];
   mapDiv: null | HTMLElement;
   showDiv: boolean;
   navTab: boolean;
@@ -36,6 +45,7 @@ export class SelectSeatComponent implements OnInit {
     this.navTab = false;
     this.footerTab = false;
     this.setSiteMap(cartId);
+    this.seatMapSections = this.global.getSeatMapInfo()[0].getseatInfo();
   }
 
   ngOnInit(): void {

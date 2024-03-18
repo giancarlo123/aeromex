@@ -233,7 +233,8 @@ import { AmFlightItineraryComponent } from './components/am-flight-itinerary/am-
         ModalApllyInfoComponent,
         AmRowPlaneComponent,
         AmMapPlaneComponent,
-        AmFlightItineraryComponent
+        AmFlightItineraryComponent,
+        AmSeatPlaneComponent
     ],
   imports: [
     TranslateModule,

@@ -1,3 +1,6 @@
-<section [id]="id">
-  <app-am-seat-plane [id]=""></app-am-seat-plane>
-</section>
+<div class="Text-color-EMB190">
+  {{seatDiv2.code}}
+  <div class="d-flex" *ngIf="seatDiv2 && seatDiv2.seats._collection">
+    <app-am-seat-plane [seatDiv3]='row' [index]="i"  *ngFor="let row of seatDiv2.seats._collection ; index as i"></app-am-seat-plane>
+  </div>
+</div>

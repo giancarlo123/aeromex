@@ -1,4 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
+import {SeatMap} from "@app/models/seatMap.model";
+import {Router} from "@angular/router";
+import {SeatsService} from "@services/seats.service";
+import {GlobalsService} from "@services/globals.service";
+import {MessagesService} from "@services/messages.service";
+import {AirplaneBlock, SeatAirplanes, SeatDivsInt, SeatmapRowInt, SeatmapSectionInt} from "@interfaces/*";
+
 
 @Component({
   selector: 'app-am-map-plane',
@@ -6,10 +13,51 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./am-map-plane.component.scss']
 })
 export class AmMapPlaneComponent implements OnInit {
+  plane= '000';
+  seatMap: Array<SeatMap> = [];
+  seatMapSections: Array<SeatmapSectionInt> = []
+  @Input() seatDiv: SeatmapSectionInt
+  divs: SeatDivsInt[] = [];  styles = '';
+  rowsOfBlock: Array<any> = [];
+  @Input() index
+  constructor(private router: Router,
+              private seatsServ: SeatsService,
+              private global: GlobalsService,
+              private messages: MessagesService) {
+    this.seatMap = this.global.getSeatMapInfo()
+    this.seatMapSections = this.seatMap[0].getseatInfo();
 
-  constructor() { }
+  }
 
   ngOnInit(): void {
+    console.log('[SEAT SECCION]: ', this.seatDiv );
+
+    this.getSeats();
+
+
+  }
+
+  getSeats() {
+   /* this.divs = this.seatDiv.seatDivs;
+    // console.log('getSeatsgetSeats')
+    const { rowStart, rowEnd } = this.divs[0];
+    const seats = [];
+    let rs = rowStart
+    for (let index = rowStart; index <= rowEnd; index++) {
+      let row = [];
+      for (const block of this.divs) {
+        // let seat = ''
+        let sections = []
+        for (const col of block.columns) {
+          sections.push(`${rs}${col}`);
+        }
+        row.push(sections);
+      }
+      rs++;
+      seats.push(row)
+    }
+    console.log('[seats]', seats);
+    this.rowsOfBlock = seats;*/
   }
 
 }
