@@ -4,12 +4,12 @@
     <img alt="" class="IropsAfectedNoKiosk-image" src="../../../../assets/images/planeAlert.svg" />
   </div>
   <div class="IropsAfectedNoKiosk-body">
-    <span class="IropsAfectedNoKiosk-title">¡Lo sentimos!</span>
-    <p class="IropsAfectedNoKiosk-description"> Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador.</p>
+    <span class="IropsAfectedNoKiosk-title">{{ 'errorMsj.msj.title' }}</span>
+    <p class="IropsAfectedNoKiosk-description"> {{  'srIrops.errorIropsKiosk' | translate }}</p>
   </div>
   <div class="IropsAfectedNoKiosk-footer">
     <button class="IropsAfectedNoKiosk-button" (click)="closeModal()">
-      Finalizar
+      {{ 'footer.finish' | translate }}
     </button>
   </div>
 </div>

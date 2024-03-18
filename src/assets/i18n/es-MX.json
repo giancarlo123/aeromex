@@ -12,6 +12,7 @@
   "textBaggegeO": "Obtén 9,600 Puntos Aeroméxico Rewards",
   "textBaggegeO2": "Con tu tarjeta Tarjetas American Express® Aeroméxico recibe este y más beneficios.",
   "textBaggegeO3": "Solicita en aeromexico.com/american-express-aeromexico",
+  "textBaggegeO4":"Realiza tu check-in",
   "getBordeginPass": "Obtenga su pase de abordar",
   "chooseLanguage": "Selecciona tu idioma",
   "findReservation": "Busquemos tu reservación",
@@ -51,7 +52,9 @@
   "flightInfoselect": {
     "section": "Selección de vuelo",
     "eligible": "Eres elegible para hacer Check-in en mas de un vuelo.",
-    "flight": "Primer vuelo segundo vuelo."
+    "flight": "Primer vuelo segundo vuelo.",
+    "exit": "Vuelo de Salida",
+    "return": "Vuelo de Regreso"
   },
   "privacyPolicy": "Política de privacidad",
   "continue": "CONTINUAR",
@@ -378,13 +381,19 @@
   "passengerSelection": {
     "select_pax_checking_in": "Toque los pasajeros para seleccionarlos",
     "add_FF_number": "Agrega número número de viajero frecuente",
-    "ADD": "Agregar
+    "ADD": "Agregar",
     "fee": "Tarifa",
     "passengerButton": {
       "check_in_complete": "Check-in Completo",
       "minor": "Menor",
       "bag_document":  "Equipaje documentado",
-      "no_bag_document": "Sin equipaje documentado"
+      "no_bag_document": "Sin equipaje documentado",
+      "not_eligible": "No elegible para hacer check-in en quiosco\nPor favor acude con un agente en el mostrador",
+      "premiere":  "Premiere {{seatCode}}",
+      "am_plus":  "AM Plus {{seatCode}}",
+      "preferred":  "Preferente {{seatCode}}",
+      "regular_seat": "Asiento regular {{seatCode}}",
+      "regular_seat_include":  "Asiento regular incluido {{seatCode}}"
     }
   },
   "modalPremierDisclaimer": {
@@ -674,7 +683,8 @@
     "IropsonoElegibleModal.title": "Tu itinerario ha sido cancelado",
     "IropsonoElegibleModal.subTitle": "Para asignarte un nuevo vuelo, por favor acude a mostrador o comunícate a nuestro Call Center al +52 (55) 51334000.",
     "IropsBannerButton.title": "Cambiar vuelo",
-    "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo"
+    "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo",
+    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador."
   },
    "errorMsj": {
      "world": "Error",
@@ -745,7 +755,8 @@
     "weatherIn": "EL CLIMA EN",
     "en": "En",
     "printingBoardingPasses":"Printing Boarding Passes",
-    "count": "de {{total}}"
+    "count": "de {{total}}",
+    "message": "Debido a las características de su reservación, te pedimos presentarte en mostrador."
   },
   "baggageDropOff": {
     "title": "¡Ya estás listo!",
@@ -773,7 +784,9 @@
     "finish": "FINALIZAR",
     "changeSeats": "CAMBIAR ASIENTOS",
     "printingBoardingPasses": "IMPRIMIR PASE DE ABORDAR",
-    "keep": "GUARDAR"
+    "keep": "GUARDAR",
+    "print": "IMPRIMIR COMPROBANTE",
+    "finish2": "TERMINAR"
   },
   "payment": {
     "insertYourCard": "Por favor, inserta tu tarjeta y sigue las instrucciones",

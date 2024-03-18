@@ -15,6 +15,7 @@ export class AmpassengerButtonSelectComponent implements OnInit {
   iconFareSeat: string = ''
   textFareSeatInfo: string = ''
   seatMap: Array<SeatMap> = [];
+  seatCode:string;
   constructor(
     private _global: GlobalsService,
   ) {
@@ -47,21 +48,23 @@ export class AmpassengerButtonSelectComponent implements OnInit {
   }
 
   getInformationSeat(seat) {
+    this.seatCode = seat.code
     if (seat.section == 1) {
       this.iconFareSeat = 'F_PREMIER';
-      this.textFareSeatInfo = 'Premiere ' + seat.code;
+      this.textFareSeatInfo = 'passengerSelection.passengerButton.premiere';
     } else if (seat.section == 2) {
       this.iconFareSeat = 'F_AMPLUS';
-      this.textFareSeatInfo = 'AM Plus ' + seat.code;
+      this.textFareSeatInfo = 'passengerSelection.passengerButton.am_plus';
     } else if (seat.section == 3) {
       this.iconFareSeat = 'F_AMPLUS';
-      this.textFareSeatInfo = 'Preferred ' + seat.code;
+      this.textFareSeatInfo = 'passengerSelection.passengerButton.preferred';
     } else if (seat.section == 4) {
       this.iconFareSeat = 'F_CLASSIC';
-      this.textFareSeatInfo = 'Asiento regular ' + seat.code;
+      this.textFareSeatInfo = 'passengerSelection.passengerButton.regular_seat';
     } else {
       this.iconFareSeat = 'seat_selection';
-      this.textFareSeatInfo = 'Asiento regular incluido';
+      this.textFareSeatInfo = 'passengerSelection.passengerButton.regular_seat_include';
+      this.seatCode = ''
     }
   }
 

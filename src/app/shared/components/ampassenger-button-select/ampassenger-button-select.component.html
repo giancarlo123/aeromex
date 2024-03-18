@@ -9,7 +9,7 @@
     <label
       class="checkin-child"
       *ngIf="passanger.checkinStatus == true" >
-      {{ "passengerSelection.passengerButton.checkInComplete" | translate}}
+      {{ "passengerSelection.passengerButton.check_in_complete" | translate}}
     </label>
   </div>
 
@@ -80,7 +80,7 @@
               src="./assets/images/fares/{{iconFareSeat}}_w.svg"
               alt="text">
             <span [ngClass]="fareFamilyTextColor">
-                    {{textFareSeatInfo}}
+                    {{textFareSeatInfo | translate: {seatCode: seatCode} }}
              </span>
           </div>
         </div>
