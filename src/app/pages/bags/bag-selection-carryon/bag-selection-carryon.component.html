@@ -24,7 +24,7 @@
     <div class="col-md-auto">
       <app-button
         height="63px"
-        text="VER POLÍTICA DE EQUIPAJE"
+        text="{{ 'bagsSelection.buttonPolicyBags' | translate }}"
         theme="transparent"
         width="340px"
       ></app-button>
@@ -54,6 +54,6 @@
 [showTotal]="bagsToPay"
 [textContinue]="textContinue"
 [totalFooter]="totalAmountBags"
-textOnBack= "REGRESAR"
+textOnBack= "{{ 'footer.back' | translate }}"
 >
 </app-am-footer>

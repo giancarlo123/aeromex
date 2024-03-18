@@ -70,13 +70,13 @@ export class InitialComponent implements OnInit, OnDestroy {
     });
     this.subs.push(cmsSuscribe)
 
-    
-    this.changeLangServ.start();
+
+    //this.changeLangServ.start();
     this.initDevice();
   }
 
   ngOnDestroy() {
-    this.changeLangServ.stop();
+    //this.changeLangServ.stop();
     // this.translate.use(this.translate.currentLang);
     unsubscribe(this.subs);
   }

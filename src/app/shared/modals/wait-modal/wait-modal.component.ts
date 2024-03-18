@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { NgbActiveModal, ModalDismissReasons, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { Subscription, timer } from 'rxjs';
 import { GlobalsService } from '@services/globals.service';
+import {AmKeyboardService} from "@components/am-keyboard/am-keyboard.service";
 
 @Component({
   selector: 'app-wait-modal',
@@ -23,7 +24,7 @@ export class WaitModalComponent implements OnInit, OnDestroy{
     private modalService: NgbModal,
     public modal: NgbActiveModal,
     private global: GlobalsService,
-    private router: Router
+    private router: Router,
   ) {
     this.suscribeMember = this.source.subscribe( ()=>{
       this.timer--;

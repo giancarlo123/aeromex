@@ -1,8 +1,27 @@
 {
+  "touchScreen": "タッチして開始",
+  "textBaggege": "すべての旅行に追加のスーツケース",
+  "textBaggege2": "サンタンデール アエロメヒコ カードをご利用いただくと、この特典とその他の特典をご利用いただけます。",
+  "textBaggege3": "aeromexico.com/santander で申請してください",
+  "textBaggegeM": "より多くの旅行、より多くのポイントボーナス",
+  "textBaggegeM2": "今後 4 か月間の旅行で最大 50% 多くのアエロメヒコ リワード ポイントを獲得できます。",
+  "textBaggegeM3": "詳細については、aeromexico-rewards/bonus-points-rewards をご覧ください",
+  "textBaggegeQ": "何も驚かせないでください!",
+  "textBaggegeQ2": "あなたとご家族の旅行がアエロメヒコ航空とチャブ保険で保護されているという安心感をお楽しみください。",
+  "textBaggegeQ3": "詳細については、segrodeviajesaeromexico.com をご覧ください",
+  "textBaggegeO": "9,600 アエロメヒコ リワード ポイントを獲得",
+  "textBaggegeO2": "American Express® Aeroméxico Cards カードをご利用いただくと、この特典やその他の特典をお楽しみいただけます。",
+  "textBaggegeO3": "aeromexico.com/american-express-aeromexico でお申し込みください",
+  "getBordeginPass": "搭乗券を取得します",
+  "chooseLanguage": "言語を選択してください",
+  "findReservation": "予約を探しましょう",
+  "whereFindReservationCode": "コードはどこで見つけられますか?",
   "close": "閉じる",
   "goBack": "戻る",
   "iAgree": "同意します",
   "startOver": "最初からやり直す",
+  "enterCode": "予約コードまたは航空券番号を入力してください",
+  "otherWays": "その他のチェックイン方法",
 
   "privacyPolicy": "プライバシーポリシー",
   "flightInfo": {
@@ -10,7 +29,11 @@
     "final": "チェックインが出来ないためカウンターまでお越しください。",
     "tooLateForCheckin": "この便のチェックインは終了しました。アエロメヒコのカウンターで助けをお求めください。",
     "tooEarlyForCheckin": "この便のチェックインはまだです。",
-    "flightNotOperatedByAm": "この便はアエロメヒコの運航便ではありません。助けを求める "
+    "flightNotOperatedByAm": "この便はアエロメヒコの運航便ではありません。助けを求める ",
+    "flight": "フライト",
+    "date": "日付",
+    "board": "ボード",
+    "labelOnlyMexican": "キオスクの使用を終了したら、カウンターの近くにあるエージェントに行って、統計フォームに記入する必要があります。メキシコの旅行者にのみ適用されます。"
   },
   "importantInfo": {
     "agree": "続けることより、お客様は上記の声明を読み理解したことに認めたと見なされます。",

@@ -36,7 +36,11 @@
     "final": "Het is niet mogelijk je te registreren, meld je bij een balie",
     "tooLateForCheckin": "Inchecken voor deze vlucht is gesloten. Vraag om hulp bij een balie van Aeroméxico.",
     "tooEarlyForCheckin": "Voor deze vlucht is inchecken nog niet mogelijk.",
-    "flightNotOperatedByAm": "Deze vlucht wordt niet door Aeroméxico uitgevoerd. 'Vraag om hulp bij "
+    "flightNotOperatedByAm": "Deze vlucht wordt niet door Aeroméxico uitgevoerd. 'Vraag om hulp bij ",
+    "flight": "Vlucht",
+    "date": "Datum",
+    "board": "Bord",
+    "labelOnlyMexican": "Wanneer u klaar bent met het gebruik van de kiosk, moet u naar een agent in de buurt van de balie gaan om een statistisch formulier in te vullen. Alleen van toepassing op Mexicaanse reizigers."
   },
   "importantInfo": {
     "agree": "Als u verdergaat, bevestigt u dat u bovengenoemde verklaringen hebt gelezen en begrepen.",
@@ -357,7 +361,7 @@
     "payment_header": "Het spijt ons!",
     "timeout_header": "Hebt u meer tijd nodig?",
     "counter_checkin": "Check in bij een balie",
-  
+
     "generic_message": "Er is iets misgegaan. U kunt bij de kiosk niet inchecken. U kunt bij een balie van Aeroméxico inchecken met uw autorisatieformulier.",
     "payment_retry_message": "Er is iets misgegaan. Uw betaalopdracht kan niet verwerkt worden. Probeer het opnieuw.",
     "payment_counter_message": "Er is iets misgegaan. Uw betaalopdracht kan niet verwerkt worden. U kunt bij een balie van Aeroméxico inchecken met uw autorisatieformulier.",
@@ -384,19 +388,19 @@
     "CART_UPDATE_FAILED": "Het systeem kan uw verzoek niet verwerken. Ga naar een balie voor hulp",
     "AGENT_SCAN_FAILED": "Onjuiste autorisatiecode",
     "FREQUENT_FLIER_ERROR": "Fout bij invoeren frequent flyer nummer",
-  
+
     "yes" : "Ja",
     "no" : "Nee",
     "endsession" : "Einde sessie",
     "continue" : "Ga verder",
-  
+
     "static_profile_update": "Statische profielen kunnen niet bewerkt worden",
     "profile_update": "Update profiel mslukt",
     "pinpad-init-fail": "Pinpad kan niet geïnitialiseerd worden.",
     "pinpad_not_read_error": "Terminal niet gereed. Verwijder creditcards die nog in de terminal liggen en probeer opnieuw.",
     "pinpad_manually_entered_error": "Creditcard gegevens kunnen niet handmatig ingevoerd worden",
     "overweight_bag_checkin_error": "Uw koffer heeft overgewicht.  Wilt u het opnieuw proberen? Indien 'Nee', ga naar de balie.",
-  
+
     "email-error": "E-mail is niet verzonden"
   },
   "errorMsjDestination": {

@@ -38,7 +38,7 @@ export class AmpassengerButtonSelectComponent implements OnInit {
   }
 
   getCopyBagsUsed(quantity): string {
-    return quantity > 0 ? 'Equipaje documentado': 'Sin equipaje documentado';
+    return quantity > 0 ? 'passengerSelection.passengerButton.bag_document': 'passengerSelection.passengerButton.no_bag_document';
 
   }
   getSeatFare(codeSeat) {
@@ -46,7 +46,7 @@ export class AmpassengerButtonSelectComponent implements OnInit {
     this.getInformationSeat(getSeatInformation);
   }
 
-  getInformationSeat(seat) { 
+  getInformationSeat(seat) {
     if (seat.section == 1) {
       this.iconFareSeat = 'F_PREMIER';
       this.textFareSeatInfo = 'Premiere ' + seat.code;

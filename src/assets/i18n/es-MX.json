@@ -37,6 +37,22 @@
   "nextToCounter": "Para continuar con la documentación de tu equipaje acude a mostrador.",
   "goBack": "REGRESAR",
   "iAgree": "SÍ, ESTOY DE ACUERDO",
+  "flightInfo": {
+    "cancelled": "Este vuelo fue cancelado. Obtén ayuda en un mostrador de Aeroméxico.",
+    "final": "No se pudo realizar su check-in, por favor diríjase a un mostrador.",
+    "tooLateForCheckin": "El check-in para este vuelo ha cerrado. Obtén ayuda en un mostrador de Aeroméxico.",
+    "tooEarlyForCheckin": "Este vuelo aún no está abierto para el check-in.",
+    "flightNotOperatedByAm": "Este vuelo no es operado por Aeroméxico. Solicita ayuda en un mostrador de",
+    "flight": "Vuelo",
+    "date": "Fecha",
+    "board": "Aborde",
+    "labelOnlyMexican": "Al terminar de utilizar el quiosco, deberás dirigirte con un agente ubicado cerca del mostrador para llenar un formato estadístico. Solo aplica para viajeros mexicanos."
+  },
+  "flightInfoselect": {
+    "section": "Selección de vuelo",
+    "eligible": "Eres elegible para hacer Check-in en mas de un vuelo.",
+    "flight": "Primer vuelo segundo vuelo."
+  },
   "privacyPolicy": "Política de privacidad",
   "continue": "CONTINUAR",
   "continueOrAddBags": "CONTINUAR O AGREGAR MÁS EQUIPAJE",
@@ -64,7 +80,7 @@
     "prohibitedItems": "Artículos prohibidos",
     "readFullPrivacy": "LEER POLÍTICA DE PRIVACIDAD"
   },
-  "privacy": {
+  "privacy": {c
     "date": "Fecha de la última actualización: Mayo 22, 2015",
     "federal": "En cumplimiento con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares, ponemos a su disposición el presente aviso de privacidad, y al respecto le informamos lo siguiente:",
     "one": "1. Responsable de la protección de los datos personales.",
@@ -182,7 +198,10 @@
     "11.msg": "Si usted considera que su derecho a la protección de los datos personales ha sido lesionado por alguna conducta u omisión de nuestra parte, o presume alguna violación a las disposiciones previstas en la Ley Federal de Protección de Datos Personales en Posesión de los Particulares, su Reglamento y demás ordenamientos aplicables, podrá interponer su inconformidad o denuncia ante el Instituto Nacional de Transparencia, Acceso a la Información y Protección de Datos Personales (INAI). Para mayor información, le sugerimos visitar su página oficial de Internet www.inai.org.mx."
   },
   "bagTagPrintingConfirm": {
-    "checkingBags": "Documentando {{count}} Maleta(s)"
+    "checkingBags": "Documentando {{count}} Maleta(s)",
+    "bags20": "Equipaje de <b>20 KG / 44 JB</b>",
+    "bags25": "Equipajes de <b>25 KG / 55 LB</b>",
+    "policybag": "Politica de Maletas"
   },
   "luggageRules": {
     "baggagePolicy": "Política de Equipaje",
@@ -205,12 +224,20 @@
   },
   "luggageWeighing": {
     "overweight": "Tu equipaje documentado está <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> sobre el límite",
-    "extraCost": "Es necesario cubrir el costo de un equipaje documentado: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>"
+    "extraCost": "Es necesario cubrir el costo de un equipaje documentado: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "documentw": "Equipaje documentado de",
+    "surface": "Superficie lineal máxima de cada pieza de equipaje: 158 cm/62 in",
+    "kg": "KG",
+    "weighing": "Peso máximo de",
+    "getInto": "Ingresar peso"
   },
   "LuggageWeighingCarryOn": {
     "overweight": "Tu equipaje de mano está <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> sobre el límite",
     "extraCost": "Es necesario cubrir el costo de un equipaje documentado: <span class='LuggageWeighingCarryOn-tagYellow'>{{symbol}}{{cost}}</span>",
-    "oneSentence": "Tu maleta tiene <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> de sobre-peso, tiene un costo <span class='LuggageWeighing-tagYellow2'>{{symbol}}{{cost}}</span>"
+    "oneSentence": "Tu maleta tiene <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> de sobre-peso, tiene un costo <span class='LuggageWeighing-tagYellow2'>{{symbol}}{{cost}}</span>",
+    "carryon": " Equipaje de mano de",
+    "measures": "Maletas de mano con o sin ruedas cuyas dimensiones no rebasen los 55 cm x 40 cm x 25 cm",
+    "needocument": "Será necesario que documentes tu equipaje"
   },
   "home": {
     "getBordeginPass": "Obtenga su pase de abordar"
@@ -350,9 +377,15 @@
   },
   "passengerSelection": {
     "select_pax_checking_in": "Toque los pasajeros para seleccionarlos",
-    "add_FF_number": "Agrega número individual y/o corporativo de viajero frecuente",
-    "ADD": "Agregar",
-    "not_eligible": "No elegible para hacer check-in en quiosco\nPor favor acude con un agente en el mostrador"
+    "add_FF_number": "Agrega número número de viajero frecuente",
+    "ADD": "Agregar
+    "fee": "Tarifa",
+    "passengerButton": {
+      "check_in_complete": "Check-in Completo",
+      "minor": "Menor",
+      "bag_document":  "Equipaje documentado",
+      "no_bag_document": "Sin equipaje documentado"
+    }
   },
   "modalPremierDisclaimer": {
     "addluggagee": {
@@ -380,12 +413,17 @@
   "modal20KgOnlyWeb": {
     "message": "Equipaje de 20 kg sólo está disponible en el sitio web de Aeroméxico y en la app."
   },
+  "applyForAllPassengers": "¿Aplicar a todos los pasajeros?",
   "scanPassportInfo": {
     "infoPass": "Información de",
     "revInfoPass": "Por favor revisa y completa la información de tu pasaporte.",
     "chInfoPass": "Ingresa los datos de tu pasaporte más rápido, fácil y seguro, sólo escaneándolo.",
     "scanPass": "Escanear pasaporte",
     "dataPass": "Ingresar datos manualmente"
+  },
+  "recidivism": {
+    "recidivism": "Recidencia",
+
   },
   "visaInfo": {
     "infoPass": "Información de",
@@ -681,6 +719,7 @@
   "no" : "No",
   "endsession" : "Terminar",
   "continue" : "Continuar",
+     "cancel": "Cancelar",
 
   "static_profile_update": "Perfiles estáticos no pueden ser editados",
   "profile_update": "No se pudo actualizar el perfil",
@@ -709,7 +748,10 @@
     "count": "de {{total}}"
   },
   "baggageDropOff": {
-    "title": ""
+    "title": "¡Ya estás listo!",
+    "subtitle": "Por favor entregue su equipaje al asesor<br> ubicado en el área de",
+    "documented": "MALETAS DOCUMENTADAS",
+    "final": "DESTINO FINAL"
   },
   "frequent-flyer":{
     "listPassenger":{
@@ -730,6 +772,35 @@
     "continue": "CONTINUAR",
     "finish": "FINALIZAR",
     "changeSeats": "CAMBIAR ASIENTOS",
-    "printingBoardingPasses": "IMPRIMIR PASE DE ABORDAR"
+    "printingBoardingPasses": "IMPRIMIR PASE DE ABORDAR",
+    "keep": "GUARDAR"
+  },
+  "payment": {
+    "insertYourCard": "Por favor, inserta tu tarjeta y sigue las instrucciones",
+    "paymentErrorTitle": "Pago rechazado",
+    "paymentSuccessTitle": "Transacción aprobada",
+    "paymentSuccessMessage": "Puedes remover tu tarjeta. En unos segundos serás dirigido a la siguiente pantalla.",
+    "paymentErrorMessage": "Por favor, verifica que el NIP ingresado sea correcto.",
+    "confirmYourPurchase": "Confirma tu compra",
+    "selectYourMethodPayment": "Selecciona un método de pago",
+    "printingRecipt": "Imprimiendo recibo...",
+    "overweightSuccess": "Sobrepeso pagado exitosamente",
+    "overweightregistered": "PESO REGISTRADO",
+    "overweightPaid": "SOBREPESO PAGADO"
+  },
+  "cartEdit": {
+    "yourCart": "Tu carrito",
+    "editYourCart": "Editar carrito"
+  },
+  "waitmodal": {
+    "needTime": "¿Necesitas mas tiempo?",
+    "sessionExpired": "Tu sesión expira en ",
+    "sessionExpired2": "segundos"
+  },
+  "printBagTag": {
+    "print": "Imprimiendo etiqueta...",
+    "success": "¡Impresión exitosa!",
+    "description": "Maleta {{ countBag }} de {{ totalBags }}",
+    "video": "Consulta los vídeos en las pantallas para saber cómo colocar correctamente la etiqueta en tu equipaje"
   }
 }

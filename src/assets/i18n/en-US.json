@@ -32,7 +32,11 @@
     "final": "Your check-in could not be made, please go to a counter.",
     "tooLateForCheckin": "Check-in for this flight has closed. Get help at an Aeromexico counter.",
     "tooEarlyForCheckin": "This flight is not open for Check-in yet.",
-    "flightNotOperatedByAm": "Este vuelo no es operado por Aeroméxico. Solicita ayuda en un mostrador de"
+    "flightNotOperatedByAm": "This flight is not operated by Aeroméxico. Ask for help at a counter",
+    "flight": "Flight",
+    "date": "Date",
+    "board": "Board",
+    "labelOnlyMexican": "When you finish using the kiosk, you must go to an agent located near the counter to fill out a statistical form. Only applicable for Mexican travelers."
   },
   "importantInfo": {
     "agree": "By continuing, you agree that you have read and understood the above statements.",

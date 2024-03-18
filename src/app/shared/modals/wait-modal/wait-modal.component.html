@@ -4,14 +4,13 @@
         <div class="d-flex flex-row justify-content-center my-5">
             <img src="../../../../assets/images/alert/warning.svg" alt="warning" srcset="../../../../assets/images/alert/warning.svg" width="84px">
         </div>
-        <div class="m-3 text-center"><p class="fs-30px">¿Necesitas mas tiempo?</p></div>
-        <div class="m-3 text-center"><p class="fs-26px">Tu sesión expira en {{ timer }} segundos</p></div>
+        <div class="m-3 text-center"><p class="fs-30px">{{ 'waitmodal.needTime' | translate }}</p></div>
+        <div class="m-3 text-center"><p class="fs-26px">{{ 'waitmodal.sessionExpired' | translate }} {{ timer }} {{ 'waitmodal.sessionExpired2' | translate }} </p></div>
       </div>
       <div class="am-alert-footer margin-title fs-52px d-flex flex-row justify-content-around">
-        <button type="button" class="btn am-alert-button am-alert-button-cancel" (click)="onCancel()">Cancelar</button>
-        <button type="button" class="btn am-alert-button am-alert-button-confirm" (click)="onConfirm()">Continuar</button>
+        <button type="button" class="btn am-alert-button am-alert-button-cancel" (click)="onCancel()">{{'errorMsj.cancel' | translate}}</button>
+        <button type="button" class="btn am-alert-button am-alert-button-confirm" (click)="onConfirm()">{{'errorMsj.continue'}}</button>
       </div>
-      
+
     </div>
   </div>
-  
