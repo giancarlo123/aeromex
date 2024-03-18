@@ -76,7 +76,7 @@ export class FlightInfoComponent implements OnInit {
         () => {
           this.airportsList = airportsResponse as Array<AirportsInt>;
           let arrival = this.airportsList.find((airport: AirportsInt) => {
-            return airport.code === this.selectedTrip.arrivalAirport;
+            return airport.code === this.flightSummary.arrivalAirport;
           });
           if (arrival){
             this.titleDest = arrival.es_MX;

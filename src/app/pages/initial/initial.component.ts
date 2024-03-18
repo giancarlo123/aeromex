@@ -70,18 +70,14 @@ export class InitialComponent implements OnInit, OnDestroy {
     });
     this.subs.push(cmsSuscribe)
 
-    const changeLangSub = this.changeLangServ.changeLang().subscribe(res => {
-      console.log("[res]: ", res)
-      if (res) {
-        this.translate.use(res);
-      }
-    });
-    this.subs.push(changeLangSub);
+    
+    this.changeLangServ.start();
     this.initDevice();
   }
 
   ngOnDestroy() {
-    this.translate.use(this.translate.currentLang);
+    this.changeLangServ.stop();
+    // this.translate.use(this.translate.currentLang);
     unsubscribe(this.subs);
   }
 
@@ -173,6 +169,6 @@ export class InitialComponent implements OnInit, OnDestroy {
 
   onClick(): void {
     this._router.navigate(['pnr-lookup']);
-    this.translate.use(this.languages.currentLang);
+    // this.translate.use(this.languages.currentLang);
   }
 }
