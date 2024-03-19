@@ -196,6 +196,8 @@ export class ChoosePassagersComponent implements OnInit {
     }
     return false
   }
+  */
+
 
   onBack() {
     this.router.navigate(['/flight-info'])
@@ -259,7 +261,6 @@ export class ChoosePassagersComponent implements OnInit {
       }
     })
   }
-  */
   updateContinueButton() {
     var numSelected = 0;
     this.passengers.forEach(passenger => {
