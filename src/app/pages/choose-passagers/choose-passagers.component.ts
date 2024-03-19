@@ -203,7 +203,7 @@ export class ChoosePassagersComponent implements OnInit {
     this.router.navigate(['/flight-info'])
   }
 
-  /*openFrecuentFlyerModal() {
+  openFrecuentFlyerModal() {
     // this._passengerService.setPassengerSelection(this.passengers);
     let selected = this.passengers.find((selected) => selected.checkinSelected === true);
     if (selected) {
@@ -216,27 +216,28 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
 
-
-  validateCheck(passenger): void {
-    if (!passenger.isEligibleToCheckin) {
-      return;
-    }
-    if (passenger.checkinSelected) {
-      passenger.checkinSelected = false
-    } else {
-      passenger.checkinSelected = true
-      if (passenger.checkinStatus) {
-        this.unselectNonCheckedInPassengers()
-      } else {
-        this.unselectCheckedInPassengers()
+  /*
+    validateCheck(passenger): void {
+      if (!passenger.isEligibleToCheckin) {
+        return;
       }
+      if (passenger.checkinSelected) {
+        passenger.checkinSelected = false
+      } else {
+        passenger.checkinSelected = true
+        if (passenger.checkinStatus) {
+          this.unselectNonCheckedInPassengers()
+        } else {
+          this.unselectCheckedInPassengers()
+        }
+      }
+      if (passenger.hasInfant) {
+        this.setCheckinSelectedInfant(passenger);
+      }
+      this.updateContinueButton()
+      this.global.setPassenger(passenger)
     }
-    if (passenger.hasInfant) {
-      this.setCheckinSelectedInfant(passenger);
-    }
-    this.updateContinueButton()
-    this.global.setPassenger(passenger)
-  }
+
 
   setCheckinSelectedInfant(passenger: Passenger) {
     let infants = this.passengers?.filter(x => x.paxType == PAX_TYPE.INFANT);
