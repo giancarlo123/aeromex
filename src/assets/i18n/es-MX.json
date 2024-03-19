@@ -83,7 +83,7 @@
     "prohibitedItems": "Artículos prohibidos",
     "readFullPrivacy": "LEER POLÍTICA DE PRIVACIDAD"
   },
-  "privacy": {c
+  "privacy": {
     "date": "Fecha de la última actualización: Mayo 22, 2015",
     "federal": "En cumplimiento con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares, ponemos a su disposición el presente aviso de privacidad, y al respecto le informamos lo siguiente:",
     "one": "1. Responsable de la protección de los datos personales.",
@@ -431,8 +431,7 @@
     "dataPass": "Ingresar datos manualmente"
   },
   "recidivism": {
-    "recidivism": "Recidencia",
-
+    "recidivism": "Recidencia"
   },
   "visaInfo": {
     "infoPass": "Información de",
