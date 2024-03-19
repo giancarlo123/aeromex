@@ -160,7 +160,7 @@ export class ChoosePassagersComponent implements OnInit {
     });
 
   }
-  /*
+
   navigate() {
     if (this.hasPassengerToCheckIn) {
       this.router.navigate(['/information']);
@@ -196,14 +196,14 @@ export class ChoosePassagersComponent implements OnInit {
     }
     return false
   }
-  */
+
 
 
   onBack() {
     this.router.navigate(['/flight-info'])
   }
 
-  openFrecuentFlyerModal() {
+  /*openFrecuentFlyerModal() {
     // this._passengerService.setPassengerSelection(this.passengers);
     let selected = this.passengers.find((selected) => selected.checkinSelected === true);
     if (selected) {
@@ -260,7 +260,7 @@ export class ChoosePassagersComponent implements OnInit {
         return
       }
     })
-  }
+  }*/
   updateContinueButton() {
     var numSelected = 0;
     this.passengers.forEach(passenger => {
