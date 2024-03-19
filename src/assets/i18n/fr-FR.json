@@ -36,7 +36,11 @@
     "final": "Il est impossible de produire votre documentation, veuillez vous rendre à un guichet.",
     "tooLateForCheckin": "Vérifiez si ce vol a été clôturé. Demandez assistance auprès d'un comptoir Aeromexico.",
     "tooEarlyForCheckin": "Il n'est pas encore possible de procéder à l'enregistrement pour ce vol.",
-    "flightNotOperatedByAm": "Ce vol n'est pas exploité par Aeromexico. Demandez assistance auprès de "
+    "flightNotOperatedByAm": "Ce vol n'est pas exploité par Aeromexico. Demandez assistance auprès de ",
+    "flight": "Vol",
+    "date": "Date",
+    "board": "Tableau",
+    "labelOnlyMexican": "Lorsque vous avez fini d'utiliser le kiosque, vous devez vous présenter à un agent situé près du comptoir pour remplir un formulaire statistique. Applicable uniquement aux voyageurs mexicains."
   },
   "importantInfo": {
     "agree": "En poursuivant votre navigation, vous confirmez avoir lu et compris les déclarations énoncées ci-dessus.",

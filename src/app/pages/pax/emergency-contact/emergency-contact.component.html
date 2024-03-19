@@ -106,7 +106,7 @@
        [showImage]="false"
         classNameContainer="applyAllPassengers"
         *ngIf="showModalApplyPassengers">
-        <p body class="applyAllPassengersTitlte">Aplicar a todos los pasajeros</p>
+        <p body class="applyAllPassengersTitlte">{{ 'applyForAllPassengers' | translate }}</p>
         <div footer class="applyAllPassengersButtonsContainer">
           <button class="applyAllPassengersButtonsContainer--notApply" (click)="applyPassenger(false)">No</button>
           <button class="applyAllPassengersButtonsContainer--yesApply" (click)="applyPassenger(true)">Si</button>
@@ -118,7 +118,5 @@
 (continue)="onSubmit()"
 [showBack]="true"
 [showContinue]="true"
-textContinue="SIGUENTE"
-textOnBack="REGRESAR"
 [isDisbaleContinue]="contactInfoForm.invalid"
 ></app-am-footer>

@@ -11,7 +11,7 @@
   </div>
   <div class="fs-24px  am-checkAll-wrapper">
     <p class="fs-30px">
-      Tarifa
+      {{ "passengerSelection.fee" | translate }}
     </p>
     <div class="d-flex flex-row ">
       <div class="d-flex flex-row ml-5 image-size">
@@ -62,7 +62,7 @@
   </div>
   <div [ngStyle]="{'position':'absolute','bottom': passengerLength >= 3 ? 'calc(40% - 340px)' : '15%' }">
   <button class="btnFrecuentFlyer" (click)="openFrecuentFlyerModal()">
-    AGREGAR NÚMERO DE VIAJERO FRECUENTE
+    {{ "passengerSelection.add_FF_number" | translate }}
   </button>
 </div>
 </section>

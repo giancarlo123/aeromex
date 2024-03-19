@@ -37,7 +37,11 @@
     "final": "Não é possível completar o seu processo de documentação, por favor vá para o balcão.",
     "tooLateForCheckin": "O check-in para este voo foi encerrado. Solicite assistência no balcão de atendimento da Aeroméxico.",
     "tooEarlyForCheckin": "O check-in para este voo ainda não foi iniciado.",
-    "flightNotOperatedByAm": "Este voo não é operado pela Aeroméxico. Solicite assistência no "
+    "flightNotOperatedByAm": "Este voo não é operado pela Aeroméxico. Solicite assistência no ",
+    "flight": "Voo",
+    "date": "Data",
+    "board": "Quadro",
+    "labelOnlyMexican": "Ao terminar de usar o quiosque, você deve ir a um agente localizado próximo ao balcão para preencher um formulário estatístico. Aplicável apenas para viajantes mexicanos."
   },
   "importantInfo": {
     "agree": "Ao continuar, você reconhece ter lido e compreendido as declarações acima.",

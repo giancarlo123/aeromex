@@ -37,7 +37,7 @@ export class GlobalsService {
         text: 'Nederlands'
       },
       {
-        id: 'pt-BR',
+        id: 'pt-PT',
         text: 'Português'
       },
       {

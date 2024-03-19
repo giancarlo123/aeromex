@@ -2,7 +2,7 @@
 <div class="AMTimatic text-am-white">
   <div class="AMTimatic-container" [ngClass]="{ 'AMTimatic-container--keyboard-active': isShowKeyboard }">
     <div class="AMTimatic-title fs-64px">
-      {{ 'visaInfo.infoPass' | translate}} JOHN
+      {{ 'visaInfo.infoPass' | translate}} {{  currentPassenger.displayName }
     </div>
     <div class="AMTimatic-description fs-28px fw-light-x lh-38px">
       {{ 'visaInfo.revInfoVisa' | translate}}
@@ -60,7 +60,5 @@
   [showBack]="true"
   [showContinue]="true"
   [isDisbaleContinue]="isDisableContinue"
-  textContinue="SIGUENTE"
-  textOnBack="REGRESAR"
   (continue)="onSubmit()">
 </app-am-footer>
