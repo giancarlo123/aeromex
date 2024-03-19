@@ -56,7 +56,7 @@ export class ChoosePassagersComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.initPage();
+    // this.initPage();
   }
 
   initPage(){
