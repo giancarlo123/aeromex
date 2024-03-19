@@ -3,6 +3,16 @@
   "textBaggege": "Een extra koffer voor al je reizen",
   "textBaggege2": "Met uw Sántander Aeroméxico-kaart ontvangt u dit en meer voordelen.",
   "textBaggege3": "Solliciteer in aeromexico.com/santander",
+  "textBaggegeM": "Meer reizen, meer puntenbonussen",
+  "textBaggegeM2": "Ontvang tot 50% meer Aeroméxico Rewards-punten tijdens uw reizen in de komende 4 maanden.",
+  "textBaggegeM3": "Meer informatie op aeromexico-rewards/bonus-points-rewards",
+  "textBaggegeQ": "Laat u door niets verrassen!",
+  "textBaggegeQ2": "Geniet van de gemoedsrust dat u en uw gezin beschermd reizen met de Aeroméxico- en Chubb-verzekering.",
+  "textBaggegeQ3": "Meer informatie opsegurodeviajesaeromexico.com",
+  "textBaggegeO": "Ontvang 9.600 Aeroméxico Rewards-punten",
+  "textBaggegeO2": "Met uw American Express® Aeroméxico Cards-kaart ontvangt u deze en meer voordelen.",
+  "textBaggegeO3": "Solliciteer op aeromexico.com/american-express-aeromexico",
+  "textBaggegeO4":"Inchecken",
   "getBordeginPass": "Haal je instapkaart",
   "chooseLanguage": "Selecteer je taal",
   "findReservation": "Laten we uw reservering zoeken",
@@ -21,12 +31,12 @@
   "example": "Voorbeeld",
   "ticketNumber": "Ticket nummer",
   "space": "Ruimte",
-  "startOver": "Begin opnieuw",
-
-  "menuPassengerSelection": {
-    "title": "Wat wilt u doen"
-  },
   "close": "Sluiten",
+  "accept": "Accepteren",
+  "startOver": "Begin opnieuw",
+  "important": "Belangrijk",
+  "nextToCounter": "Om uw bagage verder te controleren, gaat u naar de balie.",
+
   "goBack": "GA TERUG",
   "iAgree": "IK GA AKKOORD",
 
@@ -42,12 +52,24 @@
     "board": "Bord",
     "labelOnlyMexican": "Wanneer u klaar bent met het gebruik van de kiosk, moet u naar een agent in de buurt van de balie gaan om een statistisch formulier in te vullen. Alleen van toepassing op Mexicaanse reizigers."
   },
+  "flightInfoselect": {
+    "section": "Vlucht selectie",
+    "eligible": "U komt in aanmerking voor inchecken op meer dan één vlucht.",
+    "flight": "Eerste vlucht tweede vlucht.",
+    "exit": "Vlucht verlaten",
+    "return": "Retour vlucht"
+  },
+  "privacyPolicy": "Privacybeleid",
+  "continue": "DOORGAAN",
+  "continueOrAddBags": "DOORGAAN OF MEER BAGAGE TOEVOEGEN",
+  "continueToBagsPrePaid": "VERDER NAAR PREPAID TASSEN",
   "importantInfo": {
     "agree": "Als u verdergaat, bevestigt u dat u bovengenoemde verklaringen hebt gelezen en begrepen.",
     "bagHeader": "U mag het volgende niet in uw bagage meenemen",
     "bagNotContaint": {
       "corrosiveChemicals": "Bijtende chemische stoffen",
       "damagedBatteries": "Beschadigde lithiumbatterij",
+      "__ Comment __": "",
       "explosives": "Explosieven",
       "flammable": "Brandgevaarlijke vloeistoffen en vaste stoffen",
       "gases": "Gassen",
@@ -184,7 +206,10 @@
   },
 
   "bagTagPrintingConfirm": {
-    "checkingBags": "{{count}} Gepäckstücke werden eingecheckt"
+    "checkingBags": "{{count}} Gepäckstücke werden eingecheckt",
+    "bags20": "bagage <b>20 KG / 44 JB</b>",
+    "bags25": "bagage <b>25 KG / 55 LB</b>",
+    "policybag": "Bagagebeleid"
   },
 
   "luggageRules": {
@@ -205,6 +230,289 @@
     "personalItems" : "Persoonlijke bagage",
     "additionalItems" : "Extra bagage",
     "infants" : "Reizen met een klein kind"
+  },
+  "luggageWeighing": {
+    "overweight": "Uw ingecheckte bagage is <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> over het limiet",
+    "extraCost": "Het is noodzakelijk om de kosten van ingecheckte bagage te dekken: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "documentw": "Gecontroleerde bagage",
+    "surface": "Maximaal lineair oppervlak van elk stuk bagage: 158 cm/62 in",
+    "kg": "KG",
+    "weighing": "Maximaal gewicht van",
+    "getInto": "Voer uw gewicht in"
+  },
+  "LuggageWeighingCarryOn": {
+    "overweight": "Je handbagage wel <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> sobre el límite",
+    "extraCost": "Het is noodzakelijk om de kosten van ingecheckte bagage te dekken: <span class='LuggageWeighingCarryOn-tagYellow'>{{symbol}}{{cost}}</span>",
+    "oneSentence": "Je koffer heeft <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> overgewicht heeft een prijs <span class='LuggageWeighing-tagYellow2'>{{symbol}}{{cost}}</span>",
+    "carryon": " handbagage",
+    "measures": "Handbagagekoffers met of zonder wielen waarvan de afmetingen niet groter zijn dan de 55 cm x 40 cm x 25 cm",
+    "needocument": "U moet uw bagage controleren"
+  },
+  "home": {
+    "getBordeginPass": "Haal uw instapkaart"
+  },
+  "menuPassengerSelection": {
+    "title": "Wat wil je doen?",
+    "printBoardingPass": "Instapkaarten afdrukken",
+    "seatSelect": "Selecteer stoelen",
+    "bagSelect": "Bagage controleren of wegen",
+    "flyTitle": "Vlucht",
+    "boarding": "Benadering"
+  },
+  "seatReview": {
+    "continue_save_time": "Druk op DOORGAAN om tijd te besparen. Wij selecteren de stoel voor u",
+    "review_your_seats": "Controleer uw stoelen",
+    "select_seats": "Selecteer stoelen",
+    "titlePassengers": "Passagiers",
+    "titlePrice": "Prijs",
+    "withoutSeat": "Zonder stoel",
+    "optionBtnSelection": "Selecteer",
+    "yourSeatSelection": "Uw keuze van zitplaatsen",
+    "paid": "Betaald",
+    "assigned": "Toegewezen",
+    "selection": "SELECTEER",
+    "unavailable": "Niet beschikbaar",
+    "payment_is_due_on_seats_review": "Voor sommige zitplaatsen moet je betalen. Gelieve te beoordelen."
+  },
+  "bagsSelection": {
+    "title": "Controleer uw ingecheckte bagage",
+    "titlePremier": "Bagage inbegrepen in uw tarief van 32 kg",
+    "addBagsExtra": "Voeg uw extra bagage toe",
+    "subtitle": "Koffers waarvan de afmetingen niet groter zijn dan 158 strekkende cm ",
+    "buttonPolicyBags": "ZIE BAGAGEBELEID",
+    "banner": {
+      "classic": {
+        "normal": "Koop hier uw <b>bagage van 25 kg</b>. Houd er rekening mee dat handbagage niet kan worden ingecheckt.",
+        "with20kg": "Koop hier uw bagage van 25 kg. Houd er rekening mee dat handbagage niet kan worden ingecheckt.<br>Koffers van 20 kg kunnen alleen via onze digitale kanalen worden gekocht."
+      },
+      "amplus": {
+        "normal": "Hier kunt u gratis uw <b>25 kg bagage</b> per passagier controleren.<br>Als u wilt, kunt u meer bagage van 25 kg toevoegen.",
+        "with20kg": "Hier kunt u gratis <b>uw bagage van 25 kg</b> per passagier controleren.<br>U kunt meer bagage van 25 kg toevoegen. Koffers van 20 kg zijn alleen te koop op de website of in de app."
+      },
+      "premier": {
+        "normal": "Hier kunt u gratis uw <b>2 stuks bagage van 32 kg</b> per passagier inchecken. <br>Als u wilt, kunt u bij het doorgaan meer bagage van 25 kg toevoegen."
+      }
+    },
+    "table": {
+      "headers": {
+        "passenger": "Passagier",
+        "bags20Kg": "Koffer van 20kg",
+        "bags25Kg": "Koffer van 25kg",
+        "bags32Kg": "Koffer van 32kg",
+        "bagsPayment": "Betaalde tassen",
+        "price": "Prijs"
+      },
+      "footer": {
+        "passenger": "Totaal koffers",
+        "bags20Kg": "20KG",
+        "bags25Kg": "25kg",
+        "bags32Kg": "32kg",
+        "bagsPayment": "Betaald",
+        "price": "Prijs"
+      },
+      "footer-extas": {
+        "redeem": "Algunos pasajeros cuentan con una maleta sin costo de 25 kg. Redímelas ahora."
+      }
+    },
+    "bags-payment": {
+      "bags20Kg": "20 KG",
+      "bags25Kg": "25 KG",
+      "bags32Kg": "32 KG"
+    },
+    "bag-redeem": {
+      "redeem": "Inwisselen",
+      "redeemed": "ingewisseld"
+    },
+    "bag-status": {
+      "none": "---",
+      "include": "Inbegrepen",
+      "paid": "Betaald",
+      "redeemedAplied": "Overgemaakt"
+    },
+    "bagMaximumWeight": "Koffers waarvan de afmetingen niet groter zijn dan 55 cm x 40 cm x 25 cm"
+  },
+  "bagsSelectionCarryon": {
+    "title": "Voeg gewicht toe aan uw handbagage",
+    "subtitle1": "Je mag maximaal 1 handbagage per passagier meenemen",
+    "subtitle2": "Maximaal gewicht: 10 kg / 22.05 lb",
+    "table": {
+      "headers": {
+        "passenger": "Passagier",
+        "detail": "handbagage",
+        "price": "Prijs",
+        "bagsAddExtra": "VOEG EXTRA GEWICHT TOE"
+      },
+      "footer": {
+        "passenger": "Totale handbagage",
+        "price": "Prijs"
+      },
+      "footer-extas": {
+        "redeem": "Sommige passagiers krijgen gratis een koffer van 25 kg. Wissel ze nu in."
+      }
+    },
+    "detail-bags-weight": {
+      "bags10Kg": "koffer 10kg",
+      "bags15Kg": "koffer 15kg"
+    },
+    "bag-status": {
+      "none": "---",
+      "include": "Inbegrepen",
+      "document": "Gedocumenteerd",
+      "paid": "Betaald",
+      "redeemedAplied": "Overgemaakt"
+    }
+  },
+  "fares": {
+    "Basic": {
+      "fareBasicBenefit": "Persoonlijk item en handbagage",
+      "fareFamily": "Basis",
+      "fareBasicSeat": "Regelmatige stoelselectie met kosten"
+    },
+    "Classic": {
+      "fareClassicBenefit": "Persoonlijk item en handbagage",
+      "fareFamily": "Klassiek",
+      "fareClassicSeat": "Reguliere stoelkeuze inbegrepen"
+    },
+    "AMPlus": {
+      "fareAMPlusBenefit": "Persoonlijk item en handbagage",
+      "fareFamily": "AM Plus",
+      "fareAMPlusSeat": "AM Plus-stoelselectie inbegrepen"
+    },
+    "Premier": {
+      "farePremierBenefit": "Persoonlijk item en handbagage",
+      "fareFamily": "Premier",
+      "farePremierSeat": "Gratis Premier-stoelselectie"
+    }
+  },
+  "passengerSelection": {
+    "select_pax_checking_in": "Tik op passagiers om ze te selecteren",
+    "add_FF_number": "Agrega número número de viajero frecuente",
+    "ADD": "Toevoegen",
+    "fee": "Tarief",
+    "passengerButton": {
+      "check_in_complete": "Volledige check-in",
+      "minor": "Minderjarige",
+      "bag_document":  "Gecontroleerde bagage",
+      "no_bag_document": "Geen ingecheckte bagage",
+      "not_eligible": "Komt niet in aanmerking voor kiosk-inchecken\naadpleeg een medewerker aan de balie",
+      "premiere":  "Premiere {{seat}}",
+      "am_plus":  "AM Plus {{seat}}",
+      "preferred":  "Voorkeur {{seat}}",
+      "regular_seat": "gewone zitplaats {{seat}}",
+      "regular_seat_include":  "Inclusief gewone stoel {{seat}}"
+    }
+  },
+  "modalPremierDisclaimer": {
+    "addluggagee": {
+      "title": "Wil je meer bagage van 25 kg toevoegen?"
+    },
+    "withoutluggagee": {
+      "title": "Hieronder kunt u uw inbegrepen bagage van 32 kg toevoegen"
+    },
+    "button": "BEGREPEN",
+    "prePaid": {
+      "subTitle": "In de volgende stap kunt u uw voorafbetaalde bagage toevoegen."
+    },
+    "withoutPrepaid": {
+      "subTitle": "Indien u dit wenst, kunt u in de volgende stap extra bagage van 25 kg toevoegen."
+    }
+  },
+  "modalConfirmPremierDisclaimer": {
+    "title": "Wil je meer bagage van 25 kg toevoegen?",
+    "subTitle": "Uw Premier-tarief omvat 2 stuks bagage van 32 kg per passagier. \nVanaf het derde stuk kunnen er alleen koffers van 25 kg worden gekocht.",
+    "no": "NEE DANK, DOORGAAN",
+    "yes": "JA, KOOP MEER BAGAGE",
+    "total": "Totaal aantal bagage om te controleren",
+    "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> 32KG</span>"
+  },
+  "modal20KgOnlyWeb": {
+    "message": "Bagage van 20 kg is alleen beschikbaar op de website van Aeroméxico en in de app."
+  },
+  "applyForAllPassengers": "Geldt dit voor alle passagiers?",
+  "scanPassportInfo": {
+    "infoPass": "Información de",
+    "revInfoPass": "Controleer uw paspoortgegevens en vul deze in.",
+    "chInfoPass": "Controleer uw paspoortgegevens en vul deze in.",
+    "scanPass": "Paspoort scannen",
+    "dataPass": "Voer gegevens handmatig in"
+  },
+  "recidivism": {
+    "recidivism": "Thuis"
+  },
+  "visaInfo": {
+    "infoPass": "Informatie van",
+    "revInfoVisa": "Controleer de vereiste gegevens en vul deze in.",
+    "subTitle": "Visuminformatie",
+    "checkNotVisa": "Ik heb geen reisvisum",
+    "checkVisa": "Ik heb een elektronische eTA-VISUM",
+    "type": "Jongen",
+    "numberVisa": "Visa nummer",
+    "broadcastDate": "Uitzenddatum",
+    "expirationDate": "Uiterste houdbaarheidsdatum",
+    "issuingCity": "Uitgifte stad",
+    "destinationCountry": "Land van bestemming"
+  },
+  "contactEmergency": {
+    "textCheckbox": "Ik heb geen contactpersoon voor noodgevallen",
+    "relationship": "Relatie",
+    "country": "Land",
+    "phone": "Telefoon",
+    "nameContact": "Contactnaam"
+  },
+  "ContactInformation": {
+    "email": "E-mail",
+    "phone": "Telefoon",
+    "textCheck": "Ik heb de juiste informatie verstrekt",
+    "contactInformation": "Informatie van",
+    "contactPlease": "Geef uw contactgegevens op.",
+    "checkContactInformation": "Geef uw contactgegevens op.",
+    "requiredContact": "Verplicht"
+  },
+  "timatic": {
+    "countryResidence": "Land van verblijf",
+    "typeStay": "Verblijftype",
+    "returnDate": "Retourdatum"
+  },
+  "modalSelect": {
+    "residentie": {
+      "title": "Land van verblijf",
+      "subtitle": "Voer het land van verblijf in",
+      "notice": "Selecteer hieronder uw land van verblijf"
+    }
+  },
+  "modalSelectRelation": {
+    "relatie": {
+      "title": "Type relatie",
+      "subtitle": "Voer het type relatie in",
+      "notice": "Selecteer hieronder het type relatie"
+    }
+  },
+  "fouten": {
+    "pnrLookup": {
+      "reserveringPnrNotFound": {
+        "title": "Reservering niet gevonden",
+        "text": "Beste klant, \nHet ingevoerde reserveringsnummer is onjuist. Houd er rekening mee dat het uit 6 letters bestaat. U kunt ook uw instapkaart scannen of uw bestemming zoeken om toegang te krijgen tot uw reservering."
+      },
+      "reserveringNoFound": {
+        "title": "Reservering niet gevonden",
+        "text": "Beste klant, \nOnze prioriteit is om u de beste service te bieden. \nOm door te gaan met het proces, controleert u of de verstrekte informatie correct is en probeert u het opnieuw of drukt u uw informatiekaart af en gaat u naar onze balies."
+      }
+    }
+  },
+  "childNotice": {
+    "checkinMessage": "ALLEEN INCHECKEN AAN DE TELLER",
+    "checkinTitle": "Inchecken bij balies",
+    "checkinSubTitlet01": "Voor reserveringen met",
+    "checkinSubTitlet02": "minderjarigen die alleen reizen",
+    "checkinSubTitlet03": "u moet aan de balie verschijnen met de vereiste documentatie.",
+    "point1": "Officieel identiteitsbewijs of paspoort van de ouder of voogd",
+    "point2": "Geboorteakte of school-ID van de minderjarige voor binnenlandse vluchten",
+    "point3": "Minor Exit Form (SAM) of notarieel document voor internationale reizen",
+    "point4": "Kinderpaspoort voor internationale vluchten",
+    "vlucht": "vlucht",
+    "instappen": "instappen"
+
+
   },
   "admin": {
     "AM_PLUS_UPSELL": "AM Plus Offer",
@@ -409,7 +717,7 @@
     "error.reservation.btn": "Zoeken op reserveringscode",
     "error.passport.btn": "Paspoort scannen",
     "error.boarding.btn": "Instapkaart scannen"
-   },
+  },
   "boardingPasses": {
     "youareCheckedIn": "U bent ingecheckt",
     "gate": "NAAR DE GATE",
