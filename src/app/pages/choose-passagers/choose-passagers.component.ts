@@ -42,7 +42,6 @@ export class ChoosePassagersComponent implements OnInit {
   fareFamilyTextColor: string = '';
   PAX_TYPE = PAX_TYPE;
   reservation: Reservation;
-  // @ViewChild('selectAll') checkAll: ElementRef;
 
   constructor(
     private router: Router,
@@ -140,7 +139,7 @@ export class ChoosePassagersComponent implements OnInit {
     this.apiService.updateCartInfo(this.global.getReservation()).subscribe({
       next: value => {
         if (passangerList.length) {
-          if (this.navigateToDocv()) {
+          /*if (this.navigateToDocv()) {
             if (this.hasPassengerToCheckIn) {
               this.router.navigate(['/information']);
 
@@ -151,7 +150,7 @@ export class ChoosePassagersComponent implements OnInit {
             this._passengerService.nextPageIntl();
           } else {
             this.navigate()
-          }
+          }*/
         }
       },
       error: err => {
@@ -161,7 +160,7 @@ export class ChoosePassagersComponent implements OnInit {
     });
 
   }
-
+  /*
   navigate() {
     if (this.hasPassengerToCheckIn) {
       this.router.navigate(['/information']);
@@ -198,14 +197,6 @@ export class ChoosePassagersComponent implements OnInit {
     return false
   }
 
-
-
-  onSelectedAll() {
-    this.passengers.forEach((passenger: Passenger) => {
-      passenger.checkinSelected = !passenger.checkinSelected;
-    });
-  }
-
   onBack() {
     this.router.navigate(['/flight-info'])
   }
@@ -222,11 +213,7 @@ export class ChoosePassagersComponent implements OnInit {
 
   }
 
-  fbContructor() {
-    this.formPassengers = this.fb.group({
-      passengers: new UntypedFormArray([])
-    })
-  }
+
 
   validateCheck(passenger): void {
     if (!passenger.isEligibleToCheckin) {
@@ -248,14 +235,6 @@ export class ChoosePassagersComponent implements OnInit {
     this.updateContinueButton()
     this.global.setPassenger(passenger)
   }
-
-  /*setCheckedAll(selected: boolean): void {
-    if (this.checkAll)
-      if (!selected)
-        this.checkAll.nativeElement.setAttribute('checked', 'checked');
-      else
-        this.checkAll.nativeElement.removeAttribute('checked');
-  }*/
 
   setCheckinSelectedInfant(passenger: Passenger) {
     let infants = this.passengers?.filter(x => x.paxType == PAX_TYPE.INFANT);
@@ -280,7 +259,7 @@ export class ChoosePassagersComponent implements OnInit {
       }
     })
   }
-
+  */
   updateContinueButton() {
     var numSelected = 0;
     this.passengers.forEach(passenger => {
