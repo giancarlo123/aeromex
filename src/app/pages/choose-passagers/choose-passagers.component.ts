@@ -42,10 +42,9 @@ export class ChoosePassagersComponent implements OnInit {
   fareFamilyTextColor: string = '';
   PAX_TYPE = PAX_TYPE;
   reservation: Reservation;
-  @ViewChild('selectAll') checkAll: ElementRef;
+  // @ViewChild('selectAll') checkAll: ElementRef;
 
   constructor(
-    private modalService: NgbModal,
     private router: Router,
     private global: GlobalsService,
     private messages: MessagesService,
@@ -59,7 +58,7 @@ export class ChoosePassagersComponent implements OnInit {
     // this.initPage();
   }
 
-  initPage(){
+  /*initPage(){
     this.passengers = this.global.getPassengers();
     this.selectedTrip = this.global.getSelectedTrip();
     this.pnr = this.global.getPNRLookup();
@@ -104,9 +103,9 @@ export class ChoosePassagersComponent implements OnInit {
           this.text2 = 'fares.Classic.fareClassicSeat';
           this.fareFamilyTextColor = 'am-text';
     }
-  }
+  }*/
 
-  get passengerToSeleccion() {
+  /*get passengerToSeleccion() {
     return this.passengers.filter(x => x.paxType != PAX_TYPE.INFANT);
   }
 
@@ -199,16 +198,7 @@ export class ChoosePassagersComponent implements OnInit {
     return false
   }
 
-  open(): void {
-    const modalRef = this.modalService.open(BagsModalComponent,
-      {
-        centered: true,
-        size: 'xl',
-        backdrop: 'static',
-        keyboard: false
-      });
-    modalRef.componentInstance.msg_validauser = '';
-  }
+
 
   onSelectedAll() {
     this.passengers.forEach((passenger: Passenger) => {
@@ -299,6 +289,6 @@ export class ChoosePassagersComponent implements OnInit {
       }
     });
     this.isDisable = numSelected <= 0;
-  }
+  }*/
 }
 
