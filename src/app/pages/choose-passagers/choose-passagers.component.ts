@@ -244,7 +244,7 @@ export class ChoosePassagersComponent implements OnInit {
     let infant = infants.find((x: any) => x.adultAssociate.id == passenger.id);
     infant.checkinSelected = passenger.checkinSelected;
   }
-
+*/
   unselectNonCheckedInPassengers() {
     this.passengers.filter(passenger => {
       if (!passenger.checkinStatus) {
@@ -261,7 +261,7 @@ export class ChoosePassagersComponent implements OnInit {
         return
       }
     })
-  }*/
+  }
   updateContinueButton() {
     var numSelected = 0;
     this.passengers.forEach(passenger => {
