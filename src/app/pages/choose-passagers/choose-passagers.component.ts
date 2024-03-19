@@ -105,7 +105,7 @@ export class ChoosePassagersComponent implements OnInit {
     }
   }
 
-  /*get passengerToSeleccion() {
+  get passengerToSeleccion() {
     return this.passengers.filter(x => x.paxType != PAX_TYPE.INFANT);
   }
 
@@ -249,13 +249,13 @@ export class ChoosePassagersComponent implements OnInit {
     this.global.setPassenger(passenger)
   }
 
-  setCheckedAll(selected: boolean): void {
+  /*setCheckedAll(selected: boolean): void {
     if (this.checkAll)
       if (!selected)
         this.checkAll.nativeElement.setAttribute('checked', 'checked');
       else
         this.checkAll.nativeElement.removeAttribute('checked');
-  }
+  }*/
 
   setCheckinSelectedInfant(passenger: Passenger) {
     let infants = this.passengers?.filter(x => x.paxType == PAX_TYPE.INFANT);
@@ -280,7 +280,7 @@ export class ChoosePassagersComponent implements OnInit {
       }
     })
   }
-*/
+
   updateContinueButton() {
     var numSelected = 0;
     this.passengers.forEach(passenger => {
