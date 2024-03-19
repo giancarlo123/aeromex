@@ -22,7 +22,7 @@ import { AdminService } from "@services/admin.service";
   styleUrls: ['./choose-passagers.component.scss'],
   imports: [
     SharedModule,
-    CommonModule
+    CommonModule,
   ]
 })
 
