@@ -55,10 +55,10 @@ export class ChoosePassagersComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // this.initPage();
+    this.initPage();
   }
 
-  /*initPage(){
+  initPage(){
     this.passengers = this.global.getPassengers();
     this.selectedTrip = this.global.getSelectedTrip();
     this.pnr = this.global.getPNRLookup();
@@ -103,7 +103,7 @@ export class ChoosePassagersComponent implements OnInit {
           this.text2 = 'fares.Classic.fareClassicSeat';
           this.fareFamilyTextColor = 'am-text';
     }
-  }*/
+  }
 
   /*get passengerToSeleccion() {
     return this.passengers.filter(x => x.paxType != PAX_TYPE.INFANT);
@@ -280,7 +280,7 @@ export class ChoosePassagersComponent implements OnInit {
       }
     })
   }
-
+*/
   updateContinueButton() {
     var numSelected = 0;
     this.passengers.forEach(passenger => {
@@ -289,6 +289,6 @@ export class ChoosePassagersComponent implements OnInit {
       }
     });
     this.isDisable = numSelected <= 0;
-  }*/
+  }
 }
 
