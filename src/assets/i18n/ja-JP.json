@@ -361,127 +361,127 @@
   },
   "fares": {
     "Basic": {
-      "fareBasicBenefit": "",
-      "fareFamily": "",
-      "fareBasicSeat": ""
+      "fareBasicBenefit": "身の回り品および手荷物",
+      "fareFamily": "Básica",
+      "fareBasicSeat": "有料の通常の座席選択"
     },
     "Classic": {
-      "fareClassicBenefit": "",
-      "fareFamily": "",
-      "fareClassicSeat": ""
+      "fareClassicBenefit": "身の回り品および手荷物",
+      "fareFamily": "Clásica",
+      "fareClassicSeat": "無料の通常の座席選択"
     },
     "AMPlus": {
-      "fareAMPlusBenefit": "",
-      "fareFamily": "",
-      "fareAMPlusSeat": ""
+      "fareAMPlusBenefit": "身の回り品および手荷物",
+      "fareFamily": "AM Plus",
+      "fareAMPlusSeat": "無料のAMプラスの座席選択"
     },
     "Premier": {
-      "farePremierBenefit": "",
-      "fareFamily": "",
-      "farePremierSeat": ""
+      "farePremierBenefit": "身の回り品および手荷物",
+      "fareFamily": "Premier",
+      "farePremierSeat": "無料のプレミアの座席選択"
     }
   },
   "passengerSelection": {
     "select_pax_checking_in": "お客様の氏名をタップ",
     "add_FF_number": "個人または会社の常連客番号をご入力ください",
     "ADD": "追加",
-    "fee": "",
+    "fee": "手数料",
     "passengerButton": {
-      "check_in_complete": "",
-      "minor": "",
-      "bag_document":  "Equipaje documentado",
-      "no_bag_document": "",
-      "not_eligible": "",
+      "check_in_complete": "チェックイン済み",
+      "minor": "子供",
+      "bag_document":  "受託荷物",
+      "no_bag_document": "受託手荷物なし",
+      "not_eligible": "キオスクチェックインの対象外, カウンターへどうぞ",
       "premiere":  "Premiere {{seat}}",
       "am_plus":  "AM Plus {{seat}}",
       "preferred":  "Preferente {{seat}}",
-      "regular_seat": "",
-      "regular_seat_include":  "Asiento regular incluido {{seat}}"
+      "regular_seat": "レギュラーシート{{seat}}",
+      "regular_seat_include":  "レギュラーシート付 {{seat}}"
     }
   },
   "modalPremierDisclaimer": {
     "addluggagee": {
-      "title": ""
+      "title": "25kgを超える荷物を追加したいですか?"
     },
     "withoutluggagee": {
-      "title": ""
+      "title": "続いて、32kg の手荷物を追加することができます"
     },
-    "button": "",
+    "button": "了解 ",
     "prePaid": {
-      "subTitle": ""
+      "subTitle": "次のステップで、プリペイド手荷物を追加することができます"
     },
     "withoutPrepaid": {
-      "subTitle": ""
+      "subTitle": "ご希望により、次のステップで 25kg の手荷物を追加することができます"
     }
   },
   "modalConfirmPremierDisclaimer": {
-    "title": "",
-    "subTitle": "",
-    "no": "",
-    "yes": "",
-    "total": "",
-    "counter": ""
+    "title": "25kgを超える荷物を追加したいですか?",
+    "subTitle": "プレミア運賃では、お一人様 32kgまでの手荷物 2個が無料で含まれています。3個目以降は、25kgのスーツケースのみご購入いただけます。",
+    "no": "いいえ、結構です、続く",
+    "yes": "はい、スーツケースを買足す ",
+    "total": "スーツケース総数のドキュメンタリー",
+    "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> DE 32KG</span>"
   },
   "modal20KgOnlyWeb": {
-    "message": ""
+    "message": "20 kg の荷物は、アエロメヒコ航空のウェブサイトとアプリでのみ購入できます。"
   },
-  "applyForAllPassengers": "",
+  "applyForAllPassengers": "このアドレスはすべての乗客に適用",
   "scanPassportInfo": {
-    "infoPass": "",
-    "revInfoPass": "",
-    "chInfoPass": "",
-    "scanPass": "",
-    "dataPass": ""
+    "infoPass": "の情報",
+    "revInfoPass": "ご確認の上，下記の項目を完成させてください。",
+    "chInfoPass": "パスポートをスキャンするだけで、より速く、より簡単に、より安全にパスポート情報を入力することができます",
+    "scanPass": "パスポートをスキャンする ",
+    "dataPass": "データを手動で入力する "
   },
   "recidivism": {
-    "recidivism": ""
+    "recidivism": "居住国"
   },
   "visaInfo": {
-    "infoPass": "",
-    "revInfoVisa": "",
-    "subTitle": "",
-    "checkNotVisa": "",
-    "checkVisa": "",
-    "type": "",
-    "numberVisa": "",
-    "broadcastDate": "",
-    "expirationDate": "",
-    "issuingCity": "",
-    "destinationCountry": ""
+    "infoPass": "の情報",
+    "revInfoVisa": "ご確認の上，下記の項目を完成させてください。",
+    "subTitle": "VISA情報",
+    "checkNotVisa": "私は旅行ビザを持っていない",
+    "checkVisa": "私は電子旅行認可を持っています \"eTA\"",
+    "type": "タイプ",
+    "numberVisa": "VISA番号",
+    "broadcastDate": "VISA発行日",
+    "expirationDate": "有効期限",
+    "issuingCity": "VISAが発行された市",
+    "destinationCountry": "VISA対象国"
   },
   "contactEmergency": {
-    "textCheckbox": "",
-    "relationship": "",
-    "country": "",
-    "phone": "",
-    "nameContact": ""
+    "textCheckbox": "私は緊急連絡先情報を提供しないことにします。",
+    "relationship": "関係",
+    "country": "国",
+    "phone": "電話番号",
+    "nameContact": "連絡先"
   },
   "ContactInformation": {
-    "email": "",
-    "phone": "",
-    "textCheck": "",
-    "contactInformation": "",
-    "contactPlease": "",
-    "checkContactInformation": "",
-    "requiredContact": ""
+    "email": "メールアドレス",
+    "phone": "電話番号",
+    "textCheck": "正しい情報を提供しました",
+    "contactInformation": "の情報",
+    "contactPlease": "連絡先情報を入力してください",
+    "checkContactInformation": "連絡先情報を確認する",
+    "requiredContact": "必須"
   },
   "timatic": {
-    "countryResidence": "",
-    "typeStay": "",
-    "returnDate": ""
+    "countryResidence": "居住国",
+    "typeStay": "滞在のタイプ",
+    "returnDate": "返却日"
   },
   "modalSelect": {
     "residence": {
-      "title": "",
-      "subtitle": "",
-      "notice": ""
+      "title": "居住国",
+      "subtitle": "居住国を入力",
+      "notice": "国を選択"
     }
   },
   "modalSelectRelation": {
     "relation": {
-      "title": "",
-      "subtitle": "",
-      "notice": ""
+      "title": "関係の種類",
+      "subtitle": "関係の種類を入力してください",
+      "notice": "下記から関係の種類を選択してください"
     }
   },
   "errors":{
@@ -497,17 +497,17 @@
     }
   },
   "childNotice": {
-    "checkinMessage": "",
-    "checkinTitle": "",
-    "checkinSubTitlet01": "",
-    "checkinSubTitlet02": "",
-    "checkinSubTitlet03": "",
-    "point1": "",
-    "point2": "",
-    "point3": "",
-    "point4": "",
-    "vuelo": "",
-    "abordaje": ""
+    "checkinMessage": "チェックインはカウンターのみ",
+    "checkinTitle": "カウンターでチェックインしてください",
+    "checkinSubTitlet01": "ご予約の場合",
+    "checkinSubTitlet02": "未成年者の一人旅",
+    "checkinSubTitlet03": "必要な書類を持ってカウンターに出向く必要があります",
+    "point1": "親または保護者の公的身分証明書またはパスポート",
+    "point2": "国内線の場合は未成年者の出生証明書または学校身分証明書",
+    "point3": "小児出国フォーム (SAM) または海外旅行用の公証文書",
+    "point4": "未成年者の国際線パスポート",
+    "vuelo": "フライト",
+    "abordaje": "搭乗"
   },
   "admin": {
     "AM_PLUS_UPSELL": "AM Plus Offer",
@@ -544,8 +544,64 @@
     "store": "Store",
     "showSeatMap": "Show Seat Map"
   },
+  "validationsForms": {
+    "addressMatch": "正しい住所を入力してください",
+    "cityMatch": "正しい都市名を入力してください",
+    "dayMatch": "正しい日付を入力してください",
+    "dateRequired": "有効な日付を入力してください"
+  },
+  "paxForms": {
+    "destinationAddress": {
+      "addressDestination": "この情報は必須です。",
+      "cityDestination": "Ingrese una ciudad de méxico"
+    },
+    "contactInformation": {
+      "contactEmail": "この情報は必須です。",
+      "contactPhone": "この情報は必須です。"
+    },
+    "residence": {
+      "residence_country": "居住国"
+    },
+    "passport": {
+      "indications": "パスポートをスキャンするだけで、より速く、より簡単に、より安全にパスポート情報を入力することができます",
+      "scan_passport": "パスポートをスキャンする ",
+      "capture_passport": "データを手動で入力する ",
+      "step-scan-passport": "パスポートのスキャン",
+      "step-success-scan-passport": "パスポート確認済み",
+      "step-error-scan-passport": "Error al verficar tu pasaporte",
+      "info-success-title": "パスポート確認済み",
+      "info-no-verified-title": "パスポート未確認",
+      "info-success-content-text": " パスポートはスキャンされ確認済みとなりましたので、",
+      "info-success-content-text-strong": "搭乗手続きが迅速に行えます",
+      "info-success-content-text2": "情報が不正確な場合は、パスポートを再度スキャンすることができます",
+      "info-capture-content-text": "パスポートが確認済みになるためには、スキャンする必要があります ",
+      "info-capture-content-text2": "手動入力の場合は、カウンターでバリデーションが必要となります ",
+      "info-footer-retry": "再度トライ",
+      "info-footer-retry-capture": "手動で入力する",
+      "passport_info": "旅券情報",
+      "issuingCountry": "発行国",
+      "documentNumber": "番号",
+      "passport_issuing_country": "発行国",
+      "passport_expiry": "有効期間",
+      "nationality":"国籍"
+    },
+    "visa":{
+      "type": "ビザの種類を選択してください",
+      "numberVisa": "この情報は必須です、完成させてください。",
+      "broadcastDate": "有効な日付を入力してください",
+      "expirationDate": "有効な日付を入力してください",
+      "issuingCity": "この情報は必須です、完成させてください。",
+      "destinationCountry": "この情報は必須です、完成させてください。"
+    },
+    "timatic":{
+      "countryResidence": "この情報は必須です、完成させてください。",
+      "typeStay":"この情報は必須です、完成させてください。",
+      "returnDate":"有効な日付を入力してください"
+    },
+    "emergency-contact":{}
+  },
   "usPerson": {
-    "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
+    "pleaseCheckInfoComplete": "ご確認の上，下記の項目を完成させてください。",
     "havanaMng1":"Travel to Cuba for tourist activities remains prohibited by statute.",
     "havanaMng2":"People from the US cannot travel for tourism and will have to justify the reason for their travel.",
     "havanaMng3":"The U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) has issued general licenses for 12 categories of travel. Individuals are not required to obtain licenses from OFAC if their respective travel is covered by a general license.",
@@ -636,7 +692,12 @@
 
     "notHaveAvailableFlights": "ご迷惑をおかけして申し訳ございません。現在、リルート可能なフライトがございません。",
     "toChangeYourFlight": "フライトのご変更、またはチェックインの続行をご希望の場合は、カウンターまでお越しください。",
-    "toSelectNewFlight": "新しいフライトを選択するには、カウンターまでお越しください。"
+    "toSelectNewFlight": "新しいフライトを選択するには、カウンターまでお越しください。",
+    "IropsonoElegibleModal.title": "Tu itinerario ha sido cancelado",
+    "IropsonoElegibleModal.subTitle": "Para asignarte un nuevo vuelo, por favor acude a mostrador o comunícate a nuestro Call Center al +52 (55) 51334000.",
+    "IropsBannerButton.title": "Cambiar vuelo",
+    "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo",
+    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador."
   },
   "errorMsj": {
     "world": "エラー",
@@ -660,6 +721,8 @@
   "credit_card_host_error": "トランザクションが完了できません、追加料金なしのオプションに変更してみてください。",
   "checkin_error_header": "申し訳ございません。",
   "checkin_error_message": "お客様のチェックインが完了できませんでした。チェックインカウンターへお越しください。",
+  "checkin_over_flight_error_header": "申し訳ございません",
+  "checkin_over_flight_error_message": "お客様へ、\n当社の最優先事項は、最高のサービスを提供することです。お客様のフライトは高い需要があり、座席の割り当てを完了するために追加の手続きが必要です。弊社のカウンターまでお越しください。",
   "checkin_ovi_error_message": "お客様のフライトは需要が高く、座席を指定するために追加プロセスが必要となります。是非、カウンターまでお越しください。",
   "scan_passport": "旅券情報の読み込みエラー",
   "scan_visa": "ビザ情報の読み込み中にエラーが発生しました",
@@ -679,7 +742,7 @@
   "no" : "いいえ",
   "endsession" : "セッション終了",
   "continue" : "続ける",
-
+  "cancel": "キャンセル",
   "static_profile_update": "プロファイルの編集がで不可能",
   "profile_update": "プロファイルのアップデーターに失敗",
   "pinpad-init-fail": "端末の初期化に失敗、再びお試しください。",
@@ -704,6 +767,65 @@
     "weatherIn": "の天気",
     "en": "",
     "printingBoardingPasses": "搭乗券の印刷をしています",
-    "count": "の {{total}}"
+    "count": "の {{total}}",
+    "message": "ご予約の特性により、カウンターにお越しいただくようお願い申し上げます。\n"
+  },
+  "baggageDropOff": {
+    "title": "手続き終了",
+    "subtitle": "荷物をエリアにいるスタッフにお渡しください。",
+    "documented": "受託されたお荷物",
+    "final": "最終目的地"
+  },
+  "frequent-flyer":{
+    "listPassenger":{
+      "title": "常連客プログラムを選択",
+      "subtitle": "マイレージプログラムに登録する乗客を選択してください。",
+      "header.table.colum1": "乗客",
+      "header.table.colum2": "マイレージプログラム",
+      "header.table.colum3": "変更",
+      "no.frequent.flyer.mumber": "フリークエントフライヤー番号がありません",
+      "add": "追加"
+    },
+    "detail":{
+
+    }
+  },
+  "footer":{
+    "back": "戻る",
+    "continue": "続ける",
+    "finish": "ファイナライズ",
+    "changeSeats": "お手荷物受託する",
+    "printingBoardingPasses": "搭乗券を印刷",
+    "keep": "保存",
+    "print": "領収書を印刷",
+    "finish2": "終了"
+  },
+  "payment": {
+    "insertYourCard": "カードを挿入し、指示に従ってください",
+    "paymentErrorTitle": "支払いが拒否されました",
+    "paymentSuccessTitle": "トランザクションが承認されました",
+    "paymentSuccessMessage": "カードを削除できます。数秒後に次の画面が表示されます",
+    "paymentErrorMessage": "入力された PIN が正しいことを確認してください",
+    "confirmYourPurchase": "購入の確認",
+    "selectYourMethodPayment": "支払い方法を選択",
+    "printingRecipt": "領収証の印刷中",
+    "overweightSuccess": "超過料金の支払いに成功",
+    "overweightregistered": "登録された重量",
+    "overweightPaid": "超過料金払い済み"
+  },
+  "cartEdit": {
+    "yourCart": "お客様のカート",
+    "editYourCart": "編集"
+  },
+  "waitmodal": {
+    "needTime": "より多くの時間が必要ですか?",
+    "sessionExpired": "お客様のセッションは",
+    "sessionExpired2": "秒で時間切れになります"
+  },
+  "printBagTag": {
+    "print": "タグを印刷しています...",
+    "success": "印刷完了！",
+    "description": "スーツケース　{{countBag}}の{{totalBags}}",
+    "video": "画面上のビデオを見て、手荷物にタグを正しく配置する方法を確認してください"
   }
 }
