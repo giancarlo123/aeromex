@@ -75,9 +75,12 @@
                   "with": "src/environments/environment.prod.ts"
                 }
               ],
+              "buildOptimizer": true,
               "outputHashing": "all",
               "sourceMap": true,
-              "optimization": true
+              "optimization": true,
+              "vendorChunk": true,
+              "namedChunks": true
             },
             "development": {
               "buildOptimizer": false,

@@ -5,17 +5,17 @@
 <div class="LuggageWeighing d-flex flex-column text-center">
     <div class="LuggageWeighing-header row w-100">
         <span class="LuggageWeighing-title fs-72px">
-            Equipaje documentado de <b>{{currentPassenger?.firstName}}</b>
+            {{ 'luggageWeighing.documentw' | translate }} <b>{{currentPassenger?.firstName}}</b>
         </span>
         <span class="LuggageWeighing-subtitle fs-25px">
-            Superficie lineal máxima de cada pieza de equipaje: 158 cm/62 in
+          {{ 'luggageWeighing.surface' | translate }}
         </span>
     </div>
     <div class="LuggageWeighing-contentWeight row w-100">
         <div class="LuggageWeighing-weightBag">
             <div class="LuggageWeighing-weightCircle" [ngClass]="{ 'LuggageWeighing-weightCircle--active': currentBag.isExtraWeight }">
                 <div class="fs-142px">{{ weight }}</div>
-                <div class="fs-52px">KG</div>
+                <div class="fs-52px">{{ 'luggageWeighing.kg' | translate }}</div>
             </div>
             <img alt="redBag" class="LuggageWeighing-redBag" src="../../../../assets/images/redBag.svg" />
         </div>
@@ -23,7 +23,7 @@
     <div class="LuggageWeighing-descriptionBag row w-100">
         <span class="LuggageWeighing-textDescription" *ngIf="weight <= bagLimit">
             <span class="fs-28px">
-                Peso máximo de
+               {{ 'luggageWeighing.weighing' | translate }}
             </span>
             <span class="fs-28px">
                 <b>{{maxWeight}}</b>
@@ -41,7 +41,7 @@
 </div>
 <button class="am-close" (click)="handleAddWeight()">
     <span class="mx-2">
-        Ingresar peso
+        {{ 'luggageWeighing.getInto' | translate }}
     </span>
 </button>
 <app-am-footer
@@ -51,7 +51,7 @@
     [showBack]="true"
     [showContinue]="true"
     [textContinue]="textButtonContinue"
-    textOnBack="REGRESAR"
+    textOnBack="{{ 'footer.back' | translate }}"
     [weightBag]="true"
     [totalWeigthBag]="totalWeigthBag"
     [currentNumberWeightBag] = "currentNumberWeightBag"

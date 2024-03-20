@@ -24,18 +24,18 @@
   </div>
   <div class="AMFlightInfo-information">
     <div class="animate__animated animate__fadeInLeft animate__faster border-AMFlightInfo-right">
-      <div class="opacity-50 fs-22px">Flight</div>
+      <div class="opacity-50 fs-22px">{{"flightInfo.flight" | translate}}</div>
       <div class="fs-42px">{{ flight }}</div>
     </div>
     <div class="animate__animated animate__zoomIn animate__faster separator">
-      <div class="opacity-50 fs-22px">Fecha</div>
+      <div class="opacity-50 fs-22px">{{"flightInfo.date" | translate}}</div>
       <div class="fs-42px" *ngIf="selectedTrip?.estimatedDepartureTime">
         {{ selectedTrip?.estimatedDepartureTime | date:'longDate' }}
       </div>
     </div>
     <div class="animate__animated animate__fadeInRight animate__faster border-AMFlightInfo-left"
       *ngIf="selectedTrip?.boardingTime">
-      <div class="opacity-50 fs-22px">Aborde</div>
+      <div class="opacity-50 fs-22px">{{"flightInfo.board" | translate}}</div>
       <div class="fs-42px">{{ getDateAbording() | date:'H:mm' }}</div>
     </div>
 
@@ -48,8 +48,7 @@
   <div *ngIf="showGoCouter && !flightStatus"
        class="AMBannerMexicansDisclaimer d-flex flex-row justify-content-start align-items-center bg-am-darkblue py-3 px-5 text-am-white fs-22px">
     <img src="../../../assets/images/infoBlue.svg" alt="info">
-    <label>
-      Al terminar de utilizar el quiosco, deberás dirigirte con un agente ubicado cerca del mostrador para llenar un formato estadístico. Solo aplica para viajeros mexicanos.
+    <label>{{"flightInfo.labelOnlyMexican" | translate}}
     </label>
   </div>
 </section>

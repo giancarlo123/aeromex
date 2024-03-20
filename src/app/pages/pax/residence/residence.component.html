@@ -6,15 +6,15 @@
 </app-navbar>
 <div class="AMResidence text-am-white">
   <p class="fs-52px">
-    Información de {{ 'John' }}
+    {{ 'visaInfo.infoPass' | translate }} {{ 'John' }}
   </p>
   <p class="fs-22px mt-3 mb-5">
-    Por favor revisa y completa la información requerida
+    {{ 'visaInfo.revInfoVisa' | translate }}
   </p>
   <hr>
   <div class="mt-4 AMResidence_content">
     <div class="fs-25px">
-      Recidencia
+      {{ 'recidivism.recidivism' | translate }}
     </div>
     <div>
       <form [formGroup]="formResidence" class="w-75">
@@ -35,9 +35,6 @@
 <app-am-footer
 [showBack]="true"
 [showContinue]="true"
-[isDisbaleContinue]="true"
 [isDisbaleContinue]="formResidence.invalid"
-textContinue="SIGUENTE"
-textOnBack="REGRESAR"
 (continue)="onSubmit()"
 ></app-am-footer>

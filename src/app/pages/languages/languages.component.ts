@@ -25,12 +25,12 @@ export class LanguagesComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.global.clearAll();
-    this.changeLangSub = this.changeLangServ.changeLang(1).subscribe(res=>{
-      if ( res ) {
-        this.translate.use(res);
-      }
-    })
+    // this.global.clearAll();
+    // this.changeLangSub = this.changeLangServ.changeLang(1).subscribe(res=>{
+    //   if ( res ) {
+    //     this.translate.use(res);
+    //   }
+    // })
   }
   onSelect(languge: object): void {
     console.info(languge)

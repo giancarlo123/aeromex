@@ -6,6 +6,7 @@ import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
 import {WaitModalComponent} from '../shared/modals/wait-modal/wait-modal.component';
 import {ErrorInt} from '../interfaces';
 import {TimerEnum} from "@enums/timer.enum";
+import {AmKeyboardService} from "@components/am-keyboard/am-keyboard.service";
 
 @Directive({
   selector: '[appAmInactive]'
@@ -20,7 +21,8 @@ export class AmInactiveDirective implements OnDestroy {
       private el: ElementRef,
       private  messages: MessagesService,
       private modalService: NgbModal,
-      private  router: Router
+      private  router: Router,
+      private _keyboardServ: AmKeyboardService,
   ) {
     const seconds = this.appAmInactive || 0;
     this.idInterval = setInterval(() => this.timerIncrement(), Number(seconds) * 1000); // 1 minute
@@ -35,13 +37,14 @@ export class AmInactiveDirective implements OnDestroy {
   timerIncrement() {
     this.seconds = this.seconds + 1;
     if (this.seconds === 2) { // 1 minutes
-
+      this._keyboardServ.destroy();
       const modalRef = this.modalService.open( WaitModalComponent,
         {
           centered: true,
           size: 'md',
           backdrop : 'static',
-          keyboard : false
+          keyboard : false,
+          windowClass: ''
         });
         this.subscribeReference = modalRef.closed.subscribe(resp => {
           console.log(resp);

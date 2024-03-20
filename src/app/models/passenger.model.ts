@@ -597,10 +597,10 @@ export class Passenger {
     const extraBags = extraBagsCarryon.find(x=> x.order == (this.bagStackCarryon.length))//solo se selecciona 1 de momento en la vista
     if(add){
       bag.statusBag = StatusBag.TO_PAY;
-      bag.commercialName= extraBags?.commercialName || '',
-      bag.type= extraBags?.type || '',
-      bag.currency= extraBags?.currency || undefined
-      bag.order = extraBags.order
+      bag.commercialName = extraBags?.commercialName || '';
+      bag.type = extraBags?.type || '';
+      bag.currency = extraBags?.currency || undefined;
+      bag.order = extraBags.order;
     }else{
       if(bag.used){
         bag.statusBag = StatusBag.DOCUMENT;
@@ -625,7 +625,7 @@ export class Passenger {
     }else if(bagsInclude)
       return StatusBag.INCLUDE;
     else
-      return StatusBag.NONE
+      return StatusBag.NONE;
   }
 
   public get getTotalAmountBagColumnCarryon(){

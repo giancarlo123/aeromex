@@ -1,9 +1,19 @@
 {
   "touchScreen": "TOQUE PARA COMEÇAR",
-  "getBordeginPass": "Obtenha seu cartão de embarque",
   "textBaggege": "Uma mala adicional em todas as suas viagens",
   "textBaggege2": "Com seu cartão Sántander Aeroméxico você recebe este e mais benefícios.",
   "textBaggege3": "Aplicar em aeromexico.com/santander",
+  "textBaggegeM": "",
+  "textBaggegeM2": "",
+  "textBaggegeM3": "",
+  "textBaggegeQ": "",
+  "textBaggegeQ2": "",
+  "textBaggegeQ3": "",
+  "textBaggegeO": "",
+  "textBaggegeO2": "",
+  "textBaggegeO3": "",
+  "textBaggegeO4": "",
+  "getBordeginPass": "Obtenha seu cartão de embarque",
   "chooseLanguage": "Selecione sua lingua",
   "findReservation": "Vamos encontrar sua reserva",
   "whereFindReservationCode": "Onde encontro meu código?",
@@ -14,22 +24,18 @@
   "userBoardingPass": "Use seu cartão de embarque",
   "searchNow": "Procure agora",
   "scanNow": "Escaneie nu",
-  "startOver": "Recomeçar",
-
   "findYouPNR": "Encontre o seu código de reserva",
   "codeConfirmartion": "Código de confirmação",
   "pnrCompose": "It is made up of six (6) characters.",
   "ticketCompose": "São os treze (13) dígitos da sua reserva.",
   "example": "Exemplo",
   "ticketNumber": "Número do bilhete",
-  "menuPassengerSelection": {
-    "title": "O que pretende fazer?"
-  },
   "space": "Espaço",
-
   "close": "Fechar",
-
-  "privacyPolicy": "Política de Privacidade",
+  "accept": "",
+  "startOver": "Recomeçar",
+  "important": "",
+  "nextToCounter": "",
   "goBack": "VOLTAR",
   "iAgree": "CONCORDO",
   "flightInfo": {
@@ -37,14 +43,30 @@
     "final": "Não é possível completar o seu processo de documentação, por favor vá para o balcão.",
     "tooLateForCheckin": "O check-in para este voo foi encerrado. Solicite assistência no balcão de atendimento da Aeroméxico.",
     "tooEarlyForCheckin": "O check-in para este voo ainda não foi iniciado.",
-    "flightNotOperatedByAm": "Este voo não é operado pela Aeroméxico. Solicite assistência no "
+    "flightNotOperatedByAm": "Este voo não é operado pela Aeroméxico. Solicite assistência no ",
+    "flight": "Voo",
+    "date": "Data",
+    "board": "Quadro",
+    "labelOnlyMexican": "Ao terminar de usar o quiosque, você deve ir a um agente localizado próximo ao balcão para preencher um formulário estatístico. Aplicável apenas para viajantes mexicanos."
   },
+  "flightInfoselect": {
+    "section": "",
+    "eligible": "",
+    "flight": "",
+    "exit": "",
+    "return": ""
+  },
+  "privacyPolicy": "Política de Privacidade",
+  "continue": "CONTINUAR",
+  "continueOrAddBags": "CONTINUAR OU ACRESCENTAR MAIS BAGAGEM",
+  "continueToBagsPrePaid": "CONTINUAR A BAGAGEM EXTRA",
   "importantInfo": {
     "agree": "Ao continuar, você reconhece ter lido e compreendido as declarações acima.",
     "bagHeader": "Sua bagagem não deve conter",
     "bagNotContaint": {
       "corrosiveChemicals": "Produtos químicos corrosivos",
       "damagedBatteries": "Baterias de lítio danificadas",
+      "__ Comment __": "",
       "explosives": "Explosivos",
       "flammable": "Sólidos e líquidos inflamáveis",
       "gases": "Gases",
@@ -61,7 +83,6 @@
     "prohibitedItems": "Itens proibídos",
     "readFullPrivacy": "LEIA A POLÍTICA DE PRIVACIDADE COMPLETA"
   },
-
   "privacy": {
     "date": "Data da atualização mais recente: May 22, 2015",
     "federal": "Estamos fornecendo este aviso de privacidade em conformidade com a Lei Federal de Proteção de Dados Pessoais em Posse de Terceiros. Para esse propósito, desejamos divulgar a você as seguintes informações:",
@@ -179,97 +200,413 @@
     "11": "11. Processamento indevido dos dados pessoais.",
     "11.msg": "Se você acreditar que o direito à proteção de seus dados pessoais tenha sido prejudicado por qualquer ação ou omissão da nossa parte, ou entender que tenha ocorrido qualquer violação das disposições da Lei Federal de Proteção de Dados Pessoais em Posse de Terceiros, dos respectivos regulamentos e de outras leis aplicáveis, você pode apresentar sua queixa ou denúncia junto ao Instituto Nacional de Transparência, Acesso à Informação e Proteção de Dados Pessoais (INAI). Para mais informações, sugerimos que você visite o site oficial do INAI www.inai.org.mx."
   },
-
   "bagTagPrintingConfirm": {
-    "checkingBags": "Documentando {{count}} mala(s)"
+    "checkingBags": "Documentando {{count}} mala(s)",
+    "bags20": "Equipaje de <b>20 KG / 44 JB</b>",
+    "bags25": "Equipajes de <b>25 KG / 55 LB</b>",
+    "policybag": "Conheça as regras para a bagagem"
   },
-
   "luggageRules": {
     "baggagePolicy": "Política de babagem",
     "mexTo": "Do México até",
-    "mexico" : "México",
-    "usa" : "EUA/Canadá",
-    "europe" : "Europa",
-    "asia" : "Ásia",
-    "caribbeanCentralSouthAmerica" : "Caribe, Central, do Sul",
-    "coachCabin" : "CLASSE ECONÔMICA",
-    "premierCabin" : "CLASSE PRIMEIRA",
-    "pieces" : "Itens de bagagem",
-    "weight" : "Peso",
-    "dimensions" : "Dimensões",
-    "checkedBaggage" : "Bagagem despachada",
-    "carryOnBaggage" : "Bagagem de mão",
-    "personalItems" : "Objetos pessoais",
-    "additionalItems" : "Objetos adicionais",
-    "infants" : "Viajando com crianças"
+    "mexico": "México",
+    "usa": "EUA/Canadá",
+    "europe": "Europa",
+    "asia": "Ásia",
+    "caribbeanCentralSouthAmerica": "Caribe, Central, do Sul",
+    "coachCabin": "CLASSE ECONÔMICA",
+    "premierCabin": "CLASSE PRIMEIRA",
+    "pieces": "Itens de bagagem",
+    "weight": "Peso",
+    "dimensions": "Dimensões",
+    "checkedBaggage": "Bagagem despachada",
+    "carryOnBaggage": "Bagagem de mão",
+    "personalItems": "Objetos pessoais",
+    "additionalItems": "Objetos adicionais",
+    "infants": "Viajando com crianças"
   },
-  "admin": {
-    "AM_PLUS_UPSELL": "AM Plus Offer",
-    "DEFAULT_LANGUAGE": "Default Language",
-    "DISABLE_SEAT_MAP": "Show Seatmap",
-    "DOCV": "Show DOCV",
-    "HANDLE_OVERWEIGHT_BAG": "Overweight Bag",
-    "Handle Overweight bag": "",
-    "HomeMessage_en": "Home Message EN",
-    "HomeMessage_es": "Home Message ES",
-    "INTERNATIONALROUTES": "Show Carryon International",
-    "LOCALES": "Locales",
-    "Location": "Location",
-    "Payment": "Payment",
-    "Payment_And_Weighing_Test": "Test Pay and Weight",
-    "SHOW_OVERBOOKING_VOLUNTEER_OFFER": "Overbooking",
-    "SHOW_PREMIERE_OFFER": "Premiere Offer",
-    "SHOW_SEAT_SELECT_PREMIERE_OFFER": "Premiere Seatmap Offer",
-    "TSA": "Override TSA",
-    "Terminal": "Terminal",
-    "USA_REQUIREMENTS": "Show USA requirements page",
-    "WAIT_FOR_AGENT": "Wait For Agent",
-    "bagTag": "Bag Tag",
-    "country": "Country",
-    "currency": "Currency",
-    "currencyCode": "Currency Code",
-    "maletas25KG": "Maletas 25KG",
-    "noPassportScanner": "Show Passport Scanner",
-    "outOfService": "Out of Service",
-    "portPinpad": "PuertoCOM",
-    "scale": "Scale",
-    "showIrops": "Show IROP",
-    "showUSPerson": "Show USPerson",
-    "store": "Store",
-    "showSeatMap": "Show Seat Map"
+  "luggageWeighing": {
+    "overweight": "Sua bagagem despachada <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> ultrapassou o limite",
+    "extraCost": "É necessário cobrir o custo da bagagem despachada: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "documentw": "Bagagem despachada",
+    "surface": "Superfície linear máxima de cada peça de bagagem: 158 cm/62 in",
+    "kg": "KG",
+    "weighing": "Peso máximo",
+    "getInto": "Digitar peso"
+  },
+  "LuggageWeighingCarryOn": {
+    "overweight": "Sua bagagem de mão é <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> acima do limite",
+    "extraCost": "É necessário cobrir o custo da bagagem despachada: <span class='LuggageWeighingCarryOn-tagYellow'>{{symbol}}{{cost}}</span>",
+    "oneSentence": "Sua mala tem <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> sobre-peso, tem um custo <span class='LuggageWeighing-tagYellow2'>{{symbol}}{{cost}}</span>",
+    "carryon": " Bagagem de mão",
+    "measures": "Malas de mão com ou sem rodas cujas dimensões não excedam o 55 cm x 40 cm x 25 cm",
+    "needocument": "Você precisará despachar sua bagagem"
+  },
+  "home": {
+    "getBordeginPass": "Obtenha seu cartão de embarque"
+  },
+  "menuPassengerSelection": {
+    "title": "O que você deseja fazer?",
+    "printBoardingPass": "Imprimir cartões de embarque",
+    "seatSelect": "Selecionar assentos",
+    "bagSelect": "Documentar ou pesar bagagem",
+    "flyTitle": "Voo",
+    "boarding": "Embarque"
+  },
+  "seatReview": {
+    "continue_save_time": "Pressione CONTINUAR para economizar tempo. Nós vamos selecionar o assento para você",
+    "review_your_seats": "Reveja seus assentos",
+    "select_seats": "Selecionar assentos",
+    "titlePassengers": "Passageiros",
+    "titlePrice": "Preço",
+    "withoutSeat": "Sem assento",
+    "optionBtnSelection": "Selecionar",
+    "yourSeatSelection": "Sua seleção de assentos",
+    "paid": "Pago",
+    "assigned": "Atribuído",
+    "selection": "SELECIONAR",
+    "unavailable": "Indisponível",
+    "payment_is_due_on_seats_review": "Alguns assentos exigem pagamento. Por favor, revise."
+  },
+  "bagsSelection": {
+    "title": "Reveja sua bagagem despachada",
+    "titlePremier": "Bagagem incluída na sua tarifa de 32 kg",
+    "addBagsExtra": "Adicione sua bagagem extra",
+    "subtitle": "Malas cujas dimensões não excedam 158 cm lineares",
+    "buttonPolicyBags": "VER POLÍTICA DE BAGAGEM",
+    "banner": {
+      "classic": {
+        "normal": "Adquira aqui sua <b>bagagem de 25 kg</b>. Lembre-se que a bagagem de mão não pode ser despachada.",
+        "with20kg": "Adquira aqui <b>sua bagagem de 25 kg</b>. Lembre-se que a bagagem de mão não pode ser despachada.<br>Malas de 20 kg só podem ser adquiridas em nossos canais digitais"
+      },
+      "amplus": {
+        "normal": "Aqui você pode despachar <b>sua bagagem de 25 kg</b> por passageiro sem custo adicional.<br>Se desejar, pode adicionar mais bagagem de 25 kg.",
+        "with20kg": "Aqui você pode despachar <b>sua bagagem de 25 kg</b> por passageiro sem custo adicional.<br>Você pode adicionar mais bagagem de 25 kg. Malas de 20 kg só podem ser adquiridas no site ou no aplicativo."
+      },
+      "premier": {
+        "normal": "Aqui você pode despachar suas <b>2 peças de bagagem de 32 kg</b> por passageiro sem custo adicional. <br>Se desejar, pode adicionar mais bagagem de 25 kg ao continuar."
+      }
+    },
+    "table": {
+      "headers": {
+        "passenger": "Passageiro",
+        "bags20Kg": "Mala de 20 kg",
+        "bags25Kg": "Mala de 25 kg",
+        "bags32Kg": "Mala de 32 kg",
+        "bagsPayment": "Malas pagas",
+        "price": "Preço"
+      },
+      "footer": {
+        "passenger": "Total de malas",
+        "bags20Kg": "de 20 KG",
+        "bags25Kg": "de 25 kg",
+        "bags32Kg": "de 32 kg",
+        "bagsPayment": "Pagas",
+        "price": "Preço"
+      },
+      "footer-extas": {
+        "redeem": "Alguns passageiros têm uma mala de 25 kg sem custo. Resgate-as agora."
+      }
+    },
+    "bags-payment": {
+      "bags20Kg": "20 KG",
+      "bags25Kg": "25 KG",
+      "bags32Kg": "32 KG"
+    },
+    "bag-redeem": {
+      "redeem": "Resgatar",
+      "redeemed": "Resgatado"
+    },
+    "bag-status": {
+      "none": "---",
+      "include": "Incluída",
+      "paid": "Pago",
+      "redeemedAplied": "Resgatado"
+    },
+    "bagMaximumWeight": "Malas cujas dimensões não excedam 55 cm x 40 cm x 25 cm"
+  },
+  "bagsSelectionCarryon": {
+    "title": "Adicione peso à sua bagagem de mão",
+    "subtitle1": "Você pode levar até 1 bagagem de mão por passageiro",
+    "subtitle2": "Peso máximo: 10 kg / 22.05 lb",
+    "table": {
+      "headers": {
+        "passenger": "Passageiro",
+        "detail": "Bagagem de mão",
+        "price": "Preço",
+        "bagsAddExtra": "ADICIONAR PESO ADICIONAL"
+      },
+      "footer": {
+        "passenger": "Total de bagagem de mão",
+        "price": "Preço"
+      },
+      "footer-extas": {
+        "redeem": "Alguns passageiros têm uma mala de 25 kg sem custo. Resgate-as agora."
+      }
+    },
+    "detail-bags-weight": {
+      "bags10Kg": "mala de 10 kg",
+      "bags15Kg": "mala de 15 kg"
+    },
+    "bag-status": {
+      "none": "---",
+      "include": "Incluída",
+      "document": "Documentada",
+      "paid": "Pago",
+      "redeemedAplied": "Resgatado"
+    }
+  },
+  "fares": {
+    "Basic": {
+      "fareBasicBenefit": "Item pessoal e bagagem de mão de",
+      "fareFamily": "Básica",
+      "fareBasicSeat": "Seleção de assento regular com custo"
+    },
+    "Classic": {
+      "fareClassicBenefit": "Item pessoal e bagagem de mão de",
+      "fareFamily": "Clássica",
+      "fareClassicSeat": "Seleção de assento regular incluída"
+    },
+    "AMPlus": {
+      "fareAMPlusBenefit": "Item pessoal e bagagem de mão de",
+      "fareFamily": "AM Plus",
+      "fareAMPlusSeat": "Seleção de assento AM Plus incluída"
+    },
+    "Premier": {
+      "farePremierBenefit": "Item pessoal e bagagem de mão de",
+      "fareFamily": "Premier",
+      "farePremierSeat": "Seleção de assento Premier"
+    }
   },
   "passengerSelection": {
-    "select_pax_checking_in": "Para selecionar um passageiro, toque no respectivo nome na tela",
-    "add_FF_number": "Adicione seu número de inscrição no programa de fidelidade pessoal/corporativo",
+    "select_pax_checking_in": "Toque nos passageiros para selecioná-los",
+    "add_FF_number": "Adicionar número de viajante frequente",
     "ADD": "Adicionar",
-    "not_eligible": "Não é possível fazer check-in no terminal de autoatendimento. Dirija-se ao balcão de atendimento."
+    "fee": "Taxa",
+    "passengerButton": {
+      "check_in_complete": "Check-in Concluído",
+      "minor": "Menor",
+      "bag_document": "Bagagem despachada",
+      "no_bag_document": "Sem bagagem despachada",
+      "not_eligible": "Não elegível para check-in automático\nPor favor, dirija-se a um agente no balcão",
+      "premiere": "Premiere {{seat}}",
+      "am_plus": "AM Plus {{seat}}",
+      "preferred": "Preferencial {{seat}}",
+      "regular_seat": "Assento regular {{seat}}",
+      "regular_seat_include": "Assento regular incluído {{seat}}"
+    }
   },
-  "errors":{
-    "pnrLookup":{
-      "reservationPnrNotFound":{
+  "modalPremierDisclaimer": {
+    "addluggagee": {
+      "title": "Deseja adicionar mais bagagem de 25 kg?"
+    },
+    "withoutluggagee": {
+      "title": "A seguir, você pode adicionar sua bagagem incluída de 32 kg"
+    },
+    "button": "ENTENDIDO",
+    "prePaid": {
+      "subTitle": "Você pode adicionar sua bagagem pré-paga na próxima etapa."
+    },
+    "withoutPrepaid": {
+      "subTitle": "Se desejar, você pode adicionar bagagem extra de 25 kg na próxima etapa."
+    }
+  },
+  "modalConfirmPremierDisclaimer": {
+    "title": "Deseja adicionar mais bagagem de 25 kg?",
+    "subTitle": "Sua tarifa Premier inclui 2 peças de bagagem de 32 kg para cada passageiro. \nA partir da terceira peça, apenas malas de 25 kg podem ser adquiridas.",
+    "no": "NÃO OBRIGADO, CONTINUAR",
+    "yes": "SIM, COMPRAR MAIS BAGAGEM",
+    "total": "Total de malas despachadas",
+    "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> DE 32KG</span>"
+  },
+  "modal20KgOnlyWeb": {
+    "message": "Bagagem de 20 kg disponível apenas no site da Aeroméxico e no aplicativo."
+  },
+  "applyForAllPassengers": "Aplicar a todos os passageiros?",
+  "scanPassportInfo": {
+    "infoPass": "Informações de",
+    "revInfoPass": "Por favor, revise e complete as informações do seu passaporte.",
+    "chInfoPass": "Insira os dados do seu passaporte de forma mais rápida, fácil e segura, apenas digitalizando-o.",
+    "scanPass": "Digitalizar passaporte",
+    "dataPass": "Inserir dados manualmente"
+  },
+  "recidivism": {
+    "recidivism": "Recidência"
+  },
+  "visaInfo": {
+    "infoPass": "Informações de",
+    "revInfoVisa": "Por favor, revise e complete as informações necessárias.",
+    "subTitle": "Informações de visto",
+    "checkNotVisa": "Não tenho um visto de viagem",
+    "checkVisa": "Tenho um visto eletrônico eTA",
+    "type": "Tipo",
+    "numberVisa": "Número do visto",
+    "broadcastDate": "Data de emissão",
+    "expirationDate": "Data de expiração",
+    "issuingCity": "Cidade de emissão",
+    "destinationCountry": "País de destino"
+  },
+  "contactEmergency": {
+    "textCheckbox": "Não tenho contato de emergência",
+    "relationship": "Relação",
+    "country": "País",
+    "phone": "Telefone",
+    "nameContact": "Nome do contato"
+  },
+  "ContactInformation": {
+    "email": "E-mail",
+    "phone": "Telefone",
+    "textCheck": "Fornece as informações corretas",
+    "contactInformation": "Informações de",
+    "contactPlease": "Por favor, forneça suas informações de contato.",
+    "checkContactInformation": "Verifique suas informações de contato",
+    "requiredContact": "Obrigatório"
+  },
+  "timatic": {
+    "countryResidence": "País de residência",
+    "typeStay": "Tipo de estadia",
+    "returnDate": "Data de retorno"
+  },
+  "modalSelect": {
+    "residence": {
+      "title": "País de residência",
+      "subtitle": "Digite o país de residência",
+      "notice": "Selecione abaixo o país de residência"
+    }
+  },
+  "modalSelectRelation": {
+    "relation": {
+      "title": "Tipo de relação",
+      "subtitle": "Digite o tipo de relação",
+      "notice": "Selecione abaixo o tipo de relação"
+    }
+  },
+  "errors": {
+    "pnrLookup": {
+      "reservationPnrNotFound": {
         "title": "Reserva não encontrada",
-        "text": "Prezado cliente, \nO número de reserva digitado é incorreto, lembre-se que é um código de 6 letras. Também pode escanear seu cartão de embarque o identificar seu destino para poder acessar a sua reserva"
+        "text": "Prezado cliente, \nO número de reserva inserido está incorreto, lembre-se de que consiste em 6 letras. Você também pode digitalizar seu cartão de embarque ou procurar seu destino para acessar sua reserva."
       },
-      "reservationNoFound":{
+      "reservationNoFound": {
         "title": "Reserva não encontrada",
-        "text": "Estimado cliente,\nA nossa prioridade é prestar-lhe o melhor serviço. Para continuar com o processo, verifique se as informações fornecidas estão corretas e tente novamente, ou imprima seu cartão de informações e dirija-se aos nossos balcões"
+        "text": "Prezado cliente, \nNossa prioridade é fornecer o melhor serviço possível. \nPara continuar com o processo, verifique se as informações fornecidas estão corretas e tente novamente ou imprima seu cartão de embarque e vá até nossos balcões."
       }
     }
   },
-
+  "childNotice": {
+    "checkinMessage": "CHECK-IN APENAS NO BALCÃO",
+    "checkinTitle": "Por favor, faça o check-in no balcão",
+    "checkinSubTitlet01": "Para reservas com",
+    "checkinSubTitlet02": "menores viajando sozinhos",
+    "checkinSubTitlet03": "você deve se apresentar no balcão com a documentação necessária.",
+    "point1": "Identificação oficial ou passaporte do pai ou responsável",
+    "point2": "Certidão de nascimento ou identificação escolar do menor para voos nacionais",
+    "point3": "Formulário de autorização de viagem para menores (SAM) ou documento notarizado para viagens internacionais",
+    "point4": "Passaporte do menor para voos internacionais",
+    "vuelo": "voo",
+    "abordaje": "embarque"
+  },
+  "admin": {
+    "AM_PLUS_UPSELL": "Oferta AM Plus",
+    "DEFAULT_LANGUAGE": "Idioma padrão",
+    "DISABLE_SEAT_MAP": "Mostrar Mapa de Assentos",
+    "DOCV": "Mostrar DOCV",
+    "HANDLE_OVERWEIGHT_BAG": "Excesso de bagagem",
+    "Handle Overweight bag": "",
+    "HomeMessage_en": "Mensagem de Início EN",
+    "HomeMessage_es": "Mensagem de Início ES",
+    "INTERNATIONALROUTES": "Mostrar Bagagem de mão Internacional",
+    "LOCALES": "Locais",
+    "Location": "Localização",
+    "Payment": "Pagamento",
+    "Payment_And_Weighing_Test": "Pagamento e Peso de Teste",
+    "SHOW_OVERBOOKING_VOLUNTEER_OFFER": "Overbooking",
+    "SHOW_PREMIERE_OFFER": "Oferta Premier",
+    "SHOW_SEAT_SELECT_PREMIERE_OFFER": "Oferta de Seleção de Assento Premier",
+    "TSA": "Anular TSA",
+    "Terminal": "Terminal",
+    "USA_REQUIREMENTS": "Mostrar página de requisitos dos EUA",
+    "WAIT_FOR_AGENT": "Aguardar Agente",
+    "bagTag": "Etiqueta de bagagem",
+    "country": "País",
+    "currency": "Moeda",
+    "currencyCode": "Código de moeda",
+    "maletas25KG": "Malas 25KG",
+    "noPassportScanner": "Mostrar Scanner de Passaporte",
+    "outOfService": "Fora de serviço",
+    "portPinpad": "Porta COM",
+    "scale": "Balança",
+    "showIrops": "Mostrar IROP",
+    "showUSPerson": "Mostrar Pessoa dos EUA",
+    "store": "Loja",
+    "showSeatMap": "Mostrar Mapa de Assentos"
+  },
+  "validationsForms": {
+    "addressMatch": "Insira um endereço válido",
+    "cityMatch": "Insira uma cidade válida",
+    "dayMatch": "Insira um dia válido",
+    "dateRequired": "Por favor, insira uma data válida"
+  },
+  "paxForms": {
+    "destinationAddress": {
+      "addressDestination": "Esta informação é obrigatória, por favor insira.",
+      "cityDestination": "Insira uma cidade do México"
+    },
+    "contactInformation": {
+      "contactEmail": "Esta informação é obrigatória, por favor insira.",
+      "contactPhone": "Esta informação é obrigatória, por favor insira."
+    },
+    "residence": {
+      "residence_country": "País de residência"
+    },
+    "passport": {
+      "indications": "Insira os dados do seu passaporte de forma mais rápida, fácil e segura, apenas digitalizando-o.",
+      "scan_passport": "Digitalizar passaporte",
+      "capture_passport": "Inserir dados manualmente",
+      "step-scan-passport": "Digitalizando passaporte",
+      "step-success-scan-passport": "Passaporte verificado",
+      "step-error-scan-passport": "Erro ao verificar seu passaporte",
+      "info-success-title": "Passaporte verificado",
+      "info-no-verified-title": "Passaporte não verificado",
+      "info-success-content-text": "Seu passaporte foi digitalizado com sucesso e agora é um ",
+      "info-success-content-text-strong": "documento verificado que agilizará seu embarque.",
+      "info-success-content-text2": "Se alguma informação estiver incorreta, você pode digitalizar seu passaporte novamente.",
+      "info-capture-content-text": "Para que seu passaporte seja um documento verificado, é necessário digitalizá-lo.",
+      "info-capture-content-text2": "Se você inserir suas informações manualmente, elas deverão ser validadas no balcão.",
+      "info-footer-retry": "Digitalizar novamente",
+      "info-footer-retry-capture": "Ou inserir dados manualmente",
+      "passport_info": "Passaporte",
+      "issuingCountry": "País de emissão",
+      "documentNumber": "Número",
+      "passport_issuing_country": "País de emissão",
+      "passport_expiry": "Validade",
+      "nationality": "Nacionalidade"
+    },
+    "visa": {
+      "type": "Selecione um tipo de visto",
+      "numberVisa": "Esta informação é obrigatória, por favor insira.",
+      "broadcastDate": "Por favor, insira uma data válida",
+      "expirationDate": "Por favor, insira uma data válida",
+      "issuingCity": "Esta informação é obrigatória, por favor insira.",
+      "destinationCountry": "Esta informação é obrigatória, por favor insira."
+    },
+    "timatic": {
+      "countryResidence": "Esta informação é obrigatória, por favor insira.",
+      "typeStay": "Esta informação é obrigatória, por favor insira.",
+      "returnDate": "Por favor, insira uma data válida"
+    },
+    "emergency-contact": {}
+  },
   "usPerson": {
     "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
-    "havanaMng1":"Travel to Cuba for tourist activities remains prohibited by statute.",
-    "havanaMng2":"People from the US cannot travel for tourism and will have to justify the reason for their travel.",
-    "havanaMng3":"The U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) has issued general licenses for 12 categories of travel. Individuals are not required to obtain licenses from OFAC if their respective travel is covered by a general license.",
-    "yes":"Yes, I am a U.S. Person",
-    "no":"No",
-    "havanaisUs":"Are you a U.S. person?",
-    "WhTrvlHav":"What is the reason of your travel?",
+    "havanaMng1": "Travel to Cuba for tourist activities remains prohibited by statute.",
+    "havanaMng2": "People from the US cannot travel for tourism and will have to justify the reason for their travel.",
+    "havanaMng3": "The U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) has issued general licenses for 12 categories of travel. Individuals are not required to obtain licenses from OFAC if their respective travel is covered by a general license.",
+    "yes": "Yes, I am a U.S. Person",
+    "no": "No",
+    "havanaisUs": "Are you a U.S. person?",
+    "WhTrvlHav": "What is the reason of your travel?",
     "havanaMng4": "As a U.S. citizen or permanent resident in the U.S. and an Aeromexico passenger, I declare that the purpose of my travel to Cuba falls under an authorized category according to the Cuban Assets Control Regulations, and I have the documents for accreditation in the event they are requested by an authority.",
-    "havanaBanner1": "Important",
-    "havanaBanner2": "According to sanctions regulations, anyone who engages in any travel-related transactions without authorization from a general or specific license is in violation of the regulations and may face civil and criminal penalties.",
-
     "mainTitle": "Travel to Cuba for tourist activities remains prohibited by statute.",
     "subTitle": "For traveling purposes, the following will be considered U.S. persons:",
     "option1": "United States citizens (persons with U.S. nationanlity even if traveling with a passport from another country)",
@@ -280,13 +617,11 @@
     "radioYes": "Yes",
     "radioNo": "No",
     "reason": "Selecionar uma razão",
-
     "modal": {
       "title": "Who is considered a U.S. Person?",
       "ok": "UNDERSTOOD"
     }
   },
-
   "srIrops": {
     "changeFlight": "Mudança de voo",
     "yourItineraryModify": "Seu itinerário foi modificado",
@@ -301,7 +636,6 @@
     "newItinerary": "Novo itinerário",
     "otherFlight": "ESCOLHER OUTRO VOO",
     "acceptItinerary": "ACEITO ITINERÁRIO",
-
     "yourFlightModified": "Seu voo foi modificado",
     "yourFlightNotModified": "Seu voo {{ routes }} não foi alterado",
     "yourConnectingFlightModified": "Sua escala em [...] foi modificada",
@@ -310,11 +644,9 @@
     "yourConnectingFlightsNotModified": "Suas escalas não foram modificadas",
     "yourFlightsNotModified": "Seus voos {{ routes }} não sofreram alterações",
     "yourFlightsModified": "Seus voos sofreram alterações",
-
     "continueToCheckin": "Continuar check-in",
     "changeIn": "Mudança em",
     "connectingFlights": "escalas",
-
     "yourItineraryCancelled": "Seu itinerário foi cancelado",
     "weTriedRearrangeYourItinerary": "Tentamos modificar seu itinerário, mais infelizmente não tinha nenhum voo disponível",
     "itinerary": "Itinerário",
@@ -325,7 +657,6 @@
     "english": "Inglês",
     "french": "Francês",
     "ifPreferGoServiceDesk": "Se preferir, você pode passar ao balcão",
-
     "yourFlight": "Seu voo",
     "hasBeenModified": "foi modificado",
     "notHasBeenChanges": "sem alterações",
@@ -342,14 +673,17 @@
     "yourFlights": "Os seus voos",
     "notHaveBeenChanges": "não sofreram alterações",
     "connectedIn": "escala em {{ iata }}",
-
     "broughtAhead": "Adiantado",
     "end": "Terminer",
     "goToCounterOrCall": "Se quiser, você pode ir ao balcão para gerenciar suas alterações, ou pode ligar na nossa central de atendimento ao +52 (55) 5133 4000.",
-
     "notHaveAvailableFlights": "Desculpa, não é possível realocar seu itinerário com os voos disponíveis no momento.",
     "toChangeYourFlight": "Para mudar seu voo, continue com seu Check-in. Por favor, compareça no balcão.",
-    "toSelectNewFlight": "Para escolher um novo voo, compareça no balcão."
+    "toSelectNewFlight": "Para escolher um novo voo, compareça no balcão.",
+    "IropsonoElegibleModal.title": "",
+    "IropsonoElegibleModal.subTitle": "",
+    "IropsBannerButton.title": "",
+    "IropsBannerChngeYourFlight": "",
+    "errorIropsKiosk": ""
   },
   "errorMsj": {
     "world": "Erro",
@@ -357,50 +691,49 @@
     "msj.desc": "Não encontramos sua reserva com as informações digitadas. Revise que os dados sejam corretos e tente novamente. Lembre-se que existem diversas opções para encontrar sua reserva.",
     "msj.button": "Buscar novamente",
     "generic_header": "System Error!",
-  "payment_header": "Sentimos Muito!",
-  "timeout_header": "Precisa de mais tempo?",
-  "counter_checkin": "Faça seu heck-in em um balcão de atendimento",
-
-  "generic_message": "Aconteceu algum problema, e não é possível fazer seu check-in no terminal de autoatendimento. Por favor faça seu check-in no balcão de atendimento da Aeroméxico com seu formulário de autorização.",
-  "payment_retry_message": "Aconteceu algum problema, e não é possível processar seu pagamento. Tente novamente, por favor.",
-  "payment_counter_message": "Aconteceu algum problema, e não é possível processar seu pagamento no terminal de autoatendimento. Por favor faça seu check-in no balcão de atendimento da Aeroméxico com seu formulário de autorização.",
-  "unaccompanied_minor": "Neste itinerário, há menor(es) desacompanhado(s). Por favor faça seu check-in no balcão de atendimento da Aeroméxico com seu formulário de autorização.",
-  "reading_credit_card": "Erro de leitura das informações de seu cartão de crédito. Gostaria de tentar novamente?",
-  "edit_cart.unable_to_remove": "Não foi possível remover item do carrinho de compras.",
-  "credit_card_declined_header": "Pagamento recusado",
-  "credit_card_declined": "Por favor, tente novamente ou altere suas opções de viagem para continuar sem a incidência de custos adicionais.",
-  "credit_card_host_error_header": "Sentimos Muito!",
-  "credit_card_host_error": "Não foi possível completar a transação. Por favor, tente novamente ou altere suas opções de viagem para continuar sem a incidência de custos adicionais.",
-  "checkin_error_header": "Sentimos Muito!",
-  "checkin_error_message": "Não foi possível completar a transação. Por favor, dirija-se até o balcão de atendimento para finalizar o check-in.",
-  "checkin_ovi_error_message": "Seu vôo apresenta uma alta demanda e é necessário um processo adicional para designar seu assento. Por gentileza, passe ao nosso balcão",
-  "scan_passport": "Erro de leitura das informações de seu passaporte.",
-  "scan_visa": "Erro ao ler as informações do seu vistoe.",
-  "Unable_to_read_passport": "Não foi possível fazer a leitura de seu passporte",
-  "Unable_to_read_passport.description": "Por favor, remova seu passaporte da leitora e tente novamente.",
-  "timeout_error1" : "Sua sessão expira em",
-  "timeout_error2" : "segundos.",
-  "reprint_boarding_passes": " Não é possível reimprimir seu(s) cartão(ões) de embarque. Por favor, dirija-se ao balcão de atendimento para obter ajuda",
-  "FAILED_TO_RESERVE_PREMIERE_UPGRADE": "Erro na reserva de upgrade para Clase Premier",
-  "all_seats_selected": "No momento, o mapa de assentos não está disponível. Por favor, tente fazer o check-in",
-  "PAYMENT_NOT_SUPPORTED": "Há um saldo devedor, por favor dirija-se ao balcão de atendimento",
-  "CART_UPDATE_FAILED": "Não foi possível processar sua solicitação através do sistema. Por favor, dirija-se ao balcão de atendimento para obter ajuda",
-  "AGENT_SCAN_FAILED": "Código de autorização inválido",
-  "FREQUENT_FLIER_ERROR": "Erro ao adicionar número do programa de fidelidade",
-
-  "yes" : "Sim",
-  "no" : "Não",
-  "endsession" : "Encerrar Sessão",
-  "continue" : "Continuar",
-
-  "static_profile_update": "Não é possível editar perfis estáticos",
-  "profile_update": "Erro ao atualizar o perfil",
-  "pinpad-init-fail": "Erro ao iniciar o terminal. Por favor, tente novamente.",
-  "pinpad_not_read_error": "O terminal não está pronto. Remova os cartões que ainda estejam no terminal e tente novamente.",
-  "pinpad_manually_entered_error": "Não é possível inserir manualmente as informações do cartão de crédito.",
-  "overweight_bag_checkin_error": "Sua bagagem excede o limite de peso.  Deseja tentar novamente? Se a resposta for 'Não', por favor dirija-se até o balcão de atendimento.",
-
-  "email-error": "Erro ao enviar e-mail"
+    "payment_header": "Sentimos Muito!",
+    "timeout_header": "Precisa de mais tempo?",
+    "counter_checkin": "Faça seu heck-in em um balcão de atendimento",
+    "generic_message": "Aconteceu algum problema, e não é possível fazer seu check-in no terminal de autoatendimento. Por favor faça seu check-in no balcão de atendimento da Aeroméxico com seu formulário de autorização.",
+    "payment_retry_message": "Aconteceu algum problema, e não é possível processar seu pagamento. Tente novamente, por favor.",
+    "payment_counter_message": "Aconteceu algum problema, e não é possível processar seu pagamento no terminal de autoatendimento. Por favor faça seu check-in no balcão de atendimento da Aeroméxico com seu formulário de autorização.",
+    "unaccompanied_minor": "Neste itinerário, há menor(es) desacompanhado(s). Por favor faça seu check-in no balcão de atendimento da Aeroméxico com seu formulário de autorização.",
+    "reading_credit_card": "Erro de leitura das informações de seu cartão de crédito. Gostaria de tentar novamente?",
+    "edit_cart.unable_to_remove": "Não foi possível remover item do carrinho de compras.",
+    "credit_card_declined_header": "Pagamento recusado",
+    "credit_card_declined": "Por favor, tente novamente ou altere suas opções de viagem para continuar sem a incidência de custos adicionais.",
+    "credit_card_host_error_header": "Sentimos Muito!",
+    "credit_card_host_error": "Não foi possível completar a transação. Por favor, tente novamente ou altere suas opções de viagem para continuar sem a incidência de custos adicionais.",
+    "checkin_error_header": "Sentimos Muito!",
+    "checkin_error_message": "Não foi possível completar a transação. Por favor, dirija-se até o balcão de atendimento para finalizar o check-in.",
+    "checkin_over_flight_error_header": "",
+    "checkin_over_flight_error_message": "",
+    "checkin_ovi_error_message": "Seu vôo apresenta uma alta demanda e é necessário um processo adicional para designar seu assento. Por gentileza, passe ao nosso balcão",
+    "scan_passport": "Erro de leitura das informações de seu passaporte.",
+    "scan_visa": "Erro ao ler as informações do seu vistoe.",
+    "Unable_to_read_passport": "Não foi possível fazer a leitura de seu passporte",
+    "Unable_to_read_passport.description": "Por favor, remova seu passaporte da leitora e tente novamente.",
+    "timeout_error1": "Sua sessão expira em",
+    "timeout_error2": "segundos.",
+    "reprint_boarding_passes": " Não é possível reimprimir seu(s) cartão(ões) de embarque. Por favor, dirija-se ao balcão de atendimento para obter ajuda",
+    "FAILED_TO_RESERVE_PREMIERE_UPGRADE": "Erro na reserva de upgrade para Clase Premier",
+    "all_seats_selected": "No momento, o mapa de assentos não está disponível. Por favor, tente fazer o check-in",
+    "PAYMENT_NOT_SUPPORTED": "Há um saldo devedor, por favor dirija-se ao balcão de atendimento",
+    "CART_UPDATE_FAILED": "Não foi possível processar sua solicitação através do sistema. Por favor, dirija-se ao balcão de atendimento para obter ajuda",
+    "AGENT_SCAN_FAILED": "Código de autorização inválido",
+    "FREQUENT_FLIER_ERROR": "Erro ao adicionar número do programa de fidelidade",
+    "yes": "Sim",
+    "no": "Não",
+    "endsession": "Encerrar Sessão",
+    "continue": "Continuar",
+    "cancel": "",
+    "static_profile_update": "Não é possível editar perfis estáticos",
+    "profile_update": "Erro ao atualizar o perfil",
+    "pinpad-init-fail": "Erro ao iniciar o terminal. Por favor, tente novamente.",
+    "pinpad_not_read_error": "O terminal não está pronto. Remova os cartões que ainda estejam no terminal e tente novamente.",
+    "pinpad_manually_entered_error": "Não é possível inserir manualmente as informações do cartão de crédito.",
+    "overweight_bag_checkin_error": "Sua bagagem excede o limite de peso.  Deseja tentar novamente? Se a resposta for 'Não', por favor dirija-se até o balcão de atendimento.",
+    "email-error": "Erro ao enviar e-mail"
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "Desculpe!",
@@ -408,7 +741,7 @@
     "error.reservation.btn": "Buscar por código de reserva",
     "error.passport.btn": "Escanear passaporte",
     "error.boarding.btn": "Escanear bilhete de embarque"
-   },
+  },
   "boardingPasses": {
     "youareCheckedIn": "Check-in realizado",
     "gate": "PORTÃO DE EMBARQUE",
@@ -417,6 +750,63 @@
     "weatherIn": "TEMPO EM",
     "en": "Partida em",
     "printingBoardingPasses": "Imprimindo Cartões de Embarque",
-    "count": "de {{total}}"
+    "count": "de {{total}}",
+    "message": ""
+  },
+  "baggageDropOff": {
+    "title": "Você está pronto!",
+    "subtitle": "Por favor, entregue sua bagagem ao agente<br> localizado na área de",
+    "documented": "MALAS DOCUMENTADAS",
+    "final": "DESTINO FINAL"
+  },
+  "frequent-flyer": {
+    "listPassenger": {
+      "title": "Programa de passageiro frequente",
+      "subtitle": "Escolha os passageiros que deseja incluir no programa de passageiro frequente",
+      "header.table.colum1": "Passageiros",
+      "header.table.colum2": "Programa de passageiro frequente",
+      "header.table.colum3": "Modificar",
+      "no.frequent.flyer.mumber": "Sem número de passageiro frequente",
+      "add": "Adicionar"
+    },
+    "detail": {}
+  },
+  "footer": {
+    "back": "VOLTAR",
+    "continue": "CONTINUAR",
+    "finish": "FINALIZAR",
+    "changeSeats": "MUDAR ASSENTOS",
+    "printingBoardingPasses": "IMPRIMIR CARTÃO DE EMBARQUE",
+    "keep": "SALVAR",
+    "print": "IMPRIMIR COMPROVANTE",
+    "finish2": "TERMINAR"
+  },
+  "payment": {
+    "insertYourCard": "Por favor, insira seu cartão e siga as instruções",
+    "paymentErrorTitle": "Pagamento recusado",
+    "paymentSuccessTitle": "Transação aprovada",
+    "paymentSuccessMessage": "Você pode remover seu cartão. Em alguns segundos, será redirecionado para a próxima tela.",
+    "paymentErrorMessage": "Por favor, verifique se o PIN inserido está correto.",
+    "confirmYourPurchase": "Confirme sua compra",
+    "selectYourMethodPayment": "Selecione um método de pagamento",
+    "printingRecipt": "Imprimindo recibo...",
+    "overweightSuccess": "Excesso de peso pago com sucesso",
+    "overweightregistered": "PESO REGISTRADO",
+    "overweightPaid": "EXCESSO DE PESO PAGO"
+  },
+  "cartEdit": {
+    "yourCart": "Seu carrinho",
+    "editYourCart": "Editar carrinho"
+  },
+  "waitmodal": {
+    "needTime": "Precisa de mais tempo?",
+    "sessionExpired": "Sua sessão expira em ",
+    "sessionExpired2": "segundos"
+  },
+  "printBagTag": {
+    "print": "Imprimindo etiqueta...",
+    "success": "Impressão bem-sucedida!",
+    "description": "Mala {{ countBag }} de {{ totalBags }}",
+    "video": "Consulte os vídeos nas telas para saber como colocar corretamente a etiqueta em sua bagagem"
   }
 }
