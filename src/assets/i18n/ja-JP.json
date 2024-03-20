@@ -12,18 +12,32 @@
   "textBaggegeO": "9,600 アエロメヒコ リワード ポイントを獲得",
   "textBaggegeO2": "American Express® Aeroméxico Cards カードをご利用いただくと、この特典やその他の特典をお楽しみいただけます。",
   "textBaggegeO3": "aeromexico.com/american-express-aeromexico でお申し込みください",
+  "textBaggegeO4": "チェックイン",
   "getBordeginPass": "搭乗券を取得します",
   "chooseLanguage": "言語を選択してください",
   "findReservation": "予約を探しましょう",
   "whereFindReservationCode": "コードはどこで見つけられますか?",
+  "enterCode": "予約コードまたは航空券番号を入力してください",
+  "otherWays": "その他のチェックイン方法",
+  "searchByDestination": "目的地から探す",
+  "searchByPassport": "パスポートをスキャンする ",
+  "userBoardingPass": "搭乗券をスキャンする",
+  "searchNow": "検索中",
+  "scanNow": "今スキャンして",
+  "findYouPNR": "予約コードを見つける",
+  "codeConfirmartion": "認証コード",
+  "pnrCompose": "6 つの文字で構成されています。",
+  "ticketCompose": "13桁の番号またご予約確認.",
+  "example": "例：",
+  "ticketNumber": "チケット番号",
+  "space": "スペース",
   "close": "閉じる",
   "goBack": "戻る",
   "iAgree": "同意します",
   "startOver": "最初からやり直す",
-  "enterCode": "予約コードまたは航空券番号を入力してください",
-  "otherWays": "その他のチェックイン方法",
-
-  "privacyPolicy": "プライバシーポリシー",
+  "accept": "受け入れる",
+  "important": "重要",
+  "nextToCounter": "お手荷物の受託を続けるには、カウンターまでお越しください",
   "flightInfo": {
     "cancelled": "この便は欠航になりました。アエロメヒコのカウンターで助けをお求めください。",
     "final": "チェックインが出来ないためカウンターまでお越しください。",
@@ -35,6 +49,17 @@
     "board": "ボード",
     "labelOnlyMexican": "キオスクの使用を終了したら、カウンターの近くにあるエージェントに行って、統計フォームに記入する必要があります。メキシコの旅行者にのみ適用されます。"
   },
+  "flightInfoselect": {
+    "section": "フライト選択",
+    "eligible": "複数のフライトにチェックインの選択可能。",
+    "flight": "一つの選択し、先へ進む",
+    "exit": "行き便",
+    "return": "帰り便"
+  },
+  "privacyPolicy": "プライバシーポリシー",
+  "continue": "続く",
+  "continueOrAddBags": "次へ、或いは、手荷物追加へ",
+  "continueToBagsPrePaid": "追加手荷物へ",
   "importantInfo": {
     "agree": "続けることより、お客様は上記の声明を読み理解したことに認めたと見なされます。",
     "bagHeader": "お荷物にはあってはいけないもの",
@@ -177,7 +202,10 @@
   },
 
   "bagTagPrintingConfirm": {
-    "checkingBags": "{{count}}スーツケースお預け"
+    "checkingBags": "{{count}}スーツケースお預け",
+    "bags20": "<b>20 KG / 44 JB</b> の荷物",
+    "bags25": "荷物 <b>25 KG / 55 ポンド</b>",
+    "policybag": "手荷物ポリシー"
   },
 
   "luggageRules": {
@@ -199,15 +227,287 @@
     "additionalItems" : "追加品",
     "infants" : "お子様連れのご旅行"
   },
-
+  "luggageWeighing": {
+    "overweight": "受託手荷物は制限を <span class='Luggage Weighing-tagYellow'>{{value}} KG</span> 超過しています",
+    "extraCost": "受託手荷物の費用を負担する必要があります: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "documentw": "の受託手荷物",
+    "surface": "スーツケースあたりの最大直線センチメートル：158センチメートル/62インチ",
+    "kg": "KG",
+    "weighing": "最大重量",
+    "getInto": "計量を入力してください"
+  },
+  "LuggageWeighingCarryOn": {
+    "overweight": "受託手荷物は制限を <span class='Luggage Weighing-tagYellow'>{{value}} KG</span> 超過しています",
+    "extraCost": "受託手荷物の費用を負担する必要があります: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "oneSentence": "あなたのスーツケースは <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> 重量超過のため、料金がかかります <span class='LuggageWeighing-tagYellow2'>{{symbol}}{{cost} }< /スパン>",
+    "carryon": "の受託手荷物",
+    "measures": "キャスター付き／なし機内持ち込み手荷物寸法は、55cm×40cm×25cmを超えないものとなります",
+    "needocument": "荷物検査が必要になります"
+  },
+  "home": {
+    "getBordeginPass": "搭乗券を取得してください"
+  },
   "menuPassengerSelection": {
     "title": "何をご希望されますか",
     "printBoardingPass": "Imprimir pases de abordar",
-    "seatSelect": "Seleccionar asientos",
-    "bagSelect": "Documenta o pesa equipaje",
-    "flyTitle": "Vuelo",
-    "boarding": "Abordaje",
+    "seatSelect": "お座席選択",
+    "bagSelect": "荷物の確認または重量測定",
+    "flyTitle": "フライト",
+    "boarding": "搭乗",
     "not_eligible": "キオスクチェックインの対象外, カウンターへどうぞ"
+  },
+  "seatReview": {
+    "continue_save_time": "「続く」を押すと時間を節約できます。お座席は選択いたします ",
+    "review_your_seats": "お座席の指定",
+    "select_seats": "複数の座席選択",
+    "titlePassengers": "乗客",
+    "titlePrice": "価格",
+    "withoutSeat": "お座席なし",
+    "optionBtnSelection": "選択する",
+    "yourSeatSelection": "お座席はこちらでございます",
+    "paid": "支払い済み",
+    "assigned": "割り当てられた",
+    "selection": "選択する",
+    "unavailable": "入手不可能",
+    "payment_is_due_on_seats_review": "一部の座席において、支払いが必要, 確認してください。"
+  },
+  "bagsSelection": {
+    "title": "ご受託荷物の確認",
+    "titlePremier": "32kg の手荷物が含まれています",
+    "addBagsExtra": "手荷物を追加する",
+    "subtitle": "サイズが158リニアセンチメートルを超えないスーツケース",
+    "buttonPolicyBags": "手荷物ポリシー",
+    "banner": {
+      "classic": {
+        "normal": "スーツケースについて 25㎏の手荷物の購入はこちら。機内持ち込み手荷物は預けられないことがありますのでご注意ください",
+        "with20kg": "25㎏の手荷物の購入はこちら。機内持ち込み手荷物は預けられないことがありますのでご注意ください。20kgスーツケースは、当社のデジタルチャネルでのみ購入できます"
+      },
+      "amplus": {
+        "normal": "ここで、お一人様25kgの手荷物を無料でお預かりします。ご希望により、25kgの手荷物を追加することができます。",
+        "with20kg": "ここで、お一人様25kgの手荷物を無料でお預かりします。25kgの手荷物を追加することができます。20kgスーツケースは、ウェブまたはアプリからの購入のみとなります。"
+      },
+      "premier": {
+        "normal": "ここで、お一人様32kgまでの手荷物2個を無料でお預かりします。 \nご希望により、25kgの手荷物を追加することが出来ます。"
+      }
+    },
+    "table": {
+      "headers": {
+        "passenger": "乗客",
+        "bags20Kg": "20kgスーツケース",
+        "bags25Kg": "25kgのスーツケース",
+        "bags32Kg": "32kgのスーツケース",
+        "bagsPayment": "前払いの荷物",
+        "price": "価格"
+      },
+      "footer": {
+        "passenger": "乗客",
+        "bags20Kg": "20kgスーツケース",
+        "bags25Kg": "25kgのスーツケース",
+        "bags32Kg": "32kgのスーツケース",
+        "bagsPayment": "前払い",
+        "price": "価格"
+      },
+      "footer-extas": {
+        "redeem": "25kgのスーツケースを無料で持っている乗客もいます。 今すぐ引き換えてください。"
+      }
+    },
+    "bags-payment": {
+      "bags20Kg": "20 KG",
+      "bags25Kg": "25 KG",
+      "bags32Kg": "32 KG"
+    },
+    "bag-redeem": {
+      "redeem": "特典を利用する",
+      "redeemed": "特典利用済み"
+    },
+    "bag-status": {
+      "none": "---",
+      "include": "含まれる",
+      "paid": "支払い済み",
+      "redeemedAplied": "特典利用済み"
+    },
+    "bagMaximumWeight": "55cm x 40cm x 25cmを超えないスーツケース"
+  },
+  "bagsSelectionCarryon": {
+    "title": "機内持ち込み手荷物に重量を追加する",
+    "subtitle1": "乗客1人あたり最大1機の機内持ち込み手荷物が許可されています",
+    "subtitle2": "最大重量 10 kg / 22.05 lb です",
+    "table": {
+      "headers": {
+        "passenger": "乗客",
+        "detail": "機内持ち込み手荷物",
+        "price": "価格",
+        "bagsAddExtra": "重量を追加する"
+      },
+      "footer": {
+        "passenger": "機内持ち込み手荷物合計",
+        "price": "価格"
+      },
+      "footer-extas": {
+        "redeem": "25kgのスーツケースを無料で持っている乗客もいます。 今すぐ引き換えてください。"
+      }
+    },
+    "detail-bags-weight": {
+      "bags10Kg": "10kgスーツケース",
+      "bags15Kg": "15kgスーツケース"
+    },
+    "bag-status": {
+      "none": "---",
+      "include": "含まれる",
+      "document": "チェックイン済み",
+      "paid": "支払い済み",
+      "redeemedAplied": ""
+    }
+  },
+  "fares": {
+    "Basic": {
+      "fareBasicBenefit": "",
+      "fareFamily": "",
+      "fareBasicSeat": ""
+    },
+    "Classic": {
+      "fareClassicBenefit": "",
+      "fareFamily": "",
+      "fareClassicSeat": ""
+    },
+    "AMPlus": {
+      "fareAMPlusBenefit": "",
+      "fareFamily": "",
+      "fareAMPlusSeat": ""
+    },
+    "Premier": {
+      "farePremierBenefit": "",
+      "fareFamily": "",
+      "farePremierSeat": ""
+    }
+  },
+  "passengerSelection": {
+    "select_pax_checking_in": "お客様の氏名をタップ",
+    "add_FF_number": "個人または会社の常連客番号をご入力ください",
+    "ADD": "追加",
+    "fee": "",
+    "passengerButton": {
+      "check_in_complete": "",
+      "minor": "",
+      "bag_document":  "Equipaje documentado",
+      "no_bag_document": "",
+      "not_eligible": "",
+      "premiere":  "Premiere {{seat}}",
+      "am_plus":  "AM Plus {{seat}}",
+      "preferred":  "Preferente {{seat}}",
+      "regular_seat": "",
+      "regular_seat_include":  "Asiento regular incluido {{seat}}"
+    }
+  },
+  "modalPremierDisclaimer": {
+    "addluggagee": {
+      "title": ""
+    },
+    "withoutluggagee": {
+      "title": ""
+    },
+    "button": "",
+    "prePaid": {
+      "subTitle": ""
+    },
+    "withoutPrepaid": {
+      "subTitle": ""
+    }
+  },
+  "modalConfirmPremierDisclaimer": {
+    "title": "",
+    "subTitle": "",
+    "no": "",
+    "yes": "",
+    "total": "",
+    "counter": ""
+  },
+  "modal20KgOnlyWeb": {
+    "message": ""
+  },
+  "applyForAllPassengers": "",
+  "scanPassportInfo": {
+    "infoPass": "",
+    "revInfoPass": "",
+    "chInfoPass": "",
+    "scanPass": "",
+    "dataPass": ""
+  },
+  "recidivism": {
+    "recidivism": ""
+  },
+  "visaInfo": {
+    "infoPass": "",
+    "revInfoVisa": "",
+    "subTitle": "",
+    "checkNotVisa": "",
+    "checkVisa": "",
+    "type": "",
+    "numberVisa": "",
+    "broadcastDate": "",
+    "expirationDate": "",
+    "issuingCity": "",
+    "destinationCountry": ""
+  },
+  "contactEmergency": {
+    "textCheckbox": "",
+    "relationship": "",
+    "country": "",
+    "phone": "",
+    "nameContact": ""
+  },
+  "ContactInformation": {
+    "email": "",
+    "phone": "",
+    "textCheck": "",
+    "contactInformation": "",
+    "contactPlease": "",
+    "checkContactInformation": "",
+    "requiredContact": ""
+  },
+  "timatic": {
+    "countryResidence": "",
+    "typeStay": "",
+    "returnDate": ""
+  },
+  "modalSelect": {
+    "residence": {
+      "title": "",
+      "subtitle": "",
+      "notice": ""
+    }
+  },
+  "modalSelectRelation": {
+    "relation": {
+      "title": "",
+      "subtitle": "",
+      "notice": ""
+    }
+  },
+  "errors":{
+    "pnrLookup":{
+      "reservationPnrNotFound":{
+        "title": "ご予約が見つかりません",
+        "text": "お客様、\n入力された予約番号に誤りがあります。6文字で構成されていることをご確認ください。また、搭乗券をスキャンしたり、目的地を検索して予約確認をすることも可能です。"
+      },
+      "reservationNoFound":{
+        "title": "ご予約が見つかりません",
+        "text": "お客さま     私たちは、お客様に最高のサービスを提供することを第一に考えています。入力された情報が正しいことを確認した上で、再度手続きを行うか、情報カードを印刷してカウンターまでお越しください。"
+      }
+    }
+  },
+  "childNotice": {
+    "checkinMessage": "",
+    "checkinTitle": "",
+    "checkinSubTitlet01": "",
+    "checkinSubTitlet02": "",
+    "checkinSubTitlet03": "",
+    "point1": "",
+    "point2": "",
+    "point3": "",
+    "point4": "",
+    "vuelo": "",
+    "abordaje": ""
   },
   "admin": {
     "AM_PLUS_UPSELL": "AM Plus Offer",
@@ -244,24 +544,6 @@
     "store": "Store",
     "showSeatMap": "Show Seat Map"
   },
-  "passengerSelection": {
-    "select_pax_checking_in": "お客様の氏名をタップ",
-    "add_FF_number": "個人または会社の常連客番号をご入力ください",
-    "ADD": "追加"
-  },
-  "errors":{
-    "pnrLookup":{
-      "reservationPnrNotFound":{
-        "title": "ご予約が見つかりません",
-        "text": "お客様、\n入力された予約番号に誤りがあります。6文字で構成されていることをご確認ください。また、搭乗券をスキャンしたり、目的地を検索して予約確認をすることも可能です。"
-      },
-      "reservationNoFound":{
-        "title": "ご予約が見つかりません",
-        "text": "お客さま     私たちは、お客様に最高のサービスを提供することを第一に考えています。入力された情報が正しいことを確認した上で、再度手続きを行うか、情報カードを印刷してカウンターまでお越しください。"
-      }
-    }
-  },
-
   "usPerson": {
     "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
     "havanaMng1":"Travel to Cuba for tourist activities remains prohibited by statute.",
