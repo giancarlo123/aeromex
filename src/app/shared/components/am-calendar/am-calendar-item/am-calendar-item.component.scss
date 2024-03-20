@@ -9,12 +9,19 @@
     outline: unset;
 
     &-currentDay {
-        background: lightblue;
+        color: $white;
+        background: $blue-rebrand;
     }
 }
 
 .AmCalendarItem-number {
     position: absolute;
     top: 10px;
+    left: 10px;
+}
+
+.AmCalendarItem-arrow {
+    position: absolute;
+    top: 40px;
     left: 10px;
 }

@@ -5,9 +5,14 @@
   </div>
   <div class="AmCalendar-body">
     <div class="AmCalendar-months">
+      <am-calendar-month
+      [currentDate]="currentDate"
+      ></am-calendar-month>
     </div>
     <div class="AmCalendar-days">
-      <h3>Marzo</h3>
+      <span class="AmCalendar-monthName fs-24px lh-32px fw-medium-x">
+        Marzo
+      </span>
       <div class="AmCalendar-contentDays">
         <table class="AmCalendar-table">
           <thead>

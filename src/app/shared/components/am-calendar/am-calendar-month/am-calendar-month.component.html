@@ -1,3 +1,16 @@
-<p>
-  am-calendar-month works!
-</p>
+<div class="AmCalendarMonth" *ngFor="let year of monthsKeys; let x = index;">
+  <span class="AmCalendarMonth-year fs-24px lh-32px fw-medium-x" [ngClass]="{ 'AmCalendarMonth-year--topSize': x >= 1 }">
+    {{ year }}
+  </span>
+  <div class="AmCalendarMonth-list">
+    <div
+      class="AmCalendarMonth-item fs-28px lh-42px fw-regular"
+      *ngFor="let month of months[year]; let i = index;"
+      [ngStyle]="{'color': isCurrentMonth(+year, i) ? '#FA0073' : '#035CF7'}"
+    >
+      <span>
+        {{ month }}.
+      </span>
+    </div>
+  </div>
+</div>

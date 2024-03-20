@@ -13,6 +13,7 @@ export class AmCalendarItemComponent implements OnInit {
   @Input() currentDate: Date;
 
   currentDay: any;
+  selectDay = false;
 
   constructor() { }
 

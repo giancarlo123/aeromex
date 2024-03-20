@@ -16,6 +16,8 @@ import { PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceServ
 import { TypesErrors } from "@enums/errors.enum";
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import moment from "moment";
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { AmCalendarComponent } from '@app/shared/modals/am-calendar/am-calendar.component';
 
 @Component({
   standalone: true,
@@ -53,7 +55,8 @@ export class InitialComponent implements OnInit, OnDestroy {
     private _messages: MessagesService,
     private _barcodeServ: BarcodeDeviceService,
     private _passportReaderServ: PassportReaderDeviceService,
-    private _lookUpPnrService: LookUpPnrService
+    private _lookUpPnrService: LookUpPnrService,
+    private modalService: NgbModal
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
@@ -78,6 +81,15 @@ export class InitialComponent implements OnInit, OnDestroy {
     });
     this.subs.push(changeLangSub);
     this.initDevice();
+
+    const modalRef = this.modalService.open(AmCalendarComponent,
+      {
+        centered: true,
+        size: 'lg',
+        backdrop : 'static',
+        keyboard : false,
+        windowClass: 'Calendar-modal'
+      });
   }
 
   ngOnDestroy() {

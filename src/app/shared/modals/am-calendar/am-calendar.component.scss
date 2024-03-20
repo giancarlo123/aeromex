@@ -19,22 +19,32 @@
 
 .AmCalendar-body {
     display: flex;
+    gap: 32px;
 }
 
 .AmCalendar-months {
     display: flex;
     flex-direction: column;
-    width: 130px;
 }
 
 .AmCalendar-days {
     display: flex;
     flex-direction: column;
-    width: 820px;
+    width: 830px;
+    max-height: 645px;
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+
+.AmCalendar-monthName {
+    margin-bottom: 32px;
 }
 
 .AmCalendar-table {
     border-collapse: collapse;
+}
+.AmCalendar-table th {
+    padding-bottom: 32px;
 }
 
 .AmCalendar-table td {

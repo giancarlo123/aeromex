@@ -5,7 +5,6 @@ import { TYPE_IROPS } from '@app/enums/irops.enum';
 import { calculateTimeFlight, checkSegmentIsAffected } from '@app/utils/functions/srIrops';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { AmCalendarComponent } from '@app/shared/modals/am-calendar/am-calendar.component';
 
 @Component({
   selector: 'app-Irops',
@@ -56,15 +55,6 @@ export class IropsComponent implements OnInit {
     if (!this.segCancel) {
       this.segmentsAfected();
     }
-
-    const modalRef = this.modalService.open(AmCalendarComponent,
-      {
-        centered: true,
-        size: 'lg',
-        backdrop : 'static',
-        keyboard : false,
-        windowClass: 'Calendar-modal'
-      });
   }
 
   segmentCanceled() {

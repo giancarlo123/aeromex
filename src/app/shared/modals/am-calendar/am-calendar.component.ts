@@ -21,7 +21,8 @@ export class AmCalendarComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.currentDate = new Date;
+    const today = new Date;
+    this.currentDate = today;
    /*  this.currentMonth = currentDate.month();
     this.currentYear = currentDate.year(); */
 
@@ -66,10 +67,6 @@ export class AmCalendarComponent implements OnInit {
 
     return array.map((m) => {
       if (m) {
-        console.log('objCalendar +++++ ', m);
-    
-        console.log('this.currentDate  ++++++ ', this.currentDate);
-        
         return {
           selected: this.currentDate == m.toDate(),
           disabled: m.toDate() < this.currentDate,
@@ -84,9 +81,14 @@ export class AmCalendarComponent implements OnInit {
   transformMatrix(array, columns) {
     let matrix = [];
 
+    console.log('array ', array, 'columns ', columns);
+    
     while (array.length) {
       matrix.push(array.splice(0, columns));
-    } 
+    }
+
+    console.log('Matrix  +++++ ', matrix);
+    
 
     return matrix;
   }
