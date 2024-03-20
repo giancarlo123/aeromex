@@ -321,7 +321,7 @@
       "none": "---",
       "include": "Incluida",
       "paid": "Pagado",
-      "redeemedAplied": "Redimido"
+      "redeemedAplied": "Remidido"
     },
     "bagMaximumWeight": "Maletas cuyas dimensiones no rebasen los 55 cm x 40 cm x 25 cm"
   },
@@ -443,8 +443,8 @@
     "numberVisa": "Número de visa",
     "broadcastDate": "Fecha emisión",
     "expirationDate": "Fecha expiración",
-    "issuingCity": "Ciudad emisión",
-    "destinationCountry": "País destino"
+    "issuingCity": "Ciudad de emisión",
+    "destinationCountry": "País de destino"
   },
   "contactEmergency": {
     "textCheckbox": "No tengo contacto de emergencia",
@@ -550,7 +550,7 @@
   "paxForms": {
     "destinationAddress": {
       "addressDestination": "Esta información es requerida,  favor de ingresarla.",
-      "cityDestination": "Ingrese una ciudad de méxico"
+      "cityDestination": "Ingrese una ciudad"
     },
     "contactInformation": {
       "contactEmail": "Esta información es requerida, Por favor ingrésala.",
