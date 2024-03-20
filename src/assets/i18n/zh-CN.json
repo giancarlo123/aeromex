@@ -202,9 +202,9 @@
   },
   "bagTagPrintingConfirm": {
     "checkingBags": "正在办理托运第 {{count}} 件行李。",
-    "bags20": "",
-    "bags25": "",
-    "policybag": ""
+    "bags20": "行李：<b>20 公斤 / 44 磅</b>",
+    "bags25": "行李：<b>25 公斤 / 55 磅</b>",
+    "policybag": "行李政策"
   },
   "luggageRules": {
     "baggagePolicy": "免费行李",
@@ -226,259 +226,259 @@
     "infants": "携带幼儿的旅行"
   },
   "luggageWeighing": {
-    "overweight": "",
-    "extraCost": "",
-    "documentw": "",
-    "surface": "",
-    "kg": "",
-    "weighing": "",
-    "getInto": ""
+    "overweight": "您的托运行李超过了限额 <span class='LuggageWeighing-tagYellow'>{{value}} 公斤</span>",
+    "extraCost": "您需要支付额外的托运行李费用：<span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "documentw": "托运行李重量为",
+    "surface": "每件托运行李的最大线性尺寸为：158 厘米/62 英寸",
+    "kg": "公斤",
+    "weighing": "最大重量为",
+    "getInto": "输入重量"
   },
   "LuggageWeighingCarryOn": {
-    "overweight": "",
-    "extraCost": "",
-    "oneSentence": "",
-    "carryon": "",
-    "measures": "",
-    "needocument": ""
+    "overweight": "您的随身行李超过了限额 <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}} 公斤</span>",
+    "extraCost": "您需要支付额外的托运行李费用：<span class='LuggageWeighingCarryOn-tagYellow'>{{symbol}}{{cost}}</span>",
+    "oneSentence": "您的行李超重 <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}} 公斤</span>，额外费用为 <span class='LuggageWeighing-tagYellow2'>{{symbol}}{{cost}}</span>",
+    "carryon": " 随身行李为",
+    "measures": "随身行李包括或不包括轮子，尺寸不超过 55 厘米 x 40 厘米 x 25 厘米",
+    "needocument": "您需要将行李托运"
   },
   "home": {
-    "getBordeginPass": ""
+    "getBordeginPass": "获取您的登机牌"
   },
   "menuPassengerSelection": {
     "title": "您想做什么？",
-    "printBoardingPass": "",
-    "seatSelect": "",
-    "bagSelect": "",
-    "flyTitle": "",
-    "boarding": ""
+    "printBoardingPass": "打印登机牌",
+    "seatSelect": "选择座位",
+    "bagSelect": "托运或称重行李",
+    "flyTitle": "航班",
+    "boarding": "登机"
   },
   "seatReview": {
-    "continue_save_time": "",
-    "review_your_seats": "",
-    "select_seats": "",
-    "titlePassengers": "",
-    "titlePrice": "",
-    "withoutSeat": "",
-    "optionBtnSelection": "",
-    "yourSeatSelection": "",
-    "paid": "",
-    "assigned": "",
-    "selection": "",
-    "unavailable": "",
-    "payment_is_due_on_seats_review": ""
+    "continue_save_time": "点击“继续”以节省时间，我们将为您选择座位 ",
+    "review_your_seats": "核对您的座位",
+    "select_seats": "选择座位",
+    "titlePassengers": "乘客",
+    "titlePrice": "价格",
+    "withoutSeat": "不选择座位 ",
+    "optionBtnSelection": "选择",
+    "yourSeatSelection": "您自己选择座位",
+    "paid": "已付",
+    "assigned": "指定的",
+    "selection": "选择",
+    "unavailable": "不可用",
+    "payment_is_due_on_seats_review": "部分座位已可付款。敬请核对。"
   },
   "bagsSelection": {
-    "title": "",
-    "titlePremier": "",
-    "addBagsExtra": "",
-    "subtitle": "",
-    "buttonPolicyBags": "",
+    "title": "核对您的托运行李",
+    "titlePremier": "买买托买超重行李！",
+    "addBagsExtra": "添加更多行李！",
+    "subtitle": "尺寸不超過 158 線性厘米的手提箱",
+    "buttonPolicyBags": "查看行李政策",
     "banner": {
       "classic": {
-        "normal": "",
-        "with20kg": ""
+        "normal": "在这里购买您的<b>25公斤行李</b>。请记住手提行李不得托运。",
+        "with20kg": "在这里购买您的<b>25公斤行李</b>。请记住手提行李不得托运。<br>20公斤行李只能在我们的数字渠道购买"
       },
       "amplus": {
-        "normal": "",
-        "with20kg": ""
+        "normal": "您可以在这里免费托运<b>25公斤行李</b>。 <br>如果您愿意，可以添加更多的25公斤行李。",
+        "with20kg": "您可以在这里托运<b>25公斤行李</b>。 <br>您可以添加更多的25公斤行李。20公斤行李只能在网站或应用程序上购买。"
       },
       "premier": {
-        "normal": ""
+        "normal": "您可以在这里免费托运<b>32公斤行李的2件</b>。 <br>如果您愿意，可以继续添加更多的25公斤行李。"
       }
     },
     "table": {
       "headers": {
-        "passenger": "",
-        "bags20Kg": "",
-        "bags25Kg": "",
-        "bags32Kg": "",
-        "bagsPayment": "",
-        "price": ""
+        "passenger": "乘客",
+        "bags20Kg": "20kg重的行李",
+        "bags25Kg": "25kg重的行李",
+        "bags32Kg": "32kg重的行李",
+        "bagsPayment": "已付行李",
+        "price": "价格"
       },
       "footer": {
-        "passenger": "",
-        "bags20Kg": "",
-        "bags25Kg": "",
-        "bags32Kg": "",
-        "bagsPayment": "",
-        "price": ""
+        "passenger": "行李总数",
+        "bags20Kg": "20公斤",
+        "bags25Kg": "25公斤",
+        "bags32Kg": "32公斤",
+        "bagsPayment": "已付行李",
+        "price": "价格"
       },
       "footer-extas": {
-        "redeem": ""
+        "redeem": "某些乘客享有免费25公斤行李。立即兑现。"
       }
     },
     "bags-payment": {
-      "bags20Kg": "",
-      "bags25Kg": "",
-      "bags32Kg": ""
+      "bags20Kg": "20kg重的行李",
+      "bags25Kg": "25kg重的行李",
+      "bags32Kg": "32kg重的行李"
     },
     "bag-redeem": {
-      "redeem": "",
-      "redeemed": ""
+      "redeem": "兑换",
+      "redeemed": "已兑换"
     },
     "bag-status": {
-      "none": "",
-      "include": "",
-      "paid": "",
-      "redeemedAplied": ""
+      "none": "---",
+      "include": "包含",
+      "paid": "已支付",
+      "redeemedAplied": "已兑换"
     },
-    "bagMaximumWeight": ""
+    "bagMaximumWeight": "行李尺寸不超过 55 厘米 x 40 厘米 x 25 厘米"
   },
   "bagsSelectionCarryon": {
-    "title": "",
-    "subtitle1": "",
-    "subtitle2": "",
+    "title": "您手提行李的重量可以增加",
+    "subtitle1": "每位乘客最多可攜帶 1 件隨身行李",
+    "subtitle2": "最大重量 10 kg / 22.05 lb 公斤/磅",
     "table": {
       "headers": {
-        "passenger": "",
-        "detail": "",
-        "price": "",
-        "bagsAddExtra": ""
+        "passenger": "乘客",
+        "detail": "您手提行李的重量可以增加",
+        "price": "价格",
+        "bagsAddExtra": "추가중량을 기재하십시오"
       },
       "footer": {
-        "passenger": "",
-        "price": ""
+        "passenger": "總隨身攜帶",
+        "price": "价格"
       },
       "footer-extas": {
-        "redeem": ""
+        "redeem": "一些乘客享有免费的 25 公斤行李。现在兑换。"
       }
     },
     "detail-bags-weight": {
-      "bags10Kg": "",
-      "bags15Kg": ""
+      "bags10Kg": "10kg重的行李",
+      "bags15Kg": "15kg重的行李"
     },
     "bag-status": {
-      "none": "",
-      "include": "",
-      "document": "",
-      "paid": "",
-      "redeemedAplied": ""
+      "none": "---",
+      "include": "包括",
+      "document": "已托运",
+      "paid": "已支付",
+      "redeemedAplied": "已兑换"
     }
   },
   "fares": {
     "Basic": {
-      "fareBasicBenefit": "",
-      "fareFamily": "",
-      "fareBasicSeat": ""
+        "fareBasicBenefit": "基本个人物品和手提行李",
+        "fareFamily": "基础",
+        "fareBasicSeat": "需要额外费用的常规座位选择"
     },
     "Classic": {
-      "fareClassicBenefit": "",
-      "fareFamily": "",
-      "fareClassicSeat": ""
+        "fareClassicBenefit": "基本个人物品和手提行李",
+        "fareFamily": "经典",
+        "fareClassicSeat": "包含在内的常规座位选择"
     },
     "AMPlus": {
-      "fareAMPlusBenefit": "",
-      "fareFamily": "",
-      "fareAMPlusSeat": ""
+        "fareAMPlusBenefit": "基本个人物品和手提行李",
+        "fareFamily": "AM Plus",
+        "fareAMPlusSeat": "包含在内的 AM Plus 座位选择"
     },
     "Premier": {
-      "farePremierBenefit": "",
-      "fareFamily": "",
-      "farePremierSeat": ""
+        "farePremierBenefit": "基本个人物品和手提行李",
+        "fareFamily": "Premier",
+        "farePremierSeat": "免费的 Premier 座位选择"
     }
   },
   "passengerSelection": {
     "select_pax_checking_in": "触摸乘客姓名以选择",
     "add_FF_number": "请输入个人或公司的飞行常客号码",
     "ADD": "追加",
-    "fee": "",
+    "fee": "費用",
     "passengerButton": {
-      "check_in_complete": "",
-      "minor": "",
-      "bag_document": "",
-      "no_bag_document": "",
+      "check_in_complete": "已办理登机手续",
+      "minor": "孩子",
+      "bag_document":  "件托运行李",
+      "no_bag_document": "沒有托運行李",
       "not_eligible": "不可在售票处办理登机。请前往柜台。",
-      "premiere": "",
-      "am_plus": "",
-      "preferred": "",
-      "regular_seat": "",
-      "regular_seat_include": ""
+      "premiere": "Premiere {{seat}}",
+    "am_plus": "AM Plus {{seat}}",
+    "preferred": "优选 {{seat}}",
+    "regular_seat": "普通座位 {{seat}}",
+    "regular_seat_include": "包含普通座位"
     }
   },
   "modalPremierDisclaimer": {
     "addluggagee": {
-      "title": ""
+      "title": "您想添加超过 25 公斤的行李吗?"
     },
     "withoutluggagee": {
-      "title": ""
+      "title": "然后，可以添加行李，其中包括买买了 32公斤托买行李票价的乘客。"
     },
-    "button": "",
+    "button": "UNDERSTOOD",
     "prePaid": {
-      "subTitle": ""
+      "subTitle": "通买以下步买添加已付托买行李。"
     },
     "withoutPrepaid": {
-      "subTitle": ""
+      "subTitle": "通买以下步买操作，可以增加 25公斤超重行李。"
     }
   },
   "modalConfirmPremierDisclaimer": {
-    "title": "",
-    "subTitle": "",
-    "no": "",
-    "yes": "",
-    "total": "",
-    "counter": ""
+    "title": "您想添加超过 25 公斤的行李吗?",
+    "subTitle": "您的两等两位票价包括每位乘客两件免两行李，每件行李限重三十二公斤；从第三件起，行李的重量不得超两二十五公斤。",
+    "no": "不，谢谢，我要继续",
+    "yes": "缴纳超重行李托运费 ",
+    "total": "行李箱總數",
+    "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> 32公斤</span>"
   },
   "modal20KgOnlyWeb": {
-    "message": ""
+    "message": "20公斤行李仅在Aeroméxico网站和应用程序上可用。"
   },
-  "applyForAllPassengers": "",
+  "applyForAllPassengers": "此地址适用于所有乘客",
   "scanPassportInfo": {
-    "infoPass": "",
-    "revInfoPass": "",
-    "chInfoPass": "",
-    "scanPass": "",
-    "dataPass": ""
+    "infoPass": "核对",
+    "revInfoPass": "请检查下方信息并完成必填的详细内容。",
+    "chInfoPass": "只需扫描就能自动输入您的护照信息，既方便又快捷更安全。",
+    "scanPass": "扫描护照！",
+    "dataPass": "手动输入数据。"
   },
   "recidivism": {
-    "recidivism": ""
+    "recidivism": "重复犯罪"
   },
   "visaInfo": {
-    "infoPass": "",
-    "revInfoVisa": "",
-    "subTitle": "",
-    "checkNotVisa": "",
-    "checkVisa": "",
-    "type": "",
-    "numberVisa": "",
-    "broadcastDate": "",
-    "expirationDate": "",
-    "issuingCity": "",
-    "destinationCountry": ""
+    "infoPass": "核对",
+    "revInfoVisa": "请检查下方信息并完成必填的详细内容。",
+    "subTitle": "簽證信息",
+    "checkNotVisa": "我没有提供旅行签证",
+    "checkVisa": "我有電子簽證 eTA",
+    "type": "类型",
+    "numberVisa": "簽證號碼",
+    "broadcastDate": "簽證簽發日期",
+    "expirationDate": "到期日期",
+    "issuingCity": "簽發簽證的城市",
+    "destinationCountry": "簽證適用國家"
   },
   "contactEmergency": {
-    "textCheckbox": "",
-    "relationship": "",
-    "country": "",
-    "phone": "",
-    "nameContact": ""
+    "textCheckbox": "我选择不提供紧急联络人信息",
+    "relationship": "与填写人关系",
+    "country": "国家/地区",
+    "phone": "电话号码",
+    "nameContact": "联络人姓名"
   },
   "ContactInformation": {
-    "email": "",
-    "phone": "",
-    "textCheck": "",
-    "contactInformation": "",
-    "contactPlease": "",
-    "checkContactInformation": "",
-    "requiredContact": ""
+    "email": "电子邮箱",
+    "phone": "电话号码",
+    "textCheck": "我提供了正確的信息",
+    "contactInformation": "核对",
+    "contactPlease": "請提供您的聯繫方式",
+    "checkContactInformation": "驗證您的聯繫信息",
+    "requiredContact": "必填项"
   },
   "timatic": {
-    "countryResidence": "",
-    "typeStay": "",
-    "returnDate": ""
+    "countryResidence": "居住国/地区",
+    "typeStay": "住宿類型",
+    "returnDate": "歸期"
   },
   "modalSelect": {
     "residence": {
-      "title": "",
-      "subtitle": "",
-      "notice": ""
+      "title": "居住国/地区",
+      "subtitle": "输入居住国家/地区",
+      "notice": "从以下国家/地区中选择"
     }
   },
   "modalSelectRelation": {
     "relation": {
-      "title": "",
-      "subtitle": "",
-      "notice": ""
+      "title": "關係類型",
+      "subtitle": "輸入關係類型",
+      "notice": "選擇下面的關係類型"
     }
   },
   "errors": {
@@ -494,17 +494,17 @@
     }
   },
   "childNotice": {
-    "checkinMessage": "",
-    "checkinTitle": "",
-    "checkinSubTitlet01": "",
-    "checkinSubTitlet02": "",
-    "checkinSubTitlet03": "",
-    "point1": "",
-    "point2": "",
-    "point3": "",
-    "point4": "",
-    "vuelo": "",
-    "abordaje": ""
+    "checkinMessage": "僅在櫃檯辦理登機手續",
+    "checkinTitle": "請到櫃檯辦理登機手續",
+    "checkinSubTitlet01": "用於預訂",
+    "checkinSubTitlet02": "未成年人獨自出行",
+    "checkinSubTitlet03": "您必須帶著所需的文件出現在櫃檯",
+    "point1": "父母或監護人的官方身份證或護照",
+    "point2": "國內航班未成年人出生證明或學校證明",
+    "point3": "兒童出境表格 (SAM) 或國際旅行公證文件",
+    "point4": "國際航班未成年人護照",
+    "vuelo": "航班",
+    "abordaje": "方法"
   },
   "admin": {
     "AM_PLUS_UPSELL": "AM Plus Offer",
@@ -542,63 +542,63 @@
     "showSeatMap": "Show Seat Map"
   },
   "validationsForms": {
-    "addressMatch": "",
-    "cityMatch": "",
-    "dayMatch": "",
-    "dateRequired": ""
+    "addressMatch": "请输入正确的地址",
+    "cityMatch": "请输入正确的城市",
+    "dayMatch": "请输入正确的日期",
+    "dateRequired": "请输入有效日期"
   },
   "paxForms": {
     "destinationAddress": {
-      "addressDestination": "",
-      "cityDestination": ""
+      "addressDestination": "这一信息为必填内容，请完整填写。",
+      "cityDestination": "輸入城市"
     },
     "contactInformation": {
-      "contactEmail": "",
-      "contactPhone": ""
+      "contactEmail": "这一信息为必填内容，请完整填写。",
+      "contactPhone": "这一信息为必填内容，请完整填写。"
     },
     "residence": {
-      "residence_country": ""
+      "residence_country": "居住国/地区"
     },
     "passport": {
-      "indications": "",
-      "scan_passport": "",
-      "capture_passport": "",
-      "step-scan-passport": "",
-      "step-success-scan-passport": "",
-      "step-error-scan-passport": "",
-      "info-success-title": "",
-      "info-no-verified-title": "",
-      "info-success-content-text": "",
-      "info-success-content-text-strong": "",
-      "info-success-content-text2": "",
-      "info-capture-content-text": "",
-      "info-capture-content-text2": "",
-      "info-footer-retry": "",
-      "info-footer-retry-capture": "",
-      "passport_info": "",
-      "issuingCountry": "",
-      "documentNumber": "",
-      "passport_issuing_country": "",
-      "passport_expiry": "",
-      "nationality": "Nacionalidad"
+      "indications": "只需扫描就能自动输入您的护照信息，既方便又快捷更安全。",
+      "scan_passport": "扫描护照！",
+      "capture_passport": "手动输入数据。",
+      "step-scan-passport": "护照扫描",
+      "step-success-scan-passport": "Success",
+      "step-error-scan-passport": "Error",
+      "info-success-title": "Success",
+      "info-no-verified-title": "护照未经核实",
+      "info-success-content-text": "您的护照已成功扫描，",
+      "info-success-content-text-strong": "通过验证，便于登机。",
+      "info-success-content-text2": "如果有不正确信息，可以重新扫描您的护照。",
+      "info-capture-content-text": "请扫描护照进行核实！",
+      "info-capture-content-text2": "手动输入信息，需要到柜台验证。",
+      "info-footer-retry": "再试一次！",
+      "info-footer-retry-capture": "重新输入！",
+      "passport_info": "护照信息",
+      "issuingCountry": "发放国家",
+      "documentNumber": "编号",
+      "passport_issuing_country": "发放国家",
+      "passport_expiry": "过期时间",
+      "nationality":"国籍"
     },
-    "visa": {
-      "type": "",
-      "numberVisa": "",
-      "broadcastDate": "",
-      "expirationDate": "",
-      "issuingCity": "",
-      "destinationCountry": ""
+    "visa":{
+      "type": "選擇簽證類型",
+      "numberVisa": "这一信息为必填内容，请完整填写",
+      "broadcastDate": "请输入有效的日期",
+      "expirationDate": "请输入有效的日期",
+      "issuingCity": "这一信息为必填内容，请完整填写",
+      "destinationCountry": "这一信息为必填内容，请完整填写"
     },
-    "timatic": {
-      "countryResidence": "",
-      "typeStay": "",
-      "returnDate": ""
+    "timatic":{
+      "countryResidence": "这一信息为必填内容，请完整填写。",
+      "typeStay":"这一信息为必填内容，请完整填写。",
+      "returnDate":"请输入有效的日期"
     },
-    "emergency-contact": {}
+    "emergency-contact":{}
   },
   "usPerson": {
-    "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
+    "pleaseCheckInfoComplete": "请检查下方信息并完成必填的详细内容。",
     "havanaMng1": "Travel to Cuba for tourist activities remains prohibited by statute.",
     "havanaMng2": "People from the US cannot travel for tourism and will have to justify the reason for their travel.",
     "havanaMng3": "The U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) has issued general licenses for 12 categories of travel. Individuals are not required to obtain licenses from OFAC if their respective travel is covered by a general license.",
@@ -694,6 +694,7 @@
     "payment_header": "很抱歉！",
     "timeout_header": "需要更多时间？",
     "counter_checkin": "在柜台办理登机手续",
+
     "generic_message": "发生错误，我们无法在售票处为您办理登机手续。请在墨西哥航空公司柜台使用授权表办理。",
     "payment_retry_message": "发生错误，我们无法处理您的支付。请重试。",
     "payment_counter_message": "发生错误，我们无法在售票处处理您的支付。请在墨西哥航空公司柜台使用授权表办理。",
@@ -722,17 +723,20 @@
     "CART_UPDATE_FAILED": "系统无法处理您的请求。请前往柜台寻求帮助",
     "AGENT_SCAN_FAILED": "无效的授权代码",
     "FREQUENT_FLIER_ERROR": "添加飞行常客人数时出错",
+
     "yes": "是",
     "no": "否",
     "endsession": "结束会话",
     "continue": "继续",
     "cancel": "",
+
     "static_profile_update": "无法编辑静态配置文件",
     "profile_update": "未能更新配置文件",
     "pinpad-init-fail": "未能初始化终端，请重试。",
     "pinpad_not_read_error": "终端没有准备好，请取出仍在终端中的信用卡并重试。",
     "pinpad_manually_entered_error": "信用卡信息无法手动输入。",
     "overweight_bag_checkin_error": "您的行李超重。要重试吗？如果选择“否”，请前往柜台。",
+
     "email-error": "无法发送电子邮件"
   },
   "errorMsjDestination": {
@@ -751,62 +755,64 @@
     "en": "",
     "printingBoardingPasses": "正在打印登机牌",
     "count": "/ {{total}}张",
-    "message": ""
+    "message": "由於您預訂的特殊性，我們要求您親自到櫃檯辦理。"
   },
   "baggageDropOff": {
-    "title": "",
-    "subtitle": "",
-    "documented": "",
-    "final": ""
+    "title": "一切办理完毕！",
+    "subtitle": "请拿好自己的行李，将其交给位于检验区的服务人员。",
+    "documented": "需要托运的行李",
+    "final": "最终目的地"
   },
-  "frequent-flyer": {
-    "listPassenger": {
-      "title": "",
-      "subtitle": "",
-      "header.table.colum1": "",
-      "header.table.colum2": "",
-      "header.table.colum3": "",
-      "no.frequent.flyer.mumber": "",
-      "add": ""
+  "frequent-flyer":{
+    "listPassenger":{
+      "title": "常旅客計畫",
+      "subtitle": "選擇您想要加入常旅客計畫的乘客",
+      "header.table.colum1": "乘客",
+      "header.table.colum2": "常旅客計畫",
+      "header.table.colum3": "調整",
+      "no.frequent.flyer.mumber": "沒有常旅客號碼",
+      "add": "追加"
     },
-    "detail": {}
+    "detail":{
+
+    }
   },
-  "footer": {
-    "back": "",
-    "continue": "",
-    "finish": "",
-    "changeSeats": "",
-    "printingBoardingPasses": "",
-    "keep": "",
-    "print": "",
-    "finish2": ""
+  "footer":{
+    "back": "返回",
+    "continue": "继续",
+    "finish": "敲定",
+    "changeSeats": "托运行李",
+    "printingBoardingPasses": "列印登機證",
+    "keep": "保持",
+    "print": "列印收據",
+    "finish2": "完成"
   },
   "payment": {
-    "insertYourCard": "",
-    "paymentErrorTitle": "",
-    "paymentSuccessTitle": "",
-    "paymentSuccessMessage": "",
-    "paymentErrorMessage": "",
-    "confirmYourPurchase": "",
-    "selectYourMethodPayment": "",
-    "printingRecipt": "",
-    "overweightSuccess": "",
-    "overweightregistered": "",
-    "overweightPaid": ""
+    "insertYourCard": "請插入您的卡並按照說明進行操作",
+    "paymentErrorTitle": "付款被拒絕",
+    "paymentSuccessTitle": "交易已核准",
+    "paymentSuccessMessage": "您可以刪除您的卡片。幾秒鐘後您將進入以下畫面。",
+    "paymentErrorMessage": "請確認輸入的 PIN 碼是否正確。",
+    "confirmYourPurchase": "确认购买",
+    "selectYourMethodPayment": "选择您的支付方式",
+    "printingRecipt": "正在打印收据...",
+    "overweightSuccess": "超重费缴纳成功",
+    "overweightregistered": "注册重量",
+    "overweightPaid": "超重费已交付"
   },
   "cartEdit": {
-    "yourCart": "",
-    "editYourCart": ""
+    "yourCart": "你的購物車",
+    "editYourCart": "編輯購物車"
   },
   "waitmodal": {
-    "needTime": "",
-    "sessionExpired": "",
-    "sessionExpired2": ""
+    "needTime": "¿你需要更多時間?",
+    "sessionExpired": "距您的会话过期还有",
+    "sessionExpired2": "秒。"
   },
   "printBagTag": {
-    "print": "",
-    "success": "",
-    "description": "",
-    "video": ""
+    "print": "打印標籤...",
+    "success": "打印成功！",
+    "description": "件行李的第 {{ countBag }} 件 {{ totalBags }}",
+    "video": "觀看屏幕上的視頻，了解如何正確地將標籤貼在您的行李上"
   }
 }
