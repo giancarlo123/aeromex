@@ -22,8 +22,24 @@
   "startOver": "시작",
   "enterCode": "예약 코드 또는 항공권 번호를 입력하세요.",
   "otherWays": "다른 체크인 방법",
-
+  "searchByDestination": "목적지로 검색",
+  "searchByPassport": "여권으로 검색",
+  "userBoardingPass": "탑승권을 사용하세요",
+  "searchNow": "지금 검색",
+  "scanNow": "지금 검색",
+  "findYouPNR": "예약 코드 찾기",
+  "codeConfirmartion": "확인 코드",
+  "pnrCompose": "",
+  "ticketCompose": "",
+  "example": "예",
+  "ticketNumber": "티켓 번호",
+  "space": "스페이스",
+  "accept": "수용하다",
+  "important": "注意",
+  "nextToCounter": "お手荷物の受託にはカウンターまでお越しください",
   "privacyPolicy": "개인정보 보호 정책",
+  "continueOrAddBags": "계속하거나 수하물을 추가하십시오",
+  "continueToBagsPrePaid": "추가 수하물을 계속하십시오",
   "flightInfo": {
     "cancelled": "해당 비행 일정이 취소되었습니다. Aeromexico 카운터에서 도움을 받으십시오.",
     "final": "자동발권기에서 이용이 불가능한 경우, 카운터로 가십시오.",
@@ -35,12 +51,20 @@
     "board": "보드",
     "labelOnlyMexican": "키오스크 사용을 마치면 카운터 근처에 있는 직원에게 가서 통계 양식을 작성해야 합니다. 멕시코 여행자에게만 해당됩니다."
   },
+  "flightInfoselect": {
+    "section": "비행 선택",
+    "eligible": "하나 이상의 비행을 체크인할 수 있습니다.",
+    "flight": "하나를 선택하고 진행하십시오.",
+    "exit": "출발 비행",
+    "return": "왕복 비행"
+  },
   "importantInfo": {
     "agree": "계속 진행함으로써 위 진술을 읽고 이해했음에 동의하게 됩니다.",
     "bagHeader": "수하물에 포함되지 않아야 하는 품목",
     "bagNotContaint": {
       "corrosiveChemicals": "부식성 화학 물질",
       "damagedBatteries": "손상된 리튬 배터리",
+      "__ Comment __": "",
       "explosives": "폭발물",
       "flammable": "인화성 고체 및 액체",
       "gases": "가스",
@@ -177,7 +201,10 @@
   },
 
   "bagTagPrintingConfirm": {
-    "checkingBags": "{{count}} 의 가방을 체크인하다"
+    "checkingBags": "{{count}} 의 가방을 체크인하다",
+    "bags20": "수하물 <b>20 KG / 44 LB</b>",
+    "bags25": "수하물 <b>25 KG / 55 LB</b>",
+    "policybag": "수하물 정책"
   },
 
   "luggageRules": {
@@ -198,6 +225,159 @@
     "personalItems" : "개인 품목",
     "additionalItems" : "추가 품목",
     "infants" : "유아와 함께 여행"
+  },
+  "luggageWeighing": {
+    "overweight": "귀하의 위탁 수하물은 <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> 한계를 넘어서",
+    "extraCost": "부치는 수하물 비용을 내셔야 합니다: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "documentw": "체크한 수하물",
+    "surface": "각 수하물의 최대 직선 면적: 158cm/62인치",
+    "kg": "KG",
+    "weighing": "표준 백",
+    "getInto": "체중을 입력하세요"
+  },
+  "LuggageWeighingCarryOn": {
+    "overweight": "귀하가휴대하는 손가방이 <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> 중량 초과되었습니다す",
+    "extraCost": "부치는 수하물 비용을 내셔야 합니다: <span class='LuggageWeighingCarryOn-tagYellow'>{{symbol}}{{cost}}</span>",
+    "oneSentence": "당신의 여행가방에는 <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> 초과 중량, 비용이 들죠 <span class='LuggageWeighing-tagYellow2'>{{symbol}}{{cost}}</span>",
+    "carryon": "기내반입물품의 승객 이름",
+    "measures": "바퀴가 달렷거나 바퀴가 없는 기내반입이 허용되는 손가방은 55 cm x 40 cm x 25 cm",
+    "needocument": "귀하의 수하물을 등록해야 합니다"
+  },
+  "home": {
+    "getBordeginPass": "탑승권 받기"
+  },
+  "menuPassengerSelection": {
+    "title": "무엇을 하고자 하십니까?",
+    "printBoardingPass": "탑승권 프린트하기",
+    "seatSelect": "좌석 선택",
+    "bagSelect": "수하물을 등록하거나 수하물비용을 납부하십시오",
+    "flyTitle": "비행",
+    "boarding": "탑승 중"
+  },
+  "seatReview": {
+    "continue_save_time": "시간을 절약하기 위해 “계속\" 버튼을 누르십시오. 저희가 귀하의 좌석을 정하겠습니다",
+    "review_your_seats": "좌석을 확인하십시오",
+    "select_seats": "좌석 선택",
+    "titlePassengers": "승객",
+    "titlePrice": "가격",
+    "withoutSeat": "좌석없음",
+    "optionBtnSelection": "선택하기",
+    "yourSeatSelection": "귀하가 선택하는 좌석",
+    "paid": "지불되었음",
+    "assigned": "할당",
+    "selection": "선택하기",
+    "unavailable": "사용 불가",
+    "payment_is_due_on_seats_review": "일부 좌석의 경우 결제가 완료되어야 합니다. 다시 확인해 주십시오."
+  },
+  "bagsSelection": {
+    "title": "위탁하신 수하물을 다시 확인하십시요",
+    "titlePremier": "32kg까지의 수하물 포함되었습니다",
+    "addBagsExtra": "추가 수하물을 더하십시오",
+    "subtitle": "길이가 158cm를 초과하지 않는 여행 가방",
+    "buttonPolicyBags": "수하물 정책을 참조하기",
+    "banner": {
+      "classic": {
+        "normal": "이곳에서 <b>수하물 25kg</b>. 등록하십시오. 기내 휴대 손가방은 부칠 수 없는 점을 명심하십시오.",
+        "with20kg": "이곳에서 <b>25kg 수하물</b>. 기내 수하물은 위탁할 수 없다는 점을 기억하세요.<br>20kg 여행가방은 당사 디지털 채널에서만 구매하실 수 있습니다."
+      },
+      "amplus": {
+        "normal": "여기서 문서화할 수 있습니다 <b>수하물 25kg</b> 각 승객에게 무료로 제공됩니다.<br>원하시면 수하물을 더 추가하실 수 있습니다 25 kg.",
+        "with20kg": "여기에서 문서화할 수 있습니다. <b>25kg의 수하물</b> 승객 1인당 무료.<br>수하물을 더 추가할 수 있습니다. 25 kg. 20kg 여행가방은 웹사이트나 앱에서만 구매할 수 있습니다."
+      },
+      "premier": {
+        "normal": "여기서 문서화할 수 있습니다. <b>32kg 수하물 2개</b> 각 승객에게 무료로 제공됩니다. <br>원하시면 계속해서 25kg의 수하물을 추가하실 수 있습니다."
+      }
+    },
+    "table": {
+      "headers": {
+        "passenger": "승객",
+        "bags20Kg": "20kg 수하물",
+        "bags25Kg": "25kg 수하물",
+        "bags32Kg": "32kg 수하물",
+        "bagsPayment": "수하물",
+        "price": "가격"
+      },
+      "footer": {
+        "passenger": "총 여행 가방",
+        "bags20Kg": "20KG 중",
+        "bags25Kg": "25kg 중",
+        "bags32Kg": "32KG 중",
+        "bagsPayment": "유급의",
+        "price": "가격"
+      },
+      "footer-extas": {
+        "redeem": ""
+      }
+    },
+    "bags-payment": {
+      "bags20Kg": "20KG 중",
+      "bags25Kg": "25kg 중",
+      "bags32Kg": "32KG 중"
+    },
+    "bag-redeem": {
+      "redeem": "상환화다",
+      "redeemed": "상환"
+    },
+    "bag-status": {
+      "none": "---",
+      "include": "포함됨",
+      "paid": "지불되었음",
+      "redeemedAplied": "상환"
+    },
+    "bagMaximumWeight": "가방의 크기가 55cm x 40 cm x 25cm를 초과하지 않아야 합니다"
+  },
+  "bagsSelectionCarryon": {
+    "title": "손가방에 추가중량을 더하십시오",
+    "subtitle1": "승객당 최대 1 개의 기내 반입이 허용됩니다.",
+    "subtitle2": "최대 무게: 10 kg / 22.05 lb",
+    "table": {
+      "headers": {
+        "passenger": "승객",
+        "detail": "휴대 수하물",
+        "price": "가격",
+        "bagsAddExtra": "추가중량을 기재하십시오"
+      },
+      "footer": {
+        "passenger": "총 휴대 수하물",
+        "price": "가격"
+      },
+      "footer-extas": {
+        "redeem": ""
+      }
+    },
+    "detail-bags-weight": {
+      "bags10Kg": "10kg 캐리어",
+      "bags15Kg": "15kg 여행가방"
+    },
+    "bag-status": {
+      "none": "---",
+      "include": "포함됨",
+      "document": "문서화됨",
+      "paid": "유급의",
+      "redeemedAplied": "特典利用済み"
+    }
+  },
+  "fares": {
+    "Basic": {
+      "fareBasicBenefit": "",
+      "fareFamily": "",
+      "fareBasicSeat": ""
+    },
+    "Classic": {
+      "fareClassicBenefit": "",
+      "fareFamily": "",
+      "fareClassicSeat": ""
+    },
+    "AMPlus": {
+      "fareAMPlusBenefit": "",
+      "fareFamily": "",
+      "fareAMPlusSeat": ""
+    },
+    "Premier": {
+      "farePremierBenefit": "",
+      "fareFamily": "",
+      "farePremierSeat": ""
+    }
   },
   "admin": {
     "AM_PLUS_UPSELL": "AM Plus Offer",
@@ -234,11 +414,165 @@
     "store": "Store",
     "showSeatMap": "Show Seat Map"
   },
+  "validationsForms": {
+    "addressMatch": "정확한 주소를 입력해주세요",
+    "cityMatch": "올바른 도시를 입력하세요.",
+    "dayMatch": "정확한 날짜를 입력하세요.",
+    "dateRequired": "유효한 날짜를 입력해 주십시오."
+  },
+  "paxForms": {
+    "destinationAddress": {
+      "addressDestination": "이 정보는 필수 항목이므로 반드시 기재해 주시기 바랍니다.",
+      "cityDestination": "멕시코의 도시를 입력하세요"
+    },
+    "contactInformation": {
+      "contactEmail": "이 정보는 필수 항목이므로 반드시 기재해 주시기 바랍니다.",
+      "contactPhone": "이 정보는 필수 항목이므로 반드시 기재해 주시기 바랍니다."
+    },
+    "residence": {
+      "residence_country": "거주 국가"
+    },
+    "passport": {
+      "indications": "스캐닝만으로 여권자료를 더 빨리, 쉽고 안전하게 입력할 수 있습니다",
+      "scan_passport": "여권을 스캐닝하십시오",
+      "capture_passport": "수동으로 자료를 입력하십시오",
+      "step-scan-passport": "여권 스캐닝",
+      "step-success-scan-passport": "확인된 여권",
+      "step-error-scan-passport": "",
+      "info-success-title": "확인된 여권",
+      "info-no-verified-title": "검색하지 않은 여권",
+      "info-success-content-text": "귀하의 여권이 성공적으로 확인되어",
+      "info-success-content-text-strong": "귀하의 탑승을 신속하게 할 검증서류가 되었습니다",
+      "info-success-content-text2": "만약 자료가 틀린 경우, 귀하의 여권을 다시 스캐닝할 수 있습니다",
+      "info-capture-content-text": "귀하의 여권이 검색된 서류가 될 수 있도록, 여권을 스캐닝하십시오",
+      "info-capture-content-text2": "만약 귀하의 정보를 수동으로 입력하는 경우, 카운터에서 확인을 해야 합니다",
+      "info-footer-retry": "다시 시작하십시오",
+      "info-footer-retry-capture": "수동으로 입력",
+      "passport_info": "여권 정보",
+      "issuingCountry": "발행 국가",
+      "documentNumber": "번호",
+      "passport_issuing_country": "발행 국가",
+      "passport_expiry": "만료",
+      "nationality":"국적"
+    },
+    "visa":{
+      "type": "",
+      "numberVisa": "이 정보는 필수 항목입니다. 반드시 기재해 주시기 바랍니다.",
+      "broadcastDate": "유효한 날짜를 입력해 주십시오.",
+      "expirationDate": "유효한 날짜를 입력해 주십시오",
+      "issuingCity": "이 정보는 필수 항목입니다. 반드시 기재해 주시기 바랍니다.",
+      "destinationCountry": "이 정보는 필수 항목입니다. 반드시 기재해 주시기 바랍니다."
+    },
+    "timatic":{
+      "countryResidence": "이 정보는 필수 항목입니다. 반드시 기재해 주시기 바랍니다.",
+      "typeStay":"이 정보는 필수 항목입니다. 반드시 기재해 주시기 바랍니다.",
+      "returnDate":"유효한 날짜를 입력해 주십시오"
+    },
+    "emergency-contact":{}
+  },
+  
   "passengerSelection": {
     "select_pax_checking_in": "탑승객 이름을 선택하십시오",
     "add_FF_number": "개인 혹은 법인 마일리지 카드 번호를 입력하세요",
     "ADD": "추가",
-    "not_eligible": "발권기에서 체크인할 수 없습니다. 카운터로 이동하십시오."
+    "fee": "요금",
+    "passengerButton": {
+      "check_in_complete": "체크인됨",
+      "minor": "체크인됨",
+      "bag_document":  "체크한 수하물",
+      "no_bag_document": "위탁수하물 없음",
+      "not_eligible": "발권기에서 체크인할 수 없습니다. 카운터로 이동하십시오.",
+      "premiere":  "",
+      "am_plus":  "",
+      "preferred":  "",
+      "regular_seat": "일반 좌석 {{seat}}",
+      "regular_seat_include":  "일반좌석 포함 {{seat}}"
+    }
+  },
+  "modalPremierDisclaimer": {
+    "addluggagee": {
+      "title": "25kg 이상의 수하물을 추가하시겠습니까?"
+    },
+    "withoutluggagee": {
+      "title": "32kg까지의 수하물을 추가할 수 있습니다"
+    },
+    "button": "알았습니다",
+    "prePaid": {
+      "subTitle": "다음 단계로 선지급한 수하물을 추가할 수 있습니다"
+    },
+    "withoutPrepaid": {
+      "subTitle": "필요하다면 다음 단계에서 25kg의 수하물을 추가할 수 있습니다"
+    }
+  },
+  "modalConfirmPremierDisclaimer": {
+    "title": "25kg 이상의 수하물을 추가하시겠습니까?",
+    "subTitle": "",
+    "no": "괜찮습니다. 계속 진행하겠습니다",
+    "yes": "예, 수하물을 더 구매합니다",
+    "total": "",
+    "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> DE 32KG</span>"
+  },
+  "modal20KgOnlyWeb": {
+    "message": ""
+  },
+  "applyForAllPassengers": "",
+  "scanPassportInfo": {
+    "infoPass": "검토",
+    "revInfoPass": "정보를 확인하고 아래에 필요한 모든 세부 정보를 작성해 주십시오.",
+    "chInfoPass": "스캐닝만으로 여권자료를 더 빨리, 쉽고 안전하게 입력할 수 있습니다.",
+    "scanPass": "여권을 스캐닝하십시오",
+    "dataPass": "수동으로 자료를 입력하십시오"
+  },
+  "recidivism": {
+    "recidivism": ""
+  },
+  "visaInfo": {
+    "infoPass": "검토",
+    "revInfoVisa": "",
+    "subTitle": "비자 정보",
+    "checkNotVisa": "나는 여행 비자를 제공 할 필요가 없다.",
+    "checkVisa": "나는 전자 비자를 가지고있다. eTA",
+    "type": "유형",
+    "numberVisa": "비자 번호",
+    "broadcastDate": "비자 발행일",
+    "expirationDate": "비자 발행일",
+    "issuingCity": "비자 발급 지역",
+    "destinationCountry": "비자 적용 국가"
+  },
+  "contactEmergency": {
+    "textCheckbox": "비상 연락 정보를 제공하지 않기로 선택했습니다.",
+    "relationship": "관계",
+    "country": "국가",
+    "phone": "전화번호",
+    "nameContact": "연락처 이름"
+  },
+  "ContactInformation": {
+    "email": "이메일 주소",
+    "phone": "전화번호",
+    "textCheck": "올바른 정보를 제공했습니다",
+    "contactInformation": "검토",
+    "contactPlease": "승객 연락처 국가 코드",
+    "checkContactInformation": "연락처 정보 확인",
+    "requiredContact": "의무사항"
+  },
+  "timatic": {
+    "countryResidence": "거주 국가",
+    "typeStay": "방문 목적",
+    "returnDate": "돌아가는 날짜"
+  },
+  "modalSelect": {
+    "residence": {
+      "title": "거주 국가",
+      "subtitle": "거주 국가를 입력해 주십시오",
+      "notice": "아래에서 국가를 선택해 주십시오"
+    }
+  },
+  "modalSelectRelation": {
+    "relation": {
+      "title": "",
+      "subtitle": "",
+      "notice": ""
+    }
   },
   "errors":{
     "pnrLookup":{
@@ -253,8 +587,22 @@
     }
   },
 
+  "childNotice": {
+    "checkinMessage": "카운터에서만 체크인",
+    "checkinTitle": "카운터에서 체크인하세요",
+    "checkinSubTitlet01": "다음으로 예약",
+    "checkinSubTitlet02": "혼자 여행하는 미성년자",
+    "checkinSubTitlet03": "필요한 문서를 가지고 카운터에 오셔야 합니다.",
+    "point1": "부모 또는 보호자 공식 신분증 또는 여권",
+    "point2": "국내선의 경우 미성년자의 출생 증명서 또는 학교 신분증",
+    "point3": "어린이 출국 양식(SAM) 또는 해외 여행 공증 문서",
+    "point4": "미성년자의 국제선 여권",
+    "vuelo": "비행",
+    "abordaje": "탑승 중"
+  },
+
   "usPerson": {
-    "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
+    "pleaseCheckInfoComplete": "정보를 확인하고 아래에 필요한 모든 세부 정보를 작성해 주십시오.",
     "havanaMng1":"Travel to Cuba for tourist activities remains prohibited by statute.",
     "havanaMng2":"People from the US cannot travel for tourism and will have to justify the reason for their travel.",
     "havanaMng3":"The U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) has issued general licenses for 12 categories of travel. Individuals are not required to obtain licenses from OFAC if their respective travel is covered by a general license.",
@@ -411,6 +759,65 @@
     "weatherIn": "날씨 정보",
     "en": "",
     "printingBoardingPasses": "탑승권 인쇄",
-    "count": "/ {{total}}"
+    "count": "/ {{total}}",
+    "message": "예약 특성상 카운터로 직접 오시기 바랍니다."
+  },
+  "baggageDropOff": {
+    "title": "모두 완료되었습니다!",
+    "subtitle": "",
+    "documented": "위탁수하물 개수",
+    "final": "최종 목적지"
+  },
+  "frequent-flyer":{
+    "listPassenger":{
+      "title": "상용 고객 우대 프로그램 선택",
+      "subtitle": "",
+      "header.table.colum1": "승객",
+      "header.table.colum2": "상용 고객 우대 프로그램 선택",
+      "header.table.colum3": "수정하다",
+      "no.frequent.flyer.mumber": "",
+      "add": "추가하다"
+    },
+    "detail":{
+
+    }
+  },
+  "footer":{
+    "back": "뒤로 이동",
+    "continue": "계속",
+    "finish": "마무리",
+    "changeSeats": "좌석 바꾸기",
+    "printingBoardingPasses": "탑승권 인쇄",
+    "keep": "유지하다",
+    "print": "인쇄 영수증",
+    "finish2": "완료"
+  },
+  "payment": {
+    "insertYourCard": "카드를 넣고 안내에 따라주세요",
+    "paymentErrorTitle": "결제가 거부되었습니다",
+    "paymentSuccessTitle": "거래가 승인되었습니다",
+    "paymentSuccessMessage": "카드를 제거할 수 있습니다. 몇 초 후에 다음 화면으로 이동됩니다",
+    "paymentErrorMessage": "입력한 PIN이 올바른지 확인하세요",
+    "confirmYourPurchase": "구입 정보를 확인해 주십시오",
+    "selectYourMethodPayment": "대금지급방법 선택",
+    "printingRecipt": "영수증 인쇄...",
+    "overweightSuccess": "과중량 수하물 결제가 성공적으로 완료되었습니다",
+    "overweightregistered": "등록된 중량",
+    "overweightPaid": "과중량 수수료 결제됨"
+  },
+  "cartEdit": {
+    "yourCart": "귀하의 기내반입 가방",
+    "editYourCart": "기내 카트 수정"
+  },
+  "waitmodal": {
+    "needTime": "시간이 더 필요합니까?",
+    "sessionExpired": "사용자 세션이 몇 초 내에",
+    "sessionExpired2": "만료됩니다."
+  },
+  "printBagTag": {
+    "print": "태그 인쇄 중...",
+    "success": "프린트가 잘 되었습니다!",
+    "description": "여행가방 {{ countBag }} ~의 {{ totalBags }}",
+    "video": "수하물에 태그를 올바르게 부착하는 방법을 알아보려면 화면의 비디오를 시청하세요."
   }
 }
