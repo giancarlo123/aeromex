@@ -14,7 +14,7 @@
   <hr>
   <div class="mt-4 AMResidence_content">
     <div class="fs-25px">
-      Recidencia
+      {{ 'recidivism.recidivism' | translate }}
     </div>
     <div>
       <form [formGroup]="formResidence" class="w-75">
@@ -35,7 +35,6 @@
 <app-am-footer
 [showBack]="true"
 [showContinue]="true"
-[isDisbaleContinue]="true"
 [isDisbaleContinue]="formResidence.invalid"
 (continue)="onSubmit()"
 ></app-am-footer>

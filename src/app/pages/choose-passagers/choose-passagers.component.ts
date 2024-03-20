@@ -139,7 +139,7 @@ export class ChoosePassagersComponent implements OnInit {
     this.apiService.updateCartInfo(this.global.getReservation()).subscribe({
       next: value => {
         if (passangerList.length) {
-          /*if (this.navigateToDocv()) {
+          if (this.navigateToDocv()) {
             if (this.hasPassengerToCheckIn) {
               this.router.navigate(['/information']);
 
@@ -150,7 +150,7 @@ export class ChoosePassagersComponent implements OnInit {
             this._passengerService.nextPageIntl();
           } else {
             this.navigate()
-          }*/
+          }
         }
       },
       error: err => {
