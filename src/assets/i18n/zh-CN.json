@@ -1,9 +1,19 @@
 {
   "touchScreen": "點擊開始",
-  "getBordeginPass": "取得登機證",
   "textBaggege": "您所有旅行的額外行李箱",
   "textBaggege2": "使用您的桑坦德航空卡，您可以獲得此優惠以及更多優惠。",
   "textBaggege3": "請造訪 aeromexico.com/santander 進行申請",
+  "textBaggegeM": "",
+  "textBaggegeM2": "",
+  "textBaggegeM3": "",
+  "textBaggegeQ": "",
+  "textBaggegeQ2": "",
+  "textBaggegeQ3": "",
+  "textBaggegeO": "",
+  "textBaggegeO2": "",
+  "textBaggegeO3": "",
+  "textBaggegeO4": "",
+  "getBordeginPass": "取得登機證",
   "chooseLanguage": "選擇你的語言",
   "findReservation": "讓我們找出您的預訂",
   "whereFindReservationCode": "我可以在哪裡找到我的程式碼？",
@@ -21,16 +31,13 @@
   "example": "例子",
   "ticketNumber": "票號",
   "space": "空間",
-  "startOver": "重新开始",
-
-  "menuPassengerSelection": {
-    "title": "您想做什么？"
-  },
   "close": "关闭",
+  "accept": "",
+  "startOver": "重新开始",
+  "important": "",
+  "nextToCounter": "",
   "goBack": "返回",
   "iAgree": "我同意",
-
-  "privacyPolicy": "隐私政策",
   "flightInfo": {
     "cancelled": "本次航班已取消。请在墨西哥航空公司柜台获取帮助。",
     "final": "自助机暂时无法办理登机手续，请前往柜台直接办理!",
@@ -42,12 +49,24 @@
     "board": "董事會",
     "labelOnlyMexican": "當您使用完自助服務終端後，您必須前往櫃檯附近的代理處填寫統計表。僅適用於墨西哥旅客。"
   },
+  "flightInfoselect": {
+    "section": "选择航班",
+    "eligible": "您有资格办理多个航班的登机手续。",
+    "flight": "第一航班，第二航班。",
+    "exit": "出境航班",
+    "return": "返回航班"
+  },
+  "privacyPolicy": "隐私政策",
+  "continue": "",
+  "continueOrAddBags": "",
+  "continueToBagsPrePaid": "",
   "importantInfo": {
     "agree": "继续即表示您已阅读并了解上述事项。",
     "bagHeader": "您的行李中不得包含",
     "bagNotContaint": {
       "corrosiveChemicals": "腐蚀性化学品",
       "damagedBatteries": "锂电池损坏",
+      "__ Comment __": "",
       "explosives": "爆炸物",
       "flammable": "可燃固体和液体",
       "gases": "气体",
@@ -64,7 +83,6 @@
     "prohibitedItems": "禁止物品",
     "readFullPrivacy": "阅读完整隐私政策"
   },
-
   "privacy": {
     "date": "最近更新日期：2015 年 5 月 22 日",
     "federal": "本隐私通告符合《联邦政府私人团体个人数据保有保护法》[Ley Federal de Protección de Datos Personales en Posesión de Particulares]。因此，我们希望向您告知如下事项：",
@@ -182,29 +200,311 @@
     "11": "11.个人数据的不当处理。",
     "11.msg": "如果您认为自己的个人数据权利受到任何行为的损害或我方有所遗漏，或者存在违反《联邦政府私人团体个人数据保有保护法》中任何条款、法规及其他法令的情况，您可以将自己的投诉或指控提交给国家个人数据透明、信息存取和保护机构。有关详细信息，我们建议您访问其官方网站 www.inai.org.mx 进行了解。"
   },
-
   "bagTagPrintingConfirm": {
-    "checkingBags": "正在办理托运第 {{count}} 件行李。"
+    "checkingBags": "正在办理托运第 {{count}} 件行李。",
+    "bags20": "",
+    "bags25": "",
+    "policybag": ""
   },
-
   "luggageRules": {
     "baggagePolicy": "免费行李",
     "mexTo": "从墨西哥至",
-    "mexico" : "墨西哥",
-    "usa" : "美国/加拿大",
-    "europe" : "欧洲",
-    "asia" : "亚洲",
-    "caribbeanCentralSouthAmerica" : "加勒比, 中美, 南美",
-    "coachCabin" : "经济舱",
-    "premierCabin" : "总统套舱",
-    "pieces" : "件数",
-    "weight" : "重量",
-    "dimensions" : "尺寸",
-    "checkedBaggage" : "件托运行李",
-    "carryOnBaggage" : "随身携带行李",
-    "personalItems" : "个人物品",
-    "additionalItems" : "追加物品",
-    "infants" : "携带幼儿的旅行"
+    "mexico": "墨西哥",
+    "usa": "美国/加拿大",
+    "europe": "欧洲",
+    "asia": "亚洲",
+    "caribbeanCentralSouthAmerica": "加勒比, 中美, 南美",
+    "coachCabin": "经济舱",
+    "premierCabin": "总统套舱",
+    "pieces": "件数",
+    "weight": "重量",
+    "dimensions": "尺寸",
+    "checkedBaggage": "件托运行李",
+    "carryOnBaggage": "随身携带行李",
+    "personalItems": "个人物品",
+    "additionalItems": "追加物品",
+    "infants": "携带幼儿的旅行"
+  },
+  "luggageWeighing": {
+    "overweight": "",
+    "extraCost": "",
+    "documentw": "",
+    "surface": "",
+    "kg": "",
+    "weighing": "",
+    "getInto": ""
+  },
+  "LuggageWeighingCarryOn": {
+    "overweight": "",
+    "extraCost": "",
+    "oneSentence": "",
+    "carryon": "",
+    "measures": "",
+    "needocument": ""
+  },
+  "home": {
+    "getBordeginPass": ""
+  },
+  "menuPassengerSelection": {
+    "title": "您想做什么？",
+    "printBoardingPass": "",
+    "seatSelect": "",
+    "bagSelect": "",
+    "flyTitle": "",
+    "boarding": ""
+  },
+  "seatReview": {
+    "continue_save_time": "",
+    "review_your_seats": "",
+    "select_seats": "",
+    "titlePassengers": "",
+    "titlePrice": "",
+    "withoutSeat": "",
+    "optionBtnSelection": "",
+    "yourSeatSelection": "",
+    "paid": "",
+    "assigned": "",
+    "selection": "",
+    "unavailable": "",
+    "payment_is_due_on_seats_review": ""
+  },
+  "bagsSelection": {
+    "title": "",
+    "titlePremier": "",
+    "addBagsExtra": "",
+    "subtitle": "",
+    "buttonPolicyBags": "",
+    "banner": {
+      "classic": {
+        "normal": "",
+        "with20kg": ""
+      },
+      "amplus": {
+        "normal": "",
+        "with20kg": ""
+      },
+      "premier": {
+        "normal": ""
+      }
+    },
+    "table": {
+      "headers": {
+        "passenger": "",
+        "bags20Kg": "",
+        "bags25Kg": "",
+        "bags32Kg": "",
+        "bagsPayment": "",
+        "price": ""
+      },
+      "footer": {
+        "passenger": "",
+        "bags20Kg": "",
+        "bags25Kg": "",
+        "bags32Kg": "",
+        "bagsPayment": "",
+        "price": ""
+      },
+      "footer-extas": {
+        "redeem": ""
+      }
+    },
+    "bags-payment": {
+      "bags20Kg": "",
+      "bags25Kg": "",
+      "bags32Kg": ""
+    },
+    "bag-redeem": {
+      "redeem": "",
+      "redeemed": ""
+    },
+    "bag-status": {
+      "none": "",
+      "include": "",
+      "paid": "",
+      "redeemedAplied": ""
+    },
+    "bagMaximumWeight": ""
+  },
+  "bagsSelectionCarryon": {
+    "title": "",
+    "subtitle1": "",
+    "subtitle2": "",
+    "table": {
+      "headers": {
+        "passenger": "",
+        "detail": "",
+        "price": "",
+        "bagsAddExtra": ""
+      },
+      "footer": {
+        "passenger": "",
+        "price": ""
+      },
+      "footer-extas": {
+        "redeem": ""
+      }
+    },
+    "detail-bags-weight": {
+      "bags10Kg": "",
+      "bags15Kg": ""
+    },
+    "bag-status": {
+      "none": "",
+      "include": "",
+      "document": "",
+      "paid": "",
+      "redeemedAplied": ""
+    }
+  },
+  "fares": {
+    "Basic": {
+      "fareBasicBenefit": "",
+      "fareFamily": "",
+      "fareBasicSeat": ""
+    },
+    "Classic": {
+      "fareClassicBenefit": "",
+      "fareFamily": "",
+      "fareClassicSeat": ""
+    },
+    "AMPlus": {
+      "fareAMPlusBenefit": "",
+      "fareFamily": "",
+      "fareAMPlusSeat": ""
+    },
+    "Premier": {
+      "farePremierBenefit": "",
+      "fareFamily": "",
+      "farePremierSeat": ""
+    }
+  },
+  "passengerSelection": {
+    "select_pax_checking_in": "触摸乘客姓名以选择",
+    "add_FF_number": "请输入个人或公司的飞行常客号码",
+    "ADD": "追加",
+    "fee": "",
+    "passengerButton": {
+      "check_in_complete": "",
+      "minor": "",
+      "bag_document": "",
+      "no_bag_document": "",
+      "not_eligible": "不可在售票处办理登机。请前往柜台。",
+      "premiere": "",
+      "am_plus": "",
+      "preferred": "",
+      "regular_seat": "",
+      "regular_seat_include": ""
+    }
+  },
+  "modalPremierDisclaimer": {
+    "addluggagee": {
+      "title": ""
+    },
+    "withoutluggagee": {
+      "title": ""
+    },
+    "button": "",
+    "prePaid": {
+      "subTitle": ""
+    },
+    "withoutPrepaid": {
+      "subTitle": ""
+    }
+  },
+  "modalConfirmPremierDisclaimer": {
+    "title": "",
+    "subTitle": "",
+    "no": "",
+    "yes": "",
+    "total": "",
+    "counter": ""
+  },
+  "modal20KgOnlyWeb": {
+    "message": ""
+  },
+  "applyForAllPassengers": "",
+  "scanPassportInfo": {
+    "infoPass": "",
+    "revInfoPass": "",
+    "chInfoPass": "",
+    "scanPass": "",
+    "dataPass": ""
+  },
+  "recidivism": {
+    "recidivism": ""
+  },
+  "visaInfo": {
+    "infoPass": "",
+    "revInfoVisa": "",
+    "subTitle": "",
+    "checkNotVisa": "",
+    "checkVisa": "",
+    "type": "",
+    "numberVisa": "",
+    "broadcastDate": "",
+    "expirationDate": "",
+    "issuingCity": "",
+    "destinationCountry": ""
+  },
+  "contactEmergency": {
+    "textCheckbox": "",
+    "relationship": "",
+    "country": "",
+    "phone": "",
+    "nameContact": ""
+  },
+  "ContactInformation": {
+    "email": "",
+    "phone": "",
+    "textCheck": "",
+    "contactInformation": "",
+    "contactPlease": "",
+    "checkContactInformation": "",
+    "requiredContact": ""
+  },
+  "timatic": {
+    "countryResidence": "",
+    "typeStay": "",
+    "returnDate": ""
+  },
+  "modalSelect": {
+    "residence": {
+      "title": "",
+      "subtitle": "",
+      "notice": ""
+    }
+  },
+  "modalSelectRelation": {
+    "relation": {
+      "title": "",
+      "subtitle": "",
+      "notice": ""
+    }
+  },
+  "errors": {
+    "pnrLookup": {
+      "reservationPnrNotFound": {
+        "title": "找不到预约",
+        "text": "各位乘客，\n您输入的预定号码不正确。预定号码由6个字母组成，您也可以通过扫描登机牌上的二维码或通过搜索目的地的方式进入您的预定页面。"
+      },
+      "reservationNoFound": {
+        "title": "找不到预约",
+        "text": "各位乘客：\n乘客至上是我们的服务宗旨，请核实所提供信息是否正确后，再继续办理；或打印信息凭条后到柜台办理。"
+      }
+    }
+  },
+  "childNotice": {
+    "checkinMessage": "",
+    "checkinTitle": "",
+    "checkinSubTitlet01": "",
+    "checkinSubTitlet02": "",
+    "checkinSubTitlet03": "",
+    "point1": "",
+    "point2": "",
+    "point3": "",
+    "point4": "",
+    "vuelo": "",
+    "abordaje": ""
   },
   "admin": {
     "AM_PLUS_UPSELL": "AM Plus Offer",
@@ -241,38 +541,72 @@
     "store": "Store",
     "showSeatMap": "Show Seat Map"
   },
-  "passengerSelection": {
-    "select_pax_checking_in": "触摸乘客姓名以选择",
-    "add_FF_number": "请输入个人或公司的飞行常客号码",
-    "ADD": "追加",
-    "not_eligible": "不可在售票处办理登机。请前往柜台。"
+  "validationsForms": {
+    "addressMatch": "",
+    "cityMatch": "",
+    "dayMatch": "",
+    "dateRequired": ""
   },
-  "errors":{
-    "pnrLookup":{
-      "reservationPnrNotFound":{
-        "title": "找不到预约",
-        "text": "各位乘客，\n您输入的预定号码不正确。预定号码由6个字母组成，您也可以通过扫描登机牌上的二维码或通过搜索目的地的方式进入您的预定页面。"
-      },
-      "reservationNoFound":{
-        "title": "找不到预约",
-        "text": "各位乘客：\n乘客至上是我们的服务宗旨，请核实所提供信息是否正确后，再继续办理；或打印信息凭条后到柜台办理。"
-      }
-    }
+  "paxForms": {
+    "destinationAddress": {
+      "addressDestination": "",
+      "cityDestination": ""
+    },
+    "contactInformation": {
+      "contactEmail": "",
+      "contactPhone": ""
+    },
+    "residence": {
+      "residence_country": ""
+    },
+    "passport": {
+      "indications": "",
+      "scan_passport": "",
+      "capture_passport": "",
+      "step-scan-passport": "",
+      "step-success-scan-passport": "",
+      "step-error-scan-passport": "",
+      "info-success-title": "",
+      "info-no-verified-title": "",
+      "info-success-content-text": "",
+      "info-success-content-text-strong": "",
+      "info-success-content-text2": "",
+      "info-capture-content-text": "",
+      "info-capture-content-text2": "",
+      "info-footer-retry": "",
+      "info-footer-retry-capture": "",
+      "passport_info": "",
+      "issuingCountry": "",
+      "documentNumber": "",
+      "passport_issuing_country": "",
+      "passport_expiry": "",
+      "nationality": "Nacionalidad"
+    },
+    "visa": {
+      "type": "",
+      "numberVisa": "",
+      "broadcastDate": "",
+      "expirationDate": "",
+      "issuingCity": "",
+      "destinationCountry": ""
+    },
+    "timatic": {
+      "countryResidence": "",
+      "typeStay": "",
+      "returnDate": ""
+    },
+    "emergency-contact": {}
   },
-
   "usPerson": {
     "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
-    "havanaMng1":"Travel to Cuba for tourist activities remains prohibited by statute.",
-    "havanaMng2":"People from the US cannot travel for tourism and will have to justify the reason for their travel.",
-    "havanaMng3":"The U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) has issued general licenses for 12 categories of travel. Individuals are not required to obtain licenses from OFAC if their respective travel is covered by a general license.",
-    "yes":"Yes, I am a U.S. Person",
-    "no":"No",
-    "havanaisUs":"Are you a U.S. person?",
-    "WhTrvlHav":"What is the reason of your travel?",
+    "havanaMng1": "Travel to Cuba for tourist activities remains prohibited by statute.",
+    "havanaMng2": "People from the US cannot travel for tourism and will have to justify the reason for their travel.",
+    "havanaMng3": "The U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) has issued general licenses for 12 categories of travel. Individuals are not required to obtain licenses from OFAC if their respective travel is covered by a general license.",
+    "yes": "Yes, I am a U.S. Person",
+    "no": "No",
+    "havanaisUs": "Are you a U.S. person?",
+    "WhTrvlHav": "What is the reason of your travel?",
     "havanaMng4": "As a U.S. citizen or permanent resident in the U.S. and an Aeromexico passenger, I declare that the purpose of my travel to Cuba falls under an authorized category according to the Cuban Assets Control Regulations, and I have the documents for accreditation in the event they are requested by an authority.",
-    "havanaBanner1": "Important",
-    "havanaBanner2": "According to sanctions regulations, anyone who engages in any travel-related transactions without authorization from a general or specific license is in violation of the regulations and may face civil and criminal penalties.",
-
     "mainTitle": "Travel to Cuba for tourist activities remains prohibited by statute.",
     "subTitle": "For traveling purposes, the following will be considered U.S. persons:",
     "option1": "United States citizens (persons with U.S. nationanlity even if traveling with a passport from another country)",
@@ -283,17 +617,15 @@
     "radioYes": "Yes",
     "radioNo": "No",
     "reason": "选择原因",
-
     "modal": {
       "title": "Who is considered a U.S. Person?",
       "ok": "UNDERSTOOD"
     }
   },
-
   "srIrops": {
     "changeFlight": "航班变更",
     "yourItineraryModify": "您的行程有变更",
-    "sorryForInconveniences": "因此造成的不便，我们深表遗憾，谢谢您的理解。",
+    "thanksFor": "",
     "protectionItinerary": "我们已经为您选择了一个保护性的行程",
     "dateFlight": "日期",
     "vuelo": "航班",
@@ -304,7 +636,6 @@
     "newItinerary": "新行程",
     "otherFlight": "选择其他航班",
     "acceptItinerary": "我接受行程",
-
     "yourFlightModified": "您的航班有所变更",
     "yourFlightNotModified": "您的航班没有变更 {{ routes }}",
     "yourConnectingFlightModified": "您在[...]的中转地点有所变更",
@@ -313,11 +644,9 @@
     "yourConnectingFlightsNotModified": "您的中转地点（多个）没有变更",
     "yourFlightsNotModified": "您的航班（多次）没有变更 {{ routes }}",
     "yourFlightsModified": "您的航班（多次）有所变更",
-
     "continueToCheckin": "继续办理登机手续",
     "changeIn": "更改为",
     "connectingFlights": "中转",
-
     "yourItineraryCancelled": "您的行程已被取消",
     "weTriedRearrangeYourItinerary": "我们在重新安排您的行程，但目前还没有合适的航班。",
     "itinerary": "行程",
@@ -328,7 +657,6 @@
     "english": "英文",
     "french": "法文",
     "ifPreferGoServiceDesk": "也可以到柜台办理",
-
     "yourFlight": "您的航班",
     "hasBeenModified": "已变更",
     "notHasBeenChanges": "保持不变",
@@ -345,14 +673,17 @@
     "yourFlights": "您的航班",
     "notHaveBeenChanges": "保持不变",
     "connectedIn": "您的换乘地点在 {{ iata }}",
-
     "broughtAhead": "已提前",
     "end": "结束",
     "goToCounterOrCall": "请到柜台办理变更手续，或拨打+52 (55) 5133 4000联系呼叫中心。",
-
     "notHaveAvailableFlights": "很抱歉，目前没有航班可以更改您的行程。",
     "toChangeYourFlight": "如需更改航班或继续办理登机手续，请前往柜台。",
-    "toSelectNewFlight": "如需选择新航班，请前往柜台。"
+    "toSelectNewFlight": "如需选择新航班，请前往柜台。",
+    "IropsonoElegibleModal.title": "",
+    "IropsonoElegibleModal.subTitle": "",
+    "IropsBannerButton.title": "",
+    "IropsBannerChngeYourFlight": "",
+    "errorIropsKiosk": ""
   },
   "errorMsj": {
     "world": "错误",
@@ -360,50 +691,49 @@
     "msj.desc": "根据您输入的信息，我们没有找到您的预订。请检查无误后再试或使用其他方式查找预订",
     "msj.button": "扫描护照",
     "generic_header": "System Error!",
-  "payment_header": "很抱歉！",
-  "timeout_header": "需要更多时间？",
-  "counter_checkin": "在柜台办理登机手续",
-
-  "generic_message": "发生错误，我们无法在售票处为您办理登机手续。请在墨西哥航空公司柜台使用授权表办理。",
-  "payment_retry_message": "发生错误，我们无法处理您的支付。请重试。",
-  "payment_counter_message": "发生错误，我们无法在售票处处理您的支付。请在墨西哥航空公司柜台使用授权表办理。",
-  "unaccompanied_minor": "本行程计划中有无人陪伴的儿童。请在墨西哥航空公司柜台使用授权表办理。",
-  "reading_credit_card": "信用卡信息读取失败。要重试吗？",
-  "edit_cart.unable_to_remove": "无法从购物车中移除物品。",
-  "credit_card_declined_header": "支付被拒绝",
-  "credit_card_declined": "请重试或更改您的旅程选项，以便在没有额外附加的情况下继续。",
-  "credit_card_host_error_header": "很抱歉！",
-  "credit_card_host_error": "无法完成交易，请重试或更改您的旅程选项，以便在没有额外附加的情况下继续。",
-  "checkin_error_header": "很抱歉！",
-  "checkin_error_message": "无法完成您的登机手续。请前往登机手续柜台办理。",
-  "checkin_ovi_error_message": "由于乘坐本航班的旅客较多，请到柜台办理座位分配。",
-  "scan_passport": "读取护照信息时出错。",
-  "scan_visa": "读取签证信息时出错",
-  "Unable_to_read_passport": "无法读取护照",
-  "Unable_to_read_passport.description": "请从读取器取出护照并重试。",
-  "timeout_error1" : "距您的会话过期还有 ",
-  "timeout_error2" : "秒。",
-  "reprint_boarding_passes": "系统无法重新打印您的登机牌。请前往柜台寻求帮助",
-  "FAILED_TO_RESERVE_PREMIERE_UPGRADE": "头等舱升级预约失败",
-  "all_seats_selected": "目前座位图不可用。请尝试进行登机手续",
-  "PAYMENT_NOT_SUPPORTED": "存在尚欠余额，请前往柜台",
-  "CART_UPDATE_FAILED": "系统无法处理您的请求。请前往柜台寻求帮助",
-  "AGENT_SCAN_FAILED": "无效的授权代码",
-  "FREQUENT_FLIER_ERROR": "添加飞行常客人数时出错",
-
-  "yes" : "是",
-  "no" : "否",
-  "endsession" : "结束会话",
-  "continue" : "继续",
-
-  "static_profile_update": "无法编辑静态配置文件",
-  "profile_update": "未能更新配置文件",
-  "pinpad-init-fail": "未能初始化终端，请重试。",
-  "pinpad_not_read_error": "终端没有准备好，请取出仍在终端中的信用卡并重试。",
-  "pinpad_manually_entered_error": "信用卡信息无法手动输入。",
-  "overweight_bag_checkin_error": "您的行李超重。要重试吗？如果选择“否”，请前往柜台。",
-
-  "email-error": "无法发送电子邮件"
+    "payment_header": "很抱歉！",
+    "timeout_header": "需要更多时间？",
+    "counter_checkin": "在柜台办理登机手续",
+    "generic_message": "发生错误，我们无法在售票处为您办理登机手续。请在墨西哥航空公司柜台使用授权表办理。",
+    "payment_retry_message": "发生错误，我们无法处理您的支付。请重试。",
+    "payment_counter_message": "发生错误，我们无法在售票处处理您的支付。请在墨西哥航空公司柜台使用授权表办理。",
+    "unaccompanied_minor": "本行程计划中有无人陪伴的儿童。请在墨西哥航空公司柜台使用授权表办理。",
+    "reading_credit_card": "信用卡信息读取失败。要重试吗？",
+    "edit_cart.unable_to_remove": "无法从购物车中移除物品。",
+    "credit_card_declined_header": "支付被拒绝",
+    "credit_card_declined": "请重试或更改您的旅程选项，以便在没有额外附加的情况下继续。",
+    "credit_card_host_error_header": "很抱歉！",
+    "credit_card_host_error": "无法完成交易，请重试或更改您的旅程选项，以便在没有额外附加的情况下继续。",
+    "checkin_error_header": "很抱歉！",
+    "checkin_error_message": "无法完成您的登机手续。请前往登机手续柜台办理。",
+    "checkin_over_flight_error_header": "",
+    "checkin_over_flight_error_message": "",
+    "checkin_ovi_error_message": "由于乘坐本航班的旅客较多，请到柜台办理座位分配。",
+    "scan_passport": "读取护照信息时出错。",
+    "scan_visa": "读取签证信息时出错",
+    "Unable_to_read_passport": "无法读取护照",
+    "Unable_to_read_passport.description": "请从读取器取出护照并重试。",
+    "timeout_error1": "距您的会话过期还有 ",
+    "timeout_error2": "秒。",
+    "reprint_boarding_passes": "系统无法重新打印您的登机牌。请前往柜台寻求帮助",
+    "FAILED_TO_RESERVE_PREMIERE_UPGRADE": "头等舱升级预约失败",
+    "all_seats_selected": "目前座位图不可用。请尝试进行登机手续",
+    "PAYMENT_NOT_SUPPORTED": "存在尚欠余额，请前往柜台",
+    "CART_UPDATE_FAILED": "系统无法处理您的请求。请前往柜台寻求帮助",
+    "AGENT_SCAN_FAILED": "无效的授权代码",
+    "FREQUENT_FLIER_ERROR": "添加飞行常客人数时出错",
+    "yes": "是",
+    "no": "否",
+    "endsession": "结束会话",
+    "continue": "继续",
+    "cancel": "",
+    "static_profile_update": "无法编辑静态配置文件",
+    "profile_update": "未能更新配置文件",
+    "pinpad-init-fail": "未能初始化终端，请重试。",
+    "pinpad_not_read_error": "终端没有准备好，请取出仍在终端中的信用卡并重试。",
+    "pinpad_manually_entered_error": "信用卡信息无法手动输入。",
+    "overweight_bag_checkin_error": "您的行李超重。要重试吗？如果选择“否”，请前往柜台。",
+    "email-error": "无法发送电子邮件"
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "对不起！",
@@ -411,7 +741,7 @@
     "error.reservation.btn": "通过预订代码搜索",
     "error.passport.btn": "扫描护照",
     "error.boarding.btn": "扫描登机牌"
-   },
+  },
   "boardingPasses": {
     "youareCheckedIn": "您已办理登机手续",
     "gate": "前往登机口",
@@ -420,6 +750,63 @@
     "weatherIn": "因天气恶劣停航",
     "en": "",
     "printingBoardingPasses": "正在打印登机牌",
-    "count": "/ {{total}}张"
+    "count": "/ {{total}}张",
+    "message": ""
+  },
+  "baggageDropOff": {
+    "title": "",
+    "subtitle": "",
+    "documented": "",
+    "final": ""
+  },
+  "frequent-flyer": {
+    "listPassenger": {
+      "title": "",
+      "subtitle": "",
+      "header.table.colum1": "",
+      "header.table.colum2": "",
+      "header.table.colum3": "",
+      "no.frequent.flyer.mumber": "",
+      "add": ""
+    },
+    "detail": {}
+  },
+  "footer": {
+    "back": "",
+    "continue": "",
+    "finish": "",
+    "changeSeats": "",
+    "printingBoardingPasses": "",
+    "keep": "",
+    "print": "",
+    "finish2": ""
+  },
+  "payment": {
+    "insertYourCard": "",
+    "paymentErrorTitle": "",
+    "paymentSuccessTitle": "",
+    "paymentSuccessMessage": "",
+    "paymentErrorMessage": "",
+    "confirmYourPurchase": "",
+    "selectYourMethodPayment": "",
+    "printingRecipt": "",
+    "overweightSuccess": "",
+    "overweightregistered": "",
+    "overweightPaid": ""
+  },
+  "cartEdit": {
+    "yourCart": "",
+    "editYourCart": ""
+  },
+  "waitmodal": {
+    "needTime": "",
+    "sessionExpired": "",
+    "sessionExpired2": ""
+  },
+  "printBagTag": {
+    "print": "",
+    "success": "",
+    "description": "",
+    "video": ""
   }
 }
