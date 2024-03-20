@@ -45,7 +45,7 @@ const format = ""
 + "^2216P56L"
 + "^23B6H321231^";
 
-function prepPectabDynamicContent(id, error,pnr, reservation, passenger,langLocal) {  
+function prepPectabDynamicContent(id, error,pnr, reservation, passenger,langLocal) {
   const currentTime = new Date();
   let data: any = {
       code: "",
@@ -509,6 +509,10 @@ function getTextError(id){
         [TypesErrors.OVER_BOOKING_UPDATE_ERROR]: {
             title:'errorMsj.generic_header',
             text:'errorMsj.OVER_BOOKING_UPDATE_ERROR'
+        },
+        [TypesErrors.LIMIT_BAGS]: {
+          title:'important',
+          text:'nextToCounter'
         },
     }
     return errors[id] || '';

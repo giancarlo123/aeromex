@@ -70,7 +70,7 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
 
   enablePaymentDevice() {
     const name = this.passengerSelected[0].lastName
-    this._paymentDevice.enable(name, this.reservation.pnr, '1')
+    this._paymentDevice.enable(name, this.reservation.pnr, this.cart.total)
   }
 
   disablePaymentDevice() {
@@ -82,7 +82,7 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
   initListenPaymentDevice() {
     const subsPaymentDevice = this._paymentDevice.listen().subscribe({
       next: (event) => {
-        if (event?.action === '' || this._adminService.admin.Payment_And_Weighing_Test) {
+        if (event?.action === 'startTransaction' || this._adminService.admin.Payment_And_Weighing_Test) {
           this.enableContinue = true;
         }
       },

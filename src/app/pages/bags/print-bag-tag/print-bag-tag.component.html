@@ -5,10 +5,10 @@
 <div class="PrintBagTag d-flex flex-column text-center">
     <div class="PrintBagTag-title row w-100">
         <span class="fs-85px" *ngIf="printingTag">
-            Imprimiendo etiqueta...
+            {{'printBagTag.print' | translate}}
         </span>
         <span class="fs-85px" *ngIf="!printingTag">
-            ¡Impresión exitosa!
+          {{'printBagTag.success' | translate}}
         </span>
     </div>
     <div class="PrintBagTag-imgPrinter row w-100">
@@ -20,10 +20,10 @@
     <div class="PrintBagTag-descriptionBag row w-100">
         <span class="PrintBagTag-textDescription">
             <span class="fs-45px">
-                <b>{{ passenger.displayName }}</b> Maleta {{ countBag }} de {{ totalBags }}
+                <b>{{ passenger.displayName }}</b> {{'printBagTag.description' | translate}}
             </span>
             <span class="fs-28px" style="width: 716px;">
-                Consulta los vídeos en las pantallas para saber cómo colocar correctamente la etiqueta en tu equipaje
+                {{'printBagTag.video' | translate}}
             </span>
         </span>
     </div>
@@ -35,6 +35,6 @@
     [flow]="flowFooter.PRINT_TAG"
     [showBack]="printingTag"
     [showContinue]="true"
-    textContinue="CONTINUAR"
-    textOnBack="REGRESAR"
+    textContinue="{{ 'footer.continue' | translate }}"
+    textOnBack="{{ 'footer.back' | translate }}"
 ></app-am-footer>

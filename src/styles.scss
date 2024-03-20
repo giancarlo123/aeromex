@@ -552,6 +552,10 @@ input:-ms-input-placeholder {
 .am-alert-popup {
   padding: 0 !important;
 }
+
+.am-alert-container{
+  z-index: 10000 !important;
+}
 .am-alert-content, .am-alert-header, .am-alert-footer {
   padding: 1.25rem !important;
 }
@@ -596,6 +600,10 @@ input:-ms-input-placeholder {
 .z-index-1050 {
   z-index: 1050;
 }
+.z-index-10000 {
+  z-index: 10000;
+}
+
 .px-80px {
   padding-right: 80px;
   padding-left: 80px;

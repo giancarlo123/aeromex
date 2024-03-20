@@ -54,7 +54,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     private _apiService: ApiService,
     private _passengerService: PassengerService,
     private _bagService: BagsService,
-    private message: MessagesService
+    private message: MessagesService,
   ) { }
 
   ngOnInit(): void {
@@ -165,13 +165,15 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
 
   //#region Apis
   pay() {
+    const cart = this._cartService.getCart();
     const subsPay = this._paymentServ
       .pay(
         this.reservation.flightSummary.cartId,
         this._paymentServ.getPaymentInfo(),
         'MXN',
         this.getOperationPay(),
-        this.getTypeBagExtraWeight()
+        this.getTypeBagExtraWeight(),
+        cart.total
       )
       .subscribe({
         next: (res) => {
@@ -191,7 +193,9 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
           }
           this._globalService.setBoardingPassPrinter(printingBP as BoardingPassResponseInt);
         },
-        error: (err) => { },
+        error: (error) => {
+          this.message.error({error},'','',{})
+         },
         complete: () => { },
       });
     this.subs.push(subsPay);

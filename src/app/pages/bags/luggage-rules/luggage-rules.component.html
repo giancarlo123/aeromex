@@ -32,7 +32,7 @@
               {{ "luggageRules.caribbeanCentralSouthAmerica" | translate }}
             </button>
         </div>
-        <table class="LuggageRules-table table mt-4">
+        <table class="LuggageRules-table table mt-4" *ngIf="luggageRulesData">
             <tr>
               <td class="text-am-blue-dark p-4"><b>{{ "luggageRules.coachCabin" | translate }}</b></td>
               <td class="text-am-blue-dark p-4 text-center">{{ "luggageRules.pieces" | translate }}</td>

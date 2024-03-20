@@ -1,13 +1,11 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Params, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { ImagesCmsService } from '@services/images-cms.service';
 import { TranslateService } from "@ngx-translate/core";
 import { environment } from "@env/environment";
 import { ChangeLangService } from "@services/change-lang.service";
 import { Subscription } from "rxjs";
-import { AmKeyboardService } from '@shared/components/am-keyboard/am-keyboard.service';
 import { ErrorInt, PassportInfoInt } from '@interfaces/';
-import { KioskProfileModel } from '@models/kiosk-profile.model';
 import { ApiService } from '@services/api.service';
 import { GlobalsService } from '@services/globals.service';
 import { SharedModule } from "@shared/shared.module";
@@ -16,9 +14,8 @@ import { unsubscribe, validatePNR } from '@utils/index'
 import { MessagesService } from "@services/messages.service";
 import { PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService } from "@services/devices/";
 import { TypesErrors } from "@enums/errors.enum";
-import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE } from '@app/enums';
-import { Segment } from '@app/models/cart/segment.model';
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
+import moment from "moment";
 
 @Component({
   standalone: true,
@@ -51,7 +48,6 @@ export class InitialComponent implements OnInit, OnDestroy {
     private imagesServ: ImagesCmsService,
     private translate: TranslateService,
     private changeLangServ: ChangeLangService,
-    private keyboardServ: AmKeyboardService,
     private _apiService: ApiService,
     private _globalService: GlobalsService,
     private _messages: MessagesService,
@@ -66,7 +62,6 @@ export class InitialComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this._globalService.clearAll()
-    this.keyboardServ.destroy();
     const cmsSuscribe = this.imagesServ.connectCms().subscribe(res => {
       const value = res.upsellmodal[0].upsell;
       this.title = value.title;
@@ -75,17 +70,14 @@ export class InitialComponent implements OnInit, OnDestroy {
     });
     this.subs.push(cmsSuscribe)
 
-    const changeLangSub = this.changeLangServ.changeLang().subscribe(res => {
-      if (res) {
-        this.translate.use(res);
-      }
-    });
-    this.subs.push(changeLangSub);
+
+    //this.changeLangServ.start();
     this.initDevice();
   }
 
   ngOnDestroy() {
-    this.translate.use('es-MX');
+    //this.changeLangServ.stop();
+    // this.translate.use(this.translate.currentLang);
     unsubscribe(this.subs);
   }
 
@@ -177,6 +169,6 @@ export class InitialComponent implements OnInit, OnDestroy {
 
   onClick(): void {
     this._router.navigate(['pnr-lookup']);
-    this.translate.use('es-MX');
+    // this.translate.use(this.languages.currentLang);
   }
 }

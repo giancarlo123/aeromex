@@ -79,10 +79,10 @@ export class ScanpassportModalComponent implements OnInit, OnDestroy {
 
   readPassport(){
     this.status = 'wait';
-    this.timeoutId = setTimeout(() => {
+    /*this.timeoutId = setTimeout(() => {
       this.status = 'process';
       this._passportReaderServ.readDummy(this.currentPassenger.paxType);
-    }, 1000);
+    }, 1000);*/
   }
 
   closeModal(response = {option: OPTION_MODAL_PASSPORT.WRITE_MANUAL_DATA,infoPassport: undefined}){

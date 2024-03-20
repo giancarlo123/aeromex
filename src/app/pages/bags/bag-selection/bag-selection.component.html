@@ -5,7 +5,7 @@
   [showStartOver]="true"
 ></app-navbar>
 
-<div class="am-content text-am-white">
+<div class="am-content text-am-white" appAmInactive>
   <div class="row">
     <div class="col-md-12">
       <p class="fs-52px">
@@ -23,9 +23,10 @@
     <div class="col-md-auto">
       <app-button
         height="63px"
-        text="VER POLÍTICA DE EQUIPAJE"
+        text="{{ 'bagsSelection.buttonPolicyBags' | translate }}"
         theme="transparent"
         width="340px"
+        (amClick)="onRules()"
       ></app-button>
     </div>
   </div>
@@ -70,6 +71,6 @@
 [showTotal]="bagsToPay"
 [textContinue]="textContinue"
 [totalFooter]="totalAmountBags"
-textOnBack= "REGRESAR"
+textOnBack= "{{ 'footer.back' | translate }}"
 >
 </app-am-footer>

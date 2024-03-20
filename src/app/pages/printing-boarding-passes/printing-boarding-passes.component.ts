@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { BoardingPassResponseInt, ErrorInt } from '@app/interfaces';
-import { FlightSummary, Passenger, Reservation } from '@app/models';
+import { Airports, FlightSummary, Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -29,6 +29,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
 
 
   //#region Vars
+  showPrintingBoardingPasess = false;
   showHeader = false;
   showFooter = false;
   language: string = '';
@@ -128,9 +129,12 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       },
       complete: () => {
         this.loading = false;
-        setTimeout(() => {
-          this.showFooter = true
-        }, 1500);
+        if(!this.dataBoardingPass.value) {
+          setTimeout(() => {
+            this.showFooter = true
+          }, 1500);
+        }
+        
       },
     });
     this.subs.push(suscribeMember);
@@ -161,6 +165,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
 
   //#region Printer Events
   printBoardinPasses() {
+    this.showPrintingBoardingPasess = true;
     this.ATBDevice.listen().subscribe({
       next: (res) => {
         if (res.message === "ticketPrinted") {
@@ -169,12 +174,22 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       },
       error: error => { },
       complete: () => {
+        console.log("[end printing]")
+        this.showPrintingBoardingPasess = false;
         setTimeout(() => {
           this.showFooter = true
         }, 1500);
       }
     })
 
+  }
+
+  get nameImage() {
+    const arrival = Airports.findAriportByCode(this.flightSummary.arrivalAirport);
+    if (arrival){
+      return arrival.code + '_large'
+    }
+    return '';
   }
   //#endregion Printer Events
 

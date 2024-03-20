@@ -93,16 +93,24 @@ export class BagSelectionComponent implements OnInit {
     return existsBags && this.fareFamily === this.FARES_FAMILY.BASIC ? true: false;
   }
 
-  get isDisableContinue(){
-    //Si hay un pasajero con check-in
-    return !this._passengerService.hasPassengerToCheckIn &&
-    //Si no hay pasajeros con checkin, evalua que por lo menos exista una maleta seleccionada o ya sea que el siguiente paso sea carryon
-    (this._passengerService.hasPassengerToCheckIn && (!this.hasBagsSelected || !this.hasBagsCarryon))
+  get isDisableContinue() {
+    let disableContinue = true;
+
+    if (this._passengerService.hasPassengerToCheckIn) {
+      disableContinue = false;
+    }
+    else {
+      if(this.hasBagsSelected || this.hasBagsCarryon) {
+        disableContinue = false;
+      }
+    }
+
+    return disableContinue;
   }
 
   getBagByPassenger( passenger) {
      return !!(passenger.bagStack.find(bag => bag.used || bag.statusBag === StatusBag.REDEEMED_APPLIED || bag.statusBag === StatusBag.PAID ))
-   }
+  }
 
 
   //#endregion Functions internals
@@ -123,7 +131,7 @@ export class BagSelectionComponent implements OnInit {
     });
   }
 
-  checkIn(){
+  checkIn() {
     this._apiService.checkin(this.reservation.flightSummary.cartId,null,null,null,null).subscribe({
       next: (res) => {
         console.log('[Checkin]', res);
@@ -139,6 +147,47 @@ export class BagSelectionComponent implements OnInit {
       error: (error)=>{}
     });
   }
+
+  private bagRedeem(passenger:Passenger,cartId: string, extraAncillaries: BagAncillarieInt[], tierLevel: string,legCode:string) {
+    this._bags.bagRedeem(passenger, cartId, extraAncillaries, tierLevel, legCode).subscribe({
+      next: (res) => {
+        const warning = res.warning;
+        if (warning) {
+          this._messages.error({
+              error: (warning as ErrorInt)
+            },
+            warning.code,
+            '',
+            {
+              showButton: true,
+
+            }
+          )
+        }
+      },
+      complete: () => {
+        let [acillary] = extraAncillaries;
+        let newAncillary: BagPassangerInt = {
+          idBag: getUniqueId(4),
+          commercialName: acillary?.commercialName || '',
+          emdConsummedAtIssuance: '',
+          legCode: '',
+          quantity: 1,
+          order: acillary.order,
+          used: false,
+          groupCode: GROUP_CODE.BAGS,
+          selected: true,
+          type: acillary?.type || '',
+          rficSubcode: '',
+          typeBagWeight: TypeBagsWeight._25KG,
+          paid: false,
+          statusBag: StatusBag.REDEEMED_APPLIED,
+          currency: acillary?.currency || undefined
+        }
+        passenger.bagStack.push(newAncillary);
+      }
+    })
+ }
   //#endregion Apis
 
   //#region Events
@@ -157,16 +206,36 @@ export class BagSelectionComponent implements OnInit {
   }
 
   onContinue(){
+    const admin = this._admin.admin;
     if(this.bagsToPay){
       this._router.navigate(['/payment/paymentSelect']);
     }else if(this.hasBagsCarryon){
       this._router.navigate(['/review-bags/bagSelectionCarryon']);
     }else if(this._passengerService.hasPassengerToCheckIn){
+      if (this.hasBagsCarryon) {
+        this._router.navigate(['/review-bags/bagSelectionCarryon']);
+      }
+      else {
+        this.checkIn();
+      }
+    }
+    else if((!this._passengerService.hasPassengerToCheckIn && '') && (!this.hasBagsSelected && !this.bagsToPay) ){
       this.checkIn();
-    }else if(this.hasBagsSelected){
-      this._router.navigate(['/review-bags/luggageWeighing']);
-    }else{
-      this._router.navigate(['/printingBoardinPasses3']);
+    }/*}else if(this.hasBagsCarryon){
+      this._router.navigate(['/review-bags/bagSelectionCarryon']);
+    }*/
+    else{
+      if(admin.bagTag && admin.scale) {
+        if(!this.hasBagsSelected && this.hasBagsCarryon) {
+          this._router.navigate(['/review-bags/bagSelectionCarryon']);
+        }
+        else if(this.hasBagsSelected) {
+          this._router.navigate(['/review-bags/luggageWeighing']);
+        }
+      }
+      else if (admin.bagTag){
+        this._router.navigate(['/review-bags/bagSelectionCarryon']);
+      }
     }
   }
   onRedeem( { event, passenger}) {
@@ -211,47 +280,11 @@ export class BagSelectionComponent implements OnInit {
           )
      }
   }
+
+  onRules(){
+    this._router.navigate(['/review-bags/luggage-rules'])
+  }
   //#endregion Events
 
-  private bagRedeem(passenger:Passenger,cartId: string, extraAncillaries: BagAncillarieInt[], tierLevel: string,legCode:string) {
-     debugger;
-     this._bags.bagRedeem(passenger, cartId, extraAncillaries, tierLevel, legCode).subscribe({
-       next: (res) => {
-         const warning = res.warning;
-         if (warning) {
-           this._messages.error({
-               error: (warning as ErrorInt)
-             },
-             warning.code,
-             '',
-             {
-               showButton: true,
 
-             }
-           )
-         }
-       },
-       complete: () => {
-         let [acillary] = extraAncillaries;
-         let newAncillary: BagPassangerInt = {
-           idBag: getUniqueId(4),
-           commercialName: acillary?.commercialName || '',
-           emdConsummedAtIssuance: '',
-           legCode: '',
-           quantity: 1,
-           order: acillary.order,
-           used: false,
-           groupCode: GROUP_CODE.BAGS,
-           selected: true,
-           type: acillary?.type || '',
-           rficSubcode: '',
-           typeBagWeight: TypeBagsWeight._25KG,
-           paid: false,
-           statusBag: StatusBag.TO_PAY,
-           currency: acillary?.currency || undefined
-         }
-         passenger.bagStack.push(newAncillary)
-       }
-     })
-  }
 }

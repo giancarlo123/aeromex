@@ -9,7 +9,7 @@
     <label
       class="checkin-child"
       *ngIf="passanger.checkinStatus == true" >
-      Check-in Completo
+      {{ "passengerSelection.passengerButton.check_in_complete" | translate}}
     </label>
   </div>
 
@@ -25,7 +25,8 @@
       <div >
         <div
           class="am-information-club"
-          *ngIf="passanger.frequentFlyerNumber && passanger.frequentFlyerProgram">{{passanger.frequentFlyerProgram || 'Club Premier'}} {{passanger.frequentFlyerNumber|| '98522222'}}
+          *ngIf="passanger.frequentFlyerNumber && passanger.frequentFlyerProgram">
+          {{passanger.frequentFlyerProgram || 'Club Premier'}} {{passanger.frequentFlyerNumber|| '98522222'}}
         </div>
         <!--  -->
         <p
@@ -47,7 +48,7 @@
                   alt="infant">
               </span>
               <span *ngIf="passanger.classificationPaxType == 'CHILD'" class="am-child fs-26px">
-                Menor
+                {{ "passengerSelection.passengerButton.minor" | translate}}
                 <img *ngIf="passanger.checkinSelected" class="am-image-child" src="./assets/images/child_b.svg" alt="">
                 <img *ngIf="!passanger.checkinSelected" class="am-image-child" src="./assets/images/child_w.svg" alt="">
               </span>
@@ -79,7 +80,7 @@
               src="./assets/images/fares/{{iconFareSeat}}_w.svg"
               alt="text">
             <span [ngClass]="fareFamilyTextColor">
-                    {{textFareSeatInfo}}
+                  <!--  {{textFareSeatInfo | translate: {seat: seatCode} }} -->
              </span>
           </div>
         </div>
@@ -92,7 +93,7 @@
       </div>-->
       <div *ngIf="!passanger.isEligibleToCheckin">
         <p class="fs-18px text-am-light-gray text-am-red">
-          {{ 'passengerSelection.not_eligible' | translate }}
+          {{ 'passengerSelection.passengerButton.not_eligible' | translate }}
         </p>
       </div>
     </div>

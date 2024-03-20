@@ -18,36 +18,26 @@ export class LuggageRulesComponent implements OnInit {
   cabin: any;
   luggageRulesData: any
   language: string = '';
-  constructor(private router: Router, private localServ: LocalDataService, private apiService: ApiService
-    , private global: GlobalsService, private traslateService: TranslateService,) {
-    this.selectedTrip = this.global.getReservation();
-    /*this.apiService.getKioskProfile().subscribe((res) =>
-      res._collection.forEach(element => {
-        if (element.name == 'Location') {
-          this.location = element;
-        }
-      })
-    )*/
-
-  }
+  constructor(
+    private router: Router,
+    private localServ: LocalDataService,
+    private apiService: ApiService,
+    private global: GlobalsService,
+    private traslateService: TranslateService,) {}
 
   ngOnInit(): void {
-    // this.selectButton(this.selectedButton,1);
+    this.selectedTrip = this.global.getReservation();
     setTimeout(() => {
       let language = this.traslateService.currentLang;
-      console.log(language,' lsdkjhfhskjhsdfk')
       this.language = language.replace('-', '_')
       this.cabin = ('Y' === this.selectedTrip.flightSummary._bookingCabin) ? "MAIN" : "PREMIER";
-      if (this.location.value == 'MEX')
-        this.location = 'MEXICO'
-      this.luggageRulesData = this.localServ.bagRules[this.location][this.cabin][this.language]
-      console.log(this.language,this.cabin,this.luggageRulesData )
+      this.selectButton('MEXICO',1);
     }, 100);
 
   }
 
   onClose() {
-    this.router.navigate(['/review-bags']);
+    this.router.navigate(['/review-bags/bagSelection']);
   }
 
   selectButton(value, buttonIndex) {
