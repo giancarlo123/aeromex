@@ -64,7 +64,6 @@ export class AmpassengerButtonSelectComponent implements OnInit {
     } else {
       this.iconFareSeat = 'seat_selection';
       this.textFareSeatInfo = 'passengerSelection.passengerButton.regular_seat_include';
-      this.seatCode = ''
     }
   }
 
