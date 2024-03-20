@@ -103,7 +103,7 @@ export class FlightInfoComponent implements OnInit {
   }
 
   onContinue(): void {
-    this.router.navigate(['/choose-passagers'])//(['/pax/usPerson/questionUsPerson']);
+    this.router.navigate(['/choose-passagers'])
   }
 
   onBack() {

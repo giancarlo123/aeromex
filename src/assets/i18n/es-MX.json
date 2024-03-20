@@ -380,7 +380,7 @@
   },
   "passengerSelection": {
     "select_pax_checking_in": "Toque los pasajeros para seleccionarlos",
-    "add_FF_number": "Agrega número número de viajero frecuente",
+    "add_FF_number": "Agrega número de viajero frecuente",
     "ADD": "Agregar",
     "fee": "Tarifa",
     "passengerButton": {
@@ -389,11 +389,11 @@
       "bag_document":  "Equipaje documentado",
       "no_bag_document": "Sin equipaje documentado",
       "not_eligible": "No elegible para hacer check-in en quiosco\nPor favor acude con un agente en el mostrador",
-      "premiere":  "Premiere {{seat}}",
-      "am_plus":  "AM Plus {{seat}}",
-      "preferred":  "Preferente {{seat}}",
-      "regular_seat": "Asiento regular {{seat}}",
-      "regular_seat_include":  "Asiento regular incluido {{seat}}"
+      "premiere":  "Premiere {{seatCode}}",
+      "am_plus":  "AM Plus {{seatCode}}",
+      "preferred":  "Preferente {{seatCode}}",
+      "regular_seat": "Asiento regular {{seatCode}}",
+      "regular_seat_include":  "Asiento regular incluido"
     }
   },
   "modalPremierDisclaimer": {
