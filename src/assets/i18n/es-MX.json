@@ -380,7 +380,7 @@
   },
   "passengerSelection": {
     "select_pax_checking_in": "Toque los pasajeros para seleccionarlos",
-    "add_FF_number": "Agrega número número de viajero frecuente",
+    "add_FF_number": "Agrega número de viajero frecuente",
     "ADD": "Agregar",
     "fee": "Tarifa",
     "passengerButton": {
