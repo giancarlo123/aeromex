@@ -51,13 +51,13 @@ export class ChoosePassagersComponent implements OnInit {
     private apiService: ApiService,
     private _passengerService: PassengerService,
     private adminService: AdminService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.initPage();
   }
 
-  initPage(){
+  initPage() {
     this.passengers = this.global.getPassengers();
     this.selectedTrip = this.global.getSelectedTrip();
     this.pnr = this.global.getPNRLookup();
@@ -96,11 +96,11 @@ export class ChoosePassagersComponent implements OnInit {
         this.text2 = 'fares.AMPlus.fareAMPlusSeat';
         this.fareFamilyTextColor = 'am-text';
         break;
-        default:
-          this.fareFamily = 'fares.Classic.fareFamily';
-          this.text1 = 'fares.Classic.fareClassicBenefit';
-          this.text2 = 'fares.Classic.fareClassicSeat';
-          this.fareFamilyTextColor = 'am-text';
+      default:
+        this.fareFamily = 'fares.Classic.fareFamily';
+        this.text1 = 'fares.Classic.fareClassicBenefit';
+        this.text2 = 'fares.Classic.fareClassicSeat';
+        this.fareFamilyTextColor = 'am-text';
     }
   }
 
@@ -176,7 +176,7 @@ export class ChoosePassagersComponent implements OnInit {
       if (this.adminService.admin.DOCV) {
         if (this.hasPassengerDocv) {
           const indexPassenger = this.passengerToSeleccion.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
-          this._passengerService.setPositionCurrentPassenger(indexPassenger -1);
+          this._passengerService.setPositionCurrentPassenger(indexPassenger - 1);
           return true
         }
       }
@@ -189,7 +189,7 @@ export class ChoosePassagersComponent implements OnInit {
       if (this.adminService.admin.DOCV) {
         if (this.hasPassengerFlowInternational) {
           const indexPassenger = this.passengerToSeleccion.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
-          this._passengerService.setPositionCurrentPassenger(indexPassenger -1);
+          this._passengerService.setPositionCurrentPassenger(indexPassenger - 1);
           return true
         }
       }
@@ -215,36 +215,36 @@ export class ChoosePassagersComponent implements OnInit {
 
   }
 
-
-  /*
-    validateCheck(passenger): void {
-      if (!passenger.isEligibleToCheckin) {
-        return;
-      }
-      if (passenger.checkinSelected) {
-        passenger.checkinSelected = false
-      } else {
-        passenger.checkinSelected = true
-        if (passenger.checkinStatus) {
-          this.unselectNonCheckedInPassengers()
-        } else {
-          this.unselectCheckedInPassengers()
-        }
-      }
-      if (passenger.hasInfant) {
-        this.setCheckinSelectedInfant(passenger);
-      }
-      this.updateContinueButton()
-      this.global.setPassenger(passenger)
+  validateCheck(passenger): void {
+    if (!passenger.isEligibleToCheckin) {
+      return;
     }
+    if (passenger.checkinSelected) {
+      passenger.checkinSelected = false
+    } else {
+      passenger.checkinSelected = true
+      if (passenger.checkinStatus) {
+        this.unselectNonCheckedInPassengers()
+      } else {
+        this.unselectCheckedInPassengers()
+      }
+    }
+    if (passenger.hasInfant) {
+      this.setCheckinSelectedInfant(passenger);
+    }
+    this.updateContinueButton()
+    this.global.setPassenger(passenger)
+  }
 
 
   setCheckinSelectedInfant(passenger: Passenger) {
-    let infants = this.passengers?.filter(x => x.paxType == PAX_TYPE.INFANT);
-    let infant = infants.find((x: any) => x.adultAssociate.id == passenger.id);
-    infant.checkinSelected = passenger.checkinSelected;
+    let infants = this.global.getPassengers()?.filter(x => x.paxType == PAX_TYPE.INFANT);
+    if (infants) {
+      let infant = infants.find((x: any) => x.adultAssociate.id == passenger.id);
+      infant.checkinSelected = passenger.checkinSelected;
+    }
   }
-*/
+
   unselectNonCheckedInPassengers() {
     this.passengers.filter(passenger => {
       if (!passenger.checkinStatus) {

@@ -393,7 +393,7 @@
       "am_plus":  "AM Plus {{seatCode}}",
       "preferred":  "Preferente {{seatCode}}",
       "regular_seat": "Asiento regular {{seatCode}}",
-      "regular_seat_include":  "Asiento regular incluido {{seatCode}}"
+      "regular_seat_include":  "Asiento regular incluido"
     }
   },
   "modalPremierDisclaimer": {

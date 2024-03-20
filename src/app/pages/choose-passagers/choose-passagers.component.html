@@ -1,9 +1,7 @@
-<!--
 <app-navbar
 [showStartOver]="true"
 [showShortIcon]="true">
 </app-navbar>
-&lt;!&ndash; appAmInactive &ndash;&gt;
 <section class="am-section px-80px">
   <div class="my-4">
     <p class="fs-52px">
@@ -19,7 +17,7 @@
         <div class="am-title">
           <img
           class="am-image-title"
-          src="../../../assets/images/fares/F_{{fareImage}}_w.svg"
+          src="./assets/images/fares/F_{{fareImage}}_w.svg"
           alt="fareFamily">
           <span class="am-text-title">
             {{ fareFamily | translate }}
@@ -32,7 +30,7 @@
           <div class="am-title">
             <img
             class="am-image-subtitle"
-            src="../../../assets/images/Group_1569.svg"
+            src="./assets/images/Group_1569.svg"
             alt="fareWeight">
             <span class="am-text-subtitle">
               {{ text1 | translate }} {{ fareWeight }} kg
@@ -40,7 +38,7 @@
           </div>
           <div class="am-title">
             <img class="am-image-subtitle"
-            src="../../../assets/images/fares/F_{{fareImageIcon}}_w.svg"
+            src="./assets/images/fares/F_{{fareImageIcon}}_w.svg"
             alt="text">
             <span class="am-text-subtitle">
               {{text2 | translate}}
@@ -75,5 +73,3 @@
   [isDisbaleContinue]="isDisable"
 >
 </app-am-footer>
-
--->
