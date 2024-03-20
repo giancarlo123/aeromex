@@ -29,8 +29,8 @@
   "scanNow": "지금 검색",
   "findYouPNR": "예약 코드 찾기",
   "codeConfirmartion": "확인 코드",
-  "pnrCompose": "",
-  "ticketCompose": "",
+  "pnrCompose": "6개의 문자로 구성됩니다.",
+  "ticketCompose": "이는 귀하의 예약 번호 13자리입니다.",
   "example": "예",
   "ticketNumber": "티켓 번호",
   "space": "스페이스",
@@ -306,7 +306,7 @@
         "price": "가격"
       },
       "footer-extas": {
-        "redeem": ""
+        "redeem": "일부 승객에게는 25kg의 여행가방이 무료로 제공됩니다. 지금 사용하세요."
       }
     },
     "bags-payment": {
@@ -342,7 +342,7 @@
         "price": "가격"
       },
       "footer-extas": {
-        "redeem": ""
+        "redeem": "일부 승객에게는 25kg의 여행가방이 무료로 제공됩니다. 지금 사용하세요."
       }
     },
     "detail-bags-weight": {
@@ -359,24 +359,24 @@
   },
   "fares": {
     "Basic": {
-      "fareBasicBenefit": "",
-      "fareFamily": "",
-      "fareBasicSeat": ""
+      "fareBasicBenefit": "개인 물품 및 수하물",
+      "fareFamily": "Básica",
+      "fareBasicSeat": "유료 좌석 선택"
     },
     "Classic": {
-      "fareClassicBenefit": "",
-      "fareFamily": "",
-      "fareClassicSeat": ""
+      "fareClassicBenefit": "개인 물품 및 수하물",
+      "fareFamily": "Clásica",
+      "fareClassicSeat": "일반 좌석 선택 포함"
     },
     "AMPlus": {
-      "fareAMPlusBenefit": "",
-      "fareFamily": "",
-      "fareAMPlusSeat": ""
+      "fareAMPlusBenefit": "개인 물품 및 수하물",
+      "fareFamily": "AM Plus",
+      "fareAMPlusSeat": "AM Plus 좌석 선택 포함"
     },
     "Premier": {
-      "farePremierBenefit": "",
-      "fareFamily": "",
-      "farePremierSeat": ""
+      "farePremierBenefit": "개인 물품 및 수하물",
+      "fareFamily": "Premier",
+      "farePremierSeat": "무료 프리미어 좌석 선택"
     }
   },
   "admin": {
@@ -438,7 +438,7 @@
       "capture_passport": "수동으로 자료를 입력하십시오",
       "step-scan-passport": "여권 스캐닝",
       "step-success-scan-passport": "확인된 여권",
-      "step-error-scan-passport": "",
+      "step-error-scan-passport": "여권을 확인하는 중에 오류가 발생했습니다.",
       "info-success-title": "확인된 여권",
       "info-no-verified-title": "검색하지 않은 여권",
       "info-success-content-text": "귀하의 여권이 성공적으로 확인되어",
@@ -456,7 +456,7 @@
       "nationality":"국적"
     },
     "visa":{
-      "type": "",
+      "type": "비자 종류를 선택하세요",
       "numberVisa": "이 정보는 필수 항목입니다. 반드시 기재해 주시기 바랍니다.",
       "broadcastDate": "유효한 날짜를 입력해 주십시오.",
       "expirationDate": "유효한 날짜를 입력해 주십시오",
@@ -482,9 +482,9 @@
       "bag_document":  "체크한 수하물",
       "no_bag_document": "위탁수하물 없음",
       "not_eligible": "발권기에서 체크인할 수 없습니다. 카운터로 이동하십시오.",
-      "premiere":  "",
-      "am_plus":  "",
-      "preferred":  "",
+      "premiere":  "Premiere {{seat}}",
+      "am_plus":  "AM Plus {{seat}}",
+      "preferred":  "Preferente {{seat}}",
       "regular_seat": "일반 좌석 {{seat}}",
       "regular_seat_include":  "일반좌석 포함 {{seat}}"
     }
@@ -506,16 +506,16 @@
   },
   "modalConfirmPremierDisclaimer": {
     "title": "25kg 이상의 수하물을 추가하시겠습니까?",
-    "subTitle": "",
+    "subTitle": "프리미어 요금에는 승객 1인당 32kg 수하물 2개가 포함되어 있습니다.\n 세 번째부터는 25kg 캐리어만 구매 가능합니다.",
     "no": "괜찮습니다. 계속 진행하겠습니다",
     "yes": "예, 수하물을 더 구매합니다",
-    "total": "",
+    "total": "위탁 수하물 총계",
     "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> DE 32KG</span>"
   },
   "modal20KgOnlyWeb": {
-    "message": ""
+    "message": "20kg 수하물은 아에로멕시코 웹사이트와 앱에서만 구매 가능합니다."
   },
-  "applyForAllPassengers": "",
+  "applyForAllPassengers": "모든 승객에게 적용되나요?",
   "scanPassportInfo": {
     "infoPass": "검토",
     "revInfoPass": "정보를 확인하고 아래에 필요한 모든 세부 정보를 작성해 주십시오.",
@@ -524,11 +524,11 @@
     "dataPass": "수동으로 자료를 입력하십시오"
   },
   "recidivism": {
-    "recidivism": ""
+    "recidivism": "집"
   },
   "visaInfo": {
     "infoPass": "검토",
-    "revInfoVisa": "",
+    "revInfoVisa": "필수 정보를 검토하고 작성해 주세요.",
     "subTitle": "비자 정보",
     "checkNotVisa": "나는 여행 비자를 제공 할 필요가 없다.",
     "checkVisa": "나는 전자 비자를 가지고있다. eTA",
@@ -569,9 +569,9 @@
   },
   "modalSelectRelation": {
     "relation": {
-      "title": "",
-      "subtitle": "",
-      "notice": ""
+      "title": "관계 유형",
+      "subtitle": "관계 유형을 입력하세요.",
+      "notice": "아래에서 관계 유형을 선택하세요."
     }
   },
   "errors":{
@@ -764,18 +764,18 @@
   },
   "baggageDropOff": {
     "title": "모두 완료되었습니다!",
-    "subtitle": "",
+    "subtitle": "어드바이저에게 짐을 맡겨주세요<br> 지역에 위치",
     "documented": "위탁수하물 개수",
     "final": "최종 목적지"
   },
   "frequent-flyer":{
     "listPassenger":{
       "title": "상용 고객 우대 프로그램 선택",
-      "subtitle": "",
+      "subtitle": "상용고객 프로그램에 참여하고 싶은 승객을 선택하세요",
       "header.table.colum1": "승객",
       "header.table.colum2": "상용 고객 우대 프로그램 선택",
       "header.table.colum3": "수정하다",
-      "no.frequent.flyer.mumber": "",
+      "no.frequent.flyer.mumber": "상용 고객 번호가 없습니다.",
       "add": "추가하다"
     },
     "detail":{
