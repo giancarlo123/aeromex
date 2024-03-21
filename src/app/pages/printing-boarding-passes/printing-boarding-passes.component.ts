@@ -76,7 +76,8 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       this.ATBDevice.load(this.dataBoardingPass.pectab);
       this.ATBDevice.print(this.dataBoardingPass.value);
       this.printBoardinPasses();
-      if(this.ATBDevice.isOK()) {
+      console.log("[isOK]", this.ATBDevice.isOK())
+      if(!this.ATBDevice.isOK()) {
         setTimeout(() => {
           this.showFooter = true;
           this.showPrintingBoardingPasess = false;
