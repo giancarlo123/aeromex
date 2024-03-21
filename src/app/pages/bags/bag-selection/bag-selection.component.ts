@@ -209,8 +209,6 @@ export class BagSelectionComponent implements OnInit {
     const admin = this._admin.admin;
     if(this.bagsToPay){
       this._router.navigate(['/payment/paymentSelect']);
-    }else if(this.hasBagsCarryon){
-      this._router.navigate(['/review-bags/bagSelectionCarryon']);
     }else if(this._passengerService.hasPassengerToCheckIn){
       if (this.hasBagsCarryon) {
         this._router.navigate(['/review-bags/bagSelectionCarryon']);
