@@ -10,6 +10,7 @@ import { unsubscribe } from '@app/utils';
 import { ProhibitedObjectsInt } from '@interfaces/';
 import { Subscription } from 'rxjs';
 import { AdminService } from "@services/admin.service";
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
   selector: 'app-important-info',
@@ -68,6 +69,7 @@ export class ImportantInfoComponent implements OnInit {
   currentPassenger: Passenger;
   subs: Subscription[] = [];
   reservation: Reservation;
+  TimerEnum = TimerEnum;
   //#endregion Vars
 
   constructor(

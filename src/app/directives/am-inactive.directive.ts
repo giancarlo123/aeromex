@@ -13,6 +13,7 @@ import { TimerEnum } from '@app/enums/timer.enum';
 })
 export class AmInactiveDirective implements OnDestroy {
   seconds = 0;
+  interval = 0;
   idInterval;
   timer = 15;
   subscribeReference: Subscription;
@@ -23,7 +24,8 @@ export class AmInactiveDirective implements OnDestroy {
       seconds = timerEnum;
     }
     console.log('[appAmInactive - seconds]',seconds)
-    this.idInterval = setInterval(() => this.timerIncrement(), Number(seconds) * 1000); // 1 minute
+    this.interval = seconds;
+    this.idInterval = setInterval(() => this.timerIncrement(), 1000); // 1 minute
   }
   constructor(
       private el: ElementRef,
@@ -41,7 +43,7 @@ export class AmInactiveDirective implements OnDestroy {
 
   timerIncrement() {
     this.seconds = this.seconds + 1;
-    if (this.seconds === 1) { // 1 minutes
+    if (this.seconds === this.interval) { // 1 minutes
       this._keyboardServ.destroy();
       const modalRef = this.modalService.open( WaitModalComponent,
         {
