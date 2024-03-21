@@ -12,6 +12,7 @@ import {environment} from "@env/environment";
 import {SeatMap} from "@models/seatMap.model";
 import {ApiService} from "@services/api.service";
 import {PassengerService} from "@services/passenger.service";
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
   selector: 'app-notice-boardingpass',
@@ -33,6 +34,7 @@ export class NoticeBoardingpassComponent implements OnInit{
   passengersList:any;
   reservation: Reservation;
   passengerSelected: Passenger[];
+  TimerEnum = TimerEnum;
 
   @ViewChild('imageRef ', {static: false}) imageRef : ElementRef;
   constructor(

@@ -11,6 +11,7 @@ import {PassengerService} from "@services/passenger.service";
 import {BagsService} from "@services/bags.service";
 import {MessagesService} from "@services/messages.service";
 import {getUniqueId} from "@app/utils";
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
   selector: 'app-bag-selection',
@@ -32,6 +33,7 @@ export class BagSelectionComponent implements OnInit {
    totalAmountBags: number = 0;
    currencyCodeBags: string = 'MXN';
    loading:boolean = false;
+   TimerEnum = TimerEnum;
    //#endregion Vars
 
    constructor(
@@ -152,6 +154,47 @@ export class BagSelectionComponent implements OnInit {
       error: (error)=>{}
     });
   }
+
+  private bagRedeem(passenger:Passenger,cartId: string, extraAncillaries: BagAncillarieInt[], tierLevel: string,legCode:string) {
+    this._bags.bagRedeem(passenger, cartId, extraAncillaries, tierLevel, legCode).subscribe({
+      next: (res) => {
+        const warning = res.warning;
+        if (warning) {
+          this._messages.error({
+              error: (warning as ErrorInt)
+            },
+            warning.code,
+            '',
+            {
+              showButton: true,
+
+            }
+          )
+        }
+      },
+      complete: () => {
+        let [acillary] = extraAncillaries;
+        let newAncillary: BagPassangerInt = {
+          idBag: getUniqueId(4),
+          commercialName: acillary?.commercialName || '',
+          emdConsummedAtIssuance: '',
+          legCode: '',
+          quantity: 1,
+          order: acillary.order,
+          used: false,
+          groupCode: GROUP_CODE.BAGS,
+          selected: true,
+          type: acillary?.type || '',
+          rficSubcode: '',
+          typeBagWeight: TypeBagsWeight._25KG,
+          paid: false,
+          statusBag: StatusBag.REDEEMED_APPLIED,
+          currency: acillary?.currency || undefined
+        }
+        passenger.bagStack.push(newAncillary);
+      }
+    })
+ }
   //#endregion Apis
 
   //#region Events
@@ -242,46 +285,11 @@ export class BagSelectionComponent implements OnInit {
           )
      }
   }
+
+  onRules(){
+    this._router.navigate(['/review-bags/luggage-rules'])
+  }
   //#endregion Events
 
-  private bagRedeem(passenger:Passenger,cartId: string, extraAncillaries: BagAncillarieInt[], tierLevel: string,legCode:string) {
-     this._bags.bagRedeem(passenger, cartId, extraAncillaries, tierLevel, legCode).subscribe({
-       next: (res) => {
-         const warning = res.warning;
-         if (warning) {
-           this._messages.error({
-               error: (warning as ErrorInt)
-             },
-             warning.code,
-             '',
-             {
-               showButton: true,
 
-             }
-           )
-         }
-       },
-       complete: () => {
-         let [acillary] = extraAncillaries;
-         let newAncillary: BagPassangerInt = {
-           idBag: getUniqueId(4),
-           commercialName: acillary?.commercialName || '',
-           emdConsummedAtIssuance: '',
-           legCode: '',
-           quantity: 1,
-           order: acillary.order,
-           used: false,
-           groupCode: GROUP_CODE.BAGS,
-           selected: true,
-           type: acillary?.type || '',
-           rficSubcode: '',
-           typeBagWeight: TypeBagsWeight._25KG,
-           paid: false,
-           statusBag: StatusBag.REDEEMED_APPLIED,
-           currency: acillary?.currency || undefined
-         }
-         passenger.bagStack.push(newAncillary);
-       }
-     })
-  }
 }
