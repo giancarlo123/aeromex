@@ -4,7 +4,7 @@
     <span> Duration - {{  time }}</span>
 
   </div>
-  <div class="d-flex justify-content-center align-items-center mb-3 mt-3" *ngIf="segments[0] as firstSegment">
+  <div class="d-flex justify-content-center align-items-center mb-3 mt-3" *ngIf="firstSegment">
     <div class="mx-2" *ngIf="firstSegment?.segment.estimatedDepartureTime">
       <div class="fs-42px">{{ firstSegment.segment?.estimatedDepartureTime | date:'H:mm' }}</div>
       <div class="fs-22px my-3">{{ firstSegment?.segment.departureAirport }}</div>
@@ -28,8 +28,8 @@
         {{ connections }}
       </div>
     </div>
-    <div class="mx-2" *ngIf="segments.reverse()[0] as lastSegment">
-      <div class="fs-42px">{{ lastSegment.segment?.estimatedArrivalTime ?? lastSegment.segment?.arrivalDateTime | date:'H:mm' }}</div>
+    <div class="mx-2" *ngIf="lastSegment">
+      <div class="fs-42px">{{ lastSegment.segment?.estimatedArrivalTime || lastSegment.segment?.arrivalDateTime | date:'H:mm' }}</div>
       <div class="fs-22px my-3">{{ lastSegment.segment?.arrivalAirport }}</div>
     </div>
   </div>

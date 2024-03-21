@@ -55,56 +55,61 @@ export class FlightInfoComponent implements OnInit {
     private messages: MessagesService,
     private seatsServ: SeatsService,
     ) {
-      // obtenemos el trip seleccionado
-      // console.log(global.getSelectedTrip(), 'global.getSelectedTrip();')
-      this.selectedTrip = global.getSelectedTrip();
-      this.reservation =  this.global.reservation;
-      this.flightSummary = this.reservation.flightSummary;
-      console.log("[FLIGHTSUMMARY]: ", this.flightSummary)
-    if ( this.flightSummary.segments.legType !== 'NON-STOP') {
-      this.connections = this.connectionCities;
-    }
 
-      // obtenemos lenguaje
-      this.language = traslateService.currentLang;
-      //obtenemos los aeropuertos
-      let airportsResponse: Array<AirportsInt>;
-      this.airportsService.loadAirports().subscribe(
-        (res: Array<AirportsInt>) => {
-          airportsResponse = res as Array<AirportsInt>;
-        },
-        (error: ErrorInt) => {
-          this.messages.errorMessage({title:`Code: ${ error.error.code }`, text: error.error.msg});
-        },
-        () => {
-          this.airportsList = airportsResponse as Array<AirportsInt>;
-          let arrival = this.airportsList.find((airport: AirportsInt) => {
-            return airport.code === this.flightSummary.arrivalAirport;
-          });
-          if (arrival){
-            this.titleDest = arrival.es_MX;
-            this.nameImage = arrival.code+'_large'
-            let foudDestination = Destinations.findDestination(arrival.code);
-             this.loadImage(foudDestination);
-          }
-        });
-      this.status = this.selectedTrip.flightStatus.replace('_', ' ')
-      console.log("[STATUS]: ", this.status)
-      this.flight = `${ this.selectedTrip.flightNumber}`
-      // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
-
-      // this.selectedTrip.segment.stops.length > 0
-      setTimeout(() => {
-        this.showFooter = true;
-      },2000);
   }
 
   ngOnInit(): void {
+    this.preparePage()
     this.getPassengers(this.global.getPNRLookup());
     this.getSeapMap();
     this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary)
   }
 
+  preparePage() {
+    // obtenemos el trip seleccionado
+    // console.log(global.getSelectedTrip(), 'global.getSelectedTrip();')
+    this.selectedTrip = this.global.getSelectedTrip();
+    this.reservation =  this.global.reservation;
+    this.flightSummary = this.reservation.flightSummary;
+    console.log("[FLIGHTSUMMARY]: ", this.flightSummary)
+    if ( this.flightSummary.segments.legType !== 'NON-STOP') {
+      this.connections = this.connectionCities;
+    }
+
+    // obtenemos lenguaje
+    this.language = this.traslateService.currentLang;
+    //obtenemos los aeropuertos
+    let airportsResponse: Array<AirportsInt>;
+    this.airportsService.loadAirports().subscribe(
+      (res: Array<AirportsInt>) => {
+        airportsResponse = res as Array<AirportsInt>;
+      },
+      (error: ErrorInt) => {
+        this.messages.errorMessage({title:`Code: ${ error.error.code }`, text: error.error.msg});
+      },
+      () => {
+        this.airportsList = airportsResponse as Array<AirportsInt>;
+        let arrival = this.airportsList.find((airport: AirportsInt) => {
+          return airport.code === this.flightSummary.arrivalAirport;
+        });
+        if (arrival){
+          this.titleDest = arrival.es_MX;
+          this.nameImage = arrival.code+'_large'
+          let foudDestination = Destinations.findDestination(arrival.code);
+          this.loadImage(foudDestination);
+        }
+      });
+    this.status = this.selectedTrip.flightStatus.replace('_', ' ')
+    console.log("[STATUS]: ", this.status)
+    this.flight = `${ this.selectedTrip.flightNumber}`
+    // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
+
+    // this.selectedTrip.segment.stops.length > 0
+    setTimeout(() => {
+      this.showFooter = true;
+    },2000);
+
+  }
   onContinue(): void {
     this.router.navigate(['/choose-passagers'])
   }
