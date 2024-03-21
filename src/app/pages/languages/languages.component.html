@@ -1,5 +1,5 @@
 <app-navbar [showLanguagesButton]="false" [showStartOver]="true"></app-navbar>
-<div class="text-am-white d-flex flex-column align-items-center" appAmInactive>
+<div class="text-am-white d-flex flex-column align-items-center" [appAmInactive]="TimerEnum.CH">
   <p class="fs-62px margin-top-title">
     {{ 'chooseLanguage' | translate}}
   </p>

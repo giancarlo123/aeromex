@@ -11,6 +11,7 @@ import {PassengerService} from "@services/passenger.service";
 import {BagsService} from "@services/bags.service";
 import {MessagesService} from "@services/messages.service";
 import {getUniqueId} from "@app/utils";
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
   selector: 'app-bag-selection',
@@ -32,6 +33,7 @@ export class BagSelectionComponent implements OnInit {
    totalAmountBags: number = 0;
    currencyCodeBags: string = 'MXN';
    loading:boolean = false;
+   TimerEnum = TimerEnum;
    //#endregion Vars
 
    constructor(
