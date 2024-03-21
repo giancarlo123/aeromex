@@ -5,7 +5,7 @@
   [showStartOver]="true"
 ></app-navbar>
 
-<div class="am-content text-am-white">
+<div class="am-content text-am-white" appAmInactive="60">
   <div class="row">
     <div class="col-md-12">
       <p class="fs-52px">
@@ -27,6 +27,7 @@
         text="{{ 'bagsSelection.buttonPolicyBags' | translate }}"
         theme="transparent"
         width="340px"
+        (amClick)="onRules()"
       ></app-button>
     </div>
   </div>
