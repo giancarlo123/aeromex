@@ -136,5 +136,9 @@ export class BagSelectionCarryonComponent implements OnInit {
       this._router.navigate(['/review-bags/luggageWeighingCarryOn']);
     }
   }
+
+  onRules(){
+    this._router.navigate(['/review-bags/luggage-rules'])
+  }
   //#endregion Events
 }
