@@ -11,8 +11,8 @@ export class AmCalendarComponent implements OnInit {
 
   calendarMatrix: Calendar[][];
   currentDate: Date;
-  /* currentMonth: number;
-  currentYear: number; */
+  currentMonthName: string;
+  /* currentYear: number; */
   // months: string[];
 
   dayOfMonth: Array<Calendar>;
@@ -23,8 +23,9 @@ export class AmCalendarComponent implements OnInit {
   ngOnInit() {
     const today = new Date;
     this.currentDate = today;
-   /*  this.currentMonth = currentDate.month();
-    this.currentYear = currentDate.year(); */
+    const currentMonth = today.getMonth();
+    this.currentMonthName = moment().month(currentMonth).format('MMMM');
+    /* this.currentYear = currentDate.year(); */
 
     const firstDay = this.onSelectDay();
     this.dayOfMonth = this.onSelectMonth(firstDay);
@@ -50,9 +51,9 @@ export class AmCalendarComponent implements OnInit {
     const initDay = date.weekday();
     const complete = initDay - 1;
 
-    const initDate = moment(firstDay).subtract(complete, "d");
+    const initDate = moment(firstDay).subtract(complete, 'd');
     const array = [moment(initDate)];
-    const lastDay = moment(firstDay).add((calendar - 1), "d");
+    const lastDay = moment(firstDay).add((calendar - 1), 'd');
 
     while (initDate.toDate() <= lastDay.toDate()) {
       initDate.add(1, 'd');
