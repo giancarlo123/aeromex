@@ -42,10 +42,13 @@
             style="margin-bottom: 12px;">
                 <div class="am-table-columns-description d-flex justify-content-start align-items-center fs-24px">
                     <div class="d-flex flex-column">
-                        <div class="name">{{ passenger.displayName }}</div>
+                        <div class="name">{{ passenger.displayName }}
+                            <span *ngIf="passenger.classificationPaxType == 'CHILD'" class="am-child" > {{ "passengerSelection.passengerButton.minor" | translate}}</span>
+                          </div>
                         <div class="fs-16px" *ngIf="passenger.frequentFlyerProgram ">
                             {{ 'Frecuent Flyer' }}: {{passenger.frequentFlyerProgramDisplayName}} : {{passenger.frequentFlyerNumber}}
                         </div>
+
                     </div>
                 </div>
                 <div class="am-columns-seats d-flex">
@@ -54,11 +57,12 @@
                         *ngFor="let seat of reservation?.segments; let iLeg = index">
                         <div *ngIf="!passenger.seats?.[iLeg]">{{ 'seatReview.withoutSeat' | translate }}</div>
                         <div *ngIf="passenger.seats?.[iLeg]">
+
                             <div class="d-flex flex-column">
                                 <div>
                                     <b>{{ passenger.seats?.[iLeg]?.code }}</b> Window
                                 </div>
-                                <div class="d-flex gap-1">
+                                <div class="d-flex gap-1" *ngIf="passenger.seats?.[0].status == 3">
                                     <img alt="" class="am-img-tagSmall" src="../../../../assets/images/tagGreen.svg" />
                                     <div class="fs-16px opacity-60">{{ 'Regular seating' }}</div>
                                 </div>
@@ -74,6 +78,7 @@
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
         <div class="am-tfoot am-row-end">
