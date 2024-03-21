@@ -768,6 +768,12 @@
     "documented": "위탁수하물 개수",
     "final": "최종 목적지"
   },
+  "baggageDropOffCarryOn": {
+    "title": "모두 완료되었습니다!",
+    "subtitle": "어드바이저에게 짐을 맡겨주세요.<br> 지역에 위치  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "위탁수하물 개수",
+    "final": "최종 목적지"
+  },
   "frequent-flyer":{
     "listPassenger":{
       "title": "상용 고객 우대 프로그램 선택",

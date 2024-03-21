@@ -763,6 +763,12 @@
     "documented": "需要托运的行李",
     "final": "最终目的地"
   },
+  "baggageDropOffCarryOn": {
+    "title": "一切办理完毕！",
+    "subtitle": "請將您的行李交給顧問<br> 位於以下地區  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "需要托运的行李",
+    "final": "最终目的地"
+  },
   "frequent-flyer":{
     "listPassenger":{
       "title": "常旅客計畫",

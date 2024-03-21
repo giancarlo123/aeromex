@@ -204,7 +204,12 @@
     "11": "11. Oneigenlijk gebruik van persoonsgegevens.",
     "11.msg": "Als u van mening bent dat uw recht op bescherming van persoongegevens geschonden is door een handeling of verzuim onzerzijds, of als u vermoedt dat er sprake is van schending van bepalingen van de Federal Law on Protection of Personal Data in the Possession of Private Parties, regelingen ervan en andere van toepassing zijnde wetten, dan kunt u uw klacht of beschuldiging indienen bij het National Institute of Transparency, Access to Information and Protection of Personal Data (INAI) (Nationaal Instituut van Transparantie, Toegang tot Informatie en Bescherming van Persoonsgegevens). Voor meer informatie, nodigen wij u uit de officiële website van dit instituut te bezoeken: www.inai.org.mx."
   },
-
+  "baggageDropOffCarryOn": {
+    "title": "Je bent klaar!",
+    "subtitle": "Geef uw bagage af aan de adviseur<br> gelegen in de omgeving van  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "GEDOCUMENTEERDE ZAKKEN",
+    "final": "EINDBESTEMMING"
+  },
   "bagTagPrintingConfirm": {
     "checkingBags": "{{count}} Gepäckstücke werden eingecheckt",
     "bags20": "bagage <b>20 KG / 44 JB</b>",

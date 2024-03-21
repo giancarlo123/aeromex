@@ -1,0 +1,69 @@
+<app-navbar
+[showStartOver]="true"
+[showShortIcon]="true"
+[status]="100"
+>
+</app-navbar>
+<div
+  class="AMPrintingDropOfResult_container d-flex flex-column align-items-center justify-content-center text-am-white"
+>
+<div class="row">
+  <div class="col-md-auto">
+    <div class="AMPrintingDropOfResult_image bg-am-darkblue">
+      <img src="./assets/images/menuPassenger_bagSelection.png" alt="Monterrey">
+    </div>
+  </div>
+</div>
+
+<div >
+  <div>
+    <p class="AMPrintingDropOfResult_title fs-100px fw-regular"> {{ 'baggageDropOffCarryOn.title' | translate }}</p>
+    <p class="fs-36px fw-regular text-center AMPrintingDropOfResult_subtitle" [innerHTML]= "'baggageDropOffCarryOn.subtitle' | translate">
+
+    </p>
+   
+  </div>
+</div>
+
+  <div class="AMPrintingDropOfResult_information text-center">
+    <div>
+      <p class="fs-18px">
+        {{ 'seatReview.titlePassengers' | translate }}
+      </p>
+      <p class="fs-85px">
+        {{ countPassengerSelected }}
+      </p>
+    </div>
+    <div>
+      <p class="fs-18px">
+        {{ 'baggageDropOff.documented' | translate }}
+      </p>
+      <p class="fs-85px">
+        {{  countBagsDropOff }}
+      </p>
+    </div>
+    <div *ngIf="flightSummary">
+      <p class="fs-18px m-0 p-0">
+        {{ 'baggageDropOff.final' | translate }}
+      </p>
+      <p class="fs-85px m-0 p-0">
+        {{ flightSummary.arrivalAirport | uppercase }}
+      </p>
+      <p class="fs-18px m-0 p-0 opacity-60">
+        {{ flightSummary.arrivalCity | uppercase }}
+      </p>
+    </div>
+  </div>
+</div>
+<app-am-footer
+  [showContinue]="true"
+  [showBack]="true"
+  [showFinish]="true"
+  (continue)="onContinue()"
+  (back)="onBack()"
+  (finish)="onFinish()"
+  [textContinue]="'footer.printingBoardingPasses'"
+  [textOnBack]="'footer.changeSeats'"
+  [textFinish]="'footer.finish'"
+>
+</app-am-footer>

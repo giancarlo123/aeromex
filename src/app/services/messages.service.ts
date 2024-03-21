@@ -89,19 +89,22 @@ export class MessagesService {
 
   showErrorMessage(params:{code: string, uuid: string, subject: TypesErrors | CodesErrorJSON | string, msg, opts: OptsErrorModal}) {
     const {code, uuid, subject, msg = '', opts} = params
-    let titleError = '';
-    let messageError = '';
+    let titleError = '' as any;
+    let messageError = '' as any;
     if(subject == CodesErrorJSON.ERROR_FROM_JSON) {
       const currentLanguage = this._translateService.currentLang.replace("-", "_")
       const arrayCode = code && errors.filter(x => x.code == code)
        titleError = arrayCode && arrayCode[0][currentLanguage].title;
        messageError = arrayCode && arrayCode[0][currentLanguage].message;
-    }else if(subject.toString() == '' || subject == null){
-      titleError = '';
+    }else if(subject === '' || subject === null){
+      titleError = 'errorMsj.generic_header';
       messageError = msg;
-    } else {
+    } else if(getTextError(subject) !== ''){
       titleError = getTextError(subject).title;
       messageError = getTextError(subject).text;
+    } else {
+      titleError = 'errorMsj.generic_header';
+      messageError = subject;
     }
 
     const modalRef = this.modalService.open(ErrorsModalComponent, {
