@@ -15,6 +15,7 @@ import {SeatsService} from "@services/seats.service";
 import {SeatMap} from '@app/models/seatMap.model';
 import {CHECKIN_STATUS, FLIGHT_STATUS} from "@app/enums";
 import {Airports, FlightSummary, Passenger} from "@app/models";
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
   standalone: true,
@@ -44,6 +45,8 @@ export class FlightInfoComponent implements OnInit {
   isCheckedd = false;
   passengersList:any;
   @ViewChild('imageRef ', {static: false}) imageRef : ElementRef;
+  TimerEnum = TimerEnum;
+
   constructor(
     private router: Router,
     private traslateService: TranslateService,

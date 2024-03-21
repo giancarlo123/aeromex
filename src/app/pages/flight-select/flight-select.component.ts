@@ -11,6 +11,7 @@ import { Reservation } from '@app/models/reservation.model';
 import { Segment } from '@app/models/cart/segment.model';
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
   standalone: true,
@@ -41,6 +42,8 @@ export class FlightSelectComponent implements OnInit {
   returningFlight: any;
   selected= false
   @ViewChild('imageRef ', { static: false }) imageRef: ElementRef;
+  TimerEnum = TimerEnum;
+
   constructor(
     private router: Router,
     private traslateService: TranslateService,
