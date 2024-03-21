@@ -14,6 +14,7 @@ import { Reservation } from '@app/models/reservation.model';
 import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE } from '@app/enums';
 import { Segment } from '@app/models/cart/segment.model';
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
   standalone: true,
@@ -40,6 +41,7 @@ export class FindByDestinationComponent implements OnInit {
   selectedAirport: AirportModel | null;
 
   lookup: Reservation[];
+  TimerEnum = TimerEnum;
 
   constructor(
     private _router: Router,
