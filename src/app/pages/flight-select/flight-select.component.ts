@@ -39,6 +39,7 @@ export class FlightSelectComponent implements OnInit {
   trip: any
   departingFlight: any;
   returningFlight: any;
+  selected= false
   @ViewChild('imageRef ', { static: false }) imageRef: ElementRef;
   constructor(
     private router: Router,
@@ -150,9 +151,10 @@ export class FlightSelectComponent implements OnInit {
   }
 
   validateFlight(type) {
-    this.selectedFlight = type
+    this.selectedFlight = type;
+    setTimeout(()=>{this.selected = true}, 0)
     // let trip: any = this.global.getPNRLookup()
-    console.log(this.trip[0].segments, 'this.selectedTrip')
+    console.log(this.trip[0].segments, 'this.selectedTrip', this.selectedFlight)
     let tripSelected: null | Segment = null
     if (type == 'returning') {
       tripSelected = this.trip[1].segments[0];
