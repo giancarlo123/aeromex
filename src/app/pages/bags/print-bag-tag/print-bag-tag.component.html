@@ -2,7 +2,10 @@
     [showShortIcon]="true"
     [showStartOver]="true"
 ></app-navbar>
-<div class="PrintBagTag d-flex flex-column text-center">
+<div
+class="PrintBagTag d-flex flex-column text-center"
+appAmInactive="xxl"
+>
     <div class="PrintBagTag-title row w-100">
         <span class="fs-85px" *ngIf="printingTag">
             {{'printBagTag.print' | translate}}
