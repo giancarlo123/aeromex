@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { GlobalsService } from '@services/globals.service';
 import { Router } from '@angular/router';
 import { Reservation } from '@app/models';
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
   selector: 'app-notice-child',
@@ -15,6 +16,7 @@ export class NoticeChildComponent implements OnInit{
 
   //#region Vars
   reservation: Reservation;
+  TimerEnum = TimerEnum;
   //#endregion Vars
 
   constructor(

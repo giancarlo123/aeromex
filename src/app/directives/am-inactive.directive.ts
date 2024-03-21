@@ -7,7 +7,7 @@ import {WaitModalComponent} from '../shared/modals/wait-modal/wait-modal.compone
 import {ErrorInt} from '../interfaces';
 import {AmKeyboardService} from "@components/am-keyboard/am-keyboard.service";
 import { TimerEnum } from '@app/enums/timer.enum';
-
+export type TimerInactive = 'xxs' | 'xs' | 'xs' | 'ch' | 'md' | 'gd' | 'xl' | 'xxl' | 'initial';
 @Directive({
   selector: '[appAmInactive]'
 })
@@ -18,10 +18,11 @@ export class AmInactiveDirective implements OnDestroy {
   timer = 15;
   subscribeReference: Subscription;
 
-  @Input() set appAmInactive (timerEnum: TimerEnum){
+  @Input() set appAmInactive (timerEnum: TimerInactive){
     let seconds = 0;
+    timerEnum ??= 'ch';
     if (timerEnum){
-      seconds = timerEnum;
+      seconds = TimerEnum[timerEnum.toLocaleUpperCase()];
     }
     console.log('[appAmInactive - seconds]',seconds)
     this.interval = seconds;
