@@ -5,7 +5,7 @@
   [showStartOver]="true"
   >
 </app-navbar>
-<div class="AMPaymenSelect_container text-am-white">
+<div class="AMPaymenSelect_container text-am-white" [appAmInactive]="'xl'">
   <div class="AMPaymenSelect_options"> <!--Inicia opciones pago -->
     <p class="fs-52px fw-medium">{{ 'payment.confirmYourPurchase' | translate }}</p>
     <p class="fs-24px fw-light">{{ 'payment.selectYourMethodPayment' | translate }}</p>

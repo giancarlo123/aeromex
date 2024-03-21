@@ -4,7 +4,7 @@
   [showShortIcon]="true"
   [showStartOver]="true"
 ></app-navbar>
-<div class="AMAdminComponent p-5 text-am-white" [ngClass]="{ 'AMAdminComponent--keyboard-active': isShowKeyboard }">
+<div class="AMAdminComponent p-5 text-am-white" [ngClass]="{ 'AMAdminComponent--keyboard-active': isShowKeyboard }"appAmInactive="gd">
   <h1>Kiosk Settings</h1>
   <form [formGroup]="form" class="w-100">
     <div class="row my-1 border-light border-bottom py-2 d-flex justify-content-around align-items-center">

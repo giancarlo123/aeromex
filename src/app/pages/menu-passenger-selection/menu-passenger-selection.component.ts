@@ -17,6 +17,7 @@ import {CartService} from '@app/services/cart.service';
 import {validateLimitBag} from "@app/utils";
 import {MessagesService} from "@services/messages.service";
 import {TypesErrors} from "@enums/errors.enum";
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
   standalone: true,
@@ -39,6 +40,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
   passengerSelected: Passenger[];
   showBannerLimitBags: boolean = false;
   disabledBags:boolean = false;
+  TimerEnum = TimerEnum;
   //#endregion Vars
 
   constructor(

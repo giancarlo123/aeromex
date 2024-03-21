@@ -16,6 +16,7 @@ import { PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceServ
 import { TypesErrors } from "@enums/errors.enum";
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import moment from "moment";
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
   standalone: true,
@@ -43,6 +44,8 @@ export class InitialComponent implements OnInit, OnDestroy {
   interval: any;
   cmsSuscribe: Subscription;
   subs: Subscription[] = [];
+  TimerEnum = TimerEnum;
+
   constructor(
     private _router: Router,
     private imagesServ: ImagesCmsService,
