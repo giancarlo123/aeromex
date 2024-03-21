@@ -42,6 +42,7 @@ export class ReviewSeatsComponent implements OnInit {
 
   language: string = '';
   missingSomeSeats: any;
+  TimerEnum = TimerEnum;
   //#endregion Vars
 
   constructor(

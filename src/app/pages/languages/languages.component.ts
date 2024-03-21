@@ -5,6 +5,7 @@ import {TranslateService} from "@ngx-translate/core";
 import {Subscription} from "rxjs";
 import { GlobalsService } from '@services/globals.service';
 import {SharedModule} from "@shared/shared.module";
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
   standalone: true,
@@ -14,7 +15,10 @@ import {SharedModule} from "@shared/shared.module";
   imports: [SharedModule]
 })
 export class LanguagesComponent implements OnInit, OnDestroy {
+
   changeLangSub: Subscription;
+  TimerEnum = TimerEnum;
+
   constructor(
       private changeLangServ: ChangeLangService,
       private translate: TranslateService,

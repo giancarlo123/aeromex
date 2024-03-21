@@ -14,6 +14,7 @@ import { ApiService } from "@services/api.service";
 import { PassengerService } from '@app/services/passenger.service';
 import { PAX_TYPE } from '@app/enums';
 import { AdminService } from "@services/admin.service";
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
   standalone: true,
@@ -42,6 +43,7 @@ export class ChoosePassagersComponent implements OnInit {
   fareFamilyTextColor: string = '';
   PAX_TYPE = PAX_TYPE;
   reservation: Reservation;
+  TimerEnum = TimerEnum;
 
   constructor(
     private router: Router,
