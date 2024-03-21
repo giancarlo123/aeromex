@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
-import {FARES_FAMILY, GROUP_CODE, StatusBag, TypeBagsWeight} from '@app/enums';
+import {FARES_FAMILY, GROUP_CODE, SeatPassangerEstatus, StatusBag, TypeBagsWeight} from '@app/enums';
 import {BagAncillarieInt, BagPassangerInt, BoardingPassResponseInt, ErrorInt, CurrencyValueInt} from '@app/interfaces';
 import {Passenger, Reservation} from '@app/models';
 import {ApiService} from '@app/services/api.service';
@@ -67,7 +67,7 @@ export class BagSelectionComponent implements OnInit {
 
   get textContinue(){
     console.log("[BAGSTOPAY]: ", this.bagsToPay,"[HASPASSENGERTOCHECKIN]: " ,this._passengerService.hasPassengerToCheckIn)
-    return (this.bagsToPay || this.hasBagsCarryon) ? 'CONTINUAR' : (this._passengerService.hasPassengerToCheckIn ? 'CHECK-IN' : 'CONTINUAR')
+    return (this.bagsToPay || this.hasBagsCarryon || this.hasSeatToPay) ? 'CONTINUAR' : (this._passengerService.hasPassengerToCheckIn ? 'CHECK-IN' : 'CONTINUAR')
   }
 
   get hasBags20Kg(){
@@ -95,6 +95,11 @@ export class BagSelectionComponent implements OnInit {
     return existsBags && this.fareFamily === this.FARES_FAMILY.BASIC ? true: false;
   }
 
+  get hasSeatToPay(){
+    let existsSeatsToPay = this.passengerSelected.find(passenger => passenger.seats.find(seat=> seat.status == SeatPassangerEstatus.PENDING_PAYMENT));
+    return existsSeatsToPay ? true : false;
+  }
+
   get isDisableContinue() {
     let disableContinue = true;
 
@@ -102,11 +107,10 @@ export class BagSelectionComponent implements OnInit {
       disableContinue = false;
     }
     else {
-      if(this.hasBagsSelected || this.hasBagsCarryon) {
+      if(this.hasBagsSelected || this.hasBagsCarryon || this.hasSeatToPay) {
         disableContinue = false;
       }
     }
-
     return disableContinue;
   }
 
@@ -209,7 +213,7 @@ export class BagSelectionComponent implements OnInit {
 
   onContinue(){
     const admin = this._admin.admin;
-    if(this.bagsToPay){
+    if(this.bagsToPay || this.hasSeatToPay){
       this._router.navigate(['/payment/paymentSelect']);
     }else if(this._passengerService.hasPassengerToCheckIn){
       if (this.hasBagsCarryon) {

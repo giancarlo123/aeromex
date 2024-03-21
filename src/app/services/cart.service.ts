@@ -79,13 +79,18 @@ export class CartService {
     const hasBagsToPayCarryOn = this.getStackBagsToPayCarryOn()?.length > 0;
     const hasBagsExtraWeight = this.getStackBagsExtraWeight()?.length > 0;
     const hasBagsCarryOnExtraWeight = this.getStackBagsCarryOnExtraWeight()?.length > 0;
+    const hasSeatsToPay = this.getStackSeatsToPay()?.length > 0;
 
-    if (hasBagsToPay || hasBagsToPayCarryOn) {
+    if(hasBagsToPay && hasSeatsToPay){
+      typeCartPurcharse = TYPE_CART_PURCHARSE.SEATS_AND_BAGS
+    }else if (hasBagsToPay || hasBagsToPayCarryOn) {
       typeCartPurcharse = TYPE_CART_PURCHARSE.ONLY_BAGS
     } else if (hasBagsExtraWeight) {
       typeCartPurcharse = TYPE_CART_PURCHARSE.EXTRA_WEIGHT
     } else if (hasBagsCarryOnExtraWeight){
       typeCartPurcharse = TYPE_CART_PURCHARSE.EXTRA_WEIGHT_CARRY_ON
+    }else if (hasSeatsToPay){
+      typeCartPurcharse = TYPE_CART_PURCHARSE.ONLY_SEATS
     }
 
     return typeCartPurcharse

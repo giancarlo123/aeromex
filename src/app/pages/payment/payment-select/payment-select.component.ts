@@ -98,12 +98,15 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
 
   initListenUrl() {
     this._urlService.previousUrl$.subscribe(url => {
-      this.previousUrl = url;
+      if(!url.includes('/payment/editCart')){
+        this.previousUrl = url;
+      }
     })
   }
 
   sendCartPurcharse() {
     const typeCartPurcharse = this._cartService.getTypeCartPurchase();
+    debugger
     switch (typeCartPurcharse) {
       case TYPE_CART_PURCHARSE.ONLY_BAGS:
         this.sendBagsToCart();
@@ -138,6 +141,7 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
 
   sendRemoveCartPurcharse() {
     const typeCartPurcharse = this._cartService.getTypeCartPurchase();
+    debugger
     switch (typeCartPurcharse) {
       case TYPE_CART_PURCHARSE.ONLY_BAGS:
         this._cartService.removeBagsToCart();
@@ -156,7 +160,8 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
         break;
 
       case TYPE_CART_PURCHARSE.SEATS_AND_BAGS:
-
+        this._cartService.removeBagsToCart();
+        this.cartPnrUpdate(this._cartService.buildCartBags());
         break;
     }
     const urlBack = this.previousUrl || '/review-bags/bagSelection';
