@@ -11,7 +11,7 @@ import {TranslateService} from '@ngx-translate/core';
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import {ATBPrinterDeviceService} from "@services/devices";
-import {BoardingPassResponseInt} from "@interfaces/*";
+import {BoardingPassResponseInt, ErrorInt} from "@interfaces/*";
 import {PassengerService} from "@services/passenger.service";
 import {CartService} from '@app/services/cart.service';
 import {validateLimitBag} from "@app/utils";
@@ -81,8 +81,12 @@ export class MenuPassengerSelectionComponent implements OnInit {
     const postData = this._globalService.buildReprintBoardingPassInput();
     this._apiService.reprintBoardingPasses(postData).subscribe({
       next: this.toBoardingPassesSuccess.bind(this),
-      error: (error: any)=>{
-
+      error: (error: ErrorInt)=>{
+        this._messages.error({error}, error.code, '', {
+          showButton: true,
+          buttonCopy: 'accept',
+          colorFontButton: "white-font"
+        }).then(()=>{});
       }
     })
   }
