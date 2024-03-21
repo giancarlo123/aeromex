@@ -5,7 +5,8 @@ import {Subscription} from 'rxjs';
 import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
 import {WaitModalComponent} from '../shared/modals/wait-modal/wait-modal.component';
 import {ErrorInt} from '../interfaces';
-import {TimerEnum} from "@enums/timer.enum";
+import {AmKeyboardService} from "@components/am-keyboard/am-keyboard.service";
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Directive({
   selector: '[appAmInactive]'
@@ -15,16 +16,22 @@ export class AmInactiveDirective implements OnDestroy {
   idInterval;
   timer = 15;
   subscribeReference: Subscription;
-  @Input() appAmInactive?: TimerEnum | string = TimerEnum.CH ||0
+
+  @Input() set appAmInactive (timerEnum: TimerEnum){
+    let seconds = 0;
+    if (timerEnum){
+      seconds = timerEnum;
+    }
+    console.log('[appAmInactive - seconds]',seconds)
+    this.idInterval = setInterval(() => this.timerIncrement(), Number(seconds) * 1000); // 1 minute
+  }
   constructor(
       private el: ElementRef,
       private  messages: MessagesService,
       private modalService: NgbModal,
-      private  router: Router
-  ) {
-    const seconds = this.appAmInactive || 0;
-    this.idInterval = setInterval(() => this.timerIncrement(), Number(seconds) * 1000); // 1 minute
-  }
+      private  router: Router,
+      private _keyboardServ: AmKeyboardService,
+  ) {}
   @HostListener('mousemove') onMouseMove(){
     this.seconds = 0;
   }
@@ -34,14 +41,15 @@ export class AmInactiveDirective implements OnDestroy {
 
   timerIncrement() {
     this.seconds = this.seconds + 1;
-    if (this.seconds === 2) { // 1 minutes
-
+    if (this.seconds === 1) { // 1 minutes
+      this._keyboardServ.destroy();
       const modalRef = this.modalService.open( WaitModalComponent,
         {
           centered: true,
           size: 'md',
           backdrop : 'static',
-          keyboard : false
+          keyboard : false,
+          windowClass: ''
         });
         this.subscribeReference = modalRef.closed.subscribe(resp => {
           console.log(resp);

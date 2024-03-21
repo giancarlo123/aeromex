@@ -39,7 +39,7 @@ export class GlobalsService {
         text: 'Nederlands'
       },
       {
-        id: 'pt-BR',
+        id: 'pt-PT',
         text: 'Português'
       },
       {
@@ -52,7 +52,7 @@ export class GlobalsService {
       }
       ,
       {
-        id: 'ko-KR',
+        id: 'kr-KR',
         text: '한국어'
       }
     ];

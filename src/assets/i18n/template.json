@@ -1,0 +1,818 @@
+{
+  "touchScreen": "",
+  "textBaggege": "",
+  "textBaggege2": "",
+  "textBaggege3": "",
+  "textBaggegeM": "",
+  "textBaggegeM2": "",
+  "textBaggegeM3": "",
+  "textBaggegeQ": "",
+  "textBaggegeQ2": "",
+  "textBaggegeQ3": "",
+  "textBaggegeO": "",
+  "textBaggegeO2": "",
+  "textBaggegeO3": "",
+  "textBaggegeO4": "",
+  "getBordeginPass": "",
+  "chooseLanguage": "",
+  "findReservation": "",
+  "whereFindReservationCode": "",
+  "enterCode": "",
+  "otherWays": "",
+  "searchByDestination": "",
+  "searchByPassport": "",
+  "userBoardingPass": "",
+  "searchNow": "",
+  "scanNow": "",
+  "findYouPNR": "",
+  "codeConfirmartion": "",
+  "pnrCompose": "",
+  "ticketCompose": "",
+  "example": "",
+  "ticketNumber": "",
+  "space": "",
+  "close": "",
+  "accept": "",
+  "startOver": "",
+  "important": "",
+  "nextToCounter": "",
+  "goBack": "",
+  "iAgree": "",
+  "flightInfo": {
+    "cancelled": "",
+    "final": "",
+    "tooLateForCheckin": "",
+    "tooEarlyForCheckin": "",
+    "flightNotOperatedByAm": "",
+    "flight": "",
+    "date": "",
+    "board": "",
+    "labelOnlyMexican": ""
+  },
+  "flightInfoselect": {
+    "section": "",
+    "eligible": "",
+    "flight": "",
+    "exit": "",
+    "return": ""
+  },
+  "privacyPolicy": "",
+  "continue": "",
+  "continueOrAddBags": "",
+  "continueToBagsPrePaid": "",
+  "importantInfo": {
+    "agree": "",
+    "bagHeader": "",
+    "bagNotContaint": {
+      "corrosiveChemicals": "",
+      "damagedBatteries": "",
+      "__ Comment __": "",
+      "explosives": "",
+      "flammable": "",
+      "gases": "",
+      "infectiousSubstances": "",
+      "magnetizedMaterials": "",
+      "organicPeroxides": "",
+      "radioactiveMaterials": "",
+      "toxicSubstances": ""
+    },
+    "concerns": "",
+    "fullPrivacyPolicy": "",
+    "importantNotice": "",
+    "messageLegal": "",
+    "prohibitedItems": "",
+    "readFullPrivacy": ""
+  },
+  "privacy": {
+    "date": "",
+    "federal": "",
+    "one": "",
+    "oneMsg": "",
+    "two": "",
+    "twoMsgA": "",
+    "twoListA": "",
+    "twoListB": "",
+    "twoMsgB": "",
+    "3": "",
+    "3Msg": "",
+    "3.1": "",
+    "3.1Msg": "",
+    "3.1ListA": "",
+    "3.1ListB": "",
+    "3.1ListC": "",
+    "3.1ListD": "",
+    "3.1MsgB": "",
+    "3.2": "",
+    "3.2Msg": "",
+    "3.3": "",
+    "3.3Msg": "",
+    "4": "",
+    "4.msg": "",
+    "4.a": "",
+    "4.a.1": "",
+    "4.a.2": "",
+    "4.a.3": "",
+    "4.a.4": "",
+    "4.a.5": "",
+    "4.a.6": "",
+    "4.a.7": "",
+    "4.a.8": "",
+    "4.a.9": "",
+    "4.a.10": "",
+    "4.a.11": "",
+    "4.a.12": "",
+    "4.a.13": "",
+    "4.a.14": "",
+    "4.a.15": "",
+    "4.a.16": "",
+    "4.a.17": "",
+    "4.a.18": "",
+    "4.a.19": "",
+    "4.msgB": "",
+    "4.b": "",
+    "4.b.1": "",
+    "4.b.2": "",
+    "4.b.3": "",
+    "4.b.4": "",
+    "4.b.5": "",
+    "4.1": "",
+    "4.1.msg": "",
+    "5": "",
+    "5.msg": "",
+    "5.a.1": "",
+    "5.a.2": "",
+    "5.a.3": "",
+    "5.a.4": "",
+    "5.a.5": "",
+    "5.a.6": "",
+    "5.a.7": "",
+    "5.a.8": "",
+    "5.a.9": "",
+    "5.a.10": "",
+    "5.a.11": "",
+    "5.a.12": "",
+    "5.a.13": "",
+    "5.a.14": "",
+    "5.a.15": "",
+    "5.a.16": "",
+    "5.msg.B": "",
+    "6": "",
+    "6.msg.a": "",
+    "6.msg.b": "",
+    "7": "",
+    "7.msg.a": "",
+    "7.msg.b": "",
+    "8": "",
+    "8.msg": "",
+    "8.a.1": "",
+    "8.a.2": "",
+    "9": "",
+    "9.msg": "",
+    "9.a.1": "",
+    "9.a.2": "",
+    "9.a.3": "",
+    "9.a.4": "",
+    "9.a.5": "",
+    "9.a.6": "",
+    "9.b": "",
+    "9.b.1": "",
+    "9.b.2": "",
+    "9.b.3": "",
+    "9.b.4": "",
+    "9.c": "",
+    "9.d": "",
+    "9.e": "",
+    "9.f": "",
+    "9.g": "",
+    "9.h": "",
+    "9.i": "",
+    "9.j": "",
+    "9.k": "",
+    "9.l": "",
+    "9.m": "",
+    "9.n": "",
+    "10": "",
+    "10.msg": "",
+    "10.a.1": "",
+    "10.a.2": "",
+    "10.a.3": "",
+    "10.b": "",
+    "11": "",
+    "11.msg": ""
+  },
+  "bagTagPrintingConfirm": {
+    "checkingBags": "",
+    "bags20": "",
+    "bags25": "",
+    "policybag": ""
+  },
+  "luggageRules": {
+    "baggagePolicy": "",
+    "mexTo": "",
+    "mexico": "",
+    "usa": "",
+    "europe": "",
+    "asia": "",
+    "caribbeanCentralSouthAmerica": "",
+    "coachCabin": "",
+    "premierCabin": "",
+    "pieces": "",
+    "weight": "",
+    "dimensions": "",
+    "checkedBaggage": "",
+    "carryOnBaggage": "",
+    "personalItems": "",
+    "additionalItems": "",
+    "infants": ""
+  },
+  "luggageWeighing": {
+    "overweight": "",
+    "extraCost": "",
+    "documentw": "",
+    "surface": "",
+    "kg": "",
+    "weighing": "",
+    "getInto": ""
+  },
+  "LuggageWeighingCarryOn": {
+    "overweight": "",
+    "extraCost": "",
+    "oneSentence": "",
+    "carryon": "",
+    "measures": "",
+    "needocument": ""
+  },
+  "home": {
+    "getBordeginPass": ""
+  },
+  "menuPassengerSelection": {
+    "title": "",
+    "printBoardingPass": "",
+    "seatSelect": "",
+    "bagSelect": "",
+    "flyTitle": "",
+    "boarding": ""
+  },
+  "seatReview": {
+    "continue_save_time": "",
+    "review_your_seats": "",
+    "select_seats": "",
+    "titlePassengers": "",
+    "titlePrice": "",
+    "withoutSeat": "",
+    "optionBtnSelection": "",
+    "yourSeatSelection": "",
+    "paid": "",
+    "assigned": "",
+    "selection": "",
+    "unavailable": "",
+    "payment_is_due_on_seats_review": ""
+  },
+  "bagsSelection": {
+    "title": "",
+    "titlePremier": "",
+    "addBagsExtra": "",
+    "subtitle": "",
+    "buttonPolicyBags": "",
+    "banner": {
+      "classic": {
+        "normal": "",
+        "with20kg": ""
+      },
+      "amplus": {
+        "normal": "",
+        "with20kg": ""
+      },
+      "premier": {
+        "normal": ""
+      }
+    },
+    "table": {
+      "headers": {
+        "passenger": "",
+        "bags20Kg": "",
+        "bags25Kg": "",
+        "bags32Kg": "",
+        "bagsPayment": "",
+        "price": ""
+      },
+      "footer": {
+        "passenger": "",
+        "bags20Kg": "",
+        "bags25Kg": "",
+        "bags32Kg": "",
+        "bagsPayment": "",
+        "price": ""
+      },
+      "footer-extas": {
+        "redeem": ""
+      }
+    },
+    "bags-payment": {
+      "bags20Kg": "",
+      "bags25Kg": "",
+      "bags32Kg": ""
+    },
+    "bag-redeem": {
+      "redeem": "",
+      "redeemed": ""
+    },
+    "bag-status": {
+      "none": "",
+      "include": "",
+      "paid": "",
+      "redeemedAplied": ""
+    },
+    "bagMaximumWeight": ""
+  },
+  "bagsSelectionCarryon": {
+    "title": "",
+    "subtitle1": "",
+    "subtitle2": "",
+    "table": {
+      "headers": {
+        "passenger": "",
+        "detail": "",
+        "price": "",
+        "bagsAddExtra": ""
+      },
+      "footer": {
+        "passenger": "",
+        "price": ""
+      },
+      "footer-extas": {
+        "redeem": ""
+      }
+    },
+    "detail-bags-weight": {
+      "bags10Kg": "",
+      "bags15Kg": ""
+    },
+    "bag-status": {
+      "none": "",
+      "include": "",
+      "document": "",
+      "paid": "",
+      "redeemedAplied": ""
+    }
+  },
+  "fares": {
+    "Basic": {
+      "fareBasicBenefit": "",
+      "fareFamily": "",
+      "fareBasicSeat": ""
+    },
+    "Classic": {
+      "fareClassicBenefit": "",
+      "fareFamily": "",
+      "fareClassicSeat": ""
+    },
+    "AMPlus": {
+      "fareAMPlusBenefit": "",
+      "fareFamily": "",
+      "fareAMPlusSeat": ""
+    },
+    "Premier": {
+      "farePremierBenefit": "",
+      "fareFamily": "",
+      "farePremierSeat": ""
+    }
+  },
+  "passengerSelection": {
+    "select_pax_checking_in": "",
+    "add_FF_number": "",
+    "ADD": "",
+    "fee": "",
+    "passengerButton": {
+      "check_in_complete": "",
+      "minor": "",
+      "bag_document": "",
+      "no_bag_document": "",
+      "not_eligible": "",
+      "premiere":  "",
+      "am_plus":  "",
+      "preferred":  "",
+      "regular_seat": "",
+      "regular_seat_include":  ""
+    }
+  },
+  "modalPremierDisclaimer": {
+    "addluggagee": {
+      "title": ""
+    },
+    "withoutluggagee": {
+      "title": ""
+    },
+    "button": "",
+    "prePaid": {
+      "subTitle": ""
+    },
+    "withoutPrepaid": {
+      "subTitle": ""
+    }
+  },
+  "modalConfirmPremierDisclaimer": {
+    "title": "",
+    "subTitle": "",
+    "no": "",
+    "yes": "",
+    "total": "",
+    "counter": ""
+  },
+  "modal20KgOnlyWeb": {
+    "message": ""
+  },
+  "applyForAllPassengers": "",
+  "scanPassportInfo": {
+    "infoPass": "",
+    "revInfoPass": "",
+    "chInfoPass": "",
+    "scanPass": "",
+    "dataPass": ""
+  },
+  "recidivism": {
+    "recidivism": ""
+  },
+  "visaInfo": {
+    "infoPass": "",
+    "revInfoVisa": "",
+    "subTitle": "",
+    "checkNotVisa": "",
+    "checkVisa": "",
+    "type": "",
+    "numberVisa": "",
+    "broadcastDate": "",
+    "expirationDate": "",
+    "issuingCity": "",
+    "destinationCountry": ""
+  },
+  "contactEmergency": {
+    "textCheckbox": "",
+    "relationship": "",
+    "country": "",
+    "phone": "",
+    "nameContact": ""
+  },
+  "ContactInformation": {
+    "email": "",
+    "phone": "",
+    "textCheck": "",
+    "contactInformation": "",
+    "contactPlease": "",
+    "checkContactInformation": "",
+    "requiredContact": ""
+  },
+  "timatic": {
+    "countryResidence": "",
+    "typeStay": "",
+    "returnDate": ""
+  },
+  "modalSelect": {
+    "residence": {
+      "title": "",
+      "subtitle": "",
+      "notice": ""
+    }
+  },
+  "modalSelectRelation": {
+    "relation": {
+      "title": "",
+      "subtitle": "",
+      "notice": ""
+    }
+  },
+  "errors": {
+    "pnrLookup": {
+      "reservationPnrNotFound": {
+        "title": "",
+        "text": ""
+      },
+      "reservationNoFound": {
+        "title": "",
+        "text": ""
+      }
+    }
+  },
+  "childNotice": {
+    "checkinMessage": "",
+    "checkinTitle": "",
+    "checkinSubTitlet01": "",
+    "checkinSubTitlet02": "",
+    "checkinSubTitlet03": "",
+    "point1": "",
+    "point2": "",
+    "point3": "",
+    "point4": "",
+    "vuelo": "",
+    "abordaje": ""
+  },
+  "admin": {
+    "AM_PLUS_UPSELL": "",
+    "DEFAULT_LANGUAGE": "",
+    "DISABLE_SEAT_MAP": "",
+    "DOCV": "",
+    "HANDLE_OVERWEIGHT_BAG": "",
+    "Handle Overweight bag": "",
+    "HomeMessage_en": "",
+    "HomeMessage_es": "",
+    "INTERNATIONALROUTES": "",
+    "LOCALES": "",
+    "Location": "",
+    "Payment": "",
+    "Payment_And_Weighing_Test": "",
+    "SHOW_OVERBOOKING_VOLUNTEER_OFFER": "",
+    "SHOW_PREMIERE_OFFER": "",
+    "SHOW_SEAT_SELECT_PREMIERE_OFFER": "",
+    "TSA": "",
+    "Terminal": "",
+    "USA_REQUIREMENTS": "",
+    "WAIT_FOR_AGENT": "",
+    "bagTag": "",
+    "country": "",
+    "currency": "",
+    "currencyCode": "",
+    "maletas25KG": "",
+    "noPassportScanner": "",
+    "outOfService": "",
+    "portPinpad": "",
+    "scale": "",
+    "showIrops": "",
+    "showUSPerson": "",
+    "store": "",
+    "showSeatMap": ""
+  },
+  "validationsForms": {
+    "addressMatch": "",
+    "cityMatch": "",
+    "dayMatch": "",
+    "dateRequired": ""
+  },
+  "paxForms": {
+    "destinationAddress": {
+      "addressDestination": "",
+      "cityDestination": ""
+    },
+    "contactInformation": {
+      "contactEmail": "",
+      "contactPhone": ""
+    },
+    "residence": {
+      "residence_country": ""
+    },
+    "passport": {
+      "indications": "",
+      "scan_passport": "",
+      "capture_passport": "",
+      "step-scan-passport": "",
+      "step-success-scan-passport": "",
+      "step-error-scan-passport": "",
+      "info-success-title": "",
+      "info-no-verified-title": "",
+      "info-success-content-text": "",
+      "info-success-content-text-strong": "",
+      "info-success-content-text2": "",
+      "info-capture-content-text": "",
+      "info-capture-content-text2": "",
+      "info-footer-retry": "",
+      "info-footer-retry-capture": "",
+      "passport_info": "",
+      "issuingCountry": "",
+      "documentNumber": "",
+      "passport_issuing_country": "",
+      "passport_expiry": "",
+      "nationality":"Nacionalidad"
+    },
+    "visa":{
+      "type": "",
+      "numberVisa": "",
+      "broadcastDate": "",
+      "expirationDate": "",
+      "issuingCity": "",
+      "destinationCountry": ""
+    },
+    "timatic":{
+      "countryResidence": "",
+      "typeStay": "",
+      "returnDate": ""
+    },
+    "emergency-contact":{}
+  },
+  "usPerson": {
+    "pleaseCheckInfoComplete": "",
+    "havanaMng1": "",
+    "havanaMng2": "",
+    "havanaMng3": "",
+    "yes": "",
+    "no": "",
+    "havanaisUs": "",
+    "WhTrvlHav": "",
+    "havanaMng4": "",
+    "mainTitle": "",
+    "subTitle": "",
+    "option1": "",
+    "option2": "",
+    "option3": "",
+    "option4": "",
+    "passengersConsidered": "",
+    "radioYes": "",
+    "radioNo": "",
+    "reason": "",
+    "modal": {
+      "title": "",
+      "ok": ""
+    }
+  },
+  "srIrops": {
+    "changeFlight": "",
+    "yourItineraryModify": "",
+    "thanksFor": "",
+    "protectionItinerary": "",
+    "dateFlight": "",
+    "vuelo": "",
+    "prevDeparture": "",
+    "prevArrival": "",
+    "departure": "",
+    "arrival": "",
+    "newItinerary": "",
+    "otherFlight": "",
+    "acceptItinerary": "",
+    "yourFlightModified": "",
+    "yourFlightNotModified": "",
+    "yourConnectingFlightModified": "",
+    "yourConnectingFlightNotModified": "",
+    "yourConnectingFlightsModified": "",
+    "yourConnectingFlightsNotModified": "",
+    "yourFlightsNotModified": "",
+    "yourFlightsModified": "",
+    "continueToCheckin": "",
+    "changeIn": "",
+    "connectingFlights": "",
+    "yourItineraryCancelled": "",
+    "weTriedRearrangeYourItinerary": "",
+    "itinerary": "",
+    "cancelledFlight": "",
+    "cancelled": "",
+    "screensChangesAvailableLanguages": "",
+    "spanish": "",
+    "english": "",
+    "french": "",
+    "ifPreferGoServiceDesk": "",
+    "yourFlight": "",
+    "hasBeenModified": "",
+    "notHasBeenChanges": "",
+    "before": "",
+    "yourConnectingIn": "",
+    "hasBeenModifieda": "",
+    "yourConnecting": "",
+    "notBeenModified": "",
+    "yours": "",
+    "your": "",
+    "connecting": "",
+    "connectings": "",
+    "haveBeenModified": "",
+    "yourFlights": "",
+    "notHaveBeenChanges": "",
+    "connectedIn": "",
+    "broughtAhead": "",
+    "end": "",
+    "goToCounterOrCall": "",
+    "notHaveAvailableFlights": "",
+    "toChangeYourFlight": "",
+    "toSelectNewFlight": "",
+    "IropsonoElegibleModal.title": "",
+    "IropsonoElegibleModal.subTitle": "",
+    "IropsBannerButton.title": "",
+    "IropsBannerChngeYourFlight": "",
+    "errorIropsKiosk": ""
+  },
+  "errorMsj": {
+    "world": "",
+    "msj.title": "",
+    "msj.desc": "",
+    "msj.button": "",
+    "generic_header": "",
+    "payment_header": "",
+    "timeout_header": "",
+    "counter_checkin": "",
+
+    "generic_message": "",
+    "payment_retry_message": "",
+    "payment_counter_message": "",
+    "unaccompanied_minor": "",
+    "reading_credit_card": "",
+    "edit_cart.unable_to_remove": "",
+    "credit_card_declined_header": "",
+    "credit_card_declined": "",
+    "credit_card_host_error_header": "",
+    "credit_card_host_error": "",
+    "checkin_error_header": "",
+    "checkin_error_message": "",
+    "checkin_over_flight_error_header": "",
+    "checkin_over_flight_error_message": "",
+    "checkin_ovi_error_message": "",
+    "scan_passport": "",
+    "scan_visa": "",
+    "Unable_to_read_passport": "",
+    "Unable_to_read_passport.description": "",
+    "timeout_error1" : "",
+    "timeout_error2" : "",
+    "reprint_boarding_passes": "",
+    "FAILED_TO_RESERVE_PREMIERE_UPGRADE": "",
+    "all_seats_selected": "",
+    "PAYMENT_NOT_SUPPORTED": "",
+    "CART_UPDATE_FAILED": "",
+    "AGENT_SCAN_FAILED": "",
+    "FREQUENT_FLIER_ERROR": "",
+
+    "yes" : "",
+    "no" : "",
+    "endsession" : "",
+    "continue" : "",
+    "cancel": "",
+
+    "static_profile_update": "",
+    "profile_update": "",
+    "pinpad-init-fail": "",
+    "pinpad_not_read_error": "",
+    "pinpad_manually_entered_error": "",
+    "overweight_bag_checkin_error": "",
+
+    "email-error": ""
+  },
+  "errorMsjDestination": {
+    "error.msjDestination.title": "",
+    "error.msjDestination.subtitle": "",
+    "error.reservation.btn": "",
+    "error.passport.btn": "",
+    "error.boarding.btn": ""
+  },
+  "boardingPasses": {
+    "youareCheckedIn": "",
+    "gate": "",
+    "flight": "",
+    "flightBoarding": "",
+    "weatherIn": "",
+    "en": "",
+    "printingBoardingPasses": "",
+    "count": "",
+    "message": ""
+  },
+  "baggageDropOff": {
+    "title": "",
+    "subtitle": "",
+    "documented": "",
+    "final": ""
+  },
+  "frequent-flyer":{
+    "listPassenger":{
+      "title": "",
+      "subtitle": "",
+      "header.table.colum1": "",
+      "header.table.colum2": "",
+      "header.table.colum3": "",
+      "no.frequent.flyer.mumber": "",
+      "add": ""
+    },
+    "detail":{
+
+    }
+  },
+  "footer":{
+    "back": "",
+    "continue": "",
+    "finish": "",
+    "changeSeats": "",
+    "printingBoardingPasses": "",
+    "keep": "",
+    "print": "",
+    "finish2": ""
+  },
+  "payment": {
+    "insertYourCard": "",
+    "paymentErrorTitle": "",
+    "paymentSuccessTitle": "",
+    "paymentSuccessMessage": "",
+    "paymentErrorMessage": "",
+    "confirmYourPurchase": "",
+    "selectYourMethodPayment": "",
+    "printingRecipt": "",
+    "overweightSuccess": "",
+    "overweightregistered": "",
+    "overweightPaid": ""
+  },
+  "cartEdit": {
+    "yourCart": "",
+    "editYourCart": ""
+  },
+  "waitmodal": {
+    "needTime": "",
+    "sessionExpired": "",
+    "sessionExpired2": ""
+  },
+  "printBagTag": {
+    "print": "",
+    "success": "",
+    "description": "",
+    "video": ""
+  }
+}

@@ -7,8 +7,8 @@
 </app-navbar>
 <div class="AMPaymenSelect_container text-am-white">
   <div class="AMPaymenSelect_options"> <!--Inicia opciones pago -->
-    <p class="fs-52px fw-medium">Confirma tu compra</p>
-    <p class="fs-24px fw-light">Selecciona un método de pago</p>
+    <p class="fs-52px fw-medium">{{ 'payment.confirmYourPurchase' | translate }}</p>
+    <p class="fs-24px fw-light">{{ 'payment.selectYourMethodPayment' | translate }}</p>
     <form action="" class="w-100 d-flex flex-column">
       <label class="fs-28px">
         <div>
@@ -30,7 +30,7 @@
     </form>
   </div>
   <div class="AMPaymenSelect_cart bg-blue-cart"> <!--Inicia carrito -->
-    <p class="fs-32px">Tu Carrito</p>
+    <p class="fs-32px">{{ 'cartEdit.yourCart' | translate }}</p>
     <div class="AMPaymenSelect_items">
       <div class="AMPaymenSelect_item fs-22px" *ngFor="let item of cart?.items">
         <div>{{ item.quantity }} {{ item.type }}</div>
@@ -39,7 +39,7 @@
     </div>
     <div class="AMPaymenSelect_edit">
       <button class="text-am-white fs-22px" (click)="onEditCart()">
-        Editar carrito
+        {{ 'cartEdit.editYourCart' | translate }}
       </button>
     </div>
   </div>

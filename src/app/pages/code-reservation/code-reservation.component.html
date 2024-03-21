@@ -18,7 +18,7 @@
           [currentFormGroup]="pnrForm"
           type="text"
           class="form-control input-height border-input am-upper-case"
-          placeholder="Ingresa tu código de reservación o número de boleto"
+          placeholder="{{ 'enterCode' | translate}}"
           name="pnr"
           id="pnr"
           formControlName="pnr"
@@ -97,8 +97,8 @@
   [isDisbaleContinue]="formIsInvalid()"
   [showBack]="true"
   [showContinue]="true"
-  textContinue="Continuar"
-  textOnBack="Regresar"
+  textContinue="{{ 'footer.continue' | translate }}"
+  textOnBack="{{ 'footer.back' | translate }}"
 >
 </app-am-footer>
 <!-- </form> -->

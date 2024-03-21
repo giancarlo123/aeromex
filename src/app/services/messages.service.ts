@@ -21,6 +21,7 @@ export class MessagesService {
     confirmButtonText: 'OK',
     focusConfirm: true,
     customClass: {
+      container: 'am-alert-container',
       actions: 'am-alert-footer',
       content: 'am-alert-content',
       confirmButton: 'am-alert-button am-alert-button-confirm',
@@ -76,58 +77,57 @@ export class MessagesService {
     error?: ErrorInt
   },
    code: string,
-   subject: any,
+   subject: TypesErrors | CodesErrorJSON | string,
    opts: OptsErrorModal
    ) {
 
     const msg = message && message.error?.error?.msg;
     const uuid = message && message.error?.error?.uuid;
 
-   return this.showErrorMessage(code,uuid,subject,msg,opts);
+   return this.showErrorMessage({code, uuid, subject, msg, opts});
   }
 
-    showErrorMessage(code:string,uuid: string,subject:any = '',msg: any = '',opts: OptsErrorModal) {
-          let titleError = '';
-          let messageError = '';
-          if(subject == CodesErrorJSON.ERROR_FROM_JSON) {
-            const currentLanguage = this._translateService.currentLang.replace("-", "_")
-            const arrayCode = code && errors.filter(x => x.code == code)
-             titleError = arrayCode && arrayCode[0][currentLanguage].title;
-             messageError = arrayCode && arrayCode[0][currentLanguage].message;
-          }else if(subject === '' || subject === null){
-            titleError = '';
-            messageError = msg;
-          } else if(getTextError(subject)){
-            titleError = getTextError(subject).title;
-            messageError = getTextError(subject).text;
-          } else {
-            titleError = getTextError(TypesErrors.GENERIC_ERROR).title;
-            messageError = subject;
-          }
+  showErrorMessage(params:{code: string, uuid: string, subject: TypesErrors | CodesErrorJSON | string, msg, opts: OptsErrorModal}) {
+    const {code, uuid, subject, msg = '', opts} = params
+    let titleError = '';
+    let messageError = '';
+    if(subject == CodesErrorJSON.ERROR_FROM_JSON) {
+      const currentLanguage = this._translateService.currentLang.replace("-", "_")
+      const arrayCode = code && errors.filter(x => x.code == code)
+       titleError = arrayCode && arrayCode[0][currentLanguage].title;
+       messageError = arrayCode && arrayCode[0][currentLanguage].message;
+    }else if(subject.toString() == '' || subject == null){
+      titleError = '';
+      messageError = msg;
+    } else {
+      titleError = getTextError(subject).title;
+      messageError = getTextError(subject).text;
+    }
 
-          const modalRef = this.modalService.open(ErrorsModalComponent, {
-            fullscreen: true,
-            centered: true,
-            keyboard: false,
-            backdrop: false,
-          });
+    const modalRef = this.modalService.open(ErrorsModalComponent, {
+      fullscreen: true,
+      centered: true,
+      keyboard: false,
+      backdrop: false,
+    });
 
-          modalRef.componentInstance.titleError = titleError;
-          modalRef.componentInstance.msgError = messageError;
-          modalRef.componentInstance.printCard = '';
-          modalRef.componentInstance.codeError = code;
-          modalRef.componentInstance.uuidError = uuid;
-          modalRef.componentInstance.backgroundColorModal = opts.backgroundColorModal || 'am-light';
-          modalRef.componentInstance.showButton = opts.showButton || true;
-          modalRef.componentInstance.buttonCopy = opts.buttonCopy || 'errorMsj.msj.button' ;
-          modalRef.componentInstance.showIconImage = opts.showIconImage || false;
-          modalRef.componentInstance.urlIconImage = opts.urlIconImage;
-          modalRef.componentInstance.colorFontButton = opts.colorFontButton ||"blue-font";
-          modalRef.componentInstance.backGroundButton = opts.backGroundButton || 'search-bg';
-          modalRef.componentInstance.sizeModal = opts.sizeModal;
-          modalRef.componentInstance.fontWeightTitleError= opts.fontWeightTitleError || '500';
-          return modalRef.result;
-        }
+    modalRef.componentInstance.titleError = titleError;
+    modalRef.componentInstance.msgError = messageError;
+    modalRef.componentInstance.printCard = '';
+    modalRef.componentInstance.codeError = code;
+    modalRef.componentInstance.uuidError = uuid;
+    modalRef.componentInstance.backgroundColorModal = opts.backgroundColorModal || 'am-light';
+    modalRef.componentInstance.showButton = opts.showButton || true;
+    modalRef.componentInstance.buttonCopy = opts.buttonCopy || 'errorMsj.msj.button' ;
+    modalRef.componentInstance.showIconImage = opts.showIconImage || false;
+    modalRef.componentInstance.urlIconImage = opts.urlIconImage;
+    modalRef.componentInstance.colorFontButton = opts.colorFontButton ||"blue-font";
+    modalRef.componentInstance.backGroundButton = opts.backGroundButton || 'search-bg';
+    modalRef.componentInstance.sizeModal = opts.sizeModal;
+    modalRef.componentInstance.fontWeightTitleError= opts.fontWeightTitleError || '500';
+    modalRef.componentInstance.image= opts.image || null;
+    return modalRef.result;
+  }
 
   printErrorCard(id:number, error: any, pnr: string = '', reservation:Reservation | null = null, passengersSelection: Array<Passenger> | null = null ) {
     const currentLanguage = this._translateService.currentLang.replace("-", "_")

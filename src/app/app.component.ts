@@ -148,7 +148,9 @@ export class AppComponent implements OnInit, OnDestroy {
     this.adminServ.getKioskProfile(KioskID).subscribe({
       next: (res) => {
         this.adminServ.admin = res;
-        this.isReady = true;
+        setTimeout(() => {//not touch
+          this.isReady = true;
+        }, 0);
       },
       error: err => {
         console.error(err) },
@@ -162,7 +164,7 @@ export class AppComponent implements OnInit, OnDestroy {
         if (id){
           this.cussServ.KioskID = id;
           this.getKioskProfile(id);
-          this.isReady = true;
+          // this.isReady = true;
         }}
     });
   }

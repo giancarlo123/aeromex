@@ -50,6 +50,7 @@ export class AmScrollComponent implements AfterViewInit {
   activeUp:boolean = false;
   activeDown:boolean = false;
   offsetWidth: 0;
+  buttonDownoffsetTop: 0;
 
   constructor() {}
 
@@ -69,21 +70,37 @@ export class AmScrollComponent implements AfterViewInit {
   }
 
   initShowScroll(){
-    const {offsetHeight,scrollHeight,offsetWidth,offsetLeft} = this.scrollContainer.nativeElement
+    const {offsetHeight,scrollHeight} = this.scrollContainer.nativeElement
     if(offsetHeight < scrollHeight){
       this.showScroll = true;
-      this.offsetWidth = this.getLeftMargin(this.scrollContainer.nativeElement,0); //offsetWidth + 10;//60px es el equivalente del ancho del scroll
+      this.offsetWidth = this.getLeftMargin(this.scrollContainer.nativeElement,0,false);
+      this.buttonDownoffsetTop = this.getTopMargin(this.scrollContainer.nativeElement,0,false);
+      console.log('[buttonDownoffsetTop - final]',this.buttonDownoffsetTop)
     }
-    console.log('this.scrollContainer.nativeElement',this.scrollContainer.nativeElement)
+
   }
 
-  getLeftMargin(element,total){
-    const {offsetParent,offsetWidth,offsetLeft} = element
-    total = offsetWidth + offsetLeft
-    if(!offsetParent){
-      return total;
+  getLeftMargin(element,total:number,parent:boolean){
+    const {offsetParent,offsetWidth,offsetLeft} = element;
+    total = total + offsetLeft + (parent ? 0 : (offsetWidth - 40));//offsetWidth - 40px es el equivalente del ancho del scroll
+    if(offsetParent && offsetParent?.localName != 'body'){
+      return this.getLeftMargin(offsetParent,total,true);
     }else{
-      return this.getLeftMargin(offsetParent,total);
+      return total;
     }
   }
+
+  getTopMargin(element,total:number,parent:boolean){
+    const {offsetParent,offsetHeight,offsetTop} = element;
+    console.log('offsetHeight',offsetHeight)
+    console.log('offsetTop',offsetTop)
+    total = total + (parent ? (offsetHeight < 1000 ? offsetHeight: 0 ): offsetHeight) +
+    (parent ? 0 : (offsetTop + 40));//offsetWidth - 40px es el equivalente del ancho del scroll
+    if(offsetParent && offsetParent?.localName != 'body'){
+      return this.getTopMargin(offsetParent,total,true);
+    }else{
+      return total;
+    }
+  }
+
 }

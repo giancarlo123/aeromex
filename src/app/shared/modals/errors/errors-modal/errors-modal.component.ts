@@ -5,7 +5,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
   templateUrl: './errors-modal.component.html',
   styleUrls: ['./errors-modal.component.scss']
 })
-export class ErrorsModalComponent implements OnInit {
+export class  ErrorsModalComponent implements OnInit {
   @Input() public titleError: string = '';
   @Input() public msgError: string = '';
   @Input() public codeError: string = '';
@@ -20,6 +20,7 @@ export class ErrorsModalComponent implements OnInit {
   @Input() public backGroundButton: string = '';
   @Input() public sizeModal: string = '';
   @Input() public fontWeightTitleError: string = '';
+  @Input() public image: string = '';
 
   constructor(
     private modalService: NgbModal,
