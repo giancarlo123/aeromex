@@ -38,7 +38,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   dataBoardingPass: BoardingPassResponseInt;
   boarginPassesInfo = {
     total: 0,
-    currentNum: 0
+    currentNum: 1
   };
   subs: Subscription[] = [];
   //#endregion Vars
@@ -76,7 +76,14 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       this.ATBDevice.load(this.dataBoardingPass.pectab);
       this.ATBDevice.print(this.dataBoardingPass.value);
       this.printBoardinPasses();
+      if(this.ATBDevice.isOK()) {
+        setTimeout(() => {
+          this.showFooter = true;
+          this.showPrintingBoardingPasess = false;
+        }, 3000);
+      }
     }
+
     this.apiLookupPNR(this.reservation.pnr);
   }
 
@@ -124,7 +131,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
             this.showFooter = true
           }, 1500);
         }
-        
+
       },
     });
     this.subs.push(suscribeMember);
