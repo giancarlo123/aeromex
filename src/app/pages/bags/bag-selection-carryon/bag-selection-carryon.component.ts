@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { FARES_FAMILY } from '@app/enums';
+import { TimerEnum } from '@app/enums/timer.enum';
 import { BagAncillarieInt, BoardingPassResponseInt } from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
@@ -28,6 +29,7 @@ export class BagSelectionCarryonComponent implements OnInit {
    totalAmountBags: number = 0;
    currencyCodeBags: string = 'MXN';
    loading:boolean=true;
+   TimerEnum = TimerEnum;
    //#endregion Vars
 
    constructor(
