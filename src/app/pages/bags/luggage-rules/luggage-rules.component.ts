@@ -4,6 +4,7 @@ import { LocalDataService } from "@services/local-data.service";
 import { ApiService } from "@services/api.service";
 import { GlobalsService } from '@services/globals.service';
 import { TranslateService } from '@ngx-translate/core';
+import { UrlService } from '@app/services/url.service';
 
 @Component({
   selector: 'app-luggage-rules',
@@ -18,26 +19,35 @@ export class LuggageRulesComponent implements OnInit {
   cabin: any;
   luggageRulesData: any
   language: string = '';
+  previousUrl: string = '/review-bags/bagSelection';
+
   constructor(
     private router: Router,
     private localServ: LocalDataService,
     private apiService: ApiService,
     private global: GlobalsService,
-    private traslateService: TranslateService,) {}
+    private traslateService: TranslateService,
+    private _urlService: UrlService) {}
 
   ngOnInit(): void {
     this.selectedTrip = this.global.getReservation();
+    this.initListenUrl()
     setTimeout(() => {
       let language = this.traslateService.currentLang;
       this.language = language.replace('-', '_')
       this.cabin = ('Y' === this.selectedTrip.flightSummary._bookingCabin) ? "MAIN" : "PREMIER";
       this.selectButton('MEXICO',1);
     }, 100);
+  }
 
+  initListenUrl(){
+    this._urlService.previousUrl$.subscribe(url=>{
+      this.previousUrl = url;
+    })
   }
 
   onClose() {
-    this.router.navigate(['/review-bags/bagSelection']);
+    this.router.navigate([this.previousUrl]);
   }
 
   selectButton(value, buttonIndex) {
