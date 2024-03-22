@@ -1,0 +1,155 @@
+@import 'variables';
+
+.am-seat-disable {
+  align-items: center;
+  background: #d3d3d3;
+  border: 1px solid #d3d3d3;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  height: 41px;
+  width: 41px;
+  color: #a9a9a9;
+}
+
+.am-seat-disable-premier {
+  align-items: center;
+  background: #d3d3d3;
+  border: 1px solid #d3d3d3;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  height: 57px;
+  width: 57px;
+  color: #a9a9a9;
+}
+
+button:focus:not(:focus-visible) {
+  align-items: center;
+  background: red;
+  border: 1px solid #0b2343;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  height: 41px;
+  width: 41px;
+}
+
+.am-seat-premier:focus:not(:focus-visible) {
+  align-items: center;
+  background: red;
+  border: 1px solid #0b2343;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  height: 57px;
+  width: 57px;
+}
+
+  .popover-arrow::after, ::before {
+    border-bottom-color: $purple !important;
+  }
+
+::ng-deep .bg-class-plus {
+  background: $blue-light;
+
+  .popover-arrow::after, ::before {
+    border-bottom-color: $blue-light !important;
+  }
+}
+
+::ng-deep .bg-class-pref {
+  background: $green-pref;
+
+  .popover-arrow::after, ::before {
+    border-bottom-color: $green-pref !important;
+  }
+}
+
+::ng-deep .bg-class-exit {
+  background: $teal;
+
+  .popover-arrow::after, ::before {
+    border-bottom-color: $teal !important;
+  }
+}
+
+::ng-deep .bg-class-classic {
+  background: #0b2343;
+
+  .popover-arrow::after, ::before {
+    border-bottom-color: $teal !important;
+  }
+}
+
+::ng-deep .popover-arrow::after {
+  border-width: 0 10px 10px !important;
+}
+
+::ng-deep .popover-arrow::before {
+  border-width: 0 10px 10px !important;
+}
+
+::ng-deep .am-popover-seat {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  justify-content: space-between;
+  height: 10px;
+  width: 50px;
+}
+
+::ng-deep .am-popover-body-seat {
+  border-radius: 1px;
+  min-height: 267px;
+  padding: 16px 11px 18px 12px;
+  width: 245px;}
+
+::ng-deep .am-popover-selectionFor-seat {
+  width: 158px;
+}
+
+::ng-deep .am-popover-header-seat {
+  display: flex;
+  border-bottom: 1px solid $white-2sfade;
+  justify-content: space-between;
+  padding: 0 0 11px 0;
+}
+
+::ng-deep .am-popover-close-seat {
+  height: 14px;
+  width: 13px;
+}
+
+::ng-deep .am-popover-body-seat2 {
+  border-bottom: 1px solid $white-2sfade;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 16px 0;
+}
+
+::ng-deep .am-popover-footer-seat {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+::ng-deep .am-popover-benefits-seat {
+  display: flex;
+  justify-content: center;
+  gap: 19px;
+}
+
+::ng-deep .am-popover-benefitItem-seat{
+}
+
+::ng-deep .am-popover-button-seat{
+}
+::ng-deep .am-button-seat {
+  align-items: center;
+  border-radius: 35px;
+  display: flex;
+  height: 40px;
+  justify-content: center;
+  width: 217px;
+}

@@ -1,6 +1,13 @@
-<div class="Text-color-EMB190">
-  {{seatDiv2.code}}
+<div [ngClass]="{
+'prow': classrow === 'FIRST_CLASS',
+'prowtop': classrow === 'FIRST_CLASS' && (seatDiv2.code === '5' || seatDiv2.code === '6'),
+'arow': classrow === 'AM_PLUS',
+'prrow': classrow === 'PREFERRED',
+'crow': classrow === 'COACH',
+'crowA': classrow === 'COACH' && seatDiv2.zone === 'A',
+'erow': classrow === 'EXIT_ROW'
+}">
   <div class="d-flex" *ngIf="seatDiv2 && seatDiv2.seats._collection">
-    <app-am-seat-plane [seatDiv3]='row' [index]="i"  *ngFor="let row of seatDiv2.seats._collection ; index as i"></app-am-seat-plane>
+    <app-am-seat-plane  [classType]='classrow' [seatDiv3]='row' [index]="i"  *ngFor="let row of seatDiv2.seats._collection ; index as i"></app-am-seat-plane>
   </div>
 </div>

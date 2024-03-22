@@ -13,10 +13,11 @@ import {AirplaneBlock, SeatAirplanes, SeatDivsInt, SeatmapRowInt, SeatmapSection
   styleUrls: ['./am-map-plane.component.scss']
 })
 export class AmMapPlaneComponent implements OnInit {
-  plane= '000';
   seatMap: Array<SeatMap> = [];
   seatMapSections: Array<SeatmapSectionInt> = []
   @Input() seatDiv: SeatmapSectionInt
+  @Input() airplane: string;
+  class: string;
   divs: SeatDivsInt[] = [];  styles = '';
   rowsOfBlock: Array<any> = [];
   @Input() index
@@ -30,11 +31,9 @@ export class AmMapPlaneComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log('[SEAT SECCION]: ', this.seatDiv );
-
-    this.getSeats();
-
-
+    this.class =this.seatDiv.code.trim();
+    //console.log('[CLASS]: ',  this.class);
+   // this.getSeats();
   }
 
   getSeats() {

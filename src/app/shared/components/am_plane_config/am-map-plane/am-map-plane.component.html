@@ -1,7 +1,13 @@
-<div class="Text-color-EMB190">
+<div [ngClass]="{
+'premier': class === 'FIRST_CLASS',
+'amplus': class === 'AM_PLUS',
+'preferred': class === 'PREFERRED',
+'coachgen': class === 'COACH',
+'exit': class === 'EXIT_ROW'
+}">
   {{seatDiv.code}}
-  <div class="am-seats d-flex flex-column" *ngIf="seatDiv && seatDiv.rows._collection">
-    <app-am-row-plane [seatDiv2]='row' [index]="i"  *ngFor="let row of seatDiv.rows._collection ; index as i"></app-am-row-plane>
+ <div class="am-seats d-flex flex-column" *ngIf="seatDiv && seatDiv.rows._collection">
+    <app-am-row-plane [classrow]='class' [seatDiv2]='row' [index]="i"  *ngFor="let row of seatDiv.rows._collection ; index as i"></app-am-row-plane>
   </div>
 </div>
 

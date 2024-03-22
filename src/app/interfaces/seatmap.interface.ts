@@ -55,6 +55,7 @@ export interface SeatmapSectionInt {
     }
 }
 export interface SeatmapRowInt {
+    zone: string;
     column: string;
     row: string
     code: string;
