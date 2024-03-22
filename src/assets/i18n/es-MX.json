@@ -1,4 +1,9 @@
 {
+  "CLOSED": "Cerrado",
+  "On Time": "A tiempo",
+  "Delayed": "Demorado",
+  "Cancelled": "Cancelado",
+  "Boarding": "Abordaje",
   "touchScreen": "TOCA PARA COMENZAR ",
   "textBaggege": "Una maleta adicional en todos tus viajes",
   "textBaggege2": "Con tu tarjeta Sántander Aeroméxico recibe este y más beneficios.",
@@ -38,20 +43,7 @@
   "nextToCounter": "Para continuar con la documentación de tu equipaje acude a mostrador.",
   "goBack": "REGRESAR",
   "iAgree": "SÍ, ESTOY DE ACUERDO",
-  "January": "Enero",
-  "February": "Febrero",
-  "March": "Marzo",
-  "April": "Abril",
-  "May": "Mayo",
-  "June": "Junio",
-  "July": "Julio",
-  "August": "Agosto",
-  "September": "Septiembre",
-  "October": "Octubre",
-  "November": "Noviembre",
-  "December": "Diciembre",
   "CONTINUE": "CONTINÚE",
-  "cuidado": "cuidado",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Ingresa la ciudad de destino, aeropuerto o número de vuelo",
     "name": "Nombre",
@@ -66,9 +58,13 @@
     "flight": "Vuelo",
     "date": "Fecha",
     "board": "Aborde",
-    "On_Time": "A tiempo",
+    "labelOnlyMexican": "Al terminar de utilizar el quiosco, deberás dirigirte con un agente ubicado cerca del mostrador para llenar un formato estadístico. Solo aplica para viajeros mexicanos.",
     "Duration": "Duración",
-    "labelOnlyMexican": "Al terminar de utilizar el quiosco, deberás dirigirte con un agente ubicado cerca del mostrador para llenar un formato estadístico. Solo aplica para viajeros mexicanos."
+    "Hour": "hora,",
+    "Hours": "horas,",
+    "Minute": "minuto",
+    "Minutes": "minutos",
+    "On_Time": "A tiempo"
   },
   "flightInfoselect": {
     "section": "Selección de vuelo",
@@ -295,6 +291,7 @@
     "addBagsExtra": "Agrega tu equipaje extra",
     "subtitle": "Maletas cuyas dimensiones no rebasen los 158 cm lineales ",
     "buttonPolicyBags": "VER POLÍTICA DE EQUIPAJE",
+    "carryOnaddLabel": "Añadir +5kg",
     "banner": {
       "classic": {
         "normal": "Adquiere aquí tu <b>equipaje de 25 kg</b>. Recuerda que el equipaje de mano no podrá ser documentado.",
@@ -355,7 +352,8 @@
         "passenger": "Pasajero",
         "detail": "Equipaje de mano",
         "price": "Precio",
-        "bagsAddExtra": "AÑADE PESO ADICIONAL"
+        "bagsAddExtra": "AÑADE PESO ADICIONAL",
+        "news":"¡NUEVO!"
       },
       "footer": {
         "passenger": "Equipaje de mano total",
@@ -777,7 +775,11 @@
     "en": "En",
     "printingBoardingPasses":"Printing Boarding Passes",
     "count": "de {{total}}",
-    "message": "Debido a las características de su reservación, te pedimos presentarte en mostrador."
+    "message": "Debido a las características de su reservación, te pedimos presentarte en mostrador.",
+    "drop" : "DOCUMENTAR EQUIPAJE",
+    "seat" : "CAMBIAR ASIENTOS",
+    "print" : "IMPRIMIR PASE DE ABORDAR",
+    "FINALIZE":"FINALIZAR"
   },
   "baggageDropOff": {
     "title": "¡Ya estás listo!",
