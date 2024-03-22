@@ -3,7 +3,7 @@
   [showShortIcon]="true"
 ></app-navbar>
 <!-- Page -->
-<div class="Irops">
+<div class="Irops" [appAmInactive]>
   <div id="srIropsAlertChange col-md-12" class="row w-100" style="position: relative;">
     <flight-status-alert
       [typeAlert]="segCancel ? typeIrops.CANCELED : typeIrops.DELAYED"

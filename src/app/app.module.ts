@@ -16,6 +16,27 @@ export function createTranslateLoader(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
 
+import { registerLocaleData } from '@angular/common';
+import localeEs from '@angular/common/locales/es-MX';
+import localeDu from '@angular/common/locales/nds-NL';
+import localeEn from '@angular/common/locales/en';
+import localeFr from '@angular/common/locales/fr';
+import localeJa from '@angular/common/locales/ja';
+import localeKr from '@angular/common/locales/ko';
+import localePt from '@angular/common/locales/pt';
+import localeZh from '@angular/common/locales/zh';
+
+
+// Aquí registras los datos de localización para español
+registerLocaleData(localeEs);
+registerLocaleData(localeDu);
+registerLocaleData(localeEn);
+registerLocaleData(localeFr);
+registerLocaleData(localeJa);
+registerLocaleData(localeKr);
+registerLocaleData(localePt);
+registerLocaleData(localeZh);
+
 @NgModule({
     declarations: [
         AppComponent,

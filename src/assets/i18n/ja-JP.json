@@ -1,4 +1,9 @@
 {
+  "CLOSED": "クローズ",
+  "On Time": "定時",
+  "Delayed": "遅延",
+  "Cancelled": "欠航",
+  "Boarding": "搭乗",
   "touchScreen": "タッチして開始",
   "textBaggege": "すべての旅行に追加のスーツケース",
   "textBaggege2": "サンタンデール アエロメヒコ カードをご利用いただくと、この特典とその他の特典をご利用いただけます。",
@@ -38,18 +43,6 @@
   "accept": "受け入れる",
   "important": "重要",
   "CONTINUE": "続く",
-  "January": "１月",
-  "February": "２月",
-  "March": "３月",
-  "April": "４月",
-  "May": "５月",
-  "June": "６月",
-  "July": "７月",
-  "August": "８月",
-  "September": "９月",
-  "October": "１０月",
-  "November": "１１月",
-  "December": "１２月",
   "nextToCounter": "お手荷物の受託を続けるには、カウンターまでお越しください",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "目的地、空港または便名を入力",
@@ -65,9 +58,13 @@
     "flight": "フライト",
     "date": "日付",
     "board": "ボード",
-    "On_Time": "定時",
+    "labelOnlyMexican": "キオスクの使用を終了したら、カウンターの近くにあるエージェントに行って、統計フォームに記入する必要があります。メキシコの旅行者にのみ適用されます。",
     "Duration": "目的地",
-    "labelOnlyMexican": "キオスクの使用を終了したら、カウンターの近くにあるエージェントに行って、統計フォームに記入する必要があります。メキシコの旅行者にのみ適用されます。"
+    "On_Time": "定時",
+    "Hour": "時間",
+    "Hours": "時間",
+    "Minute": "分",
+    "Minutes": "分"
   },
   "flightInfoselect": {
     "section": "フライト選択",
@@ -297,6 +294,7 @@
     "addBagsExtra": "手荷物を追加する",
     "subtitle": "サイズが158リニアセンチメートルを超えないスーツケース",
     "buttonPolicyBags": "手荷物ポリシー",
+    "carryOnaddLabel": "+5kg 추가",
     "banner": {
       "classic": {
         "normal": "スーツケースについて 25㎏の手荷物の購入はこちら。機内持ち込み手荷物は預けられないことがありますのでご注意ください",
@@ -357,7 +355,8 @@
         "passenger": "乗客",
         "detail": "機内持ち込み手荷物",
         "price": "価格",
-        "bagsAddExtra": "重量を追加する"
+        "bagsAddExtra": "重量を追加する",
+        "news":"NEW!"
       },
       "footer": {
         "passenger": "機内持ち込み手荷物合計",
@@ -789,7 +788,11 @@
     "en": "",
     "printingBoardingPasses": "搭乗券の印刷をしています",
     "count": "の {{total}}",
-    "message": "ご予約の特性により、カウンターにお越しいただくようお願い申し上げます。\n"
+    "message": "ご予約の特性により、カウンターにお越しいただくようお願い申し上げます。\n",
+    "drop" : "受託荷物が預かられました",
+    "seat" :  "座席変更",
+    "print" : "搭乗券の印刷",
+    "FINALIZE":"ファイナライズ"
   },
   "baggageDropOff": {
     "title": "手続き終了",
