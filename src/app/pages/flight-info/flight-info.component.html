@@ -30,7 +30,7 @@
     <div class="animate__animated animate__zoomIn animate__faster separator">
       <div class="opacity-50 fs-22px">{{"flightInfo.date" | translate}}</div>
       <div class="fs-42px" *ngIf="selectedTrip?.estimatedDepartureTime">
-        {{ dateDepartureMonth | translate }} {{ dateDepartureDay }}, {{dateDepartureYear}}
+        {{ selectedTrip?.estimatedDepartureTime | date:'longDate' }}
       </div>
     </div>
     <div class="animate__animated animate__fadeInRight animate__faster border-AMFlightInfo-left"
