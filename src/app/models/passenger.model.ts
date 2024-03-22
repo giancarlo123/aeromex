@@ -714,7 +714,7 @@ export class Passenger {
       this.apiSeats.push({ "code": seat.code });
     }
 
-    this.seats = [{
+    /*this.seats = [{
       "code": "11D",
       "currency": {
         "_meta": {
@@ -737,7 +737,7 @@ export class Passenger {
       "paymentDue": false,
       "type": "PREFERRED_UPGRADE",
       "segmentCode": "MEX_CUN_AM_2024-03-22_1455"
-  }]
+    }]*/
   }
 
   public getStatusSeatPreview() {
