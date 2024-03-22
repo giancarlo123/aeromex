@@ -304,6 +304,7 @@
     "addBagsExtra": "Agrega tu equipaje extra",
     "subtitle": "Maletas cuyas dimensiones no rebasen los 158 cm lineales ",
     "buttonPolicyBags": "VER POLÍTICA DE EQUIPAJE",
+    "carryOnaddLabel": "Añadir +5kg",
     "banner": {
       "classic": {
         "normal": "Adquiere aquí tu <b>equipaje de 25 kg</b>. Recuerda que el equipaje de mano no podrá ser documentado.",
@@ -786,7 +787,11 @@
     "en": "En",
     "printingBoardingPasses":"Printing Boarding Passes",
     "count": "de {{total}}",
-    "message": "Debido a las características de su reservación, te pedimos presentarte en mostrador."
+    "message": "Debido a las características de su reservación, te pedimos presentarte en mostrador.",
+    "drop" : "DOCUMENTAR EQUIPAJE",
+    "seat" : "CAMBIAR ASIENTOS",
+    "print" : "IMPRIMIR PASE DE ABORDAR",
+    "FINALIZE":"FINALIZAR"
   },
   "baggageDropOff": {
     "title": "¡Ya estás listo!",

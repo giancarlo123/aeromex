@@ -306,6 +306,7 @@
     "addBagsExtra": "手荷物を追加する",
     "subtitle": "サイズが158リニアセンチメートルを超えないスーツケース",
     "buttonPolicyBags": "手荷物ポリシー",
+    "carryOnaddLabel": "+5kg 추가",
     "banner": {
       "classic": {
         "normal": "スーツケースについて 25㎏の手荷物の購入はこちら。機内持ち込み手荷物は預けられないことがありますのでご注意ください",
@@ -798,7 +799,11 @@
     "en": "",
     "printingBoardingPasses": "搭乗券の印刷をしています",
     "count": "の {{total}}",
-    "message": "ご予約の特性により、カウンターにお越しいただくようお願い申し上げます。\n"
+    "message": "ご予約の特性により、カウンターにお越しいただくようお願い申し上げます。\n",
+    "drop" : "受託荷物が預かられました",
+    "seat" :  "座席変更",
+    "print" : "搭乗券の印刷",
+    "FINALIZE":"ファイナライズ"
   },
   "baggageDropOff": {
     "title": "手続き終了",

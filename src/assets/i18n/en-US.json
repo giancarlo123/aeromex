@@ -302,6 +302,7 @@
     "addBagsExtra": "Add your extra baggage",
     "subtitle": "Suitcases whose dimensions do not exceed 158 linear cm",
     "buttonPolicyBags": "VIEW LUGGAGE POLICY",
+    "carryOnaddLabel": "Add +5kg",
     "banner": {
       "classic": {
         "normal": "Purchase your <b>25 kg luggage</b> here. Remember that hand luggage cannot be checked.",
@@ -737,7 +738,11 @@
     "en": "",
     "printingBoardingPasses": "Printing Boarding Passes",
     "count": "of {{total}}",
-    "message": "Due to the characteristics of your reservation, we ask you to present yourself at the counter."
+    "message": "Due to the characteristics of your reservation, we ask you to present yourself at the counter.",
+    "drop" : "BAGGAGE DROP OFF",
+    "seat" : "CHANGER DE SIEGE",
+    "print" : "PRINT BOARDING PASS",
+    "FINALIZE":"FINALIZE"
   },
   "baggageDropOff": {
     "title": "You're ready!",

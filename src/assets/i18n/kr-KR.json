@@ -304,6 +304,7 @@
     "addBagsExtra": "추가 수하물을 더하십시오",
     "subtitle": "길이가 158cm를 초과하지 않는 여행 가방",
     "buttonPolicyBags": "수하물 정책을 참조하기",
+    "carryOnaddLabel": "5kg 중량 추가",
     "banner": {
       "classic": {
         "normal": "이곳에서 <b>수하물 25kg</b>. 등록하십시오. 기내 휴대 손가방은 부칠 수 없는 점을 명심하십시오.",
@@ -790,7 +791,11 @@
     "en": "",
     "printingBoardingPasses": "탑승권 인쇄",
     "count": "/ {{total}}",
-    "message": "예약 특성상 카운터로 직접 오시기 바랍니다."
+    "message": "예약 특성상 카운터로 직접 오시기 바랍니다.",
+    "drop" : "수하물 부치기",
+    "seat" :  "좌석 변경",
+    "print" : "탑승권 인쇄",
+    "FINALIZE":"마무리"
   },
   "baggageDropOff": {
     "title": "모두 완료되었습니다!",

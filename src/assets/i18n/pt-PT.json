@@ -108,7 +108,7 @@
     "concerns": "Se você tiver dúvidas sobre algum item em sua bagagem, por favor entre em contato com um funcionário da empresa.",
     "fullPrivacyPolicy": "Política de privacidade completa",
     "importantNotice": "Aviso Importante",
-    "messageLegal": "Aerovías de México S.A. de C.V. (\"Aeromexico\"), con domicilio en Avenida Paseo de la Reforma No. 243, Piso 25, Colonia Cuauhtémoc, Alcaldía Cuauhtémoc, C.P. 06500, en la Ciudad de México, CDMX, tratará sus datos personales para proporcionarle la información que nos solicita y prestarle los servicios de transporte aéreo que contrata con nosotros, así como para fines, administrativos, estadísticos, publicitarios,  mercadotécnicos  y de prospección comercial.  Usted puede conocer nuestro aviso de privacidad integral para clientes en nuestro sitio oficial www.aeromexico.com/es-mx/informacion-legal",
+    "messageLegal": "Aerovías de México S.A. de C.V.  with address at Avenida Paseo de la Reforma No. 243 Piso 25, Colonia Cuauhtémoc, Alcaldia Cuauhtémoc, 06500, Mexico City, Mexico (\"Aeromexico\") will process your personal data in order to deliver you the certain information you are requiring us and for the provision of air transportation services that you are hiring with us. Aeromexico will also process your personal data for administrative, statistical, marketing, advertising and commercial research purposes. For further information, you may access to our “Comprehensive Privacy Notice for Customers” at our official Website www.aeromexico.com/en-us/legal-information",
     "prohibitedItems": "Itens proibídos",
     "readFullPrivacy": "LEIA A POLÍTICA DE PRIVACIDADE COMPLETA"
   },
@@ -303,6 +303,7 @@
     "addBagsExtra": "Adicione sua bagagem extra",
     "subtitle": "Malas cujas dimensões não excedam 158 cm lineares",
     "buttonPolicyBags": "VER POLÍTICA DE BAGAGEM",
+    "carryOnaddLabel": "Adicionar +5kg",
     "banner": {
       "classic": {
         "normal": "Adquira aqui sua <b>bagagem de 25 kg</b>. Lembre-se que a bagagem de mão não pode ser despachada.",
@@ -781,7 +782,11 @@
     "en": "Partida em",
     "printingBoardingPasses": "Imprimindo Cartões de Embarque",
     "count": "de {{total}}",
-    "message": ""
+    "message": "",
+    "drop" : "Despacho de Bagagem",
+    "seat" : "ALTERAR ASSENTO",
+    "print" : "Imprimir Cartão de Embarque",
+    "FINALIZE":"FINALIZAR"
   },
   "baggageDropOff": {
     "title": "Você está pronto!",
