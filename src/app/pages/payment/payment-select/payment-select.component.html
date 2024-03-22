@@ -33,7 +33,7 @@
     <p class="fs-32px">{{ 'cartEdit.yourCart' | translate }}</p>
     <div class="AMPaymenSelect_items">
       <div class="AMPaymenSelect_item fs-22px" *ngFor="let item of cart?.items">
-        <div>{{ item.quantity }} {{ item.type }}</div>
+        <div>{{ item.quantity }} {{ item.type  | translate}}</div>
         <div>{{ item.subtotal | currency }}<span class="fw-ultra-light fs-14px ms-1">{{ item.currencyCode }}</span></div>
       </div>
     </div>

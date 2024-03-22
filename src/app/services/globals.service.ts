@@ -33,7 +33,7 @@ export class GlobalsService {
         text: 'Français'
       },
       {
-        id: 'nl-NL',
+        id: 'du-NL',
         text: 'Nederlands'
       },
       {

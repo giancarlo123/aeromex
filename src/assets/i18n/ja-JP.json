@@ -835,7 +835,9 @@
     "printingRecipt": "領収証の印刷中",
     "overweightSuccess": "超過料金の支払いに成功",
     "overweightregistered": "登録された重量",
-    "overweightPaid": "超過料金払い済み"
+    "overweightPaid": "超過料金払い済み",
+    "bagsTitle":"Bags extra",
+    "bagsWeight":"Extra weight"
   },
   "cartEdit": {
     "yourCart": "お客様のカート",
