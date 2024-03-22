@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { TYPE_CART_PURCHARSE } from '../enums/cart.enum';
-import { CartRequestPNRInt, BagPassangerInt, AncillariesCartInt, AncillaryCartInt, BookedCartInt } from '@interfaces/';
+import { CartRequestPNRInt, BagPassangerInt, AncillariesCartInt, AncillaryCartInt, BookedCartInt, SegmentsChoicesCartInt, SegmentChoiceCartInt } from '@interfaces/';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '@env/environment';
 import { GlobalsService } from './globals.service';
-import { SeatPassangerEstatus, StatusBag, TypeBagsWeight } from '@app/enums';
+import { SeatPassangerEstatus, StatusBag } from '@app/enums';
 import { PassengerService } from './passenger.service';
 import { Passenger, Reservation } from '@app/models';
 @Injectable({
@@ -325,6 +325,51 @@ export class CartService {
       cartId: null,
       travelerInfo: {
         _collection: bookedCartInts,
+        _meta: { class: 'BookedTravelerCollection' }
+      },
+      _meta: { class: 'CartPNRUpdate' }
+    };
+    return postData;
+  }
+
+  buildCartSeats(): CartRequestPNRInt {
+    const passengers = this._passengerService.getPassengerSelection();
+    let bookedsCartInts = [];
+    for(let passenger of passengers){
+      let segmentChoices: SegmentsChoicesCartInt = { _meta: { class: 'BookedSegmentChoiceCollection' }, _collection: [] };
+      const seatsToPay = passenger.seats.filter(seat=> seat.status == SeatPassangerEstatus.PENDING_PAYMENT);
+      for (let seat of seatsToPay) {
+        const segmentChoiceCartInt: SegmentChoiceCartInt = {
+          _meta: { class: 'SegmentChoice' },
+          segmentCode: seat.segmentCode,
+          seatSelectionFee: null,
+          seat: {
+            _meta : {class : 'SeatChoiceUpsell'},
+            code : seat.code,
+            type: seat.type,
+            currency: seat.currency
+          }
+        };
+        segmentChoices._collection.push(segmentChoiceCartInt);
+      }
+
+      const bookedCartInts: BookedCartInt = {
+        _meta: {
+          class: 'BookedTraveler',
+        },
+        id: passenger.id,
+        isSelectedToCheckin: true,
+        ancillaries: null,
+        segmentChoices: segmentChoices,
+      }
+
+      bookedsCartInts.push(bookedCartInts);
+    }
+
+    let postData: CartRequestPNRInt = {
+      cartId: null,
+      travelerInfo: {
+        _collection: bookedsCartInts,
         _meta: { class: 'BookedTravelerCollection' }
       },
       _meta: { class: 'CartPNRUpdate' }

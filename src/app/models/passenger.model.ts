@@ -715,27 +715,28 @@ export class Passenger {
     }
 
     this.seats = [{
-      "code": "7D",
+      "code": "11D",
       "currency": {
-          "_meta": {
-              "class": "CurrencyValue"
-          },
-          "currencyCode": "MXN",
-          "base": 491,
-          "taxDetails": {
-              "MXA": 79
-          },
-          "totalTax": 79,
-          "taxDetailsRefundable": {},
-          "totalTaxRefundable": 0,
-          "subTotal": 0,
-          "total": 570,
-          "totalCPPoints": 0
+        "_meta": {
+            "class": "CurrencyValue"
+        },
+        "currencyCode": "MXN",
+        "base": 232,
+        "taxDetails": {
+            "MXA": 38
+        },
+        "totalTax": 38,
+        "taxDetailsRefundable": {},
+        "totalTaxRefundable": 0,
+        "subTotal": 0,
+        "total": 270,
+        "totalCPPoints": 0
       },
       "status": 3,
       "paidSeat": false,
       "paymentDue": false,
-      "segmentCode": "MEX_CUN_AM_2024-03-16_1055"
+      "type": "PREFERRED_UPGRADE",
+      "segmentCode": "MEX_CUN_AM_2024-03-22_1455"
   }]
   }
 

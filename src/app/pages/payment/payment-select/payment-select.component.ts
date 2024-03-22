@@ -112,17 +112,17 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
         this.sendBagsToCart();
         break;
       case TYPE_CART_PURCHARSE.EXTRA_WEIGHT:
-        this.buildCartExtraWeight();
+        this.sendCartExtraWeight();
         break;
       case TYPE_CART_PURCHARSE.EXTRA_WEIGHT_CARRY_ON:
-        this.buildCarryOnExraWeight();
+        this.sendCarryOnExraWeight();
         break;
       case TYPE_CART_PURCHARSE.ONLY_SEATS:
-
+        this.sendSeatsToCart();
         break;
-
       case TYPE_CART_PURCHARSE.SEATS_AND_BAGS:
-
+        this.sendBagsToCart();
+        this.sendSeatsToCart();
         break;
     }
   }
@@ -131,17 +131,20 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
     this.cartPnrUpdate(this._cartService.buildCartBags());
   }
 
-  buildCartExtraWeight() {
+  sendCartExtraWeight() {
     this.cartPnrUpdate(this._cartService.buildCartExtraWeight(this.reservation));
   }
 
-  buildCarryOnExraWeight() {
+  sendCarryOnExraWeight() {
     this.cartPnrUpdate(this._cartService.buildCarryOnExraWeight(this.reservation));
+  }
+
+  sendSeatsToCart(){
+    this.cartPnrUpdate(this._cartService.buildCartSeats());
   }
 
   sendRemoveCartPurcharse() {
     const typeCartPurcharse = this._cartService.getTypeCartPurchase();
-    debugger
     switch (typeCartPurcharse) {
       case TYPE_CART_PURCHARSE.ONLY_BAGS:
         this._cartService.removeBagsToCart();
