@@ -138,6 +138,11 @@ export class ReviewSeatsComponent implements OnInit {
     let passengersSelect = this.passengers.find((selected) => selected.checkinSelected == true && !selected.checkinStatus);
     return passengersSelect ? true : false;
   }
+
+  get hasSeatToPay(){
+    let existsSeatsToPay = this.passengers.find(passenger => passenger.seats.find(seat=> seat.status == SeatPassangerEstatus.PENDING_PAYMENT));
+    return existsSeatsToPay ? true : false;
+  }
   //#endregion Functions internals
 
   //#region Apis
@@ -166,7 +171,11 @@ export class ReviewSeatsComponent implements OnInit {
     if(this.hasPassengerToCheckIn){
       this._router.navigate(['/review-bags/bagSelection']);
     }else{
-      this._router.navigate(['/printingBoardinPasses2']);
+      if(this.hasSeatToPay){
+        this._router.navigate(['/payment/paymentSelect']);
+      }else{
+        this._router.navigate(['/printingBoardinPasses2']);
+      }
     }
   }
 }
