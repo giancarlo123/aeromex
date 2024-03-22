@@ -5,7 +5,7 @@
   [showSkyPriority]="false"
   [status]="80">
 </app-navbar>
-<div class="EditCart">
+<div class="EditCart" [appAmInactive]="'xl'">
   <div class="EditCart-title fs-32px">
     {{ 'cartEdit.yourCart' | translate }}
   </div>
@@ -43,7 +43,6 @@
   [showBack]="true"
   [showContinue]="false"
   [showTotal]="true"
-  textOnBack="back"
   [totalFooter]="this.cart?.total"
   [currencyCode]="this.cart?.currencyCode"
 ></app-am-footer>

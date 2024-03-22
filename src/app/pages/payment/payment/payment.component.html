@@ -5,10 +5,10 @@
   [showStartOver]="true"
   >
 </app-navbar>
-<div class="AMPayment--wrapper">
+<div class="AMPayment--wrapper" [appAmInactive]="'xxl'">
   <div class="AMPayment--content">
     <am-show-video [fileName]="fileVideo"></am-show-video>
-    <p class="fs-52px text-am-white"> {{ 'payment.insertYourCard' }}</p>
+    <p class="fs-52px text-am-white"> {{ 'payment.insertYourCard' | translate}}</p>
   </div>
 </div>
 <app-am-footer

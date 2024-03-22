@@ -38,6 +38,25 @@
   "nextToCounter": "Para continuar con la documentación de tu equipaje acude a mostrador.",
   "goBack": "REGRESAR",
   "iAgree": "SÍ, ESTOY DE ACUERDO",
+  "January": "Enero",
+  "February": "Febrero",
+  "March": "Marzo",
+  "April": "Abril",
+  "May": "Mayo",
+  "June": "Junio",
+  "July": "Julio",
+  "August": "Agosto",
+  "September": "Septiembre",
+  "October": "Octubre",
+  "November": "Noviembre",
+  "December": "Diciembre",
+  "CONTINUE": "CONTINÚE",
+  "cuidado": "cuidado",
+  "itineraryLookupOptions": {
+    "enter_destination_airport_flightNumber": "Ingresa la ciudad de destino, aeropuerto o número de vuelo",
+    "name": "Nombre",
+    "last_name": "Apellido"
+  },
   "flightInfo": {
     "cancelled": "Este vuelo fue cancelado. Obtén ayuda en un mostrador de Aeroméxico.",
     "final": "No se pudo realizar su check-in, por favor diríjase a un mostrador.",
@@ -47,6 +66,8 @@
     "flight": "Vuelo",
     "date": "Fecha",
     "board": "Aborde",
+    "On_Time": "A tiempo",
+    "Duration": "Duración",
     "labelOnlyMexican": "Al terminar de utilizar el quiosco, deberás dirigirte con un agente ubicado cerca del mostrador para llenar un formato estadístico. Solo aplica para viajeros mexicanos."
   },
   "flightInfoselect": {
@@ -338,7 +359,8 @@
       },
       "footer": {
         "passenger": "Equipaje de mano total",
-        "price": "Precio"
+        "price": "Precio",
+        "withoutBaggage": "CONTINUA SIN EQUIPAJE"
       },
       "footer-extas": {
         "redeem": "Algunos pasajeros cuentan con una maleta sin costo de 25 kg. Redímelas ahora."

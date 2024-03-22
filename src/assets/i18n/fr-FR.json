@@ -32,17 +32,34 @@
   "ticketNumber": "Numéro de billet",
   "space": "Espace",
   "startOver": "Recommencer",
+  "CONTINUE": "CONTINUER",
+  "January": "Janvier",
+  "February": "Février",
+  "March": "Mars",
+  "April": "Avril",
+  "May": "Mai",
+  "June": "Juin",
+  "July": "Juillet",
+  "August": "Août",
+  "September": "Septembre",
+  "October": "Octobre",
+  "November": "Novembre",
+  "December": "Décembre",
 
   "menuPassengerSelection": {
     "title": "Que voulez-vous faire?"
   },
   "close": "Fermer",
   "accept": "Accepter",
-  "privacyPolicy": "Politique de confidentialité",
   "important": "Important",
   "nextToCounter": "Pour continuer à enregistrer vos bagages, rendez-vous au comptoir.",
   "goBack": "RETOUR",
   "iAgree": "J'ACCEPTE",
+  "itineraryLookupOptions": {
+    "enter_destination_airport_flightNumber": "Saisissez une destination, un aéroport ou un numéro de vol",
+    "name": "Nom",
+    "last_name": "Nom de famille"
+  },
   "flightInfo": {
     "cancelled": "Ce vol a été annulé. Demandez assistance auprès d'un comptoir Aeromexico.",
     "final": "Il est impossible de produire votre documentation, veuillez vous rendre à un guichet.",
@@ -52,6 +69,8 @@
     "flight": "Vol",
     "date": "Date",
     "board": "Tableau",
+    "On_Time": "À l'heure",
+    "Duration": "Durée",
     "labelOnlyMexican": "Lorsque vous avez fini d'utiliser le kiosque, vous devez vous présenter à un agent situé près du comptoir pour remplir un formulaire statistique. Applicable uniquement aux voyageurs mexicains."
   },
   "flightInfoselect": {
@@ -345,7 +364,8 @@
       },
       "footer": {
         "passenger": "Total bagages à main",
-        "price": "Prix"
+        "price": "Prix",
+        "withoutBaggage": "CONTINUER SANS BAGAGE"
       },
       "footer-extas": {
         "redeem": "Certains passagers bénéficient d'une valise gratuite de 25 kg. Échangez-les maintenant."
@@ -390,6 +410,7 @@
     "add_FF_number": "Ajouter un numéro de voyageur fréquent",
     "ADD": "Ajouter",
     "fee": "Frais",
+    "not_eligible": "Inéligible à l'enregistrement au kiosque. Veuillez consulter un comptoir de service.",
     "passengerButton": {
       "check_in_complete": "Enregistrement complet",
       "minor": "Mineure",
@@ -547,12 +568,6 @@
     "showUSPerson": "Show USPerson",
     "store": "Store",
     "showSeatMap": "Show Seat Map"
-  },
-  "passengerSelection": {
-    "select_pax_checking_in": "Touchez les noms à sélectionner",
-    "add_FF_number": "Ajouter un numéro d'identification de voyageur individuel ou d'entreprise",
-    "ADD": "Ajouter",
-    "not_eligible": "Inéligible à l'enregistrement au kiosque. Veuillez consulter un comptoir de service."
   },
   "errors":{
     "pnrLookup":{

@@ -17,6 +17,7 @@ import { TypesErrors } from "@enums/errors.enum";
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import { AdvertisingService } from '@app/services/advertising.service';
 import moment from "moment";
+import { TimerEnum } from '@app/enums/timer.enum';
 @Component({
   standalone: true,
   selector: 'app-initial',
@@ -44,6 +45,7 @@ export class InitialComponent implements OnInit, OnDestroy {
   cmsSuscribe: Subscription;
   subs: Subscription[] = [];
   slidesLang = [];
+  TimerEnum = TimerEnum;
 
   constructor(
     private _router: Router,
@@ -78,7 +80,6 @@ this._globalService.language$.subscribe( {
       this.subtitle2 = value.textBenefit2;
     });
     this.subs.push(cmsSuscribe)
-
 
     //this.changeLangServ.start();
     this.initDevice();
@@ -205,4 +206,5 @@ this._globalService.language$.subscribe( {
     this._router.navigate(['pnr-lookup']);
     // this.translate.use(this.languages.currentLang);
   }
+
 }

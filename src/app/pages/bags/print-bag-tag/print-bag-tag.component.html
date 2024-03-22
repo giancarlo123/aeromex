@@ -2,8 +2,12 @@
     [showShortIcon]="true"
     [showStartOver]="true"
 ></app-navbar>
-<div class="PrintBagTag d-flex flex-column text-center">
+<div
+class="PrintBagTag d-flex flex-column text-center"
+appAmInactive="xxl"
+>
     <div class="PrintBagTag-title row w-100">
+
         <span class="fs-85px" *ngIf="printingTag">
             {{'printBagTag.print' | translate}}
         </span>
@@ -12,15 +16,21 @@
         </span>
     </div>
     <div class="PrintBagTag-imgPrinter row w-100">
-        <div class="PrintBagTag-contentPrinter">
-            <img alt="" class="PrintBagTag-onlyImage" src="../../../../assets/images/kiosk-print.svg" />
-            <img alt="" class="PrintBagTag-checked" *ngIf="!printingTag" src="../../../../assets/images/checked.svg" />
-        </div>
+      <div>
+        <button
+          (click)="openModalMagnifyVideo()"
+        >
+          <img src="assets/images/expandArrows.svg" alt="expand">
+        </button>
+        <video src="assets/video/AMKiosco-BagTag.webm"
+          autoplay controls
+        ></video>
+      </div>
     </div>
     <div class="PrintBagTag-descriptionBag row w-100">
         <span class="PrintBagTag-textDescription">
             <span class="fs-45px">
-                <b>{{ passenger.displayName }}</b> {{'printBagTag.description' | translate}}
+                <b>{{ passenger.displayName }}</b> {{'printBagTag.description' | translate: { countBag: countBag, totalBags: totalBags} }}
             </span>
             <span class="fs-28px" style="width: 716px;">
                 {{'printBagTag.video' | translate}}
