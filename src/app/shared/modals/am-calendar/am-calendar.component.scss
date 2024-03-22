@@ -30,10 +30,10 @@
 .AmCalendar-days {
     display: flex;
     flex-direction: column;
-    width: 850px;
+    width: 840px;
     max-height: 645px;
-    overflow-y: scroll;
-    overflow-x: hidden;
+    /* overflow-y: scroll;
+    overflow-x: hidden; */
 }
 
 .AmCalendar-monthName {

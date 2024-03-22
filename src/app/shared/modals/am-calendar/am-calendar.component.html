@@ -9,34 +9,32 @@
       [currentDate]="currentDate"
       ></am-calendar-month>
     </div>
-    <div class="AmCalendar-days">
-      <span class="AmCalendar-monthName fs-24px lh-32px fw-medium-x">
-        {{ currentMonthName }}
-      </span>
-      <div class="AmCalendar-contentDays">
-        <table class="AmCalendar-table">
-          <thead>
-            <tr>
-              <th class="fs-24px fw-regular lh-32px"
-                *ngFor="let dayWeek of ['Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab', 'Dom']"
-              >
-                {{ dayWeek }}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let week of calendarMatrix">
-              <td *ngFor="let day of week">
-                <am-calendar-item
-                  class="AmCalendar-dayItem"
-                  [calendar]="day"
-                  [currentDate]="currentDate"
-                ></am-calendar-item>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+    <app-am-scroll>
+      <div class="AmCalendar-days">
+        <span class="AmCalendar-monthName fs-24px lh-32px fw-medium-x">
+          {{ currentMonthName }}
+        </span>
+        <div class="AmCalendar-contentDays">
+          <table class="AmCalendar-table">
+            <thead>
+              <tr>
+                <th class="fs-24px fw-regular lh-32px"
+                  *ngFor="let dayWeek of ['Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab', 'Dom']">
+                  {{ dayWeek }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let week of calendarMatrix">
+                <td *ngFor="let day of week">
+                  <am-calendar-item class="AmCalendar-dayItem" [calendar]="day"
+                    [currentDate]="currentDate"></am-calendar-item>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
+    </app-am-scroll>
   </div>
 </div>
