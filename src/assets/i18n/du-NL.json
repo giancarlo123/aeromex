@@ -1,4 +1,9 @@
 {
+  "CLOSED": "Gesloten",
+  "On Time": "Op tijd",
+  "Delayed": "Vertraagd",
+  "Cancelled": "Geannuleerd",
+  "Boarding": "Boarding",
   "touchScreen": "AANRAKING OM TE BEGINNEN",
   "textBaggege": "Een extra koffer voor al je reizen",
   "textBaggege2": "Met uw Sántander Aeroméxico-kaart ontvangt u dit en meer voordelen.",
@@ -37,19 +42,6 @@
   "important": "Belangrijk",
   "nextToCounter": "Om uw bagage verder te controleren, gaat u naar de balie.",
   "CONTINUE": "DOORGAAN",
-  "January": "Januari",
-  "February": "Februari",
-  "March": "Maart",
-  "April": "April",
-  "May": "Mei",
-  "June": "Juni",
-  "July": "Juli",
-  "August": "Augustus",
-  "September": "September",
-  "October": "Oktober",
-  "November": "November",
-  "December": "December",
-
   "goBack": "GA TERUG",
   "iAgree": "IK GA AKKOORD",
   "itineraryLookupOptions": {
@@ -66,9 +58,13 @@
     "flight": "Vlucht",
     "date": "Datum",
     "board": "Bord",
-    "On_Time": "Op tijd",
+    "labelOnlyMexican": "Wanneer u klaar bent met het gebruik van de kiosk, moet u naar een agent in de buurt van de balie gaan om een statistisch formulier in te vullen. Alleen van toepassing op Mexicaanse reizigers.",
     "Duration": "Duur",
-    "labelOnlyMexican": "Wanneer u klaar bent met het gebruik van de kiosk, moet u naar een agent in de buurt van de balie gaan om een statistisch formulier in te vullen. Alleen van toepassing op Mexicaanse reizigers."
+    "Hour": "uur,",
+    "Hours": "uur,",
+    "Minute": "minuut",
+    "Minutes": "minuten",
+    "On_Time": "Op tijd"
   },
   "flightInfoselect": {
     "section": "Vlucht selectie",
@@ -100,7 +96,7 @@
     "concerns": "Als u twijfelt of u bepaalde dingen in uw bagage mee mag nemen, neem dan contact op met een van onze stafmedewerkers.",
     "fullPrivacyPolicy": "Volledige tekst van ons privacybeleid",
     "importantNotice": "Belangrijk Bericht",
-    "messageLegal": "Aerovías de México S.A. de C.V. (\"Aeromexico\"), con domicilio en Avenida Paseo de la Reforma No. 243, Piso 25, Colonia Cuauhtémoc, Alcaldía Cuauhtémoc, C.P. 06500, en la Ciudad de México, CDMX, tratará sus datos personales para proporcionarle la información que nos solicita y prestarle los servicios de transporte aéreo que contrata con nosotros, así como para fines, administrativos, estadísticos, publicitarios,  mercadotécnicos  y de prospección comercial.  Usted puede conocer nuestro aviso de privacidad integral para clientes en nuestro sitio oficial www.aeromexico.com/es-mx/informacion-legal",
+    "messageLegal": "Aerovías de México S.A. de C.V.  with address at Avenida Paseo de la Reforma No. 243 Piso 25, Colonia Cuauhtémoc, Alcaldia Cuauhtémoc, 06500, Mexico City, Mexico (\"Aeromexico\") will process your personal data in order to deliver you the certain information you are requiring us and for the provision of air transportation services that you are hiring with us. Aeromexico will also process your personal data for administrative, statistical, marketing, advertising and commercial research purposes. For further information, you may access to our “Comprehensive Privacy Notice for Customers” at our official Website www.aeromexico.com/en-us/legal-information",
     "prohibitedItems": "Verboden artikelen",
     "readFullPrivacy": "LEES DE VOLLEDIGE TEKST VAN ONS PRIVACYBELEID"
   },
@@ -298,6 +294,7 @@
     "addBagsExtra": "Voeg uw extra bagage toe",
     "subtitle": "Koffers waarvan de afmetingen niet groter zijn dan 158 strekkende cm ",
     "buttonPolicyBags": "ZIE BAGAGEBELEID",
+    "carryOnaddLabel": "Voeg +5kg toe",
     "banner": {
       "classic": {
         "normal": "Koop hier uw <b>bagage van 25 kg</b>. Houd er rekening mee dat handbagage niet kan worden ingecheckt.",
@@ -358,7 +355,8 @@
         "passenger": "Passagier",
         "detail": "handbagage",
         "price": "Prijs",
-        "bagsAddExtra": "VOEG EXTRA GEWICHT TOE"
+        "bagsAddExtra": "VOEG EXTRA GEWICHT TOE",
+        "news":"NEW!"
       },
       "footer": {
         "passenger": "Totale handbagage",
@@ -740,6 +738,10 @@
     "weatherIn": "HET WEER IN",
     "en": "En",
     "printingBoardingPasses": "Afdrukken Instapkaarten",
-    "count": "van {{total}}"
+    "count": "van {{total}}",
+    "drop" : "BAGAGE-AFGIFTE",
+    "seat" : "WIJZIG STOEL",
+    "print" : "Afdrukken boarding pass",
+    "FINALIZE":"AFRONDEN"
   }
 }
