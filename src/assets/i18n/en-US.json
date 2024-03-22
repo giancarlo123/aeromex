@@ -39,6 +39,24 @@
   "privacyPolicy": "Privacy Policy",
   "goBack": "GO BACK",
   "iAgree": "I AGREE",
+  "CONTINUE": "CONTINUE",
+  "January": "January",
+  "February": "February",
+  "March": "March",
+  "April": "April",
+  "May": "May",
+  "June": "June",
+  "July": "July",
+  "August": "August",
+  "September": "September",
+  "October": "October",
+  "November": "November",
+  "December": "December",
+  "itineraryLookupOptions": {
+    "enter_destination_airport_flightNumber": "Enter destination, airport or flight number",
+    "name": "Name",
+    "last_name": "Last Name"
+  },
   "flightInfo": {
     "cancelled": "This flight was cancelled. Get help at an Aeromexico counter.",
     "final": "Your check-in could not be made, please go to a counter.",
@@ -48,6 +66,8 @@
     "flight": "Flight",
     "date": "Date",
     "board": "Board",
+    "On_Time": "On Time",
+    "Duration": "Duration",
     "labelOnlyMexican": "When you finish using the kiosk, you must go to an agent located near the counter to fill out a statistical form. Only applicable for Mexican travelers."
   },
   "flightInfoselect": {

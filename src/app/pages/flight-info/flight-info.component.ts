@@ -16,7 +16,7 @@ import {SeatMap} from '@app/models/seatMap.model';
 import {CHECKIN_STATUS, FLIGHT_STATUS} from "@app/enums";
 import {Airports, FlightSummary, Passenger} from "@app/models";
 import { TimerEnum } from '@app/enums/timer.enum';
-
+import moment from 'moment';
 @Component({
   standalone: true,
   selector: 'app-flight-info',
@@ -44,6 +44,7 @@ export class FlightInfoComponent implements OnInit {
   isChecked = false;
   isCheckedd = false;
   passengersList:any;
+  dateDepartureFormat;
   @ViewChild('imageRef ', {static: false}) imageRef : ElementRef;
   TimerEnum = TimerEnum;
 
@@ -63,6 +64,8 @@ export class FlightInfoComponent implements OnInit {
     this.getPassengers(this.global.getPNRLookup());
     this.getSeapMap();
     this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary)
+   
+    
   }
 
   preparePage() {
@@ -71,11 +74,12 @@ export class FlightInfoComponent implements OnInit {
     this.selectedTrip = this.global.getSelectedTrip();
     this.reservation =  this.global.reservation;
     this.flightSummary = this.reservation.flightSummary;
+    this.dateDepartureFormat = moment(this.selectedTrip.estimatedDepartureTime, 'YYYY/MM/DD');
+    
     console.log("[FLIGHTSUMMARY]: ", this.flightSummary)
     if ( this.flightSummary.segments.legType !== 'NON-STOP') {
       this.connections = this.connectionCities;
     }
-
     // obtenemos lenguaje
     this.language = this.traslateService.currentLang;
     //obtenemos los aeropuertos
@@ -100,7 +104,7 @@ export class FlightInfoComponent implements OnInit {
         }
       });
     this.status = this.selectedTrip.flightStatus.replace('_', ' ')
-    console.log("[STATUS]: ", this.status)
+    console.log("[STATUS]: ", this.selectedTrip)
     this.flight = `${ this.selectedTrip.flightNumber}`
     // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
 
@@ -114,6 +118,27 @@ export class FlightInfoComponent implements OnInit {
     this.router.navigate(['/choose-passagers'])
   }
 
+ get dateDepartureYear() {
+    const year = this.dateDepartureFormat.format('YYYY');
+    return  year
+  }
+  get dateDepartureMonth() {
+    const month = this.dateDepartureFormat.format('MMMM');
+    return month
+  }
+
+  get dateDepartureDay() {
+    const day = this.dateDepartureFormat.format('D');
+    return day
+  }
+
+  get statusFlightCopy(){
+    let copyStatus = ''
+    if (this.selectedTrip.flightStatus == 'ON_TIME') {
+      copyStatus = 'flightInfo.On_Time'
+    }
+    return copyStatus
+  }
   onBack() {
     this.router.navigate(['/pnr-lookup']);
   }

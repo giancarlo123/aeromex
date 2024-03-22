@@ -38,6 +38,24 @@
   "nextToCounter": "",
   "goBack": "VOLTAR",
   "iAgree": "CONCORDO",
+  "CONTINUE": "CONTINUAR",
+  "January": "Janeiro",
+  "February": "Fevereiro",
+  "March": "Março",
+  "April": "Abril",
+  "May": "Maio",
+  "June": "Junho",
+  "July": "Julho",
+  "August": "Agosto",
+  "September": "Setembro",
+  "October": "Outubro",
+  "November": "Novembro",
+  "December": "Dezembro",
+  "itineraryLookupOptions": {
+    "enter_destination_airport_flightNumber": "Insira o destino, o aeroporto ou o número do voo",
+    "name": "Nome",
+    "last_name": "Sobrenome"
+  },
   "flightInfo": {
     "cancelled": "Este voo foi cancelado. Solicite assistência no balcão de atendimento da Aeroméxico.",
     "final": "Não é possível completar o seu processo de documentação, por favor vá para o balcão.",
@@ -47,6 +65,8 @@
     "flight": "Voo",
     "date": "Data",
     "board": "Quadro",
+    "On_Time": "Previsto",
+    "Duration": "Duração",
     "labelOnlyMexican": "Ao terminar de usar o quiosque, você deve ir a um agente localizado próximo ao balcão para preencher um formulário estatístico. Aplicável apenas para viajantes mexicanos."
   },
   "flightInfoselect": {
