@@ -21,7 +21,6 @@ export class AmFlightItineraryComponent implements OnInit {
     this.segments = this.segmentsModel._collection;
     this.isNonStop = this.segmentsModel.legType === 'NON-STOP';
     this.connections = this.connectionCities;
-
     const totalFlightTimeInHours = Number((this.segmentsModel.totalFlightTimeInMinutes / 60).toFixed(1));
     hours = Math.floor(totalFlightTimeInHours);
     minutes = Number(this.segmentsModel.totalFlightTimeInMinutes) % 60;

@@ -47,7 +47,8 @@
     "flight": "Voo",
     "date": "Data",
     "board": "Quadro",
-    "labelOnlyMexican": "Ao terminar de usar o quiosque, você deve ir a um agente localizado próximo ao balcão para preencher um formulário estatístico. Aplicável apenas para viajantes mexicanos."
+    "labelOnlyMexican": "Ao terminar de usar o quiosque, você deve ir a um agente localizado próximo ao balcão para preencher um formulário estatístico. Aplicável apenas para viajantes mexicanos.",
+    "duration": "Duração"
   },
   "flightInfoselect": {
     "section": "",

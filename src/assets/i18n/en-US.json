@@ -48,7 +48,8 @@
     "flight": "Flight",
     "date": "Date",
     "board": "Board",
-    "labelOnlyMexican": "When you finish using the kiosk, you must go to an agent located near the counter to fill out a statistical form. Only applicable for Mexican travelers."
+    "labelOnlyMexican": "When you finish using the kiosk, you must go to an agent located near the counter to fill out a statistical form. Only applicable for Mexican travelers.",
+    "duration": "Duration"
   },
   "flightInfoselect": {
     "section": "Flight selection",

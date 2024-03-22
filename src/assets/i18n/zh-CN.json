@@ -47,7 +47,8 @@
     "flight": "航班",
     "date": "日期",
     "board": "董事會",
-    "labelOnlyMexican": "當您使用完自助服務終端後，您必須前往櫃檯附近的代理處填寫統計表。僅適用於墨西哥旅客。"
+    "labelOnlyMexican": "當您使用完自助服務終端後，您必須前往櫃檯附近的代理處填寫統計表。僅適用於墨西哥旅客。",
+    "duration": "期間"
   },
   "flightInfoselect": {
     "section": "选择航班",

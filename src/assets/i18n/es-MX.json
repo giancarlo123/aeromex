@@ -47,7 +47,8 @@
     "flight": "Vuelo",
     "date": "Fecha",
     "board": "Aborde",
-    "labelOnlyMexican": "Al terminar de utilizar el quiosco, deberás dirigirte con un agente ubicado cerca del mostrador para llenar un formato estadístico. Solo aplica para viajeros mexicanos."
+    "labelOnlyMexican": "Al terminar de utilizar el quiosco, deberás dirigirte con un agente ubicado cerca del mostrador para llenar un formato estadístico. Solo aplica para viajeros mexicanos.",
+    "duration": "Duración"
   },
   "flightInfoselect": {
     "section": "Selección de vuelo",

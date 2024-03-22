@@ -49,7 +49,8 @@
     "flight": "비행",
     "date": "날짜",
     "board": "보드",
-    "labelOnlyMexican": "키오스크 사용을 마치면 카운터 근처에 있는 직원에게 가서 통계 양식을 작성해야 합니다. 멕시코 여행자에게만 해당됩니다."
+    "labelOnlyMexican": "키오스크 사용을 마치면 카운터 근처에 있는 직원에게 가서 통계 양식을 작성해야 합니다. 멕시코 여행자에게만 해당됩니다.",
+    "duration": "지속"
   },
   "flightInfoselect": {
     "section": "비행 선택",
@@ -470,7 +471,7 @@
     },
     "emergency-contact":{}
   },
-  
+
   "passengerSelection": {
     "select_pax_checking_in": "탑승객 이름을 선택하십시오",
     "add_FF_number": "개인 혹은 법인 마일리지 카드 번호를 입력하세요",

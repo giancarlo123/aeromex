@@ -52,7 +52,8 @@
     "flight": "Vol",
     "date": "Date",
     "board": "Tableau",
-    "labelOnlyMexican": "Lorsque vous avez fini d'utiliser le kiosque, vous devez vous présenter à un agent situé près du comptoir pour remplir un formulaire statistique. Applicable uniquement aux voyageurs mexicains."
+    "labelOnlyMexican": "Lorsque vous avez fini d'utiliser le kiosque, vous devez vous présenter à un agent situé près du comptoir pour remplir un formulaire statistique. Applicable uniquement aux voyageurs mexicains.",
+    "duration": "Durée"
   },
   "flightInfoselect": {
     "section": "Sélection de vol",
