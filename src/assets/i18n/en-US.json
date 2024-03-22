@@ -368,7 +368,8 @@
       },
       "footer": {
         "passenger": "Total hand luggage",
-        "price": "Price"
+        "price": "Price",
+        "withoutBaggage": "CONTINUE WITHOUT BAGS"
       },
       "footer-extas": {
         "redeem": "Some passengers have a free 25 kg suitcase. Redeem them now."

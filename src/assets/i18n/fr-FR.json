@@ -375,7 +375,8 @@
       },
       "footer": {
         "passenger": "Total bagages à main",
-        "price": "Prix"
+        "price": "Prix",
+        "withoutBaggage": "CONTINUER SANS BAGAGE"
       },
       "footer-extas": {
         "redeem": "Certains passagers bénéficient d'une valise gratuite de 25 kg. Échangez-les maintenant."
