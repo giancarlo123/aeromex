@@ -362,7 +362,8 @@
       },
       "footer": {
         "passenger": "Totale handbagage",
-        "price": "Prijs"
+        "price": "Prijs",
+        "withoutBaggage": "GA VERDEER ZONDER BAGAGE"
       },
       "footer-extas": {
         "redeem": "Sommige passagiers krijgen gratis een koffer van 25 kg. Wissel ze nu in."
