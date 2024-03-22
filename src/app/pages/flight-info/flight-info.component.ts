@@ -62,8 +62,8 @@ export class FlightInfoComponent implements OnInit {
     this.getPassengers(this.global.getPNRLookup());
     this.getSeapMap();
     this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary)
-   
-    
+
+
   }
 
   preparePage() {
