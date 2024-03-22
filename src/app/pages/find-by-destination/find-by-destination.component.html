@@ -1,10 +1,10 @@
 <app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
-<section class="d-flex flex-column justify-content-center text-am-white" >
+<section class="d-flex flex-column justify-content-center text-am-white" [appAmInactive]="'md'" >
     <div class="m-5">
         <!-- Input código de reservación appAmInactive -->
         <form class="am-form" novalidate [formGroup]="destinationFromGroup">
             <div class="form-group">
-                <label class="text-left fs-28px opacity-75" for="searchInput">Enter the destination city, airport or flight number</label>
+                <label class="text-left fs-28px opacity-75" for="searchInput">{{ 'itineraryLookupOptions.enter_destination_airport_flightNumber' | translate}}</label>
                 <div class="input-group input-group-size mb-3">
                     <input
                         appAmKeyboard
@@ -51,7 +51,7 @@
             </div>
             <div class="form-row am-namesInputs" *ngIf="isSelectAirport === true">
                 <div class="form-group mr-3">
-                    <label class="fs-28px opacity-75" for="name">Name</label>
+                    <label class="fs-28px opacity-75" for="name">{{ 'itineraryLookupOptions.name' | translate }}</label>
                     <div class="">
                         <input
                             appAmKeyboard
@@ -74,7 +74,7 @@
                     </div>
                 </div>
                  <div class="form-group ml-3">
-                    <label class="fs-28px opacity-75" for="lastName">Last Name</label>
+                    <label class="fs-28px opacity-75" for="lastName">{{ 'itineraryLookupOptions.last_name' | translate }}</label>
                     <div class="">
 
                         <input

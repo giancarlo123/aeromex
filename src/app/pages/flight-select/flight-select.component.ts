@@ -11,6 +11,7 @@ import { Reservation } from '@app/models/reservation.model';
 import { Segment } from '@app/models/cart/segment.model';
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
   standalone: true,
@@ -39,7 +40,10 @@ export class FlightSelectComponent implements OnInit {
   trip: any
   departingFlight: any;
   returningFlight: any;
+  selected= false
   @ViewChild('imageRef ', { static: false }) imageRef: ElementRef;
+  TimerEnum = TimerEnum;
+
   constructor(
     private router: Router,
     private traslateService: TranslateService,
@@ -150,9 +154,10 @@ export class FlightSelectComponent implements OnInit {
   }
 
   validateFlight(type) {
-    this.selectedFlight = type
+    this.selectedFlight = type;
+    setTimeout(()=>{this.selected = true}, 0)
     // let trip: any = this.global.getPNRLookup()
-    console.log(this.trip[0].segments, 'this.selectedTrip')
+    console.log(this.trip[0].segments, 'this.selectedTrip', this.selectedFlight)
     let tripSelected: null | Segment = null
     if (type == 'returning') {
       tripSelected = this.trip[1].segments[0];

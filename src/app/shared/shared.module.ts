@@ -24,7 +24,7 @@ import { AmRowSeatComponent } from '@components/am-row-seat/am-row-seat.componen
 import { AmColumnSeatComponent } from '@components/am-column-seat/am-column-seat.component';
 import { WaitModalComponent } from '@modals/wait-modal/wait-modal.component';
 import { AmSelectPassengerComponent } from '@components/am-select-passenger/am-select-passenger.component'
-import { AMPMPipe, LoyaltyProgramsPipe } from '@pipes/loyalty-programs.pipe';
+import { AMPMPipe, LocalizedDatePipe, LoyaltyProgramsPipe } from '@pipes/loyalty-programs.pipe';
 import { ShortUUIDPipe } from '@pipes/short-uuid.pipe';
 import { AmShowVideoComponent } from './components/am-show-video/am-show-video.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -81,7 +81,7 @@ import { AmScrollDirective } from '@app/directives/am-scroll-directive';
 import { AmCalendarComponent } from './modals/am-calendar/am-calendar.component';
 import { AmCalendarItemComponent } from './components/am-calendar/am-calendar-item/am-calendar-item.component';
 import { AmCalendarMonthComponent } from './components/am-calendar/am-calendar-month/am-calendar-month.component';
-
+import { MagnifyVideoModalComponent } from './modals/magnify-video-modal/magnify-video-modal.component';
 @NgModule({
   declarations: [
     NavbarComponent,
@@ -167,7 +167,9 @@ import { AmCalendarMonthComponent } from './components/am-calendar/am-calendar-m
     AmScrollDirective,
     AmCalendarComponent,
     AmCalendarItemComponent,
-    AmCalendarMonthComponent
+    AmCalendarMonthComponent,
+    MagnifyVideoModalComponent,
+    LocalizedDatePipe
   ],
     exports: [
         NavbarComponent,
@@ -246,7 +248,9 @@ import { AmCalendarMonthComponent } from './components/am-calendar/am-calendar-m
         AmScrollDirective,
         AmCalendarComponent,
         AmCalendarItemComponent,
-        AmCalendarMonthComponent
+        AmCalendarMonthComponent,
+        MagnifyVideoModalComponent,
+        LocalizedDatePipe
     ],
   imports: [
     TranslateModule,

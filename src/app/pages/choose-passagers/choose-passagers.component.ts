@@ -15,7 +15,8 @@ import { PassengerService } from '@app/services/passenger.service';
 import { PAX_TYPE } from '@app/enums';
 import { AdminService } from "@services/admin.service";
 import { TimerEnum } from '@app/enums/timer.enum';
-
+import { messages } from '@utils/constants/messagesWarnings'
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   standalone: true,
   selector: 'app-choose-passagers',
@@ -52,7 +53,8 @@ export class ChoosePassagersComponent implements OnInit {
     private fb: UntypedFormBuilder,
     private apiService: ApiService,
     private _passengerService: PassengerService,
-    private adminService: AdminService
+    private adminService: AdminService,
+    private _translateService: TranslateService,
   ) { }
 
   ngOnInit(): void {
@@ -208,11 +210,18 @@ export class ChoosePassagersComponent implements OnInit {
   openFrecuentFlyerModal() {
     // this._passengerService.setPassengerSelection(this.passengers);
     let selected = this.passengers.find((selected) => selected.checkinSelected === true);
+    let titleError = '';
+    let messageError = '';
+    const warning =  messages.find(x => x._warningDescription == 'warning selection passengers')
+    const currentLanguage = this._translateService.currentLang.replace("-", "_")
+    titleError = warning && warning[currentLanguage].title;
+    messageError = warning && warning[currentLanguage].message;
+
     if (selected) {
       this.router.navigate(['/frequent-flyer']);
     }
     else {
-      this.messages.errorMessage({ title: 'Cuidado', text: 'Debe seleccionar una pasajero' });
+      this.messages.errorMessage({ title: titleError, text: messageError });
     }
 
   }

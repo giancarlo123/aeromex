@@ -1,3 +1,4 @@
+@import "variables";
 .PrintBagTag-title {
     color: #FFF;
     height: 86px;
@@ -8,6 +9,34 @@
     display: flex;
     justify-content: center;
     margin-top: 59px;
+  div {
+    border-radius: 15px;
+    border: 9px solid #007cc2;
+    height: 396px;
+    overflow: hidden;
+    position: relative;
+    width: 691px;
+
+    button {
+      background: rgba($am-blue, 0.5);
+      border-radius: 100px;
+      border: none;
+      height: 67px;
+      right: 30px;
+      position: absolute;
+      top: 15px;
+      width: 68px;
+      z-index: 1;
+    }
+
+    video {
+      position: absolute;
+      height: 379px;
+      top: 0;
+      left: 0;
+      width: 675px;
+    }
+  }
 }
 
 .PrintBagTag-contentPrinter {

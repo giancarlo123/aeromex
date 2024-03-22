@@ -33,7 +33,7 @@ export class GlobalsService {
         text: 'Français'
       },
       {
-        id: 'nl-NL',
+        id: 'du-NL',
         text: 'Nederlands'
       },
       {
@@ -284,7 +284,7 @@ export class GlobalsService {
   }
 
   buildReprintBoardingPassInput() {
-    const passengerIds = this.getPassengers()?.map(x => x.id);
+    const passengerIds = this.getPassengers()?.map(x => x.id).filter(id => id != null);
     return {
       pnrCode: this.reservation.pnr,
       language: this._traslateService.currentLang,

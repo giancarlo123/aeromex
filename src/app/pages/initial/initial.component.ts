@@ -18,6 +18,7 @@ import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import moment from "moment";
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AmCalendarComponent } from '@app/shared/modals/am-calendar/am-calendar.component';
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
   standalone: true,
@@ -45,6 +46,8 @@ export class InitialComponent implements OnInit, OnDestroy {
   interval: any;
   cmsSuscribe: Subscription;
   subs: Subscription[] = [];
+  TimerEnum = TimerEnum;
+
   constructor(
     private _router: Router,
     private imagesServ: ImagesCmsService,
@@ -72,7 +75,6 @@ export class InitialComponent implements OnInit, OnDestroy {
       this.subtitle2 = value.textBenefit2;
     });
     this.subs.push(cmsSuscribe)
-
 
     //this.changeLangServ.start();
     this.initDevice();
@@ -183,4 +185,5 @@ export class InitialComponent implements OnInit, OnDestroy {
     this._router.navigate(['pnr-lookup']);
     // this.translate.use(this.languages.currentLang);
   }
+
 }

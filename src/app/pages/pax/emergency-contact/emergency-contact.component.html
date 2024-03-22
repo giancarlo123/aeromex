@@ -1,7 +1,7 @@
 <app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
 <!-- <app-am-pax-title></app-am-pax-title> -->
 
-<div class="AMContactEmergency text-am-white">
+<div class="AMContactEmergency text-am-white" [appAmInactive]="'xxl'">
   <div class="AMContactEmergency-container" [ngClass]="{ 'AMContactEmergency-container--keyboard-active': isShowKeyboard }">
     <div class="AMContactEmergency-title fs-64px">
        {{ 'visaInfo.infoPass' | translate}} {{currentPassenger?.firstName}}
