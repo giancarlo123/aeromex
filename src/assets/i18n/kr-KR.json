@@ -359,7 +359,8 @@
       },
       "footer": {
         "passenger": "총 휴대 수하물",
-        "price": "가격"
+        "price": "가격",
+        "withoutBaggage": "백 없이 계속 진행"
       },
       "footer-extas": {
         "redeem": "일부 승객에게는 25kg의 여행가방이 무료로 제공됩니다. 지금 사용하세요."

@@ -28,7 +28,7 @@
     <div class="LuggageWeighingCarryOn-descriptionBag row w-100">
         <span class="LuggageWeighingCarryOn-textDescription" *ngIf="weight <= limitWeight">
             <span class="fs-28px">
-                <div class="fs-52px">{{'luggageWeighing.weighing' | translate}}</div>
+                <div class="fs-28px">{{'luggageWeighing.weighing' | translate}}</div>
             </span>
             <span class="fs-28px">
                 <b>{{maxWeight}}</b>
@@ -59,7 +59,7 @@
     [isDisbaleContinue]="weight > 15 && (bagStack.length > 6)"
     [showBack]="true"
     [showContinue]="true"
-    [textContinue]="weight == 0 ? 'footer.withoutBaggage' : weight > limitWeight ? 'footer.cotinue' : 'footer.cotinue'"
+    [textContinue]="weight == 0 ? 'bagsSelectionCarryon.table.footer.withoutBaggage' : weight > limitWeight ? 'continue' : 'continue'"
     textOnBack="{{ 'footer.back' | translate }}"
     [weightBag]="!(weight > limitWeight)"
     [totalWeigthBag]="totalWeigthBag"
