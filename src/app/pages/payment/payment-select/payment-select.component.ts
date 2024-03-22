@@ -96,11 +96,10 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
     this.subs.push(subsPaymentDevice);
   }
 
-  initListenUrl() {
-    this._urlService.previousUrl$.subscribe(url => {
-      if(!url.includes('/payment/editCart')){
-        this.previousUrl = url;
-      }
+  initListenUrl(){
+    this._urlService.previousUrl$.subscribe(url=>{
+      url = url === '/payment/editCart'? this.previousUrl: url;
+      this.previousUrl = url ;
     })
   }
 

@@ -1,4 +1,9 @@
 {
+  "CLOSED": "탑승마감",
+  "On Time": "정시 도착",
+  "Delayed": "지연",
+  "Cancelled": "취소",
+  "Boarding": "탑승 중",
   "touchScreen": "시작하려면 터치하세요",
   "textBaggege": "모든 여행에 추가 여행가방",
   "textBaggege2": "카드로 이 카드와 더 많은 혜택을 받으세요.",
@@ -40,6 +45,12 @@
   "privacyPolicy": "개인정보 보호 정책",
   "continueOrAddBags": "계속하거나 수하물을 추가하십시오",
   "continueToBagsPrePaid": "추가 수하물을 계속하십시오",
+  "CONTINUE": "계속하다",
+  "itineraryLookupOptions": {
+    "enter_destination_airport_flightNumber": "목적지, 공항 또는 비행 번호를 입력하십시오",
+    "name": "이름",
+    "last_name": "성"
+  },
   "flightInfo": {
     "cancelled": "해당 비행 일정이 취소되었습니다. Aeromexico 카운터에서 도움을 받으십시오.",
     "final": "자동발권기에서 이용이 불가능한 경우, 카운터로 가십시오.",
@@ -49,7 +60,13 @@
     "flight": "비행",
     "date": "날짜",
     "board": "보드",
-    "labelOnlyMexican": "키오스크 사용을 마치면 카운터 근처에 있는 직원에게 가서 통계 양식을 작성해야 합니다. 멕시코 여행자에게만 해당됩니다."
+    "labelOnlyMexican": "키오스크 사용을 마치면 카운터 근처에 있는 직원에게 가서 통계 양식을 작성해야 합니다. 멕시코 여행자에게만 해당됩니다.",
+    "Duration": "비행시간",
+    "On_Time": "정시 도착",
+    "Hour": "시간,",
+    "Hours": "시간,",
+    "Minute": "분",
+    "Minutes": "분"
   },
   "flightInfoselect": {
     "section": "비행 선택",
@@ -275,6 +292,7 @@
     "addBagsExtra": "추가 수하물을 더하십시오",
     "subtitle": "길이가 158cm를 초과하지 않는 여행 가방",
     "buttonPolicyBags": "수하물 정책을 참조하기",
+    "carryOnaddLabel": "5kg 중량 추가",
     "banner": {
       "classic": {
         "normal": "이곳에서 <b>수하물 25kg</b>. 등록하십시오. 기내 휴대 손가방은 부칠 수 없는 점을 명심하십시오.",
@@ -335,11 +353,13 @@
         "passenger": "승객",
         "detail": "휴대 수하물",
         "price": "가격",
-        "bagsAddExtra": "추가중량을 기재하십시오"
+        "bagsAddExtra": "추가중량을 기재하십시오",
+        "news":"NEW!"
       },
       "footer": {
         "passenger": "총 휴대 수하물",
-        "price": "가격"
+        "price": "가격",
+        "withoutBaggage": "백 없이 계속 진행"
       },
       "footer-extas": {
         "redeem": "일부 승객에게는 25kg의 여행가방이 무료로 제공됩니다. 지금 사용하세요."
@@ -470,7 +490,7 @@
     },
     "emergency-contact":{}
   },
-  
+
   "passengerSelection": {
     "select_pax_checking_in": "탑승객 이름을 선택하십시오",
     "add_FF_number": "개인 혹은 법인 마일리지 카드 번호를 입력하세요",
@@ -760,7 +780,11 @@
     "en": "",
     "printingBoardingPasses": "탑승권 인쇄",
     "count": "/ {{total}}",
-    "message": "예약 특성상 카운터로 직접 오시기 바랍니다."
+    "message": "예약 특성상 카운터로 직접 오시기 바랍니다.",
+    "drop" : "수하물 부치기",
+    "seat" :  "좌석 변경",
+    "print" : "탑승권 인쇄",
+    "FINALIZE":"마무리"
   },
   "baggageDropOff": {
     "title": "모두 완료되었습니다!",

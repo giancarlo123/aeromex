@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CodesError, TypesErrors } from '@app/enums/errors.enum';
+import { TimerEnum } from '@app/enums/timer.enum';
 import { Reservation } from '@app/models';
 import { Passenger } from '@app/models/passenger.model';
 import { ApiService } from '@app/services/api.service';
@@ -22,6 +23,7 @@ export class FrequentFlyerComponent implements OnInit, OnDestroy {
   loading: boolean = false;
   reservation: Reservation;
   subs: Subscription[] = [];
+  TimerEnum = TimerEnum;
 
   constructor(
     private _router: Router,

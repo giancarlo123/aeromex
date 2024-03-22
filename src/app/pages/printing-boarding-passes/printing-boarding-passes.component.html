@@ -4,7 +4,9 @@
 >
 </app-navbar>
 <div
-  class="AMPrintingBoardingPasses_container d-flex flex-column align-items-center justify-content-center text-am-white">
+  class="AMPrintingBoardingPasses_container d-flex flex-column align-items-center justify-content-center text-am-white"
+  appAmInactive="ch"
+  >
   <div class="AMPrintingBoardingPasses_image">
     <app-am-image [name]="nameImage" [size]="'am-full'" [animated]="true"></app-am-image>
   </div>
@@ -70,6 +72,6 @@
 <app-am-loading *ngIf="loading"></app-am-loading>
 <app-am-footer *ngIf="showFooter"
   [showContinue]="true" [showOptionalButton]="true" [showBack]="true"
-  [textContinue]="'FINALIZAR'" [textOptionalButton]="'CAMBIAR ASIENTOS'" [textOnBack]="'DOCUMENTAR EQUIPAJE'"
+  [textContinue]="'boardingPasses.FINALIZE'" [textOptionalButton]="'boardingPasses.seat'" [textOnBack]="'boardingPasses.drop'"
                (continue)="onFinalize()" (back)="onBags()" (optinalButton)="onSeat()"
 ></app-am-footer>

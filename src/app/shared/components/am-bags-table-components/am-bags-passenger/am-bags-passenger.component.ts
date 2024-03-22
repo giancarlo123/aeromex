@@ -21,7 +21,6 @@ export class AmBagsPassengerComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    
   }
 
 }

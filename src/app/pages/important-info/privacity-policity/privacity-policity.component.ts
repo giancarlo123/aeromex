@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
   selector: 'app-privacity-policity',
@@ -8,6 +9,7 @@ import { Router } from '@angular/router';
 })
 export class PrivacityPolicityComponent implements OnInit {
 
+  TimerEnum = TimerEnum;
   constructor(private router: Router) { }
 
   ngOnInit(): void {

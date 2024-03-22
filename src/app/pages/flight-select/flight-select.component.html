@@ -1,6 +1,6 @@
 <app-navbar [showLanguagesButton]="false" [showShortIcon]="true" [showStartOver]="true"></app-navbar>
 
-<section class="AMFlightInfo-section" [appAmInactive]>
+<section class="AMFlightInfo-section" [appAmInactive]="'xxs'">
   <div class="AMFlightInfo-multiple-info-section">
     <p class="fs-62px AMFlightInfo-title-multiple">{{'flightInfoselect.section' | translate}} </p>
     <div class="AMFlightInfo-multiple-info">
@@ -11,7 +11,7 @@
   <div class=" AMFlightInfo-message-info-init d-flex">
     <label class="fs-22px d-flex align-items-center gap-2">
       <!-- <input class="AMFlightInfo-control-radio" id="selectedGender" type="radio" [value]="departingNone"> -->
-      <input type="radio" id="typeFlight" class="AMFlightInfo-control-radio" name="option" value="departing" (click)="validateFlight('departing')">
+      <input type="radio" id="typeFlight1" class="AMFlightInfo-control-radio" name="option" value="departing" (click)="validateFlight('departing')">
     </label>
     <div class="AMFlightInfo-title-flight AMFlightInfo-origin">
       <div class="fs-38px">
@@ -31,7 +31,7 @@
   <div class=" AMFlightInfo-message-info-init d-flex">
     <label class="fs-22px d-flex align-items-center gap-2">
       <!-- <input class="AMFlightInfo-control-radio" id="selectedGender" type="radio" [value]="departingNone"> -->
-      <input type="radio" id="typeFlight" class="AMFlightInfo-control-radio" name="option" value="returning" (click)="validateFlight('returning')">
+      <input type="radio" id="typeFlight2" class="AMFlightInfo-control-radio" name="option" value="returning" (click)="validateFlight('returning')">
     </label>
     <div class="AMFlightInfo-title-flight AMFlightInfo-origin">
       <div class="fs-38px">
@@ -52,5 +52,10 @@
 
 </section>
 
-<app-am-footer [showBack]="true" [showContinue]="true" (continue)="onContinue()" (back)="onBack()" *ngIf="showFooter">
+<app-am-footer
+  [showBack]="true"
+  [showContinue]="true"
+  (continue)="onContinue()"
+  [isDisbaleContinue]="!selected"
+  (back)="onBack()" *ngIf="showFooter">
 </app-am-footer>

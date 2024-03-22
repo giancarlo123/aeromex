@@ -1,4 +1,9 @@
 {
+  "CLOSED": "Cerrado",
+  "On Time": "A tiempo",
+  "Delayed": "Demorado",
+  "Cancelled": "Cancelado",
+  "Boarding": "Abordaje",
   "touchScreen": "TOCA PARA COMENZAR ",
   "textBaggege": "Una maleta adicional en todos tus viajes",
   "textBaggege2": "Con tu tarjeta Sántander Aeroméxico recibe este y más beneficios.",
@@ -38,6 +43,12 @@
   "nextToCounter": "Para continuar con la documentación de tu equipaje acude a mostrador.",
   "goBack": "REGRESAR",
   "iAgree": "SÍ, ESTOY DE ACUERDO",
+  "CONTINUE": "CONTINÚE",
+  "itineraryLookupOptions": {
+    "enter_destination_airport_flightNumber": "Ingresa la ciudad de destino, aeropuerto o número de vuelo",
+    "name": "Nombre",
+    "last_name": "Apellido"
+  },
   "flightInfo": {
     "cancelled": "Este vuelo fue cancelado. Obtén ayuda en un mostrador de Aeroméxico.",
     "final": "No se pudo realizar su check-in, por favor diríjase a un mostrador.",
@@ -47,7 +58,13 @@
     "flight": "Vuelo",
     "date": "Fecha",
     "board": "Aborde",
-    "labelOnlyMexican": "Al terminar de utilizar el quiosco, deberás dirigirte con un agente ubicado cerca del mostrador para llenar un formato estadístico. Solo aplica para viajeros mexicanos."
+    "labelOnlyMexican": "Al terminar de utilizar el quiosco, deberás dirigirte con un agente ubicado cerca del mostrador para llenar un formato estadístico. Solo aplica para viajeros mexicanos.",
+    "Duration": "Duración",
+    "Hour": "hora,",
+    "Hours": "horas,",
+    "Minute": "minuto",
+    "Minutes": "minutos",
+    "On_Time": "A tiempo"
   },
   "flightInfoselect": {
     "section": "Selección de vuelo",
@@ -274,6 +291,7 @@
     "addBagsExtra": "Agrega tu equipaje extra",
     "subtitle": "Maletas cuyas dimensiones no rebasen los 158 cm lineales ",
     "buttonPolicyBags": "VER POLÍTICA DE EQUIPAJE",
+    "carryOnaddLabel": "Añadir +5kg",
     "banner": {
       "classic": {
         "normal": "Adquiere aquí tu <b>equipaje de 25 kg</b>. Recuerda que el equipaje de mano no podrá ser documentado.",
@@ -334,11 +352,13 @@
         "passenger": "Pasajero",
         "detail": "Equipaje de mano",
         "price": "Precio",
-        "bagsAddExtra": "AÑADE PESO ADICIONAL"
+        "bagsAddExtra": "AÑADE PESO ADICIONAL",
+        "news":"¡NUEVO!"
       },
       "footer": {
         "passenger": "Equipaje de mano total",
-        "price": "Precio"
+        "price": "Precio",
+        "withoutBaggage": "CONTINUA SIN EQUIPAJE"
       },
       "footer-extas": {
         "redeem": "Algunos pasajeros cuentan con una maleta sin costo de 25 kg. Redímelas ahora."
@@ -755,7 +775,11 @@
     "en": "En",
     "printingBoardingPasses":"Printing Boarding Passes",
     "count": "de {{total}}",
-    "message": "Debido a las características de su reservación, te pedimos presentarte en mostrador."
+    "message": "Debido a las características de su reservación, te pedimos presentarte en mostrador.",
+    "drop" : "DOCUMENTAR EQUIPAJE",
+    "seat" : "CAMBIAR ASIENTOS",
+    "print" : "IMPRIMIR PASE DE ABORDAR",
+    "FINALIZE":"FINALIZAR"
   },
   "baggageDropOff": {
     "title": "¡Ya estás listo!",

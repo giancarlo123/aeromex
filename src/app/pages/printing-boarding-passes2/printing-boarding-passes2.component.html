@@ -4,7 +4,7 @@
 >
 </app-navbar>
 <div
-  class="AMPrintingBoardingPasses_container d-flex flex-column align-items-center justify-content-center text-am-white">
+  class="AMPrintingBoardingPasses_container d-flex flex-column align-items-center justify-content-center text-am-white" [appAmInactive]="'ch'">
   <div class="AMPrintingBoardingPasses_image">
     <img src="./assets/images/lugares/monterrey.png" alt="Monterrey">
   </div>
@@ -46,7 +46,7 @@
 </div>
 <app-am-footer *ngIf="showFooter"
                [showContinue]="true" [showOptionalButton]="true" [showBack]="true"
-               [textContinue]="'FINALIZAR'" [textOptionalButton]="'IMPRIMIR PASE DE ABORDAR'" [textOnBack]="'DOCUMENTAR EQUIPAJE'"
+               [textContinue]="'boardingPasses.FINALIZE'" [textOptionalButton]="'boardingPasses.seat'" [textOnBack]="'boardingPasses.drop'"
                (continue)="onFinalize()" (back)="onBags()" (optinalButton)="onImprint()"
 ></app-am-footer>
 

@@ -1,6 +1,6 @@
 <app-navbar [showLanguagesButton]="false" [showShortIcon]="true" [showStartOver]="true"
             xmlns="http://www.w3.org/1999/html"></app-navbar>
-<section class="AMFlightInfo-section" [appAmInactive] >
+<section class="AMFlightInfo-section" [appAmInactive]="'xxs'" >
   <div class="AMFlightInfo-image ">
     <!-- <img #imageRef src="assets/images/lugares/monterrey.png"
       class="AMFlightInfo-image-destination animate__animated animate__zoomIn animate__slower"> -->
@@ -15,7 +15,7 @@
         &bull;
       </span>
     <span class="fs-28px">
-      {{ status | titlecase }}
+      {{ statusFlightCopy | translate }}
     </span>
 
     <!--<div class="fs-28px">
@@ -29,8 +29,8 @@
     </div>
     <div class="animate__animated animate__zoomIn animate__faster separator">
       <div class="opacity-50 fs-22px">{{"flightInfo.date" | translate}}</div>
-      <div class="fs-42px" *ngIf="selectedTrip?.estimatedDepartureTime">
-        {{ selectedTrip?.estimatedDepartureTime | date:'longDate' }}
+      <div class="fs-42px" *ngIf="selectedTrip?.departureDateTime">
+        {{ selectedTrip?.departureDateTime | localizedDate:'longDate' }}
       </div>
     </div>
     <div class="animate__animated animate__fadeInRight animate__faster border-AMFlightInfo-left"

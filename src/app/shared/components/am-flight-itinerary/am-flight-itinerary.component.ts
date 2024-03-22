@@ -1,5 +1,6 @@
 import {Component, Input, OnInit} from '@angular/core';
-import {BookedSegmentInt, Segments} from "@interfaces/*";
+import {BookedSegmentInt, SegmentInt, Segments} from "@interfaces/*";
+import {Segment} from "@models/cart/segment.model";
 
 @Component({
   selector: 'app-am-flight-itinerary',
@@ -13,6 +14,8 @@ export class AmFlightItineraryComponent implements OnInit {
   isNonStop: boolean = true;
   connections: string = ''
   time
+  firstSegment: BookedSegmentInt =  null;
+  lastSegment:  BookedSegmentInt = null;
   constructor() { }
 
   ngOnInit(): void {
@@ -21,11 +24,13 @@ export class AmFlightItineraryComponent implements OnInit {
     this.segments = this.segmentsModel._collection;
     this.isNonStop = this.segmentsModel.legType === 'NON-STOP';
     this.connections = this.connectionCities;
-
     const totalFlightTimeInHours = Number((this.segmentsModel.totalFlightTimeInMinutes / 60).toFixed(1));
     hours = Math.floor(totalFlightTimeInHours);
     minutes = Number(this.segmentsModel.totalFlightTimeInMinutes) % 60;
     this.time = `${ hours ? hours + ' h' : ''} ${ minutes ? minutes + ' m' : ''}`
+
+    this.firstSegment = this.segments[0];
+    this.lastSegment = this.segments.reverse()[0];
   }
 
   private get connectionCities(): string {

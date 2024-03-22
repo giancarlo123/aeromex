@@ -1,4 +1,9 @@
 {
+  "CLOSED": "Fechado",
+  "On Time": "Previsto",
+  "Delayed": "Atrasado",
+  "Cancelled": "Cancelado",
+  "Boarding": "Embarque às",
   "touchScreen": "TOQUE PARA COMEÇAR",
   "textBaggege": "Uma mala adicional em todas as suas viagens",
   "textBaggege2": "Com seu cartão Sántander Aeroméxico você recebe este e mais benefícios.",
@@ -38,6 +43,12 @@
   "nextToCounter": "",
   "goBack": "VOLTAR",
   "iAgree": "CONCORDO",
+  "CONTINUE": "CONTINUAR",
+  "itineraryLookupOptions": {
+    "enter_destination_airport_flightNumber": "Insira o destino, o aeroporto ou o número do voo",
+    "name": "Nome",
+    "last_name": "Sobrenome"
+  },
   "flightInfo": {
     "cancelled": "Este voo foi cancelado. Solicite assistência no balcão de atendimento da Aeroméxico.",
     "final": "Não é possível completar o seu processo de documentação, por favor vá para o balcão.",
@@ -47,7 +58,13 @@
     "flight": "Voo",
     "date": "Data",
     "board": "Quadro",
-    "labelOnlyMexican": "Ao terminar de usar o quiosque, você deve ir a um agente localizado próximo ao balcão para preencher um formulário estatístico. Aplicável apenas para viajantes mexicanos."
+    "labelOnlyMexican": "Ao terminar de usar o quiosque, você deve ir a um agente localizado próximo ao balcão para preencher um formulário estatístico. Aplicável apenas para viajantes mexicanos.",
+    "Duration": "Duração",
+    "Hour": "hora e",
+    "Hours": "horas e",
+    "Minute": "minuto",
+    "Minutes": "minutos",
+    "On_Time": "Previsto"
   },
   "flightInfoselect": {
     "section": "",
@@ -79,7 +96,7 @@
     "concerns": "Se você tiver dúvidas sobre algum item em sua bagagem, por favor entre em contato com um funcionário da empresa.",
     "fullPrivacyPolicy": "Política de privacidade completa",
     "importantNotice": "Aviso Importante",
-    "messageLegal": "Aerovías de México S.A. de C.V. (\"Aeromexico\"), con domicilio en Avenida Paseo de la Reforma No. 243, Piso 25, Colonia Cuauhtémoc, Alcaldía Cuauhtémoc, C.P. 06500, en la Ciudad de México, CDMX, tratará sus datos personales para proporcionarle la información que nos solicita y prestarle los servicios de transporte aéreo que contrata con nosotros, así como para fines, administrativos, estadísticos, publicitarios,  mercadotécnicos  y de prospección comercial.  Usted puede conocer nuestro aviso de privacidad integral para clientes en nuestro sitio oficial www.aeromexico.com/es-mx/informacion-legal",
+    "messageLegal": "Aerovías de México S.A. de C.V.  with address at Avenida Paseo de la Reforma No. 243 Piso 25, Colonia Cuauhtémoc, Alcaldia Cuauhtémoc, 06500, Mexico City, Mexico (\"Aeromexico\") will process your personal data in order to deliver you the certain information you are requiring us and for the provision of air transportation services that you are hiring with us. Aeromexico will also process your personal data for administrative, statistical, marketing, advertising and commercial research purposes. For further information, you may access to our “Comprehensive Privacy Notice for Customers” at our official Website www.aeromexico.com/en-us/legal-information",
     "prohibitedItems": "Itens proibídos",
     "readFullPrivacy": "LEIA A POLÍTICA DE PRIVACIDADE COMPLETA"
   },
@@ -274,6 +291,7 @@
     "addBagsExtra": "Adicione sua bagagem extra",
     "subtitle": "Malas cujas dimensões não excedam 158 cm lineares",
     "buttonPolicyBags": "VER POLÍTICA DE BAGAGEM",
+    "carryOnaddLabel": "Adicionar +5kg",
     "banner": {
       "classic": {
         "normal": "Adquira aqui sua <b>bagagem de 25 kg</b>. Lembre-se que a bagagem de mão não pode ser despachada.",
@@ -334,11 +352,13 @@
         "passenger": "Passageiro",
         "detail": "Bagagem de mão",
         "price": "Preço",
-        "bagsAddExtra": "ADICIONAR PESO ADICIONAL"
+        "bagsAddExtra": "ADICIONAR PESO ADICIONAL",
+        "news":"NEW!"
       },
       "footer": {
         "passenger": "Total de bagagem de mão",
-        "price": "Preço"
+        "price": "Preço",
+        "withoutBaggage": "CONTINUE SEM BAGAGENS"
       },
       "footer-extas": {
         "redeem": "Alguns passageiros têm uma mala de 25 kg sem custo. Resgate-as agora."
@@ -751,7 +771,11 @@
     "en": "Partida em",
     "printingBoardingPasses": "Imprimindo Cartões de Embarque",
     "count": "de {{total}}",
-    "message": ""
+    "message": "",
+    "drop" : "Despacho de Bagagem",
+    "seat" : "ALTERAR ASSENTO",
+    "print" : "Imprimir Cartão de Embarque",
+    "FINALIZE":"FINALIZAR"
   },
   "baggageDropOff": {
     "title": "Você está pronto!",

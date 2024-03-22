@@ -15,8 +15,7 @@ import { MessagesService } from "@services/messages.service";
 import { PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService } from "@services/devices/";
 import { TypesErrors } from "@enums/errors.enum";
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
-import moment from "moment";
-
+import { TimerEnum } from '@app/enums/timer.enum';
 @Component({
   standalone: true,
   selector: 'app-initial',
@@ -43,6 +42,8 @@ export class InitialComponent implements OnInit, OnDestroy {
   interval: any;
   cmsSuscribe: Subscription;
   subs: Subscription[] = [];
+  TimerEnum = TimerEnum;
+
   constructor(
     private _router: Router,
     private imagesServ: ImagesCmsService,
@@ -53,7 +54,7 @@ export class InitialComponent implements OnInit, OnDestroy {
     private _messages: MessagesService,
     private _barcodeServ: BarcodeDeviceService,
     private _passportReaderServ: PassportReaderDeviceService,
-    private _lookUpPnrService: LookUpPnrService
+    private _lookUpPnrService: LookUpPnrService,
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
@@ -69,7 +70,6 @@ export class InitialComponent implements OnInit, OnDestroy {
       this.subtitle2 = value.textBenefit2;
     });
     this.subs.push(cmsSuscribe)
-
 
     //this.changeLangServ.start();
     this.initDevice();
@@ -171,4 +171,5 @@ export class InitialComponent implements OnInit, OnDestroy {
     this._router.navigate(['pnr-lookup']);
     // this.translate.use(this.languages.currentLang);
   }
+
 }

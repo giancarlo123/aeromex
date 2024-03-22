@@ -1,4 +1,9 @@
 {
+  "CLOSED": "舱门关闭",
+  "On Time": "准时",
+  "Delayed": "延迟",
+  "Cancelled": "取消",
+  "Boarding": "登机中",
   "touchScreen": "點擊開始",
   "textBaggege": "您所有旅行的額外行李箱",
   "textBaggege2": "使用您的桑坦德航空卡，您可以獲得此優惠以及更多優惠。",
@@ -38,6 +43,12 @@
   "nextToCounter": "",
   "goBack": "返回",
   "iAgree": "我同意",
+  "CONTINUE": "繼續",
+  "itineraryLookupOptions": {
+    "enter_destination_airport_flightNumber": "输入目的地、机场或航班号",
+    "name": "姓名",
+    "last_name": "姓氏"
+  },
   "flightInfo": {
     "cancelled": "本次航班已取消。请在墨西哥航空公司柜台获取帮助。",
     "final": "自助机暂时无法办理登机手续，请前往柜台直接办理!",
@@ -47,7 +58,13 @@
     "flight": "航班",
     "date": "日期",
     "board": "董事會",
-    "labelOnlyMexican": "當您使用完自助服務終端後，您必須前往櫃檯附近的代理處填寫統計表。僅適用於墨西哥旅客。"
+    "labelOnlyMexican": "當您使用完自助服務終端後，您必須前往櫃檯附近的代理處填寫統計表。僅適用於墨西哥旅客。",
+    "Duration": "持续时间",
+    "Hour": "小时",
+    "Hours": "小时",
+    "Minute": "分钟",
+    "Minutes": "分钟",
+    "On_Time": "准时"
   },
   "flightInfoselect": {
     "section": "选择航班",
@@ -79,7 +96,7 @@
     "concerns": "如果您对行李中包含的物品有所疑虑，请联系我方工作人员。",
     "fullPrivacyPolicy": "完整隐私政策",
     "importantNotice": "重要通知",
-    "messageLegal": "Aerovías de México S.A. de C.V. (\"Aeromexico\"), con domicilio en Avenida Paseo de la Reforma No. 243, Piso 25, Colonia Cuauhtémoc, Alcaldía Cuauhtémoc, C.P. 06500, en la Ciudad de México, CDMX, tratará sus datos personales para proporcionarle la información que nos solicita y prestarle los servicios de transporte aéreo que contrata con nosotros, así como para fines, administrativos, estadísticos, publicitarios,  mercadotécnicos  y de prospección comercial.  Usted puede conocer nuestro aviso de privacidad integral para clientes en nuestro sitio oficial www.aeromexico.com/es-mx/informacion-legal",
+    "messageLegal": "Aerovías de México S.A. de C.V.  with address at Avenida Paseo de la Reforma No. 243 Piso 25, Colonia Cuauhtémoc, Alcaldia Cuauhtémoc, 06500, Mexico City, Mexico (\"Aeromexico\") will process your personal data in order to deliver you the certain information you are requiring us and for the provision of air transportation services that you are hiring with us. Aeromexico will also process your personal data for administrative, statistical, marketing, advertising and commercial research purposes. For further information, you may access to our “Comprehensive Privacy Notice for Customers” at our official Website www.aeromexico.com/en-us/legal-information",
     "prohibitedItems": "禁止物品",
     "readFullPrivacy": "阅读完整隐私政策"
   },
@@ -274,6 +291,7 @@
     "addBagsExtra": "添加更多行李！",
     "subtitle": "尺寸不超過 158 線性厘米的手提箱",
     "buttonPolicyBags": "查看行李政策",
+    "carryOnaddLabel": "加+5公斤",
     "banner": {
       "classic": {
         "normal": "在这里购买您的<b>25公斤行李</b>。请记住手提行李不得托运。",
@@ -334,11 +352,13 @@
         "passenger": "乘客",
         "detail": "您手提行李的重量可以增加",
         "price": "价格",
-        "bagsAddExtra": "추가중량을 기재하십시오"
+        "bagsAddExtra": "추가중량을 기재하십시오",
+        "news":"NEW!"
       },
       "footer": {
         "passenger": "總隨身攜帶",
-        "price": "价格"
+        "price": "价格",
+        "withoutBaggage": "无行李继续"
       },
       "footer-extas": {
         "redeem": "一些乘客享有免费的 25 公斤行李。现在兑换。"
@@ -755,7 +775,11 @@
     "en": "",
     "printingBoardingPasses": "正在打印登机牌",
     "count": "/ {{total}}张",
-    "message": "由於您預訂的特殊性，我們要求您親自到櫃檯辦理。"
+    "message": "由於您預訂的特殊性，我們要求您親自到櫃檯辦理。",
+    "drop" : "行李托运",
+    "seat" : "更改座位",
+    "print" : "打印登机牌",
+    "FINALIZE":"敲定"
   },
   "baggageDropOff": {
     "title": "一切办理完毕！",

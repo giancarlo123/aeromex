@@ -47,7 +47,8 @@
     "flight": "",
     "date": "",
     "board": "",
-    "labelOnlyMexican": ""
+    "labelOnlyMexican": "",
+    "duration": ""
   },
   "flightInfoselect": {
     "section": "",

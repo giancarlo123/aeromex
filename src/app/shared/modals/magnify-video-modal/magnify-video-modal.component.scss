@@ -1,0 +1,32 @@
+@import 'variables';
+.MagnifyVideoModalComponent {
+  border-radius: 15px;
+  border: 9px solid #007cc2;
+  height: 571px;
+  overflow: hidden;
+  width: 1000px;
+  button {
+    background: rgba($am-blue, 0.5);
+    border-radius: 100px;
+    border: none;
+    height: 67px;
+    right: 30px;
+    position: absolute;
+    top: 15px;
+    width: 68px;
+    z-index: 1;
+  }
+  video {
+    position: absolute;
+    height: 100%;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+  /*div {
+
+  }*/
+}
+.modal-content {
+  right: 10%;
+}
