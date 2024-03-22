@@ -93,6 +93,9 @@
 .fs-52px {
   font-size: 52px;
 }
+.fs-60px {
+  font-size: 60px;
+}
 .fs-62px {
   font-size: 62px;
 }
@@ -740,5 +743,11 @@ ngb-progressbar {
     border-radius: 50% !important;
     height: 12px !important;
     width: 12px !important;
+  }
+}
+
+.modal-magnify-window {
+  div {
+    right: 4%;
   }
 }

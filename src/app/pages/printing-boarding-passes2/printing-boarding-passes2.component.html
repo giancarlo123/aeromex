@@ -46,7 +46,7 @@
 </div>
 <app-am-footer *ngIf="showFooter"
                [showContinue]="true" [showOptionalButton]="true" [showBack]="true"
-               [textContinue]="'FINALIZAR'" [textOptionalButton]="'IMPRIMIR PASE DE ABORDAR'" [textOnBack]="'DOCUMENTAR EQUIPAJE'"
+               [textContinue]="'boardingPasses.FINALIZE'" [textOptionalButton]="'boardingPasses.seat'" [textOnBack]="'boardingPasses.drop'"
                (continue)="onFinalize()" (back)="onBags()" (optinalButton)="onImprint()"
 ></app-am-footer>
 

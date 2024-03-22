@@ -67,7 +67,7 @@ export class BagSelectionComponent implements OnInit {
 
   get textContinue(){
     console.log("[BAGSTOPAY]: ", this.bagsToPay,"[HASPASSENGERTOCHECKIN]: " ,this.hasPassengerToCheckIn)
-    return (this.bagsToPay || this.hasBagsCarryon) ? 'CONTINUAR' : (this.hasPassengerToCheckIn ? 'CHECK-IN' : 'CONTINUAR')
+    return (this.bagsToPay || this.hasBagsCarryon) ? 'footer.continue' : (this.hasPassengerToCheckIn ? 'CHECK-IN' : 'footer.continue')
   }
 
   get hasBags20Kg(){
@@ -107,7 +107,7 @@ export class BagSelectionComponent implements OnInit {
       disableContinue = false;
     }
     else {
-      if(this.hasBagsSelected || this.hasBagsCarryon) {
+      if(this.hasBagsSelected || (this.hasBagsCarryon && this.fareFamily === this.FARES_FAMILY.BASIC)) {
         disableContinue = false;
       }
     }

@@ -1,4 +1,9 @@
 {
+  "CLOSED": "Fermé",
+  "On Time": "À l'heure",
+  "Delayed": "Retardé",
+  "Cancelled": "Annulé",
+  "Boarding": "Embarquement",
   "touchScreen": "TOUCHER POUR COMMENCER",
   "textBaggege": "Une valise supplémentaire sur tous vos déplacements",
   "textBaggege2": "Avec votre carte Sántander Aeroméxico, vous bénéficiez de ces avantages et bien plus encore.",
@@ -32,17 +37,21 @@
   "ticketNumber": "Numéro de billet",
   "space": "Espace",
   "startOver": "Recommencer",
-
+  "CONTINUE": "CONTINUER",
   "menuPassengerSelection": {
     "title": "Que voulez-vous faire?"
   },
   "close": "Fermer",
   "accept": "Accepter",
-  "privacyPolicy": "Politique de confidentialité",
   "important": "Important",
   "nextToCounter": "Pour continuer à enregistrer vos bagages, rendez-vous au comptoir.",
   "goBack": "RETOUR",
   "iAgree": "J'ACCEPTE",
+  "itineraryLookupOptions": {
+    "enter_destination_airport_flightNumber": "Saisissez une destination, un aéroport ou un numéro de vol",
+    "name": "Nom",
+    "last_name": "Nom de famille"
+  },
   "flightInfo": {
     "cancelled": "Ce vol a été annulé. Demandez assistance auprès d'un comptoir Aeromexico.",
     "final": "Il est impossible de produire votre documentation, veuillez vous rendre à un guichet.",
@@ -53,7 +62,12 @@
     "date": "Date",
     "board": "Tableau",
     "labelOnlyMexican": "Lorsque vous avez fini d'utiliser le kiosque, vous devez vous présenter à un agent situé près du comptoir pour remplir un formulaire statistique. Applicable uniquement aux voyageurs mexicains.",
-    "duration": "Durée"
+    "Duration": "Durée",
+    "On_Time": "À l'heure",
+    "Hour": "heure,",
+    "Hours": "heures,",
+    "Minute": "minute",
+    "Minutes": "minutes"
   },
   "flightInfoselect": {
     "section": "Sélection de vol",
@@ -84,7 +98,7 @@
     "concerns": "Si vous avez des doutes concernant certains articles dans vos bagages, veuillez contacter un membre de notre personnel.",
     "fullPrivacyPolicy": "Politique de confidentialité dans son intégralité",
     "importantNotice": "Informations importantes",
-    "messageLegal": "Aerovías de México S.A. de C.V. (\"Aeromexico\"), con domicilio en Avenida Paseo de la Reforma No. 243, Piso 25, Colonia Cuauhtémoc, Alcaldía Cuauhtémoc, C.P. 06500, en la Ciudad de México, CDMX, tratará sus datos personales para proporcionarle la información que nos solicita y prestarle los servicios de transporte aéreo que contrata con nosotros, así como para fines, administrativos, estadísticos, publicitarios,  mercadotécnicos  y de prospección comercial.  Usted puede conocer nuestro aviso de privacidad integral para clientes en nuestro sitio oficial www.aeromexico.com/es-mx/informacion-legal",
+    "messageLegal": "Aerovías de México S.A. de C.V.  with address at Avenida Paseo de la Reforma No. 243 Piso 25, Colonia Cuauhtémoc, Alcaldia Cuauhtémoc, 06500, Mexico City, Mexico (\"Aeromexico\") will process your personal data in order to deliver you the certain information you are requiring us and for the provision of air transportation services that you are hiring with us. Aeromexico will also process your personal data for administrative, statistical, marketing, advertising and commercial research purposes. For further information, you may access to our “Comprehensive Privacy Notice for Customers” at our official Website www.aeromexico.com/en-us/legal-information",
     "prohibitedItems": "Objets prohibés",
     "readFullPrivacy": "LISEZ LA POLITIQUE DE CONFIDENTIALITÉ DANS SON INTÉGRALITÉ"
   },
@@ -282,6 +296,7 @@
     "addBagsExtra": "Ajoutez vos bagages supplémentaires",
     "subtitle": "Valises dont les dimensions n'excèdent pas 158 cm linéaires",
     "buttonPolicyBags": "VOIR POLITIQUE BAGAGES",
+    "carryOnaddLabel": "Ajouter +5kg",
     "banner": {
       "classic": {
         "normal": "Achetez votre <b>bagage de 25 kg</b> ici. N'oubliez pas que les bagages à main ne peuvent pas être enregistrés.",
@@ -342,11 +357,13 @@
         "passenger": "Passager",
         "detail": "Les bagages à main",
         "price": "Prix",
-        "bagsAddExtra": "AJOUTER DU POIDS SUPPLÉMENTAIRE"
+        "bagsAddExtra": "AJOUTER DU POIDS SUPPLÉMENTAIRE",
+        "news":"NOUVEAU!"
       },
       "footer": {
         "passenger": "Total bagages à main",
-        "price": "Prix"
+        "price": "Prix",
+        "withoutBaggage": "CONTINUER SANS BAGAGE"
       },
       "footer-extas": {
         "redeem": "Certains passagers bénéficient d'une valise gratuite de 25 kg. Échangez-les maintenant."
@@ -391,6 +408,7 @@
     "add_FF_number": "Ajouter un numéro de voyageur fréquent",
     "ADD": "Ajouter",
     "fee": "Frais",
+    "not_eligible": "Inéligible à l'enregistrement au kiosque. Veuillez consulter un comptoir de service.",
     "passengerButton": {
       "check_in_complete": "Enregistrement complet",
       "minor": "Mineure",
@@ -548,12 +566,6 @@
     "showUSPerson": "Show USPerson",
     "store": "Store",
     "showSeatMap": "Show Seat Map"
-  },
-  "passengerSelection": {
-    "select_pax_checking_in": "Touchez les noms à sélectionner",
-    "add_FF_number": "Ajouter un numéro d'identification de voyageur individuel ou d'entreprise",
-    "ADD": "Ajouter",
-    "not_eligible": "Inéligible à l'enregistrement au kiosque. Veuillez consulter un comptoir de service."
   },
   "errors":{
     "pnrLookup":{
@@ -785,7 +797,11 @@
     "en": "En",
     "printingBoardingPasses": "Impression des cartes d'embarquement",
     "count": "de {{total}}",
-    "message": "Debido a las características de su reservación, te pedimos presentarte en mostrador."
+    "message": "Debido a las características de su reservación, te pedimos presentarte en mostrador.",
+    "drop" : "COMPTOIR DE BAGAGES",
+    "seat" : "MODIFIER LE SIÈGE",
+    "print" : "Imprimer la carte d'embarquement",
+    "FINALIZE":"FINALISER"
   },
   "baggageDropOff": {
     "title": "Vous êtes prêt !",
