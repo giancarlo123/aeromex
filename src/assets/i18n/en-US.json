@@ -1,4 +1,9 @@
 {
+  "CLOSED": "Closed",
+  "On Time": "On Time",
+  "Delayed": "Delayed",
+  "Cancelled": "Cancelled",
+  "Boarding": "Boarding",
   "touchScreen": "TOUCH TO BEGIN",
   "textBaggege": "An additional suitcase on all your trips",
   "textBaggege2": "With your Sántander Aeroméxico card you receive this and more benefits.",
@@ -54,9 +59,13 @@
     "flight": "Flight",
     "date": "Date",
     "board": "Board",
-    "On_Time": "On Time",
+    "labelOnlyMexican": "When you finish using the kiosk, you must go to an agent located near the counter to fill out a statistical form. Only applicable for Mexican travelers.",
     "Duration": "Duration",
-    "labelOnlyMexican": "When you finish using the kiosk, you must go to an agent located near the counter to fill out a statistical form. Only applicable for Mexican travelers."
+  "Hour": "hour,",
+  "Hours": "hours,",
+  "Minute": "minute",
+  "Minutes": "minutes",
+  "On_Time": "On Time"
   },
   "flightInfoselect": {
     "section": "Flight selection",
@@ -281,6 +290,7 @@
     "addBagsExtra": "Add your extra baggage",
     "subtitle": "Suitcases whose dimensions do not exceed 158 linear cm",
     "buttonPolicyBags": "VIEW LUGGAGE POLICY",
+    "carryOnaddLabel": "Add +5kg",
     "banner": {
       "classic": {
         "normal": "Purchase your <b>25 kg luggage</b> here. Remember that hand luggage cannot be checked.",
@@ -341,7 +351,8 @@
         "passenger": "Passenger",
         "detail": "Hand luggage",
         "price": "Price",
-        "bagsAddExtra": "ADD EXTRA WEIGHT"
+        "bagsAddExtra": "ADD EXTRA WEIGHT",
+        "news":"NEW!"
       },
       "footer": {
         "passenger": "Total hand luggage",
@@ -716,7 +727,11 @@
     "en": "",
     "printingBoardingPasses": "Printing Boarding Passes",
     "count": "of {{total}}",
-    "message": "Due to the characteristics of your reservation, we ask you to present yourself at the counter."
+    "message": "Due to the characteristics of your reservation, we ask you to present yourself at the counter.",
+    "drop" : "BAGGAGE DROP OFF",
+    "seat" : "CHANGER DE SIEGE",
+    "print" : "PRINT BOARDING PASS",
+    "FINALIZE":"FINALIZE"
   },
   "baggageDropOff": {
     "title": "You're ready!",

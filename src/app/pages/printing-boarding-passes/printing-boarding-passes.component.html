@@ -72,6 +72,6 @@
 <app-am-loading *ngIf="loading"></app-am-loading>
 <app-am-footer *ngIf="showFooter"
   [showContinue]="true" [showOptionalButton]="true" [showBack]="true"
-  [textContinue]="'FINALIZAR'" [textOptionalButton]="'CAMBIAR ASIENTOS'" [textOnBack]="'DOCUMENTAR EQUIPAJE'"
+  [textContinue]="'boardingPasses.FINALIZE'" [textOptionalButton]="'boardingPasses.seat'" [textOnBack]="'boardingPasses.drop'"
                (continue)="onFinalize()" (back)="onBags()" (optinalButton)="onSeat()"
 ></app-am-footer>
