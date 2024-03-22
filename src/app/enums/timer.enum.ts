@@ -9,5 +9,6 @@ export enum TimerEnum {
   GD = 60,
   XL = 90,
   XXL= 180,
+  INITIAL = 20000
 }
 

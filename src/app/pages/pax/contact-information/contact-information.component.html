@@ -2,7 +2,7 @@
     [showStartOver]="true"
     [showShortIcon]="true"
 ></app-navbar>
-<div class="ContactInformation text-am-white">
+<div class="ContactInformation text-am-white" [appAmInactive]="'xxl'">
   <div class="ContactInformation-container" [ngClass]="{ 'ContactInformation-container--keyboard-active': isShowKeyboard }">
     <div class="ContactInformation-title fs-64px">
         {{ 'ContactInformation.contactInformation' | translate }}  {{currentPassenger?.firstName }}

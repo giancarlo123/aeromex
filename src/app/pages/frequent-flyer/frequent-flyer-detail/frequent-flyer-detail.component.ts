@@ -9,6 +9,7 @@ import { ApiService } from '@app/services/api.service';
 import { ErrorInt } from '@app/interfaces';
 import { MessagesService } from '@app/services/messages.service';
 import {ResponsePNRUdateInt} from "@app/interfaces/responsePNRUpdate.interface";
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
   selector: 'app-frequent-flyer-detail',
@@ -21,6 +22,7 @@ export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
   formGroup: UntypedFormGroup;
   loyaltyProgram: LoyaltyProgramsModel;
   reservation: Reservation;
+  TimerEnum = TimerEnum;
 
   constructor(
     private router: Router,

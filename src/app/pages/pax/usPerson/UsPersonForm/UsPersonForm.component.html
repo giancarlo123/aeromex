@@ -2,7 +2,7 @@
     [showStartOver]="true"
     [showShortIcon]="true"
 ></app-navbar>
-<div class="UsPersonForm text-am-white">
+<div class="UsPersonForm text-am-white" [appAmInactive]="'xxl'">
   <div class="UsPersonForm-container" [ngClass]="{ 'UsPersonForm-container--keyboard-active': isShowKeyboard }">
     <div class="UsPersonForm-title fs-64px">
       {{ 'visaInfo.infoPass' | translate}} {{ currentPassenger?.firstName }}

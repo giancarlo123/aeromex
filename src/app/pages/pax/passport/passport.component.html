@@ -2,7 +2,7 @@
     [showStartOver]="true"
     [showShortIcon]="true"
 ></app-navbar>
-<div class="Passport text-am-white">
+<div class="Passport text-am-white" [appAmInactive]="'xxl'">
   <div class="Passport-container">
     <div class="Passport-title fs-64px">
       {{ "visaInfo.infoPass" | translate }} {{currentPassenger?.firstName}}
