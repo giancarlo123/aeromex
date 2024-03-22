@@ -1,4 +1,9 @@
 {
+  "CLOSED": "탑승마감",
+  "On Time": "정시 도착",
+  "Delayed": "지연",
+  "Cancelled": "취소",
+  "Boarding": "탑승 중",
   "touchScreen": "시작하려면 터치하세요",
   "textBaggege": "모든 여행에 추가 여행가방",
   "textBaggege2": "카드로 이 카드와 더 많은 혜택을 받으세요.",
@@ -49,7 +54,12 @@
     "flight": "비행",
     "date": "날짜",
     "board": "보드",
-    "labelOnlyMexican": "키오스크 사용을 마치면 카운터 근처에 있는 직원에게 가서 통계 양식을 작성해야 합니다. 멕시코 여행자에게만 해당됩니다."
+    "labelOnlyMexican": "키오스크 사용을 마치면 카운터 근처에 있는 직원에게 가서 통계 양식을 작성해야 합니다. 멕시코 여행자에게만 해당됩니다.",
+    "Duration": "비행시간",
+    "Hour": "시간,",
+    "Hours": "시간,",
+    "Minute": "분",
+    "Minutes": "분"
   },
   "flightInfoselect": {
     "section": "비행 선택",
@@ -335,7 +345,8 @@
         "passenger": "승객",
         "detail": "휴대 수하물",
         "price": "가격",
-        "bagsAddExtra": "추가중량을 기재하십시오"
+        "bagsAddExtra": "추가중량을 기재하십시오",
+        "news":"NEW!"
       },
       "footer": {
         "passenger": "총 휴대 수하물",
@@ -470,7 +481,7 @@
     },
     "emergency-contact":{}
   },
-  
+
   "passengerSelection": {
     "select_pax_checking_in": "탑승객 이름을 선택하십시오",
     "add_FF_number": "개인 혹은 법인 마일리지 카드 번호를 입력하세요",

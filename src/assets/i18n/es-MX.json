@@ -1,4 +1,9 @@
 {
+  "CLOSED": "Cerrado",
+  "On Time": "A tiempo",
+  "Delayed": "Demorado",
+  "Cancelled": "Cancelado",
+  "Boarding": "Abordaje",
   "touchScreen": "TOCA PARA COMENZAR ",
   "textBaggege": "Una maleta adicional en todos tus viajes",
   "textBaggege2": "Con tu tarjeta Sántander Aeroméxico recibe este y más beneficios.",
@@ -47,7 +52,12 @@
     "flight": "Vuelo",
     "date": "Fecha",
     "board": "Aborde",
-    "labelOnlyMexican": "Al terminar de utilizar el quiosco, deberás dirigirte con un agente ubicado cerca del mostrador para llenar un formato estadístico. Solo aplica para viajeros mexicanos."
+    "labelOnlyMexican": "Al terminar de utilizar el quiosco, deberás dirigirte con un agente ubicado cerca del mostrador para llenar un formato estadístico. Solo aplica para viajeros mexicanos.",
+    "Duration": "Duración",
+    "Hour": "hora,",
+    "Hours": "horas,",
+    "Minute": "minuto",
+    "Minutes": "minutos"
   },
   "flightInfoselect": {
     "section": "Selección de vuelo",
@@ -334,7 +344,8 @@
         "passenger": "Pasajero",
         "detail": "Equipaje de mano",
         "price": "Precio",
-        "bagsAddExtra": "AÑADE PESO ADICIONAL"
+        "bagsAddExtra": "AÑADE PESO ADICIONAL",
+        "news":"¡NUEVO!"
       },
       "footer": {
         "passenger": "Equipaje de mano total",

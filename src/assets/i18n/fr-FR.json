@@ -1,4 +1,9 @@
 {
+  "CLOSED": "Fermé",
+  "On Time": "À l'heure",
+  "Delayed": "Retardé",
+  "Cancelled": "Annulé",
+  "Boarding": "Embarquement",
   "touchScreen": "TOUCHER POUR COMMENCER",
   "textBaggege": "Une valise supplémentaire sur tous vos déplacements",
   "textBaggege2": "Avec votre carte Sántander Aeroméxico, vous bénéficiez de ces avantages et bien plus encore.",
@@ -52,7 +57,12 @@
     "flight": "Vol",
     "date": "Date",
     "board": "Tableau",
-    "labelOnlyMexican": "Lorsque vous avez fini d'utiliser le kiosque, vous devez vous présenter à un agent situé près du comptoir pour remplir un formulaire statistique. Applicable uniquement aux voyageurs mexicains."
+    "labelOnlyMexican": "Lorsque vous avez fini d'utiliser le kiosque, vous devez vous présenter à un agent situé près du comptoir pour remplir un formulaire statistique. Applicable uniquement aux voyageurs mexicains.",
+    "Duration": "Durée",
+    "Hour": "heure,",
+    "Hours": "heures,",
+    "Minute": "minute",
+    "Minutes": "minutes"
   },
   "flightInfoselect": {
     "section": "Sélection de vol",
@@ -341,7 +351,8 @@
         "passenger": "Passager",
         "detail": "Les bagages à main",
         "price": "Prix",
-        "bagsAddExtra": "AJOUTER DU POIDS SUPPLÉMENTAIRE"
+        "bagsAddExtra": "AJOUTER DU POIDS SUPPLÉMENTAIRE",
+        "news":"NOUVEAU!"
       },
       "footer": {
         "passenger": "Total bagages à main",

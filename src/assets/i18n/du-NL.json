@@ -1,4 +1,9 @@
 {
+  "CLOSED": "Gesloten",
+  "On Time": "Op tijd",
+  "Delayed": "Vertraagd",
+  "Cancelled": "Geannuleerd",
+  "Boarding": "Boarding",
   "touchScreen": "AANRAKING OM TE BEGINNEN",
   "textBaggege": "Een extra koffer voor al je reizen",
   "textBaggege2": "Met uw Sántander Aeroméxico-kaart ontvangt u dit en meer voordelen.",
@@ -50,7 +55,12 @@
     "flight": "Vlucht",
     "date": "Datum",
     "board": "Bord",
-    "labelOnlyMexican": "Wanneer u klaar bent met het gebruik van de kiosk, moet u naar een agent in de buurt van de balie gaan om een statistisch formulier in te vullen. Alleen van toepassing op Mexicaanse reizigers."
+    "labelOnlyMexican": "Wanneer u klaar bent met het gebruik van de kiosk, moet u naar een agent in de buurt van de balie gaan om een statistisch formulier in te vullen. Alleen van toepassing op Mexicaanse reizigers.",
+    "Duration": "Duur",
+    "Hour": "uur,",
+    "Hours": "uur,",
+    "Minute": "minuut",
+    "Minutes": "minuten"
   },
   "flightInfoselect": {
     "section": "Vlucht selectie",
@@ -340,7 +350,8 @@
         "passenger": "Passagier",
         "detail": "handbagage",
         "price": "Prijs",
-        "bagsAddExtra": "VOEG EXTRA GEWICHT TOE"
+        "bagsAddExtra": "VOEG EXTRA GEWICHT TOE",
+        "news":"NEW!"
       },
       "footer": {
         "passenger": "Totale handbagage",

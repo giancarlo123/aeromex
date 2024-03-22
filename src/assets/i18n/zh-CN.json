@@ -1,4 +1,9 @@
 {
+  "CLOSED": "舱门关闭",
+  "On Time": "准时",
+  "Delayed": "延迟",
+  "Cancelled": "取消",
+  "Boarding": "登机中",
   "touchScreen": "點擊開始",
   "textBaggege": "您所有旅行的額外行李箱",
   "textBaggege2": "使用您的桑坦德航空卡，您可以獲得此優惠以及更多優惠。",
@@ -47,7 +52,12 @@
     "flight": "航班",
     "date": "日期",
     "board": "董事會",
-    "labelOnlyMexican": "當您使用完自助服務終端後，您必須前往櫃檯附近的代理處填寫統計表。僅適用於墨西哥旅客。"
+    "labelOnlyMexican": "當您使用完自助服務終端後，您必須前往櫃檯附近的代理處填寫統計表。僅適用於墨西哥旅客。",
+    "Duration": "持续时间",
+    "Hour": "小时",
+    "Hours": "小时",
+    "Minute": "分钟",
+    "Minutes": "分钟"
   },
   "flightInfoselect": {
     "section": "选择航班",
@@ -334,7 +344,8 @@
         "passenger": "乘客",
         "detail": "您手提行李的重量可以增加",
         "price": "价格",
-        "bagsAddExtra": "추가중량을 기재하십시오"
+        "bagsAddExtra": "추가중량을 기재하십시오",
+        "news":"NEW!"
       },
       "footer": {
         "passenger": "總隨身攜帶",

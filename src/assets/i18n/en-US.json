@@ -1,4 +1,9 @@
 {
+  "CLOSED": "Closed",
+  "On Time": "On Time",
+  "Delayed": "Delayed",
+  "Cancelled": "Cancelled",
+  "Boarding": "Boarding",
   "touchScreen": "TOUCH TO BEGIN",
   "textBaggege": "An additional suitcase on all your trips",
   "textBaggege2": "With your Sántander Aeroméxico card you receive this and more benefits.",
@@ -48,7 +53,12 @@
     "flight": "Flight",
     "date": "Date",
     "board": "Board",
-    "labelOnlyMexican": "When you finish using the kiosk, you must go to an agent located near the counter to fill out a statistical form. Only applicable for Mexican travelers."
+    "labelOnlyMexican": "When you finish using the kiosk, you must go to an agent located near the counter to fill out a statistical form. Only applicable for Mexican travelers.",
+    "Duration": "Duration",
+  "Hour": "hour,",
+  "Hours": "hours,",
+  "Minute": "minute",
+  "Minutes": "minutes"
   },
   "flightInfoselect": {
     "section": "Flight selection",
@@ -333,7 +343,8 @@
         "passenger": "Passenger",
         "detail": "Hand luggage",
         "price": "Price",
-        "bagsAddExtra": "ADD EXTRA WEIGHT"
+        "bagsAddExtra": "ADD EXTRA WEIGHT",
+        "news":"NEW!"
       },
       "footer": {
         "passenger": "Total hand luggage",
