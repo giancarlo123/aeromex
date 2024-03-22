@@ -2,6 +2,9 @@ import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { GlobalsService } from '@services/globals.service';
 import { SeatMapsInt } from '@interfaces/*';
 import { Passenger } from '@app/models/passenger.model';
+import { PassengerService } from '@app/services/passenger.service';
+import { Reservation } from '@app/models/reservation.model';
+
 @Component({
   selector: 'app-am-seat-circle',
   templateUrl: './am-seat-circle.component.html',
@@ -15,6 +18,7 @@ export class AmSeatCircleComponent implements OnInit {
   class = 0
   type = ''
   cost = 0
+  reservation: Reservation;
   passengers: Array<Passenger> = [];
   status: number;
   @ViewChild('popover-body', { static: true, read: ElementRef }) popover: ElementRef<HTMLElement>;
@@ -40,14 +44,15 @@ export class AmSeatCircleComponent implements OnInit {
     },
   ];
 
-  constructor(private global: GlobalsService,) {
+  constructor(private global: GlobalsService, private _passengerService: PassengerService,private _globalService: GlobalsService,) {
+    const pnrLookUp = this._globalService.getPNRLookup();
     this.seatMap = this.global.getSeatMap();
-    this.passengers = global.getPassengers();
+    this.passengers = this._passengerService.getPassengerSelection();
+    this.reservation = pnrLookUp[0];
   }
 
   ngOnInit(): void {
     // console.log(this.index )
-    console.log(this.passengers)
     if (this.seatMap[0].seatMap[this.name] && this.seatMap[0].seatMap[this.name].choice.currency && this.seatMap[0].seatMap[this.name].choice.currency.base) {
       this.cost = this.seatMap[0].seatMap[this.name].choice.currency.base
     } else {
@@ -60,35 +65,64 @@ export class AmSeatCircleComponent implements OnInit {
   }
 
   asignateClass() {
+    // console.log(this.seatMap[0].seatMap[this.name], ' dskfnksjfksdf')
     let nameClass = '';
-
-      switch (this.seatMap[0].seatMap[this.name].section) {
-        case 1:
-          nameClass = 'bg-class-premier';
-          this.class = 1
-          this.type = 'Premier'
-          break;
-        case 2:
-          nameClass = 'bg-class-plus';
-          this.class = 2
-          this.type = 'AM Plus'
-          break;
-        case 3:
-          nameClass = 'bg-class-pref';
-          this.class = 3
-          this.type = 'Preferente'
-          break;
-        case 5:
-          nameClass = 'bg-class-exit';
-          this.class = 5
-          this.type = 'Premier'
-          break;
-        case 4:
-          nameClass = 'bg-class-classic';
-          this.class = 4
-          this.type = 'Regular'
-      }
+    switch (this.seatMap[0].seatMap[this.name].section) {
+      case 1:
+        nameClass = 'bg-class-premier';
+        this.class = 1
+        this.type = 'Premier'
+        break;
+      case 2:
+        nameClass = 'bg-class-plus';
+        this.class = 2
+        this.type = 'AM Plus'
+        break;
+      case 3:
+        nameClass = 'bg-class-pref';
+        this.class = 3
+        this.type = 'Preferente'
+        break;
+      case 5:
+        nameClass = 'bg-class-exit';
+        this.class = 5
+        this.type = 'Premier'
+        break;
+      case 4:
+        nameClass = 'bg-class-classic';
+        this.class = 4
+        this.type = 'Regular'
+    }
     return nameClass;
+  }
+
+  validateCost() {
+    console.log('this.seatMap[0].seatMap[this.name] ', this.seatMap[0].seatMap[this.name])
+    this.passengers[0]
+    let seat = {
+      "_meta": this.seatMap[0].seatMap[this.name].choice._meta,
+      "code": this.seatMap[0].seatMap[this.name].code,
+      "type": this.seatMap[0].seatMap[this.name].type,
+      "currency": null,
+      "status": 0,
+      "paidSeat": false,
+      "paymentDue": false,
+      "segmentCode": this.reservation.segments[0].segmentCode,
+      "cost": null
+
+    }
+    if (this.seatMap[0].seatMap[this.name].choice.currency != null) {
+      seat.currency = this.seatMap[0].seatMap[this.name].choice.currency
+      if (this.seatMap[0].seatMap[this.name].choice.currency.base) {
+        seat.status = 3
+        seat.cost = this.seatMap[0].seatMap[this.name].choice.currency.base
+      }
+      // if()
+    }
+    console.log('dsssss ', seat)
+    this.passengers[0].seats.push(seat)
+    console.log(this.passengers)
+
   }
 
 }
