@@ -773,7 +773,9 @@
     "printingRecipt": "Printing receipt...",
     "overweightSuccess": "Overweight successfully paid",
     "overweightregistered": "REGISTERED WEIGHT",
-    "overweightPaid": "OVERWEIGHT PAID"
+    "overweightPaid": "OVERWEIGHT PAID",
+    "bagsTitle":"Bags extra",
+    "bagsWeight":"Extra weight"
   },
   "cartEdit": {
     "yourCart": "Your cart",

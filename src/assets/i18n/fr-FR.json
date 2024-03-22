@@ -844,7 +844,9 @@
     "printingRecipt": "Impression du reçu...",
     "overweightSuccess": "Surpoids payé avec succès",
     "overweightregistered": "POIDS ENREGISTRÉ",
-    "overweightPaid": " SURPOIDS PAYÉ "
+    "overweightPaid": " SURPOIDS PAYÉ ",
+    "bagsTitle":"Bags extra",
+    "bagsWeight":"Extra weight"
   },
   "cartEdit": {
     "yourCart": "Votre panier",
