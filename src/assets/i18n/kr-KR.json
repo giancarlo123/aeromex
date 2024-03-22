@@ -40,6 +40,24 @@
   "privacyPolicy": "개인정보 보호 정책",
   "continueOrAddBags": "계속하거나 수하물을 추가하십시오",
   "continueToBagsPrePaid": "추가 수하물을 계속하십시오",
+  "CONTINUE": "계속하다",
+  "January": "1월",
+  "February": "2월",
+  "March": "3월",
+  "April": "4월",
+  "May": "5월",
+  "June": "6월",
+  "July": "7월",
+  "August": "8월",
+  "September": "9월",
+  "October": "10월",
+  "November": "11월",
+  "December": "12월",
+  "itineraryLookupOptions": {
+    "enter_destination_airport_flightNumber": "목적지, 공항 또는 비행 번호를 입력하십시오",
+    "name": "이름",
+    "last_name": "성"
+  },
   "flightInfo": {
     "cancelled": "해당 비행 일정이 취소되었습니다. Aeromexico 카운터에서 도움을 받으십시오.",
     "final": "자동발권기에서 이용이 불가능한 경우, 카운터로 가십시오.",
@@ -49,6 +67,8 @@
     "flight": "비행",
     "date": "날짜",
     "board": "보드",
+    "Duration": "비행시간",
+    "On_Time": "정시 도착",
     "labelOnlyMexican": "키오스크 사용을 마치면 카운터 근처에 있는 직원에게 가서 통계 양식을 작성해야 합니다. 멕시코 여행자에게만 해당됩니다."
   },
   "flightInfoselect": {

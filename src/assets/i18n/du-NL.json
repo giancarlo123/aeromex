@@ -36,11 +36,27 @@
   "startOver": "Begin opnieuw",
   "important": "Belangrijk",
   "nextToCounter": "Om uw bagage verder te controleren, gaat u naar de balie.",
+  "CONTINUE": "DOORGAAN",
+  "January": "Januari",
+  "February": "Februari",
+  "March": "Maart",
+  "April": "April",
+  "May": "Mei",
+  "June": "Juni",
+  "July": "Juli",
+  "August": "Augustus",
+  "September": "September",
+  "October": "Oktober",
+  "November": "November",
+  "December": "December",
 
   "goBack": "GA TERUG",
   "iAgree": "IK GA AKKOORD",
-
-  "privacyPolicy": "Privacybeleid",
+  "itineraryLookupOptions": {
+    "enter_destination_airport_flightNumber": "Voer uw bestemming, vliegveld of vluchtnummer in",
+    "name": "Naam",
+    "last_name": "Achternaam"
+  },
   "flightInfo": {
     "cancelled": "Deze vlucht is geannuleerd. Vraag om hulp bij een balie van Aeroméxico.",
     "final": "Het is niet mogelijk je te registreren, meld je bij een balie",
@@ -50,6 +66,8 @@
     "flight": "Vlucht",
     "date": "Datum",
     "board": "Bord",
+    "On_Time": "Op tijd",
+    "Duration": "Duur",
     "labelOnlyMexican": "Wanneer u klaar bent met het gebruik van de kiosk, moet u naar een agent in de buurt van de balie gaan om een statistisch formulier in te vullen. Alleen van toepassing op Mexicaanse reizigers."
   },
   "flightInfoselect": {
@@ -389,6 +407,7 @@
     "add_FF_number": "Agrega número número de viajero frecuente",
     "ADD": "Toevoegen",
     "fee": "Tarief",
+    "not_eligible": "U kunt niet bij de kiosk inchecken. Ga naar de balie.",
     "passengerButton": {
       "check_in_complete": "Volledige check-in",
       "minor": "Minderjarige",
@@ -548,12 +567,6 @@
     "showUSPerson": "Show USPerson",
     "store": "Store",
     "showSeatMap": "Show Seat Map"
-  },
-  "passengerSelection": {
-    "select_pax_checking_in": "Toets namen passagiers om te selecteren",
-    "add_FF_number": "Voeg een individueel en / of zakelijk frequent flyer-nummer toe",
-    "ADD": "Toevoegen",
-    "not_eligible": "U kunt niet bij de kiosk inchecken. Ga naar de balie."
   },
   "errors":{
     "pnrLookup":{
