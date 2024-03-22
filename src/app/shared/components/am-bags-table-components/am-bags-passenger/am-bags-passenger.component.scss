@@ -1,5 +1,7 @@
+@import 'variables';
+
 .AmBagsPassenger-container {
-  width: calc(100% - 70px);
+  width: calc(100% - 20px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -8,7 +10,7 @@
   .AmBagsPassenger-detail {
     overflow: hidden;
     &-name {
-      color: #FFF;
+      color: $white;
       font-size: 24px;
       font-style: normal;
       font-weight: 400;
@@ -21,7 +23,7 @@
     }
 
     &-club {
-      color: #FFF;
+      color: $white;
       font-size: 14px;
       font-style: normal;
       font-weight: 400;
@@ -31,7 +33,7 @@
     }
   }
   
-  .AmBagsPassenger-detail-name {
+  .AmBagsPassenger-detail {
     display: flex;
     gap: 10px;
   }

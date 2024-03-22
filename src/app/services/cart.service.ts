@@ -123,7 +123,7 @@ export class CartService {
       bagsToPayCarryOn.forEach(x => total += x?.currency?.total || 0);
 
       this.addItem({
-        type: 'Maleta extra',
+        type: 'payment.bagsTitle',
         quantity: bagsToPay?.length + bagsToPayCarryOn?.length,
         subtotal: total,
         currencyCode: this.cart.currencyCode
@@ -141,7 +141,7 @@ export class CartService {
       bagsCarryOnExtraWeight.forEach(x => total += x?.currency?.total || 0);
 
       this.addItem({
-        type: 'Sobre-peso',
+        type: 'payment.bagsWeight',
         quantity: bagsExtraWeight?.length + bagsCarryOnExtraWeight?.length,
         subtotal: total,
         currencyCode: this.cart?.currencyCode
