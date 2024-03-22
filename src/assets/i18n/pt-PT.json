@@ -346,7 +346,8 @@
       },
       "footer": {
         "passenger": "Total de bagagem de mão",
-        "price": "Preço"
+        "price": "Preço",
+        "withoutBaggage": "CONTINUE SEM BAGAGENS"
       },
       "footer-extas": {
         "redeem": "Alguns passageiros têm uma mala de 25 kg sem custo. Resgate-as agora."

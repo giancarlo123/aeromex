@@ -346,7 +346,8 @@
       },
       "footer": {
         "passenger": "總隨身攜帶",
-        "price": "价格"
+        "price": "价格",
+        "withoutBaggage": "无行李继续"
       },
       "footer-extas": {
         "redeem": "一些乘客享有免费的 25 公斤行李。现在兑换。"

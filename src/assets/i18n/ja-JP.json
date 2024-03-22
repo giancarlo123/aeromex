@@ -349,7 +349,8 @@
       },
       "footer": {
         "passenger": "機内持ち込み手荷物合計",
-        "price": "価格"
+        "price": "価格",
+        "withoutBaggage": "続く、受託荷物なし"
       },
       "footer-extas": {
         "redeem": "25kgのスーツケースを無料で持っている乗客もいます。 今すぐ引き換えてください。"

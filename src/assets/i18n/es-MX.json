@@ -346,7 +346,8 @@
       },
       "footer": {
         "passenger": "Equipaje de mano total",
-        "price": "Precio"
+        "price": "Precio",
+        "withoutBaggage": "CONTINUA SIN EQUIPAJE"
       },
       "footer-extas": {
         "redeem": "Algunos pasajeros cuentan con una maleta sin costo de 25 kg. Redímelas ahora."

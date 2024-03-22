@@ -107,7 +107,7 @@ export class BagSelectionComponent implements OnInit {
       disableContinue = false;
     }
     else {
-      if(this.hasBagsSelected || this.hasBagsCarryon) {
+      if(this.hasBagsSelected || (this.hasBagsCarryon && this.fareFamily === this.FARES_FAMILY.BASIC)) {
         disableContinue = false;
       }
     }
