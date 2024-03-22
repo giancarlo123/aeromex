@@ -38,6 +38,8 @@ export class LuggageRulesComponent implements OnInit {
       this.cabin = ('Y' === this.selectedTrip.flightSummary._bookingCabin) ? "MAIN" : "PREMIER";
       this.selectButton('MEXICO',1);
     }, 100);
+    
+    
   }
 
   initListenUrl(){
@@ -53,6 +55,7 @@ export class LuggageRulesComponent implements OnInit {
   selectButton(value, buttonIndex) {
     this.selectedButton = buttonIndex;
     this.luggageRulesData = this.localServ.bagRules[value][this.cabin][this.language]
+    console.log('luggageRulesData.checkedIn.weight',this.luggageRulesData);
   }
 
 }

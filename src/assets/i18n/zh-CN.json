@@ -49,18 +49,6 @@
     "name": "姓名",
     "last_name": "姓氏"
   },
-  "January": "1月",
-  "February": "2月",
-  "March": "3月",
-  "April": "4月",
-  "May": "5月",
-  "June": "6月",
-  "July": "7月",
-  "August": "8月",
-  "September": "9月",
-  "October": "10月",
-  "November": "11月",
-  "December": "12月",
   "flightInfo": {
     "cancelled": "本次航班已取消。请在墨西哥航空公司柜台获取帮助。",
     "final": "自助机暂时无法办理登机手续，请前往柜台直接办理!",
