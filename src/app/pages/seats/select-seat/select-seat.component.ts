@@ -47,7 +47,7 @@ export class SelectSeatComponent implements OnInit {
   }
 
   onExit() {
-    this.router.navigate(['/review-seats'])
+    this.router.navigate(['/seat'])
   }
 
   setSiteMap(cartId: string) {
