@@ -13,6 +13,7 @@ import { CodesError, TypesErrors } from '@app/enums/errors.enum';
 import { Subscription } from 'rxjs';
 import { MessagesService } from '@app/services/messages.service';
 import { unsubscribe } from '@app/utils';
+import { FARES_FAMILY } from '@app/enums';
 
 @Component({
   standalone: true,
@@ -41,6 +42,8 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
     currentNum: 1
   };
   subs: Subscription[] = [];
+  passengerSelected: Passenger[];
+  fareFamily: FARES_FAMILY;
   //#endregion Vars
 
 
@@ -68,7 +71,9 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
 
   initPage() {
     this.reservation = this._globalService.getReservation();
+    this.passengerSelected = this._passengerService.getPassengerSelection();
     this.flightSummary = this.reservation.flightSummary;
+    this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
     this.dataBoardingPass = this._globalService.getBoardingPassPrinter() as BoardingPassResponseInt;
     console.log('[dataBoardingPass]', this.dataBoardingPass);
     if (this.dataBoardingPass) {
@@ -100,6 +105,11 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       weather: data.weatherInfo.dayIcon,
       text: `${min} - ${max}`
     }
+  }
+
+  get hasBagsCarryon(){
+    const existsBags = this.passengerSelected.find(x=> x.bagStackCarryon.find(bag=> bag.selected));
+    return existsBags && this.fareFamily === FARES_FAMILY.BASIC ? true: false;
   }
 
   successLookUpPnr(lookUp: Reservation[]) {
@@ -149,7 +159,11 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   }
 
   onBags() {
-    this._router.navigate(['/review-bags/bagSelection']);
+    if(this.hasBagsCarryon){
+      this._router.navigate(['/review-bags/bagSelectionCarryon']);
+    }else{
+      this._router.navigate(['/review-bags/bagSelection']);
+    }
   }
 
   onFinalize() {
