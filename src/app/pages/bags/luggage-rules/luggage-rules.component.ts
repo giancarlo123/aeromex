@@ -4,6 +4,7 @@ import { LocalDataService } from "@services/local-data.service";
 import { ApiService } from "@services/api.service";
 import { GlobalsService } from '@services/globals.service';
 import { TranslateService } from '@ngx-translate/core';
+import { UrlService } from '@app/services/url.service';
 
 @Component({
   selector: 'app-luggage-rules',
@@ -18,41 +19,43 @@ export class LuggageRulesComponent implements OnInit {
   cabin: any;
   luggageRulesData: any
   language: string = '';
-  constructor(private router: Router, private localServ: LocalDataService, private apiService: ApiService
-    , private global: GlobalsService, private traslateService: TranslateService,) {
-    this.selectedTrip = this.global.getReservation();
-    /*this.apiService.getKioskProfile().subscribe((res) =>
-      res._collection.forEach(element => {
-        if (element.name == 'Location') {
-          this.location = element;
-        }
-      })
-    )*/
+  previousUrl: string = '/review-bags/bagSelection';
 
-  }
+  constructor(
+    private router: Router,
+    private localServ: LocalDataService,
+    private apiService: ApiService,
+    private global: GlobalsService,
+    private traslateService: TranslateService,
+    private _urlService: UrlService) {}
 
   ngOnInit(): void {
-    // this.selectButton(this.selectedButton,1);
+    this.selectedTrip = this.global.getReservation();
+    this.initListenUrl()
     setTimeout(() => {
       let language = this.traslateService.currentLang;
-      console.log(language,' lsdkjhfhskjhsdfk')
       this.language = language.replace('-', '_')
       this.cabin = ('Y' === this.selectedTrip.flightSummary._bookingCabin) ? "MAIN" : "PREMIER";
-      if (this.location.value == 'MEX')
-        this.location = 'MEXICO'
-      this.luggageRulesData = this.localServ.bagRules[this.location][this.cabin][this.language]
-      console.log(this.language,this.cabin,this.luggageRulesData )
+      this.selectButton('MEXICO',1);
     }, 100);
+    
+    
+  }
 
+  initListenUrl(){
+    this._urlService.previousUrl$.subscribe(url=>{
+      this.previousUrl = url;
+    })
   }
 
   onClose() {
-    this.router.navigate(['/review-bags']);
+    this.router.navigate([this.previousUrl]);
   }
 
   selectButton(value, buttonIndex) {
     this.selectedButton = buttonIndex;
     this.luggageRulesData = this.localServ.bagRules[value][this.cabin][this.language]
+    console.log('luggageRulesData.checkedIn.weight',this.luggageRulesData);
   }
 
 }

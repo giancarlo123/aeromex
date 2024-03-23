@@ -597,10 +597,10 @@ export class Passenger {
     const extraBags = extraBagsCarryon.find(x=> x.order == (this.bagStackCarryon.length))//solo se selecciona 1 de momento en la vista
     if(add){
       bag.statusBag = StatusBag.TO_PAY;
-      bag.commercialName= extraBags?.commercialName || '',
-      bag.type= extraBags?.type || '',
-      bag.currency= extraBags?.currency || undefined
-      bag.order = extraBags.order
+      bag.commercialName = extraBags?.commercialName || '';
+      bag.type = extraBags?.type || '';
+      bag.currency = extraBags?.currency || undefined;
+      bag.order = extraBags.order;
     }else{
       if(bag.used){
         bag.statusBag = StatusBag.DOCUMENT;
@@ -625,7 +625,7 @@ export class Passenger {
     }else if(bagsInclude)
       return StatusBag.INCLUDE;
     else
-      return StatusBag.NONE
+      return StatusBag.NONE;
   }
 
   public get getTotalAmountBagColumnCarryon(){
@@ -672,7 +672,7 @@ export class Passenger {
         seat.code = seat_.code.charAt(0) == "0" ? seat_.code.substring(1, seat_.code.length) : seat_.code;
         seat.paidSeat = x.paidSeat;
         if (seat.paidSeat) { //Asiento pagado
-          seat.currency = x.seatCost.currencyCode;
+          //seat.currency = x.seatCost.currencyCode;
           seat.status = SeatPassangerEstatus.PAID;
         } else {
           seat.status = SeatPassangerEstatus.ASSIGNED;
@@ -713,6 +713,31 @@ export class Passenger {
       var seat = this.seats[seatIndex];
       this.apiSeats.push({ "code": seat.code });
     }
+
+    /*this.seats = [{
+      "code": "11D",
+      "currency": {
+        "_meta": {
+            "class": "CurrencyValue"
+        },
+        "currencyCode": "MXN",
+        "base": 232,
+        "taxDetails": {
+            "MXA": 38
+        },
+        "totalTax": 38,
+        "taxDetailsRefundable": {},
+        "totalTaxRefundable": 0,
+        "subTotal": 0,
+        "total": 270,
+        "totalCPPoints": 0
+      },
+      "status": 3,
+      "paidSeat": false,
+      "paymentDue": false,
+      "type": "PREFERRED_UPGRADE",
+      "segmentCode": "MEX_CUN_AM_2024-03-22_1455"
+    }]*/
   }
 
   public getStatusSeatPreview() {

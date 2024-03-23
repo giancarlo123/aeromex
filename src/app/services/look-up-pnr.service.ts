@@ -43,7 +43,7 @@ export class LookUpPnrService {
           backdrop : 'static',
           keyboard : false,
         });
-      
+
       modalRef.result.then(this.goHome.bind(this))
     } else if (showIropDeleyed(this.reservation) && this._adminService.admin.showIrops) {
       const modalRef = this.modalService.open(IropsAfectedNoKioskComponent,
@@ -70,12 +70,14 @@ export class LookUpPnrService {
         case FLIGHT_ITINERARY_TYPE.ROUNDTRIP: case FLIGHT_ITINERARY_TYPE.MULTICITY:
           let tripSelected: Segment | null;
           //busqueda de reservaciones abiertas
-          const openTrips = lookUp.filter(x => x.checkinStatus === CHECKIN_STATUS.OPEN);
-          tripSelected = openTrips?.reverse()[0].segments[0];
+          console.log("[lookUp]: ", lookUp)
+          const openTrips = lookUp.filter(x => x.checkinStatus !== CHECKIN_STATUS.CLOSED);
+          tripSelected = openTrips?.reverse()[0]?.segments[0] || lookUp.reverse()[0].segments[0];
           this._globalService.setSelectedTrip(tripSelected);
           if (openTrips?.length > 1) {
             this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
           } else {
+            this._globalService.setReservation(this.reservation);
             this._router.navigate([this.redirectCases(this.reservation)])
           }
           break;

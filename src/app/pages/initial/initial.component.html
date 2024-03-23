@@ -1,14 +1,14 @@
 <app-navbar
   [showLanguagesButton]="true"
 ></app-navbar>
-<section class="bg-am-medium-blue am-article" (click)="onClick()">
+<section class="bg-am-medium-blue am-article" (click)="onClick()" [appAmInactive]="'initial'">
   <div class="d-flex flex-row text-am-white border-am am-message-info-init">
     <div>
       <p class="fs-32px">
         {{ 'home.getBordeginPass' | translate }}
       </p>
       <p class="checkin-title fs-62px">
-        Realiza tu check-in
+        {{ 'textBaggegeO4' | translate }}
       </p>
     </div>
     <div>

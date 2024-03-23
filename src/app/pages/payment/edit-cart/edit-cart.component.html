@@ -5,9 +5,9 @@
   [showSkyPriority]="false"
   [status]="80">
 </app-navbar>
-<div class="EditCart">
+<div class="EditCart" [appAmInactive]="'xl'">
   <div class="EditCart-title fs-32px">
-    {{ 'Tu carrito' }}
+    {{ 'cartEdit.yourCart' | translate }}
   </div>
   <div class="EditCart-item fs-22px" *ngFor="let item of cart?.items">
     <div class="EditCart-quantityName">
@@ -35,7 +35,7 @@
 </div>
 <div class="EditCart-buttonBack row w-100">
   <button class="EditCart-button fs-22px" (click)="onBack()">
-    {{ 'REGRESAR' }}
+    {{ 'footer.back' | translate }}
   </button>
 </div>
 <app-am-footer
@@ -43,7 +43,7 @@
   [showBack]="true"
   [showContinue]="false"
   [showTotal]="true"
-  textOnBack="REGRESAR"
   [totalFooter]="this.cart?.total"
   [currencyCode]="this.cart?.currencyCode"
+  textOnBack= "{{ 'footer.back' | translate }}"
 ></app-am-footer>

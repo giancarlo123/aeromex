@@ -4,9 +4,11 @@
 >
 </app-navbar>
 <div
-  class="AMPrintingBoardingPasses_container d-flex flex-column align-items-center justify-content-center text-am-white">
+  class="AMPrintingBoardingPasses_container d-flex flex-column align-items-center justify-content-center text-am-white"
+  appAmInactive="ch"
+  >
   <div class="AMPrintingBoardingPasses_image">
-    <img src="./assets/images/lugares/monterrey.png" alt="Monterrey">
+    <app-am-image [name]="nameImage" [size]="'am-full'" [animated]="true"></app-am-image>
   </div>
   <p class="AMPrintingBoardingPasses_title fs-100px fw-regular"> {{ 'boardingPasses.youareCheckedIn' | translate }} </p>
   <div class="AMPrintingBoardingPasses_information">
@@ -58,7 +60,7 @@
     </p>
   </div>
 </div>
-<div class="AMPrintingBoardingPasses_printing bg-am-darkblue text-am-white" *ngIf="!showHeader">
+<div class="AMPrintingBoardingPasses_printing bg-am-darkblue text-am-white" *ngIf="showPrintingBoardingPasess">
   <div>
     <p class="fs-36px fw-bold">{{ 'boardingPasses.printingBoardingPasses' | translate }}</p>
     <p class="fs-25px fw-light">{{ boarginPassesInfo.currentNum }} {{ 'boardingPasses.count' | translate: boarginPassesInfo }}</p>
@@ -70,6 +72,6 @@
 <app-am-loading *ngIf="loading"></app-am-loading>
 <app-am-footer *ngIf="showFooter"
   [showContinue]="true" [showOptionalButton]="true" [showBack]="true"
-  [textContinue]="'FINALIZAR'" [textOptionalButton]="'CAMBIAR ASIENTOS'" [textOnBack]="'DOCUMENTAR EQUIPAJE'"
+  [textContinue]="'boardingPasses.FINALIZE'" [textOptionalButton]="'boardingPasses.seat'" [textOnBack]="'boardingPasses.drop'"
                (continue)="onFinalize()" (back)="onBags()" (optinalButton)="onSeat()"
 ></app-am-footer>

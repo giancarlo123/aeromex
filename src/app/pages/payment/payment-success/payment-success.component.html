@@ -5,12 +5,14 @@
   [showStartOver]="true"
   >
 </app-navbar>
-<div class="AMPayment--wrapper">
+<div class="AMPayment--wrapper" [appAmInactive]="'ch'">
   <div class="AMPayment--status">
-    <am-status-payment type="success" title="Transacción aprobada" message="Puedes remover tu tarjeta. En unos segundos serás dirigido a la siguiente pantalla."></am-status-payment>
+    <am-status-payment type="success" title="payment.paymentSuccessTitle" message="payment.paymentSuccessMessage">
+
+    </am-status-payment>
   </div>
   <div class="printing-tag">
-    <p class="text-am-white fs-32px fw-medium">Imprimiendo recibo...</p>
+    <p class="text-am-white fs-32px fw-medium">{{ 'payment.printingRecipt' | translate }}</p>
   </div>
 </div>
 <!-- <app-am-footer

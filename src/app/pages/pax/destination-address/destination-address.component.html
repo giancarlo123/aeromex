@@ -2,7 +2,7 @@
     [showStartOver]="true"
     [showShortIcon]="true"
 ></app-navbar>
-<div class="DestinationAddress text-am-white">
+<div class="DestinationAddress text-am-white" [appAmInactive]="'xxl'">
   <div class="DestinationAddress-container" [ngClass]="{ 'DestinationAddress-container--keyboard-active': isShowKeyboard }">
     <div class="DestinationAddress-title fs-64px">
       {{ 'visaInfo.infoPass' | translate}} {{currentPassenger?.firstName}}
@@ -104,7 +104,5 @@
     [isDisbaleContinue]="destinationAddressForm.invalid"
     [showBack]="true"
     [showContinue]="true"
-    textContinue="CONTINUAR"
-    textOnBack="REGRESAR"
 >
 </app-am-footer>

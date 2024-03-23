@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { BoardingPassResponseInt, ErrorInt } from '@app/interfaces';
-import { FlightSummary, Passenger, Reservation } from '@app/models';
+import { Airports, FlightSummary, Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -13,6 +13,7 @@ import { CodesError, TypesErrors } from '@app/enums/errors.enum';
 import { Subscription } from 'rxjs';
 import { MessagesService } from '@app/services/messages.service';
 import { unsubscribe } from '@app/utils';
+import { FARES_FAMILY } from '@app/enums';
 
 @Component({
   standalone: true,
@@ -28,6 +29,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
 
 
   //#region Vars
+  showPrintingBoardingPasess = false;
   showHeader = false;
   showFooter = false;
   language: string = '';
@@ -37,9 +39,11 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   dataBoardingPass: BoardingPassResponseInt;
   boarginPassesInfo = {
     total: 0,
-    currentNum: 0
+    currentNum: 1
   };
   subs: Subscription[] = [];
+  passengerSelected: Passenger[];
+  fareFamily: FARES_FAMILY;
   //#endregion Vars
 
 
@@ -67,7 +71,9 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
 
   initPage() {
     this.reservation = this._globalService.getReservation();
+    this.passengerSelected = this._passengerService.getPassengerSelection();
     this.flightSummary = this.reservation.flightSummary;
+    this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
     this.dataBoardingPass = this._globalService.getBoardingPassPrinter() as BoardingPassResponseInt;
     console.log('[dataBoardingPass]', this.dataBoardingPass);
     if (this.dataBoardingPass) {
@@ -75,7 +81,15 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       this.ATBDevice.load(this.dataBoardingPass.pectab);
       this.ATBDevice.print(this.dataBoardingPass.value);
       this.printBoardinPasses();
+      console.log("[isOK]", this.ATBDevice.isOK())
+      if(!this.ATBDevice.isOK()) {
+        setTimeout(() => {
+          this.showFooter = true;
+          this.showPrintingBoardingPasess = false;
+        }, 3000);
+      }
     }
+
     this.apiLookupPNR(this.reservation.pnr);
   }
 
@@ -91,6 +105,11 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       weather: data.weatherInfo.dayIcon,
       text: `${min} - ${max}`
     }
+  }
+
+  get hasBagsCarryon(){
+    const existsBags = this.passengerSelected.find(x=> x.bagStackCarryon.find(bag=> bag.selected));
+    return existsBags && this.fareFamily === FARES_FAMILY.BASIC ? true: false;
   }
 
   successLookUpPnr(lookUp: Reservation[]) {
@@ -118,9 +137,12 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       },
       complete: () => {
         this.loading = false;
-        setTimeout(() => {
-          this.showFooter = true
-        }, 1500);
+        if(!this.dataBoardingPass.value) {
+          setTimeout(() => {
+            this.showFooter = true
+          }, 1500);
+        }
+
       },
     });
     this.subs.push(suscribeMember);
@@ -137,7 +159,11 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   }
 
   onBags() {
-    this._router.navigate(['/review-bags/bagSelection']);
+    if(this.hasBagsCarryon){
+      this._router.navigate(['/review-bags/bagSelectionCarryon']);
+    }else{
+      this._router.navigate(['/review-bags/bagSelection']);
+    }
   }
 
   onFinalize() {
@@ -147,6 +173,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
 
   //#region Printer Events
   printBoardinPasses() {
+    this.showPrintingBoardingPasess = true;
     this.ATBDevice.listen().subscribe({
       next: (res) => {
         if (res.message === "ticketPrinted") {
@@ -155,12 +182,22 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       },
       error: error => { },
       complete: () => {
+        console.log("[end printing]")
+        this.showPrintingBoardingPasess = false;
         setTimeout(() => {
           this.showFooter = true
         }, 1500);
       }
     })
 
+  }
+
+  get nameImage() {
+    const arrival = Airports.findAriportByCode(this.flightSummary.arrivalAirport);
+    if (arrival){
+      return arrival.code + '_large'
+    }
+    return '';
   }
   //#endregion Printer Events
 

@@ -2,7 +2,7 @@
 <app-navbar [showLanguagesButton]="true" [showStartOver]="true" [showShortIcon]="isFocusInput"></app-navbar>
 <!-- div pricipal de la sección -->
 <!-- <form class="w-100 mx-auto d-flex justify-content-center "> -->
-<div class="d-flex flex-column justify-content-center text-am-white" *ngIf="!loading" [appAmInactive]="inactiveTimer.MD">
+<div class="d-flex flex-column justify-content-center text-am-white" *ngIf="!loading" [appAmInactive]="'md'">
   <p class="text-center fs-62px margin-title" *ngIf="!isFocusInput">
     {{ 'findReservation' | translate}}
   </p>
@@ -18,7 +18,7 @@
           [currentFormGroup]="pnrForm"
           type="text"
           class="form-control input-height border-input am-upper-case"
-          placeholder="Ingresa tu código de reservación o número de boleto"
+          placeholder="{{ 'enterCode' | translate}}"
           name="pnr"
           id="pnr"
           formControlName="pnr"
@@ -97,8 +97,8 @@
   [isDisbaleContinue]="formIsInvalid()"
   [showBack]="true"
   [showContinue]="true"
-  textContinue="Continuar"
-  textOnBack="Regresar"
+  textContinue="{{ 'footer.continue' | translate }}"
+  textOnBack="{{ 'footer.back' | translate }}"
 >
 </app-am-footer>
 <!-- </form> -->

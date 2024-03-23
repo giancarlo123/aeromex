@@ -42,7 +42,6 @@ export class BagMapper {
 
   mapRedeemBagRquest(passenger: Passenger, extraAncillaries: BagAncillarieInt[], tierLevel: string, legCode: string): CartRequestPNRInt {
     let  [ firstBag ]  = extraAncillaries;
-    debugger;
     let ancillaries: AncillariesCartInt = { _meta: { class: 'BookedTravelerAncillaryCollection' }, _collection: [] };
     const bagToRedeemed =  firstBag;
     const ancillariesCartInt: AncillaryCartInt = {

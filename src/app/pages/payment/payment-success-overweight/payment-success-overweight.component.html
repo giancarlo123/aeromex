@@ -6,6 +6,7 @@
 </app-navbar>
 <div
   class="AMPrintingDropOfResult_container d-flex flex-column align-items-center justify-content-center text-am-white"
+  [appAmInactive]="'ch'"
 >
 <div class="row">
   <div class="col-md-auto">
@@ -17,9 +18,9 @@
 
 <div class="row">
   <div class="col-md-auto">
-    <p class="AMPrintingDropOfResult_title fs-100px fw-regular">¡Estás listo!</p>
+    <p class="AMPrintingDropOfResult_title fs-100px fw-regular">{{ 'baggageDropOff.title' | translate }}</p>
     <p class="fs-36px fw-regular text-center AMPrintingDropOfResult_subtitle">
-      Sobrepeso pagado exitosamente
+      {{ 'payment.overweightSuccess' | translate }}
     </p>
   </div>
 </div>
@@ -27,7 +28,7 @@
   <div class="AMPrintingDropOfResult_information text-center">
     <div>
       <p class="fs-18px">
-        PESO REGISTRADO
+        {{ 'overweightRegistered' | translate }}
       </p>
       <p class="fs-85px">
         {{bagExtraWeight?.extraWeight}}KG
@@ -35,7 +36,7 @@
     </div>
     <div>
       <p class="fs-18px m-0 p-0">
-        SOBREPESO PAGADO
+        {{ 'payment.overweightPaid' | translate  }}
       </p>
       <p class="fs-85px m-0 p-0">
         {{bagExtraWeight?.weightDifference}}KG

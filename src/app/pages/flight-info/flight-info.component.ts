@@ -13,9 +13,9 @@ import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import {SeatsService} from "@services/seats.service";
 import {SeatMap} from '@app/models/seatMap.model';
-import {FLIGHT_STATUS} from "@app/enums";
-import {FlightSummary} from "@app/models";
-
+import {CHECKIN_STATUS, FLIGHT_STATUS} from "@app/enums";
+import {Airports, FlightSummary, Passenger} from "@app/models";
+import { TimerEnum } from '@app/enums/timer.enum';
 @Component({
   standalone: true,
   selector: 'app-flight-info',
@@ -35,13 +35,17 @@ export class FlightInfoComponent implements OnInit {
   status = '';
   flight = '';
   multiple = true;
-  nameImage=''
+  nameImage='';
+  reservation: Reservation;
   flightSummary: FlightSummary;
   connections = '';
+  showGoCouter: boolean = false;
   isChecked = false;
   isCheckedd = false;
   passengersList:any;
   @ViewChild('imageRef ', {static: false}) imageRef : ElementRef;
+  TimerEnum = TimerEnum;
+
   constructor(
     private router: Router,
     private traslateService: TranslateService,
@@ -50,59 +54,76 @@ export class FlightInfoComponent implements OnInit {
     private messages: MessagesService,
     private seatsServ: SeatsService,
     ) {
-      // obtenemos el trip seleccionado
-      // console.log(global.getSelectedTrip(), 'global.getSelectedTrip();')
-      this.selectedTrip = global.getSelectedTrip();
-      this.flightSummary = this.global.reservation.flightSummary;
-      console.log("[FLIGHTSUMMARY]: ", this.flightSummary)
-    if ( this.flightSummary.segments.legType !== 'NON-STOP') {
-      this.connections = this.connectionCities;
-    }
 
-      // obtenemos lenguaje
-      this.language = traslateService.currentLang;
-      //obtenemos los aeropuertos
-      let airportsResponse: Array<AirportsInt>;
-      this.airportsService.loadAirports().subscribe(
-        (res: Array<AirportsInt>) => {
-          airportsResponse = res as Array<AirportsInt>;
-        },
-        (error: ErrorInt) => {
-          this.messages.errorMessage({title:`Code: ${ error.error.code }`, text: error.error.msg});
-        },
-        () => {
-          this.airportsList = airportsResponse as Array<AirportsInt>;
-          let arrival = this.airportsList.find((airport: AirportsInt) => {
-            return airport.code === this.selectedTrip.arrivalAirport;
-          });
-          if (arrival){
-            this.titleDest = arrival.es_MX;
-            this.nameImage = arrival.code+'_large'
-            let foudDestination = Destinations.findDestination(arrival.code);
-             this.loadImage(foudDestination);
-          }
-        });
-      this.status = this.selectedTrip.flightStatus.replace('_', ' ')
-      console.log("[STATUS]: ", this.status)
-      this.flight = `${ this.selectedTrip.flightNumber}`
-      // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
-
-      // this.selectedTrip.segment.stops.length > 0
-      setTimeout(() => {
-        this.showFooter = true;
-      },2000);
   }
 
   ngOnInit(): void {
+    this.preparePage()
     this.getPassengers(this.global.getPNRLookup());
-this.getSeapMap();
+    this.getSeapMap();
+    this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary)
+
+
+  }
+
+  preparePage() {
+    // obtenemos el trip seleccionado
+    // console.log(global.getSelectedTrip(), 'global.getSelectedTrip();')
+    this.selectedTrip = this.global.getSelectedTrip();
+    this.reservation =  this.global.reservation;
+    this.flightSummary = this.reservation.flightSummary;
+    if ( this.flightSummary.segments.legType !== 'NON-STOP') {
+      this.connections = this.connectionCities;
+    }
+    // obtenemos lenguaje
+    this.language = this.traslateService.currentLang;
+    //obtenemos los aeropuertos
+    let airportsResponse: Array<AirportsInt>;
+    this.airportsService.loadAirports().subscribe(
+      (res: Array<AirportsInt>) => {
+        airportsResponse = res as Array<AirportsInt>;
+      },
+      (error: ErrorInt) => {
+        this.messages.errorMessage({title:`Code: ${ error.error.code }`, text: error.error.msg});
+      },
+      () => {
+        this.airportsList = airportsResponse as Array<AirportsInt>;
+        let arrival = this.airportsList.find((airport: AirportsInt) => {
+          return airport.code === this.flightSummary.arrivalAirport;
+        });
+        if (arrival){
+          this.titleDest = arrival.es_MX;
+          this.nameImage = arrival.code+'_large'
+          let foudDestination = Destinations.findDestination(arrival.code);
+          this.loadImage(foudDestination);
+        }
+      });
+    this.status = this.selectedTrip.flightStatus.replace('_', ' ')
+    console.log("[STATUS]: ", this.selectedTrip)
+    this.flight = `${ this.selectedTrip.flightNumber}`
+    // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
+
+    // this.selectedTrip.segment.stops.length > 0
+    setTimeout(() => {
+      this.showFooter = true;
+    },2000);
+
   }
   onContinue(): void {
-    this.router.navigate(['choose-passagers'])//(['/pax/usPerson/questionUsPerson']);
+    this.router.navigate(['/choose-passagers'])
+  }
+
+  get statusFlightCopy(){
+    let copyStatus = ''
+    if (this.selectedTrip.flightStatus == 'ON_TIME') {
+      copyStatus = 'flightInfo.On_Time'
+    }
+    return copyStatus
   }
   onBack() {
-    this.router.navigate(['pnr-lookup']);
+    this.router.navigate(['/pnr-lookup']);
   }
+
   getAirports() {
 
   }
@@ -201,4 +222,23 @@ this.getSeapMap();
     const isEarlyCheckin = ineligibleReasons.find(ic => ic === 'TOO_EARLY_FOR_CHECKIN')
     return isEarlyCheckin? 'flightInfo.tooEarlyForCheckin': 'flightInfo.tooLateForCheckin';
   }
+
+  validateShowBannerFrontDesk(passengers, flightSummary) {
+    let statusOnClosed = flightSummary.checkinStatus === CHECKIN_STATUS.CLOSED;
+    let airport = Airports.findAriportByCode(flightSummary.departureAirport);
+    let nationalAirport = airport && airport.country3 === "MEX";
+    let isDomesticFlight = flightSummary.isDomestic;
+    let hasPaxMex = true;
+    let hasCheckin = passengers.find( pax => pax.checkinStatus);
+    if (hasCheckin){
+      hasPaxMex = this.findPaxMexInternationalDestinatination(passengers);
+    }
+    var showBannerFrontDesk = nationalAirport && !isDomesticFlight && !statusOnClosed;
+    return showBannerFrontDesk && hasPaxMex;
+  }
+
+  findPaxMexInternationalDestinatination(passengers: Passenger[]) {
+    return !!passengers.find((pax) => pax.travelDocument && pax.travelDocument.nationality === "MX");
+  }
+
 }

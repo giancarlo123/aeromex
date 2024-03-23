@@ -3,7 +3,7 @@
   [showStartOver]="true"
 >
 </app-navbar>
-<div class="AMMenuPassengerSelecction_content text-am-white">
+<div class="AMMenuPassengerSelecction_content text-am-white" [appAmInactive]="'gd'">
   <div class="AMMenuPassengerSelecction_content_title fs-62px fw-medium" >
     <span>{{ 'menuPassengerSelection.title' | translate }}</span>
   </div>
@@ -37,10 +37,15 @@
         </p>
       </div>
     </div>
-    <div class="AMMenuPassengerSelecction_card"
+    <div class="AMMenuPassengerSelecction_card AMMenuPassengerSelecction_card_bags"
          (click)="onSelectOpcionclic(OPTIONS_MENU.SELECTION_BAGS)"
-         [ngClass]="{'card_active': optionSelected === OPTIONS_MENU.SELECTION_BAGS}"
+         [ngClass]="{'card_active': optionSelected === OPTIONS_MENU.SELECTION_BAGS,
+          'disabled': disabledBags
+         }"
     >
+      <div class="banner_card" *ngIf="showBannerLimitBags">
+        <img src="./assets/images/Alert-icon.svg"> {{ 'Para continuar acude a mostrador'  }}
+      </div>
       <div class="image_card">
         <div class="circle_card">
           <img src="./assets/images/menuPassenger_bagSelection.png" alt="Bag selection">

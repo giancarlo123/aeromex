@@ -1,8 +1,23 @@
 {
+  "CLOSED": "Closed",
+  "On Time": "On Time",
+  "Delayed": "Delayed",
+  "Cancelled": "Cancelled",
+  "Boarding": "Boarding",
   "touchScreen": "TOUCH TO BEGIN",
   "textBaggege": "An additional suitcase on all your trips",
   "textBaggege2": "With your Sántander Aeroméxico card you receive this and more benefits.",
   "textBaggege3": "Apply in aeromexico.com/santander",
+  "textBaggegeM": "More trips, more point bonuses",
+  "textBaggegeM2": "Get up to 50% more Aeroméxico Rewards Points on your trips in the next 4 months.",
+  "textBaggegeM3": "More information at aeromexico-rewards/bonus-points-rewards",
+  "textBaggegeQ": "Don't let anything surprise you!",
+  "textBaggegeQ2": "Enjoy the peace of mind that you and your family travel protected with Aeroméxico and Chubb insurance.",
+  "textBaggegeQ3": "Learn more atsegurodeviajesaeromexico.com",
+  "textBaggegeO": "Get 9,600 Aeroméxico Rewards Points",
+  "textBaggegeO2": "With your American Express® Aeroméxico Cards card receive this and more benefits.",
+  "textBaggegeO3": "Apply at aeromexico.com/american-express-aeromexico",
+  "textBaggegeO4": "Check-in",
   "getBordeginPass": "Get you boarding pass",
   "chooseLanguage": "Select your language",
   "findReservation": "Let's find your reservation",
@@ -22,18 +37,46 @@
   "ticketNumber": "Ticket number",
   "space": "Space",
   "close": "Close",
+  "accept": "Accept",
   "startOver": "Start over",
-
+  "important": "Important",
+  "nextToCounter": "To continue checking your luggage, go to the counter.",
   "privacyPolicy": "Privacy Policy",
   "goBack": "GO BACK",
   "iAgree": "I AGREE",
+  "CONTINUE": "CONTINUE",
+  "itineraryLookupOptions": {
+    "enter_destination_airport_flightNumber": "Enter destination, airport or flight number",
+    "name": "Name",
+    "last_name": "Last Name"
+  },
   "flightInfo": {
     "cancelled": "This flight was cancelled. Get help at an Aeromexico counter.",
     "final": "Your check-in could not be made, please go to a counter.",
     "tooLateForCheckin": "Check-in for this flight has closed. Get help at an Aeromexico counter.",
     "tooEarlyForCheckin": "This flight is not open for Check-in yet.",
-    "flightNotOperatedByAm": "Este vuelo no es operado por Aeroméxico. Solicita ayuda en un mostrador de"
+    "flightNotOperatedByAm": "This flight is not operated by Aeroméxico. Ask for help at a counter",
+    "flight": "Flight",
+    "date": "Date",
+    "board": "Board",
+    "labelOnlyMexican": "When you finish using the kiosk, you must go to an agent located near the counter to fill out a statistical form. Only applicable for Mexican travelers.",
+    "Duration": "Duration",
+    "Hour": "hour,",
+    "Hours": "hours,",
+    "Minute": "minute",
+    "Minutes": "minutes",
+    "On_Time": "On Time"
   },
+  "flightInfoselect": {
+    "section": "Flight selection",
+    "eligible": "You are eligible to check-in on more than one flight.",
+    "flight": "First flight second flight.",
+    "exit": "Departure Flight",
+    "return": "Return Flight"
+  },
+  "continue": "CONTINUE",
+  "continueOrAddBags": "CONTINUE OR ADD MORE LUGGAGE",
+  "continueToBagsPrePaid": "CONTINUE TO PREPAID BAGS",
   "importantInfo": {
     "agree": "By continuing, you agree that you have read and understood the above statements.",
     "bagHeader": "Your baggage should not contain",
@@ -56,7 +99,6 @@
     "prohibitedItems": "Prohibited items",
     "readFullPrivacy": "READ FULL PRIVACY POLICY"
   },
-
   "privacy": {
     "date": "Date of most recent update: May 22, 2015",
     "federal": "We are providing this privacy notice in compliance with the Federal Law on Protection of Personal Data in the Possession of Private Parties [Ley Federal de Protección de Datos Personales en Posesión de Particulares]. To that end, we wish to inform you of the following:",
@@ -174,35 +216,296 @@
     "11": "11. Improper processing of the personal data.",
     "11.msg": "If you believe that your right to the protection of personal data has been harmed by any conduct or omission on our part, or presume there to be any violation of the provisions of the Federal Law on Protection of Personal Data in the Possession of Private Parties, its Regulations, and other applicable statutes, you can lodge your complaint or accusation with the National Institute of Transparency, Access to Information and Protection of Personal Data (INAI). For more information, we suggest you visit their official website www.inai.org.mx."
   },
-
   "bagTagPrintingConfirm": {
-    "checkingBags": "Checking {{count}} Bag(s)"
+    "checkingBags": "Checking {{count}} Bag(s)",
+    "bags20": "Luggage <b>20 KG / 44 JB</b>",
+    "bags25": "Baggage <b>25 KG / 55 LB</b>",
+    "policybag": "Baggage Policy"
   },
-
   "luggageRules": {
     "baggagePolicy": "Additional Baggage Rules",
     "mexTo": "From Mexico To",
-    "mexico" : "Mexico",
-    "usa" : "U.S.A/Canada",
-    "europe" : "Europe",
-    "asia" : "Asia",
-    "caribbeanCentralSouthAmerica" : "The Caribbean, Central and South America",
-    "coachCabin" : "ECONOMY CLASS",
-    "premierCabin" : "PREMIER CLASS",
-    "pieces" : "Pieces",
-    "weight" : "Weight",
-    "dimensions" : "Dimensions",
-    "checkedBaggage" : "Checked Baggage",
-    "carryOnBaggage" : "Carry-On Baggage",
-    "personalItems" : "Personal Items",
-    "additionalItems" : "Additional Items",
-    "infants" : "Traveling with Infants"
+    "mexico": "Mexico",
+    "usa": "U.S.A/Canada",
+    "europe": "Europe",
+    "asia": "Asia",
+    "caribbeanCentralSouthAmerica": "The Caribbean, Central and South America",
+    "coachCabin": "ECONOMY CLASS",
+    "premierCabin": "PREMIER CLASS",
+    "pieces": "Pieces",
+    "weight": "Weight",
+    "dimensions": "Dimensions",
+    "checkedBaggage": "Checked Baggage",
+    "carryOnBaggage": "Carry-On Baggage",
+    "personalItems": "Personal Items",
+    "additionalItems": "Additional Items",
+    "infants": "Traveling with Infants"
+  },
+  "luggageWeighing": {
+    "overweight": "Your checked baggage is <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> over the limit",
+    "extraCost": "It is necessary to cover the cost of checked luggage: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "documentw": "Checked baggage of",
+    "surface": "Maximum linear surface area of each piece of luggage: 158 cm/62 in",
+    "kg": "KG",
+    "weighing": "Maximum weight of",
+    "getInto": "Enter weight"
+  },
+  "LuggageWeighingCarryOn": {
+    "overweight": "Your hand luggage is <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> over the limit",
+    "extraCost": "It is necessary to cover the cost of checked luggage: <span class='LuggageWeighingCarryOn-tagYellow'>{{symbol}}{{cost}}</span>",
+    "oneSentence": "Your suitcase is <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> overweight, it has a cost <span class='LuggageWeighing-tagYellow2'>{{symbol} }{{cost}}</span>",
+    "carryon": "Carry-on luggage",
+    "measures": "Carry-on suitcases with or without wheels whose dimensions do not exceed 55 cm x 40 cm x 25 cm",
+    "needocument": "You will need to check your luggage"
   },
   "home": {
     "getBordeginPass": "Get you boarding pass"
   },
   "menuPassengerSelection": {
-    "title": "What do you want to do?"
+    "title": "What do you want to do?",
+    "printBoardingPass": "Print boarding passes",
+    "seatSelect": "Select seats",
+    "bagSelect": "Document or weigh luggage",
+    "flyTitle": "Flight",
+    "boarding": "Boarding"
+  },
+  "seatReview": {
+    "continue_save_time": "Press CONTINUE to save time. We will select the seat for you",
+    "review_your_seats": "Review your seats",
+    "select_seats": "Select seats",
+    "titlePassengers": "Passengers",
+    "titlePrice": "Price",
+    "withoutSeat": "Without seat",
+    "optionBtnSelection": "Select",
+    "yourSeatSelection": "Your seat selection",
+    "paid": "Paid",
+    "assigned": "Assigned",
+    "selection": "SELECT",
+    "unavailable": "Not available",
+    "payment_is_due_on_seats_review": "Payment is due for some seats. Please review."
+  },
+  "bagsSelection": {
+    "title": "Check your checked luggage",
+    "titlePremier": "Baggage included in your rate of 32 kg",
+    "addBagsExtra": "Add your extra baggage",
+    "subtitle": "Suitcases whose dimensions do not exceed 158 linear cm",
+    "buttonPolicyBags": "VIEW LUGGAGE POLICY",
+    "carryOnaddLabel": "Add +5kg",
+    "banner": {
+      "classic": {
+        "normal": "Purchase your <b>25 kg luggage</b> here. Remember that hand luggage cannot be checked.",
+        "with20kg": "Purchase <b>your 25 kg luggage</b> here. Remember that hand luggage cannot be checked.<br>20 kg suitcases can only be purchased on our digital channels"
+      },
+      "amplus": {
+        "normal": "Here you can check your <b>25 kg pieces of luggage</b> for each passenger free of charge.<br>If you wish, you can add more 25 kg luggage.",
+        "with20kg": "Here you can check <b>your 25 kg pieces of luggage</b> for each passenger free of charge.<br>You can add more 25 kg luggage. 20 kg suitcases can only be purchased online or in app."
+      },
+      "premier": {
+        "normal": "Here you can check your <b>2 pieces of luggage of 32 kg</b> for each passenger at no cost. <br>If you wish, when you continue you can add more luggage of 25 kg."
+      }
+    },
+    "table": {
+      "headers": {
+        "passenger": "Passenger",
+        "bags20Kg": "20kg suitcase",
+        "bags25Kg": "25kg suitcase",
+        "bags32Kg": "32kg suitcase",
+        "bagsPayment": "Bags paid",
+        "price": "Price"
+      },
+      "footer": {
+        "passenger": "Total number of bags",
+        "bags20Kg": "20KG",
+        "bags25Kg": "25kg",
+        "bags32Kg": "32kg",
+        "bagsPayment": "Paid",
+        "price": "Price"
+      },
+      "footer-extas": {
+        "redeem": "Some passengers have a free 25 kg suitcase. Redeem them now."
+      }
+    },
+    "bags-payment": {
+      "bags20Kg": "20KG",
+      "bags25Kg": "25KG",
+      "bags32Kg": "32KG"
+    },
+    "bag-redeem": {
+      "redeem": "Redeem",
+      "redeemed": "Redeemed"
+    },
+    "bag-status": {
+      "none": "---",
+      "include": "Included",
+      "paid": "Paid",
+      "redeemedApplied": "Redeemed"
+    },
+    "bagMaximumWeight": "Suitcases whose dimensions do not exceed 55 cm x 40 cm x 25 cm"
+  },
+  "bagsSelectionCarryon": {
+    "title": "Add weight to your carry-on",
+    "subtitle1": "You can take up to 1 hand luggage per passenger",
+    "subtitle2": "Maximum weight: 10 kg / 22.05 lb",
+    "table": {
+      "headers": {
+        "passenger": "Passenger",
+        "detail": "Hand luggage",
+        "price": "Price",
+        "bagsAddExtra": "ADD EXTRA WEIGHT",
+        "news":"NEW!"
+      },
+      "footer": {
+        "passenger": "Total hand luggage",
+        "price": "Price",
+        "withoutBaggage": "CONTINUE WITHOUT BAGS"
+      },
+      "footer-extas": {
+        "redeem": "Some passengers have a free 25 kg suitcase. Redeem them now."
+      }
+    },
+    "detail-bags-weight": {
+      "bags10Kg": "10kg suitcase",
+      "bags15Kg": "15kg suitcase"
+    },
+    "bag-status": {
+      "none": "---",
+      "include": "Included",
+      "document": "Documented",
+      "paid": "Paid",
+      "redeemedApplied": ""
+    }
+  },
+  "fares": {
+    "Basic": {
+      "fareBasicBenefit": "Personal item and carry-on baggage",
+      "fareFamily": "Basic",
+      "fareBasicSeat": "Regular seat selection with cost"
+    },
+    "Classic": {
+      "fareClassicBenefit": "Personal item and carry-on baggage",
+      "fareFamily": "Classic",
+      "fareClassicSeat": "Regular seat selection included"
+    },
+    "AMPlus": {
+      "fareAMPlusBenefit": "Personal item and carry-on baggage",
+      "fareFamily": "AM Plus",
+      "fareAMPlusSeat": "AM Plus seat selection included"
+    },
+    "Premier": {
+      "farePremierBenefit": "Personal item and carry-on baggage",
+      "fareFamily": "Premier",
+      "farePremierSeat": "Free Premier seat selection"
+    }
+  },
+  "modalPremierDisclaimer": {
+    "addluggagee": {
+      "title": "Do you want to add more luggage of 25 kg?"
+    },
+    "withoutluggage": {
+      "title": "Next you can add your included luggage of 32 kg"
+    },
+    "button": "UNDERSTOOD",
+    "prePaid": {
+      "subTitle": "You can add your prepaid luggage in the next step."
+    },
+    "withoutPrepaid": {
+      "subTitle": "If you wish, you can add extra luggage of 25 kg in the next step."
+    }
+  },
+  "modalConfirmPremierDisclaimer": {
+    "title": "Do you want to add more luggage of 25 kg?",
+    "subTitle": "Your Premier fare includes 2 pieces of 32kg luggage for each passenger. \nFrom the third piece onwards, only 25kg suitcases can be purchased.",
+    "no": "NO THANKS, CONTINUE",
+    "yes": "YES, BUY MORE LUGGAGE",
+    "total": "Total number of bags to check",
+    "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> DE 32KG</span>"
+  },
+  "modal20KgOnlyWeb": {
+    "message": "20 kg luggage is only available on the Aeroméxico website and in the app."
+  },
+  "applyForAllPassengers": "Apply to all passengers?",
+  "scanPassportInfo": {
+    "infoPass": "Information about",
+    "revInfoPass": "Please review and complete your passport information.",
+    "chInfoPass": "Enter your passport data faster, easier and safer, just by scanning it.",
+    "scanPass": "Scan passport",
+    "dataPass": "Enter data manually"
+  },
+  "recidivism": {
+    "recidivism": "Recidivism"
+  },
+  "visaInfo": {
+    "infoPass": "Information about",
+    "revInfoVisa": "Please review and complete the required information.",
+    "subTitle": "Visa Information",
+    "checkNotVisa": "I do not have a travel VISA",
+    "checkVisa": "I have an eTA electronic VISA",
+    "type": "Type",
+    "numberVisa": "Visa number",
+    "broadcastDate": "Broadcast Date",
+    "expirationDate": "Expiration date",
+    "issuingCity": "Issuing City",
+    "destinationCountry": "Destination Country"
+  },
+  "contactEmergency": {
+    "textCheckbox": "I have no emergency contact",
+    "relationship": "Relationship",
+    "country": "Country",
+    "phone": "Phone",
+    "nameContact": "Contact name"
+  },
+  "ContactInformation": {
+    "email": "Email",
+    "phone": "Phone",
+    "textCheck": "I have provided the correct information",
+    "contactInformation": "Information about",
+    "contactPlease": "Please provide your contact information.",
+    "checkContactInformation": "Check your contact information",
+    "requiredContact": "Required"
+  },
+  "timatic": {
+    "countryResidence": "Country of residence",
+    "typeStay": "Stay type",
+    "returnDate": "Return date"
+  },
+  "modalSelect": {
+    "residence": {
+      "title": "Country of residence",
+      "subtitle": "Enter country of residence",
+      "notice": "Select your country of residence below"
+    }
+  },
+  "modalSelectRelation": {
+    "relation": {
+      "title": "Type of relationship",
+      "subtitle": "Enter the type of relationship",
+      "notice": "Select the type of relationship below"
+    }
+  },
+  "errors": {
+    "pnrLookup": {
+      "reservationPnrNotFound": {
+        "title": "Reservation not found",
+        "text": "Dear customer, \nThe reservation number entered is incorrect, remember that it consists of 6 letters. You can also scan your boarding pass or search for your destination to access your reservation."
+      },
+      "reservationNoFound": {
+        "title": "Reservation not found",
+        "text": "Dear customer, \nOur priority is to provide you with the best service. \nTo continue with the process, please verify that the information provided is correct and try again or print your information card and go to our counters."
+      }
+    }
+  },
+  "childNotice": {
+    "checkinMessage": "CHECK-IN ONLY AT COUNTER",
+    "checkinTitle": "Please check-in at counters",
+    "checkinSubTitlet01": "For reservations with",
+    "checkinSubTitlet02": "minors traveling alone",
+    "checkinSubTitlet03": "you must appear at the counter with the required documentation.",
+    "point1": "Official identification or passport of the parent or guardian",
+    "point2": "Birth certificate or school ID of the minor for domestic flights",
+    "point3": "Minor Exit Form (SAM) or notarized document for international travel",
+    "point4": "Child's passport for international flights",
+    "flight": "flight",
+    "boarding": "boarding"
   },
   "admin": {
     "AM_PLUS_UPSELL": "AM Plus Offer",
@@ -239,38 +542,48 @@
     "store": "Store",
     "showSeatMap": "Show Seat Map"
   },
-  "errors":{
-    "pnrLookup":{
-      "reservationPnrNotFound":{
+  "errors": {
+    "pnrLookup": {
+      "reservationPnrNotFound": {
         "title": "Reservation not found",
         "text": "Dear customer: \nThe booking number entered is incorrect, remember that it must have 6 letters. You can also scan your boarding pass or look for your destination to access your booking"
       },
-      "reservationNoFound":{
+      "reservationNoFound": {
         "title": "Reservation not found",
         "text": "Dear Client,\nOur priority is to provide you with the best service; to continue with your process, please check that the information provided is correct and try again or print your information card and proceed to our counters"
       }
     }
   },
   "passengerSelection": {
-    "select_pax_checking_in": "Touch passenger names to select",
-    "add_FF_number": "Add individual and/or corporate frequent flyer number",
-    "Add": "Add",
-    "not_eligible": "Ineligible for kiosk check-in. Go to counter."
+    "select_pax_checking_in": "Tap passengers to select them",
+    "add_FF_number": "Add frequent flyer number number",
+    "ADD": "Add",
+    "fee": "Fee",
+    "passengerButton": {
+      "check_in_complete": "Check-in Complete",
+      "minor": "Minor",
+      "bag_document": "Checked baggage",
+      "no_bag_document": "No checked baggage",
+      "not_eligible": "Not eligible to check-in at the kiosk\nPlease see an agent at the counter",
+      "premiere": "Premiere {{seat}}",
+      "am_plus": "AM Plus {{seat}}",
+      "preferred": "Preferential {{seat}}",
+      "regular_seat": "Regular seat {{seat}}",
+      "regular_seat_include": "Regular seat included {{seat}}"
+    }
   },
-
   "usPerson": {
     "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
-    "havanaMng1":"Travel to Cuba for tourist activities remains prohibited by statute.",
-    "havanaMng2":"People from the US cannot travel for tourism and will have to justify the reason for their travel.",
-    "havanaMng3":"The U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) has issued general licenses for 12 categories of travel. Individuals are not required to obtain licenses from OFAC if their respective travel is covered by a general license.",
-    "yes":"Yes, I am a U.S. Person",
-    "no":"No",
-    "havanaisUs":"Are you a U.S. person?",
-    "WhTrvlHav":"What is the reason of your travel?",
+    "havanaMng1": "Travel to Cuba for tourist activities remains prohibited by statute.",
+    "havanaMng2": "People from the US cannot travel for tourism and will have to justify the reason for their travel.",
+    "havanaMng3": "The U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) has issued general licenses for 12 categories of travel. Individuals are not required to obtain licenses from OFAC if their respective travel is covered by a general license.",
+    "yes": "Yes, I am a U.S. Person",
+    "no": "No",
+    "havanaisUs": "Are you a U.S. person?",
+    "WhTrvlHav": "What is the reason of your travel?",
     "havanaMng4": "As a U.S. citizen or permanent resident in the U.S. and an Aeromexico passenger, I declare that the purpose of my travel to Cuba falls under an authorized category according to the Cuban Assets Control Regulations, and I have the documents for accreditation in the event they are requested by an authority.",
     "havanaBanner1": "Important",
     "havanaBanner2": "According to sanctions regulations, anyone who engages in any travel-related transactions without authorization from a general or specific license is in violation of the regulations and may face civil and criminal penalties.",
-
     "mainTitle": "Travel to Cuba for tourist activities remains prohibited by statute.",
     "subTitle": "For traveling purposes, the following will be considered U.S. persons:",
     "option1": "United States citizens (persons with U.S. nationanlity even if traveling with a passport from another country)",
@@ -281,13 +594,11 @@
     "radioYes": "Yes",
     "radioNo": "No",
     "reason": "Select a reason",
-
     "modal": {
       "title": "Who is considered a U.S. Person?",
       "ok": "UNDERSTOOD"
     }
   },
-
   "srIrops": {
     "changeFlight": "Change of flight",
     "yourItineraryModify": "Your itinerary has been modified",
@@ -302,7 +613,6 @@
     "newItinerary": "New Itinerary",
     "otherFlight": "SELECT ANOTHER FLIGHT",
     "acceptItinerary": "I ACCEPTED THIS ITINERARY",
-
     "yourFlightModified": "Your flight has been modified",
     "yourFlightNotModified": "You flight {{ routes }} has not been modified",
     "yourConnectingFlightModified": "Your connecting flight to […] has been modified",
@@ -311,11 +621,9 @@
     "yourConnectingFlightsNotModified": "Your connecting flights have not been modified",
     "yourFlightsNotModified": "Your flights {{ routes }} have not been changed",
     "yourFlightsModified": "Your flights have been changed",
-
     "continueToCheckin": "Continue to check-in",
     "changeIn": "Change in",
     "connectingFlights": "connecting flights",
-
     "yourItineraryCancelled": "Your itinerary has been canceled",
     "weTriedRearrangeYourItinerary": "We have tried to rearrange your itinerary, unfortunately there were no flights available",
     "itinerary": "Itinerary",
@@ -326,7 +634,6 @@
     "english": "English",
     "french": "French",
     "ifPreferGoServiceDesk": "If you prefer, you can go to the service desk",
-
     "yourFlight": "Your flight",
     "hasBeenModified": "has been modified",
     "notHasBeenChanges": "has not suffered any changes",
@@ -343,14 +650,17 @@
     "yourFlights": "Your flights",
     "notHaveBeenChanges": "have not suffered any changes",
     "connectedIn": "layover in {{ iata }}",
-
     "broughtAhead": "Brought ahead",
     "end": "End",
     "goToCounterOrCall": "If you wish, go to the counter to process your changes or call our Call Center at +52 (55) 5133 4000.",
-
     "notHaveAvailableFlights": "We are sorry! At this moment, we do not have available flights to reassign your itinerary.",
     "toChangeYourFlight": "To change your flight or continue with your check-in, please go to a counter.",
-    "toSelectNewFlight": "To select a new flight, please go to a counter."
+    "toSelectNewFlight": "To select a new flight, please go to a counter.",
+    "IropsonoElegibleModal.title": "Tu itinerario ha sido cancelado",
+    "IropsonoElegibleModal.subTitle": "Para asignarte un nuevo vuelo, por favor acude a mostrador o comunícate a nuestro Call Center al +52 (55) 51334000.",
+    "IropsBannerButton.title": "Cambiar vuelo",
+    "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo",
+    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador."
   },
   "errorMsj": {
     "world": "Error",
@@ -358,50 +668,48 @@
     "msj.desc": "We have not found your booking with the information entered. Please check that it is correct and try again. Remember that you have other options to find your booking.",
     "msj.button": "Search again",
     "generic_header": "System Error!",
-  "payment_header": "We're Sorry!",
-  "timeout_header": "Need more time?",
-  "counter_checkin": "Check-in at a counter",
-
-  "generic_message": "Something went wrong and we are not able to checkin you at the kiosk. Please check-in at an Aeromexico counter with your authorization form.",
-  "payment_retry_message": "Something went wrong and we weren’t able to process your payment. Please try again.",
-  "payment_counter_message": "Something went wrong and we are not able to process your payment at the kiosk. Please check-in at an Aeromexico counter with your authorization form.",
-  "unaccompanied_minor": "This itinerary has an unacommpanied minor(s). Please check-in at an Aeromexico counter with your authorization form.",
-  "reading_credit_card": "Error reading your credit card information. Would you like to retry?",
-  "edit_cart.unable_to_remove": "Unable to remove item from cart.",
-  "credit_card_declined_header": "Payment declined",
-  "credit_card_declined": "Please try again or change your trip options to continue without any additional extras.",
-  "credit_card_host_error_header": "We're Sorry!",
-  "credit_card_host_error": "Unable to complete the transaction, please try again or change your trip options to continue without any additional extras.",
-  "checkin_error_header": "We're Sorry!",
-  "checkin_error_message": "Your check-in could not be completed. Please proceed to a check-in counter.",
-  "checkin_ovi_error_message": "Your flight is in high demand and an additional process is required to assign your seat. Please approach the counters",
-  "scan_passport": "Error reading your passport information.",
-  "scan_visa": "Error reading your visa information.",
-  "Unable_to_read_passport": "Unable to read passport",
-  "Unable_to_read_passport.description": "Please remove your passport from the reader and try again.",
-  "timeout_error1" : "Your session will expire in",
-  "timeout_error2" : "seconds.",
-  "reprint_boarding_passes": "The system can not reprint your boarding pass(es). Please proceed to a counter for help",
-  "FAILED_TO_RESERVE_PREMIERE_UPGRADE": "Failed to reserve the premiere upgrade",
-  "all_seats_selected": "No seat map available now. Please try to check in",
-  "PAYMENT_NOT_SUPPORTED": "There is a balance due, please go to the counter",
-  "CART_UPDATE_FAILED": "The system could not process your request. Please proceed to a counter for help",
-  "AGENT_SCAN_FAILED": "Invalid authorization code",
-  "FREQUENT_FLIER_ERROR": "Error adding frequent flyer number",
-
-  "yes" : "Yes",
-  "no" : "No",
-  "endsession" : "End Session",
-  "continue" : "Continue",
-
-  "static_profile_update": "Static profiles can not be edited",
-  "profile_update": "Failed to update profile",
-  "pinpad-init-fail": "Failed to initialize the terminal, please try again.",
-  "pinpad_not_read_error": "Terminal not ready, remove any credit cards that might still be in the terminal and try again.",
-  "pinpad_manually_entered_error": "Credit card information cannot be entered manually.",
-  "overweight_bag_checkin_error": "Your bag is overweight.  Would you like to try again? If 'No', please proceed to the counter.",
-
-  "email-error": "Failed to send email"
+    "payment_header": "We're Sorry!",
+    "timeout_header": "Need more time?",
+    "counter_checkin": "Check-in at a counter",
+    "generic_message": "Something went wrong and we are not able to checkin you at the kiosk. Please check-in at an Aeromexico counter with your authorization form.",
+    "payment_retry_message": "Something went wrong and we weren’t able to process your payment. Please try again.",
+    "payment_counter_message": "Something went wrong and we are not able to process your payment at the kiosk. Please check-in at an Aeromexico counter with your authorization form.",
+    "unaccompanied_minor": "This itinerary has an unacommpanied minor(s). Please check-in at an Aeromexico counter with your authorization form.",
+    "reading_credit_card": "Error reading your credit card information. Would you like to retry?",
+    "edit_cart.unable_to_remove": "Unable to remove item from cart.",
+    "credit_card_declined_header": "Payment declined",
+    "credit_card_declined": "Please try again or change your trip options to continue without any additional extras.",
+    "credit_card_host_error_header": "We're Sorry!",
+    "credit_card_host_error": "Unable to complete the transaction, please try again or change your trip options to continue without any additional extras.",
+    "checkin_error_header": "We're Sorry!",
+    "checkin_error_message": "Your check-in could not be completed. Please proceed to a check-in counter.",
+    "checkin_over_flight_error_header": "We're sorry!",
+    "checkin_over_flight_error_message": "Dear customer,\nOur priority is to provide you with the best service; your flight is in high demand and an additional process is necessary to complete the assignment of your seats, please come to our counters",
+    "checkin_ovi_error_message": "Your flight is in high demand and an additional process is required to assign your seat. Please approach the counters",
+    "scan_passport": "Error reading your passport information.",
+    "scan_visa": "Error reading your visa information.",
+    "Unable_to_read_passport": "Unable to read passport",
+    "Unable_to_read_passport.description": "Please remove your passport from the reader and try again.",
+    "timeout_error1": "Your session will expire in",
+    "timeout_error2": "seconds.",
+    "reprint_boarding_passes": "The system can not reprint your boarding pass(es). Please proceed to a counter for help",
+    "FAILED_TO_RESERVE_PREMIERE_UPGRADE": "Failed to reserve the premiere upgrade",
+    "all_seats_selected": "No seat map available now. Please try to check in",
+    "PAYMENT_NOT_SUPPORTED": "There is a balance due, please go to the counter",
+    "CART_UPDATE_FAILED": "The system could not process your request. Please proceed to a counter for help",
+    "AGENT_SCAN_FAILED": "Invalid authorization code",
+    "FREQUENT_FLIER_ERROR": "Error adding frequent flyer number",
+    "yes": "Yes",
+    "no": "No",
+    "endsession": "End Session",
+    "continue": "Continue",
+    "static_profile_update": "Static profiles can not be edited",
+    "profile_update": "Failed to update profile",
+    "pinpad-init-fail": "Failed to initialize the terminal, please try again.",
+    "pinpad_not_read_error": "Terminal not ready, remove any credit cards that might still be in the terminal and try again.",
+    "pinpad_manually_entered_error": "Credit card information cannot be entered manually.",
+    "overweight_bag_checkin_error": "Your bag is overweight.  Would you like to try again? If 'No', please proceed to the counter.",
+    "email-error": "Failed to send email"
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "We are sorry!",
@@ -409,7 +717,7 @@
     "error.reservation.btn": "Search by booking code",
     "error.passport.btn": "Scan passport",
     "error.boarding.btn": "Scan boarding pass"
-   },
+  },
   "boardingPasses": {
     "youareCheckedIn": "You're Checked in",
     "gate": "HEAD TO GATE",
@@ -418,6 +726,70 @@
     "weatherIn": "WEATHER IN",
     "en": "",
     "printingBoardingPasses": "Printing Boarding Passes",
-    "count": "of {{total}}"
+    "count": "of {{total}}",
+    "message": "Due to the characteristics of your reservation, we ask you to present yourself at the counter.",
+    "drop" : "BAGGAGE DROP OFF",
+    "seat" : "CHANGER DE SIEGE",
+    "print" : "PRINT BOARDING PASS",
+    "FINALIZE":"FINALIZE"
+  },
+  "baggageDropOff": {
+    "title": "You're ready!",
+    "subtitle": "Please hand over your luggage to the advisor<br> located in the area",
+    "documented": "DOCUMENTED SUITCASES",
+    "final": "FINAL DESTINATION"
+  },
+  "frequent-flyer": {
+    "listPassenger": {
+      "title": "Frequent flyer program",
+      "subtitle": "Choose the passengers you want to enter the frequent flyer program",
+      "header.table.colum1": "Passengers",
+      "header.table.colum2": "Frequent flyer program",
+      "header.table.colum3": "Modify",
+      "no.frequent.flyer.mumber": "There is no frequent flyer number",
+      "add": "Add"
+    },
+    "detail": {
+    }
+  },
+  "footer": {
+    "back": "RETURN",
+    "continue": "CONTINUE",
+    "finish": "FINALIZE",
+    "changeSeats": "CHANGE SEATS",
+    "printingBoardingPasses": "PRINT BOARDING PASS",
+    "keep": "SAVE",
+    "print": "PRINT RECEIPT",
+    "finish2": "FINISH"
+  },
+  "payment": {
+    "insertYourCard": "Please insert your card and follow the instructions",
+    "paymentErrorTitle": "Payment refused",
+    "paymentSuccessTitle": "Transaction approved",
+    "paymentSuccessMessage": "You can remove your card. In a few seconds you will be directed to the following screen.",
+    "paymentErrorMessage": "Please verify that the PIN entered is correct.",
+    "confirmYourPurchase": "Confirm your purchase",
+    "selectYourMethodPayment": "Select a payment method",
+    "printingRecipt": "Printing receipt...",
+    "overweightSuccess": "Overweight successfully paid",
+    "overweightregistered": "REGISTERED WEIGHT",
+    "overweightPaid": "OVERWEIGHT PAID",
+    "bagsTitle":"Bags extra",
+    "bagsWeight":"Extra weight"
+  },
+  "cartEdit": {
+    "yourCart": "Your cart",
+    "editYourCart": "Edit Cart"
+  },
+  "waitmodal": {
+    "needTime": "Do you need more time?",
+    "sessionExpired": "Your session expires in ",
+    "sessionExpired2": "seconds"
+  },
+  "printBagTag": {
+    "print": "Printing label...",
+    "success": "Printing successful!",
+    "description": "Suitcase {{ countBag }} of {{ totalBags }}",
+    "video": "See the videos on the screens to learn how to correctly place the tag on your luggage"
   }
 }

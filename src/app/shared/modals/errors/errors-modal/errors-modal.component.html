@@ -1,15 +1,16 @@
-<app-modal-refactor 
+<app-modal-refactor
   [size]="sizeModal || 'lg'"
   [backGroundColor]="backgroundColorModal"
-  [showImage]="false"
-  [imageClose]="'../../../assets/images/CloseMenu.svg'" 
+  [showImage]="!!image"
+  [image]="image"
+  [imageClose]="'../../../assets/images/CloseMenu.svg'"
   [showImageClose]=true
   >
   <div body class="containerError">
     <!-- b5347f1a-0735-4b91-b6bc-ee8f7bba1bd1 -->
     <p *ngIf="codeError || uuidError" class="errorNumber"><b>{{ "errorMsj.world" | translate }} {{codeError}} - {{ uuidError | shortUUID }}</b></p>
     <h1 class="tittleError" [ngStyle]="{'font-weight': fontWeightTitleError}">{{ titleError | translate }}</h1>
-    <p class="fs-28px descError" style="margin-bottom: 0;">{{ msgError | translate }} </p>
+    <p class="fs-28px descError" style="margin-bottom: 0;" [innerText]="msgError | translate"></p>
     <div class="errorsBtnsPnr">
       <button *ngIf="showButton" type="button" class="error-btn {{backGroundButton}} {{colorFontButton}}" (click)="actionBtn()">
         <div class="error-btn-container">

@@ -1,6 +1,9 @@
 import * as moment from 'moment';
 import {Subscription} from "rxjs";
 import {PassportInfoInt} from "@interfaces/*";
+import {Passenger} from "@app/models";
+import {StatusBag} from "@app/enums";
+
 const specialCountryCodeMapping = {
   "D": "DE"
 }
@@ -167,6 +170,13 @@ function specialCountryCodeMap(countryCode) {
   return countryCode;
 }
 
+function validateLimitBag(passengers: Passenger[]) {
+    return passengers.find(
+      p =>
+        p.bagStack.filter(b => b.statusBag == StatusBag.INCLUDE).length >= 7
+        && p.checkinStatus === true );
+}
+
 export {
   parseDate,
   abbreviateString,
@@ -174,5 +184,6 @@ export {
   getUniqueId,
   validatePNR,
   parsePassportInfo,
-  unsubscribe
+  unsubscribe,
+  validateLimitBag,
 }

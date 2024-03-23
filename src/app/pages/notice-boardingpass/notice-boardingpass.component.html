@@ -1,5 +1,5 @@
 <app-navbar [showLanguagesButton]="false" [showShortIcon]="true" [showStartOver]="true"></app-navbar>
-<section class="AMFlightInfo-section" appAmInactive >
+<section class="AMFlightInfo-section" [appAmInactive]="'xs'" >
   <div class="AMFlightInfo-image ">
     <!-- <img #imageRef src="assets/images/lugares/monterrey.png"
       class="AMFlightInfo-image-destination animate__animated animate__zoomIn animate__slower"> -->
@@ -56,7 +56,7 @@
 
   <div class="text-center aling-bp-box">
     <div class="mess-bp-box text-center text-24-regular">
-      <span class="white-color"> Debido a las características de su reservación, te pedimos presentarte en mostrador.</span>
+      <span class="white-color"> {{'boardingPasses.message' | translate}}</span>
     </div>
   </div>
 
@@ -65,6 +65,6 @@
 <app-am-footer
   [continueFullSize]="true"
   [showContinue]="true"
-  [textContinue]="'IMPRIMIR COMPROBANTE'"
+  [textContinue]="'footer.print'"
   (continue)="onContinue()"  *ngIf="showFooter">
 </app-am-footer>

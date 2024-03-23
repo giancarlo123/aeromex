@@ -1,6 +1,6 @@
 <app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
 
-<div class="AMVisa text-am-white">
+<div class="AMVisa text-am-white" [appAmInactive]="'xxl'">
   <div
     class="AMVisa-container"
     [ngClass]="{ 'AMVisa-container--keyboard-active': isShowKeyboard }"
@@ -151,7 +151,5 @@
   [showBack]="true"
   [showContinue]="true"
   [isDisbaleContinue]="isDisableContinue"
-  textContinue="SIGUENTE"
-  textOnBack="REGRESAR"
   (continue)="onSubmit()"
 ></app-am-footer>

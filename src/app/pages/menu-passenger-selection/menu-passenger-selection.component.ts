@@ -1,19 +1,23 @@
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { OPTIONS_MENU } from '@app/enums';
-import { CartRequestPNRInt } from '@app/interfaces/cart.interface';
-import { Passenger } from '@app/models';
-import { Reservation } from '@app/models/reservation.model';
-import { ApiService } from '@app/services/api.service';
-import { GlobalsService } from '@app/services/globals.service';
-import { SeatsService } from '@app/services/seats.service';
-import { TranslateService } from '@ngx-translate/core';
+import {Component, OnInit} from '@angular/core';
+import {Router} from '@angular/router';
+import {OPTIONS_MENU} from '@app/enums';
+import {CartRequestPNRInt} from '@app/interfaces/cart.interface';
+import {Passenger} from '@app/models';
+import {Reservation} from '@app/models/reservation.model';
+import {ApiService} from '@app/services/api.service';
+import {GlobalsService} from '@app/services/globals.service';
+import {SeatsService} from '@app/services/seats.service';
+import {TranslateService} from '@ngx-translate/core';
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import {ATBPrinterDeviceService} from "@services/devices";
-import {BoardingPassResponseInt} from "@interfaces/*";
+import {BoardingPassResponseInt, ErrorInt} from "@interfaces/*";
 import {PassengerService} from "@services/passenger.service";
-import { CartService } from '@app/services/cart.service';
+import {CartService} from '@app/services/cart.service';
+import {validateLimitBag} from "@app/utils";
+import {MessagesService} from "@services/messages.service";
+import {TypesErrors} from "@enums/errors.enum";
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
   standalone: true,
@@ -34,6 +38,9 @@ export class MenuPassengerSelectionComponent implements OnInit {
   language: string = '';
   reservation: Reservation;
   passengerSelected: Passenger[];
+  showBannerLimitBags: boolean = false;
+  disabledBags:boolean = false;
+  TimerEnum = TimerEnum;
   //#endregion Vars
 
   constructor(
@@ -44,7 +51,8 @@ export class MenuPassengerSelectionComponent implements OnInit {
     private _apiService: ApiService,
     private ATBDevice: ATBPrinterDeviceService,
     private _passengerService: PassengerService,
-    private _cartService: CartService
+    private _cartService: CartService,
+    private _messages: MessagesService
   ) { }
 
   ngOnInit(): void {
@@ -75,8 +83,12 @@ export class MenuPassengerSelectionComponent implements OnInit {
     const postData = this._globalService.buildReprintBoardingPassInput();
     this._apiService.reprintBoardingPasses(postData).subscribe({
       next: this.toBoardingPassesSuccess.bind(this),
-      error: (error: any)=>{
-
+      error: (error: ErrorInt)=>{
+        this._messages.error({error}, error.code, '', {
+          showButton: true,
+          buttonCopy: 'accept',
+          colorFontButton: "white-font"
+        }).then(()=>{});
       }
     })
   }
@@ -152,6 +164,19 @@ export class MenuPassengerSelectionComponent implements OnInit {
 
   //#region Events
   onSelectOpcionclic(option: OPTIONS_MENU) {
+
+    if (option === OPTIONS_MENU.SELECTION_BAGS) {
+      if(this.disabledBags){
+        return;
+      }
+      else {
+        if (!this.validateOnSelectedBags(this.passengerSelected)) {
+          return
+        }
+      }
+
+
+    }
     this.optionSelected = option;
   }
 
@@ -170,6 +195,36 @@ export class MenuPassengerSelectionComponent implements OnInit {
       case OPTIONS_MENU.SELECTION_BAGS:
         this.toBags();
         break;
+    }
+  }
+
+  validateOnSelectedBags(passengers: Passenger[]) {
+    if (validateLimitBag(passengers)) {
+      this._messages.error({
+      },'',TypesErrors.LIMIT_BAGS, {
+        showButton: true,
+        buttonCopy: 'accept',
+        showIconImage: false,
+        colorFontButton: 'white-font',
+        backGroundButton:'search-bg',
+        sizeModal: 'lg',
+        fontWeightTitleError : '600',
+        image: '../../../../../assets/images/bags/limitBags.svg',
+      }).then((res) => {
+        this.showBannerLimitBags = true;
+        this.disabledBags = true;
+        this.optionSelected = undefined;
+      })
+        .finally(() =>{
+          this.showBannerLimitBags = true;
+          this.disabledBags = true;
+          this.optionSelected = undefined;
+        });
+
+      return false
+    }
+    else {
+      return true;
     }
   }
 

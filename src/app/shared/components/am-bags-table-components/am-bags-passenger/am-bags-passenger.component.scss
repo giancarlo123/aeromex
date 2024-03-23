@@ -1,14 +1,16 @@
-.AmBagsPassenger-container{
-  width: calc(100% - 70px);
+@import 'variables';
+
+.AmBagsPassenger-container {
+  width: calc(100% - 20px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
 
-  .AmBagsPassenger-detail{
+  .AmBagsPassenger-detail {
     overflow: hidden;
-    &-name{
-      color: #FFF;
+    &-name {
+      color: $white;
       font-size: 24px;
       font-style: normal;
       font-weight: 400;
@@ -20,8 +22,8 @@
       text-overflow: ellipsis;
     }
 
-    &-club{
-      color: #FFF;
+    &-club {
+      color: $white;
       font-size: 14px;
       font-style: normal;
       font-weight: 400;
@@ -29,5 +31,10 @@
       letter-spacing: 0.28px;
       margin-bottom: 2px;
     }
+  }
+  
+  .AmBagsPassenger-detail {
+    display: flex;
+    gap: 10px;
   }
 }

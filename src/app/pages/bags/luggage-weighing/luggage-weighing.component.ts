@@ -79,6 +79,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
     this.language = this._traslateService.currentLang;
     this.getInitBag();
     this.enableScale();
+    this.initListenScale();
     this.getAncillaries();
   }
 

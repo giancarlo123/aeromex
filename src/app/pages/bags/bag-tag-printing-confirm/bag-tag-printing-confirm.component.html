@@ -2,7 +2,10 @@
     [showShortIcon]="true"
     [showStartOver]="true"
 ></app-navbar>
-<div class="BagTagPrintingConfirm d-flex flex-column text-center">
+<div
+class="BagTagPrintingConfirm d-flex flex-column text-center"
+appAmInactive="md"
+>
     <div class="BagTagPrintingConfirm-title row w-100">
         <span class="fs-72px">
             <div [innerHTML]="'bagTagPrintingConfirm.checkingBags' | translate:{ count: 3 }"></div>
@@ -16,19 +19,19 @@
     <div class="BagTagPrintingConfirm-descriptionBag row w-100">
         <span class="BagTagPrintingConfirm-textDescription">
             <span class="fs-28px">
-                <b>1</b> Equipaje de <b>20 KG / 44 JB</b>
+                <b>1</b> {{ 'bagTagPrintingConfirm.bags20' | translate }}
             </span>
             <div class="BagTagPrintingConfirm-lineSeparator">
             </div>
             <span class="fs-28px">
-                <b>2</b> Equipajes de <b>25 KG / 55 LB</b>
+                <b>2</b> {{ 'bagTagPrintingConfirm.bags25' | translate }}
             </span>
         </span>
     </div>
 </div>
 <button class="am-close" (click)="onViewPolicy()">
     <span class="mx-2">
-        Politica de Maletas
+        {{ 'bagTagPrintingConfirm.policybag' | translate }}
     </span>
 </button>
 <app-am-footer
@@ -36,5 +39,5 @@
     [showBack]="true"
     [showContinue]="true"
     [textContinue]="buttonContinue"
-    textOnBack="REGRESAR"
+    textOnBack="{{ 'footer.back' | translate }}"
 ></app-am-footer>
