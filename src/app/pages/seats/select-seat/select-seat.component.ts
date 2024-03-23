@@ -35,6 +35,14 @@ export class SelectSeatComponent implements OnInit {
   footerTab: boolean;
   airplane: string;
   passengers: Array<Passenger> = [];
+
+  //newarray
+  sitcoachtoamplusrow: SeatmapRowInt;
+  sitcoachtoprefer1: SeatmapRowInt;
+  sitcoachtoprefer2: SeatmapRowInt;
+  sitcoachtoprefer3: SeatmapRowInt;
+  sitcoachtoprefer4: SeatmapRowInt;
+  sitcoachtocoach: SeatmapRowInt;
   constructor(
     private router: Router,
     private seatsServ: SeatsService,
@@ -60,28 +68,51 @@ export class SelectSeatComponent implements OnInit {
   sectionRow() {
     this.finalAMapSec = this.global.getSeatMapInfo()[0].getseatInfo();
       if (this.airplane == "P7878") {
-       /* this.finalAMapSec[1].rows._collection[4].zone = "B";
-        this.finalAMapSec[1].rows._collection[5].zone = "B";*/
-        let sitcoachtoamplusrow = this.finalAMapSec[2]?.rows?._collection[0];
-        let sitamplus = this.finalAMapSec[1]?.rows?._collection;
-        sitamplus?.push(sitcoachtoamplusrow);
-
-        let sitcoachtoprefer1 = this.finalAMapSec[2]?.rows?._collection[1];
-        let sitcoachtoprefer2 = this.finalAMapSec[2]?.rows?._collection[2];
-        let sitcoachtoprefer3 = this.finalAMapSec[2]?.rows?._collection[3];
-        let sitprefer = this.finalAMapSec[3]?.rows?._collection;
-        sitprefer?.unshift(sitcoachtoprefer1, sitcoachtoprefer2,sitcoachtoprefer3);
-
-        this.finalAMapSec.splice(2,1)
-        let sitcoachtoprefer4 = this.finalAMapSec[3]?.rows?._collection[0];
-        let sitprefer2 = this.finalAMapSec[2]?.rows?._collection;
-        let sitcoachtocoach = this.finalAMapSec[3]?.rows?._collection[1];
-        sitcoachtocoach.zone = "A";
-        let sitcoatch = this.finalAMapSec[5]?.rows?._collection
-        sitprefer2?.push(sitcoachtoprefer4);
-        sitcoatch?.unshift(sitcoachtocoach);
-        this.finalAMapSec.splice(3,1);
-
+        for (let i = 0; i < this.finalAMapSec.length; i++) {
+          if (this.finalAMapSec[i].code.trim() === "COACH") {
+            for (let r = 0; r < this.finalAMapSec[i].rows._collection.length; r++) {
+              if (this.finalAMapSec[i]?.rows?._collection[r].code === "10") {
+                this.sitcoachtoamplusrow = this.finalAMapSec[i]?.rows?._collection[r];
+                this.finalAMapSec.splice(i, 1);
+              } else if (this.finalAMapSec[i]?.rows?._collection[r].code === "21") {
+                this.sitcoachtoprefer2 = this.finalAMapSec[i]?.rows?._collection[r];
+              } else if (this.finalAMapSec[i]?.rows?._collection[r].code === "22") {
+                this.sitcoachtocoach = this.finalAMapSec[i]?.rows?._collection[r];
+                this.sitcoachtocoach.zone = "A";
+                this.finalAMapSec.splice(i, 1);
+              }
+            }
+          }if(this.finalAMapSec[i].code.trim() === "PREFERRED") {
+            for (let r = 0; r < this.finalAMapSec[i]?.rows?._collection.length; r++) {
+              if (this.finalAMapSec[i]?.rows?._collection[r].code === "11") {
+                this.sitcoachtoprefer3 = this.finalAMapSec[i]?.rows?._collection[r];
+              } else if (this.finalAMapSec[i]?.rows?._collection[r].code === "12") {
+                this.sitcoachtoprefer4 = this.finalAMapSec[i]?.rows?._collection[r];
+                this.finalAMapSec.splice(i, 1);
+              }
+            }
+          }
+       }
+        //LLENAR ARRAY
+        for (let i = 0; i < this.finalAMapSec.length; i++) {
+          if (this.finalAMapSec[i].code.trim() === "AM_PLUS") {
+            let sitamplus = this.finalAMapSec[i]?.rows?._collection;
+            sitamplus?.push(this.sitcoachtoamplusrow);
+          } else if (this.finalAMapSec[i].code.trim() === "COACH" && this.finalAMapSec[i].rows._collection.length > 2) {
+            let newrow = this.finalAMapSec[i]?.rows?._collection;
+            newrow?.unshift(this.sitcoachtocoach);
+          }else if (this.finalAMapSec[i].code.trim() === "COACH" && this.finalAMapSec[i].rows._collection.length == 1) {
+            this.sitcoachtoprefer1 = this.finalAMapSec[i]?.rows?._collection[0];
+            this.finalAMapSec.splice(i, 1);
+          }
+        }
+        for (let i = 0; i < this.finalAMapSec.length; i++) {
+          if(this.finalAMapSec[i].code.trim() === "PREFERRED") {
+            let sitpref = this.finalAMapSec[i]?.rows?._collection;
+            sitpref?.unshift(this.sitcoachtoprefer3, this.sitcoachtoprefer4, this.sitcoachtoprefer1);
+            sitpref?.push(this.sitcoachtoprefer2);
+          }
+        }
       console.log("ARRAY FINAL: ", this.finalAMapSec);
     }
     return this.finalAMapSec;

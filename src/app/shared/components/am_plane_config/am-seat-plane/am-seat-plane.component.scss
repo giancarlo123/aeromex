@@ -153,3 +153,9 @@ button:focus:not(:focus-visible) {
   justify-content: center;
   width: 217px;
 }
+
+::ng-deep .am-seat {
+  align-items: center;
+  border: none;
+  justify-content: center;
+}

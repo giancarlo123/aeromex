@@ -1,10 +1,13 @@
 <div [ngClass]="{
 'prow': classrow === 'FIRST_CLASS',
-'prowtop': classrow === 'FIRST_CLASS' && (seatDiv2.code === '5' || seatDiv2.code === '6'),
+'prowtop': classrow === 'FIRST_CLASS' && (seatDiv2.code === '5'),
+'prowtop1': classrow === 'FIRST_CLASS' && (seatDiv2.code === '6'),
 'arow': classrow === 'AM_PLUS',
 'prrow': classrow === 'PREFERRED',
-'crow': classrow === 'COACH',
+'crow': classrow === 'COACH' && seatDiv2.zone === undefined,
 'crowA': classrow === 'COACH' && seatDiv2.zone === 'A',
+'crowB': classrow === 'COACH' && (seatDiv2.code === '32'),
+'crowC': classrow === 'COACH' && (seatDiv2.code === '33'),
 'erow': classrow === 'EXIT_ROW'
 }">
   <div class="d-flex" *ngIf="seatDiv2 && seatDiv2.seats._collection">

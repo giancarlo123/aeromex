@@ -23,7 +23,11 @@
       border-color: red;*/
     }
     .prowtop{
-      padding-top: 20px;
+      padding-top: 190px;
+    }
+
+    .prowtop1{
+      padding-top: 115px;
     }
     .pseatL{
       background: url("/assets/images/seat/B-787-8-L-premier.svg");
@@ -145,6 +149,17 @@
       width: 430px;
       height: 60px;
       padding-bottom: 200px;
+      padding-left: 90px;
+    }
+    .crowB{
+      width: 430px;
+      height: 60px;
+      padding-left: 30px;
+    }
+    .crowC{
+      width: 430px;
+      height: 60px;
+      padding-left: 90px;
     }
 
     .calinbntrowsep{
@@ -181,7 +196,7 @@
 
   .exit{
     position: relative;
-    top: 520px;
+    top: 540px;
     width: 430px;
     height: 60px;
     padding: 0px 4px 0px 4px;
@@ -232,5 +247,9 @@
   }
   .exitmodal{
     background: rgba(3, 92, 247, 1);
+  }
+  //SEAT DISABLE
+  .seatop{
+    opacity: 0.2;
   }
 }
