@@ -845,5 +845,13 @@
     "success": "프린트가 잘 되었습니다!",
     "description": "여행가방 {{ countBag }} ~의 {{ totalBags }}",
     "video": "수하물에 태그를 올바르게 부착하는 방법을 알아보려면 화면의 비디오를 시청하세요."
+  },
+  "flightStatus": {
+    "on_time": "정시",
+    "delayed": "지연됨",
+    "cancelled": "취소됨",
+    "flown": "비행됨",
+    "closed": "닫힘",
+    "final": "최종"
   }
 }

@@ -791,5 +791,13 @@
     "success": "Printing successful!",
     "description": "Suitcase {{ countBag }} of {{ totalBags }}",
     "video": "See the videos on the screens to learn how to correctly place the tag on your luggage"
+  },
+  "flightStatus": {
+    "on_time": "On Time",
+    "delayed": "Delayed",
+    "cancelled": "Cancelled",
+    "flown": "Flown",
+    "closed": "Closed",
+    "final": "Final"
   }
 }

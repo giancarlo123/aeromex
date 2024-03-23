@@ -840,5 +840,13 @@
     "success": "¡Impresión exitosa!",
     "description": "Maleta {{ countBag }} de {{ totalBags }}",
     "video": "Consulta los vídeos en las pantallas para saber cómo colocar correctamente la etiqueta en tu equipaje"
+  },
+  "flightStatus": {
+    "on_time": "A tiempo",
+    "delayed": "Demorado",
+    "cancelled": "Cancelado",
+    "flown": "Volado",
+    "closed": "Cerrado",
+    "final": "Final"
   }
 }

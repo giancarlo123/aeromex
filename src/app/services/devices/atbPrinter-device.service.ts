@@ -79,13 +79,16 @@ export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
             console.log('[ticketPrinted]', event);
             const [current, total]= event.value
             this.listen$.next({succes: true, message: "ticketPrinted", value: {current, total}});
+
+            if (current === total) {
+              setTimeout(() => this.listen$.complete(), 10000)
+            }
             break;
         case 'ticketPrintingComplete':
             console.log('[ticketPrintingComplete]', event);
             // if (angular.isDefined($rootScope.ticketPrintingComplete)) {
             //     $rootScope.ticketPrintingComplete();
             // }
-            this.listen$.complete();
             break;
         case 'ticketFailed':
             console.log('[ticketFailed]', event);
