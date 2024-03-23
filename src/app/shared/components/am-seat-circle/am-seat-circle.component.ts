@@ -1,9 +1,12 @@
 import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { GlobalsService } from '@services/globals.service';
+import { PassengerService } from '@services/passenger.service';
 import { SeatMapsInt } from '@interfaces/*';
 import { Passenger } from '@app/models/passenger.model';
-import { PassengerService } from '@app/services/passenger.service';
 import { Reservation } from '@app/models/reservation.model';
+import { CartService } from "@services/cart.service";
+import { ApiService } from "@services/api.service";
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-am-seat-circle',
@@ -44,7 +47,10 @@ export class AmSeatCircleComponent implements OnInit {
     },
   ];
 
-  constructor(private global: GlobalsService, private _passengerService: PassengerService,private _globalService: GlobalsService,) {
+  constructor(private global: GlobalsService, private _passengerService: PassengerService,private _globalService: GlobalsService,
+    private cartService : CartService,
+    private apiService : ApiService,
+    private router:Router) {
     const pnrLookUp = this._globalService.getPNRLookup();
     this.seatMap = this.global.getSeatMap();
     this.passengers = this._passengerService.getPassengerSelection();
@@ -99,6 +105,7 @@ export class AmSeatCircleComponent implements OnInit {
   validateCost() {
     console.log('this.seatMap[0].seatMap[this.name] ', this.seatMap[0].seatMap[this.name])
     this.passengers[0]
+
     let seat = {
       "_meta": this.seatMap[0].seatMap[this.name].choice._meta,
       "code": this.seatMap[0].seatMap[this.name].code,
@@ -109,7 +116,6 @@ export class AmSeatCircleComponent implements OnInit {
       "paymentDue": false,
       "segmentCode": this.reservation.segments[0].segmentCode,
       "cost": null
-
     }
     if (this.seatMap[0].seatMap[this.name].choice.currency != null) {
       seat.currency = this.seatMap[0].seatMap[this.name].choice.currency
@@ -119,9 +125,19 @@ export class AmSeatCircleComponent implements OnInit {
       }
       // if()
     }
-    console.log('dsssss ', seat)
     this.passengers[0].seats.push(seat)
-    console.log(this.passengers)
+    let dataPost = this.cartService.buildCartSeats();
+
+    this.apiService.updateCartInfoSeat(this.global.getReservation(),dataPost).subscribe({
+      next: value => {
+        console.log(value)
+        this.router.navigate(['/seat'])
+      },
+      error: err => {
+      },
+      complete: () => {
+      }
+    });
 
   }
 

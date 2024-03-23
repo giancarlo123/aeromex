@@ -105,20 +105,23 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
 
   sendCartPurcharse() {
     const typeCartPurcharse = this._cartService.getTypeCartPurchase();
+    debugger
     switch (typeCartPurcharse) {
       case TYPE_CART_PURCHARSE.ONLY_BAGS:
         this.sendBagsToCart();
         break;
       case TYPE_CART_PURCHARSE.EXTRA_WEIGHT:
-        this.buildCartExtraWeight();
+        this.sendCartExtraWeight();
         break;
-
+      case TYPE_CART_PURCHARSE.EXTRA_WEIGHT_CARRY_ON:
+        this.sendCarryOnExraWeight();
+        break;
       case TYPE_CART_PURCHARSE.ONLY_SEATS:
-
+        // this.sendSeatsToCart();
         break;
-
       case TYPE_CART_PURCHARSE.SEATS_AND_BAGS:
-
+        this.sendBagsToCart();
+        // this.sendSeatsToCart();
         break;
     }
   }
@@ -127,8 +130,16 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
     this.cartPnrUpdate(this._cartService.buildCartBags());
   }
 
-  buildCartExtraWeight() {
+  sendCartExtraWeight() {
     this.cartPnrUpdate(this._cartService.buildCartExtraWeight(this.reservation));
+  }
+
+  sendCarryOnExraWeight() {
+    this.cartPnrUpdate(this._cartService.buildCarryOnExraWeight(this.reservation));
+  }
+
+  sendSeatsToCart(){
+    this.cartPnrUpdate(this._cartService.buildCartSeats());
   }
 
   sendRemoveCartPurcharse() {
@@ -142,13 +153,17 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
         this.cartPnrUpdate(this._cartService.buildCartExtraWeight(this.reservation));
         this._cartService.removeStackBagsExtraWeight();
         break;
-
+      case TYPE_CART_PURCHARSE.EXTRA_WEIGHT_CARRY_ON:
+        this.cartPnrUpdate(this._cartService.buildCarryOnExraWeight(this.reservation));
+        //this._cartService.removeStackBagsExtraWeight();
+        break;
       case TYPE_CART_PURCHARSE.ONLY_SEATS:
 
         break;
 
       case TYPE_CART_PURCHARSE.SEATS_AND_BAGS:
-
+        this._cartService.removeBagsToCart();
+        this.cartPnrUpdate(this._cartService.buildCartBags());
         break;
     }
     const urlBack = this.previousUrl || '/review-bags/bagSelection';

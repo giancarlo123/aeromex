@@ -862,5 +862,13 @@
     "success": "Impression réussie !",
     "description": "Valise {{ countBag }} de {{ totalBags }}",
     "video": "Consultez les vidéos sur les écrans pour savoir comment placer correctement l'étiquette sur votre bagage"
+  },
+  "flightStatus": {
+    "on_time": "À l'heure",
+    "delayed": "Retardé",
+    "cancelled": "Annulé",
+    "flown": "Volé",
+    "closed": "Fermé",
+    "final": "Final"
   }
 }

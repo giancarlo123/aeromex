@@ -1,7 +1,7 @@
 [
   {
     "id": "AM",
-    "name": "Aeromexico Club Premier",
+    "name": "Aeromexico Rewards",
     "pattern": "^[0-9]{5,12}?$",
     "patternError": "addFrequentFlyer.invalidNumber.5_12_msg",
     "max": "12",

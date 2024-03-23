@@ -815,5 +815,13 @@
     "success": "",
     "description": "",
     "video": ""
+  },
+  "flightStatus": {
+    "on_time": "",
+    "delayed": "",
+    "cancelled": "",
+    "flown": "",
+    "closed": "",
+    "final": ""
   }
 }

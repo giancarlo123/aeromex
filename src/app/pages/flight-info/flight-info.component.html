@@ -15,7 +15,7 @@
         &bull;
       </span>
     <span class="fs-28px">
-      {{ statusFlightCopy | translate }}
+      {{ statusFlightCopy | flightStatus}}
     </span>
 
     <!--<div class="fs-28px">
@@ -29,14 +29,14 @@
     </div>
     <div class="animate__animated animate__zoomIn animate__faster separator">
       <div class="opacity-50 fs-22px">{{"flightInfo.date" | translate}}</div>
-      <div class="fs-42px" *ngIf="selectedTrip?.departureDateTime">
-        {{ selectedTrip?.departureDateTime | localizedDate:'longDate' }}
+      <div class="fs-42px" >
+        {{ selectedTrip?.departureDateTime | localizedDate:'longDate'}}
       </div>
     </div>
     <div class="animate__animated animate__fadeInRight animate__faster border-AMFlightInfo-left"
-      *ngIf="selectedTrip?.boardingTime">
+      >
       <div class="opacity-50 fs-22px">{{"flightInfo.board" | translate}}</div>
-      <div class="fs-42px">{{ getDateAbording() | date:'H:mm' }}</div>
+      <div class="fs-42px">{{ selectedTrip?.boardingTime? (getDateAbording() | date:'H:mm' ): 'N/A' }}</div>
     </div>
 
   </div>

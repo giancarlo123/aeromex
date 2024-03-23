@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
-import {FARES_FAMILY, GROUP_CODE, StatusBag, TypeBagsWeight} from '@app/enums';
+import {FARES_FAMILY, GROUP_CODE, SeatPassangerEstatus, StatusBag, TypeBagsWeight} from '@app/enums';
 import {BagAncillarieInt, BagPassangerInt, BoardingPassResponseInt, ErrorInt, CurrencyValueInt} from '@app/interfaces';
 import {Passenger, Reservation} from '@app/models';
 import {ApiService} from '@app/services/api.service';
@@ -66,8 +66,8 @@ export class BagSelectionComponent implements OnInit {
   }
 
   get textContinue(){
-    console.log("[BAGSTOPAY]: ", this.bagsToPay,"[HASPASSENGERTOCHECKIN]: " ,this.hasPassengerToCheckIn)
-    return (this.bagsToPay || this.hasBagsCarryon) ? 'footer.continue' : (this.hasPassengerToCheckIn ? 'CHECK-IN' : 'footer.continue')
+    console.log("[BAGSTOPAY]: ", this.bagsToPay,"[HASPASSENGERTOCHECKIN]: " ,this._passengerService.hasPassengerToCheckIn)
+    return (this.bagsToPay || this.hasBagsCarryon || this.hasSeatToPay) ? 'footer.continue' : (this._passengerService.hasPassengerToCheckIn ? 'CHECK-IN' : 'footer.continue')
   }
 
   get hasBags20Kg(){
@@ -95,28 +95,27 @@ export class BagSelectionComponent implements OnInit {
     return existsBags && this.fareFamily === this.FARES_FAMILY.BASIC ? true: false;
   }
 
-  get hasPassengerToCheckIn(){
-    let passengersSelect = this.passengerSelected.find(x => x.checkinSelected == true && !x.checkinStatus);
-    return passengersSelect ? true : false;
+  get hasSeatToPay(){
+    let existsSeatsToPay = this.passengerSelected.find(passenger => passenger.seats.find(seat=> seat.status == SeatPassangerEstatus.PENDING_PAYMENT));
+    return existsSeatsToPay ? true : false;
   }
 
   get isDisableContinue() {
     let disableContinue = true;
 
-    if (this.hasPassengerToCheckIn) {
+    if (this._passengerService.hasPassengerToCheckIn) {
       disableContinue = false;
     }
     else {
-      if(this.hasBagsSelected || (this.hasBagsCarryon && this.fareFamily === this.FARES_FAMILY.BASIC)) {
+      if(this.hasBagsSelected || this.hasSeatToPay || (this.hasBagsCarryon && this.fareFamily === this.FARES_FAMILY.BASIC)) {
         disableContinue = false;
       }
     }
-
     return disableContinue;
   }
 
   getBagByPassenger( passenger) {
-    return !!(passenger.bagStack.find(bag => bag.used || bag.statusBag === StatusBag.REDEEMED_APPLIED || bag.statusBag === StatusBag.PAID ))
+     return !!(passenger.bagStack.find(bag => bag.used || bag.statusBag === StatusBag.REDEEMED_APPLIED || bag.statusBag === StatusBag.PAID ))
   }
 
 
@@ -205,7 +204,7 @@ export class BagSelectionComponent implements OnInit {
   }
 
   onBack(){
-    if(this.hasPassengerToCheckIn){
+    if(this._passengerService.hasPassengerToCheckIn){
       this._router.navigate(['/seat']);
     }else{
       this._router.navigate(['/menuPassengerSelection']);
@@ -214,9 +213,9 @@ export class BagSelectionComponent implements OnInit {
 
   onContinue(){
     const admin = this._admin.admin;
-    if(this.bagsToPay){
+    if(this.bagsToPay || this.hasSeatToPay){
       this._router.navigate(['/payment/paymentSelect']);
-    }else if(this.hasPassengerToCheckIn){
+    }else if(this._passengerService.hasPassengerToCheckIn){
       if (this.hasBagsCarryon) {
         this._router.navigate(['/review-bags/bagSelectionCarryon']);
       }
@@ -224,7 +223,7 @@ export class BagSelectionComponent implements OnInit {
         this.checkIn();
       }
     }
-    else if((!this.hasPassengerToCheckIn && '') && (!this.hasBagsSelected && !this.bagsToPay) ){
+    else if((!this._passengerService.hasPassengerToCheckIn && '') && (!this.hasBagsSelected && !this.bagsToPay) ){
       this.checkIn();
     }/*}else if(this.hasBagsCarryon){
       this._router.navigate(['/review-bags/bagSelectionCarryon']);
