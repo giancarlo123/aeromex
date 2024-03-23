@@ -30,7 +30,7 @@ export class SelectSeatComponent implements OnInit {
     private passengerSelect: PassengerService
   ) {
      const cartId = this.global.getPNRLookup()[0].flightSummary.cartId;    this.setSiteMap(cartId);
-    this.passengers = passengerSelect.getPassengerSelection();
+    this.passengers = this.passengerSelect.getPassengerSelection();
    /* this.passengers = global.getPassengers(); */
     // this.setSiteMap(cartId);
     // console.log('this.global.getPNRLookup()',this.global.getPNRLookup())

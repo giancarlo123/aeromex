@@ -3,6 +3,9 @@ import { GlobalsService } from '@services/globals.service';
 import { PassengerService } from '@services/passenger.service';
 import { SeatMapsInt } from '@interfaces/*';
 import { Passenger } from '@app/models/passenger.model';
+import { PassengerService } from '@app/services/passenger.service';
+import { Reservation } from '@app/models/reservation.model';
+
 @Component({
   selector: 'app-am-seat-circle',
   templateUrl: './am-seat-circle.component.html',
@@ -16,6 +19,7 @@ export class AmSeatCircleComponent implements OnInit {
   class = 0
   type = ''
   cost = 0
+  reservation: Reservation;
   passengers: Array<Passenger> = [];
   status: number;
   @ViewChild('popover-body', { static: true, read: ElementRef }) popover: ElementRef<HTMLElement>;
@@ -41,14 +45,15 @@ export class AmSeatCircleComponent implements OnInit {
     },
   ];
 
-  constructor(private global: GlobalsService,private passengerSelect: PassengerService) {
+  constructor(private global: GlobalsService, private _passengerService: PassengerService,private _globalService: GlobalsService,) {
+    const pnrLookUp = this._globalService.getPNRLookup();
     this.seatMap = this.global.getSeatMap();
-    this.passengers = this.passengerSelect.getPassengerSelection();
+    this.passengers = this._passengerService.getPassengerSelection();
+    this.reservation = pnrLookUp[0];
   }
 
   ngOnInit(): void {
     // console.log(this.index )
-    console.log(this.passengers)
     if (this.seatMap[0].seatMap[this.name] && this.seatMap[0].seatMap[this.name].choice.currency && this.seatMap[0].seatMap[this.name].choice.currency.base) {
       this.cost = this.seatMap[0].seatMap[this.name].choice.currency.base
     } else {
@@ -94,6 +99,31 @@ export class AmSeatCircleComponent implements OnInit {
 
   validateCost() {
     console.log('this.seatMap[0].seatMap[this.name] ', this.seatMap[0].seatMap[this.name])
+    this.passengers[0]
+    let seat = {
+      "_meta": this.seatMap[0].seatMap[this.name].choice._meta,
+      "code": this.seatMap[0].seatMap[this.name].code,
+      "type": this.seatMap[0].seatMap[this.name].type,
+      "currency": null,
+      "status": 0,
+      "paidSeat": false,
+      "paymentDue": false,
+      "segmentCode": this.reservation.segments[0].segmentCode,
+      "cost": null
+
+    }
+    if (this.seatMap[0].seatMap[this.name].choice.currency != null) {
+      seat.currency = this.seatMap[0].seatMap[this.name].choice.currency
+      if (this.seatMap[0].seatMap[this.name].choice.currency.base) {
+        seat.status = 3
+        seat.cost = this.seatMap[0].seatMap[this.name].choice.currency.base
+      }
+      // if()
+    }
+    console.log('dsssss ', seat)
+    this.passengers[0].seats.push(seat)
+    console.log(this.passengers)
+
   }
 
 }
