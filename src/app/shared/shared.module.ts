@@ -79,6 +79,7 @@ import { AmMapPlaneComponent } from './components/am_plane_config/am-map-plane/a
 import { AmFlightItineraryComponent } from './components/am-flight-itinerary/am-flight-itinerary.component';
 import { AmScrollDirective } from '@app/directives/am-scroll-directive';
 import { MagnifyVideoModalComponent } from './modals/magnify-video-modal/magnify-video-modal.component';
+import {AmFlightStatusPipe} from "@pipes/am-flight-status.pipe";
 @NgModule({
   declarations: [
     NavbarComponent,
@@ -163,7 +164,8 @@ import { MagnifyVideoModalComponent } from './modals/magnify-video-modal/magnify
     AmFlightItineraryComponent,
     AmScrollDirective,
     MagnifyVideoModalComponent,
-    LocalizedDatePipe
+    LocalizedDatePipe,
+    AmFlightStatusPipe,
   ],
     exports: [
         NavbarComponent,
@@ -241,7 +243,8 @@ import { MagnifyVideoModalComponent } from './modals/magnify-video-modal/magnify
         AmFlightItineraryComponent,
         AmScrollDirective,
         MagnifyVideoModalComponent,
-        LocalizedDatePipe
+        LocalizedDatePipe,
+      AmFlightStatusPipe
     ],
   imports: [
     TranslateModule,

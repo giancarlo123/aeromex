@@ -840,5 +840,13 @@
     "success": "打印成功！",
     "description": "件行李的第 {{ countBag }} 件 {{ totalBags }}",
     "video": "觀看屏幕上的視頻，了解如何正確地將標籤貼在您的行李上"
+  },
+  "flightStatus": {
+    "on_time": "准时",
+    "delayed": "延误",
+    "cancelled": "取消",
+    "flown": "飞行",
+    "closed": "关闭",
+    "final": "最终"
   }
 }

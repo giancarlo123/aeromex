@@ -853,5 +853,13 @@
     "success": "印刷完了！",
     "description": "スーツケース　{{countBag}}の{{totalBags}}",
     "video": "画面上のビデオを見て、手荷物にタグを正しく配置する方法を確認してください"
+  },
+  "flightStatus": {
+    "on_time": "定時",
+    "delayed": "遅延",
+    "cancelled": "キャンセル",
+    "flown": "飛行",
+    "closed": "閉鎖",
+    "final": "最終"
   }
 }
