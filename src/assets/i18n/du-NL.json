@@ -758,5 +758,13 @@
     "overweightPaid": "OVERWEIGHT PAID",
     "bagsTitle":"Bags extra",
     "bagsWeight":"Extra weight"
+  },
+  "flightStatus": {
+    "on_time": "Op tijd",
+    "delayed": "Vertraagd",
+    "cancelled": "Geannuleerd",
+    "flown": "Gevlogen",
+    "closed": "Gesloten",
+    "final": "Definitief"
   }
 }

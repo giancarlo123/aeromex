@@ -117,11 +117,11 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
         this.sendCarryOnExraWeight();
         break;
       case TYPE_CART_PURCHARSE.ONLY_SEATS:
-        this.sendSeatsToCart();
+        // this.sendSeatsToCart();
         break;
       case TYPE_CART_PURCHARSE.SEATS_AND_BAGS:
         this.sendBagsToCart();
-        this.sendSeatsToCart();
+        // this.sendSeatsToCart();
         break;
     }
   }

@@ -194,6 +194,27 @@ export class ApiService {
     return this.http.put(`${this.url}/carts/${cartId}`,CartMapper.mapPasengerToRequest(resevation), {params: p})
   }
 
+  updateCartInfoSeat(resevation: Reservation,data) {
+    const cartId = resevation.flightSummary.cartId;const timeOfRequest = new Date().getTime().toString();
+    const p = {
+      timeOfRequest,
+      pos: 'kiosk',
+      store: 'mx',
+      overrideTsa: 'true',
+      overrideDocv: 'true',
+      uiVersion: 'E1.6.3-956',
+      location: 'MEX',
+      currency: 'MXN',
+      paymentEnabled: 'true',
+      languageUI: 'es_MX',
+      //premiereUpgrade: 'false',
+      //volunteerOffer: 'false',
+      cartId,
+    };
+
+    return this.http.put(`${this.url}/carts/${cartId}`,data, {params: p})
+  }
+
   updateCartPax(passenger: Passenger,reservation:Reservation) {
     const cartId = reservation.flightSummary.cartId
     const postData = passenger.internationFlow.getRequestCartPnrUpdate(passenger,reservation);

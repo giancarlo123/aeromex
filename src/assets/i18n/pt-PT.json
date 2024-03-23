@@ -834,5 +834,13 @@
     "success": "Impressão bem-sucedida!",
     "description": "Mala {{ countBag }} de {{ totalBags }}",
     "video": "Consulte os vídeos nas telas para saber como colocar corretamente a etiqueta em sua bagagem"
+  },
+  "flightStatus": {
+    "on_time": "Pontual",
+    "delayed": "Atrasado",
+    "cancelled": "Cancelado",
+    "flown": "Voado",
+    "closed": "Fechado",
+    "final": "Final"
   }
 }
