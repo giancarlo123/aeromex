@@ -1,6 +1,6 @@
 <app-navbar [showLanguagesButton]="false" [showShortIcon]="true" [showStartOver]="true"
             xmlns="http://www.w3.org/1999/html"></app-navbar>
-<section class="AMFlightInfo-section" appAmInactive >
+<section class="AMFlightInfo-section" [appAmInactive]="'xxs'" >
   <div class="AMFlightInfo-image ">
     <!-- <img #imageRef src="assets/images/lugares/monterrey.png"
       class="AMFlightInfo-image-destination animate__animated animate__zoomIn animate__slower"> -->
@@ -15,7 +15,7 @@
         &bull;
       </span>
     <span class="fs-28px">
-      {{ status | titlecase }}
+      {{ statusFlightCopy | flightStatus}}
     </span>
 
     <!--<div class="fs-28px">
@@ -24,19 +24,19 @@
   </div>
   <div class="AMFlightInfo-information">
     <div class="animate__animated animate__fadeInLeft animate__faster border-AMFlightInfo-right">
-      <div class="opacity-50 fs-22px">Flight</div>
+      <div class="opacity-50 fs-22px">{{"flightInfo.flight" | translate}}</div>
       <div class="fs-42px">{{ flight }}</div>
     </div>
     <div class="animate__animated animate__zoomIn animate__faster separator">
-      <div class="opacity-50 fs-22px">Fecha</div>
-      <div class="fs-42px" *ngIf="selectedTrip?.estimatedDepartureTime">
-        {{ selectedTrip?.estimatedDepartureTime | date:'longDate' }}
+      <div class="opacity-50 fs-22px">{{"flightInfo.date" | translate}}</div>
+      <div class="fs-42px" >
+        {{ selectedTrip?.departureDateTime | localizedDate:'longDate'}}
       </div>
     </div>
     <div class="animate__animated animate__fadeInRight animate__faster border-AMFlightInfo-left"
-      *ngIf="selectedTrip?.boardingTime">
-      <div class="opacity-50 fs-22px">Aborde</div>
-      <div class="fs-42px">{{ getDateAbording() | date:'H:mm' }}</div>
+      >
+      <div class="opacity-50 fs-22px">{{"flightInfo.board" | translate}}</div>
+      <div class="fs-42px">{{ selectedTrip?.boardingTime? (getDateAbording() | date:'H:mm' ): 'N/A' }}</div>
     </div>
 
   </div>
@@ -48,8 +48,7 @@
   <div *ngIf="showGoCouter && !flightStatus"
        class="AMBannerMexicansDisclaimer d-flex flex-row justify-content-start align-items-center bg-am-darkblue py-3 px-5 text-am-white fs-22px">
     <img src="../../../assets/images/infoBlue.svg" alt="info">
-    <label>
-      Al terminar de utilizar el quiosco, deberás dirigirte con un agente ubicado cerca del mostrador para llenar un formato estadístico. Solo aplica para viajeros mexicanos.
+    <label>{{"flightInfo.labelOnlyMexican" | translate}}
     </label>
   </div>
 </section>

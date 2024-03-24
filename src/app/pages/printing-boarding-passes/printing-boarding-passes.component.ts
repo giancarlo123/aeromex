@@ -13,6 +13,7 @@ import { CodesError, TypesErrors } from '@app/enums/errors.enum';
 import { Subscription } from 'rxjs';
 import { MessagesService } from '@app/services/messages.service';
 import { unsubscribe } from '@app/utils';
+import { FARES_FAMILY } from '@app/enums';
 
 @Component({
   standalone: true,
@@ -38,9 +39,11 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   dataBoardingPass: BoardingPassResponseInt;
   boarginPassesInfo = {
     total: 0,
-    currentNum: 0
+    currentNum: 1
   };
   subs: Subscription[] = [];
+  passengerSelected: Passenger[];
+  fareFamily: FARES_FAMILY;
   //#endregion Vars
 
 
@@ -60,6 +63,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.dataBoardingPass = null;
     this.ATBDevice.disable();
     unsubscribe(this.subs);
   }
@@ -68,15 +72,26 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
 
   initPage() {
     this.reservation = this._globalService.getReservation();
+    this.passengerSelected = this._passengerService.getPassengerSelection();
     this.flightSummary = this.reservation.flightSummary;
+    this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
     this.dataBoardingPass = this._globalService.getBoardingPassPrinter() as BoardingPassResponseInt;
     console.log('[dataBoardingPass]', this.dataBoardingPass);
     if (this.dataBoardingPass) {
+      this.showPrintingBoardingPasess = true;
       this.boarginPassesInfo.total = this.dataBoardingPass.value.length;
       this.ATBDevice.load(this.dataBoardingPass.pectab);
       this.ATBDevice.print(this.dataBoardingPass.value);
       this.printBoardinPasses();
+      console.log("[isOK]", this.ATBDevice.isOK())
+      if(!this.ATBDevice.isOK()) {
+        setTimeout(() => {
+          this.showFooter = true;
+          this.showPrintingBoardingPasess = false;
+        }, 7000);
+      }
     }
+
     this.apiLookupPNR(this.reservation.pnr);
   }
 
@@ -92,6 +107,11 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       weather: data.weatherInfo.dayIcon,
       text: `${min} - ${max}`
     }
+  }
+
+  get hasBagsCarryon(){
+    const existsBags = this.passengerSelected.find(x=> x.bagStackCarryon.find(bag=> bag.selected));
+    return existsBags && this.fareFamily === FARES_FAMILY.BASIC ? true: false;
   }
 
   successLookUpPnr(lookUp: Reservation[]) {
@@ -119,12 +139,12 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       },
       complete: () => {
         this.loading = false;
-        if(!this.dataBoardingPass.value) {
+        if(!this.dataBoardingPass) {
           setTimeout(() => {
             this.showFooter = true
           }, 1500);
         }
-        
+
       },
     });
     this.subs.push(suscribeMember);
@@ -141,7 +161,11 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   }
 
   onBags() {
-    this._router.navigate(['/review-bags/bagSelection']);
+    if(this.hasBagsCarryon){
+      this._router.navigate(['/review-bags/bagSelectionCarryon']);
+    }else{
+      this._router.navigate(['/review-bags/bagSelection']);
+    }
   }
 
   onFinalize() {
@@ -151,8 +175,8 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
 
   //#region Printer Events
   printBoardinPasses() {
-    this.showPrintingBoardingPasess = true;
-    this.ATBDevice.listen().subscribe({
+
+    const sub = this.ATBDevice.listen().subscribe({
       next: (res) => {
         if (res.message === "ticketPrinted") {
           this.boarginPassesInfo.currentNum = res.value.current
@@ -161,12 +185,16 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       error: error => { },
       complete: () => {
         console.log("[end printing]")
-        this.showPrintingBoardingPasess = false;
         setTimeout(() => {
-          this.showFooter = true
-        }, 1500);
+          this.showPrintingBoardingPasess = false;
+          setTimeout(() => {
+
+            this.showFooter = true
+          }, 1000);
+        },0 );
       }
     })
+    this.subs.push(sub)
 
   }
 

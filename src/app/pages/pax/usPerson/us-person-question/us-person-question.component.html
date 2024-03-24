@@ -1,5 +1,5 @@
 <app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
-<div class="UsPersonQuestion-content">
+<div class="UsPersonQuestion-content" [appAmInactive]="'xxl'">
   <div class="UsPersonQuestion-description">
     <div class="UsPersonQuestion-image">
       <img alt="cubaAlert" src="../../../../../assets/images/usPerson/warning-cuba.svg">
@@ -38,5 +38,5 @@
   </div>
 </div>
 <app-am-footer (back)="onBack()" (continue)="onSubmit()" [isDisbaleContinue]="isDisable" [showBack]="true"
-  [showContinue]="true" textContinue="CONTINUAR" textOnBack="REGRESAR">
+  [showContinue]="true" textContinue="footer.continue" textOnBack="footer.back">
 </app-am-footer>

@@ -9,6 +9,7 @@ import {
   SeatmapSectionInt, SeatmapRowInt
 } from '@interfaces/*';
 import { GlobalsService } from '@services/globals.service';
+import { PassengerService } from '@services/passenger.service';
 import { MessagesService } from '@services/messages.service';
 import { SeatsService } from '@services/seats.service';
 import { BookedTravelerInt } from '@interfaces/*';
@@ -48,6 +49,7 @@ export class SelectSeatComponent implements OnInit {
     private seatsServ: SeatsService,
     private global: GlobalsService,
     private messages: MessagesService,
+    private passengerSelect: PassengerService
   ) {
      this.passengers = global.getPassengers();
     this.showDiv = false;
@@ -62,7 +64,7 @@ export class SelectSeatComponent implements OnInit {
   }
 
   onExit() {
-    this.router.navigate(['/review-seats'])
+    this.router.navigate(['/seat'])
   }
 
   sectionRow() {
@@ -111,13 +113,22 @@ export class SelectSeatComponent implements OnInit {
   }
 
   conf7878(){
+    //llenar amplus
     for (let i = 0; i < this.finalAMapSec.length; i++) {
       if (this.finalAMapSec[i].code.trim() === "COACH") {
         for (let r = 0; r < this.finalAMapSec[i].rows._collection.length; r++) {
           if (this.finalAMapSec[i]?.rows?._collection[r].code === "10") {
             this.sitcoachtoamplusrow = this.finalAMapSec[i]?.rows?._collection[r];
             this.finalAMapSec.splice(i, 1);
-          } else if (this.finalAMapSec[i]?.rows?._collection[r].code === "21") {
+          }
+        }
+      }
+    }
+    //llenar prefer
+    for (let i = 0; i < this.finalAMapSec.length; i++) {
+      if (this.finalAMapSec[i].code.trim() === "COACH") {
+        for (let r = 0; r < this.finalAMapSec[i].rows._collection.length; r++) {
+          if (this.finalAMapSec[i]?.rows?._collection[r].code === "21") {
             this.sitcoachtoprefer2 = this.finalAMapSec[i]?.rows?._collection[r];
           } else if (this.finalAMapSec[i]?.rows?._collection[r].code === "22") {
             this.sitcoachtocoach = this.finalAMapSec[i]?.rows?._collection[r];
@@ -125,7 +136,11 @@ export class SelectSeatComponent implements OnInit {
             this.finalAMapSec.splice(i, 1);
           }
         }
-      }if(this.finalAMapSec[i].code.trim() === "PREFERRED") {
+      }
+    }
+    //llenar b prefer
+    for (let i = 0; i < this.finalAMapSec.length; i++) {
+      if(this.finalAMapSec[i].code.trim() === "PREFERRED") {
         for (let r = 0; r < this.finalAMapSec[i]?.rows?._collection.length; r++) {
           if (this.finalAMapSec[i]?.rows?._collection[r].code === "11") {
             this.sitcoachtoprefer3 = this.finalAMapSec[i]?.rows?._collection[r];

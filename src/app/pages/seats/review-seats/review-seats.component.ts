@@ -42,6 +42,7 @@ export class ReviewSeatsComponent implements OnInit {
 
   language: string = '';
   missingSomeSeats: any;
+  TimerEnum = TimerEnum;
   //#endregion Vars
 
   constructor(
@@ -69,6 +70,7 @@ export class ReviewSeatsComponent implements OnInit {
   preparePassengers() {
     const segments = this.reservation.segments;
     this.passengers = this._passengerService.getPassengerSelection();//?.filter(x=> x.checkinSelected && x.isEligibleToCheckin);
+    console.log(this.passengers, ' dksjhfkjsd')
     //vm.missingSomeSeats = false;
     for (let passenger of this.passengers) {
       passenger.displayName = abbreviateString(passenger.displayName, 26);
@@ -136,6 +138,11 @@ export class ReviewSeatsComponent implements OnInit {
     let passengersSelect = this.passengers.find((selected) => selected.checkinSelected == true && !selected.checkinStatus);
     return passengersSelect ? true : false;
   }
+
+  get hasSeatToPay(){
+    let existsSeatsToPay = this.passengers.find(passenger => passenger.seats.find(seat=> seat.status == SeatPassangerEstatus.PENDING_PAYMENT));
+    return existsSeatsToPay ? true : false;
+  }
   //#endregion Functions internals
 
   //#region Apis
@@ -164,7 +171,11 @@ export class ReviewSeatsComponent implements OnInit {
     if(this.hasPassengerToCheckIn){
       this._router.navigate(['/review-bags/bagSelection']);
     }else{
-      this._router.navigate(['/printingBoardinPasses2']);
+      if(this.hasSeatToPay){
+        this._router.navigate(['/payment/paymentSelect']);
+      }else{
+        this._router.navigate(['/printingBoardinPasses2']);
+      }
     }
   }
 }

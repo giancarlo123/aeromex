@@ -14,7 +14,9 @@ import { ApiService } from "@services/api.service";
 import { PassengerService } from '@app/services/passenger.service';
 import { PAX_TYPE } from '@app/enums';
 import { AdminService } from "@services/admin.service";
-
+import { TimerEnum } from '@app/enums/timer.enum';
+import { messages } from '@utils/constants/messagesWarnings'
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   standalone: true,
   selector: 'app-choose-passagers',
@@ -22,7 +24,7 @@ import { AdminService } from "@services/admin.service";
   styleUrls: ['./choose-passagers.component.scss'],
   imports: [
     SharedModule,
-    CommonModule
+    CommonModule,
   ]
 })
 
@@ -42,24 +44,24 @@ export class ChoosePassagersComponent implements OnInit {
   fareFamilyTextColor: string = '';
   PAX_TYPE = PAX_TYPE;
   reservation: Reservation;
-  @ViewChild('selectAll') checkAll: ElementRef;
+  TimerEnum = TimerEnum;
 
   constructor(
-    private modalService: NgbModal,
     private router: Router,
     private global: GlobalsService,
     private messages: MessagesService,
     private fb: UntypedFormBuilder,
     private apiService: ApiService,
     private _passengerService: PassengerService,
-    private adminService: AdminService
-  ) {}
+    private adminService: AdminService,
+    private _translateService: TranslateService,
+  ) { }
 
   ngOnInit(): void {
     this.initPage();
   }
 
-  initPage(){
+  initPage() {
     this.passengers = this.global.getPassengers();
     this.selectedTrip = this.global.getSelectedTrip();
     this.pnr = this.global.getPNRLookup();
@@ -98,11 +100,11 @@ export class ChoosePassagersComponent implements OnInit {
         this.text2 = 'fares.AMPlus.fareAMPlusSeat';
         this.fareFamilyTextColor = 'am-text';
         break;
-        default:
-          this.fareFamily = 'fares.Classic.fareFamily';
-          this.text1 = 'fares.Classic.fareClassicBenefit';
-          this.text2 = 'fares.Classic.fareClassicSeat';
-          this.fareFamilyTextColor = 'am-text';
+      default:
+        this.fareFamily = 'fares.Classic.fareFamily';
+        this.text1 = 'fares.Classic.fareClassicBenefit';
+        this.text2 = 'fares.Classic.fareClassicSeat';
+        this.fareFamilyTextColor = 'am-text';
     }
   }
 
@@ -111,19 +113,14 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   get hasPassengerToCheckIn() {
-    let passengersSelect = this.passengers.find((selected) => selected.checkinSelected == true && !selected.checkinStatus);
+    let passengersSelect = this.passengerToSeleccion.find((passenger) => passenger.checkinSelected == true && !passenger.checkinStatus);
     return passengersSelect ? true : false;
   }
 
-  get hasPassengerSelected() {
-    let passengersSelect = this.passengers.find((selected) => selected.checkinSelected == true);
-    return passengersSelect ? true : false;
-  }
   get hasPassengerDocv() {
     let passengersDocv = this._passengerService.passengersSelections.find((selected) => !selected.travelDocument?.passportScanned);
     return passengersDocv
   }
-
 
   get hasPassengerFlowInternational() {
     let passengersSelect = this.passengers.find((selected) => selected.internationFlow.stackViewsInternational.length > 0);
@@ -178,7 +175,7 @@ export class ChoosePassagersComponent implements OnInit {
       if (this.adminService.admin.DOCV) {
         if (this.hasPassengerDocv) {
           const indexPassenger = this.passengerToSeleccion.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
-          this._passengerService.setPositionCurrentPassenger(indexPassenger -1);
+          this._passengerService.setPositionCurrentPassenger(indexPassenger - 1);
           return true
         }
       }
@@ -191,7 +188,7 @@ export class ChoosePassagersComponent implements OnInit {
       if (this.adminService.admin.DOCV) {
         if (this.hasPassengerFlowInternational) {
           const indexPassenger = this.passengerToSeleccion.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
-          this._passengerService.setPositionCurrentPassenger(indexPassenger -1);
+          this._passengerService.setPositionCurrentPassenger(indexPassenger - 1);
           return true
         }
       }
@@ -199,22 +196,7 @@ export class ChoosePassagersComponent implements OnInit {
     return false
   }
 
-  open(): void {
-    const modalRef = this.modalService.open(BagsModalComponent,
-      {
-        centered: true,
-        size: 'xl',
-        backdrop: 'static',
-        keyboard: false
-      });
-    modalRef.componentInstance.msg_validauser = '';
-  }
 
-  onSelectedAll() {
-    this.passengers.forEach((passenger: Passenger) => {
-      passenger.checkinSelected = !passenger.checkinSelected;
-    });
-  }
 
   onBack() {
     this.router.navigate(['/flight-info'])
@@ -223,19 +205,20 @@ export class ChoosePassagersComponent implements OnInit {
   openFrecuentFlyerModal() {
     // this._passengerService.setPassengerSelection(this.passengers);
     let selected = this.passengers.find((selected) => selected.checkinSelected === true);
+    let titleError = '';
+    let messageError = '';
+    const warning =  messages.find(x => x._warningDescription == 'warning selection passengers')
+    const currentLanguage = this._translateService.currentLang.replace("-", "_")
+    titleError = warning && warning[currentLanguage].title;
+    messageError = warning && warning[currentLanguage].message;
+
     if (selected) {
       this.router.navigate(['/frequent-flyer']);
     }
     else {
-      this.messages.errorMessage({ title: 'Cuidado', text: 'Debe seleccionar una pasajero' });
+      this.messages.errorMessage({ title: titleError, text: messageError });
     }
 
-  }
-
-  fbContructor() {
-    this.formPassengers = this.fb.group({
-      passengers: new UntypedFormArray([])
-    })
   }
 
   validateCheck(passenger): void {
@@ -259,18 +242,13 @@ export class ChoosePassagersComponent implements OnInit {
     this.global.setPassenger(passenger)
   }
 
-  setCheckedAll(selected: boolean): void {
-    if (this.checkAll)
-      if (!selected)
-        this.checkAll.nativeElement.setAttribute('checked', 'checked');
-      else
-        this.checkAll.nativeElement.removeAttribute('checked');
-  }
 
   setCheckinSelectedInfant(passenger: Passenger) {
-    let infants = this.passengers?.filter(x => x.paxType == PAX_TYPE.INFANT);
-    let infant = infants.find((x: any) => x.adultAssociate.id == passenger.id);
-    infant.checkinSelected = passenger.checkinSelected;
+    let infants = this.global.getPassengers()?.filter(x => x.paxType == PAX_TYPE.INFANT);
+    if (infants) {
+      let infant = infants.find((x: any) => x.adultAssociate.id == passenger.id);
+      infant.checkinSelected = passenger.checkinSelected;
+    }
   }
 
   unselectNonCheckedInPassengers() {
@@ -290,7 +268,6 @@ export class ChoosePassagersComponent implements OnInit {
       }
     })
   }
-
   updateContinueButton() {
     var numSelected = 0;
     this.passengers.forEach(passenger => {

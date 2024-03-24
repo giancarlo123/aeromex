@@ -1,6 +1,6 @@
 <app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
 <!-- appAmInactive -->
-<div class="Passport-scan text-am-white">
+<div class="Passport-scan text-am-white" [appAmInactive]="'xxl'">
   <div class="Passport-scan-container">
     <div class="Passport-scan-title fs-64px">
       {{ "scanPassportInfo.infoPass" | translate }} {{currentPassenger?.firstName}}
@@ -36,6 +36,4 @@
     [showBack]="true"
     [showContinue]="true"
     [isDisbaleContinue]="true"
-    textContinue="SIGUENTE"
-    textOnBack="REGRESAR"
 ></app-am-footer>

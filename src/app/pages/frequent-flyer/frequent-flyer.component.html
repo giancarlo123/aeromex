@@ -1,4 +1,4 @@
-<div class="am-container text-am-blue-dark animate__animated animate__fadeInUp animate__slow" appAmInactive>
+<div class="am-container text-am-blue-dark animate__animated animate__fadeInUp animate__slow" [appAmInactive]="'md'">
     <p class="am-title fs-52px ">{{'frequent-flyer.listPassenger.title' | translate}}</p>
     <p class="am-description fs-22px my-5">{{'frequent-flyer.listPassenger.subtitle' | translate}}</p>
     <div>
@@ -30,7 +30,7 @@
                     </button>
                 </div>
             </div>
-            <!--<div class="am-body-row" *ngFor="let item of [1,2,4,5,6,7,8,9,10,11,12]"></div>-->
+            <div class="am-body-row" *ngFor="let item of [1,2,4,5,6,7,8,9,10,11,12]"></div>
         </div>
         </app-am-scroll>
 

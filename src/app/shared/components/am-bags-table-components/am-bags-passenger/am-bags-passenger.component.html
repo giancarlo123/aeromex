@@ -1,6 +1,21 @@
 <div class="AmBagsPassenger-container">
   <div class="AmBagsPassenger-detail">
-    <p class="AmBagsPassenger-detail-name">{{ passenger?.displayName }}</p>
-    <p class="AmBagsPassenger-detail-club" *ngIf="passenger?.frequentFlyerNumber">Club Premier: {{ passenger?.frequentFlyerNumber }}</p>
+    <p class="AmBagsPassenger-detail-name">
+      {{ passenger?.displayName | titlecase }}
+    </p>
+    <span
+      class="d-flex gap-1 align-items-center"
+      *ngIf="passenger.hasInfant"
+    >
+      +1
+      <img
+        class="am-image-child"
+        src="./assets/images/child.svg"
+        alt="infant"
+      />
+    </span>
+    <p class="AmBagsPassenger-detail-club" *ngIf="passenger?.frequentFlyerNumber">
+      Club Premier: {{ passenger?.frequentFlyerNumber }}
+    </p>
   </div>
 </div>

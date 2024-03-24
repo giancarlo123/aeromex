@@ -24,7 +24,7 @@ import { AmRowSeatComponent } from '@components/am-row-seat/am-row-seat.componen
 import { AmColumnSeatComponent } from '@components/am-column-seat/am-column-seat.component';
 import { WaitModalComponent } from '@modals/wait-modal/wait-modal.component';
 import { AmSelectPassengerComponent } from '@components/am-select-passenger/am-select-passenger.component'
-import { AMPMPipe, LoyaltyProgramsPipe } from '@pipes/loyalty-programs.pipe';
+import { AMPMPipe, LocalizedDatePipe, LoyaltyProgramsPipe } from '@pipes/loyalty-programs.pipe';
 import { ShortUUIDPipe } from '@pipes/short-uuid.pipe';
 import { AmShowVideoComponent } from './components/am-show-video/am-show-video.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -78,6 +78,8 @@ import { AmSeatPlaneComponent } from './components/am_plane_config/am-seat-plane
 import { AmMapPlaneComponent } from './components/am_plane_config/am-map-plane/am-map-plane.component';
 import { AmFlightItineraryComponent } from './components/am-flight-itinerary/am-flight-itinerary.component';
 import { AmScrollDirective } from '@app/directives/am-scroll-directive';
+import { MagnifyVideoModalComponent } from './modals/magnify-video-modal/magnify-video-modal.component';
+import {AmFlightStatusPipe} from "@pipes/am-flight-status.pipe";
 @NgModule({
   declarations: [
     NavbarComponent,
@@ -160,7 +162,10 @@ import { AmScrollDirective } from '@app/directives/am-scroll-directive';
     AmSeatPlaneComponent,
     AmMapPlaneComponent,
     AmFlightItineraryComponent,
-    AmScrollDirective
+    AmScrollDirective,
+    MagnifyVideoModalComponent,
+    LocalizedDatePipe,
+    AmFlightStatusPipe,
   ],
     exports: [
         NavbarComponent,
@@ -237,7 +242,9 @@ import { AmScrollDirective } from '@app/directives/am-scroll-directive';
         AmMapPlaneComponent,
         AmFlightItineraryComponent,
         AmSeatPlaneComponent,
-        AmScrollDirective
+        MagnifyVideoModalComponent,
+        LocalizedDatePipe,
+      AmFlightStatusPipe
     ],
   imports: [
     TranslateModule,

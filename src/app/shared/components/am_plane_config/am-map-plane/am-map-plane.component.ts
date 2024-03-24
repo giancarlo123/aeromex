@@ -1,10 +1,10 @@
-import {Component, Input, OnInit} from '@angular/core';
+import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import {SeatMap} from "@app/models/seatMap.model";
 import {Router} from "@angular/router";
 import {SeatsService} from "@services/seats.service";
 import {GlobalsService} from "@services/globals.service";
 import {MessagesService} from "@services/messages.service";
-import {AirplaneBlock, SeatAirplanes, SeatDivsInt, SeatmapRowInt, SeatmapSectionInt} from "@interfaces/*";
+import {SeatDivsInt, SeatmapSectionInt} from "@interfaces/*";
 
 
 @Component({
@@ -18,9 +18,11 @@ export class AmMapPlaneComponent implements OnInit {
   @Input() seatDiv: SeatmapSectionInt
   @Input() airplane: string;
   class: string;
-  divs: SeatDivsInt[] = [];  styles = '';
+  divs: SeatDivsInt[] = [];
+  styles = '';
   rowsOfBlock: Array<any> = [];
   @Input() index
+
   constructor(private router: Router,
               private seatsServ: SeatsService,
               private global: GlobalsService,
@@ -31,32 +33,31 @@ export class AmMapPlaneComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.class =this.seatDiv.code.trim();
+    this.class = this.seatDiv.code.trim();
     //console.log('[CLASS]: ',  this.class);
-   // this.getSeats();
+    // this.getSeats();
   }
 
   getSeats() {
-   /* this.divs = this.seatDiv.seatDivs;
-    // console.log('getSeatsgetSeats')
-    const { rowStart, rowEnd } = this.divs[0];
-    const seats = [];
-    let rs = rowStart
-    for (let index = rowStart; index <= rowEnd; index++) {
-      let row = [];
-      for (const block of this.divs) {
-        // let seat = ''
-        let sections = []
-        for (const col of block.columns) {
-          sections.push(`${rs}${col}`);
-        }
-        row.push(sections);
-      }
-      rs++;
-      seats.push(row)
-    }
-    console.log('[seats]', seats);
-    this.rowsOfBlock = seats;*/
+    /* this.divs = this.seatDiv.seatDivs;
+     // console.log('getSeatsgetSeats')
+     const { rowStart, rowEnd } = this.divs[0];
+     const seats = [];
+     let rs = rowStart
+     for (let index = rowStart; index <= rowEnd; index++) {
+       let row = [];
+       for (const block of this.divs) {
+         // let seat = ''
+         let sections = []
+         for (const col of block.columns) {
+           sections.push(`${rs}${col}`);
+         }
+         row.push(sections);
+       }
+       rs++;
+       seats.push(row)
+     }
+     console.log('[seats]', seats);
+     this.rowsOfBlock = seats;*/
   }
-
 }

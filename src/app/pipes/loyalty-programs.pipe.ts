@@ -1,5 +1,7 @@
+import { DatePipe } from '@angular/common';
 import { Pipe, PipeTransform } from '@angular/core';
 import { LoyaltyPrograms } from '@models/index';
+import { TranslateService } from '@ngx-translate/core';
 
 @Pipe({
   name: 'loyaltyPrograms'
@@ -26,5 +28,18 @@ export class AMPMPipe implements PipeTransform {
     }else{
       return value
     }
+  }
+}
+
+@Pipe({
+  name: 'localizedDate',
+  pure: false,
+})
+export class LocalizedDatePipe implements PipeTransform {
+  constructor(private translateService: TranslateService) {}
+
+  transform(value: Date | string, format = 'mediumDate'): string {
+    const datePipe = new DatePipe( this.translateService.currentLang || 'en');
+    return value? datePipe.transform(value, format) : 'N/A';
   }
 }

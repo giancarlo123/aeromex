@@ -4,6 +4,7 @@ import { Router} from '@angular/router';
 import {environment} from "@env/environment";
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
+import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
   standalone: true,
@@ -22,6 +23,7 @@ export class IdleComponent implements OnInit {
   subtitle = '';
   languages: Array<string> = environment.languages;
   interval: any;
+  TimerEnum = TimerEnum;
 
   constructor(
     private router: Router

@@ -39,7 +39,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   printigRecipt = true;
   subs: Subscription[] = [];
   loading: boolean;
-  typeCartPurcharse:TYPE_CART_PURCHARSE;
+  typeCartPurcharse: TYPE_CART_PURCHARSE;
   issuedBagTags;
   //#endregion Vars
 
@@ -78,28 +78,28 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this.pay();
   }
 
-  getOperationPay(){
+  getOperationPay() {
     const typeCartPurcharse = this._cartService.getTypeCartPurchase();
-    if(typeCartPurcharse == TYPE_CART_PURCHARSE.ONLY_BAGS){
+    if (typeCartPurcharse == TYPE_CART_PURCHARSE.ONLY_BAGS) {
       return OPERATION_PAY.CHECKIN
-    }else if(typeCartPurcharse == TYPE_CART_PURCHARSE.EXTRA_WEIGHT){
+    } else if (typeCartPurcharse == TYPE_CART_PURCHARSE.EXTRA_WEIGHT) {
       return OPERATION_PAY.EXTRA_WEIGHT
-    }else{
+    } else {
       return OPERATION_PAY.CHECKIN
     }
   }
 
-  getCurrentBagExtraWeight(){
+  getCurrentBagExtraWeight() {
     const bag = this._cartService.getBagExtraWeight()?.bag || undefined;
     return bag
   }
 
-  getCurrentPassengerExtraWeight(){
+  getCurrentPassengerExtraWeight() {
     const passenger = this._cartService.getBagExtraWeight()?.passenger;
     return passenger
   }
 
-  getTypeBagExtraWeight(){
+  getTypeBagExtraWeight() {
     return this.getCurrentBagExtraWeight()?.type || '';
   }
 
@@ -109,10 +109,10 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
         this.doBagDropOff();
         break;
       case TYPE_CART_PURCHARSE.EXTRA_WEIGHT:
-        const currentBag:BagPassangerInt = this.getCurrentBagExtraWeight();
+        const currentBag: BagPassangerInt = this.getCurrentBagExtraWeight();
         currentBag.weightBag = currentBag.extraWeight;
-        this._cartService.setBagExtraWeight(currentBag,this.getCurrentPassengerExtraWeight());
-        if(this.issuedBagTags){
+        this._cartService.setBagExtraWeight(currentBag, this.getCurrentPassengerExtraWeight());
+        if (this.issuedBagTags) {
           const issuedBagTags = {
             bagTagInfo: this.issuedBagTags.bagTagInfo,
             bagTagNumber: this.issuedBagTags.bagTagNumber,
@@ -123,7 +123,9 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
         }
         this._router.navigate(['/payment/payment-success-overweight']);
         break;
-
+      case TYPE_CART_PURCHARSE.EXTRA_WEIGHT:
+        this.doCarryon();
+        break;
       case TYPE_CART_PURCHARSE.ONLY_SEATS:
         //dataStore.setNewSeat(false);
         //$location.path("/printingBoardingPasses2").replace();
@@ -149,6 +151,15 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   successDoBagDropOff = (lookUp) => {
     this._passengerService.updateSelectionsPassenger(lookUp);
     this._router.navigate(['/review-bags/bagSelection']);
+  }
+
+  doCarryon() {
+    this.apiLookupPNR(this.reservation.pnr, this.successDoCarryon);
+  }
+
+  successDoCarryon = (lookUp) => {
+    this._passengerService.updateSelectionsPassenger(lookUp);
+    this._router.navigate(['/review-bags/bagSelectionCarryon']);
   }
   //#endregion Functions internals
 
@@ -209,18 +220,18 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       error: (error: ErrorInt) => {
         if (error?.error?.code == CodesError.RESERVATION_PNR_NOT_FOUND) {
           this.message.error({
-            error:error
-          },error?.error?.code, CodesErrorJSON.ERROR_FROM_JSON,
-          {
-            backgroundColorModal: 'am-light',
-            showButton: true,
-            showIconImage: true,
-            urlIconImage: '../../../../../assets/images/Reload_Search.svg',
-            buttonCopy: 'errorMsj.msj.button',
-            colorFontButton: 'white-font',
-            backGroundButton:'search-bg',
-            fontWeightTitleError: '600'
-          })
+            error: error
+          }, error?.error?.code, CodesErrorJSON.ERROR_FROM_JSON,
+            {
+              backgroundColorModal: 'am-light',
+              showButton: true,
+              showIconImage: true,
+              urlIconImage: '../../../../../assets/images/Reload_Search.svg',
+              buttonCopy: 'errorMsj.msj.button',
+              colorFontButton: 'white-font',
+              backGroundButton: 'search-bg',
+              fontWeightTitleError: '600'
+            })
           //this.message.errorMessage({ typesError: TypesErrors.RESERVATION_PNR_NOT_FOUND }, this.setFocusPnr);
         } else {
           this.message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });

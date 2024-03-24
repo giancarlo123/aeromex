@@ -11,6 +11,8 @@ import {Subscription} from "rxjs";
 import {unsubscribe} from "@app/utils";
 import {PassengerService} from "@services/passenger.service";
 import { CartService } from '@app/services/cart.service';
+import {MagnifyVideoModalComponent} from "@modals/magnify-video-modal/magnify-video-modal.component";
+import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
   selector: 'app-print-bag-tag',
@@ -33,7 +35,8 @@ export class PrintBagTagComponent implements OnInit, OnDestroy {
     private _bagsServ: BagsService,
     private _global: GlobalsService,
     private _passengerServ: PassengerService,
-    private _cartService: CartService
+    private _cartService: CartService,
+    private modalService: NgbModal,
   ) {
     const sub = this._bagTagPrinterService.listen().subscribe({
       error: err => {},
@@ -104,6 +107,20 @@ export class PrintBagTagComponent implements OnInit, OnDestroy {
 
   get hasPassenger() {
     return this._passengerServ.getPassengerSelection().find(pas => pas.bagStack.find(bag => bag.selected && !bag.used  )) || false
+  }
+  openModalMagnifyVideo(): void {
+    const modalRef = this.modalService.open(MagnifyVideoModalComponent,
+      {
+        centered: true,
+        size: 'lg',
+        backdrop : 'static',
+        keyboard : false,
+        windowClass: 'modal-magnify-window'
+      }
+    );
+
+    modalRef.componentInstance.source = 'assets/video/AMKiosco-BagTag.webm';
+
   }
 
 }

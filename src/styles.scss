@@ -93,6 +93,9 @@
 .fs-52px {
   font-size: 52px;
 }
+.fs-60px {
+  font-size: 60px;
+}
 .fs-62px {
   font-size: 62px;
 }
@@ -600,6 +603,10 @@ input:-ms-input-placeholder {
 .z-index-1050 {
   z-index: 1050;
 }
+.z-index-10000 {
+  z-index: 10000;
+}
+
 .px-80px {
   padding-right: 80px;
   padding-left: 80px;
@@ -736,5 +743,11 @@ ngb-progressbar {
     border-radius: 50% !important;
     height: 12px !important;
     width: 12px !important;
+  }
+}
+
+.modal-magnify-window {
+  div {
+    right: 4%;
   }
 }

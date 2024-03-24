@@ -2,23 +2,22 @@
 [showStartOver]="true"
 [showShortIcon]="true">
 </app-navbar>
-<!-- appAmInactive -->
-<section class="am-section px-80px">
+<section class="am-section px-80px" [appAmInactive]="'xl'">
   <div class="my-4">
-    <p class="fs-52px" (click)="open()">
+    <p class="fs-52px">
       {{"passengerSelection.select_pax_checking_in" | translate}}
     </p>
   </div>
   <div class="fs-24px  am-checkAll-wrapper">
     <p class="fs-30px">
-      Tarifa
+      {{ "passengerSelection.fee" | translate }}
     </p>
     <div class="d-flex flex-row ">
       <div class="d-flex flex-row ml-5 image-size">
         <div class="am-title">
           <img
           class="am-image-title"
-          src="../../../assets/images/fares/F_{{fareImage}}_w.svg"
+          src="./assets/images/fares/F_{{fareImage}}_w.svg"
           alt="fareFamily">
           <span class="am-text-title">
             {{ fareFamily | translate }}
@@ -31,7 +30,7 @@
           <div class="am-title">
             <img
             class="am-image-subtitle"
-            src="../../../assets/images/Group_1569.svg"
+            src="./assets/images/Group_1569.svg"
             alt="fareWeight">
             <span class="am-text-subtitle">
               {{ text1 | translate }} {{ fareWeight }} kg
@@ -39,7 +38,7 @@
           </div>
           <div class="am-title">
             <img class="am-image-subtitle"
-            src="../../../assets/images/fares/F_{{fareImageIcon}}_w.svg"
+            src="./assets/images/fares/F_{{fareImageIcon}}_w.svg"
             alt="text">
             <span class="am-text-subtitle">
               {{text2 | translate}}
@@ -62,7 +61,7 @@
   </div>
   <div [ngStyle]="{'position':'absolute','bottom': passengerLength >= 3 ? 'calc(40% - 340px)' : '15%' }">
   <button class="btnFrecuentFlyer" (click)="openFrecuentFlyerModal()">
-    AGREGAR NÚMERO DE VIAJERO FRECUENTE
+    {{ "passengerSelection.add_FF_number" | translate }}
   </button>
 </div>
 </section>
@@ -74,4 +73,3 @@
   [isDisbaleContinue]="isDisable"
 >
 </app-am-footer>
-

@@ -93,9 +93,9 @@ export class MessagesService {
     let messageError = '';
     if(subject == CodesErrorJSON.ERROR_FROM_JSON) {
       const currentLanguage = this._translateService.currentLang.replace("-", "_")
-      const arrayCode = code && errors.filter(x => x.code == code)
-       titleError = arrayCode && arrayCode[0][currentLanguage].title;
-       messageError = arrayCode && arrayCode[0][currentLanguage].message;
+      const arrayCode = code && errors.find(x => x.code == code)
+       titleError = arrayCode && arrayCode[currentLanguage].title;
+       messageError = arrayCode && arrayCode[currentLanguage].message;
     }else if(subject.toString() == '' || subject == null){
       titleError = '';
       messageError = msg;
