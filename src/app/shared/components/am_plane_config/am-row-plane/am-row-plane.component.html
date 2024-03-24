@@ -8,7 +8,8 @@
 'crowA': classrow === 'COACH' && seatDiv2.zone === 'A',
 'crowB': classrow === 'COACH' && (seatDiv2.code === '32'),
 'crowC': classrow === 'COACH' && (seatDiv2.code === '33'),
-'erow': classrow === 'EXIT_ROW'
+'erow': classrow === 'EXIT_ROW',
+'erow2': classrow === 'EXIT_ROW' && (seatDiv2.code === '15')
 }">
   <div class="d-flex" *ngIf="seatDiv2 && seatDiv2.seats._collection">
     <app-am-seat-plane  [classType]='classrow' [seatDiv3]='row' [index]="i"  *ngFor="let row of seatDiv2.seats._collection ; index as i"></app-am-seat-plane>

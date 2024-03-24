@@ -91,59 +91,8 @@ export class SeatsService {
 
   aircraftTypeMap(aircraftType) {
     switch (aircraftType) {
-      case "ER4":
-        //return "ERJ";
-        return "P180";
-      case "E92":
-        return "PE190";
-      case "E95":
-        return "PE190";
-      case "E9A":
-        return "PE190";
-      case "E9S":
-        return "PE190";
-      case "M7D":
-        //return "E90";
-        return "P180";
-      case "E5S":
-        //return "E75";
-        return "P180";
-      case "37S":
-        //return "737";
-        return "P180";
-      case "E7S":
-        //return "E70";
-        return "P180";
-      case "773":
-        //return "77E";
-        return "P180";
-      case "7M8":
-        //return "738-M";
-        return "P180";
-      case "7S8":
-        return "P180";
-      case "38S":
-        return "P180";
-      case "3S8":
-        return "P180";
-       // return "738";
-      case "77L":
-        return "P180";
-        //return "777";
-      case "73H":
-        return "P180";
-        //return "38A";
-      case "787":
-        return "P180";
-      case "783":
-        return "P180";
-        //return "788";
-      case "789":
-        return "P180";
-        //return "789";
-      case "CJ2":
-        return "P180";
-        //return "CJ2";
+      case "738":
+        return "P166";
       case "788":
         return "P7878";
       default:

@@ -37,7 +37,7 @@
   </div>
 </ng-template>
 <div [ngClass]="{
-'palinbnt': classType === 'FIRST_CLASS'  && (column === 'D' || column === 'G'),
+'palinbnt': classType === 'FIRST_CLASS'  && (column === 'D' || column === 'G' || column === 'E'),
 'palinbntrow5': classType === 'FIRST_CLASS' && column === 'D' && row === '5',
 'aalinbnt': classType === 'AM_PLUS'  && (column === 'D' || column === 'G'),
 'pralinbnt': classType === 'PREFERRED'  && (column === 'D' || column === 'G'),
@@ -47,8 +47,8 @@
 }">
   <button type="button" class="am-seat Center" [ngbPopover]="popContent" [disabled]="status == 2"
           [ngClass]="{
-'pseatL': classType === 'FIRST_CLASS' && (column === 'A' || column === 'C'),
-'pseatR': classType === 'FIRST_CLASS' && (column === 'D' || column === 'F' || column === 'G' || column === 'J'),
+'pseatL': classType === 'FIRST_CLASS' && (column === 'A' || column === 'C' || column === 'E'),
+'pseatR': classType === 'FIRST_CLASS' && (column === 'D' || column === 'F' || column === 'G' || column === 'J' || column === 'B'),
 'aseatL': classType === 'AM_PLUS' && (column === 'A' || column === 'D' || column === 'G'),
 'aseatC': classType === 'AM_PLUS' && (column === 'B' || column === 'E' || column === 'H'),
 'aseatR': classType === 'AM_PLUS' && (column === 'C' || column === 'F' || column === 'J'),

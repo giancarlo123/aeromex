@@ -83,7 +83,7 @@
       background: url("/assets/images/seat/B-737-R-amplus.svg");
       background-size: 30px;
       background-repeat: no-repeat;
-      font-size: 35px;
+      font-ize: 35px;
       width: 30px;
     }
     .aalinbnt{
@@ -202,6 +202,10 @@
     padding: 0px 4px 0px 4px;
     gap: 8px;
     .erow{
+      width: 430px;
+      height: 60px;
+    }
+    .erow2{
       width: 430px;
       height: 60px;
     }
