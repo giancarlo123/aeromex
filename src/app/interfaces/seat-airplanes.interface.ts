@@ -1,3 +1,5 @@
+import {SeatMap} from "@models/seatMap.model";
+
 export interface SeatAirplanes {
     style: AirplaneStyle;
     name: string;

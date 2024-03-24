@@ -241,7 +241,7 @@ import {AmFlightStatusPipe} from "@pipes/am-flight-status.pipe";
         AmRowPlaneComponent,
         AmMapPlaneComponent,
         AmFlightItineraryComponent,
-        AmScrollDirective,
+        AmSeatPlaneComponent,
         MagnifyVideoModalComponent,
         LocalizedDatePipe,
       AmFlightStatusPipe
