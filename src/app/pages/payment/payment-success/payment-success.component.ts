@@ -107,24 +107,16 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       case TYPE_CART_PURCHARSE.EXTRA_WEIGHT:
         this.doExtraWeight();
         break;
-      case TYPE_CART_PURCHARSE.EXTRA_WEIGHT:
-        this.doCarryon();
+      case TYPE_CART_PURCHARSE.EXTRA_WEIGHT_CARRY_ON:
+        this.doExtraCarryon();
         break;
       case TYPE_CART_PURCHARSE.ONLY_SEATS:
         this.doSeat();
         break;
-
       case TYPE_CART_PURCHARSE.SEATS_AND_BAGS:
-        /*dataStore.setBothPay(false);
-        //$location.path("/menuPassengerSelection").replace();
-        doToMenu();*/
+        this.doSeatAndBags();
         break;
     }
-    /*else if(carryOn){
-        dataStore.getNewCarryon(false);
-        carryOnBags();
-        //$location.path("/printingBoardingPasses3").replace();
-    }*/
   }
 
   doBagDropOff() {
@@ -152,11 +144,11 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this._router.navigate(['/payment/payment-success-overweight']);
   }
 
-  doCarryon() {
-    this.apiLookupPNR(this.reservation.pnr, this.successDoCarryon);
+  doExtraCarryon() {
+    this.apiLookupPNR(this.reservation.pnr, this.successDoExtraCarryon);
   }
 
-  successDoCarryon = (lookUp) => {
+  successDoExtraCarryon = (lookUp) => {
     this._passengerService.updateSelectionsPassenger(lookUp);
     this._router.navigate(['/review-bags/bagSelectionCarryon']);
   }
@@ -174,6 +166,16 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt));
     this._router.navigate(['/printingBoardinPasses']);
   }
+
+  doSeatAndBags(){
+    this.apiLookupPNR(this.reservation.pnr, this.successDoSeatAndBags);
+  }
+
+  successDoSeatAndBags = (lookUp) => {
+    this._passengerService.updateSelectionsPassenger(lookUp);
+    this._router.navigate(['/menuPassengerSelection']);
+  }
+
   //#endregion Functions internals
 
   //#region Apis
