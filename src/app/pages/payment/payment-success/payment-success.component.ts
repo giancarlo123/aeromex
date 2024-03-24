@@ -50,7 +50,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     private _apiService: ApiService,
     private _passengerService: PassengerService,
     private _bagService: BagsService,
-    private message: MessagesService,
+    private _message: MessagesService,
   ) { }
 
   ngOnInit(): void {
@@ -128,7 +128,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this._router.navigate(['/review-bags/bagSelection']);
   }
 
-  doExtraWeight(){
+  doExtraWeight() {
     const currentBag: BagPassangerInt = this.getCurrentBagExtraWeight();
     currentBag.weightBag = currentBag.extraWeight;
     this._cartService.setBagExtraWeight(currentBag, this.getCurrentPassengerExtraWeight());
@@ -154,26 +154,54 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   }
 
   doSeat() {
-    this.checkIn(this.reservation.flightSummary.cartId,this.successDoSeat);
+    this.checkIn(this.reservation.flightSummary.cartId, this.successDoSeat);
   }
 
   successDoSeat = (response) => {
     const printingBP: BoardingPassResponseInt = {
       pectab: response.boardingPassPrinterInit,
       value: response.boardingPasses,
-      weatherInfo:response.weatherInfo
+      weatherInfo: response.weatherInfo
     }
     this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt));
     this._router.navigate(['/printingBoardinPasses']);
   }
 
-  doSeatAndBags(){
+  doSeatAndBags() {
     this.apiLookupPNR(this.reservation.pnr, this.successDoSeatAndBags);
   }
 
   successDoSeatAndBags = (lookUp) => {
     this._passengerService.updateSelectionsPassenger(lookUp);
     this._router.navigate(['/menuPassengerSelection']);
+  }
+
+  errorPay = (error) => {
+    let typeError;
+    switch (error.code) {
+      case "204092":
+        typeError = TypesErrors.CHECKIN_OVS_ERROR
+        break;
+      case "204020":
+        typeError = TypesErrors.CHECKIN_ABOVE_AUTHORIZATION_ERROR;
+        break;
+      case "12140301":
+        typeError = TypesErrors.CHECKIN_OVI_ERROR;
+        break;
+      default:
+        typeError = TypesErrors.CHECKIN_ERROR;
+        break;
+    }
+    this._message.error({
+      error: (error as ErrorInt)
+    },
+      error.code,
+      typeError,
+      { showButton: true }
+    ).then(() => {
+      this._router.navigate(['/home']);
+    })
+    this._message.printErrorCard(typeError, error, this.reservation.pnr, this.reservation);
   }
 
   //#endregion Functions internals
@@ -192,25 +220,37 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       )
       .subscribe({
         next: (res) => {
-          const printingBP: BoardingPassResponseInt = {
-            pectab: res.boardingPassPrinterInit,
-            value: res.boardingPasses,
-            weatherInfo: res.weatherInfo,
-          };
-          this.issuedBagTags = res.issuedBagTags;
-          if (res.receiptPrinterInit) {
-            const { receiptPrinterInit, receipt } = res;
-            this.ATBPrinter.load(receiptPrinterInit);
-            this.ATBPrinter.print(receipt);
-            if (this._adminService.admin.Payment_And_Weighing_Test) {
-              this.goToContinue();
+          if (res.warnings.length > 0) {
+            let [warning] = res.warnings;
+            this._message.error({
+              error: (warning as ErrorInt)
+            },
+              warning.code,
+              '',
+              { showButton: true }
+            ).then(() => {
+              this._router.navigate(['/home']);
+            })
+            this._message.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
+          } else {
+            const printingBP: BoardingPassResponseInt = {
+              pectab: res.boardingPassPrinterInit,
+              value: res.boardingPasses,
+              weatherInfo: res.weatherInfo,
+            };
+            this.issuedBagTags = res.issuedBagTags;
+            if (res.receiptPrinterInit) {
+              const { receiptPrinterInit, receipt } = res;
+              this.ATBPrinter.load(receiptPrinterInit);
+              this.ATBPrinter.print(receipt);
+              if (this._adminService.admin.Payment_And_Weighing_Test) {
+                this.goToContinue();
+              }
             }
+            this._globalService.setBoardingPassPrinter(printingBP as BoardingPassResponseInt);
           }
-          this._globalService.setBoardingPassPrinter(printingBP as BoardingPassResponseInt);
         },
-        error: (error) => {
-          this.message.error({error},'','',{})
-         },
+        error: this.errorPay,
         complete: () => { },
       });
     this.subs.push(subsPay);
@@ -234,7 +274,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       next: successLookUpPnr,
       error: (error: ErrorInt) => {
         if (error?.error?.code == CodesError.RESERVATION_PNR_NOT_FOUND) {
-          this.message.error({
+          this._message.error({
             error: error
           }, error?.error?.code, CodesErrorJSON.ERROR_FROM_JSON,
             {
@@ -249,7 +289,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
             })
           //this.message.errorMessage({ typesError: TypesErrors.RESERVATION_PNR_NOT_FOUND }, this.setFocusPnr);
         } else {
-          this.message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
+          this._message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
         }
         this.loading = false;
       },
@@ -260,11 +300,11 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this.subs.push(suscribeMember);
   }
 
-  checkIn(cartId,successCheckIn) {
-    this._apiService.checkin(cartId,null,null,null,null).subscribe({
+  checkIn(cartId, successCheckIn) {
+    this._apiService.checkin(cartId, null, null, null, null).subscribe({
       next: successCheckIn,
-      complete: ()=>{ this.loading= false;},
-      error: (error)=>{}
+      complete: () => { this.loading = false; },
+      error: (error) => { }
     });
   }
   //#endregion Apis
