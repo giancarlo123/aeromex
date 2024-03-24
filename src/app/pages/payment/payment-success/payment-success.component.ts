@@ -111,9 +111,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
         this.doCarryon();
         break;
       case TYPE_CART_PURCHARSE.ONLY_SEATS:
-        //dataStore.setNewSeat(false);
-        //$location.path("/printingBoardingPasses2").replace();
-        this._router.navigate(['/payment/payment-success-overweight']);
+        this.doSeat();
         break;
 
       case TYPE_CART_PURCHARSE.SEATS_AND_BAGS:
@@ -164,11 +162,16 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   }
 
   doSeat() {
-    this.apiLookupPNR(this.reservation.pnr, this.successDoSeat);
+    this.checkIn(this.reservation.flightSummary.cartId,this.successDoSeat);
   }
 
-  successDoSeat = (lookUp) => {
-    this._passengerService.updateSelectionsPassenger(lookUp);
+  successDoSeat = (response) => {
+    const printingBP: BoardingPassResponseInt = {
+      pectab: response.boardingPassPrinterInit,
+      value: response.boardingPasses,
+      weatherInfo:response.weatherInfo
+    }
+    this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt));
     this._router.navigate(['/printingBoardinPasses']);
   }
   //#endregion Functions internals
@@ -255,6 +258,13 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this.subs.push(suscribeMember);
   }
 
+  checkIn(cartId,successCheckIn) {
+    this._apiService.checkin(cartId,null,null,null,null).subscribe({
+      next: successCheckIn,
+      complete: ()=>{ this.loading= false;},
+      error: (error)=>{}
+    });
+  }
   //#endregion Apis
 
   //#region Events
