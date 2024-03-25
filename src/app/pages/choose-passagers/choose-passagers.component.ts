@@ -113,19 +113,14 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   get hasPassengerToCheckIn() {
-    let passengersSelect = this.passengers.find((selected) => selected.checkinSelected == true && !selected.checkinStatus);
+    let passengersSelect = this.passengerToSeleccion.find((passenger) => passenger.checkinSelected == true && !passenger.checkinStatus);
     return passengersSelect ? true : false;
   }
 
-  get hasPassengerSelected() {
-    let passengersSelect = this.passengers.find((selected) => selected.checkinSelected == true);
-    return passengersSelect ? true : false;
-  }
   get hasPassengerDocv() {
     let passengersDocv = this._passengerService.passengersSelections.find((selected) => !selected.travelDocument?.passportScanned);
     return passengersDocv
   }
-
 
   get hasPassengerFlowInternational() {
     let passengersSelect = this.passengers.find((selected) => selected.internationFlow.stackViewsInternational.length > 0);

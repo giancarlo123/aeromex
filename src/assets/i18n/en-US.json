@@ -282,7 +282,8 @@
     "assigned": "Assigned",
     "selection": "SELECT",
     "unavailable": "Not available",
-    "payment_is_due_on_seats_review": "Payment is due for some seats. Please review."
+    "payment_is_due_on_seats_review": "Payment is due for some seats. Please review.",
+    "NEXT_PASSENGER": "NEXT PASSENGER"
   },
   "bagsSelection": {
     "title": "Check your checked luggage",

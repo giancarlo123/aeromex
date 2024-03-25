@@ -283,7 +283,8 @@
     "assigned": "Atribuído",
     "selection": "SELECIONAR",
     "unavailable": "Indisponível",
-    "payment_is_due_on_seats_review": "Alguns assentos exigem pagamento. Por favor, revise."
+    "payment_is_due_on_seats_review": "Alguns assentos exigem pagamento. Por favor, revise.",
+    "NEXT_PASSENGER": "PRÓXIMO PASSAGEIRO"
   },
   "bagsSelection": {
     "title": "Reveja sua bagagem despachada",

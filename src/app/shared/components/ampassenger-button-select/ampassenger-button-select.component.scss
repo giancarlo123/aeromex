@@ -45,6 +45,13 @@
   // justify-content: flex-start;
   margin-left: -110px;
 }
+
+.am-child {
+  align-items: center;
+  display: flex;
+  gap: 2px;
+}
+
 .am-child img {
   margin-bottom: 5px;
 }
@@ -169,15 +176,24 @@
   line-height: 2.5625rem;
 }
 
-.name{
+.name {
   // text-wrap: avoid;
-  width: 100%;
-  text-overflow: ellipsis;
-  display: flex;
-  justify-content: space-between;
   align-items: center;
-  max-width: 425px;
+  display: flex;
   height: 25px;
+  justify-content: space-between;
+  max-width: 425px;
+  width: 100%;
+
+  &-ajust {
+    height: 28px;
+    padding: 5px;
+  }
+}
+
+.text-truncate {
+  display: inline-block;
+  text-overflow: ellipsis;
 }
 
 .am-text-PREMIER {

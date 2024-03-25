@@ -9,7 +9,7 @@
             </div>
         </div>
         <div class="am-popover-body">
-            <div class="am-popover-seat fs-32px">
+            <div class="am-popover fs-32px">
                 {{ name }}
             </div>
             <div class="am-popover-class fs-18px opacity-60">
@@ -22,8 +22,8 @@
                     <img alt="" [src]="item.path">
                 </div>
             </div>
-            <div class="am-popover-button" (click)="validateCost()">
-                <button class="am-button text-am-white rounded-pill fs-20px bg-red border-0" (click)="validateCost()">
+            <div class="am-popover-button" >
+                <button class="am-button text-am-white rounded-pill fs-20px bg-red border-0" >
                     {{cost | currency}}
                 </button>
             </div>

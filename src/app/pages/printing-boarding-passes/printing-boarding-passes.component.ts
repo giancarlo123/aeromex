@@ -144,7 +144,6 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
             this.showFooter = true
           }, 1500);
         }
-
       },
     });
     this.subs.push(suscribeMember);
@@ -175,7 +174,6 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
 
   //#region Printer Events
   printBoardinPasses() {
-
     const sub = this.ATBDevice.listen().subscribe({
       next: (res) => {
         if (res.message === "ticketPrinted") {
