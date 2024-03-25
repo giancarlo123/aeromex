@@ -288,7 +288,8 @@
     "assigned": "Attribué",
     "selection": "SÉLECTIONNER",
     "unavailable": "Non disponible",
-    "payment_is_due_on_seats_review": "Vous devez payer pour certaines places. S'il-vous-plaît évaluez."
+    "payment_is_due_on_seats_review": "Vous devez payer pour certaines places. S'il-vous-plaît évaluez.",
+    "NEXT_PASSENGER": "PASSAGER SUIVANT"
   },
   "bagsSelection": {
     "title": "Vérifiez vos bagages enregistrés",
