@@ -176,13 +176,7 @@ this._globalService.language$.subscribe( {
   advertising(lang: string) {
     this._advertising.getAdvertising().subscribe({
       next:(res) => {
-        console.log('res',res[lang]);
-        if(res[lang]){
-          return this.slidesLang = res[lang]; 
-        } else {
-          return this.slidesLang = res['en_US'];
-        }
-        
+          return this.slidesLang = res[lang] || []; 
       },
       error: (err) => {
          this._messages.error(null,null,err.message,
