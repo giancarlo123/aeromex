@@ -136,6 +136,28 @@ export class AmSeatPlaneComponent implements OnInit {
 
   }
 
+  asignateClass(){
+    console.log('this.classTypethis.classType ' , this.classType)
+    let nameClass = ''
+    switch (this.classType) {
+      case 'FIRST_CLASS':
+        nameClass = 'premiermodal';
+        break;
+      case 'AM_PLUS':
+        nameClass = 'amplusmodal';
+        break;
+      case 'PREFERRED':
+        nameClass = 'preferredmodal';
+        break;
+      case 'COACH':
+        nameClass = 'coachgenmodal';
+        break;
+      case 'EXIT_ROW':
+        nameClass = 'exitmodal';
+    }
+    console.log(nameClass)
+    return nameClass;
+  }
 
 }
 
