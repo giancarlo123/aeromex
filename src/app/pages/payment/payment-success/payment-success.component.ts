@@ -220,7 +220,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       )
       .subscribe({
         next: (res) => {
-          if (res.warnings.length > 0) {
+          if (res.warnings?.length > 0) {
             let [warning] = res.warnings;
             this._message.error({
               error: (warning as ErrorInt)

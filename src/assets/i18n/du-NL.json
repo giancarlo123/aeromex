@@ -286,7 +286,8 @@
     "assigned": "Toegewezen",
     "selection": "SELECTEER",
     "unavailable": "Niet beschikbaar",
-    "payment_is_due_on_seats_review": "Voor sommige zitplaatsen moet je betalen. Gelieve te beoordelen."
+    "payment_is_due_on_seats_review": "Voor sommige zitplaatsen moet je betalen. Gelieve te beoordelen.",
+    "NEXT_PASSENGER": "VOLGENDE PASSAGIER"
   },
   "bagsSelection": {
     "title": "Controleer uw ingecheckte bagage",

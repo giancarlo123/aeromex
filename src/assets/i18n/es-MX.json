@@ -283,7 +283,8 @@
     "assigned": "Asignado",
     "selection": "SELECCIONAR",
     "unavailable": "No disponible",
-    "payment_is_due_on_seats_review": "Se debe pagar por algunos asientos. Por favor revisa."
+    "payment_is_due_on_seats_review": "Se debe pagar por algunos asientos. Por favor revisa.",
+    "NEXT_PASSENGER": "Siguiente pasajero"
   },
   "bagsSelection": {
     "title": "Revisa tu equipaje documentado",
