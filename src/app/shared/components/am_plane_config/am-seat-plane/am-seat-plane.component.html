@@ -28,8 +28,8 @@
           <img alt="" [src]="item.path">
         </div>
       </div>
-      <div class="am-popover-button-seat">
-        <button class="am-button-seat text-am-white-seat rounded-pill fs-20px bg-red border-0">
+      <div class="am-popover-button-seat" (click)="validateCost()">
+        <button class="am-button-seat text-am-white-seat rounded-pill fs-20px bg-red border-0" (click)="validateCost()">
           {{cost | currency}}
         </button>
       </div>
@@ -45,8 +45,7 @@
 'calinbnt': classType === 'COACH'  && (column === 'D' || column === 'G'),
 'ealinbnt': classType === 'EXIT_ROW'  && (column === 'D' || column === 'G')
 }">
-  <button type="button" class="am-seat Center" [ngbPopover]="popContent" [disabled]="status == 2"
-          [ngClass]="{
+  <button type="button" class="am-seat Center" [ngbPopover]="popContent" [disabled]="status == 2" [ngClass]="{
 'pseatL': classType === 'FIRST_CLASS' && (column === 'A' || column === 'C' || column === 'E'),
 'pseatR': classType === 'FIRST_CLASS' && (column === 'D' || column === 'F' || column === 'G' || column === 'J' || column === 'B'),
 'aseatL': classType === 'AM_PLUS' && (column === 'A' || column === 'D' || column === 'G'),
@@ -62,10 +61,7 @@
 'eseatC': classType === 'EXIT_ROW' && (column === 'B' || column === 'E' || column === 'H'),
 'eseatR': classType === 'EXIT_ROW' && (column === 'C' || column === 'F' || column === 'J'),
 'seatop': status == 2
-}" >
+}">
     {{column}}
   </button>
 </div>
-
-
-
