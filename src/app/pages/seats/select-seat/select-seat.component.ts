@@ -1,6 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { AirplaneStyle, ErrorInt, SeatAirplanes, SeatMapsInt, SeatmapCollectionInt } from '@interfaces/*';
+import {
+  AirplaneStyle,
+  ErrorInt,
+  SeatAirplanes,
+  SeatMapsInt,
+  SeatmapCollectionInt,
+  SeatmapSectionInt, SeatmapRowInt
+} from '@interfaces/*';
 import { GlobalsService } from '@services/globals.service';
 import { PassengerService } from '@services/passenger.service';
 import { MessagesService } from '@services/messages.service';
@@ -17,11 +24,26 @@ export class SelectSeatComponent implements OnInit {
   // passengers: Array<BookedTravelerInt> = [];
   airplaneMap: null | SeatmapCollectionInt = null;
   seatMap: null | SeatAirplanes;
+  seatMapsInt: null | SeatMapsInt;
+  seatMapSections: Array<SeatmapSectionInt> = [];
+  finalAMapSec: Array<SeatmapSectionInt> = [];
+  finalRowMapSec: SeatmapSectionInt
+  rowsMapInt:  Array<SeatmapRowInt> = [];
+  rowmapInt: SeatmapRowInt;
   mapDiv: null | HTMLElement;
   showDiv: boolean;
   navTab: boolean;
   footerTab: boolean;
+  airplane: string;
   passengers: Array<Passenger> = [];
+
+  //newarray
+  sitcoachtoamplusrow: SeatmapRowInt;
+  sitcoachtoprefer1: SeatmapRowInt;
+  sitcoachtoprefer2: SeatmapRowInt;
+  sitcoachtoprefer3: SeatmapRowInt;
+  sitcoachtoprefer4: SeatmapRowInt;
+  sitcoachtocoach: SeatmapRowInt;
   constructor(
     private router: Router,
     private seatsServ: SeatsService,
@@ -29,25 +51,134 @@ export class SelectSeatComponent implements OnInit {
     private messages: MessagesService,
     private passengerSelect: PassengerService
   ) {
-     const cartId = this.global.getPNRLookup()[0].flightSummary.cartId;    this.setSiteMap(cartId);
-    this.passengers = this.passengerSelect.getPassengerSelection();
-   /* this.passengers = global.getPassengers(); */
-    // this.setSiteMap(cartId);
-    // console.log('this.global.getPNRLookup()',this.global.getPNRLookup())
+     this.passengers = global.getPassengers();
     this.showDiv = false;
     this.navTab = false;
     this.footerTab = false;
-    this.setSiteMap(cartId);
+
   }
 
   ngOnInit(): void {
-
-    // this.seatsServ.getSeatMap("2568a96d-98c7-433b-aecf-92d1109da20d").subscribe( response => console.log('seatMap -> ', response));
-    // this.setAirplane('738')
+    const cartId = this.global.getPNRLookup()[0].flightSummary.cartId;
+    this.setSiteMap(cartId);
   }
 
   onExit() {
     this.router.navigate(['/seat'])
+  }
+
+  sectionRow() {
+    this.finalAMapSec = this.global.getSeatMapInfo()[0].getseatInfo();
+      if (this.airplane == "P7878") {
+        this.conf7878()
+      }else if(this.airplane == "P166"){
+        this.confP166()
+      }
+    console.log("ARRAY FINAL: ", this.finalAMapSec);
+    return this.finalAMapSec;
+  }
+
+  confP166(){
+    for (let i = 0; i < this.finalAMapSec.length; i++) {
+      if (this.finalAMapSec[i].code.trim() === "COACH") {
+        for (let r = 0; r < this.finalAMapSec[i].rows._collection.length; r++) {
+          if (this.finalAMapSec[i]?.rows?._collection[r].code === "10") {
+            this.sitcoachtoprefer1 = this.finalAMapSec[i]?.rows?._collection[r];
+          } else if (this.finalAMapSec[i]?.rows?._collection[r].code === "11") {
+            this.sitcoachtoprefer2 = this.finalAMapSec[i]?.rows?._collection[r];
+            this.finalAMapSec.splice(i, 1);
+          }
+        }
+      }
+    }
+    for (let i = 0; i < this.finalAMapSec.length; i++) {
+      if(this.finalAMapSec[i].code.trim() === "PREFERRED") {
+        for (let r = 0; r < this.finalAMapSec[i].rows._collection.length; r++) {
+          if (this.finalAMapSec[i]?.rows?._collection[r].code === "12") {
+            this.sitcoachtoprefer3 = this.finalAMapSec[i]?.rows?._collection[r];
+            this.finalAMapSec.splice(i, 1);
+          }
+        }
+      }
+    }
+
+    //LLENAR ARRAY
+    for (let i = 0; i < this.finalAMapSec.length; i++) {
+      if(this.finalAMapSec[i].code.trim() === "PREFERRED" && this.finalAMapSec[i].rows._collection.length == 1){
+        let sitpref = this.finalAMapSec[i]?.rows?._collection;
+        sitpref?.push(this.sitcoachtoprefer1, this.sitcoachtoprefer2, this.sitcoachtoprefer3);
+      }
+    }
+
+  }
+
+  conf7878(){
+    //llenar amplus
+    for (let i = 0; i < this.finalAMapSec.length; i++) {
+      if (this.finalAMapSec[i].code.trim() === "COACH" && this.finalAMapSec[i].rows._collection.length == 1) {
+        for (let r = 0; r < this.finalAMapSec[i].rows._collection.length; r++) {
+          if (this.finalAMapSec[i]?.rows?._collection[r].code === "10") {
+            this.sitcoachtoamplusrow = this.finalAMapSec[i]?.rows?._collection[r];
+            this.finalAMapSec.splice(i, 1);
+          }
+        }
+      }
+    }
+    //llenar prefer
+    for (let i = 0; i < this.finalAMapSec.length; i++) {
+      if (this.finalAMapSec[i].code.trim() === "COACH" && this.finalAMapSec[i].rows._collection.length == 2) {
+        for (let r = 0; r < this.finalAMapSec[i].rows._collection.length; r++) {
+          if (this.finalAMapSec[i]?.rows?._collection[r].code === "21") {
+            this.sitcoachtoprefer2 = this.finalAMapSec[i]?.rows?._collection[r];
+          } else if (this.finalAMapSec[i]?.rows?._collection[r].code === "22") {
+            this.sitcoachtocoach = this.finalAMapSec[i]?.rows?._collection[r];
+            this.sitcoachtocoach.zone = "A";
+            this.finalAMapSec.splice(i, 1);
+          }
+        }
+      }
+    }
+    //llenar b prefer
+    for (let i = 0; i < this.finalAMapSec.length; i++) {
+      if(this.finalAMapSec[i].code.trim() === "PREFERRED" && this.finalAMapSec[i].rows._collection.length == 2) {
+        for (let r = 0; r < this.finalAMapSec[i]?.rows?._collection.length; r++) {
+          if (this.finalAMapSec[i]?.rows?._collection[r].code === "11") {
+            this.sitcoachtoprefer3 = this.finalAMapSec[i]?.rows?._collection[r];
+          } else if (this.finalAMapSec[i]?.rows?._collection[r].code === "12") {
+            this.sitcoachtoprefer4 = this.finalAMapSec[i]?.rows?._collection[r];
+            this.finalAMapSec.splice(i, 1);
+          }
+        }
+      }
+    }
+    //LLENAR ARRAY
+    for (let i = 0; i < this.finalAMapSec.length; i++) {
+      if (this.finalAMapSec[i].code.trim() === "AM_PLUS") {
+        let sitamplus = this.finalAMapSec[i]?.rows?._collection;
+        if(this.sitcoachtoamplusrow != undefined){
+          sitamplus?.push(this.sitcoachtoamplusrow);
+        }
+      } else if (this.finalAMapSec[i].code.trim() === "COACH" && this.finalAMapSec[i].rows._collection.length > 2) {
+        let newrow = this.finalAMapSec[i]?.rows?._collection;
+        if(this.sitcoachtocoach != undefined){
+          newrow?.unshift(this.sitcoachtocoach);
+        }
+      }else if (this.finalAMapSec[i].code.trim() === "COACH" && this.finalAMapSec[i].rows._collection.length == 1) {
+        this.sitcoachtoprefer1 = this.finalAMapSec[i]?.rows?._collection[0];
+        this.finalAMapSec.splice(i, 1);
+      }
+    }
+    for (let i = 0; i < this.finalAMapSec.length; i++) {
+      if(this.finalAMapSec[i].code.trim() === "PREFERRED") {
+        let sitpref = this.finalAMapSec[i]?.rows?._collection;
+        if(this.sitcoachtoprefer3 != undefined && this.sitcoachtoprefer4 != undefined && this.sitcoachtoprefer1 != undefined){
+          sitpref?.unshift(this.sitcoachtoprefer3, this.sitcoachtoprefer4, this.sitcoachtoprefer1);
+        }
+        if(this.sitcoachtoprefer2 != undefined){
+          sitpref?.push(this.sitcoachtoprefer2);
+        }
+      }
+    }
   }
 
   setSiteMap(cartId: string) {
@@ -57,15 +188,18 @@ export class SelectSeatComponent implements OnInit {
       (error: ErrorInt) => this.messages.errorMessage({title:`Code: ${error.error.code}`,text:error.error.msg}),
       () => {
         this.global.setSeatMap(resp);
-        let airplane = resp[0].segment.aircraftType;
-        airplane = this.airplaneMap = this.seatsServ.aircraftTypeMap(airplane)
-        this.setAirplane(airplane);
+        this.airplane = resp[0].segment.aircraftType;
+        this.airplane  = this.airplaneMap = this.seatsServ.aircraftTypeMap(this.airplane)
+        //this.setAirplane(this.airplane );
+        console.log("[plane]",this.airplane)
         // ._collection[0].segment.aircraftType
+        this.seatMapSections = this.sectionRow();
+          //this.global.getSeatMapInfo()[0].getseatInfo();
       }
     );
   }
 
-  setAirplane(numberAirplane: string) {
+  /*setAirplane(numberAirplane: string) {
     let resp: SeatAirplanes;
     if (numberAirplane) {
       this.seatsServ.getSeatByAirplane(numberAirplane).subscribe(
@@ -86,7 +220,7 @@ export class SelectSeatComponent implements OnInit {
         this.router.navigate(['/review-seats']);
       });
     }
-  }
+  }*/
 
   loadMapAirplane(styleMap: AirplaneStyle) {
     this.mapDiv = document.querySelector('#airplane');

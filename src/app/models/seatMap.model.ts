@@ -1,41 +1,42 @@
 import {
-  SeatMapsInt, SeatSummaryInt, SeatmapCollectionInt, SeatmapSectionInt, SegmentInt,
- } from "@interfaces/*";
+  SeatMapsInt, SeatSummaryInt, SeatmapCollectionInt, SeatmapSectionInt, SegmentInt, SeatmapRowInt,
+} from "@interfaces/*";
 
- export class SeatMap {
-     public sectionInfo?: Array<SeatmapSectionInt> = []
-   constructor(seatMapInfo?: SeatMapsInt) {
-   }
+export class SeatMap {
+    public sectionInfo?: Array<SeatmapSectionInt> = []
+    public seatmapRowInt?: Array<SeatmapRowInt> = []
+  constructor(seatMapInfo?: SeatMapsInt) {
+  }
 
 
- public getInfoSeat(code) {
-   let codeSeatObj = {}
-   this.sectionInfo.map(row => {
-   row?.rows._collection.map(seats => {
-     seats?.seats._collection.filter(info => {
-       if(info.code == code) {
-         codeSeatObj = {
-           code: info.code,
-           section: info.section
-          }
-       }
-     })
-   })
-  });
-   return codeSeatObj;
- }
+public getInfoSeat(code) {
+  let codeSeatObj = {}
+  this.sectionInfo.map(row => {
+  row?.rows._collection.map(seats => {
+    seats?.seats._collection.filter(info => {
+      if(info.code == code) {
+        codeSeatObj = {
+          code: info.code,
+          section: info.section
+         }
+      }
+    })
+  })
+ });
+  return codeSeatObj;
+}
 
-   public getInfoRow() {
-     let seatObj = {}
-     this.sectionInfo.map(row => {
-      // row?.rows._collection.map(seats => {
-         seatObj = row;
-      // })
-     });
-     return seatObj;
-   }
+  public getInfoRow() {
+    let seatObj = {}
+    this.sectionInfo.map(row => {
+     // row?.rows._collection.map(seats => {
+        seatObj = row;
+     // })
+    });
+    return seatObj;
+  }
 
-   public getseatInfo() {
-     return this.sectionInfo;
-     }
- }
+  public getseatInfo() {
+    return this.sectionInfo
+    }
+}
