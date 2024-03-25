@@ -124,7 +124,7 @@ export class BagSelectionComponent implements OnInit {
   //#region Apis
 
   getAncillaries(){
-    this.loading= true;
+    this.loading = true;
     const cartId = this.reservation.apiCart.cartId;
     this._apiService.getAncillaries(cartId).subscribe({
       next: (res) => {
@@ -132,7 +132,7 @@ export class BagSelectionComponent implements OnInit {
         const extraBags20KG = res.extraBags20KG;
         const extraWeight = res.extraWeight;
       },
-      complete: ()=>{ this.loading= false;},
+      complete: ()=>{ this.loading = false;},
       error: (error)=>{}
     });
   }

@@ -105,7 +105,6 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
 
   sendCartPurcharse() {
     const typeCartPurcharse = this._cartService.getTypeCartPurchase();
-    debugger
     switch (typeCartPurcharse) {
       case TYPE_CART_PURCHARSE.ONLY_BAGS:
         this.sendBagsToCart();
@@ -158,9 +157,7 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
         //this._cartService.removeStackBagsExtraWeight();
         break;
       case TYPE_CART_PURCHARSE.ONLY_SEATS:
-
         break;
-
       case TYPE_CART_PURCHARSE.SEATS_AND_BAGS:
         this._cartService.removeBagsToCart();
         this.cartPnrUpdate(this._cartService.buildCartBags());
