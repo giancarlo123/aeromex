@@ -97,6 +97,10 @@ export class SeatsService {
         return "P7878";
       case "789":
         return "P7879";
+      case "7M8":
+        return "P180";
+     // case "JC2":
+      //  return "P166";
       default:
         return aircraftType;
     }
