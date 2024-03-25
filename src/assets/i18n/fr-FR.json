@@ -38,9 +38,7 @@
   "space": "Espace",
   "startOver": "Recommencer",
   "CONTINUE": "CONTINUER",
-  "menuPassengerSelection": {
-    "title": "Que voulez-vous faire?"
-  },
+  "Total": "Totale",
   "close": "Fermer",
   "accept": "Accepter",
   "important": "Important",
@@ -507,18 +505,6 @@
       "notice": "Sélectionnez le type de relation ci-dessous"
     }
   },
-  "errors": {
-    "pnrLookup": {
-      "reservationPnrNotFound": {
-        "title": "Réservation introuvable",
-        "text": "Cher client, \nLe numéro de réservation renseigné est incorrect, rappelez-vous qu'il est composé de 6 lettres. Vous pouvez également scanner votre carte d'embarquement ou rechercher votre destination pour accéder à votre réservation."
-      },
-      "reservationNoFound": {
-        "title": "Réservation introuvable",
-        "text": "Cher client, \nNotre priorité est de vous fournir le meilleur service. \nPour poursuivre le processus, veuillez vérifier que les informations fournies sont correctes et réessayer ou imprimer votre carte d'information et vous présenter à nos comptoirs."
-      }
-    }
-  },
   "childNotice": {
     "checkinMessage": "ENREGISTREMENT UNIQUEMENT AU COMPTOIR",
     "checkinTitle": "Veuillez vous enregistrer aux comptoirs",
@@ -824,6 +810,7 @@
     }
   },
   "footer":{
+    "Check-in": "Enregistrement",
     "back": "RETOUR",
     "continue": "CONTINUER",
     "finish": "FINALISER",

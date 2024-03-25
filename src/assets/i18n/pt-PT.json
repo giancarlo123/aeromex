@@ -746,6 +746,7 @@
     "no": "Não",
     "endsession": "Encerrar Sessão",
     "continue": "Continuar",
+    "Total": "Total",
     "cancel": "",
     "static_profile_update": "Não é possível editar perfis estáticos",
     "profile_update": "Erro ao atualizar o perfil",
@@ -796,6 +797,7 @@
     "detail": {}
   },
   "footer": {
+    "Check-in": "Check-in",
     "back": "VOLTAR",
     "continue": "CONTINUAR",
     "finish": "FINALIZAR",

@@ -45,6 +45,7 @@
   "goBack": "GO BACK",
   "iAgree": "I AGREE",
   "CONTINUE": "CONTINUE",
+  "Total": "Total",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Enter destination, airport or flight number",
     "name": "Name",
@@ -753,6 +754,7 @@
     }
   },
   "footer": {
+    "Check-in": "Check-in",
     "back": "RETURN",
     "continue": "CONTINUE",
     "finish": "FINALIZE",
