@@ -1,7 +1,7 @@
-import {Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
-import {SeatmapRowInt} from "@interfaces/*";
-import {Passenger} from '@app/models/passenger.model';
-import {GlobalsService} from "@services/globals.service";
+import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { SeatmapRowInt } from "@interfaces/*";
+import { Passenger } from '@app/models/passenger.model';
+import { GlobalsService } from "@services/globals.service";
 import { PassengerService } from '@services/passenger.service';
 import { Reservation } from '@app/models/reservation.model';
 import { ApiService } from "@services/api.service";
@@ -14,7 +14,7 @@ import { CartService } from "@services/cart.service";
   styleUrls: ['./am-seat-plane.component.scss']
 })
 export class AmSeatPlaneComponent implements OnInit {
-  @Input() seatDiv3:SeatmapRowInt
+  @Input() seatDiv3: SeatmapRowInt
   rowsOfBlock: Array<any> = [];
   @Input() index
   @Input() classType;
@@ -27,6 +27,7 @@ export class AmSeatPlaneComponent implements OnInit {
   column = ''
   row = ''
   reservation: Reservation;
+  currentPassenger: Passenger
   @ViewChild('popover-body', { static: true, read: ElementRef }) popover: ElementRef<HTMLElement>;
 
   benefits = [
@@ -50,10 +51,10 @@ export class AmSeatPlaneComponent implements OnInit {
     },
   ];
 
-  constructor(private global: GlobalsService, private _passengerService: PassengerService,private _globalService: GlobalsService,
-    private cartService : CartService,
-    private apiService : ApiService,
-    private router:Router) {
+  constructor(private global: GlobalsService, private _passengerService: PassengerService, private _globalService: GlobalsService,
+    private cartService: CartService,
+    private apiService: ApiService,
+    private router: Router) {
     this.seatMap = this.global.getSeatMap();
     const pnrLookUp = this._globalService.getPNRLookup();
     this.seatMap = this.global.getSeatMap();
@@ -63,6 +64,8 @@ export class AmSeatPlaneComponent implements OnInit {
 
   ngOnInit(): void {
     //console.log('[DIV3]: ',  this.seatDiv3);
+    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    console.log(this.currentPassenger, ' antes')
     this.name = this.seatDiv3.code;
     this.column = this.seatDiv3.column;
     this.row = this.seatDiv3.row;
@@ -80,9 +83,6 @@ export class AmSeatPlaneComponent implements OnInit {
   @Input() id: string;
 
   validateCost() {
-    console.log('this.seatMap[0].seatMap[this.name] ', this.seatMap[0].seatMap[this.name])
-    this.passengers[0]
-
     let seat = {
       "_meta": this.seatMap[0].seatMap[this.name].choice._meta,
       "code": this.seatMap[0].seatMap[this.name].code,
@@ -102,13 +102,20 @@ export class AmSeatPlaneComponent implements OnInit {
       }
       // if()
     }
-    this.passengers[0].seats.push(seat)
+    this.currentPassenger.seats.push(seat)
     let dataPost = this.cartService.buildCartSeats();
 
-    this.apiService.updateCartInfoSeat(this.global.getReservation(),dataPost).subscribe({
+    this.apiService.updateCartInfoSeat(this.global.getReservation(), dataPost).subscribe({
       next: value => {
-        console.log(value)
-        this.router.navigate(['/seat'])
+        const positionCurrentPassenger = this._passengerService.getPositionCurrentPassenger();
+        const nextPosition = positionCurrentPassenger + 1;
+        if (this.passengers.length == nextPosition) {
+          this._passengerService.setPositionCurrentPassenger(0)
+          this.router.navigate(['/seat'])
+        } else {
+          this._passengerService.setPositionCurrentPassenger(nextPosition)
+          this.currentPassenger = this._passengerService.getCurrentPassenger();
+        }
       },
       error: err => {
       },
