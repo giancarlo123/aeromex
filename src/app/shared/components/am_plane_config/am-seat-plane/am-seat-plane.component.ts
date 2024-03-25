@@ -7,6 +7,8 @@ import { Reservation } from '@app/models/reservation.model';
 import { ApiService } from "@services/api.service";
 import { Router } from '@angular/router';
 import { CartService } from "@services/cart.service";
+import {MessagesService} from "@services/messages.service";
+import {TypesErrors} from "@enums/errors.enum";
 
 @Component({
   selector: 'app-am-seat-plane',
@@ -54,7 +56,8 @@ export class AmSeatPlaneComponent implements OnInit {
   constructor(private global: GlobalsService, private _passengerService: PassengerService, private _globalService: GlobalsService,
     private cartService: CartService,
     private apiService: ApiService,
-    private router: Router) {
+    private router: Router,
+    private messages: MessagesService) {
     this.seatMap = this.global.getSeatMap();
     const pnrLookUp = this._globalService.getPNRLookup();
     this.seatMap = this.global.getSeatMap();
@@ -83,6 +86,7 @@ export class AmSeatPlaneComponent implements OnInit {
   @Input() id: string;
 
   validateCost() {
+
     let seat = {
       "_meta": this.seatMap[0].seatMap[this.name].choice._meta,
       "code": this.seatMap[0].seatMap[this.name].code,
@@ -118,6 +122,7 @@ export class AmSeatPlaneComponent implements OnInit {
         }
       },
       error: err => {
+        this.messages.errorMessage({title:'', text:'Error al actualizar', typesError: TypesErrors.GENERIC_ERROR})
       },
       complete: () => {
       }
