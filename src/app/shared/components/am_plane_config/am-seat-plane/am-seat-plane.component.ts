@@ -73,7 +73,7 @@ export class AmSeatPlaneComponent implements OnInit {
     this.column = this.seatDiv3.column;
     this.row = this.seatDiv3.row;
     if (this.seatMap[0].seatMap[this.name] && this.seatMap[0].seatMap[this.name].choice.currency && this.seatMap[0].seatMap[this.name].choice.currency.base) {
-      this.cost = this.seatMap[0].seatMap[this.name].choice.currency.base
+      this.cost = this.seatMap[0].seatMap[this.name].choice.currency.total
       this.type = this.seatMap[0].seatMap[this.name].choice.type
     } else {
       this.cost = 0
@@ -103,7 +103,7 @@ export class AmSeatPlaneComponent implements OnInit {
       seat.currency = this.seatMap[0].seatMap[this.name].choice.currency
       if (this.seatMap[0].seatMap[this.name].choice.currency.base) {
         seat.status = 3
-        seat.cost = this.seatMap[0].seatMap[this.name].choice.currency.base
+        seat.cost = this.seatMap[0].seatMap[this.name].choice.currency.total
         if(seat.cost == 0){
           seat.status = 1
         }
@@ -112,7 +112,7 @@ export class AmSeatPlaneComponent implements OnInit {
     }
     this.currentPassenger.seats = []
     this.currentPassenger.seats.push(seat)
-    let dataPost = this.cartService.buildCartSeats(this.currentPassenger);
+    let dataPost = this.cartService.buildCartSeats(this.currentPassenger.id);
 
     this.apiService.updateCartInfoSeat(this.global.getReservation(), dataPost).subscribe({
       next: value => {

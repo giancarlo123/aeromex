@@ -102,43 +102,43 @@ export class AmSeatCircleComponent implements OnInit {
     return nameClass;
   }
 
-  validateCost() {
-    console.log('this.seatMap[0].seatMap[this.name] ', this.seatMap[0].seatMap[this.name])
-    this.passengers[0]
+  // validateCost() {
+  //   console.log('this.seatMap[0].seatMap[this.name] ', this.seatMap[0].seatMap[this.name])
+  //   this.passengers[0]
 
-    let seat = {
-      "_meta": this.seatMap[0].seatMap[this.name].choice._meta,
-      "code": this.seatMap[0].seatMap[this.name].code,
-      "type": this.seatMap[0].seatMap[this.name].type,
-      "currency": null,
-      "status": 0,
-      "paidSeat": false,
-      "paymentDue": false,
-      "segmentCode": this.reservation.segments[0].segmentCode,
-      "cost": null
-    }
-    if (this.seatMap[0].seatMap[this.name].choice.currency != null) {
-      seat.currency = this.seatMap[0].seatMap[this.name].choice.currency
-      if (this.seatMap[0].seatMap[this.name].choice.currency.base) {
-        seat.status = 3
-        seat.cost = this.seatMap[0].seatMap[this.name].choice.currency.base
-      }
-      // if()
-    }
-    this.passengers[0].seats.push(seat)
-    let dataPost = this.cartService.buildCartSeats(this.passengers[0]);
+  //   let seat = {
+  //     "_meta": this.seatMap[0].seatMap[this.name].choice._meta,
+  //     "code": this.seatMap[0].seatMap[this.name].code,
+  //     "type": this.seatMap[0].seatMap[this.name].type,
+  //     "currency": null,
+  //     "status": 0,
+  //     "paidSeat": false,
+  //     "paymentDue": false,
+  //     "segmentCode": this.reservation.segments[0].segmentCode,
+  //     "cost": null
+  //   }
+  //   if (this.seatMap[0].seatMap[this.name].choice.currency != null) {
+  //     seat.currency = this.seatMap[0].seatMap[this.name].choice.currency
+  //     if (this.seatMap[0].seatMap[this.name].choice.currency.base) {
+  //       seat.status = 3
+  //       seat.cost = this.seatMap[0].seatMap[this.name].choice.currency.base
+  //     }
+  //     // if()
+  //   }
+  //   this.passengers[0].seats.push(seat)
+  //   let dataPost = this.cartService.buildCartSeats();
 
-    this.apiService.updateCartInfoSeat(this.global.getReservation(),dataPost).subscribe({
-      next: value => {
-        console.log(value)
-        this.router.navigate(['/seat'])
-      },
-      error: err => {
-      },
-      complete: () => {
-      }
-    });
+  //   this.apiService.updateCartInfoSeat(this.global.getReservation(),dataPost).subscribe({
+  //     next: value => {
+  //       console.log(value)
+  //       this.router.navigate(['/seat'])
+  //     },
+  //     error: err => {
+  //     },
+  //     complete: () => {
+  //     }
+  //   });
 
-  }
+  // }
 
 }
