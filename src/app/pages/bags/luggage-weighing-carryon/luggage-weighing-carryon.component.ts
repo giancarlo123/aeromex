@@ -2,9 +2,10 @@ import { formatCurrency } from '@angular/common';
 import { Component, OnInit, LOCALE_ID, Inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { TypeBagsWeight, FARES_FAMILY, StatusBag } from '@app/enums';
-import { BagAncillarieInt, BagPassangerInt } from '@app/interfaces';
+import { BagAncillarieInt, BagPassangerInt, ErrorInt } from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
+import { BagsService } from '@app/services/bags.service';
 import { ScaleDeviceService } from '@app/services/devices/scale-device.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -58,6 +59,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
     private _apiService: ApiService,
     private _scaleService: ScaleDeviceService,
     private _passengerService: PassengerService,
+    private _bagService: BagsService,
   ) { }
 
   //#region Functions internals
@@ -275,14 +277,40 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
     this.currentBag.isExtraWeight = false;
     this.currentBag.weightBag = this.weight;
     this.currentBag.used = true;
+console.log('this.passengerSelected',this.passengerSelected);
 
     if (this.currentNumberWeightBag < this.passengerSelected?.length) {
       this.currentNumberWeightBag += 1;
       this.getCurrentPassenger();
       this.getCurrentBag();
       this.weight = 0;
-    } else {
+    } else if(this.weight == 0) {
+      this._bagService.bagCarryOnUpdate( this._globalService.getReservation(), this.reservation.flightSummary.cartId ).subscribe({
+        next: (value) => {
+          this._router.navigate(['/printingBoardinPasses']);
+        },
+        error: (error: ErrorInt) => {
+          // this._message.error({ error: error },error?.error?.code,'',{})
+        },
+        complete: () => {
+  
+        }
+      })
+     
       console.log('Ultimo pasajero');
+    } else {
+      this._bagService.bagCarryOnUpdate(this._globalService.getReservation(), this.reservation.flightSummary.cartId ).subscribe({
+        next: (value) => {
+          this._router.navigate(['review-bags/bagsCarryoOnDropOffResult'])
+        },
+        error: (error: ErrorInt) => {
+          // this._message.error({ error: error },error?.error?.code,'',{})
+        },
+        complete: () => {
+  
+        }
+      })
+      
     }
   }
 
@@ -292,8 +320,9 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
 
   onContinue() {
     if (this.weight == 0) {
-      console.log('Sin equipaje de mano');
       this.saveBagCarryOn();
+      
+      console.log('Sin equipaje de mano');
     } else if(this.weight > this.limitWeight){
       /* this.saveExtraWeightGoPay();
       this._router.navigate(['/payment/paymentSelect']); */

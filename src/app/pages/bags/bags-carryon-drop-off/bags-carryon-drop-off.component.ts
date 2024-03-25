@@ -29,14 +29,14 @@ export class BagsCarryOnDropOffComponent implements OnInit {
   }
 
   get countPassengerSelected (): number {
-    const totalPassenger = this.passengerSelected.filter(x=> x.bagStack.find(bag=> bag.selected && bag.used))?.length
+    const totalPassenger = this.passengerSelected.filter(x=> x.bagStackCarryon.find(bag=> bag.selected && bag.used))?.length
     return totalPassenger;
   }
 
   get countBagsDropOff ():  number {
     let count = 0;
     for (const passenger of this.passengerSelected) {
-      count+= passenger.bagStack.filter(b => b.selected && b.used).length
+      count+= passenger.bagStackCarryon.filter(b => b.selected && b.used).length
     }
     return  count;
   }
