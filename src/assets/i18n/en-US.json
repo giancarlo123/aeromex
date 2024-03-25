@@ -283,7 +283,8 @@
     "selection": "SELECT",
     "unavailable": "Not available",
     "payment_is_due_on_seats_review": "Payment is due for some seats. Please review.",
-    "NEXT_PASSENGER": "NEXT PASSENGER"
+    "NEXT_PASSENGER": "NEXT PASSENGER",
+    "SeatDescription":"Seat"
   },
   "bagsSelection": {
     "title": "Check your checked luggage",

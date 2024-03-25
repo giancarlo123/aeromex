@@ -284,7 +284,8 @@
     "selection": "SELECIONAR",
     "unavailable": "Indisponível",
     "payment_is_due_on_seats_review": "Alguns assentos exigem pagamento. Por favor, revise.",
-    "NEXT_PASSENGER": "PRÓXIMO PASSAGEIRO"
+    "NEXT_PASSENGER": "PRÓXIMO PASSAGEIRO",
+    "SeatDescription":"Seat"
   },
   "bagsSelection": {
     "title": "Reveja sua bagagem despachada",
