@@ -825,7 +825,8 @@
     "overweightregistered": "注册重量",
     "overweightPaid": "超重费已交付",
     "bagsTitle":"Bags extra",
-    "bagsWeight":"Extra weight"
+    "bagsWeight":"Extra weight",
+    "seat": "座位"
   },
   "cartEdit": {
     "yourCart": "你的購物車",

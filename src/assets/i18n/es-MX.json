@@ -825,7 +825,8 @@
     "overweightregistered": "PESO REGISTRADO",
     "overweightPaid": "SOBREPESO PAGADO",
     "bagsTitle":"Maleta extra",
-    "bagsWeight":"Sobre Peso"
+    "bagsWeight":"Sobre Peso",
+    "seat": "Asiento(s)"
   },
   "cartEdit": {
     "yourCart": "Tu carrito",
