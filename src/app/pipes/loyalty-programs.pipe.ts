@@ -38,8 +38,10 @@ export class AMPMPipe implements PipeTransform {
 export class LocalizedDatePipe implements PipeTransform {
   constructor(private translateService: TranslateService) {}
 
+
   transform(value: Date | string, format = 'mediumDate'): string {
-    const datePipe = new DatePipe( this.translateService.currentLang || 'en');
+   const lang = this.translateService.currentLang == 'kr-KR' ? 'ko-KR' : this.translateService.currentLang;
+    const datePipe = new DatePipe( lang || 'en');
     return value? datePipe.transform(value, format) : 'N/A';
   }
 }
