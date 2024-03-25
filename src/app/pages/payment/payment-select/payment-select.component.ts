@@ -137,9 +137,9 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
     this.cartPnrUpdate(this._cartService.buildCarryOnExraWeight(this.reservation));
   }
 
-  sendSeatsToCart(){
-    this.cartPnrUpdate(this._cartService.buildCartSeats());
-  }
+  // sendSeatsToCart(){
+  //   this.cartPnrUpdate(this._cartService.buildCartSeats());
+  // }
 
   sendRemoveCartPurcharse() {
     const typeCartPurcharse = this._cartService.getTypeCartPurchase();

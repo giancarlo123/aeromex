@@ -286,7 +286,8 @@
     "assigned": "割り当てられた",
     "selection": "選択する",
     "unavailable": "入手不可能",
-    "payment_is_due_on_seats_review": "一部の座席において、支払いが必要, 確認してください。"
+    "payment_is_due_on_seats_review": "一部の座席において、支払いが必要, 確認してください。",
+    "NEXT_PASSENGER": "次の乗客"
   },
   "bagsSelection": {
     "title": "ご受託荷物の確認",
