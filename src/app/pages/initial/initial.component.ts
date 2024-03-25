@@ -71,7 +71,6 @@ this._globalService.language$.subscribe( {
     this.advertising(id)
     }
 })
-
     this._globalService.clearAll()
     const cmsSuscribe = this.imagesServ.connectCms().subscribe(res => {
       const value = res.upsellmodal[0].upsell;
@@ -177,7 +176,13 @@ this._globalService.language$.subscribe( {
   advertising(lang: string) {
     this._advertising.getAdvertising().subscribe({
       next:(res) => {
-        this.slidesLang = res[lang];
+        console.log('res',res[lang]);
+        if(res[lang]){
+          return this.slidesLang = res[lang]; 
+        } else {
+          return this.slidesLang = res['en_US'];
+        }
+        
       },
       error: (err) => {
          this._messages.error(null,null,err.message,
@@ -197,7 +202,7 @@ this._globalService.language$.subscribe( {
   }
 
   removeElementsString(eleString) {
-    return eleString.replace(/<\/?[^>]+(>|$)/g, "")
+    return eleString?.replace(/<\/?[^>]+(>|$)/g, "")
   }
   //#endregion Apis
 

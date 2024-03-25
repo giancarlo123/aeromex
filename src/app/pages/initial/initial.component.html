@@ -27,7 +27,7 @@
       <div class="am-message-info">
         <div class="image-size">
           <div class="am-image-warp bg-am-brand-blue p-5">
-            <img class="am-image" [src]="image + slide.image" alt="Baggage_image">
+            <img *ngIf="slide.image" class="am-image" [src]="image + slide.image" alt="Baggage_image">
 
           </div>
           <div class="bg-red am-add-one d-flex align-items-center text-center justify-content-center fs-22px">
@@ -45,7 +45,7 @@
            <div class="d-flex flex-column">
             <div class="d-flex subtitle-slider-contianer">
               <div>
-                <img [src]="image + slide.logo" alt="Tarjeta Santander" class="am-image-card">
+                <img *ngIf="slide.logo" [src]="image + slide.logo" alt="Tarjeta Santander" class="am-image-card">
               </div>
               <div class="slider-subTitle">
                 <span class="fs-27px">

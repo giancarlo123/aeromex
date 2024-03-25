@@ -31,7 +31,7 @@
         }">
         {{ textOptionalButton | translate }}
     </button>
-    <button class="am-button am-button-red" (click)="onContinue()" [disabled]="isDisbaleContinue" *ngIf="showContinue"
+    <button class="am-button {{backGroundColorButton}}" (click)="onContinue()" [disabled]="isDisbaleContinue" *ngIf="showContinue"
         [ngClass]="{
             'AmFooter-changeSizeWeight': weightBag,
             'AmFooter-changeSizeTotal': showTotal,
