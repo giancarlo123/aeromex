@@ -199,4 +199,24 @@
       padding-left: 80px;
     }
   }
+  //modal asientos
+  .premiermodal{
+    background: rgba(82, 21, 252, 1);
+  }
+  .amplusmodal{
+    background: rgba(3, 92, 247, 1);
+  }
+  .preferredmodal{
+    background: rgba(1, 113, 151, 1);
+  }
+  .coachgenmodal{
+    background: rgba(73, 61, 58, 1);
+  }
+  .exitmodal{
+    background: rgba(3, 92, 247, 1);
+  }
+  //SEAT DISABLE
+  .seatop{
+    opacity: 0.2;
+  }
 }
