@@ -35,7 +35,7 @@ button:focus:not(:focus-visible) {
   width: 41px;
 }
 
-.am-seat-premier:focus:not(:focus-visible) {
+.premiermodal:focus:not(:focus-visible) {
   align-items: center;
   background: red;
   border: 1px solid #0b2343;
@@ -46,38 +46,43 @@ button:focus:not(:focus-visible) {
   width: 57px;
 }
 
-  .popover-arrow::after, ::before {
-    border-bottom-color: $purple !important;
-  }
+.popover-arrow::after,
+::before {
+  border-bottom-color: $purple !important;
+}
 
-::ng-deep .bg-class-plus {
+::ng-deep .amplusmodal {
   background: $blue-light;
 
-  .popover-arrow::after, ::before {
+  .popover-arrow::after,
+  ::before {
     border-bottom-color: $blue-light !important;
   }
 }
 
-::ng-deep .bg-class-pref {
+::ng-deep .preferredmodal {
   background: $green-pref;
 
-  .popover-arrow::after, ::before {
+  .popover-arrow::after,
+  ::before {
     border-bottom-color: $green-pref !important;
   }
 }
 
-::ng-deep .bg-class-exit {
+::ng-deep .exitmodal{
   background: $teal;
 
-  .popover-arrow::after, ::before {
+  .popover-arrow::after,
+  ::before {
     border-bottom-color: $teal !important;
   }
 }
 
-::ng-deep .bg-class-classic {
+::ng-deep .coachgenmodal {
   background: #0b2343;
 
-  .popover-arrow::after, ::before {
+  .popover-arrow::after,
+  ::before {
     border-bottom-color: $teal !important;
   }
 }
@@ -95,15 +100,15 @@ button:focus:not(:focus-visible) {
   flex-direction: column;
   gap: 15px;
   justify-content: space-between;
-  height: 10px;
-  width: 50px;
+  width: 250px;
 }
 
 ::ng-deep .am-popover-body-seat {
   border-radius: 1px;
   min-height: 267px;
   padding: 16px 11px 18px 12px;
-  width: 245px;}
+  width: 245px;
+}
 
 ::ng-deep .am-popover-selectionFor-seat {
   width: 158px;
@@ -140,11 +145,10 @@ button:focus:not(:focus-visible) {
   gap: 19px;
 }
 
-::ng-deep .am-popover-benefitItem-seat{
-}
+::ng-deep .am-popover-benefitItem-seat {}
 
-::ng-deep .am-popover-button-seat{
-}
+::ng-deep .am-popover-button-seat {}
+
 ::ng-deep .am-button-seat {
   align-items: center;
   border-radius: 35px;
@@ -159,3 +163,4 @@ button:focus:not(:focus-visible) {
   border: none;
   justify-content: center;
 }
+
