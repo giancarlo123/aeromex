@@ -273,3 +273,6 @@ export class SelectSeatComponent implements OnInit {
     }
   }
 }
+
+// todo: Seleccionar diferentes segmetos
+// todo: Actualizar costos de asientos

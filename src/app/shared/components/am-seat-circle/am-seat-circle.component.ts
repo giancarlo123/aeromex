@@ -126,7 +126,7 @@ export class AmSeatCircleComponent implements OnInit {
       // if()
     }
     this.passengers[0].seats.push(seat)
-    let dataPost = this.cartService.buildCartSeats();
+    let dataPost = this.cartService.buildCartSeats(this.passengers[0]);
 
     this.apiService.updateCartInfoSeat(this.global.getReservation(),dataPost).subscribe({
       next: value => {

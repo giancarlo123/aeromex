@@ -332,12 +332,12 @@ export class CartService {
     return postData;
   }
 
-  buildCartSeats(): CartRequestPNRInt {
+  buildCartSeats(passenger): CartRequestPNRInt {
     const passengers = this._passengerService.getPassengerSelection();
     let bookedsCartInts = [];
-    for(let passenger of passengers){
+    // for(let passenger of passengers){
       let segmentChoices: SegmentsChoicesCartInt = { _meta: { class: 'BookedSegmentChoiceCollection' }, _collection: [] };
-      const seatsToPay = passenger.seats.filter(seat=> seat.status == SeatPassangerEstatus.PENDING_PAYMENT);
+      const seatsToPay = passenger.seats//filter(seat=> (seat.status == SeatPassangerEstatus.PENDING_PAYMENT ));
       for (let seat of seatsToPay) {
         const segmentChoiceCartInt: SegmentChoiceCartInt = {
           _meta: { class: 'SegmentChoice' },
@@ -350,8 +350,11 @@ export class CartService {
             currency: seat.currency
           }
         };
+        if(seat.status == SeatPassangerEstatus.ASSIGNED){
+          segmentChoiceCartInt.seat._meta = {class : 'SeatChoice'}
+        }
         segmentChoices._collection.push(segmentChoiceCartInt);
-      }
+      // }
 
       const bookedCartInts: BookedCartInt = {
         _meta: {

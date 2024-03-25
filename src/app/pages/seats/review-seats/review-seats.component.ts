@@ -179,3 +179,4 @@ export class ReviewSeatsComponent implements OnInit {
     }
   }
 }
+// todo: Poner costos  de asientos

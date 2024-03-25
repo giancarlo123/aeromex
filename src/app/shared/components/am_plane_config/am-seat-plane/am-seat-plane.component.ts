@@ -9,6 +9,7 @@ import { Router } from '@angular/router';
 import { CartService } from "@services/cart.service";
 import {MessagesService} from "@services/messages.service";
 import {TypesErrors} from "@enums/errors.enum";
+import { error } from 'console';
 
 @Component({
   selector: 'app-am-seat-plane',
@@ -68,7 +69,6 @@ export class AmSeatPlaneComponent implements OnInit {
   ngOnInit(): void {
     //console.log('[DIV3]: ',  this.seatDiv3);
     this.currentPassenger = this._passengerService.getCurrentPassenger();
-    console.log(this.currentPassenger, ' antes')
     this.name = this.seatDiv3.code;
     this.column = this.seatDiv3.column;
     this.row = this.seatDiv3.row;
@@ -86,7 +86,8 @@ export class AmSeatPlaneComponent implements OnInit {
   @Input() id: string;
 
   validateCost() {
-
+    this.currentPassenger = this._passengerService.getCurrentPassenger();
+    console.log(this.currentPassenger, ' pasajero')
     let seat = {
       "_meta": this.seatMap[0].seatMap[this.name].choice._meta,
       "code": this.seatMap[0].seatMap[this.name].code,
@@ -103,11 +104,15 @@ export class AmSeatPlaneComponent implements OnInit {
       if (this.seatMap[0].seatMap[this.name].choice.currency.base) {
         seat.status = 3
         seat.cost = this.seatMap[0].seatMap[this.name].choice.currency.base
+        if(seat.cost == 0){
+          seat.status = 1
+        }
       }
       // if()
     }
+    this.currentPassenger.seats = []
     this.currentPassenger.seats.push(seat)
-    let dataPost = this.cartService.buildCartSeats();
+    let dataPost = this.cartService.buildCartSeats(this.currentPassenger);
 
     this.apiService.updateCartInfoSeat(this.global.getReservation(), dataPost).subscribe({
       next: value => {
@@ -118,11 +123,12 @@ export class AmSeatPlaneComponent implements OnInit {
           this.router.navigate(['/seat'])
         } else {
           this._passengerService.setPositionCurrentPassenger(nextPosition)
-          this.currentPassenger = this._passengerService.getCurrentPassenger();
+
         }
       },
       error: err => {
-        this.messages.errorMessage({title:'', text:'Error al actualizar', typesError: TypesErrors.GENERIC_ERROR})
+        // this.messages.error({title:'', text:'Error al actualizar', typesError: TypesErrors.GENERIC_ERROR})
+        this.messages.error({error:err} , err.code , TypesErrors.GENERIC_ERROR, {})
       },
       complete: () => {
       }
@@ -132,3 +138,11 @@ export class AmSeatPlaneComponent implements OnInit {
 
 
 }
+
+
+// todo: Sustituir asientos
+// todo: PopPover se pinte todo
+// todo: Refrescar pasajero despues de seleccionar asientos
+// todo: cambiar color del costo a blanco
+// todo: validar warning
+// todo: validar si es con costo o no asiento, servicio
