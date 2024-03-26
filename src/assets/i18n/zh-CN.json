@@ -45,6 +45,7 @@
   "iAgree": "我同意",
   "CONTINUE": "繼續",
   "PAY": "付款",
+  "Total": "总计",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "输入目的地、机场或航班号",
     "name": "姓名",
@@ -65,7 +66,9 @@
     "Hours": "小时",
     "Minute": "分钟",
     "Minutes": "分钟",
-    "On_Time": "准时"
+    "On_Time": "准时",
+    "groundHandling": "你所乘坐的前往{{destination}}的航班，将由其他航空公司代替运营。请前往墨西哥航空公司的前台办理飞往{{destination}}航班的登机手续。为您带来不便，对此我们深表歉意。",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "选择航班",
@@ -790,6 +793,12 @@
     "documented": "需要托运的行李",
     "final": "最终目的地"
   },
+  "baggageDropOffCarryOn": {
+    "title": "一切办理完毕！",
+    "subtitle": "請將您的行李交給顧問<br> 位於以下地區  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "需要托运的行李",
+    "final": "最终目的地"
+  },
   "frequent-flyer":{
     "listPassenger":{
       "title": "常旅客計畫",
@@ -805,6 +814,7 @@
     }
   },
   "footer":{
+    "Check-in": "办理登机手续",
     "back": "返回",
     "continue": "继续",
     "finish": "敲定",

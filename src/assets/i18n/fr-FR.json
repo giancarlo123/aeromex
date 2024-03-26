@@ -42,6 +42,7 @@
   "menuPassengerSelection": {
     "title": "Que voulez-vous faire?"
   },
+  "Total": "Totale",
   "close": "Fermer",
   "accept": "Accepter",
   "important": "Important",
@@ -68,7 +69,9 @@
     "Hour": "heure,",
     "Hours": "heures,",
     "Minute": "minute",
-    "Minutes": "minutes"
+    "Minutes": "minutes",
+    "groundHandling": "Votre vol à destination de {{destination}} est opéré par une autre compagnie aérienne. Veuillez vous rendre au comptoir d'enregistrement afin qu'Aeromexico vous enregistre pour votre vol à destination de {{destination}}. Veuillez nous excuser pour ce dérangement.",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "Sélection de vol",
@@ -277,7 +280,7 @@
     "boarding": "Abordaje"
   },
   "seatReview": {
-    "continue_save_time": "Appuyez sur CONTINUE pour gagner du temps. Nous sélectionnerons le siège pour vous",
+    "continue_save_time": "Appuyez sur CONTINUER pour gagner du temps. Nous sélectionnerons le siège pour vous",
     "review_your_seats": "Vérifiez vos sièges",
     "select_seats": "Sélectionnez des sièges",
     "titlePassengers": "Passagers",
@@ -508,18 +511,6 @@
       "title": "Type de relation",
       "subtitle": "Entrez le type de relation",
       "notice": "Sélectionnez le type de relation ci-dessous"
-    }
-  },
-  "errors": {
-    "pnrLookup": {
-      "reservationPnrNotFound": {
-        "title": "Réservation introuvable",
-        "text": "Cher client, \nLe numéro de réservation renseigné est incorrect, rappelez-vous qu'il est composé de 6 lettres. Vous pouvez également scanner votre carte d'embarquement ou rechercher votre destination pour accéder à votre réservation."
-      },
-      "reservationNoFound": {
-        "title": "Réservation introuvable",
-        "text": "Cher client, \nNotre priorité est de vous fournir le meilleur service. \nPour poursuivre le processus, veuillez vérifier que les informations fournies sont correctes et réessayer ou imprimer votre carte d'information et vous présenter à nos comptoirs."
-      }
     }
   },
   "childNotice": {
@@ -812,6 +803,12 @@
     "documented": "VALISES DOCUMENTÉES",
     "final": "DESTINATION FINALE"
   },
+  "baggageDropOffCarryOn": {
+    "title": "Vous êtes prêt !",
+    "subtitle": "Merci de remettre vos bagages au conseiller<br> situé sur place  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "VALISES DOCUMENTÉES",
+    "final": "DESTINATION FINALE"
+  },
   "frequent-flyer":{
     "listPassenger":{
       "title": "Programme de fidélisation",
@@ -827,6 +824,7 @@
     }
   },
   "footer":{
+    "Check-in": "Enregistrement",
     "back": "RETOUR",
     "continue": "CONTINUER",
     "finish": "FINALISER",

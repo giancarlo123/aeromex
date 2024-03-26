@@ -3,6 +3,7 @@ import {GlobalsService} from '@services/globals.service';
 import { LanguagesModalComponent } from '@modals/languages-modal/languages-modal.component';
 import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
 import {Router} from '@angular/router';
+import {AmKeyboardService} from "@components/am-keyboard/am-keyboard.service";
 
 @Component({
   selector: 'app-button-languages',
@@ -13,7 +14,7 @@ export class ButtonLanguagesComponent implements OnInit {
 
   constructor(
     private modalService: NgbModal,
-    // private router: Router,
+    private _keyboard: AmKeyboardService,
     public globals: GlobalsService
   ) { }
 
@@ -21,6 +22,7 @@ export class ButtonLanguagesComponent implements OnInit {
   }
 
   open(): void {
+    this._keyboard.destroy()
     const modalRef = this.modalService.open( LanguagesModalComponent,
       {
         centered: true,

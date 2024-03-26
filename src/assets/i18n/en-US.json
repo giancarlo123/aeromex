@@ -46,6 +46,7 @@
   "iAgree": "I AGREE",
   "CONTINUE": "CONTINUE",
   "PAY": "PAY",
+  "Total": "Total",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Enter destination, airport or flight number",
     "name": "Name",
@@ -66,7 +67,9 @@
     "Hours": "hours,",
     "Minute": "minute",
     "Minutes": "minutes",
-    "On_Time": "On Time"
+    "On_Time": "On Time",
+    "groundHandling": "Your departure flight from {{destination}} is operated by another airline. Please go to the check-in counter for Aeromexico to check-in for your trip from {{destination}}. We apologize for this inconvenience",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "Flight selection",
@@ -732,13 +735,19 @@
     "count": "of {{total}}",
     "message": "Due to the characteristics of your reservation, we ask you to present yourself at the counter.",
     "drop" : "BAGGAGE DROP OFF",
-    "seat" : "CHANGER DE SIEGE",
+    "seat" : "CHANGE SEAT",
     "print" : "PRINT BOARDING PASS",
     "FINALIZE":"FINALIZE"
   },
   "baggageDropOff": {
     "title": "You're ready!",
     "subtitle": "Please hand over your luggage to the advisor<br> located in the area",
+    "documented": "DOCUMENTED SUITCASES",
+    "final": "FINAL DESTINATION"
+  },
+  "baggageDropOffCarryOn": {
+    "title": "You're ready!",
+    "subtitle": "Please hand over your luggage to the advisor<br> located in the area  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
     "documented": "DOCUMENTED SUITCASES",
     "final": "FINAL DESTINATION"
   },
@@ -756,6 +765,7 @@
     }
   },
   "footer": {
+    "Check-in": "Check-in",
     "back": "RETURN",
     "continue": "CONTINUE",
     "finish": "FINALIZE",

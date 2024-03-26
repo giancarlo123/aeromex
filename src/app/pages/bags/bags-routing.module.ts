@@ -9,6 +9,7 @@ import { BagsDropOffResultComponent } from "pages/bags/bags-drop-off-result/bags
 import { PremierComponent } from './premier/premier.component';
 import { BagSelectionCarryonComponent } from './bag-selection-carryon/bag-selection-carryon.component';
 import { LuggageWeighingCarryOnComponent } from './luggage-weighing-carryon/luggage-weighing-carryon.component';
+import { BagsCarryOnDropOffComponent } from './bags-carryon-drop-off/bags-carryon-drop-off.component';
 
 const routes: Routes = [
   {
@@ -34,6 +35,10 @@ const routes: Routes = [
   {
     path: 'bagsDropOffResult',
     component: BagsDropOffResultComponent
+  },
+  {
+    path: 'bagsCarryoOnDropOffResult',
+    component: BagsCarryOnDropOffComponent
   },
   {
     path: 'bagsPremier',

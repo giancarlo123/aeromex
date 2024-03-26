@@ -65,7 +65,9 @@
     "Hours": "horas e",
     "Minute": "minuto",
     "Minutes": "minutos",
-    "On_Time": "Previsto"
+    "On_Time": "Previsto",
+    "groundHandling": "Seu voo para {{destination}} é operado por outra companhia aérea. Por favor, dirija-se ao balcão de check-in da Aeroméxico e faça o check-in para sua viagem com destino a {{destination}}. Pedimos desculpa pelo transtorno.",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "",
@@ -749,6 +751,7 @@
     "no": "Não",
     "endsession": "Encerrar Sessão",
     "continue": "Continuar",
+    "Total": "Total",
     "cancel": "",
     "static_profile_update": "Não é possível editar perfis estáticos",
     "profile_update": "Erro ao atualizar o perfil",
@@ -786,6 +789,12 @@
     "documented": "MALAS DOCUMENTADAS",
     "final": "DESTINO FINAL"
   },
+  "baggageDropOffCarryOn": {
+    "title": "Você está pronto!",
+    "subtitle": "Por favor, entregue sua bagagem ao agente<br> localizado na área de <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "MALAS DOCUMENTADAS",
+    "final": "DESTINO FINAL"
+  },
   "frequent-flyer": {
     "listPassenger": {
       "title": "Programa de passageiro frequente",
@@ -799,6 +808,7 @@
     "detail": {}
   },
   "footer": {
+    "Check-in": "Check-in",
     "back": "VOLTAR",
     "continue": "CONTINUAR",
     "finish": "FINALIZAR",

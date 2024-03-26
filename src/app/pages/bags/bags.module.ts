@@ -13,7 +13,7 @@ import { PremierComponent } from './premier/premier.component';
 import { BagSelectionCarryonComponent } from './bag-selection-carryon/bag-selection-carryon.component';
 import { LuggageWeighingCarryOnComponent } from './luggage-weighing-carryon/luggage-weighing-carryon.component';
 import { BagSelectionComponent } from './bag-selection/bag-selection.component';
-
+import { BagsCarryOnDropOffComponent } from './bags-carryon-drop-off/bags-carryon-drop-off.component';
 
 @NgModule({
   declarations: [
@@ -27,7 +27,8 @@ import { BagSelectionComponent } from './bag-selection/bag-selection.component';
     BagsDropOffResultComponent,
     PremierComponent,
     BagSelectionCarryonComponent,
-    LuggageWeighingCarryOnComponent
+    LuggageWeighingCarryOnComponent,
+    BagsCarryOnDropOffComponent
   ],
   imports: [
     CommonModule,

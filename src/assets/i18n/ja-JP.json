@@ -44,6 +44,7 @@
   "important": "重要",
   "CONTINUE": "続く",
   "PAY": "お支払い",
+  "Total": "合計",
   "nextToCounter": "お手荷物の受託を続けるには、カウンターまでお越しください",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "目的地、空港または便名を入力",
@@ -65,7 +66,9 @@
     "Hour": "時間",
     "Hours": "時間",
     "Minute": "分",
-    "Minutes": "分"
+    "Minutes": "分",
+    "groundHandling": "お客様のご利用の{{destination}}への便は他の航空会社の運航便に変更されました。アエロメヒコのチェックインカウンターへお越し、{{destination}}への便のチェックインをしてください。 大変ご迷惑をおかけして、申し訳ありません。",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "フライト選択",
@@ -267,7 +270,7 @@
   },
   "menuPassengerSelection": {
     "title": "何をご希望されますか",
-    "printBoardingPass": "Imprimir pases de abordar",
+    "printBoardingPass": "搭乗券のプリントアウト",
     "seatSelect": "お座席選択",
     "bagSelect": "荷物の確認または重量測定",
     "flyTitle": "フライト",
@@ -803,6 +806,12 @@
     "documented": "受託されたお荷物",
     "final": "最終目的地"
   },
+  "baggageDropOffCarryOn": {
+    "title": "手続き終了",
+    "subtitle": "アドバイザーにお荷物をお渡しください<br> の地域にあります  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "受託されたお荷物",
+    "final": "最終目的地"
+  },
   "frequent-flyer":{
     "listPassenger":{
       "title": "常連客プログラムを選択",
@@ -818,6 +827,7 @@
     }
   },
   "footer":{
+    "Check-in": "チェックイン",
     "back": "戻る",
     "continue": "続ける",
     "finish": "ファイナライズ",

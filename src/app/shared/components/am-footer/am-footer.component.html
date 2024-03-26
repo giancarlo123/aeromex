@@ -31,7 +31,7 @@
         }">
         {{ textOptionalButton | translate }}
     </button>
-    <button class="am-button am-button-red" (click)="onContinue()" [disabled]="isDisbaleContinue" *ngIf="showContinue"
+    <button class="am-button {{backGroundColorButton}}" (click)="onContinue()" [disabled]="isDisbaleContinue" *ngIf="showContinue"
         [ngClass]="{
             'AmFooter-changeSizeWeight': weightBag,
             'AmFooter-changeSizeTotal': showTotal,
@@ -57,7 +57,7 @@
                 <b>{{ totalFooter | currency:'':'symbol':'0.0' }}</b>
             </div>
             <div class="AmFooter-alignBottom">
-                <b class="fs-16px fw-medium lh-20px">{{ 'Total' }}</b>
+                <b class="fs-16px fw-medium lh-20px">{{ 'Total' | translate }}</b>
                 <span class="fs-24px fw-light-x lh-24px">{{ currencyCode }}</span>
             </div>
         </span>

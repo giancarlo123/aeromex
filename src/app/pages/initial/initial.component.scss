@@ -12,8 +12,8 @@
   border-radius: 8px;
 }
 .am-image-warp {
-  width: 329px;
-  height: 329px;
+  width: 300px;
+  height: 300px;
   border-radius: 50%;
   overflow: hidden;
   // padding: 200px;
@@ -36,35 +36,35 @@
   height: 81px;
   border-radius: 50%;
   color: #FFFFFF;
-  position: relative;
+  position: absolute;
   top: 0;
-  right: 100px;
+  right: 0;
 }
 p.checkin-title {
   margin: 0 0 0 0;
 }
 .am-image-card {
-  height: 96.67px;
+  height: 94px;
 }
 .box-width {
   width: 94%;
 }
 
  .am-message-info {
-  justify-content: space-between;
-  width: 88.282%;
-  height: 430px;
+ position: relative;
+  display: flex;
+ gap: 12px;
   // margin: 80px auto;
   // padding: 62px;
-  margin-left: 80px;
-  margin-right: 80px;
-  padding-left: 62px;
-  padding-right: 62px;
+ margin: 0 80px;
+  // padding-left: 62px;
+  // padding-right: 62px;
   border-style:none;
 }
 
 .image-size{
-  margin-right: -10px;
+  position: relative;
+  margin-bottom: 20px;
 }
 
 .text-formart{
@@ -72,7 +72,46 @@ p.checkin-title {
 }
 
 .line {
-  border-bottom: 1px solid white;
-  height: 320px;
+  border-top: 1px solid white;
+    padding: 30px 0;
+    width: 84%;
+    margin: 0 auto;
 }
 
+.fs-27px {
+  font-size: 27px;
+}
+
+.fs-46px {
+  font-size: 46px;
+}
+
+.slider-subTitle {
+  width: 78%;
+  padding-top: 15px;
+}
+
+.text-padding {
+  gap:14px;
+}
+
+.first-text {
+padding-left: 25px;
+padding-top: 15px;
+  span {
+    font-size: 46px;
+    line-height: 50px;
+    font-weight: 500;
+      color: #FFFFFF;
+  }
+ 
+}
+
+.text-bank {
+  padding-top: 10px;
+}
+
+.subtitle-slider-contianer {
+  padding: 2px 0;
+  gap: 28px;
+}
