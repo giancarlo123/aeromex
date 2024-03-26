@@ -46,6 +46,7 @@
   "continueOrAddBags": "계속하거나 수하물을 추가하십시오",
   "continueToBagsPrePaid": "추가 수하물을 계속하십시오",
   "CONTINUE": "계속하다",
+  "Total": "총계",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "목적지, 공항 또는 비행 번호를 입력하십시오",
     "name": "이름",
@@ -817,6 +818,7 @@
     }
   },
   "footer":{
+    "Check-in": "체크인",
     "back": "뒤로 이동",
     "continue": "계속",
     "finish": "마무리",
