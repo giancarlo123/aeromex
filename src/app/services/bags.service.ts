@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import {HttpClient} from "@angular/common/http";
 import {environment} from "@env/environment";
-import {Passenger} from "@app/models";
+import {Passenger, Reservation} from "@app/models";
 import {BagAncillarieInt, BagPassangerInt, IssueBagInt, IssueBagsDTO} from "@interfaces/*";
 import {BagMapper, CartMapper} from "@app/mappers";
 import {map} from "rxjs/operators";
@@ -47,5 +47,11 @@ export class BagsService {
       .pipe(
         map(response => this.mapper.mapRedeemBagDTOtoResponse(response, passenger.id))
       )
+  }
+
+  
+  bagCarryOnUpdate(resevation: Reservation,cartId: string){
+    return this.http.put<ResponsePNRUdateInt>(`${this.url}/carts/${cartId}`,
+      this.mapper.mapCarryOnBagRquest(resevation))
   }
 }

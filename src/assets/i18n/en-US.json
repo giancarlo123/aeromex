@@ -66,7 +66,9 @@
     "Hours": "hours,",
     "Minute": "minute",
     "Minutes": "minutes",
-    "On_Time": "On Time"
+    "On_Time": "On Time",
+    "groundHandling": "Your departure flight from {{destination}} is operated by another airline. Please go to the check-in counter for Aeromexico to check-in for your trip from {{destination}}. We apologize for this inconvenience",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "Flight selection",
@@ -283,7 +285,9 @@
     "assigned": "Assigned",
     "selection": "SELECT",
     "unavailable": "Not available",
-    "payment_is_due_on_seats_review": "Payment is due for some seats. Please review."
+    "payment_is_due_on_seats_review": "Payment is due for some seats. Please review.",
+    "NEXT_PASSENGER": "NEXT PASSENGER",
+    "SeatDescription":"Seat"
   },
   "bagsSelection": {
     "title": "Check your checked luggage",
@@ -740,6 +744,12 @@
     "documented": "DOCUMENTED SUITCASES",
     "final": "FINAL DESTINATION"
   },
+  "baggageDropOffCarryOn": {
+    "title": "You're ready!",
+    "subtitle": "Please hand over your luggage to the advisor<br> located in the area  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "DOCUMENTED SUITCASES",
+    "final": "FINAL DESTINATION"
+  },
   "frequent-flyer": {
     "listPassenger": {
       "title": "Frequent flyer program",
@@ -777,7 +787,8 @@
     "overweightregistered": "REGISTERED WEIGHT",
     "overweightPaid": "OVERWEIGHT PAID",
     "bagsTitle":"Bags extra",
-    "bagsWeight":"Extra weight"
+    "bagsWeight":"Extra weight",
+    "seat": "Seat"
   },
   "cartEdit": {
     "yourCart": "Your cart",

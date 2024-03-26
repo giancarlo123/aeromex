@@ -176,8 +176,16 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this._router.navigate(['/menuPassengerSelection']);
   }
 
-  errorPay = (error) => {
+  goToHomeError(){
+    setTimeout(() => {
+      this._message.closeError();
+      this._router.navigate(['/home']);
+    }, 5000);
+  }
+
+  errorPay = (error_) => {
     let typeError;
+    const {error} = error_
     switch (error.code) {
       case "204092":
         typeError = TypesErrors.CHECKIN_OVS_ERROR
@@ -198,10 +206,9 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       error.code,
       typeError,
       { showButton: true }
-    ).then(() => {
-      this._router.navigate(['/home']);
-    })
+    );
     this._message.printErrorCard(typeError, error, this.reservation.pnr, this.reservation);
+    this.goToHomeError();
   }
 
   //#endregion Functions internals
@@ -220,7 +227,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       )
       .subscribe({
         next: (res) => {
-          if (res.warnings.length > 0) {
+          if (res.warnings?.length > 0) {
             let [warning] = res.warnings;
             this._message.error({
               error: (warning as ErrorInt)

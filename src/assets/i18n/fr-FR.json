@@ -65,7 +65,9 @@
     "Hour": "heure,",
     "Hours": "heures,",
     "Minute": "minute",
-    "Minutes": "minutes"
+    "Minutes": "minutes",
+    "groundHandling": "Votre vol à destination de {{destination}} est opéré par une autre compagnie aérienne. Veuillez vous rendre au comptoir d'enregistrement afin qu'Aeromexico vous enregistre pour votre vol à destination de {{destination}}. Veuillez nous excuser pour ce dérangement.",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "Sélection de vol",
@@ -286,7 +288,9 @@
     "assigned": "Attribué",
     "selection": "SÉLECTIONNER",
     "unavailable": "Non disponible",
-    "payment_is_due_on_seats_review": "Vous devez payer pour certaines places. S'il-vous-plaît évaluez."
+    "payment_is_due_on_seats_review": "Vous devez payer pour certaines places. S'il-vous-plaît évaluez.",
+    "NEXT_PASSENGER": "PASSAGER SUIVANT",
+    "SeatDescription":"Siège"
   },
   "bagsSelection": {
     "title": "Vérifiez vos bagages enregistrés",
@@ -795,6 +799,12 @@
     "documented": "VALISES DOCUMENTÉES",
     "final": "DESTINATION FINALE"
   },
+  "baggageDropOffCarryOn": {
+    "title": "Vous êtes prêt !",
+    "subtitle": "Merci de remettre vos bagages au conseiller<br> situé sur place  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "VALISES DOCUMENTÉES",
+    "final": "DESTINATION FINALE"
+  },
   "frequent-flyer":{
     "listPassenger":{
       "title": "Programme de fidélisation",
@@ -833,7 +843,8 @@
     "overweightregistered": "POIDS ENREGISTRÉ",
     "overweightPaid": " SURPOIDS PAYÉ ",
     "bagsTitle":"Bags extra",
-    "bagsWeight":"Extra weight"
+    "bagsWeight":"Extra weight",
+    "seat": "Siège"
   },
   "cartEdit": {
     "yourCart": "Votre panier",

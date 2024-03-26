@@ -137,6 +137,10 @@ export class PremierComponent implements OnInit {
     }
   }
 
+  onRules(){
+    this._router.navigate(['/review-bags/luggage-rules'])
+  }
+
   openModalPremierDisclaimer(typeModal): void {
     const modalRef = this.modalService.open(AlertPremierDisclaimerComponent,
         {

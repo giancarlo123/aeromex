@@ -65,7 +65,9 @@
     "Hours": "horas,",
     "Minute": "minuto",
     "Minutes": "minutos",
-    "On_Time": "A tiempo"
+    "On_Time": "A tiempo",
+    "groundHandling": "Tu vuelo saliendo de {{destination}} es operado por otra aerolínea. Por favor, preséntate en los mostradores de Aeroméxico para hacer el Check-in de tu vuelo.",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "Selección de vuelo",
@@ -284,7 +286,9 @@
     "assigned": "Asignado",
     "selection": "SELECCIONAR",
     "unavailable": "No disponible",
-    "payment_is_due_on_seats_review": "Se debe pagar por algunos asientos. Por favor revisa."
+    "payment_is_due_on_seats_review": "Se debe pagar por algunos asientos. Por favor revisa.",
+    "NEXT_PASSENGER": "Siguiente pasajero",
+    "SeatDescription":"Asiento"
   },
   "bagsSelection": {
     "title": "Revisa tu equipaje documentado",
@@ -452,7 +456,7 @@
     "dataPass": "Ingresar datos manualmente"
   },
   "recidivism": {
-    "recidivism": "Recidencia"
+    "recidivism": "Residencia"
   },
   "visaInfo": {
     "infoPass": "Información de",
@@ -788,6 +792,12 @@
     "documented": "MALETAS DOCUMENTADAS",
     "final": "DESTINO FINAL"
   },
+  "baggageDropOffCarryOn": {
+    "title": "¡Ya estás listo!",
+    "subtitle": "Por favor entregue su equipaje al asesor<br> ubicado en el área de  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "MALETAS DOCUMENTADAS",
+    "final": "DESTINO FINAL"
+  },
   "frequent-flyer":{
     "listPassenger":{
       "title": "Programa de viajero frecuente",
@@ -826,7 +836,8 @@
     "overweightregistered": "PESO REGISTRADO",
     "overweightPaid": "SOBREPESO PAGADO",
     "bagsTitle":"Maleta extra",
-    "bagsWeight":"Sobre Peso"
+    "bagsWeight":"Sobre Peso",
+    "seat": "Asiento(s)"
   },
   "cartEdit": {
     "yourCart": "Tu carrito",

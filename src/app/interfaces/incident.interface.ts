@@ -39,6 +39,7 @@ export interface ItemKioskProfileInt {
 
 type BackgroundClassButton = "search-bg" | "danger-bg" | "warning-bg";
 type FontColorClassButton = "white-font" | "dark-font" | "blue-font";
+type SizeModal = "lg" | "sd" | "xl"| "sm" | "m" | "lg900";
 export interface OptsErrorModal {
     backgroundColorModal?: string;
     showButton?: boolean;
@@ -47,7 +48,7 @@ export interface OptsErrorModal {
     urlIconImage?: string;
     colorFontButton?: FontColorClassButton;
     backGroundButton?: BackgroundClassButton;
-    sizeModal?: string;
+    sizeModal?: SizeModal;
     fontWeightTitleError? : string;
     image?: string
 }

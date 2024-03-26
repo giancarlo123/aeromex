@@ -36,7 +36,8 @@ export class SelectSeatComponent implements OnInit {
   footerTab: boolean;
   airplane: string;
   passengers: Array<Passenger> = [];
-
+  currentPassenger: Passenger;
+  nextPosition = 0
   //newarray
   sitcoachtoamplusrow: SeatmapRowInt;
   sitcoachtoprefer1: SeatmapRowInt;
@@ -51,7 +52,6 @@ export class SelectSeatComponent implements OnInit {
     private messages: MessagesService,
     private passengerSelect: PassengerService
   ) {
-     this.passengers = global.getPassengers();
     this.showDiv = false;
     this.navTab = false;
     this.footerTab = false;
@@ -61,9 +61,13 @@ export class SelectSeatComponent implements OnInit {
   ngOnInit(): void {
     const cartId = this.global.getPNRLookup()[0].flightSummary.cartId;
     this.setSiteMap(cartId);
+    this.passengers = this.passengerSelect.getPassengerSelection();
+    this.currentPassenger = this.passengerSelect.getCurrentPassengerIntl();
+    this.nextPosition = this.passengerSelect.getPositionCurrentPassenger()
   }
 
   onExit() {
+    this.passengerSelect.setPositionCurrentPassenger(0)
     this.router.navigate(['/seat'])
   }
 
@@ -256,4 +260,19 @@ export class SelectSeatComponent implements OnInit {
       }
     }
   }
+
+  nextPassenger(){
+    const positionCurrentPassenger = this.passengerSelect.getPositionCurrentPassenger();
+    this.nextPosition = positionCurrentPassenger + 1;
+    if(this.passengers.length == this.nextPosition){
+      this.passengerSelect.setPositionCurrentPassenger(0)
+      this.router.navigate(['/seat'])
+    }else{
+      this.passengerSelect.setPositionCurrentPassenger(this.nextPosition)
+      this.currentPassenger = this.passengerSelect.getCurrentPassenger();
+    }
+  }
 }
+
+// todo: Seleccionar diferentes segmetos
+// todo: Actualizar costos de asientos

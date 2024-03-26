@@ -65,7 +65,9 @@
     "Hour": "時間",
     "Hours": "時間",
     "Minute": "分",
-    "Minutes": "分"
+    "Minutes": "分",
+    "groundHandling": "お客様のご利用の{{destination}}への便は他の航空会社の運航便に変更されました。アエロメヒコのチェックインカウンターへお越し、{{destination}}への便のチェックインをしてください。 大変ご迷惑をおかけして、申し訳ありません。",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "フライト選択",
@@ -287,7 +289,9 @@
     "assigned": "割り当てられた",
     "selection": "選択する",
     "unavailable": "入手不可能",
-    "payment_is_due_on_seats_review": "一部の座席において、支払いが必要, 確認してください。"
+    "payment_is_due_on_seats_review": "一部の座席において、支払いが必要, 確認してください。",
+    "NEXT_PASSENGER": "次の乗客",
+    "SeatDescription":"座席"
   },
   "bagsSelection": {
     "title": "ご受託荷物の確認",
@@ -801,6 +805,12 @@
     "documented": "受託されたお荷物",
     "final": "最終目的地"
   },
+  "baggageDropOffCarryOn": {
+    "title": "手続き終了",
+    "subtitle": "アドバイザーにお荷物をお渡しください<br> の地域にあります  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "受託されたお荷物",
+    "final": "最終目的地"
+  },
   "frequent-flyer":{
     "listPassenger":{
       "title": "常連客プログラムを選択",
@@ -839,7 +849,8 @@
     "overweightregistered": "登録された重量",
     "overweightPaid": "超過料金払い済み",
     "bagsTitle":"Bags extra",
-    "bagsWeight":"Extra weight"
+    "bagsWeight":"Extra weight",
+    "seat": "座席"
   },
   "cartEdit": {
     "yourCart": "お客様のカート",

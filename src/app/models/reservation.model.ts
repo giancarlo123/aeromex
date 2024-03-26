@@ -28,6 +28,7 @@ export class Reservation {
    showAttestation: boolean;
    standByListPaxLimit: any;
    toHavana: boolean;
+   tsaRequired:  boolean = false;
 
   constructor(data?:{pnrCode: string, cart: BookedTravelerCollectionInt, leg: BookedLegInt, kioskLocation: string}) {
     if(data){

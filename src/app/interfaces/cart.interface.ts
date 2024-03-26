@@ -30,6 +30,16 @@ export interface BookedCartInt {
     segmentChoices?: SegmentsChoicesCartInt;
   }
 
+  export interface BookedCartCarryOnInt {
+    _meta: Meta;
+    _warnings?: any;
+    ancillaries?: AncillariesCartInt;
+    id?: string;
+    isSelectedToCheckin?: boolean;
+    segmentChoices?: any;
+    carryOnChecked?: boolean;
+  }
+
   export interface AncillariesCartInt {
     _meta: Meta;
     _collection: AncillaryCartInt[];

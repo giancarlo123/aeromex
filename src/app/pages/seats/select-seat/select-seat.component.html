@@ -100,13 +100,13 @@
 <div id="Bloquear" *ngIf="showDiv==true"></div>
 <footer class="fs-26px am-footer">
   <div class="footer-passengers am-footer-he  am-footer-class">
-    Passanger 1 of {{passengers.length}}
+    {{'bagsSelection.table.headers.passenger' | translate}} {{nextPosition + 1}} of {{passengers.length}}
   </div>
   <div class="main footer-current-passengers am-footer-he ">
     <div class="header bg-white am-footer-list">
       <div class="px-2 header-class  am-footer-class-name">
         <div class="d-flex">
-          <div class="am-passengers"> {{passengers[0].displayName}}</div>
+          <div class="am-passengers"> {{currentPassenger.displayName}}</div>
 
           <div  class="px-2 header-picker border-am-right am-passengers-up">
             <a  class="button-picker" data-bs-toggle="collapse" role="button" href="#passengersList"
@@ -197,6 +197,6 @@
 
   <div class="footer-button ">
     <!-- <button>NEXT PASSANGER</button> -->
-    <app-button text="NEXT PASSANGER" [width]="'325px'" height="85px"></app-button>
+    <app-button [text]="'seatReview.NEXT_PASSENGER'" [width]="'325px'" height="85px" (amClick)="nextPassenger()"></app-button>
   </div>
 </footer>

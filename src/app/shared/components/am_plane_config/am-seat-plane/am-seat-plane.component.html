@@ -1,4 +1,4 @@
-<ng-template #popContent>
+<ng-template #popContent >
   <div class="am-popover-seat text-am-white" [ngClass]="{
 'premiermodal': classType === 'FIRST_CLASS',
 'amplusmodal': classType === 'AM_PLUS',
@@ -29,7 +29,7 @@
         </div>
       </div>
       <div class="am-popover-button-seat" (click)="validateCost()">
-        <button class="am-button-seat text-am-white-seat rounded-pill fs-20px bg-red border-0" (click)="validateCost()">
+        <button class="am-button-seat text-am-white-seat rounded-pill fs-20px bg-red border-0" (click)="validateCost()" style="color: white;">
           {{cost | currency}}
         </button>
       </div>
@@ -50,7 +50,7 @@
 'calinbntD': classType === 'COACH' && column === 'D' && row === '40',
 'ealinbnt': classType === 'EXIT_ROW'  && (column === 'D' || column === 'G')
 }">
-  <button type="button" class="am-seat Center" [ngbPopover]="popContent" [disabled]="status == 2" [ngClass]="{
+  <button type="button" class="am-seat Center"  [popoverClass]="asignateClass()" [ngbPopover]="popContent" [disabled]="status == 2"   [ngClass]="{
 'pseatL': classType === 'FIRST_CLASS' && (column === 'A' || column === 'C' || column === 'E'),
 'pseatLF': classType === 'FIRST_CLASS' && (column === 'F'),
 'pseatRR': classType === 'FIRST_CLASS' && (column === 'D' ||column === 'J'),
