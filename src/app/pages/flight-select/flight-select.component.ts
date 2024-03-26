@@ -85,10 +85,10 @@ export class FlightSelectComponent implements OnInit {
           return airport.code === this.departingFlight.flightSummary.arrivalAirport;
         });
         this.returningFlight.departureCity = this.airportsList.find((airport: AirportsInt) => {
-          return airport.code === this.returningFlight.flightSummary._departureAirport;
+          return airport.code === this.returningFlight.flightSummary.departureAirport;
         });
         this.departingFlight.departureCity = this.airportsList.find((airport: AirportsInt) => {
-          return airport.code === this.departingFlight.flightSummary._departureAirport;
+          return airport.code === this.departingFlight.flightSummary.departureAirport;
         });
 
         this.returningFlight.arrivalCity = this.airportsList.find((airport: AirportsInt) => {

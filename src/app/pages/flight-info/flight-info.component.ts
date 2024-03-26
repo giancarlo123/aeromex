@@ -71,8 +71,6 @@ export class FlightInfoComponent implements OnInit {
     if (this.hasFlightStatus) {
       this.enableTSA = false
     }
-
-
   }
 
   preparePage() {
