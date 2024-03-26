@@ -291,7 +291,8 @@
     "assigned": "Toegewezen",
     "selection": "SELECTEER",
     "unavailable": "Niet beschikbaar",
-    "payment_is_due_on_seats_review": "Voor sommige zitplaatsen moet je betalen. Gelieve te beoordelen."
+    "payment_is_due_on_seats_review": "Voor sommige zitplaatsen moet je betalen. Gelieve te beoordelen.",
+    "NEXT_PASSENGER": "VOLGENDE PASSAGIER"
   },
   "bagsSelection": {
     "title": "Controleer uw ingecheckte bagage",
@@ -748,5 +749,28 @@
     "seat" : "WIJZIG STOEL",
     "print" : "Afdrukken boarding pass",
     "FINALIZE":"AFRONDEN"
+  },
+  "payment": {
+    "insertYourCard": "Please insert your card and follow the instructions",
+    "paymentErrorTitle": "Payment refused",
+    "paymentSuccessTitle": "Transaction approved",
+    "paymentSuccessMessage": "You can remove your card. In a few seconds you will be directed to the following screen.",
+    "paymentErrorMessage": "Please verify that the PIN entered is correct.",
+    "confirmYourPurchase": "Confirm your purchase",
+    "selectYourMethodPayment": "Select a payment method",
+    "printingRecipt": "Printing receipt...",
+    "overweightSuccess": "Overweight successfully paid",
+    "overweightregistered": "REGISTERED WEIGHT",
+    "overweightPaid": "OVERWEIGHT PAID",
+    "bagsTitle":"Bags extra",
+    "bagsWeight":"Extra weight"
+  },
+  "flightStatus": {
+    "on_time": "Op tijd",
+    "delayed": "Vertraagd",
+    "cancelled": "Geannuleerd",
+    "flown": "Gevlogen",
+    "closed": "Gesloten",
+    "final": "Definitief"
   }
 }

@@ -40,6 +40,6 @@ export class LocalizedDatePipe implements PipeTransform {
 
   transform(value: Date | string, format = 'mediumDate'): string {
     const datePipe = new DatePipe( this.translateService.currentLang || 'en');
-    return datePipe.transform(value, format);
+    return value? datePipe.transform(value, format) : 'N/A';
   }
 }

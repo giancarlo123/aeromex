@@ -288,7 +288,8 @@
     "assigned": "Attribué",
     "selection": "SÉLECTIONNER",
     "unavailable": "Non disponible",
-    "payment_is_due_on_seats_review": "Vous devez payer pour certaines places. S'il-vous-plaît évaluez."
+    "payment_is_due_on_seats_review": "Vous devez payer pour certaines places. S'il-vous-plaît évaluez.",
+    "NEXT_PASSENGER": "PASSAGER SUIVANT"
   },
   "bagsSelection": {
     "title": "Vérifiez vos bagages enregistrés",
@@ -850,7 +851,9 @@
     "printingRecipt": "Impression du reçu...",
     "overweightSuccess": "Surpoids payé avec succès",
     "overweightregistered": "POIDS ENREGISTRÉ",
-    "overweightPaid": " SURPOIDS PAYÉ "
+    "overweightPaid": " SURPOIDS PAYÉ ",
+    "bagsTitle":"Bags extra",
+    "bagsWeight":"Extra weight"
   },
   "cartEdit": {
     "yourCart": "Votre panier",
@@ -866,5 +869,13 @@
     "success": "Impression réussie !",
     "description": "Valise {{ countBag }} de {{ totalBags }}",
     "video": "Consultez les vidéos sur les écrans pour savoir comment placer correctement l'étiquette sur votre bagage"
+  },
+  "flightStatus": {
+    "on_time": "À l'heure",
+    "delayed": "Retardé",
+    "cancelled": "Annulé",
+    "flown": "Volé",
+    "closed": "Fermé",
+    "final": "Final"
   }
 }

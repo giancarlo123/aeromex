@@ -62,8 +62,8 @@ export class FlightInfoComponent implements OnInit {
     this.getPassengers(this.global.getPNRLookup());
     this.getSeapMap();
     this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary)
-   
-    
+
+
   }
 
   preparePage() {
@@ -113,12 +113,9 @@ export class FlightInfoComponent implements OnInit {
     this.router.navigate(['/choose-passagers'])
   }
 
-  get statusFlightCopy(){
-    let copyStatus = ''
-    if (this.selectedTrip.flightStatus == 'ON_TIME') {
-      copyStatus = 'flightInfo.On_Time'
-    }
-    return copyStatus
+  get statusFlightCopy(): string{
+
+    return this.selectedTrip.flightStatus;
   }
   onBack() {
     this.router.navigate(['/pnr-lookup']);
@@ -240,5 +237,10 @@ export class FlightInfoComponent implements OnInit {
   findPaxMexInternationalDestinatination(passengers: Passenger[]) {
     return !!passengers.find((pax) => pax.travelDocument && pax.travelDocument.nationality === "MX");
   }
+
+  getStatus(){
+
+  }
+
 
 }

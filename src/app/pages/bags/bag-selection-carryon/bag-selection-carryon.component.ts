@@ -80,10 +80,9 @@ export class BagSelectionCarryonComponent implements OnInit {
     });
   }
 
-  checkIn() {
+  checkIn(){
     this._apiService.checkin(this.reservation.flightSummary.cartId,null,null,null,null).subscribe({
       next: (res) => {
-        console.log('[Checkin]', res);
         const printingBP: BoardingPassResponseInt = {
           pectab: res.boardingPassPrinterInit,
           value: res.boardingPasses,
@@ -103,8 +102,6 @@ export class BagSelectionCarryonComponent implements OnInit {
     this.totalAmountBags = data?.totalAmountBags || 0;
     this.currencyCodeBags = data?.currencyCodeBags;
     this.bagsToPay = this.totalAmountBags > 0
-
-    console.log('totalAmountBags ', this.totalAmountBags);
   }
 
   get textContinue() {
@@ -127,8 +124,10 @@ export class BagSelectionCarryonComponent implements OnInit {
     this._router.navigate(['/review-bags/bagSelection']);
   }
 
-  onContinue() {
-    if(this.bagsToPay) {
+  onContinue(){
+    if(this._passengerService.hasPassengerToCheckIn){
+      this.checkIn();
+    }else if(this.bagsToPay){
       this._router.navigate(['/payment/paymentSelect']);
     }
     else if((this.hasPassengerToCheckIn) || ((!this.hasPassengerToCheckIn && '') && (!this.hasBagsSelected && !this.bagsToPay))) {

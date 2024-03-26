@@ -1,4 +1,4 @@
-import { CurrencyValueInt, Meta, Warnings } from "./api-response.interface";
+import { Currency, CurrencyValueInt, Meta, Warnings } from "./api-response.interface";
 import { BagAncillarieInt } from "./bag.interface";
 
 export interface SeatInfo {
@@ -27,7 +27,7 @@ export interface BookedCartInt {
     ancillaries?: AncillariesCartInt;
     id?: string;
     isSelectedToCheckin?: boolean;
-    segmentChoices?: any;
+    segmentChoices?: SegmentsChoicesCartInt;
   }
 
   export interface BookedCartCarryOnInt {
@@ -102,4 +102,22 @@ export interface BookedCartInt {
     type?: string;
     unitIdCP?: any;
     vendor?: string;
+  }
+
+  export interface SegmentsChoicesCartInt {
+    _meta: Meta
+    _collection: SegmentChoiceCartInt[]
+  }
+
+  export interface SegmentChoiceCartInt {
+    _meta: Meta
+    segmentCode: string
+    seat: SeatCartInt
+    seatSelectionFee: any
+  }
+  export interface SeatCartInt {
+    _meta: Meta
+    code: string
+    type: string
+    currency: Currency
   }

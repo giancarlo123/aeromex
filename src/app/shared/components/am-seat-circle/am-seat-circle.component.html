@@ -9,7 +9,7 @@
             </div>
         </div>
         <div class="am-popover-body">
-            <div class="am-popover-seat fs-32px">
+            <div class="am-popover fs-32px">
                 {{ name }}
             </div>
             <div class="am-popover-class fs-18px opacity-60">
@@ -22,14 +22,14 @@
                     <img alt="" [src]="item.path">
                 </div>
             </div>
-            <div class="am-popover-button">
-                <button class="am-button text-am-white rounded-pill fs-20px bg-red border-0">
+            <div class="am-popover-button" >
+                <button class="am-button text-am-white rounded-pill fs-20px bg-red border-0" >
                     {{cost | currency}}
                 </button>
             </div>
         </div>
     </div>
 </ng-template>
-<button type="button" class="am-seat btn btn-outline-secondary" [popoverClass]="asignateClass()" [ngbPopover]="popContent" [ngClass]="{ 'am-seat-premier': class == 1, 'am-seat-plus':class == 2, 'am-seat-preferent': class == 3, 'am-seat-clasicc': class ==4 ,'am-seat-disable': status == 2&& class!=1 ,'am-seat-disable-premier': status == 2&& class==1 }"  [disabled]="status == 2">
+<button type="button" class="am-seat btn btn-outline-secondary" [popoverClass]="asignateClass()" [ngbPopover]="popContent" [ngClass]="{ 'am-seat-premier': class == 1, 'am-seat-plus':class == 2, 'am-seat-preferent': class == 3, 'am-seat-clasicc': class ==4 ,'am-seat-disable': status == 2&& class!=1 ,'am-seat-disable-premier': status == 2&& class==1 }"  [disabled]="status == 2" >
 	{{ name }}
 </button>

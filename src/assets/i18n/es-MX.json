@@ -33,7 +33,7 @@
   "codeConfirmartion": "Código de confirmación",
   "pnrCompose": "Se compone de seis (6) caracteres.",
   "ticketCompose": "Son los trece (13) dígitos de tu reservación.",
-  "example": "Example",
+  "example": "Ejemplo",
   "ticketNumber": "Número de boleto",
   "space": "Espacio",
   "close": "Cerrar",
@@ -283,7 +283,8 @@
     "assigned": "Asignado",
     "selection": "SELECCIONAR",
     "unavailable": "No disponible",
-    "payment_is_due_on_seats_review": "Se debe pagar por algunos asientos. Por favor revisa."
+    "payment_is_due_on_seats_review": "Se debe pagar por algunos asientos. Por favor revisa.",
+    "NEXT_PASSENGER": "Siguiente pasajero"
   },
   "bagsSelection": {
     "title": "Revisa tu equipaje documentado",
@@ -828,7 +829,9 @@
     "printingRecipt": "Imprimiendo recibo...",
     "overweightSuccess": "Sobrepeso pagado exitosamente",
     "overweightregistered": "PESO REGISTRADO",
-    "overweightPaid": "SOBREPESO PAGADO"
+    "overweightPaid": "SOBREPESO PAGADO",
+    "bagsTitle":"Maleta extra",
+    "bagsWeight":"Sobre Peso"
   },
   "cartEdit": {
     "yourCart": "Tu carrito",
@@ -844,5 +847,13 @@
     "success": "¡Impresión exitosa!",
     "description": "Maleta {{ countBag }} de {{ totalBags }}",
     "video": "Consulta los vídeos en las pantallas para saber cómo colocar correctamente la etiqueta en tu equipaje"
+  },
+  "flightStatus": {
+    "on_time": "A tiempo",
+    "delayed": "Demorado",
+    "cancelled": "Cancelado",
+    "flown": "Volado",
+    "closed": "Cerrado",
+    "final": "Final"
   }
 }

@@ -283,7 +283,8 @@
     "assigned": "Atribuído",
     "selection": "SELECIONAR",
     "unavailable": "Indisponível",
-    "payment_is_due_on_seats_review": "Alguns assentos exigem pagamento. Por favor, revise."
+    "payment_is_due_on_seats_review": "Alguns assentos exigem pagamento. Por favor, revise.",
+    "NEXT_PASSENGER": "PRÓXIMO PASSAGEIRO"
   },
   "bagsSelection": {
     "title": "Reveja sua bagagem despachada",
@@ -822,7 +823,9 @@
     "printingRecipt": "Imprimindo recibo...",
     "overweightSuccess": "Excesso de peso pago com sucesso",
     "overweightregistered": "PESO REGISTRADO",
-    "overweightPaid": "EXCESSO DE PESO PAGO"
+    "overweightPaid": "EXCESSO DE PESO PAGO",
+    "bagsTitle":"Bags extra",
+    "bagsWeight":"Extra weight"
   },
   "cartEdit": {
     "yourCart": "Seu carrinho",
@@ -838,5 +841,13 @@
     "success": "Impressão bem-sucedida!",
     "description": "Mala {{ countBag }} de {{ totalBags }}",
     "video": "Consulte os vídeos nas telas para saber como colocar corretamente a etiqueta em sua bagagem"
+  },
+  "flightStatus": {
+    "on_time": "Pontual",
+    "delayed": "Atrasado",
+    "cancelled": "Cancelado",
+    "flown": "Voado",
+    "closed": "Fechado",
+    "final": "Final"
   }
 }

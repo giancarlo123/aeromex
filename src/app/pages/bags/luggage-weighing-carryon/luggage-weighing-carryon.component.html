@@ -5,7 +5,7 @@
 <div class="LuggageWeighingCarryOn d-flex flex-column text-center">
     <div class="LuggageWeighingCarryOn-header row w-100">
         <span class="LuggageWeighingCarryOn-title fs-72px">
-           {{ 'LuggageWeighingCarryOn.carryon' | translate }} <b>{{currentPassenger?.firstName}}</b>
+           {{ 'LuggageWeighingCarryOn.carryon' | translate }} <b>{{ currentPassenger?.firstName | titlecase }}</b>
         </span>
         <span class="LuggageWeighingCarryOn-subtitle fs-25px" *ngIf="!((limitWeight == 15 && weight > limitWeight) || (limitWeight == 10 && weight > 15))">
           {{ 'LuggageWeighingCarryOn.measures' | translate }}

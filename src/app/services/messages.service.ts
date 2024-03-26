@@ -194,6 +194,10 @@ export class MessagesService {
     return modalRef.result;
   }
 
+  closeError(){
+    this.modalService.dismissAll();
+  }
+
   getError(error: TypesErrors) {
     let title, text = '';
     switch (error) {

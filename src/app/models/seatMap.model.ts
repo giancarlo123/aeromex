@@ -1,9 +1,10 @@
 import {
- SeatMapsInt, SeatSummaryInt, SeatmapCollectionInt, SeatmapSectionInt, SegmentInt,
+  SeatMapsInt, SeatSummaryInt, SeatmapCollectionInt, SeatmapSectionInt, SegmentInt, SeatmapRowInt,
 } from "@interfaces/*";
 
 export class SeatMap {
     public sectionInfo?: Array<SeatmapSectionInt> = []
+    public seatmapRowInt?: Array<SeatmapRowInt> = []
   constructor(seatMapInfo?: SeatMapsInt) {
   }
 
@@ -24,4 +25,18 @@ public getInfoSeat(code) {
  });
   return codeSeatObj;
 }
+
+  public getInfoRow() {
+    let seatObj = {}
+    this.sectionInfo.map(row => {
+     // row?.rows._collection.map(seats => {
+        seatObj = row;
+     // })
+    });
+    return seatObj;
+  }
+
+  public getseatInfo() {
+    return this.sectionInfo
+    }
 }

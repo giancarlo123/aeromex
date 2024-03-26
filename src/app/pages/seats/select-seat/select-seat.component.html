@@ -59,12 +59,17 @@
 
 <section class="am-seat-view">
     <!--<div id="airplane" #airplane> -->
-    <div>
-        <app-am-map-plane [id]=""></app-am-map-plane>
-     <!--<div class="am-seats d-flex flex-column" *ngIf="seatMap && seatMap.seatBlocks">
-        <app-am-row-seat [seatDiv]='row' [index]="i"  *ngFor="let row of seatMap.seatBlocks ; index as i"></app-am-row-seat>
-     </div>-->
-      <!-- <img class="am-plane" src="../../../assets/images/planes/38A.png" alt="plane38A"> -->
+    <div [ngClass]="{
+          'Plane-B737-180': airplane === 'P180',
+          'Plane-B737-166': airplane === 'P166',
+          'Plane-B737-9': airplane === 'P7379',
+          'Plane-EMB190': airplane === 'PE190',
+          'Plane-B787-8': airplane === 'P7878',
+          'Plane-B787-9': airplane === 'P7879'
+          }">>
+      <div class="am-seats d-flex flex-column" *ngIf="seatMapSections && seatMapSections">
+        <app-am-map-plane [airplane]='airplane' [seatDiv]='row' [index]="i"  *ngFor="let row of seatMapSections ; index as i"></app-am-map-plane>
+      </div>
     </div>
     <div class="am-class-boxes" id="rateBox">
       <!-- <app-am-seat-circle classType="EXIT"></app-am-seat-circle>
@@ -95,13 +100,13 @@
 <div id="Bloquear" *ngIf="showDiv==true"></div>
 <footer class="fs-26px am-footer">
   <div class="footer-passengers am-footer-he  am-footer-class">
-    Passanger 1 of {{passengers.length}}
+    {{'bagsSelection.table.headers.passenger' | translate}} {{nextPosition + 1}} of {{passengers.length}}
   </div>
   <div class="main footer-current-passengers am-footer-he ">
     <div class="header bg-white am-footer-list">
       <div class="px-2 header-class  am-footer-class-name">
         <div class="d-flex">
-          <div class="am-passengers"> {{passengers[0].displayName}}</div>
+          <div class="am-passengers"> {{currentPassenger.displayName}}</div>
 
           <div  class="px-2 header-picker border-am-right am-passengers-up">
             <a  class="button-picker" data-bs-toggle="collapse" role="button" href="#passengersList"
@@ -192,6 +197,6 @@
 
   <div class="footer-button ">
     <!-- <button>NEXT PASSANGER</button> -->
-    <app-button text="NEXT PASSANGER" [width]="'325px'" height="85px"></app-button>
+    <app-button [text]="'seatReview.NEXT_PASSENGER'" [width]="'325px'" height="85px" (amClick)="nextPassenger()"></app-button>
   </div>
 </footer>

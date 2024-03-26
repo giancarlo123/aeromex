@@ -35,7 +35,7 @@ export class GlobalsService {
         text: 'Français'
       },
       {
-        id: 'nl-NL',
+        id: 'du-NL',
         text: 'Nederlands'
       },
       {
@@ -345,7 +345,6 @@ export class GlobalsService {
 
   getSeatMap() {
     const SeatMap = sessionStorage.getItem('SeatMap');
-
     return SeatMap ? JSON.parse(SeatMap) : {};
   }
 

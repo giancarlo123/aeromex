@@ -283,7 +283,8 @@
     "assigned": "指定的",
     "selection": "选择",
     "unavailable": "不可用",
-    "payment_is_due_on_seats_review": "部分座位已可付款。敬请核对。"
+    "payment_is_due_on_seats_review": "部分座位已可付款。敬请核对。",
+    "NEXT_PASSENGER": "下一名乘客"
   },
   "bagsSelection": {
     "title": "核对您的托运行李",
@@ -828,7 +829,9 @@
     "printingRecipt": "正在打印收据...",
     "overweightSuccess": "超重费缴纳成功",
     "overweightregistered": "注册重量",
-    "overweightPaid": "超重费已交付"
+    "overweightPaid": "超重费已交付",
+    "bagsTitle":"Bags extra",
+    "bagsWeight":"Extra weight"
   },
   "cartEdit": {
     "yourCart": "你的購物車",
@@ -844,5 +847,13 @@
     "success": "打印成功！",
     "description": "件行李的第 {{ countBag }} 件 {{ totalBags }}",
     "video": "觀看屏幕上的視頻，了解如何正確地將標籤貼在您的行李上"
+  },
+  "flightStatus": {
+    "on_time": "准时",
+    "delayed": "延误",
+    "cancelled": "取消",
+    "flown": "飞行",
+    "closed": "关闭",
+    "final": "最终"
   }
 }

@@ -1,4 +1,5 @@
 import { SeatPassangerEstatus } from "@app/enums";
+import { Currency } from "./api-response.interface";
 
 export interface CheckInResultInt {
   boardingPassPrinterInit?: any;
@@ -18,7 +19,7 @@ export interface CheckInResultInt {
 export interface SeatPassanger {
   code?: string;
   type?: string;
-  currency?: string;
+  currency?: Currency;
   paymentDue?: boolean;
   segmentCode?: string;
   cost?: string;
