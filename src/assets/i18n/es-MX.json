@@ -44,6 +44,7 @@
   "goBack": "REGRESAR",
   "iAgree": "SÍ, ESTOY DE ACUERDO",
   "CONTINUE": "CONTINÚE",
+  "Total": "Total",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Ingresa la ciudad de destino, aeropuerto o número de vuelo",
     "name": "Nombre",
@@ -812,6 +813,7 @@
     }
   },
   "footer":{
+    "Check-in": "Check-in",
     "back": "REGRESAR",
     "continue": "CONTINUAR",
     "finish": "FINALIZAR",

@@ -44,6 +44,7 @@
   "goBack": "返回",
   "iAgree": "我同意",
   "CONTINUE": "繼續",
+  "Total": "总计",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "输入目的地、机场或航班号",
     "name": "姓名",
@@ -812,6 +813,7 @@
     }
   },
   "footer":{
+    "Check-in": "办理登机手续",
     "back": "返回",
     "continue": "继续",
     "finish": "敲定",

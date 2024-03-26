@@ -45,6 +45,7 @@
   "goBack": "GO BACK",
   "iAgree": "I AGREE",
   "CONTINUE": "CONTINUE",
+  "Total": "Total",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Enter destination, airport or flight number",
     "name": "Name",
@@ -733,7 +734,7 @@
     "count": "of {{total}}",
     "message": "Due to the characteristics of your reservation, we ask you to present yourself at the counter.",
     "drop" : "BAGGAGE DROP OFF",
-    "seat" : "CHANGER DE SIEGE",
+    "seat" : "CHANGE SEAT",
     "print" : "PRINT BOARDING PASS",
     "FINALIZE":"FINALIZE"
   },
@@ -763,6 +764,7 @@
     }
   },
   "footer": {
+    "Check-in": "Check-in",
     "back": "RETURN",
     "continue": "CONTINUE",
     "finish": "FINALIZE",

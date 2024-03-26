@@ -43,6 +43,7 @@
   "accept": "受け入れる",
   "important": "重要",
   "CONTINUE": "続く",
+  "Total": "合計",
   "nextToCounter": "お手荷物の受託を続けるには、カウンターまでお越しください",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "目的地、空港または便名を入力",
@@ -268,7 +269,7 @@
   },
   "menuPassengerSelection": {
     "title": "何をご希望されますか",
-    "printBoardingPass": "Imprimir pases de abordar",
+    "printBoardingPass": "搭乗券のプリントアウト",
     "seatSelect": "お座席選択",
     "bagSelect": "荷物の確認または重量測定",
     "flyTitle": "フライト",
@@ -825,6 +826,7 @@
     }
   },
   "footer":{
+    "Check-in": "チェックイン",
     "back": "戻る",
     "continue": "続ける",
     "finish": "ファイナライズ",

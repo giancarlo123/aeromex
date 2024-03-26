@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Pipe, PipeTransform } from '@angular/core';
 import { LoyaltyPrograms } from '@models/index';
 import { TranslateService } from '@ngx-translate/core';
-
+import { languagesPipe } from '@utils/constants/languagesPipe'
 @Pipe({
   name: 'loyaltyPrograms'
 })
@@ -39,7 +39,8 @@ export class LocalizedDatePipe implements PipeTransform {
   constructor(private translateService: TranslateService) {}
 
   transform(value: Date | string, format = 'mediumDate'): string {
-    const datePipe = new DatePipe( this.translateService.currentLang || 'en');
+   const lang = languagesPipe[this.translateService.currentLang];
+    const datePipe = new DatePipe( lang );
     return value? datePipe.transform(value, format) : 'N/A';
   }
 }

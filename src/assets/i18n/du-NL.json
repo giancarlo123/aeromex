@@ -42,12 +42,16 @@
   "important": "Belangrijk",
   "nextToCounter": "Om uw bagage verder te controleren, gaat u naar de balie.",
   "CONTINUE": "DOORGAAN",
+  "Total": "Totaal",
   "goBack": "GA TERUG",
   "iAgree": "IK GA AKKOORD",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Voer uw bestemming, vliegveld of vluchtnummer in",
     "name": "Naam",
     "last_name": "Achternaam"
+  },
+  "footer": {
+    "Check-in": "Check-in"
   },
   "flightInfo": {
     "cancelled": "Deze vlucht is geannuleerd. Vraag om hulp bij een balie van Aeroméxico.",
