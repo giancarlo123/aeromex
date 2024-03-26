@@ -44,6 +44,7 @@
   "goBack": "返回",
   "iAgree": "我同意",
   "CONTINUE": "繼續",
+  "PAY": "付款",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "输入目的地、机场或航班号",
     "name": "姓名",
@@ -411,10 +412,10 @@
       "bag_document":  "件托运行李",
       "no_bag_document": "沒有托運行李",
       "not_eligible": "不可在售票处办理登机。请前往柜台。",
-      "premiere": "Premiere {{seat}}",
-    "am_plus": "AM Plus {{seat}}",
-    "preferred": "优选 {{seat}}",
-    "regular_seat": "普通座位 {{seat}}",
+      "premiere": "Premiere",
+    "am_plus": "AM Plus",
+    "preferred": "优选",
+    "regular_seat": "普通座位",
     "regular_seat_include": "包含普通座位"
     }
   },

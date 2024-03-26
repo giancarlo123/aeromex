@@ -45,6 +45,7 @@
   "goBack": "GO BACK",
   "iAgree": "I AGREE",
   "CONTINUE": "CONTINUE",
+  "PAY": "PAY",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Enter destination, airport or flight number",
     "name": "Name",
@@ -567,11 +568,11 @@
       "bag_document": "Checked baggage",
       "no_bag_document": "No checked baggage",
       "not_eligible": "Not eligible to check-in at the kiosk\nPlease see an agent at the counter",
-      "premiere": "Premiere {{seat}}",
-      "am_plus": "AM Plus {{seat}}",
-      "preferred": "Preferential {{seat}}",
-      "regular_seat": "Regular seat {{seat}}",
-      "regular_seat_include": "Regular seat included {{seat}}"
+      "premiere": "Premiere",
+      "am_plus": "AM Plus",
+      "preferred": "Preferential",
+      "regular_seat": "Regular seat",
+      "regular_seat_include": "Regular seat included"
     }
   },
   "usPerson": {

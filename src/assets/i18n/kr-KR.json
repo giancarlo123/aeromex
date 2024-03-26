@@ -46,6 +46,7 @@
   "continueOrAddBags": "계속하거나 수하물을 추가하십시오",
   "continueToBagsPrePaid": "추가 수하물을 계속하십시오",
   "CONTINUE": "계속하다",
+  "PAY": "지불하십시오",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "목적지, 공항 또는 비행 번호를 입력하십시오",
     "name": "이름",
@@ -504,11 +505,11 @@
       "bag_document":  "체크한 수하물",
       "no_bag_document": "위탁수하물 없음",
       "not_eligible": "발권기에서 체크인할 수 없습니다. 카운터로 이동하십시오.",
-      "premiere":  "Premiere {{seat}}",
-      "am_plus":  "AM Plus {{seat}}",
-      "preferred":  "Preferente {{seat}}",
-      "regular_seat": "일반 좌석 {{seat}}",
-      "regular_seat_include":  "일반좌석 포함 {{seat}}"
+      "premiere":  "Premiere",
+      "am_plus":  "AM Plus",
+      "preferred":  "Preferente",
+      "regular_seat": "일반 좌석",
+      "regular_seat_include":  "일반좌석 포함"
     }
   },
   "modalPremierDisclaimer": {

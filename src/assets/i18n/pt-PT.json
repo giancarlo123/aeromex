@@ -44,6 +44,7 @@
   "goBack": "VOLTAR",
   "iAgree": "CONCORDO",
   "CONTINUE": "CONTINUAR",
+  "PAY": "PAGAR",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Insira o destino, o aeroporto ou o número do voo",
     "name": "Nome",
@@ -411,11 +412,11 @@
       "bag_document": "Bagagem despachada",
       "no_bag_document": "Sem bagagem despachada",
       "not_eligible": "Não elegível para check-in automático\nPor favor, dirija-se a um agente no balcão",
-      "premiere": "Premiere {{seat}}",
-      "am_plus": "AM Plus {{seat}}",
-      "preferred": "Preferencial {{seat}}",
-      "regular_seat": "Assento regular {{seat}}",
-      "regular_seat_include": "Assento regular incluído {{seat}}"
+      "premiere": "Premiere",
+      "am_plus": "AM Plus",
+      "preferred": "Preferencial",
+      "regular_seat": "Assento regular",
+      "regular_seat_include": "Assento regular incluído"
     }
   },
   "modalPremierDisclaimer": {
