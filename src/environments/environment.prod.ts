@@ -3,6 +3,7 @@ export const environment = {
   cmsUrl: 'https://live-content-stage.pantheonsite.io',
   urlApi: 'https://cert-am-kiosk.amlab7.com/checkIn',
   urlWeb: 'https://mad.amlab7.com',
+  cmsV2:  'https://mad.amlab7.com/cms/api/v2',
   // urlWeb: 'https://www.aeromexico.com',
   languages: {
     'es-MX': 'Español',
