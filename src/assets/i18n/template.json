@@ -48,7 +48,9 @@
     "date": "",
     "board": "",
     "labelOnlyMexican": "",
-    "duration": ""
+    "duration": "",
+    "groundHandling": "",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "",

@@ -64,7 +64,9 @@
     "Hours": "小时",
     "Minute": "分钟",
     "Minutes": "分钟",
-    "On_Time": "准时"
+    "On_Time": "准时",
+    "groundHandling": "你所乘坐的前往{{destination}}的航班，将由其他航空公司代替运营。请前往墨西哥航空公司的前台办理飞往{{destination}}航班的登机手续。为您带来不便，对此我们深表歉意。",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "选择航班",
