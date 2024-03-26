@@ -67,7 +67,9 @@
     "Hour": "heure,",
     "Hours": "heures,",
     "Minute": "minute",
-    "Minutes": "minutes"
+    "Minutes": "minutes",
+    "groundHandling": "Votre vol à destination de {{destination}} est opéré par une autre compagnie aérienne. Veuillez vous rendre au comptoir d'enregistrement afin qu'Aeromexico vous enregistre pour votre vol à destination de {{destination}}. Veuillez nous excuser pour ce dérangement.",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "Sélection de vol",
