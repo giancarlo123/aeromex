@@ -65,7 +65,9 @@
     "Hours": "hours,",
     "Minute": "minute",
     "Minutes": "minutes",
-    "On_Time": "On Time"
+    "On_Time": "On Time",
+    "groundHandling": "Your departure flight from {{destination}} is operated by another airline. Please go to the check-in counter for Aeromexico to check-in for your trip from {{destination}}. We apologize for this inconvenience",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "Flight selection",

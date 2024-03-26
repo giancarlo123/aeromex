@@ -34,6 +34,7 @@ export class PnrLookUpMapper {
             reservation = new Reservation({pnrCode: pnrLookUp.pnr, cart, leg: bookedLeg, kioskLocation});
             reservation.autoCheckin = pnrLookUp.autoCheckin;
             reservation.flightItineraryType = pnrLookUp.flightItineraryType;
+            reservation.tsaRequired = pnrLookUp.tsaRequired
             if (pnrLookUp.corporateRecognition) {
               reservation.corporateRecognition = pnrLookUp.corporateRecognition;
               if (pnrLookUp.corporateRecognition && pnrLookUp.corporateRecognition.logo) {
@@ -65,6 +66,14 @@ export class PnrLookUpMapper {
         reservation = new Reservation({pnrCode: pnrLookUp.pnr, cart, leg, kioskLocation});
         reservation.passengers = [];//[{ ineligibleReasons: [] }];
         reservation.segments = this.buildFlightSegments(cart, leg);
+        reservation.tsaRequired = pnrLookUp.tsaRequired
+        reservation.flightItineraryType = pnrLookUp.flightItineraryType;
+        if (pnrLookUp.corporateRecognition) {
+          reservation.corporateRecognition = pnrLookUp.corporateRecognition;
+          if (pnrLookUp.corporateRecognition && pnrLookUp.corporateRecognition.logo) {
+            pnrLookUp.corporateRecognition.companyLogo =  `${environment.cmsUrl}/sites/default/files/${pnrLookUp.corporateRecognition.spid}.png`
+          }
+        }
         this.reservations.push(reservation);
       }
 

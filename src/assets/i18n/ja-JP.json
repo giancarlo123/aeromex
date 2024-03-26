@@ -64,7 +64,9 @@
     "Hour": "時間",
     "Hours": "時間",
     "Minute": "分",
-    "Minutes": "分"
+    "Minutes": "分",
+    "groundHandling": "お客様のご利用の{{destination}}への便は他の航空会社の運航便に変更されました。アエロメヒコのチェックインカウンターへお越し、{{destination}}への便のチェックインをしてください。 大変ご迷惑をおかけして、申し訳ありません。",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "フライト選択",

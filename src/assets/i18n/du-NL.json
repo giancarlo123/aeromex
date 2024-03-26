@@ -64,7 +64,8 @@
     "Hours": "uur,",
     "Minute": "minuut",
     "Minutes": "minuten",
-    "On_Time": "Op tijd"
+    "On_Time": "Op tijd",
+    "groundHandling": "Uw vlucht naar {{destination}} wordt door een andere vliegtuigmaatschappij uitgevoerd. Ga naar de incheckbalie van Aeromexico om in te checken voor uw vlucht naar {{destination}}. Onze excuses voor het ongemak."
   },
   "flightInfoselect": {
     "section": "Vlucht selectie",

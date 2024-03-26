@@ -21,7 +21,7 @@ export class IdleComponent implements OnInit {
   imgageSantander = `${environment.cmsUrl}/sites/default/files/Santander_Platino.png`;
   title = '';
   subtitle = '';
-  languages: Array<string> = environment.languages;
+  //languages: Array<string> = environment.languages;
   interval: any;
   TimerEnum = TimerEnum;
 

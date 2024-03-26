@@ -64,7 +64,9 @@
     "Hours": "horas e",
     "Minute": "minuto",
     "Minutes": "minutos",
-    "On_Time": "Previsto"
+    "On_Time": "Previsto",
+    "groundHandling": "Seu voo para {{destination}} é operado por outra companhia aérea. Por favor, dirija-se ao balcão de check-in da Aeroméxico e faça o check-in para sua viagem com destino a {{destination}}. Pedimos desculpa pelo transtorno.",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "",

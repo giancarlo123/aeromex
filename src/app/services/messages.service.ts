@@ -113,7 +113,7 @@ export class MessagesService {
       keyboard: false,
       backdrop: false,
     });
-
+    console.log("[ERROR", messageError)
     modalRef.componentInstance.titleError = titleError;
     modalRef.componentInstance.msgError = messageError;
     modalRef.componentInstance.printCard = '';
