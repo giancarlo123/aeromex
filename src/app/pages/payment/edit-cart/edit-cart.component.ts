@@ -71,17 +71,18 @@ export class EditCartComponent implements OnInit {
 
   handleDelete(item) {
     switch(item.type){
-      case "Maleta extra":
+      case "payment.bagsTitle":
         this.cart = this._cartService.removeBagsToCart();
         this.cartPnrUpdate(this._cartService.buildCartBags());
       break;
-      case "Sobre-peso":
+      case "payment.bagsWeight":
         this.cart = this._cartService.removeStackBagsCarryOnExtraWeight();
         //this.cartPnrUpdate(this._cartService.buildCarryOnExraWeight());
       break;
     }
     if(this.cart.items?.length == 0){
-      this._router.navigate(['review-bags/bagSelection']);
+      const url = this._globalService.hasPremierBags() ? "/review-bags/bagsPremier" : "/review-bags/bagSelection";
+      this._router.navigate([url]);
     }
   }
   //#endregion Events

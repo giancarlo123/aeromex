@@ -284,7 +284,8 @@
     "selection": "SELECCIONAR",
     "unavailable": "No disponible",
     "payment_is_due_on_seats_review": "Se debe pagar por algunos asientos. Por favor revisa.",
-    "NEXT_PASSENGER": "Siguiente pasajero"
+    "NEXT_PASSENGER": "Siguiente pasajero",
+    "SeatDescription":"Asiento"
   },
   "bagsSelection": {
     "title": "Revisa tu equipaje documentado",
@@ -452,7 +453,7 @@
     "dataPass": "Ingresar datos manualmente"
   },
   "recidivism": {
-    "recidivism": "Recidencia"
+    "recidivism": "Residencia"
   },
   "visaInfo": {
     "infoPass": "Información de",
@@ -831,7 +832,8 @@
     "overweightregistered": "PESO REGISTRADO",
     "overweightPaid": "SOBREPESO PAGADO",
     "bagsTitle":"Maleta extra",
-    "bagsWeight":"Sobre Peso"
+    "bagsWeight":"Sobre Peso",
+    "seat": "Asiento(s)"
   },
   "cartEdit": {
     "yourCart": "Tu carrito",

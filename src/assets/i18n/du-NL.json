@@ -763,7 +763,8 @@
     "overweightregistered": "REGISTERED WEIGHT",
     "overweightPaid": "OVERWEIGHT PAID",
     "bagsTitle":"Bags extra",
-    "bagsWeight":"Extra weight"
+    "bagsWeight":"Extra weight",
+    "seat": "Stoel"
   },
   "flightStatus": {
     "on_time": "Op tijd",

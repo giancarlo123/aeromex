@@ -289,7 +289,8 @@
     "selection": "SÉLECTIONNER",
     "unavailable": "Non disponible",
     "payment_is_due_on_seats_review": "Vous devez payer pour certaines places. S'il-vous-plaît évaluez.",
-    "NEXT_PASSENGER": "PASSAGER SUIVANT"
+    "NEXT_PASSENGER": "PASSAGER SUIVANT",
+    "SeatDescription":"Siège"
   },
   "bagsSelection": {
     "title": "Vérifiez vos bagages enregistrés",
@@ -853,7 +854,8 @@
     "overweightregistered": "POIDS ENREGISTRÉ",
     "overweightPaid": " SURPOIDS PAYÉ ",
     "bagsTitle":"Bags extra",
-    "bagsWeight":"Extra weight"
+    "bagsWeight":"Extra weight",
+    "seat": "Siège"
   },
   "cartEdit": {
     "yourCart": "Votre panier",

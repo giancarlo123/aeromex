@@ -741,6 +741,7 @@ export interface CorporateRecognitionInt {
   corporateMessage: string;
   logo: boolean;
   preferredSear: boolean;
+  companyLogo?: string;
   spid: string;
 }
 
