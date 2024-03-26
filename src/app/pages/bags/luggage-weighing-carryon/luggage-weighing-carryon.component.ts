@@ -317,7 +317,18 @@ console.log('this.passengerSelected',this.passengerSelected);
 
   onContinue() {
     if (this.weight == 0) {
-      this.saveBagCarryOn();
+      this._bagService.bagCarryOnUpdate( this._globalService.getReservation(), this.reservation.flightSummary.cartId ).subscribe({
+        next: (value) => {
+          this._router.navigate(['/printingBoardinPasses']);
+        },
+        error: (error: ErrorInt) => {
+          // this._message.error({ error: error },error?.error?.code,'',{})
+        },
+        complete: () => {
+  
+        }
+      })
+      // this.saveBagCarryOn();
       
       console.log('Sin equipaje de mano');
     } else if(this.weight > this.limitWeight){
