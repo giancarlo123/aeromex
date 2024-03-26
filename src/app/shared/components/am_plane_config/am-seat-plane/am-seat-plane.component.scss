@@ -26,13 +26,14 @@
 
 button:focus:not(:focus-visible) {
   align-items: center;
-  background: red;
   border: 1px solid #0b2343;
-  border-radius: 50%;
+  // border-radius: 50%;
   display: flex;
   justify-content: center;
-  height: 41px;
-  width: 41px;
+  background-size: 27px;
+  width: 30px;
+  height: 40px;
+  background: url("/assets/images/seat/seat-select.svg");
 }
 
 .premiermodal:focus:not(:focus-visible) {
@@ -44,6 +45,7 @@ button:focus:not(:focus-visible) {
   justify-content: center;
   height: 57px;
   width: 57px;
+
 }
 
 .popover-arrow::after,
