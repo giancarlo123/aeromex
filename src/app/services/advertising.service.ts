@@ -4,7 +4,7 @@ import {Observable} from 'rxjs';
 import {environment} from '@env/environment';
 import { map } from 'rxjs/operators';
 import { AdvertisingMapper } from '@app/mappers'
-import { AdvertisingCmsInt, AdvertisingCmsItems } from '@app/interfaces/advertising.interface';
+import { AdvertisingCmsInt } from '@app/interfaces/advertising.interface';
 
 @Injectable({
   providedIn: 'root'
