@@ -55,7 +55,7 @@ export class EmergencyContactComponent implements OnInit {
     this.contactInfoForm = this.formBuilder.group({
       contactEmergencCheck: [contactEmergency ? contactEmergency.contactEmergencCheck : false],
       contactEmergencyName: [contactEmergency ? contactEmergency.contactEmergencyName : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
-      contactEmergenPhone: [contactEmergency ? contactEmergency.contactEmergenPhone : '', [Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
+      contactEmergenPhone: [contactEmergency ? contactEmergency.contactEmergenPhone : '', [FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
       contactEmergenCountry: [contactEmergency ? contactEmergency.contactEmergenCountry : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
       contactEmergenCountryCode: [contactEmergency ? contactEmergency.contactEmergenCountryCode : ''],
       contactEmergenRelationship: [contactEmergency ? contactEmergency.contactEmergenRelationship : '', [Validators.required]],
@@ -124,7 +124,7 @@ export class EmergencyContactComponent implements OnInit {
       this.contactInfoForm.get('contactEmergenCountry')?.reset();
       this.contactInfoForm.get('contactEmergenRelationship')?.reset();
       contactEmergencyName.setValidators([Validators.required, Validators.pattern(REGEX.CHAR_1_30)])
-      contactEmergenPhone.setValidators([Validators.required, FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')])
+      contactEmergenPhone.setValidators([FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')])
       contactEmergenCountry.setValidators([Validators.required, Validators.pattern(REGEX.CHAR_1_30)])
       contactEmergenRelationship.setValidators([Validators.required])
     }

@@ -38,6 +38,10 @@
   "space": "Espace",
   "startOver": "Recommencer",
   "CONTINUE": "CONTINUER",
+  "PAY": "PAYER",
+  "menuPassengerSelection": {
+    "title": "Que voulez-vous faire?"
+  },
   "Total": "Totale",
   "close": "Fermer",
   "accept": "Accepter",
@@ -417,11 +421,11 @@
       "bag_document":  "Bagages enregistrés",
       "no_bag_document": "Aucun bagage enregistré",
       "not_eligible": "Non éligible à l'enregistrement au kiosque\nVeuillez consulter un agent au comptoir",
-      "premiere":  "Premiere {{seat}}",
-      "am_plus":  "AM Plus {{seat}}",
-      "preferred":  "Préférentiel {{seat}}",
-      "regular_seat": "Siège régulier {{seat}}",
-      "regular_seat_include":  "Siège régulier inclus {{seat}}"
+      "premiere":  "Premiere",
+      "am_plus":  "AM Plus",
+      "preferred":  "Préférentiel",
+      "regular_seat": "Siège régulier",
+      "regular_seat_include":  "Siège régulier inclus"
     }
   },
   "modalPremierDisclaimer": {
