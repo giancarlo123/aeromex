@@ -10,7 +10,7 @@ import { SharedModule } from "@shared/shared.module";
 import { CommonModule } from "@angular/common";
 import { ATBPrinterDeviceService } from "@services/devices";
 import { CodesError, TypesErrors } from '@app/enums/errors.enum';
-import { Subscription } from 'rxjs';
+import { Subscription} from 'rxjs';
 import { MessagesService } from '@app/services/messages.service';
 import { unsubscribe } from '@app/utils';
 import { FARES_FAMILY } from '@app/enums';
@@ -44,6 +44,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   subs: Subscription[] = [];
   passengerSelected: Passenger[];
   fareFamily: FARES_FAMILY;
+  interval;
   //#endregion Vars
 
 
@@ -85,14 +86,25 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       this.printBoardinPasses();
       console.log("[isOK]", this.ATBDevice.isOK())
       if(!this.ATBDevice.isOK()) {
-        setTimeout(() => {
-          this.showFooter = true;
-          this.showPrintingBoardingPasess = false;
-        }, 7000);
+        this.apiLookupPNR(this.reservation.pnr);
+        /*this.interval = setInterval(() => {
+          console.log(`${this.boarginPassesInfo.currentNum }/${this.boarginPassesInfo.total}`)
+          if (this.boarginPassesInfo.currentNum < this.boarginPassesInfo.total){
+            this.boarginPassesInfo.currentNum++;
+          }
+          else {
+            setTimeout(()=> {
+              this.apiLookupPNR(this.reservation.pnr);
+
+            }, 5000)
+
+          }
+        }, 5000 );*/
       }
     }
-
-    this.apiLookupPNR(this.reservation.pnr);
+    else {
+      this.apiLookupPNR(this.reservation.pnr);
+    }
   }
 
   get weatherInfo() {
@@ -139,11 +151,10 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       },
       complete: () => {
         this.loading = false;
-        if(!this.dataBoardingPass) {
-          setTimeout(() => {
+        this.showPrintingBoardingPasess = false;
+        setTimeout(() => {
             this.showFooter = true
           }, 1500);
-        }
       },
     });
     this.subs.push(suscribeMember);
@@ -177,18 +188,20 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
     const sub = this.ATBDevice.listen().subscribe({
       next: (res) => {
         if (res.message === "ticketPrinted") {
-          this.boarginPassesInfo.currentNum = res.value.current
+          this.boarginPassesInfo.currentNum = res.value.current;
         }
       },
       error: error => { },
       complete: () => {
         console.log("[end printing]")
         setTimeout(() => {
-          this.showPrintingBoardingPasess = false;
-          setTimeout(() => {
-
-            this.showFooter = true
-          }, 1000);
+          if(this.interval) {
+            clearInterval(this.interval);
+            this.interval = null;
+          }
+          setTimeout(()=> {
+            this.apiLookupPNR(this.reservation.pnr);
+          });
         },0 );
       }
     })

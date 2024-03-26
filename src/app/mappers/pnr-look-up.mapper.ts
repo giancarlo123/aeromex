@@ -11,6 +11,7 @@ import { Segment } from "@app/models/cart/segment.model";
 import { Infant } from "@app/models/infant.model";
 import { Passenger } from "@app/models/passenger.model";
 import { Reservation } from "@app/models/reservation.model";
+import {environment} from "@env/environment";
 
 export class PnrLookUpMapper {
 
@@ -35,6 +36,9 @@ export class PnrLookUpMapper {
             reservation.flightItineraryType = pnrLookUp.flightItineraryType;
             if (pnrLookUp.corporateRecognition) {
               reservation.corporateRecognition = pnrLookUp.corporateRecognition;
+              if (pnrLookUp.corporateRecognition && pnrLookUp.corporateRecognition.logo) {
+                pnrLookUp.corporateRecognition.companyLogo =  `${environment.cmsUrl}/sites/default/files/${pnrLookUp.corporateRecognition.spid}.png`
+              }
             }
             reservation.segments = this.buildFlightSegments(cart, bookedLeg);
             reservation.passengers = this.buildPassengers(cart);
