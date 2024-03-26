@@ -286,6 +286,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
     this.currentBag.isExtraWeight = false;
     this.currentBag.weightBag = this.weight;
     this.currentBag.used = true;
+console.log('this.passengerSelected',this.passengerSelected);
 
     this.getIssueBagTag(this.currentPassenger,this.currentBag,this.reservation.flightSummary.cartId)
     /*if (this.currentNumberWeightBag < this.passengerSelected?.length) {
@@ -293,7 +294,19 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
       this.getCurrentPassenger();
       this.getCurrentBag();
       this.weight = 0;
-    } else {
+    } else if(this.weight == 0) {
+      this._bagService.bagCarryOnUpdate( this._globalService.getReservation(), this.reservation.flightSummary.cartId ).subscribe({
+        next: (value) => {
+          this._router.navigate(['/printingBoardinPasses']);
+        },
+        error: (error: ErrorInt) => {
+          // this._message.error({ error: error },error?.error?.code,'',{})
+        },
+        complete: () => {
+  
+        }
+      })
+     
       console.log('Ultimo pasajero');
     }*/
   }
@@ -304,8 +317,20 @@ export class LuggageWeighingCarryOnComponent implements OnInit {
 
   onContinue() {
     if (this.weight == 0) {
+      this._bagService.bagCarryOnUpdate( this._globalService.getReservation(), this.reservation.flightSummary.cartId ).subscribe({
+        next: (value) => {
+          this._router.navigate(['/printingBoardinPasses']);
+        },
+        error: (error: ErrorInt) => {
+          // this._message.error({ error: error },error?.error?.code,'',{})
+        },
+        complete: () => {
+  
+        }
+      })
+      // this.saveBagCarryOn();
+      
       console.log('Sin equipaje de mano');
-      this.saveBagCarryOn();
     } else if(this.weight > this.limitWeight){
       /* this.saveExtraWeightGoPay();
       this._router.navigate(['/payment/paymentSelect']); */

@@ -27,6 +27,7 @@ export class AmFooterComponent implements OnInit {
   @Input() currentNumberWeightBag = 1;
   @Input() totalFooter = 0;
   @Input() currencyCode: string = 'MXN';
+  @Input() backGroundColorButton: string = 'am-button-red';
 
   @Output() private addToCar: EventEmitter<any>;
   @Output() private back: EventEmitter<any>;

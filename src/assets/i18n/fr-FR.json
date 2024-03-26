@@ -811,6 +811,12 @@
     "documented": "VALISES DOCUMENTÉES",
     "final": "DESTINATION FINALE"
   },
+  "baggageDropOffCarryOn": {
+    "title": "Vous êtes prêt !",
+    "subtitle": "Merci de remettre vos bagages au conseiller<br> situé sur place  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "VALISES DOCUMENTÉES",
+    "final": "DESTINATION FINALE"
+  },
   "frequent-flyer":{
     "listPassenger":{
       "title": "Programme de fidélisation",

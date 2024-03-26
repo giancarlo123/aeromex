@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbActiveModal, ModalDismissReasons, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import {LanguagesInt} from '@interfaces/';
+import { BehaviorSubject } from 'rxjs';
+import { GlobalsService } from '@app/services/globals.service';
 
 @Component({
   selector: 'app-languages-modal',
@@ -15,7 +17,8 @@ export class LanguagesModalComponent implements OnInit {
   closeResult = '';
   constructor(
     private modalService: NgbModal,
-    public modal: NgbActiveModal
+    public modal: NgbActiveModal,
+    private _globalService: GlobalsService
   ) { }
 
   ngOnInit(): void {
@@ -28,7 +31,9 @@ export class LanguagesModalComponent implements OnInit {
     });
   }
   onSelected(select: LanguagesInt): void {
+    const {id} = select;
     console.info(select)
+    this._globalService.language$.next(id.replace("-", "_"))
     this.modal.close()
     // this.modalService.dismissAll();
   }

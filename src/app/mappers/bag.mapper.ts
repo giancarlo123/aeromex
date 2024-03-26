@@ -1,10 +1,10 @@
-import {Passenger} from "@app/models";
+import {Passenger, Reservation} from "@app/models";
 import {
   BagAncillarieInt,
   BagPassangerInt,
   ExtrasBagsAncillarieInt,
   AncillariesCartInt,
-  CartRequestPNRInt, BookedCartInt, AncillaryCartInt
+  CartRequestPNRInt, BookedCartInt, AncillaryCartInt, BookedCartCarryOnInt
 } from "@interfaces/*";
 import {StatusBag} from "@app/enums";
 import {ResponsePNRUdateInt} from "@app/interfaces/responsePNRUpdate.interface";
@@ -83,6 +83,45 @@ export class BagMapper {
       warning,
       passenger,
     }
+  }
+
+  mapCarryOnBagRquest(resevation: Reservation): CartRequestPNRInt {
+    const selected = resevation.passengers.filter(x => x.id)
+    .filter((p) => p.checkinSelected)
+    .map((p) => {
+      return {
+        _meta: {
+          class: 'BookedTraveler',
+        },
+        id: p.id,
+        isSelectedToCheckin: true,
+        carryOnChecked: p.carryOnChecked === 1 && p.isCarryOnDroppedOff == false ? true : false,
+        ancillaries: null,
+        segmentChoices: null,
+      }
+    });
+    
+
+    // const bookedCartInts: BookedCartCarryOnInt[] = [{
+    //   _meta: {
+    //     class: 'BookedTraveler',
+    //   },
+    //   id: passenger.id,
+    //   isSelectedToCheckin: true,
+    //   carryOnChecked: passenger.carryOnChecked === 1 && passenger.isCarryOnDroppedOff == false ? true : false,
+    //   ancillaries: null,
+    //   segmentChoices: null,
+    // }]
+
+    let postData: CartRequestPNRInt = {
+      cartId: null,//this.reservation.flightSummary.cartId,
+      travelerInfo: {
+        _collection: selected,
+        _meta: { class: 'BookedTravelerCollection' }
+      },
+      _meta: { class: 'CartPNRUpdate' }
+    };
+    return postData;
   }
 
 }
