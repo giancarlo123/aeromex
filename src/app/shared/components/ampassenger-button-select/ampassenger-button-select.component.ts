@@ -40,15 +40,18 @@ export class AmpassengerButtonSelectComponent implements OnInit {
 
   getCopyBagsUsed(quantity): string {
     return quantity > 0 ? 'passengerSelection.passengerButton.bag_document': 'passengerSelection.passengerButton.no_bag_document';
-
   }
+
   getSeatFare(codeSeat) {
-    const getSeatInformation = this.seatMap[0]?.getInfoSeat(codeSeat)
+    const getSeatInformation = this.seatMap[0]?.getInfoSeat(codeSeat);
     this.getInformationSeat(getSeatInformation);
   }
 
   getInformationSeat(seat) {
-    this.seatCode = seat.code
+    console.log('seat ----- ', seat);
+    
+    this.seatCode = seat.code;
+
     if (seat.section == 1) {
       this.iconFareSeat = 'F_PREMIER';
       this.textFareSeatInfo = 'passengerSelection.passengerButton.premiere';

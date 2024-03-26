@@ -45,6 +45,7 @@
   "Total": "Totaal",
   "goBack": "GA TERUG",
   "iAgree": "IK GA AKKOORD",
+  "PAY": "BEZAHLEN",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Voer uw bestemming, vliegveld of vluchtnummer in",
     "name": "Naam",
@@ -424,11 +425,11 @@
       "bag_document":  "Gecontroleerde bagage",
       "no_bag_document": "Geen ingecheckte bagage",
       "not_eligible": "Komt niet in aanmerking voor kiosk-inchecken\n3DuAan4#1612aadpleeg een medewerker aan de balie",
-      "premiere":  "Premiere {{seat}}",
-      "am_plus":  "AM Plus {{seat}}",
-      "preferred":  "Voorkeur {{seat}}",
-      "regular_seat": "gewone zitplaats {{seat}}",
-      "regular_seat_include":  "Inclusief gewone stoel {{seat}}"
+      "premiere":  "Premiere",
+      "am_plus":  "AM Plus",
+      "preferred":  "Voorkeur",
+      "regular_seat": "gewone zitplaats",
+      "regular_seat_include":  "Inclusief gewone stoel"
     }
   },
   "modalPremierDisclaimer": {

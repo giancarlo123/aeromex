@@ -70,7 +70,7 @@
                     {{ getCopyBagsUsed(passanger.bagsUsed?.length) | translate }}
                   </span>
           </div>
-          <div class="animate__animated animate__zoomIn animate__faster">
+          <div class="animate__animated animate__zoomIn animate__faster am-content-seat">
             <img
               *ngIf="passanger.checkinSelected"
               class="am-image-icon-seat"
@@ -81,9 +81,9 @@
               class="am-image-icon-seat"
               src="./assets/images/fares/{{iconFareSeat}}_w.svg"
               alt="text">
-            <span [ngClass]="fareFamilyTextColor">
-                  <!--  {{textFareSeatInfo | translate: {seat: seatCode} }} -->
-             </span>
+            <span class="am-text-seat" [ngClass]="fareFamilyTextColor">
+              {{ textFareSeatInfo | translate }} <span>{{ seatCode }}</span>
+            </span>
           </div>
         </div>
       </div>
