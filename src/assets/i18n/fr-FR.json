@@ -847,7 +847,8 @@
     "overweightregistered": "POIDS ENREGISTRÉ",
     "overweightPaid": " SURPOIDS PAYÉ ",
     "bagsTitle":"Bags extra",
-    "bagsWeight":"Extra weight"
+    "bagsWeight":"Extra weight",
+    "seat": "Siège"
   },
   "cartEdit": {
     "yourCart": "Votre panier",
