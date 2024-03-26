@@ -158,7 +158,7 @@ export class CartService {
       seatsToPay.forEach(x => total += x?.currency?.total || 0);
 
       this.addItem({
-        type: 'Asiento',
+        type: 'payment.seat',
         quantity: seatsToPay?.length,
         subtotal: total,
         currencyCode: this.cart?.currencyCode

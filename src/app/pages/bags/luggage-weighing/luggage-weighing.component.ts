@@ -222,7 +222,8 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   }
 
   onBack() {
-    this._router.navigate(['/review-bags/bagSelection']);
+    const url = this._globalService.hasPremierBags() ? "/review-bags/bagsPremier" : "/review-bags/bagSelection";
+    this._router.navigate([url]);
   }
 
   onContinue() {
