@@ -5,6 +5,7 @@ import {TranslateService} from "@ngx-translate/core";
 import {ApiService} from "@services/api.service";
 import {PassengerService} from "@services/passenger.service";
 import {ATBPrinterDeviceService} from "@services/devices";
+import { FlightSummary, Reservation } from '@app/models';
 
 @Component({
   selector: 'app-printing-boarding-passes2',
@@ -14,6 +15,8 @@ import {ATBPrinterDeviceService} from "@services/devices";
 export class PrintingBoardingPasses2Component implements OnInit {
   showHeader = false
   showFooter = false
+  flightSummary: FlightSummary;
+  reservation: Reservation;
 
   constructor(private _router: Router,
               private _globalService: GlobalsService,
@@ -24,6 +27,8 @@ export class PrintingBoardingPasses2Component implements OnInit {
 ) { }
 
   ngOnInit(): void {
+    this.reservation = this._globalService.getReservation();
+    this.flightSummary = this.reservation.flightSummary;
       this.showHeader = true
       this.showFooter = true
   }
