@@ -284,7 +284,8 @@
     "selection": "选择",
     "unavailable": "不可用",
     "payment_is_due_on_seats_review": "部分座位已可付款。敬请核对。",
-    "NEXT_PASSENGER": "下一名乘客"
+    "NEXT_PASSENGER": "下一名乘客",
+    "SeatDescription":"Seat"
   },
   "bagsSelection": {
     "title": "核对您的托运行李",
@@ -825,7 +826,8 @@
     "overweightregistered": "注册重量",
     "overweightPaid": "超重费已交付",
     "bagsTitle":"Bags extra",
-    "bagsWeight":"Extra weight"
+    "bagsWeight":"Extra weight",
+    "seat": "座位"
   },
   "cartEdit": {
     "yourCart": "你的購物車",
