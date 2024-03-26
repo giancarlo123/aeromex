@@ -12,31 +12,31 @@
   <div class="AMPrintingBoardingPasses_information">
     <div>
       <p>
-        Sala
+        {{ 'boardingPasses.gate' | translate }}
       </p>
       <p>
-        AM 0918
-      </p>
-    </div>
-    <div>
-      <p>
-        Vuelo
-      </p>
-      <p>
-        73
+        {{ flightSummary.boardingGate }}
       </p>
     </div>
     <div>
       <p>
-        Abordaje
+        {{ 'boardingPasses.flight' | translate }}
       </p>
       <p>
-        10:20 AM
+        {{ flightSummary.flightNumber }}
       </p>
     </div>
     <div>
       <p>
-        Clima
+        {{ 'boardingPasses.flightBoarding' | translate }}
+      </p>
+      <p>
+        {{ flightSummary.boardingTime }}
+      </p>
+    </div>
+    <div>
+      <p>
+        {{ 'boardingPasses.weatherIn' | translate }}
       </p>
       <p>
         <img src="./assets/images/weather/Sun.svg" alt="Soleado"> 8 C° - 23 °C
