@@ -1,6 +1,6 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
-import { FLOW_FOOTER } from '@enums/index';
+import { FLOW_FOOTER, TypeBagsWeight } from '@enums/index';
 import {BagtagprinterDeviceService} from "@services/devices/bagtagprinter-device.service";
 import {pectabBagTag} from "@utils/functions/pecTab";
 import {BagsService} from "@services/bags.service";
@@ -62,6 +62,7 @@ export class PrintBagTagComponent implements OnInit, OnDestroy {
     setTimeout( ()=>{
       this.printingTag = false;
       this.currentBagTag.used = true
+      // .this._router.navigate(['review-bags/bagsCarryoOnDropOffResult'])
       if(currentBag.isExtraWeight){
         this._cartService.setBagExtraWeight(undefined,undefined); //se limpia la maleta extraWeight
       }
@@ -75,11 +76,16 @@ export class PrintBagTagComponent implements OnInit, OnDestroy {
 
   onContinue() {
     const hasPassengers = this.hasPassenger;
-    if(hasPassengers) {
+    const carryOn = this.currentBagTag.typeBagWeight == TypeBagsWeight._10KG  ||  this.currentBagTag.typeBagWeight == TypeBagsWeight._15KG;
+    if(hasPassengers && !carryOn) {
       this._router.navigate(['/review-bags/luggageWeighing'])
+    }else if(hasPassengers && carryOn) {
+      this._router.navigate(['/review-bags/luggageWeighingCarryOn'])
     }
-    else {
+    else if(!hasPassengers && !carryOn) {
       this._router.navigate(['/review-bags/bagsDropOffResult'])
+    }else if(!hasPassengers && carryOn) {
+      this._router.navigate(['/review-bags/bagsCarryoOnDropOffResult'])
     }
   }
 

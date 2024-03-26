@@ -81,27 +81,30 @@ export class MessagesService {
    opts: OptsErrorModal
    ) {
 
-    const msg = (message && message.error?.error?.msg)  ?? message?.error?.msg ?? '';
-    const uuid = (message && message.error?.error?.uuid) ?? message?.error?.uuid ?? '';
+    const msg = message && message.error?.error?.msg;
+    const uuid = message && message.error?.error?.uuid;
 
    return this.showErrorMessage({code, uuid, subject, msg, opts});
   }
 
   showErrorMessage(params:{code: string, uuid: string, subject: TypesErrors | CodesErrorJSON | string, msg, opts: OptsErrorModal}) {
     const {code, uuid, subject, msg = '', opts} = params
-    let titleError = '';
-    let messageError = '';
+    let titleError = '' as any;
+    let messageError = '' as any;
     if(subject == CodesErrorJSON.ERROR_FROM_JSON) {
       const currentLanguage = this._translateService.currentLang.replace("-", "_")
-      const arrayCode = code && errors.find(x => x.code == code)
-       titleError = arrayCode && arrayCode[currentLanguage].title;
-       messageError = arrayCode && arrayCode[currentLanguage].message;
-    }else if(subject.toString() == '' || subject == null){
-      titleError = '';
+      const arrayCode = code && errors.filter(x => x.code == code)
+       titleError = arrayCode && arrayCode[0][currentLanguage].title;
+       messageError = arrayCode && arrayCode[0][currentLanguage].message;
+    }else if(subject === '' || subject === null){
+      titleError = 'errorMsj.generic_header';
       messageError = msg;
-    } else {
+    } else if(getTextError(subject) !== ''){
       titleError = getTextError(subject).title;
       messageError = getTextError(subject).text;
+    } else {
+      titleError = 'errorMsj.generic_header';
+      messageError = subject;
     }
 
     const modalRef = this.modalService.open(ErrorsModalComponent, {

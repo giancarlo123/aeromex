@@ -802,6 +802,12 @@
     "documented": "受託されたお荷物",
     "final": "最終目的地"
   },
+  "baggageDropOffCarryOn": {
+    "title": "手続き終了",
+    "subtitle": "アドバイザーにお荷物をお渡しください<br> の地域にあります  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "受託されたお荷物",
+    "final": "最終目的地"
+  },
   "frequent-flyer":{
     "listPassenger":{
       "title": "常連客プログラムを選択",
