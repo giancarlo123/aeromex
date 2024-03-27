@@ -293,7 +293,15 @@
     "unavailable": "Not available",
     "payment_is_due_on_seats_review": "Payment is due for some seats. Please review.",
     "NEXT_PASSENGER": "NEXT PASSENGER",
-    "SeatDescription":"Seat"
+    "SeatDescription":"Seat",
+    "seat_AmPlus": "AM Plus",
+    "seat_FirstClass": "AM Premier",
+    "seat_AmPreferred": "Preferential seating",
+    "seat_coach": "Regular seating",
+    "seat_exitRow": "Emergency exit",
+    "aisle": "Aisle",
+    "middle": "Middle",
+    "window": "Window"
   },
   "bagsSelection": {
     "title": "Check your checked luggage",
