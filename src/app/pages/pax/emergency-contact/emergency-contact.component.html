@@ -47,8 +47,6 @@
                   [label]="'contactEmergency.nameContact'"
                   [nameInput]="'contactEmergencyName'"
                   [textControl]="formCtrl.contactEmergencyName"
-                  classNameIcon="contactInformationMessage"
-                  className="contactInformationMessage"
                   [maxlength]="30"
                 >
                 </am-input-form>
@@ -79,10 +77,8 @@
                   [formControlName]="'contactEmergenPhone'"
                   [errorRequired]="'paxForms.contactInformation.contactEmail'"
                   [textControl]="formCtrl.contactEmergenPhone"
-                  className="contactInformationMessage"
                   [formGroup]="contactInfoForm"
                   [nameInput]="'contactEmergenPhone'"
-                  classNameIcon="contactInformationMessage"
                   [label] = "'contactEmergency.phone'"
                   styleInput="width: 24%"
                   (dataPhoneInformation)="setDataPhone($event)"
@@ -95,8 +91,6 @@
               [formGroup]="contactInfoForm"
               [label] = "'contactEmergency.relationship'"
               [nameInput] = "'contactEmergenRelationship'"
-              classNameIcon="contactInformationMessage"
-              className="contactInformationMessage"
               [textControl]="formCtrl.contactEmergenRelationship"
               [nameList]="'relationType'"
             ></am-input-form>
