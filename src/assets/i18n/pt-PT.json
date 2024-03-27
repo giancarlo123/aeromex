@@ -293,7 +293,15 @@
     "unavailable": "Indisponível",
     "payment_is_due_on_seats_review": "Alguns assentos exigem pagamento. Por favor, revise.",
     "NEXT_PASSENGER": "PRÓXIMO PASSAGEIRO",
-    "SeatDescription":"Seat"
+    "SeatDescription":"Seat",
+    "seat_AmPlus": "AM Plus",
+    "seat_FirstClass": "AM Premier",
+    "seat_AmPreferred": "Assentos preferenciais",
+    "seat_coach": "Assento regular",
+    "seat_exitRow": "Saída de emergência",
+    "aisle": "do Corredor na",
+    "middle": "Meio",
+    "window": "da Janela na"
   },
   "bagsSelection": {
     "title": "Reveja sua bagagem despachada",
@@ -389,12 +397,12 @@
   "fares": {
     "Basic": {
       "fareBasicBenefit": "Item pessoal e bagagem de mão de",
-      "fareFamily": "Básica",
+      "fareFamily": "Básico",
       "fareBasicSeat": "Seleção de assento regular com custo"
     },
     "Classic": {
       "fareClassicBenefit": "Item pessoal e bagagem de mão de",
-      "fareFamily": "Clássica",
+      "fareFamily": "Clássico",
       "fareClassicSeat": "Seleção de assento regular incluída"
     },
     "AMPlus": {
