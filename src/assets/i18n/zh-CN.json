@@ -46,6 +46,11 @@
   "CONTINUE": "繼續",
   "PAY": "付款",
   "Total": "总计",
+  "finderpnr":{
+    "app": "應用程式",
+    "correo": "確認郵件",
+    "reservation": "您的預訂"
+  },
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "输入目的地、机场或航班号",
     "name": "姓名",
@@ -836,7 +841,7 @@
     "overweightSuccess": "超重费缴纳成功",
     "overweightregistered": "注册重量",
     "overweightPaid": "超重费已交付",
-    "bagsTitle":"Bags extra",
+    "bagsTitle":"額外的行李箱",
     "bagsWeight":"Extra weight",
     "seat": "座位"
   },
