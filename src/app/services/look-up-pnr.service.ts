@@ -75,6 +75,7 @@ export class LookUpPnrService {
           tripSelected = openTrips?.reverse()[0]?.segments[0] || lookUp.reverse()[0].segments[0];
           this._globalService.setSelectedTrip(tripSelected);
           if (openTrips?.length > 1) {
+            this._globalService.isMultiFlights = true;
             this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
           } else {
             this._globalService.setReservation(this.reservation);

@@ -64,13 +64,14 @@ export class InitialComponent implements OnInit, OnDestroy {
       console.log( '[Translate CMS]: ', res );
     }) */
   }
- 
+
   ngOnInit(): void {
-this._globalService.language$.subscribe( {
-  next: (id )=> {
-    this.advertising(id)
-    }
-})
+    this._globalService.isMultiFlights = false;
+    this._globalService.language$.subscribe( {
+      next: (id )=> {
+        this.advertising(id)
+      }
+    })
     this._globalService.clearAll()
     const cmsSuscribe = this.imagesServ.connectCms().subscribe(res => {
       const value = res.upsellmodal[0].upsell;
@@ -176,7 +177,7 @@ this._globalService.language$.subscribe( {
   advertising(lang: string) {
     this._advertising.getAdvertising().subscribe({
       next:(res) => {
-          return this.slidesLang = res[lang] || []; 
+          return this.slidesLang = res[lang] || [];
       },
       error: (err) => {
          this._messages.error(null,null,err.message,
