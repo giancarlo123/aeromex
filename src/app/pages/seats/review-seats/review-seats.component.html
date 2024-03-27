@@ -64,11 +64,14 @@
 
               <div class="d-flex flex-column">
                 <div>
-                  <b>{{ passenger.seats?.[iLeg]?.code }}</b> Window
+                  <b>{{ passenger.seats?.[iLeg]?.code }}</b> {{ validateTypeSeat(passenger.seats?.[iLeg]) | translate }}
                 </div>
                 <div class="d-flex gap-1" *ngIf="passenger.seats?.[0].status == 3">
                   <img alt="" class="am-img-tagSmall" src="../../../../assets/images/tagGreen.svg" />
-                  <div class="fs-16px opacity-60">{{ 'Regular seating' }}</div>
+                  <div class="fs-16px opacity-60">{{ passenger.seats?.[iLeg]?.type| translate }}</div>
+                </div>
+                <div class="d-flex gap-1" *ngIf="passenger.seats?.[0].status != 3">
+                  <div class="fs-16px opacity-60">{{ passenger.seats?.[iLeg]?.type| translate }}</div>
                 </div>
               </div>
             </div>

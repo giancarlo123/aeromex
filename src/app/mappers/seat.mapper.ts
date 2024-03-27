@@ -40,7 +40,8 @@ export class SeatMapsMapper {
       sectionInfo: sectionInfo,
       seatSummary: leg.seatSummary,
       seatSelectionFee: leg.seatSelectionFee,
-      status: leg.status
+      status: leg.status,
+      seatDistributionCollection:leg.seatDistributionCollection
     };
     for (let index = 0; index < sections.length; index++) {
       this.parseSection(sections[index], seatMap, sectionInfo,index);
