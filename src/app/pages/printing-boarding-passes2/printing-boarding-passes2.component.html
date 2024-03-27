@@ -4,11 +4,13 @@
 >
 </app-navbar>
 <div
-  class="AMPrintingBoardingPasses_container d-flex flex-column align-items-center justify-content-center text-am-white" [appAmInactive]="'ch'">
+  class="AMPrintingBoardingPasses_container d-flex flex-column align-items-center justify-content-center text-am-white"
+  appAmInactive="md"
+>
   <div class="AMPrintingBoardingPasses_image">
-    <img src="./assets/images/lugares/monterrey.png" alt="Monterrey">
+    <app-am-image [name]="nameImage" [size]="'am-full'" [animated]="true"></app-am-image>
   </div>
-  <p class="AMPrintingBoardingPasses_title fs-100px fw-regular"> {{ 'boardingPasses.youareCheckedIn' | translate }}</p>
+  <p class="AMPrintingBoardingPasses_title fs-100px fw-regular"> {{ 'boardingPasses.youareCheckedIn' | translate }} </p>
   <div class="AMPrintingBoardingPasses_information">
     <div>
       <p>
@@ -34,19 +36,39 @@
         {{ flightSummary.boardingTime }}
       </p>
     </div>
-    <div>
+    <div *ngIf="dataBoardingPass?.weatherInfo">
       <p>
         {{ 'boardingPasses.weatherIn' | translate }}
       </p>
-      <p>
-        <img src="./assets/images/weather/Sun.svg" alt="Soleado"> 8 C° - 23 °C
+      <p >
+        <img  src="./assets/images/weather/Sun.svg" alt="Soleado">
+        <span *ngIf="dataBoardingPass?.weatherInfo">{{ weatherInfo.text}}</span>
+        <!--8 C° - 23 °C-->
       </p>
     </div>
   </div>
 </div>
+<!-- CORPORATE RECOGNITION   -->
+<div *ngIf="(reservation.corporateRecognition && showFooter) && !showPrintingBoardingPasess"
+     class="AMCorporateRecognition d-flex animate__animated animate__fadeIn w-100 justify-content-center align-items-center bg-am-darkblue text-am-white" >
+  <div class="border-end px-2">
+    <img class="AMCorporateReognition_image" src="./assets/images/shortIcon.svg" alt="Aereomexico">
+  </div>
+  <div class="px-2"
+       *ngIf="reservation.corporateRecognition.logo && reservation.corporateRecognition.spid"
+  >
+    <img class="AMCorporateReognition_image" [src]="reservation.corporateRecognition.companyLogo" alt="Logo" #imageCommpany (error)="onErrorImage($event, imageCommpany)">
+  </div>
+  <div class="px-2">
+    <p class="text-center fs-22px m-0">
+      {{ reservation.corporateRecognition.corporateMessage }}
+    </p>
+  </div>
+</div>
+<app-am-loading *ngIf="loading"></app-am-loading>
 <app-am-footer *ngIf="showFooter"
                [showContinue]="true" [showOptionalButton]="true" [showBack]="true"
-               [textContinue]="'boardingPasses.FINALIZE'" [textOptionalButton]="'boardingPasses.seat'" [textOnBack]="'boardingPasses.drop'"
+               [textContinue]="'boardingPasses.FINALIZE'" [textOptionalButton]="'boardingPasses.print'" [textOnBack]="'boardingPasses.drop'"
                (continue)="onFinalize()" (back)="onBags()" (optinalButton)="onImprint()"
 ></app-am-footer>
 
