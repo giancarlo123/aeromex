@@ -124,7 +124,7 @@ export class FlightInfoComponent implements OnInit {
     return this.selectedTrip.flightStatus;
   }
   onBack() {
-    this.router.navigate(['/pnr-lookup']);
+    this.router.navigate([this.global.isMultiFlights? '/flight-select':'/pnr-lookup']);
   }
 
   getAirports() {

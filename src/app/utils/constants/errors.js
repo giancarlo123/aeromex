@@ -142,6 +142,41 @@ export const errors = [
     }
   },
   {
+    "code": "22530302",
+    "en_US": {
+      "title": "We are sorry!",
+      "message": "We have not found your booking with the information entered. Please check that it is correct and try again. Remember that you have other options to find your booking."
+    },
+    "es_MX": {
+      "title": "¡Lo sentimos!",
+      "message": "No hemos encontrado tu reserva con la información ingresada. Por favor revisa que sea correcta e inténtalo de nuevo. Recuerda que cuentas con otras opciones para encontrar tu reserva"
+    },
+    "ja_JP": {
+      "title": "申し訳ございません。",
+      "message": "入力された情報ではご予約が見つかりませんでした。入力された内容が正しいことをご確認し、もう一度ご入力ください。ご予約を検索する方法はまだ他にもあります。"
+    },
+    "ko_KR": {
+      "title": "미안합니다",
+      "message": "귀하가 입력한 예약정보를 찾을 수 없습니다. 입력하신 정보가 정확한지 확인하시고 새로 입력하십시오. 귀하의 예약번호를 찾을 수 있는 다른 옵션이 있다는 사실을 잊지 마십시오."
+    },
+    "zh_CN": {
+      "title": "对不起！",
+      "message": "根据您输入的信息，我们没有找到您的预订。请检查无误后再试或使用其他方式查找预订"
+    },
+    "nl_NL": {
+      "title": "¡Het spijt ons!",
+      "message": "We hebben je reservering niet gevonden met de opgegeven informatie. Controleer of de informatie correct is en probeer het opnieuw. Onthoud dat je andere opties hebt om je reservering te vinden."
+    },
+    "pt_BR": {
+      "title": "Desculpe!",
+      "message": "Não encontramos sua reserva com as informações digitadas. Revise que os dados sejam corretos e tente novamente. Lembre-se que existem diversas opções para encontrar sua reserva."
+    },
+    "fr_FR": {
+      "title": "Désolé !",
+      "message": "Nous n'avons pas trouvé votre réservation avec les informations que vous avez saisies. Veuillez vérifier qu'elles sont correctes et réessayer. N'oubliez pas que vous disposez d'autres moyens pour trouver votre réservation."
+    }
+  },
+  {
     "code": "204131",
     "en_US": {
       "title": "We are sorry!",

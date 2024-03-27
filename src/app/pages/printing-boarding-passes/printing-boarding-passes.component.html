@@ -58,7 +58,7 @@
   <div class="px-2"
        *ngIf="reservation.corporateRecognition.logo && reservation.corporateRecognition.spid"
   >
-    <img class="AMCorporateReognition_image" [src]="reservation.corporateRecognition.companyLogo" alt="Logo">
+    <img class="AMCorporateReognition_image" [src]="reservation.corporateRecognition.companyLogo" alt="Logo" #imageCommpany (error)="onErrorImage($event, imageCommpany)">
   </div>
   <div class="px-2">
     <p class="text-center fs-22px m-0">
