@@ -815,7 +815,23 @@
       "add": "Agregar"
     },
     "detail":{
-
+      "selectFFProgram": "Selecciona tu programa de viajero frecuente",
+      "invalidSelectFFProgram": "Esta información es requerida,  favor de ingresarla.",
+      "enterFFNumber": "Ingresa tu número de pasajero frecuente",
+      "enterFFCorporateNumber": "Agrega tu número corporativo (opcional)",
+      "invalidNumber": "Número de viajero frecuente inválido",
+      "invalidNumber.5_12_msg": "De 5 a 12 dígitos",
+      "invalidNumber.8_msg": "8 dígitos",
+      "invalidNumber.9_msg": "9 dígitos",
+      "invalidNumber.10_msg": "10 dígitos",
+      "invalidNumber.12_msg": "12 dígitos",
+      "invalidNumber.13_msg": "13 dígitos",
+      "invalidNumber.4_10_msg": "De 4 a 10 dígitos",
+      "invalidNumber.7_8_msg": "De 7 a 8 dígitos",
+      "invalidNumber.8_10_msg": "De 8 a 10 dígitos",
+      "invalidNumber.9_10_msg": "De 9 a 10 dígitos",
+      "invalidNumber.11_19_msg": "De 11 a 19 dígitos",
+      "invalidNumber.2d_9c_msg": "2 caracteres y 7 dígitos"
     }
   },
   "footer":{
