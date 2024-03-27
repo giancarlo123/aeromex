@@ -14,6 +14,7 @@ import {Subscription} from 'rxjs';
 import {BagsService} from "@services/bags.service";
 import {MessagesService} from "@services/messages.service";
 import { CartService } from '@app/services/cart.service';
+import {AdminService} from "@services/admin.service";
 
 
 @Component({
@@ -44,7 +45,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   extrasWeight: BagAncillarieInt[] = [];
   isDisabledContinue = true;
   textButtonContinue = "CONTINUE";
-
+  scaleEnable =  true;
   //#endregion Vars
 
   constructor(
@@ -57,7 +58,8 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
     private _scaleService: ScaleDeviceService,
     private _bagService: BagsService,
     private _message: MessagesService,
-    private _cartService: CartService
+    private _cartService: CartService,
+    private _admin: AdminService,
   ) {
   }
 
@@ -77,6 +79,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
+    this.scaleEnable = this._admin.admin.scale;
     this.getInitBag();
     this.enableScale();
     this.initListenScale();
@@ -86,10 +89,13 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   getInitBag() {
     this.getCurrentPassenger();
     this.getCurrentBag();
-    this.weight = 0;
+    this.weight = this.scaleEnable? 0: 2 ;
     this.currentBag.isExtraWeight = false;
     this.currentBag.extraWeight = 0;
     this.currentBag.weightDifference = 0;
+    if (!this.scaleEnable){
+      this.isDisabledContinue = false;
+    }
   }
 
   get hasBags20Kg() {
@@ -140,7 +146,9 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   }
 
   enableScale() {
-    this._scaleService.enable();
+    if (this.scaleEnable && this._scaleService.isOk()) {
+      this._scaleService.enable();
+    }
   }
 
   disableScale() {
@@ -148,13 +156,15 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   }
 
   initListenScale() {
-    const subsScale = this._scaleService.listen().subscribe({
-      next: (respWeight) => {
-        this.weight = respWeight;
-        this.readWeight(this.weight);
-      }
-    });
-    this.subs.push(subsScale);
+    if (this.scaleEnable && this._scaleService.isOk()) {
+      const subsScale = this._scaleService.listen().subscribe({
+        next: (respWeight) => {
+          this.weight = respWeight;
+          this.readWeight(this.weight);
+        }
+      });
+      this.subs.push(subsScale);
+    }
   }
 
   printBag() {
