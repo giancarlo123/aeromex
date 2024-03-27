@@ -73,45 +73,47 @@ export class FindByDestinationComponent implements OnInit {
   //#endregion Functions internals
 
   lookupPNR() {
-    this._keyboardServ.destroy();
-    const form = this.destinationFromGroup;
-    const toArray = this.pnrValue.split(' ');
-    const to: string = toArray ? this.pnrValue.split(' ')[toArray.length - 1] : '';
-    console.log(to);
-    const from = 'MEX'
-    const postData = { from, to, fname: this.firstNameValue.toLocaleUpperCase(), lname: this.lastNameValue.toLocaleUpperCase() }
-    this._apiService.lookupPNRByDestination(postData).subscribe({
-      next: this._lookUpPnrService.successLookUpPnr,
-      error: (error: ErrorInt) => {
-        //this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
-        console.log('error ', error, error.error);
+    if(this.formIsInvalid()){
+      this._keyboardServ.destroy();
+      const form = this.destinationFromGroup;
+      const toArray = this.pnrValue.split(' ');
+      const to: string = toArray ? this.pnrValue.split(' ')[toArray.length - 1] : '';
+      console.log(to);
+      const from = 'MEX'
+      const postData = { from, to, fname: this.firstNameValue.toLocaleUpperCase(), lname: this.lastNameValue.toLocaleUpperCase() }
+      this._apiService.lookupPNRByDestination(postData).subscribe({
+        next: this._lookUpPnrService.successLookUpPnr,
+        error: (error: ErrorInt) => {
+          //this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
+          console.log('error ', error, error.error);
 
-        this.loading = false;
-        this.pnrLookupFailureCount++;
-        if (this.pnrLookupFailureCount >= 2) {
-          this._messages.printErrorCard(TypesErrors.PNR_LOOKUP_FAILURE , error?.error);
-        }
-        if (this.isCodeError(error?.error?.code)) {
-          this._messages.error({
-              error:error
-            },error?.error?.code, CodesErrorJSON.ERROR_FROM_JSON,
-            {
-              backgroundColorModal: 'am-light',
-              showButton: true,
-              showIconImage: true,
-              urlIconImage: '../../../../../assets/images/Reload_Search.svg',
-              buttonCopy: 'errorMsj.msj.button',
-              colorFontButton: 'white-font',
-              backGroundButton:'search-bg',
-              fontWeightTitleError: '600'
-            })
-          //this.message.errorMessage({ typesError: TypesErrors.RESERVATION_PNR_NOT_FOUND }, this.setFocusPnr);
-        } else {
-          this._messages.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND }, this.setFocusPnr);
-        }
-      },
-      complete() { }
-    });
+          this.loading = false;
+          this.pnrLookupFailureCount++;
+          if (this.pnrLookupFailureCount >= 2) {
+            this._messages.printErrorCard(TypesErrors.PNR_LOOKUP_FAILURE , error?.error);
+          }
+          if (this.isCodeError(error?.error?.code)) {
+            this._messages.error({
+                error:error
+              },error?.error?.code, CodesErrorJSON.ERROR_FROM_JSON,
+              {
+                backgroundColorModal: 'am-light',
+                showButton: true,
+                showIconImage: true,
+                urlIconImage: '../../../../../assets/images/Reload_Search.svg',
+                buttonCopy: 'errorMsj.msj.button',
+                colorFontButton: 'white-font',
+                backGroundButton:'search-bg',
+                fontWeightTitleError: '600'
+              })
+            //this.message.errorMessage({ typesError: TypesErrors.RESERVATION_PNR_NOT_FOUND }, this.setFocusPnr);
+          } else {
+            this._messages.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND }, this.setFocusPnr);
+          }
+        },
+        complete() { }
+      });
+    }
   }
 
   isCodeError(code: string): code is CodesError {
