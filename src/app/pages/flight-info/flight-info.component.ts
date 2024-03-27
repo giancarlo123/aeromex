@@ -184,7 +184,7 @@ export class FlightInfoComponent implements OnInit {
 
     const { checkinStatus, operatedByAm, arrivalCity,arrivalAirport} = this.reservation.flightSummary
     let destination = arrivalCity || Airports.findAriportByCode(arrivalAirport)?.es_MX;
-    if (checkinStatus.includes('CLOSED_GROUND_HANDLING_BY')) {
+    if (checkinStatus && checkinStatus.includes('CLOSED_GROUND_HANDLING_BY')) {
       this.enableTSA = false;
       const mensaGroundHandling = this.traslateService.instant('flightInfo.groundHandling', {destination})
       this.messages.error({

@@ -46,6 +46,7 @@ export class AmInactiveDirective implements OnDestroy {
     this.seconds = this.seconds + 1;
     if (this.seconds === this.interval) { // 1 minutes
       this._keyboardServ.destroy();
+      this.messages.closeAll();
       const modalRef = this.modalService.open( WaitModalComponent,
         {
           centered: true,
