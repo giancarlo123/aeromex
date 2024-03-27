@@ -34,12 +34,13 @@ export class PremierComponent implements OnInit {
     private _passengerService: PassengerService,
     private _traslateService: TranslateService,
     private _apiService: ApiService
-    ) { }
+    ) {
+      this.readParameter();
+    }
   //#endregion Vars
 
   ngOnInit(): void {
     this.initPage();
-    this.openModalPremierDisclaimer(false);
   }
 
    //#region Functions internals
@@ -49,6 +50,14 @@ export class PremierComponent implements OnInit {
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     this.getAncillaries();
+    if(!this.showBags25Kg){
+      this.openModalPremierDisclaimer(false);
+    }
+  }
+
+  readParameter(){
+    const params = this._router.getCurrentNavigation()?.extras?.state;
+    this.showBags25Kg = params?.showBags25KgPremier || this.showBags25Kg;
   }
 
   get hasBags32Kg(){
