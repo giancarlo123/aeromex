@@ -13,6 +13,13 @@
     height: 350px;
     overflow-y: scroll;
   }
+  .Passport-scan-title{
+    display:inline-block;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 1050px;
+  }
 }
 
 .Passport-scan-description {
