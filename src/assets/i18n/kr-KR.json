@@ -291,7 +291,15 @@
     "unavailable": "사용 불가",
     "payment_is_due_on_seats_review": "일부 좌석의 경우 결제가 완료되어야 합니다. 다시 확인해 주십시오.",
     "NEXT_PASSENGER": "다음 승객",
-    "SeatDescription":"Seat"
+    "SeatDescription":"Seat",
+    "seat_AmPlus": "AM Plus",
+    "seat_FirstClass": "AM Premier",
+    "seat_AmPreferred": "좌석 우대",
+    "seat_coach": "일반 좌석",
+    "seat_exitRow": "비상구",
+    "aisle": "통로",
+    "middle": "중간",
+    "window": "창가"
   },
   "bagsSelection": {
     "title": "위탁하신 수하물을 다시 확인하십시요",

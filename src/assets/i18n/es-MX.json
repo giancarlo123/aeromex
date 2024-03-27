@@ -289,7 +289,15 @@
     "unavailable": "No disponible",
     "payment_is_due_on_seats_review": "Se debe pagar por algunos asientos. Por favor revisa.",
     "NEXT_PASSENGER": "Siguiente pasajero",
-    "SeatDescription":"Asiento"
+    "SeatDescription":"Asiento",
+    "seat_AmPlus": "AM Plus",
+    "seat_FirstClass": "AM Premier",
+    "seat_AmPreferred": "Asiento preferencial",
+    "seat_coach": "Asiento regular",
+    "seat_exitRow": "Salida de emergencia",
+    "aisle": "Pasillo",
+    "middle": "En medio",
+    "window": "Ventana"
   },
   "bagsSelection": {
     "title": "Revisa tu equipaje documentado",

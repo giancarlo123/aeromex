@@ -288,7 +288,15 @@
     "unavailable": "Indisponível",
     "payment_is_due_on_seats_review": "Alguns assentos exigem pagamento. Por favor, revise.",
     "NEXT_PASSENGER": "PRÓXIMO PASSAGEIRO",
-    "SeatDescription":"Seat"
+    "SeatDescription":"Seat",
+    "seat_AmPlus": "AM Plus",
+    "seat_FirstClass": "AM Premier",
+    "seat_AmPreferred": "Assentos preferenciais",
+    "seat_coach": "Assento regular",
+    "seat_exitRow": "Saída de emergência",
+    "aisle": "do Corredor na",
+    "middle": "Meio",
+    "window": "da Janela na"
   },
   "bagsSelection": {
     "title": "Reveja sua bagagem despachada",
