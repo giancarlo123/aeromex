@@ -392,12 +392,12 @@
   "fares": {
     "Basic": {
       "fareBasicBenefit": "개인 물품 및 수하물",
-      "fareFamily": "Básica",
+      "fareFamily": "기초적인",
       "fareBasicSeat": "유료 좌석 선택"
     },
     "Classic": {
       "fareClassicBenefit": "개인 물품 및 수하물",
-      "fareFamily": "Clásica",
+      "fareFamily": "권위 있는",
       "fareClassicSeat": "일반 좌석 선택 포함"
     },
     "AMPlus": {

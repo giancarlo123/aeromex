@@ -393,12 +393,12 @@
   "fares": {
     "Basic": {
       "fareBasicBenefit": "身の回り品および手荷物",
-      "fareFamily": "Básica",
+      "fareFamily": "基本",
       "fareBasicSeat": "有料の通常の座席選択"
     },
     "Classic": {
       "fareClassicBenefit": "身の回り品および手荷物",
-      "fareFamily": "Clásica",
+      "fareFamily": "クラシック",
       "fareClassicSeat": "無料の通常の座席選択"
     },
     "AMPlus": {

@@ -389,12 +389,12 @@
   "fares": {
     "Basic": {
       "fareBasicBenefit": "Item pessoal e bagagem de mão de",
-      "fareFamily": "Básica",
+      "fareFamily": "Básico",
       "fareBasicSeat": "Seleção de assento regular com custo"
     },
     "Classic": {
       "fareClassicBenefit": "Item pessoal e bagagem de mão de",
-      "fareFamily": "Clássica",
+      "fareFamily": "Clássico",
       "fareClassicSeat": "Seleção de assento regular incluída"
     },
     "AMPlus": {
