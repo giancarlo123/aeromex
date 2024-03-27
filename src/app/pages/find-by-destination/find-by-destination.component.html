@@ -17,7 +17,7 @@
                         autocomplete="off"
                         [ngClass]="{'text-am-white': isSelectAirport}"
                         >
-                    <div class="input-group-append"  style="border: unset">
+                   <div class="input-group-append"  style="border: unset">
                         <button
                             class="btn bg-am-ultra-light-blue search-button"
                             type="button"
@@ -100,4 +100,4 @@
         </form>
       </div>
 </section>
-<app-am-footer [showBack]="true" [showContinue]="true" (continue)="lookupPNR()" (back)="onBack()"></app-am-footer>
+<app-am-footer [showBack]="true" [isDisbaleContinue]="formIsInvalid()" [showContinue]="true" (continue)="lookupPNR()" (back)="onBack()"></app-am-footer>
