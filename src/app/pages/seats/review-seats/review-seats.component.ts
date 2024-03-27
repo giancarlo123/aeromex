@@ -2,13 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { SeatPassangerEstatus } from '@app/enums';
 import { TimerEnum } from '@app/enums/timer.enum';
-import { SeatPassanger } from '@app/interfaces';
+import {BoardingPassResponseInt, ErrorInt, SeatPassanger} from '@app/interfaces';
 import { Passenger } from '@app/models/passenger.model';
 import { Reservation } from '@app/models/reservation.model';
 import { GlobalsService } from '@app/services/globals.service';
 import { PassengerService } from '@app/services/passenger.service';
 import { abbreviateString, shortenFfName } from '@app/utils';
 import { TranslateService } from '@ngx-translate/core';
+import {ApiService} from "@services/api.service";
+import {MessagesService} from "@services/messages.service";
 
 @Component({
   selector: 'app-review-seats',
@@ -39,7 +41,8 @@ export class ReviewSeatsComponent implements OnInit {
   SeatPassangerEstatus = SeatPassangerEstatus;
   statusGlobalSeats: SeatPassangerEstatus;
   totalSeatsPassengers:number;
-
+  dataBoardingPass: BoardingPassResponseInt;
+  loading = false;
   language: string = '';
   missingSomeSeats: any;
   TimerEnum = TimerEnum;
@@ -49,7 +52,9 @@ export class ReviewSeatsComponent implements OnInit {
     private _router: Router,
     private _globalService: GlobalsService,
     private _traslateService: TranslateService,
-    private _passengerService: PassengerService
+    private _apiService: ApiService,
+    private _passengerService: PassengerService,
+    private _messages: MessagesService,
   ) { }
 
   ngOnInit(): void {
@@ -173,9 +178,33 @@ export class ReviewSeatsComponent implements OnInit {
       if(this.hasSeatToPay){
         this._router.navigate(['/payment/paymentSelect']);
       }else{
-        this._router.navigate(['/printingBoardinPasses2']);
+        // this._router.navigate(['/printingBoardinPasses2']);
+        this.toBoardingPasses()
       }
     }
   }
+
+  toBoardingPasses() {
+    // this.toBoardingPassesSuccess({});
+    this.loading = true;
+    const postData = this._globalService.buildReprintBoardingPassInput();
+    this._apiService.reprintBoardingPasses(postData).subscribe({
+      next: this.toBoardingPassesSuccess.bind(this),
+      error: (error: ErrorInt)=>{
+        this._messages.error({error}, error.code, '', {
+          showButton: true,
+          buttonCopy: 'accept',
+          colorFontButton: "white-font"
+        }).finally(()=>{});
+      }
+    })
+  }
+  toBoardingPassesSuccess(response: BoardingPassResponseInt){
+    console.log("[RESPONSE_REPRINT]: ", response)
+    this.loading = false
+    this._globalService.setBoardingPassPrinter((response as BoardingPassResponseInt));
+    this._router.navigate(['/printingBoardinPasses2']);
+  }
+
 }
 // todo: Poner costos  de asientos
