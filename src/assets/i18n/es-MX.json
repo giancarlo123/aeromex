@@ -46,6 +46,11 @@
   "CONTINUE": "CONTINÚE",
   "PAY": "PAGAR",
   "Total": "Total",
+  "finderpnr":{
+    "app": "app",
+    "correo": "Correo de confirmación",
+    "reservation": "Tu reservación"
+  },
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Ingresa la ciudad de destino, aeropuerto o número de vuelo",
     "name": "Nombre",

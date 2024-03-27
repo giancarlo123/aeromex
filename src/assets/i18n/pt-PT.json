@@ -45,6 +45,11 @@
   "iAgree": "CONCORDO",
   "CONTINUE": "CONTINUAR",
   "PAY": "PAGAR",
+  "finderpnr":{
+    "app": "aplicativo",
+    "correo": "E-mail de confirmação",
+    "reservation": "Sua reserva"
+  },
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Insira o destino, o aeroporto ou o número do voo",
     "name": "Nome",
@@ -838,7 +843,7 @@
     "overweightSuccess": "Excesso de peso pago com sucesso",
     "overweightregistered": "PESO REGISTRADO",
     "overweightPaid": "EXCESSO DE PESO PAGO",
-    "bagsTitle":"Bags extra",
+    "bagsTitle":"Mala extra",
     "bagsWeight":"Extra weight",
     "seat": "Assento"
   },

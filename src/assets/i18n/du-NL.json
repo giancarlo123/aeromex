@@ -46,6 +46,11 @@
   "goBack": "GA TERUG",
   "iAgree": "IK GA AKKOORD",
   "PAY": "BEZAHLEN",
+  "finderpnr":{
+    "app": "app",
+    "correo": "Bevestigingsmail",
+    "reservation": "Uw reservatie"
+  },
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Voer uw bestemming, vliegveld of vluchtnummer in",
     "name": "Naam",
@@ -776,7 +781,7 @@
     "overweightSuccess": "Overweight successfully paid",
     "overweightregistered": "REGISTERED WEIGHT",
     "overweightPaid": "OVERWEIGHT PAID",
-    "bagsTitle":"Bags extra",
+    "bagsTitle":"Extra koffer",
     "bagsWeight":"Extra weight",
     "seat": "Stoel"
   },
