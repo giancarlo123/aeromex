@@ -115,12 +115,14 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
     const suscribeMember = this.apiService.lookupPNR(pnr).subscribe({
       next: this._lookUpPnrService.successLookUpPnr,
       error: (error: ErrorInt) => {
+        console.log('error ', error, error.error);
+        
         this.loading = false;
         this.pnrLookupFailureCount++;
         if (this.pnrLookupFailureCount >= 2) {
             this.message.printErrorCard(TypesErrors.PNR_LOOKUP_FAILURE , error?.error,pnr);
         }
-        if (error?.error?.code == CodesError.RESERVATION_PNR_NOT_FOUND) {
+        if (this.isCodeError(error?.error?.code)) {
           this.message.error({
             error:error
           },error?.error?.code, CodesErrorJSON.ERROR_FROM_JSON,
@@ -149,6 +151,11 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
   //#endregion Apis
 
   //#region Events
+
+  isCodeError(code: string): code is CodesError {
+    return Object.values(CodesError).includes(code as CodesError);
+  }
+
   onFindByDestination() {
     this.router.navigate(['/find-destination'])
   }

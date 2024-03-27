@@ -1,4 +1,5 @@
 @import 'variables';
+
 .am-passengers {
   height: 340px;
   margin-top: 100px;
@@ -61,38 +62,41 @@
 }
 
 .am-message-info-init {
-  width: 550px;
-  height: 136px;
   background: rgba(255, 255, 255, 0.1);
-  padding: 30px;
   border-radius: 3px;
+  border: 1px solid $white;
+  color: $white;
+  height: 136px;
   line-height: 1.0625rem;
-  border: 1px solid white;
+  padding: 30px;
+  width: 550px;
 }
 
 .am-message-info-init-ckeck {
-  justify-content: space-between;
-  width: 550px;
-  height: 136px;
-  background: rgb(255, 255, 255);
-  padding: 30px;
+  background: $white;
   border-radius: 3px;
+  border: 1px solid $white;
+  color: $am-blue;
+  height: 136px;
+  justify-content: space-between;
   line-height: 1.0625rem;
-  border: 1px solid white;
+  padding: 30px;
+  width: 550px;
+
   .am-information-club{
-    color: #004990;
+    color: $blue-medium;
   }
   .am-information{
-    color:#004990
+    color: $blue-medium;
   }
   .fs-32px{
-    color: #0B2343;
+    color: $am-blue;
   }
   .fs-18px {
     font-size: 18px;
   }
   .am-text{
-    color:#004990
+    color: $blue-medium;
   }
   .fs-26px {
     font-size: 26px;
@@ -102,13 +106,14 @@
     color:rgba(86, 66, 147, 1);
   }
   .am-image{
-    color: #004990;
+    color: $blue-medium;
   }
   .am-text-NoBags {
     color: rgba(102, 102, 102, 1);
 
   }
 }
+
 .am-message-info-init-ckeck--disable {
   background: $grey-dark;
   opacity: 0.5;
@@ -161,11 +166,11 @@
 
 .checkin-child {
   text-align: center;
-  background-color: #1B8198;
+  background-color: $teal;
   width: 180px;
   height: 30px;
   padding-top: 5px;
-  color: white;
+  color: $white;
 }
 
 .am-information-club{
