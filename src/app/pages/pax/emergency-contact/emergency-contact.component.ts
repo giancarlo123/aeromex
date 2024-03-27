@@ -29,12 +29,18 @@ export class EmergencyContactComponent implements OnInit {
   passengers: Passenger[] = [];
   showModalApplyPassengers: boolean = false;
   dataPhone: phoneContactInt;
+  optionsSelect: SelectModalData = {
+    title: 'modalSelect.residence.title',
+    subtitle: 'modalSelect.residence.subtitle',
+    notice: 'modalSelect.residence.notice',
+    list: this._localDataServ.countries,
+  };
 
   constructor(
     private _router: Router,
     private formBuilder: FormBuilder,
     public keyboardService: AmKeyboardService, private massageServ: MessagesService,
-    private localServ: LocalDataService,
+    private _localDataServ: LocalDataService,
     localeServ: TranslateService,
     private _passengerService: PassengerService,
     private _globalService: GlobalsService) {
@@ -45,7 +51,7 @@ export class EmergencyContactComponent implements OnInit {
 
     this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
     const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
-    if (notApplyAllPassengers ) {
+    if (notApplyAllPassengers) {
       this._passengerService.nextPageIntl()
     }
     const contactEmergency = this.currentPassenger?.paxInfo?.contactEmergency || null;
@@ -56,7 +62,7 @@ export class EmergencyContactComponent implements OnInit {
       contactEmergencCheck: [contactEmergency ? contactEmergency.contactEmergencCheck : false],
       contactEmergencyName: [contactEmergency ? contactEmergency.contactEmergencyName : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
       contactEmergenPhone: [contactEmergency ? contactEmergency.contactEmergenPhone : '', [FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
-      contactEmergenCountry: [contactEmergency ? contactEmergency.contactEmergenCountry : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
+      contactEmergenCountry: [contactEmergency ? contactEmergency.contactEmergenCountry : '', [Validators.required]],
       contactEmergenCountryCode: [contactEmergency ? contactEmergency.contactEmergenCountryCode : ''],
       contactEmergenRelationship: [contactEmergency ? contactEmergency.contactEmergenRelationship : '', [Validators.required]],
     });
@@ -125,7 +131,7 @@ export class EmergencyContactComponent implements OnInit {
       this.contactInfoForm.get('contactEmergenRelationship')?.reset();
       contactEmergencyName.setValidators([Validators.required, Validators.pattern(REGEX.CHAR_1_30)])
       contactEmergenPhone.setValidators([FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')])
-      contactEmergenCountry.setValidators([Validators.required, Validators.pattern(REGEX.CHAR_1_30)])
+      contactEmergenCountry.setValidators([Validators.required])
       contactEmergenRelationship.setValidators([Validators.required])
     }
     contactEmergencyName.updateValueAndValidity();
@@ -141,7 +147,7 @@ export class EmergencyContactComponent implements OnInit {
 
   applyPassenger(value) {
     const passengersSelections = this._passengerService.passengersSelections;
-    if(value){
+    if (value) {
       passengersSelections.forEach(element => {
         element.paxInfo.notApplyAllPassengers = value
         element.paxInfo.contactEmergency = this.contactInfoForm.value
@@ -153,5 +159,10 @@ export class EmergencyContactComponent implements OnInit {
     }
     this.nextPagePassenger()
   }
+
+  /*onChangeCountry(country) {
+    const { country3 } = this.getCountryByName(country);
+    this.contactInfoForm.patchValue({ issuingCountryCode: country3 });
+  }*/
 
 }

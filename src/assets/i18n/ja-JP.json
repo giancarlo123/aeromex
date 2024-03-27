@@ -17,7 +17,7 @@
   "textBaggegeO": "9,600 アエロメヒコ リワード ポイントを獲得",
   "textBaggegeO2": "American Express® Aeroméxico Cards カードをご利用いただくと、この特典やその他の特典をお楽しみいただけます。",
   "textBaggegeO3": "aeromexico.com/american-express-aeromexico でお申し込みください",
-  "textBaggegeO4": "チェックイン",
+  "textBaggegeO4":"Realiza tu check-in",
   "getBordeginPass": "搭乗券を取得します",
   "chooseLanguage": "言語を選択してください",
   "findReservation": "予約を探しましょう",
@@ -45,6 +45,11 @@
   "CONTINUE": "続く",
   "PAY": "お支払い",
   "Total": "合計",
+  "finderpnr":{
+    "app": "アプリ",
+    "correo": "確認メール",
+    "reservation": "ご予約"
+  },
   "nextToCounter": "お手荷物の受託を続けるには、カウンターまでお越しください",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "目的地、空港または便名を入力",
@@ -849,7 +854,7 @@
     "overweightSuccess": "超過料金の支払いに成功",
     "overweightregistered": "登録された重量",
     "overweightPaid": "超過料金払い済み",
-    "bagsTitle":"Bags extra",
+    "bagsTitle":"追加のスーツケース",
     "bagsWeight":"Extra weight",
     "seat": "座席"
   },

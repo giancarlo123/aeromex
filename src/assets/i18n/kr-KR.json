@@ -8,6 +8,7 @@
   "textBaggege": "모든 여행에 추가 여행가방",
   "textBaggege2": "카드로 이 카드와 더 많은 혜택을 받으세요.",
   "textBaggege3": "aeromexico.com/santander에서 신청하세요",
+  "textBaggegeO4":"Realiza tu check-in",
   "textBaggegeM": "더 많은 여행, 더 많은 포인트 보너스",
   "textBaggegeM2": "향후 4개월 동안 여행 시 Aeroméxico 리워드 포인트를 최대 50% 더 받으세요.",
   "textBaggegeM3": "자세한 내용은 aeromexico-rewards/bonus-points-rewards에서 확인하세요.",
@@ -48,6 +49,11 @@
   "CONTINUE": "계속하다",
   "PAY": "지불하십시오",
   "Total": "총계",
+  "finderpnr":{
+    "app": "앱",
+    "correo": "확인 메일",
+    "reservation": "귀하의 예약"
+  },
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "목적지, 공항 또는 비행 번호를 입력하십시오",
     "name": "이름",
@@ -841,7 +847,7 @@
     "overweightSuccess": "과중량 수하물 결제가 성공적으로 완료되었습니다",
     "overweightregistered": "등록된 중량",
     "overweightPaid": "과중량 수수료 결제됨",
-    "bagsTitle":"Bags extra",
+    "bagsTitle":"추가 여행가방",
     "bagsWeight":"Extra weight",
     "seat": "좌석"
   },

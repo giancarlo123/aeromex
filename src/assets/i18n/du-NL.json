@@ -17,7 +17,7 @@
   "textBaggegeO": "Ontvang 9.600 Aeroméxico Rewards-punten",
   "textBaggegeO2": "Met uw American Express® Aeroméxico Cards-kaart ontvangt u deze en meer voordelen.",
   "textBaggegeO3": "Solliciteer op aeromexico.com/american-express-aeromexico",
-  "textBaggegeO4":"Inchecken",
+  "textBaggegeO4":"Realiza tu check-in",
   "getBordeginPass": "Haal je instapkaart",
   "chooseLanguage": "Selecteer je taal",
   "findReservation": "Laten we uw reservering zoeken",
@@ -46,6 +46,11 @@
   "goBack": "GA TERUG",
   "iAgree": "IK GA AKKOORD",
   "PAY": "BEZAHLEN",
+  "finderpnr":{
+    "app": "app",
+    "correo": "Bevestigingsmail",
+    "reservation": "Uw reservatie"
+  },
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Voer uw bestemming, vliegveld of vluchtnummer in",
     "name": "Naam",
@@ -768,7 +773,7 @@
     "overweightSuccess": "Overweight successfully paid",
     "overweightregistered": "REGISTERED WEIGHT",
     "overweightPaid": "OVERWEIGHT PAID",
-    "bagsTitle":"Bags extra",
+    "bagsTitle":"Extra koffer",
     "bagsWeight":"Extra weight",
     "seat": "Stoel"
   },

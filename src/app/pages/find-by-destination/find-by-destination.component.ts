@@ -54,6 +54,7 @@ export class FindByDestinationComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this._globalService.isMultiFlights = false;
     this.destinationFromGroup.get('pnr')?.valueChanges.subscribe(value => this.onChangeAirport(value))
     const passportData = this._globalService.getDataPassportInfoToPnrLookUp()
     if(passportData){

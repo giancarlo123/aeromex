@@ -17,7 +17,7 @@
   "textBaggegeO": "Gagnez 9 600 points Aeroméxico Rewards",
   "textBaggegeO2": "Avec votre carte American Express® Aeroméxico Cards, vous bénéficiez de ces avantages et bien plus encore.",
   "textBaggegeO3": "",
-  "textBaggegeO4":"Enregistrement",
+  "textBaggegeO4":"Realiza tu check-in",
   "getBordeginPass": "Haal uw instapkaart",
   "chooseLanguage": "Choisissez votre langue",
   "findReservation": "Trouvons votre réservation",
@@ -39,9 +39,6 @@
   "startOver": "Recommencer",
   "CONTINUE": "CONTINUER",
   "PAY": "PAYER",
-  "menuPassengerSelection": {
-    "title": "Que voulez-vous faire?"
-  },
   "Total": "Totale",
   "close": "Fermer",
   "accept": "Accepter",
@@ -49,6 +46,11 @@
   "nextToCounter": "Pour continuer à enregistrer vos bagages, rendez-vous au comptoir.",
   "goBack": "RETOUR",
   "iAgree": "J'ACCEPTE",
+  "finderpnr":{
+    "app": "application",
+    "correo": "Courriel de confirmation",
+    "reservation": "Votre réservation"
+  },
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Saisissez une destination, un aéroport ou un numéro de vol",
     "name": "Nom",
@@ -846,7 +848,7 @@
     "overweightSuccess": "Surpoids payé avec succès",
     "overweightregistered": "POIDS ENREGISTRÉ",
     "overweightPaid": " SURPOIDS PAYÉ ",
-    "bagsTitle":"Bags extra",
+    "bagsTitle":"Valise supplémentaire",
     "bagsWeight":"Extra weight",
     "seat": "Siège"
   },

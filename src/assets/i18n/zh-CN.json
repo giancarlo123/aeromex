@@ -8,6 +8,7 @@
   "textBaggege": "您所有旅行的額外行李箱",
   "textBaggege2": "使用您的桑坦德航空卡，您可以獲得此優惠以及更多優惠。",
   "textBaggege3": "請造訪 aeromexico.com/santander 進行申請",
+  "textBaggegeO4":"Realiza tu check-in",
   "textBaggegeM": "",
   "textBaggegeM2": "",
   "textBaggegeM3": "",
@@ -17,7 +18,6 @@
   "textBaggegeO": "",
   "textBaggegeO2": "",
   "textBaggegeO3": "",
-  "textBaggegeO4": "",
   "getBordeginPass": "取得登機證",
   "chooseLanguage": "選擇你的語言",
   "findReservation": "讓我們找出您的預訂",
@@ -46,6 +46,11 @@
   "CONTINUE": "繼續",
   "PAY": "付款",
   "Total": "总计",
+  "finderpnr":{
+    "app": "應用程式",
+    "correo": "確認郵件",
+    "reservation": "您的預訂"
+  },
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "输入目的地、机场或航班号",
     "name": "姓名",
@@ -836,7 +841,7 @@
     "overweightSuccess": "超重费缴纳成功",
     "overweightregistered": "注册重量",
     "overweightPaid": "超重费已交付",
-    "bagsTitle":"Bags extra",
+    "bagsTitle":"額外的行李箱",
     "bagsWeight":"Extra weight",
     "seat": "座位"
   },

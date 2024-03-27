@@ -82,7 +82,8 @@ export class EditCartComponent implements OnInit {
     }
     if(this.cart.items?.length == 0){
       const url = this._globalService.hasPremierBags() ? "/review-bags/bagsPremier" : "/review-bags/bagSelection";
-      this._router.navigate([url]);
+      const state = this._globalService.hasPremierBags() ? {showBags25KgPremier: true} : undefined;
+      this._router.navigate([url],{state});
     }
   }
   //#endregion Events

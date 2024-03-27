@@ -52,10 +52,10 @@ export class AmBagsTableComponent implements OnInit {
 
   // #region Functions internals
   initPage(){
-    this.getStatusGlobalBags();
-    this.getBagsPrePaid();
-    console.log('Passengers ', this.passengers);
-    console.log('values Bags ', this.bags20KGPaid, this.bags25KGPaid, this.bags32KGPaid);
+    if(this.passengers){
+      this.getStatusGlobalBags();
+      this.getBagsPrePaid();
+    }
   }
 
   getStatusGlobalBags(){

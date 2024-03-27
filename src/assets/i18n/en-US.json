@@ -17,7 +17,7 @@
   "textBaggegeO": "Get 9,600 Aeroméxico Rewards Points",
   "textBaggegeO2": "With your American Express® Aeroméxico Cards card receive this and more benefits.",
   "textBaggegeO3": "Apply at aeromexico.com/american-express-aeromexico",
-  "textBaggegeO4": "Check-in",
+  "textBaggegeO4":"Realiza tu check-in",
   "getBordeginPass": "Get you boarding pass",
   "chooseLanguage": "Select your language",
   "findReservation": "Let's find your reservation",
@@ -47,6 +47,11 @@
   "CONTINUE": "CONTINUE",
   "PAY": "PAY",
   "Total": "Total",
+  "finderpnr":{
+    "app": "app",
+    "correo": "Confirmation mail",
+    "reservation": "Your reservation"
+  },
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Enter destination, airport or flight number",
     "name": "Name",

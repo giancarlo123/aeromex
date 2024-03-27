@@ -14,7 +14,7 @@
               appAmKeyboard
               [currentFormGroup]="findForm"
               [isFloat]="false"
-              [isDarkTheme]="true"
+              [isDarkTheme]="false"
               type="text"
               id="find"
               class="form-control input-control"
@@ -46,11 +46,11 @@
   </div>
 
 <app-am-footer
-[themeDark]="true"
+[themeDark]="false"
 [showContinue]="true"
 [showBack]="true"
 [textContinue]="'footer.continue'"
-[textOnBack]="'footer.goBack'"
+[textOnBack]="'goBack'"
 (back)="onClose()"
 (continue)="onContinue()"
 ></app-am-footer>
