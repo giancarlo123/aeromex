@@ -68,10 +68,10 @@ export class GlobalsService {
   reservation: Reservation | null = null;
   selectedSegment: Segment | null = null;
   ancillaries: ExtrasBagsAncillarieInt;
-
+  // private isMultiFlights: boolean = false;
   /* */
   reloadPnr:boolean;
-
+  isMultiFlightsOpt= false;
   constructor(
     private _traslateService: TranslateService,
   ) { }
@@ -346,6 +346,14 @@ export class GlobalsService {
   getSeatMap() {
     const SeatMap = sessionStorage.getItem('SeatMap');
     return SeatMap ? JSON.parse(SeatMap) : {};
+  }
+
+  set isMultiFlights (isMultiple: boolean) {
+    this.isMultiFlightsOpt = isMultiple
+  }
+
+  get isMultiFlights(): boolean {
+    return this.isMultiFlightsOpt
   }
 
 }

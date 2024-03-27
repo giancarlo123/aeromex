@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import {Component, ElementRef, OnDestroy, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
 import { BoardingPassResponseInt, ErrorInt } from '@app/interfaces';
 import { Airports, FlightSummary, Passenger, Reservation } from '@app/models';
@@ -207,6 +207,10 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
     })
     this.subs.push(sub)
 
+  }
+  onErrorImage(event, element: HTMLImageElement) {
+    console.log("[Event]: ", event, element )
+    element.style.display = 'none'
   }
 
   get nameImage() {

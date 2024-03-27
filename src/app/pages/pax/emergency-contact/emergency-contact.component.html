@@ -52,7 +52,7 @@
                   [maxlength]="30"
                 >
                 </am-input-form>
-                <am-input-form *ngIf="!isChecked"
+                <!-- <am-input-form *ngIf="!isChecked"
                   [errorRequired]="'paxForms.destinationAddress.addressDestination'"
                   [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
                   [formControlName]="'contactEmergenCountry'"
@@ -64,7 +64,15 @@
                   className="contactInformationMessage"
                   [maxlength]="30"
                 >
-                </am-input-form>
+                </am-input-form> -->
+                <am-select-form *ngIf="!isChecked"
+                [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+                [formControlName]= "'contactEmergenCountry'"
+                [label] = "'contactEmergency.country'"
+                [placeholder]="'contactEmergency.country'"
+                [textControl]="formCtrl.contactEmergenCountry"
+                [optionsSelect]="optionsSelect"
+                ></am-select-form>
 
           <div *ngIf="!isChecked">
               <app-phone-input
