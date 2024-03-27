@@ -1,59 +1,29 @@
 <div class="am-container text-am-blue-dark animate__animated animate__fadeInUp animate__slow">
-  <!-- appAmInactive -->
-  <div class="FrequentFlyerContent" [appAmInactive]="'md'">
+  <!-- -->
+  <div class="FrequentFlyerContent" [appAmInactive]="'md'" >
     <p class="am-title fs-52px my-3">{{ passenger?.displayName }}</p>
 
     <div class="frequent-flyer-Form">
       <form [formGroup]="formGroup" novalidate>
         <div class="form-row">
           <div class="form-group col-md-12">
-            <!--<label class="fs-22px" for="program">Select your frequent traveler program</label>
-                    <input
-                      type="text"
-                      class="form-control am-input"
-                      id="program"
-                      name="program"
-                      formControlName="program"
-                      [currentFormGroup]="formGroup"
-                      [nameList]="'loyaltyPrograms'"
-                      autocomplete="off"
-                      appAmKeyboard
-                      readonly
-                    >
-                    <span class="am-trigger-select"> <i class="fas fa-caret-down fa-2x"></i></span>
-                    -->
             <am-input-form
               (ngModelChange)="onChangeLoyaltyProgram()"
               [inputFullSize]="true"
-              [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+              [errorRequired]="'frequent-flyer.detail.invalidSelectFFProgram'"
               [formControlName]="'program'"
               [formGroup]="formGroup"
-              [label]="'Select your frequent traveler program'"
+              [label]="'frequent-flyer.detail.selectFFProgram'"
               [nameInput]="'program'"
               classNameIcon="contactInformationMessage"
               [textControl]="formCtrl.program"
               [nameList]="'loyaltyPrograms'"
+              [className]="'am-input'"
             ></am-input-form>
           </div>
         </div>
         <div class="row">
           <div class="form-group col-md-5">
-            <!--<label class="fs-22px" for="frequentFlyer">Frecuent Flyer Number <span class="text-am-medium-gray">(5 to 12 digits)</span></label>
-                  <input
-                    type="number"
-                    class="form-control am-input"
-                    id="frequentFlyer"
-                    name="frequentFlyer"
-                    formControlName="frequentFlyer"
-                    appAmKeyboard
-                    autocomplete="off"
-                    [currentFormGroup]="formGroup"
-                    readonly
-                    [maxlength]="loyaltyProgram?.max || 0"
-                  >
-                  <button class="am-button-clear am-right-clear animate__animated animate__fadeIn"
-                    *ngIf="formGroup.get('frequentFlyer')?.value" (click)="formGroup.get('frequentFlyer')?.setValue(null)">
-                    <i class="fa fa-times"></i></button>-->
             <am-input-form
               [inputFullSize]="true"
               [errorRequired]="
@@ -62,44 +32,28 @@
               [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
               [formControlName]="'frequentFlyer'"
               [formGroup]="formGroup"
-              [label]="'Frecuent Flyer Number (5 to 12 digits)'"
+              [label]="'frequent-flyer.detail.enterFFNumber'"
               [nameInput]="'frequentFlyer'"
               [textControl]="formCtrl.frequentFlyer"
               [maxlength]="30"
               [typeInput]="'number'"
+              [className]="'am-input'"
             >
             </am-input-form>
           </div>
           <div class="form-group col-md-5">
-            <!--<label class="fs-22px" for="corporarteNumber">Corporate number <span class="text-am-medium-gray">(optional)</span></label>
-                  <input
-                    type="text"
-                    class="form-control am-input"
-                    id="corporarteNumber"
-                    name="corporarteNumber"
-                    formControlName="corporarteNumber"
-                    appAmKeyboard
-                    autocomplete="off"
-                    [currentFormGroup]="formGroup"
-                    readonly
-                    [maxlength]="loyaltyProgram?.max || 0"
-                  >
-                  <button class="am-button-clear am-right-clear animate__animated animate__fadeIn"
-                    *ngIf="formGroup.get('corporarteNumber')?.value" (click)="formGroup.get('corporarteNumber')?.setValue(null)">
-                    <i class="fa fa-times"></i></button>-->
             <am-input-form
               [inputFullSize]="true"
-              [errorRequired]="
-                'Esta información es requerida, Por favor ingrésala.'
-              "
+              [errorRequired]="'Esta información es requerida, Por favor ingrésala.'"
               [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
               [formControlName]="'corporarteNumber'"
               [formGroup]="formGroup"
-              [label]="'Corporate number (optional)'"
+              [label]="'frequent-flyer.detail.enterFFCorporateNumber'"
               [nameInput]="'corporarteNumber'"
               [textControl]="formCtrl.corporarteNumber"
               [maxlength]="30"
               [typeInput]="'number'"
+              [className]="'am-input'"
             >
             </am-input-form>
           </div>

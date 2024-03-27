@@ -1,4 +1,4 @@
-<div class="AmInputForm {{className}}" [formGroup]="formGroup">
+<div class="AmInputForm" [formGroup]="formGroup">
   <div class="AmInputForm-label fs-22px" [ngClass]="{ 'AmInputForm-label--fullSize': inputFullSize }">
       {{ label | translate }}
   </div>
@@ -13,17 +13,18 @@
           [showNav]="true"
           appAmKeyboard
           autocomplete="off"
-          class="form-control"
+          class="form-control {{className}}"
           [maxlength]="maxlength"
           [ngClass]="{
-              'input--error': (textControl?.touched && textControl.invalid)
+              'input--error': (textControl?.touched && textControl.invalid),
+              'am-input': className
           }"
           [type]="typeInput"
           [(ngModel)]="val"
           [nameList]="nameList"
           [readOnly]="readOnly"
       >
-      <img (click)="onDelete()" class="icon-close" *ngIf="!inputFullSize" src="./assets/images/forms/am-delete.svg" alt="delete">
+      <img (click)="onDelete()" class="icon-close animate__animated animate__fadeIn" *ngIf="!inputFullSize" src="./assets/images/forms/am-delete.svg" alt="delete">
       <img class="AmInputForm-arrowRed" *ngIf="showArrowRed" src="./assets/images/arrowRedSelect.svg" alt="arrow">
   </div>
   <app-icon-form-correct

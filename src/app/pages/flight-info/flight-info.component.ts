@@ -181,9 +181,9 @@ export class FlightInfoComponent implements OnInit {
   }
 
   showMessageGroudAndTSA(){
-
-    const { checkinStatus, operatedByAm, arrivalCity,arrivalAirport} = this.reservation.flightSummary
-    let destination = arrivalCity || Airports.findAriportByCode(arrivalAirport)?.es_MX;
+    const { checkinStatus, operatedByAm,departureCity,departureAirport, arrivalCity,arrivalAirport} = this.reservation.flightSummary
+    let origen = arrivalCity || Airports.findAriportByCode(arrivalAirport)?.es_MX;
+    let destination = departureCity || Airports.findAriportByCode(departureAirport)?.es_MX;
     if (checkinStatus && checkinStatus.includes('CLOSED_GROUND_HANDLING_BY')) {
       this.enableTSA = false;
       const mensaGroundHandling = this.traslateService.instant('flightInfo.groundHandling', {destination})
@@ -193,9 +193,8 @@ export class FlightInfoComponent implements OnInit {
             uuid: '',
             msg: mensaGroundHandling
           }
-
         }
-      },'',null,{
+      },'','errorMsj.msj.title',{
         colorFontButton: "white-font",
         buttonCopy: 'footer.continue'
       }).finally(() => {

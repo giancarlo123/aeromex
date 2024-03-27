@@ -105,8 +105,8 @@ export class MessagesService {
       titleError = getTextError(subject).title;
       messageError = getTextError(subject).text;
     } else {
-      titleError = 'errorMsj.generic_header';
-      messageError = subject;
+      titleError = this._translateService.instant(subject as string);
+      messageError = msg;
     }
 
     const modalRef = this.modalService.open(ErrorsModalComponent, {
