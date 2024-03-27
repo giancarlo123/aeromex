@@ -1,8 +1,10 @@
 import {Component, OnInit} from '@angular/core';
+import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {Router} from '@angular/router';
 import {FARES_FAMILY, GROUP_CODE, SeatPassangerEstatus, StatusBag, TypeBagsWeight} from '@app/enums';
 import {BagAncillarieInt, BagPassangerInt, BoardingPassResponseInt, ErrorInt, CurrencyValueInt} from '@app/interfaces';
 import {Passenger, Reservation} from '@app/models';
+import {AlertPremierDisclaimerComponent} from "@modals/alert-premier-disclaimer/alert-premier-disclaimer.component";
 import {ApiService} from '@app/services/api.service';
 import {GlobalsService} from '@app/services/globals.service';
 import {TranslateService} from '@ngx-translate/core';
@@ -44,11 +46,16 @@ export class BagSelectionComponent implements OnInit {
      private _admin: AdminService,
      private _passengerService: PassengerService,
     private _bags: BagsService,
-     private _messages: MessagesService
+     private _messages: MessagesService,
+     private modalService: NgbModal,
    ) { }
 
    ngOnInit(){
      this.initPage();
+     if( this.fareFamily === this.FARES_FAMILY.PREMIER) {
+      this.openModalPremierDisclaimer()
+     }
+     
    }
 
    //#region Functions internals
@@ -80,6 +87,12 @@ export class BagSelectionComponent implements OnInit {
     return existsBags ? true: false;
   }
 
+  get hasBags25Kg() {
+    const existsBags = this.passengerSelected.find(x => x.bagStack.find(bag =>bag.typeBagWeight == TypeBagsWeight._25KG));
+
+    return existsBags ? true: false;
+  } 
+
   get hasRedeeme(){
     const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.statusBag == StatusBag.REDEEMED || bag.statusBag == StatusBag.REDEEMED_APPLIED));
     return existsBags ? true: false;
@@ -98,6 +111,10 @@ export class BagSelectionComponent implements OnInit {
   get hasSeatToPay(){
     let existsSeatsToPay = this.passengerSelected.find(passenger => passenger.seats.find(seat=> seat.status == SeatPassangerEstatus.PENDING_PAYMENT));
     return existsSeatsToPay ? true : false;
+  }
+   
+  get showsBags25Kg() {
+    return this.fareFamily !== this.FARES_FAMILY.PREMIER;
   }
 
   get isDisableContinue() {
@@ -135,6 +152,18 @@ export class BagSelectionComponent implements OnInit {
       complete: ()=>{ this.loading = false;},
       error: (error)=>{}
     });
+  }
+
+  openModalPremierDisclaimer(): void {
+    const modalRef = this.modalService.open(AlertPremierDisclaimerComponent,
+      {
+        centered: true,
+        size: 'lg',
+        backdrop : 'static',
+        keyboard : false,
+        windowClass: 'Premier-modal'
+      }
+  );
   }
 
   checkIn() {
