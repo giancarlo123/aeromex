@@ -15,7 +15,7 @@
         &bull;
       </span>
     <span class="fs-28px">
-      {{ statusFlightCopy | translate }}
+      {{ statusFlightCopy | flightStatus}}
     </span>
 
     <!--<div class="fs-28px">
@@ -29,14 +29,14 @@
     </div>
     <div class="animate__animated animate__zoomIn animate__faster separator">
       <div class="opacity-50 fs-22px">{{"flightInfo.date" | translate}}</div>
-      <div class="fs-42px" *ngIf="selectedTrip?.departureDateTime">
-        {{ selectedTrip?.departureDateTime | localizedDate:'longDate' }}
+      <div class="fs-42px" >
+        {{ selectedTrip?.departureDateTime | localizedDate:'longDate'}}
       </div>
     </div>
     <div class="animate__animated animate__fadeInRight animate__faster border-AMFlightInfo-left"
-      *ngIf="selectedTrip?.boardingTime">
+      >
       <div class="opacity-50 fs-22px">{{"flightInfo.board" | translate}}</div>
-      <div class="fs-42px">{{ getDateAbording() | date:'H:mm' }}</div>
+      <div class="fs-42px">{{ selectedTrip?.boardingTime? (getDateAbording() | date:'H:mm' ): 'N/A' }}</div>
     </div>
 
   </div>
@@ -45,7 +45,7 @@
   <app-am-flight-itinerary [segments]="flightSummary.segments"
       ></app-am-flight-itinerary>
   <!-- Formato de estadística para mexicanos -->
-  <div *ngIf="showGoCouter && !flightStatus"
+  <div *ngIf="showGoCouter && !hasFlightStatus"
        class="AMBannerMexicansDisclaimer d-flex flex-row justify-content-start align-items-center bg-am-darkblue py-3 px-5 text-am-white fs-22px">
     <img src="../../../assets/images/infoBlue.svg" alt="info">
     <label>{{"flightInfo.labelOnlyMexican" | translate}}
@@ -54,8 +54,8 @@
 </section>
 <am-flight-info-banner
   class="w-100"
-  *ngIf="flightStatus && !showGoCouter"
-  [typeError]="flightStatus"
+  *ngIf="hasFlightStatus && !showGoCouter"
+  [typeError]="hasFlightStatus"
 >
 
 </am-flight-info-banner>
@@ -64,5 +64,5 @@
   [showContinue]="true"
   (continue)="onContinue()"
   (back)="onBack()"
-  *ngIf="showFooter && !flightStatus">
+  *ngIf="showFooter && !hasFlightStatus">
 </app-am-footer>

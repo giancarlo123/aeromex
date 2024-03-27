@@ -48,7 +48,7 @@
         (updateBags)= "onUpdateBags($event)"
         [extraBags]= "extraBags"
         [hasBags20Kg]= "hasBags20Kg"
-        [hasBags25Kg]= "true"
+        [hasBags25Kg]= "showsBags25Kg"
         [hasBags32Kg]= "hasBags32Kg"
         [hasRedeeme]= "hasRedeeme"
         [passengers]= "passengerSelected"
@@ -57,10 +57,10 @@
       </am-bags-table>
     </div>
   </div>
-
+  <app-am-loading *ngIf="loading"></app-am-loading>
 </div>
 
-<app-am-loading *ngIf="loading"></app-am-loading>
+
 <app-am-footer
 (back)="onBack()"
 (continue)="onContinue()"

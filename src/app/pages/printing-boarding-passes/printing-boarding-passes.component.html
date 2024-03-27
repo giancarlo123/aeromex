@@ -5,7 +5,7 @@
 </app-navbar>
 <div
   class="AMPrintingBoardingPasses_container d-flex flex-column align-items-center justify-content-center text-am-white"
-  appAmInactive="ch"
+  appAmInactive="md"
   >
   <div class="AMPrintingBoardingPasses_image">
     <app-am-image [name]="nameImage" [size]="'am-full'" [animated]="true"></app-am-image>
@@ -49,18 +49,24 @@
     </div>
   </div>
 </div>
-<!-- CORPORATE RECOGNITION -->
-<div class="row animate__animated animate__fadeIn" *ngIf="reservation.corporateRecognition">
-  <div class="col-2">
-    <img src="" alt="">
+<!-- CORPORATE RECOGNITION   -->
+<div *ngIf="(reservation.corporateRecognition && showFooter) && !showPrintingBoardingPasess"
+  class="AMCorporateRecognition d-flex animate__animated animate__fadeIn w-100 justify-content-center align-items-center bg-am-darkblue text-am-white" >
+  <div class="border-end px-2">
+    <img class="AMCorporateReognition_image" src="./assets/images/shortIcon.svg" alt="Aereomexico">
   </div>
-  <div class="col-10">
-    <p class="text-center">
+  <div class="px-2"
+       *ngIf="reservation.corporateRecognition.logo && reservation.corporateRecognition.spid"
+  >
+    <img class="AMCorporateReognition_image" [src]="reservation.corporateRecognition.companyLogo" alt="Logo" #imageCommpany (error)="onErrorImage($event, imageCommpany)">
+  </div>
+  <div class="px-2">
+    <p class="text-center fs-22px m-0">
       {{ reservation.corporateRecognition.corporateMessage }}
     </p>
   </div>
 </div>
-<div class="AMPrintingBoardingPasses_printing bg-am-darkblue text-am-white" *ngIf="showPrintingBoardingPasess">
+<div class="AMPrintingBoardingPasses_printing bg-am-darkblue text-am-white" *ngIf="showPrintingBoardingPasess && !showFooter">
   <div>
     <p class="fs-36px fw-bold">{{ 'boardingPasses.printingBoardingPasses' | translate }}</p>
     <p class="fs-25px fw-light">{{ boarginPassesInfo.currentNum }} {{ 'boardingPasses.count' | translate: boarginPassesInfo }}</p>
@@ -70,7 +76,7 @@
   </div>
 </div>
 <app-am-loading *ngIf="loading"></app-am-loading>
-<app-am-footer *ngIf="showFooter"
+<app-am-footer *ngIf="showFooter && !showPrintingBoardingPasess"
   [showContinue]="true" [showOptionalButton]="true" [showBack]="true"
   [textContinue]="'boardingPasses.FINALIZE'" [textOptionalButton]="'boardingPasses.seat'" [textOnBack]="'boardingPasses.drop'"
                (continue)="onFinalize()" (back)="onBags()" (optinalButton)="onSeat()"

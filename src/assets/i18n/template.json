@@ -48,7 +48,9 @@
     "date": "",
     "board": "",
     "labelOnlyMexican": "",
-    "duration": ""
+    "duration": "",
+    "groundHandling": "",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "",
@@ -815,5 +817,13 @@
     "success": "",
     "description": "",
     "video": ""
+  },
+  "flightStatus": {
+    "on_time": "",
+    "delayed": "",
+    "cancelled": "",
+    "flown": "",
+    "closed": "",
+    "final": ""
   }
 }

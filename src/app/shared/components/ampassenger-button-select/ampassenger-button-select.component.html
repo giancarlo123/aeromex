@@ -30,28 +30,30 @@
         </div>
         <!--  -->
         <p
-          class="name fs-32px text-truncate"
-          [ngClass]="{'m-0': passanger.frequentFlyerNumber && passanger.frequentFlyerProgram}" >
-          {{ passanger.displayName }}
+          class="name fs-24px"
+          [ngClass]="{'m-0': passanger.frequentFlyerNumber && passanger.frequentFlyerProgram}">
+          <span class="text-truncate name-ajust">
+            {{ passanger.displayName | titlecase }}
+          </span>
           <span
             class="am-child"
             *ngIf="passanger.hasInfant"> +1
-                  <img
-                  class="am-image-child"
-                  *ngIf="passanger.checkinSelected"
-                  src="./assets/images/infant_b.svg"
-                  alt="infant">
-                  <img
-                 *ngIf="!passanger.checkinSelected"
-                  class="am-image-child"
-                  src="./assets/images/child.svg"
-                  alt="infant">
-              </span>
-              <span *ngIf="passanger.classificationPaxType == 'CHILD'" class="am-child fs-26px">
-                {{ "passengerSelection.passengerButton.minor" | translate}}
-                <img *ngIf="passanger.checkinSelected" class="am-image-child" src="./assets/images/child_b.svg" alt="">
-                <img *ngIf="!passanger.checkinSelected" class="am-image-child" src="./assets/images/child_w.svg" alt="">
-              </span>
+              <img
+              class="am-image-child"
+              *ngIf="passanger.checkinSelected"
+              src="./assets/images/infant_b.svg"
+              alt="infant" />
+              <img
+              *ngIf="!passanger.checkinSelected"
+              class="am-image-child"
+              src="./assets/images/child.svg"
+              alt="infant" />
+          </span>
+          <span *ngIf="passanger.classificationPaxType == 'CHILD'" class="am-child fs-26px">
+            {{ "passengerSelection.passengerButton.minor" | translate}}
+            <img *ngIf="passanger.checkinSelected" class="am-image-child" src="./assets/images/child_b.svg" alt="">
+            <img *ngIf="!passanger.checkinSelected" class="am-image-child" src="./assets/images/child_w.svg" alt="">
+          </span>
         </p>
         <div class="am-information">
           <div class="animate__animated_1 animate__zoomIn animate__faster">
@@ -68,7 +70,7 @@
                     {{ getCopyBagsUsed(passanger.bagsUsed?.length) | translate }}
                   </span>
           </div>
-          <div class="animate__animated animate__zoomIn animate__faster">
+          <div class="animate__animated animate__zoomIn animate__faster am-content-seat">
             <img
               *ngIf="passanger.checkinSelected"
               class="am-image-icon-seat"
@@ -79,9 +81,9 @@
               class="am-image-icon-seat"
               src="./assets/images/fares/{{iconFareSeat}}_w.svg"
               alt="text">
-            <span [ngClass]="fareFamilyTextColor">
-                  <!--  {{textFareSeatInfo | translate: {seat: seatCode} }} -->
-             </span>
+            <span class="am-text-seat" [ngClass]="fareFamilyTextColor">
+              {{ textFareSeatInfo | translate }} <span>{{ seatCode }}</span>
+            </span>
           </div>
         </div>
       </div>

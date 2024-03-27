@@ -44,6 +44,13 @@
   "goBack": "REGRESAR",
   "iAgree": "SÍ, ESTOY DE ACUERDO",
   "CONTINUE": "CONTINÚE",
+  "PAY": "PAGAR",
+  "Total": "Total",
+  "finderpnr":{
+    "app": "app",
+    "correo": "Correo de confirmación",
+    "reservation": "Tu reservación"
+  },
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Ingresa la ciudad de destino, aeropuerto o número de vuelo",
     "name": "Nombre",
@@ -64,7 +71,9 @@
     "Hours": "horas,",
     "Minute": "minuto",
     "Minutes": "minutos",
-    "On_Time": "A tiempo"
+    "On_Time": "A tiempo",
+    "groundHandling": "Tu vuelo saliendo de {{destination}} es operado por otra aerolínea. Por favor, preséntate en los mostradores de Aeroméxico para hacer el Check-in de tu vuelo.",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "Selección de vuelo",
@@ -283,7 +292,9 @@
     "assigned": "Asignado",
     "selection": "SELECCIONAR",
     "unavailable": "No disponible",
-    "payment_is_due_on_seats_review": "Se debe pagar por algunos asientos. Por favor revisa."
+    "payment_is_due_on_seats_review": "Se debe pagar por algunos asientos. Por favor revisa.",
+    "NEXT_PASSENGER": "Siguiente pasajero",
+    "SeatDescription":"Asiento"
   },
   "bagsSelection": {
     "title": "Revisa tu equipaje documentado",
@@ -409,10 +420,10 @@
       "bag_document":  "Equipaje documentado",
       "no_bag_document": "Sin equipaje documentado",
       "not_eligible": "No elegible para hacer check-in en quiosco\nPor favor acude con un agente en el mostrador",
-      "premiere":  "Premiere {{seatCode}}",
-      "am_plus":  "AM Plus {{seatCode}}",
-      "preferred":  "Preferente {{seatCode}}",
-      "regular_seat": "Asiento regular {{seatCode}}",
+      "premiere":  "Premiere",
+      "am_plus":  "AM Plus",
+      "preferred":  "Preferente",
+      "regular_seat": "Asiento regular",
       "regular_seat_include":  "Asiento regular incluido"
     }
   },
@@ -451,7 +462,7 @@
     "dataPass": "Ingresar datos manualmente"
   },
   "recidivism": {
-    "recidivism": "Recidencia"
+    "recidivism": "Residencia"
   },
   "visaInfo": {
     "infoPass": "Información de",
@@ -787,6 +798,12 @@
     "documented": "MALETAS DOCUMENTADAS",
     "final": "DESTINO FINAL"
   },
+  "baggageDropOffCarryOn": {
+    "title": "¡Ya estás listo!",
+    "subtitle": "Por favor entregue su equipaje al asesor<br> ubicado en el área de  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "MALETAS DOCUMENTADAS",
+    "final": "DESTINO FINAL"
+  },
   "frequent-flyer":{
     "listPassenger":{
       "title": "Programa de viajero frecuente",
@@ -802,6 +819,7 @@
     }
   },
   "footer":{
+    "Check-in": "Check-in",
     "back": "REGRESAR",
     "continue": "CONTINUAR",
     "finish": "FINALIZAR",
@@ -824,7 +842,8 @@
     "overweightregistered": "PESO REGISTRADO",
     "overweightPaid": "SOBREPESO PAGADO",
     "bagsTitle":"Maleta extra",
-    "bagsWeight":"Sobre Peso"
+    "bagsWeight":"Sobre Peso",
+    "seat": "Asiento(s)"
   },
   "cartEdit": {
     "yourCart": "Tu carrito",
@@ -840,5 +859,13 @@
     "success": "¡Impresión exitosa!",
     "description": "Maleta {{ countBag }} de {{ totalBags }}",
     "video": "Consulta los vídeos en las pantallas para saber cómo colocar correctamente la etiqueta en tu equipaje"
+  },
+  "flightStatus": {
+    "on_time": "A tiempo",
+    "delayed": "Demorado",
+    "cancelled": "Cancelado",
+    "flown": "Volado",
+    "closed": "Cerrado",
+    "final": "Final"
   }
 }

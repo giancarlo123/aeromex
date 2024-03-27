@@ -15,7 +15,9 @@ import {SeatsService} from "@services/seats.service";
 import {SeatMap} from '@app/models/seatMap.model';
 import {CHECKIN_STATUS, FLIGHT_STATUS} from "@app/enums";
 import {Airports, FlightSummary, Passenger} from "@app/models";
-import { TimerEnum } from '@app/enums/timer.enum';
+import {TimerEnum} from '@app/enums/timer.enum';
+import {TypesErrors} from "@enums/errors.enum";
+
 @Component({
   standalone: true,
   selector: 'app-flight-info',
@@ -40,6 +42,8 @@ export class FlightInfoComponent implements OnInit {
   flightSummary: FlightSummary;
   connections = '';
   showGoCouter: boolean = false;
+  enableTSA = true;
+  hasFlightStatus: string = '';
   isChecked = false;
   isCheckedd = false;
   passengersList:any;
@@ -61,14 +65,16 @@ export class FlightInfoComponent implements OnInit {
     this.preparePage()
     this.getPassengers(this.global.getPNRLookup());
     this.getSeapMap();
-    this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary)
+    this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary);
+    this.hasFlightStatus = this.flightStatus;
 
-
+    if (this.hasFlightStatus) {
+      this.enableTSA = false
+    }
   }
 
   preparePage() {
     // obtenemos el trip seleccionado
-    // console.log(global.getSelectedTrip(), 'global.getSelectedTrip();')
     this.selectedTrip = this.global.getSelectedTrip();
     this.reservation =  this.global.reservation;
     this.flightSummary = this.reservation.flightSummary;
@@ -99,8 +105,8 @@ export class FlightInfoComponent implements OnInit {
         }
       });
     this.status = this.selectedTrip.flightStatus.replace('_', ' ')
-    console.log("[STATUS]: ", this.selectedTrip)
     this.flight = `${ this.selectedTrip.flightNumber}`
+    this.showMessageGroudAndTSA()
     // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
 
     // this.selectedTrip.segment.stops.length > 0
@@ -113,15 +119,12 @@ export class FlightInfoComponent implements OnInit {
     this.router.navigate(['/choose-passagers'])
   }
 
-  get statusFlightCopy(){
-    let copyStatus = ''
-    if (this.selectedTrip.flightStatus == 'ON_TIME') {
-      copyStatus = 'flightInfo.On_Time'
-    }
-    return copyStatus
+  get statusFlightCopy(): string{
+
+    return this.selectedTrip.flightStatus;
   }
   onBack() {
-    this.router.navigate(['/pnr-lookup']);
+    this.router.navigate([this.global.isMultiFlights? '/flight-select':'/pnr-lookup']);
   }
 
   getAirports() {
@@ -177,6 +180,39 @@ export class FlightInfoComponent implements OnInit {
     // dataStore.setSeatMapsPromise(seatMapPromise);
   }
 
+  showMessageGroudAndTSA(){
+
+    const { checkinStatus, operatedByAm, arrivalCity,arrivalAirport} = this.reservation.flightSummary
+    let destination = arrivalCity || Airports.findAriportByCode(arrivalAirport)?.es_MX;
+    if (checkinStatus.includes('CLOSED_GROUND_HANDLING_BY')) {
+      this.enableTSA = false;
+      const mensaGroundHandling = this.traslateService.instant('flightInfo.groundHandling', {destination})
+      this.messages.error({
+        error: {
+          error:{
+            uuid: '',
+            msg: mensaGroundHandling
+          }
+
+        }
+      },'',null,{
+        colorFontButton: "white-font",
+        buttonCopy: 'footer.continue'
+      }).finally(() => {
+        this.router.navigate(['/'])
+        console.log('[HOLA]:  ', this)
+      })
+    }
+    else if (this.enableTSA && this.reservation.tsaRequired && operatedByAm) {
+      this.messages.error({},'',TypesErrors.TSA_VALIDATION, {
+        colorFontButton: "white-font",
+        buttonCopy: 'footer.continue'
+      }).finally(() => {
+        this.router.navigate(['/'])
+      })
+    }
+  }
+
   get flightStatus() {
     var reservation = this.global.getReservation();
 
@@ -214,7 +250,6 @@ export class FlightInfoComponent implements OnInit {
   get connectionCities(): string {
     const filter = this.flightSummary?.segments._collection.filter((p,j)=> j > 0 );
     const map = filter.map( (m) =>  m.segment.departureAirport);
-    console.log("[FILTRADO]: ", filter, map)
     return map?.join(", ") ?? "";
   }
 
@@ -240,5 +275,6 @@ export class FlightInfoComponent implements OnInit {
   findPaxMexInternationalDestinatination(passengers: Passenger[]) {
     return !!passengers.find((pax) => pax.travelDocument && pax.travelDocument.nationality === "MX");
   }
+
 
 }

@@ -8,6 +8,7 @@
   "textBaggege": "您所有旅行的額外行李箱",
   "textBaggege2": "使用您的桑坦德航空卡，您可以獲得此優惠以及更多優惠。",
   "textBaggege3": "請造訪 aeromexico.com/santander 進行申請",
+  "textBaggegeO4":"Realiza tu check-in",
   "textBaggegeM": "",
   "textBaggegeM2": "",
   "textBaggegeM3": "",
@@ -17,7 +18,6 @@
   "textBaggegeO": "",
   "textBaggegeO2": "",
   "textBaggegeO3": "",
-  "textBaggegeO4": "",
   "getBordeginPass": "取得登機證",
   "chooseLanguage": "選擇你的語言",
   "findReservation": "讓我們找出您的預訂",
@@ -44,6 +44,13 @@
   "goBack": "返回",
   "iAgree": "我同意",
   "CONTINUE": "繼續",
+  "PAY": "付款",
+  "Total": "总计",
+  "finderpnr":{
+    "app": "應用程式",
+    "correo": "確認郵件",
+    "reservation": "您的預訂"
+  },
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "输入目的地、机场或航班号",
     "name": "姓名",
@@ -64,7 +71,9 @@
     "Hours": "小时",
     "Minute": "分钟",
     "Minutes": "分钟",
-    "On_Time": "准时"
+    "On_Time": "准时",
+    "groundHandling": "你所乘坐的前往{{destination}}的航班，将由其他航空公司代替运营。请前往墨西哥航空公司的前台办理飞往{{destination}}航班的登机手续。为您带来不便，对此我们深表歉意。",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "选择航班",
@@ -283,7 +292,9 @@
     "assigned": "指定的",
     "selection": "选择",
     "unavailable": "不可用",
-    "payment_is_due_on_seats_review": "部分座位已可付款。敬请核对。"
+    "payment_is_due_on_seats_review": "部分座位已可付款。敬请核对。",
+    "NEXT_PASSENGER": "下一名乘客",
+    "SeatDescription":"Seat"
   },
   "bagsSelection": {
     "title": "核对您的托运行李",
@@ -409,10 +420,10 @@
       "bag_document":  "件托运行李",
       "no_bag_document": "沒有托運行李",
       "not_eligible": "不可在售票处办理登机。请前往柜台。",
-      "premiere": "Premiere {{seat}}",
-    "am_plus": "AM Plus {{seat}}",
-    "preferred": "优选 {{seat}}",
-    "regular_seat": "普通座位 {{seat}}",
+      "premiere": "Premiere",
+    "am_plus": "AM Plus",
+    "preferred": "优选",
+    "regular_seat": "普通座位",
     "regular_seat_include": "包含普通座位"
     }
   },
@@ -787,6 +798,12 @@
     "documented": "需要托运的行李",
     "final": "最终目的地"
   },
+  "baggageDropOffCarryOn": {
+    "title": "一切办理完毕！",
+    "subtitle": "請將您的行李交給顧問<br> 位於以下地區  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "需要托运的行李",
+    "final": "最终目的地"
+  },
   "frequent-flyer":{
     "listPassenger":{
       "title": "常旅客計畫",
@@ -802,6 +819,7 @@
     }
   },
   "footer":{
+    "Check-in": "办理登机手续",
     "back": "返回",
     "continue": "继续",
     "finish": "敲定",
@@ -823,8 +841,9 @@
     "overweightSuccess": "超重费缴纳成功",
     "overweightregistered": "注册重量",
     "overweightPaid": "超重费已交付",
-    "bagsTitle":"Bags extra",
-    "bagsWeight":"Extra weight"
+    "bagsTitle":"額外的行李箱",
+    "bagsWeight":"Extra weight",
+    "seat": "座位"
   },
   "cartEdit": {
     "yourCart": "你的購物車",
@@ -840,5 +859,13 @@
     "success": "打印成功！",
     "description": "件行李的第 {{ countBag }} 件 {{ totalBags }}",
     "video": "觀看屏幕上的視頻，了解如何正確地將標籤貼在您的行李上"
+  },
+  "flightStatus": {
+    "on_time": "准时",
+    "delayed": "延误",
+    "cancelled": "取消",
+    "flown": "飞行",
+    "closed": "关闭",
+    "final": "最终"
   }
 }

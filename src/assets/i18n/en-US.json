@@ -17,7 +17,7 @@
   "textBaggegeO": "Get 9,600 Aeroméxico Rewards Points",
   "textBaggegeO2": "With your American Express® Aeroméxico Cards card receive this and more benefits.",
   "textBaggegeO3": "Apply at aeromexico.com/american-express-aeromexico",
-  "textBaggegeO4": "Check-in",
+  "textBaggegeO4":"Realiza tu check-in",
   "getBordeginPass": "Get you boarding pass",
   "chooseLanguage": "Select your language",
   "findReservation": "Let's find your reservation",
@@ -45,6 +45,13 @@
   "goBack": "GO BACK",
   "iAgree": "I AGREE",
   "CONTINUE": "CONTINUE",
+  "PAY": "PAY",
+  "Total": "Total",
+  "finderpnr":{
+    "app": "app",
+    "correo": "Confirmation mail",
+    "reservation": "Your reservation"
+  },
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Enter destination, airport or flight number",
     "name": "Name",
@@ -65,7 +72,9 @@
     "Hours": "hours,",
     "Minute": "minute",
     "Minutes": "minutes",
-    "On_Time": "On Time"
+    "On_Time": "On Time",
+    "groundHandling": "Your departure flight from {{destination}} is operated by another airline. Please go to the check-in counter for Aeromexico to check-in for your trip from {{destination}}. We apologize for this inconvenience",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "Flight selection",
@@ -282,7 +291,9 @@
     "assigned": "Assigned",
     "selection": "SELECT",
     "unavailable": "Not available",
-    "payment_is_due_on_seats_review": "Payment is due for some seats. Please review."
+    "payment_is_due_on_seats_review": "Payment is due for some seats. Please review.",
+    "NEXT_PASSENGER": "NEXT PASSENGER",
+    "SeatDescription":"Seat"
   },
   "bagsSelection": {
     "title": "Check your checked luggage",
@@ -565,11 +576,11 @@
       "bag_document": "Checked baggage",
       "no_bag_document": "No checked baggage",
       "not_eligible": "Not eligible to check-in at the kiosk\nPlease see an agent at the counter",
-      "premiere": "Premiere {{seat}}",
-      "am_plus": "AM Plus {{seat}}",
-      "preferred": "Preferential {{seat}}",
-      "regular_seat": "Regular seat {{seat}}",
-      "regular_seat_include": "Regular seat included {{seat}}"
+      "premiere": "Premiere",
+      "am_plus": "AM Plus",
+      "preferred": "Preferential",
+      "regular_seat": "Regular seat",
+      "regular_seat_include": "Regular seat included"
     }
   },
   "usPerson": {
@@ -729,13 +740,19 @@
     "count": "of {{total}}",
     "message": "Due to the characteristics of your reservation, we ask you to present yourself at the counter.",
     "drop" : "BAGGAGE DROP OFF",
-    "seat" : "CHANGER DE SIEGE",
+    "seat" : "CHANGE SEAT",
     "print" : "PRINT BOARDING PASS",
     "FINALIZE":"FINALIZE"
   },
   "baggageDropOff": {
     "title": "You're ready!",
     "subtitle": "Please hand over your luggage to the advisor<br> located in the area",
+    "documented": "DOCUMENTED SUITCASES",
+    "final": "FINAL DESTINATION"
+  },
+  "baggageDropOffCarryOn": {
+    "title": "You're ready!",
+    "subtitle": "Please hand over your luggage to the advisor<br> located in the area  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
     "documented": "DOCUMENTED SUITCASES",
     "final": "FINAL DESTINATION"
   },
@@ -753,6 +770,7 @@
     }
   },
   "footer": {
+    "Check-in": "Check-in",
     "back": "RETURN",
     "continue": "CONTINUE",
     "finish": "FINALIZE",
@@ -775,7 +793,8 @@
     "overweightregistered": "REGISTERED WEIGHT",
     "overweightPaid": "OVERWEIGHT PAID",
     "bagsTitle":"Bags extra",
-    "bagsWeight":"Extra weight"
+    "bagsWeight":"Extra weight",
+    "seat": "Seat"
   },
   "cartEdit": {
     "yourCart": "Your cart",
@@ -791,5 +810,13 @@
     "success": "Printing successful!",
     "description": "Suitcase {{ countBag }} of {{ totalBags }}",
     "video": "See the videos on the screens to learn how to correctly place the tag on your luggage"
+  },
+  "flightStatus": {
+    "on_time": "On Time",
+    "delayed": "Delayed",
+    "cancelled": "Cancelled",
+    "flown": "Flown",
+    "closed": "Closed",
+    "final": "Final"
   }
 }

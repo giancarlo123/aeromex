@@ -78,7 +78,7 @@ const routes: Routes = [
   },
   {
     path: 'printingBoardinPasses2',
-    loadChildren: () => import('./pages/printing-boarding-passes2/printing-boarding-passes2.module').then(m => m.PrintingBoardingPassesModule2)
+    loadComponent: () => import('./pages/printing-boarding-passes2/printing-boarding-passes2.component').then(m => m.PrintingBoardingPasses2Component)
   },
   {
     path: 'printingBoardinPasses3',

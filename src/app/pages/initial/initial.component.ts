@@ -18,6 +18,7 @@ import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import moment from "moment";
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AmCalendarComponent } from '@app/shared/modals/am-calendar/am-calendar.component';
+import { AdvertisingService } from '@app/services/advertising.service';
 import { TimerEnum } from '@app/enums/timer.enum';
 
 @Component({
@@ -32,7 +33,7 @@ import { TimerEnum } from '@app/enums/timer.enum';
 })
 export class InitialComponent implements OnInit, OnDestroy {
   changeLangSub: Subscription;
-  image = `${environment.cmsUrl}/sites/default/files/CheckedBaggage_totem-v2_0.png`;
+  image = environment.urlWeb;
   image1 = `../../../assets/images/home/Ellipse25Image1.png`;
   image2 = `../../../assets/images/home/Ellipse2526.png`;
   image3 = `../../../assets/images/home/Ellipse2527.png`;
@@ -46,6 +47,7 @@ export class InitialComponent implements OnInit, OnDestroy {
   interval: any;
   cmsSuscribe: Subscription;
   subs: Subscription[] = [];
+  slidesLang = [];
   TimerEnum = TimerEnum;
 
   constructor(
@@ -59,7 +61,8 @@ export class InitialComponent implements OnInit, OnDestroy {
     private _barcodeServ: BarcodeDeviceService,
     private _passportReaderServ: PassportReaderDeviceService,
     private _lookUpPnrService: LookUpPnrService,
-    private modalService: NgbModal
+    private modalService: NgbModal,
+    private _advertising: AdvertisingService
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
@@ -67,6 +70,12 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this._globalService.isMultiFlights = false;
+    this._globalService.language$.subscribe( {
+      next: (id )=> {
+        this.advertising(id)
+      }
+    })
     this._globalService.clearAll()
     const cmsSuscribe = this.imagesServ.connectCms().subscribe(res => {
       const value = res.upsellmodal[0].upsell;
@@ -178,6 +187,31 @@ export class InitialComponent implements OnInit, OnDestroy {
     })
   }
 
+  advertising(lang: string) {
+    this._advertising.getAdvertising().subscribe({
+      next:(res) => {
+          return this.slidesLang = res[lang] || [];
+      },
+      error: (err) => {
+         this._messages.error(null,null,err.message,
+         {
+           backgroundColorModal: 'am-light',
+           showButton: true,
+           showIconImage: false,
+           urlIconImage: '',
+           buttonCopy: 'Ok',
+           colorFontButton: 'white-font',
+           backGroundButton:'search-bg',
+           fontWeightTitleError: '600',
+           sizeModal:'lg900'
+         });
+      }
+    })
+  }
+
+  removeElementsString(eleString) {
+    return eleString?.replace(/<\/?[^>]+(>|$)/g, "")
+  }
   //#endregion Apis
 
 

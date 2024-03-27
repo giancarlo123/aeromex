@@ -17,7 +17,7 @@
   "textBaggegeO": "Gagnez 9 600 points Aeroméxico Rewards",
   "textBaggegeO2": "Avec votre carte American Express® Aeroméxico Cards, vous bénéficiez de ces avantages et bien plus encore.",
   "textBaggegeO3": "",
-  "textBaggegeO4":"Enregistrement",
+  "textBaggegeO4":"Realiza tu check-in",
   "getBordeginPass": "Haal uw instapkaart",
   "chooseLanguage": "Choisissez votre langue",
   "findReservation": "Trouvons votre réservation",
@@ -38,15 +38,19 @@
   "space": "Espace",
   "startOver": "Recommencer",
   "CONTINUE": "CONTINUER",
-  "menuPassengerSelection": {
-    "title": "Que voulez-vous faire?"
-  },
+  "PAY": "PAYER",
+  "Total": "Totale",
   "close": "Fermer",
   "accept": "Accepter",
   "important": "Important",
   "nextToCounter": "Pour continuer à enregistrer vos bagages, rendez-vous au comptoir.",
   "goBack": "RETOUR",
   "iAgree": "J'ACCEPTE",
+  "finderpnr":{
+    "app": "application",
+    "correo": "Courriel de confirmation",
+    "reservation": "Votre réservation"
+  },
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Saisissez une destination, un aéroport ou un numéro de vol",
     "name": "Nom",
@@ -67,7 +71,9 @@
     "Hour": "heure,",
     "Hours": "heures,",
     "Minute": "minute",
-    "Minutes": "minutes"
+    "Minutes": "minutes",
+    "groundHandling": "Votre vol à destination de {{destination}} est opéré par une autre compagnie aérienne. Veuillez vous rendre au comptoir d'enregistrement afin qu'Aeromexico vous enregistre pour votre vol à destination de {{destination}}. Veuillez nous excuser pour ce dérangement.",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "Sélection de vol",
@@ -276,7 +282,7 @@
     "boarding": "Abordaje"
   },
   "seatReview": {
-    "continue_save_time": "Appuyez sur CONTINUE pour gagner du temps. Nous sélectionnerons le siège pour vous",
+    "continue_save_time": "Appuyez sur CONTINUER pour gagner du temps. Nous sélectionnerons le siège pour vous",
     "review_your_seats": "Vérifiez vos sièges",
     "select_seats": "Sélectionnez des sièges",
     "titlePassengers": "Passagers",
@@ -288,7 +294,9 @@
     "assigned": "Attribué",
     "selection": "SÉLECTIONNER",
     "unavailable": "Non disponible",
-    "payment_is_due_on_seats_review": "Vous devez payer pour certaines places. S'il-vous-plaît évaluez."
+    "payment_is_due_on_seats_review": "Vous devez payer pour certaines places. S'il-vous-plaît évaluez.",
+    "NEXT_PASSENGER": "PASSAGER SUIVANT",
+    "SeatDescription":"Siège"
   },
   "bagsSelection": {
     "title": "Vérifiez vos bagages enregistrés",
@@ -415,11 +423,11 @@
       "bag_document":  "Bagages enregistrés",
       "no_bag_document": "Aucun bagage enregistré",
       "not_eligible": "Non éligible à l'enregistrement au kiosque\nVeuillez consulter un agent au comptoir",
-      "premiere":  "Premiere {{seat}}",
-      "am_plus":  "AM Plus {{seat}}",
-      "preferred":  "Préférentiel {{seat}}",
-      "regular_seat": "Siège régulier {{seat}}",
-      "regular_seat_include":  "Siège régulier inclus {{seat}}"
+      "premiere":  "Premiere",
+      "am_plus":  "AM Plus",
+      "preferred":  "Préférentiel",
+      "regular_seat": "Siège régulier",
+      "regular_seat_include":  "Siège régulier inclus"
     }
   },
   "modalPremierDisclaimer": {
@@ -505,18 +513,6 @@
       "title": "Type de relation",
       "subtitle": "Entrez le type de relation",
       "notice": "Sélectionnez le type de relation ci-dessous"
-    }
-  },
-  "errors": {
-    "pnrLookup": {
-      "reservationPnrNotFound": {
-        "title": "Réservation introuvable",
-        "text": "Cher client, \nLe numéro de réservation renseigné est incorrect, rappelez-vous qu'il est composé de 6 lettres. Vous pouvez également scanner votre carte d'embarquement ou rechercher votre destination pour accéder à votre réservation."
-      },
-      "reservationNoFound": {
-        "title": "Réservation introuvable",
-        "text": "Cher client, \nNotre priorité est de vous fournir le meilleur service. \nPour poursuivre le processus, veuillez vérifier que les informations fournies sont correctes et réessayer ou imprimer votre carte d'information et vous présenter à nos comptoirs."
-      }
     }
   },
   "childNotice": {
@@ -809,6 +805,12 @@
     "documented": "VALISES DOCUMENTÉES",
     "final": "DESTINATION FINALE"
   },
+  "baggageDropOffCarryOn": {
+    "title": "Vous êtes prêt !",
+    "subtitle": "Merci de remettre vos bagages au conseiller<br> situé sur place  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "VALISES DOCUMENTÉES",
+    "final": "DESTINATION FINALE"
+  },
   "frequent-flyer":{
     "listPassenger":{
       "title": "Programme de fidélisation",
@@ -824,6 +826,7 @@
     }
   },
   "footer":{
+    "Check-in": "Enregistrement",
     "back": "RETOUR",
     "continue": "CONTINUER",
     "finish": "FINALISER",
@@ -845,8 +848,9 @@
     "overweightSuccess": "Surpoids payé avec succès",
     "overweightregistered": "POIDS ENREGISTRÉ",
     "overweightPaid": " SURPOIDS PAYÉ ",
-    "bagsTitle":"Bags extra",
-    "bagsWeight":"Extra weight"
+    "bagsTitle":"Valise supplémentaire",
+    "bagsWeight":"Extra weight",
+    "seat": "Siège"
   },
   "cartEdit": {
     "yourCart": "Votre panier",
@@ -862,5 +866,13 @@
     "success": "Impression réussie !",
     "description": "Valise {{ countBag }} de {{ totalBags }}",
     "video": "Consultez les vidéos sur les écrans pour savoir comment placer correctement l'étiquette sur votre bagage"
+  },
+  "flightStatus": {
+    "on_time": "À l'heure",
+    "delayed": "Retardé",
+    "cancelled": "Annulé",
+    "flown": "Volé",
+    "closed": "Fermé",
+    "final": "Final"
   }
 }

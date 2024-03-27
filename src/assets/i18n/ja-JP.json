@@ -17,7 +17,7 @@
   "textBaggegeO": "9,600 アエロメヒコ リワード ポイントを獲得",
   "textBaggegeO2": "American Express® Aeroméxico Cards カードをご利用いただくと、この特典やその他の特典をお楽しみいただけます。",
   "textBaggegeO3": "aeromexico.com/american-express-aeromexico でお申し込みください",
-  "textBaggegeO4": "チェックイン",
+  "textBaggegeO4":"Realiza tu check-in",
   "getBordeginPass": "搭乗券を取得します",
   "chooseLanguage": "言語を選択してください",
   "findReservation": "予約を探しましょう",
@@ -43,6 +43,13 @@
   "accept": "受け入れる",
   "important": "重要",
   "CONTINUE": "続く",
+  "PAY": "お支払い",
+  "Total": "合計",
+  "finderpnr":{
+    "app": "アプリ",
+    "correo": "確認メール",
+    "reservation": "ご予約"
+  },
   "nextToCounter": "お手荷物の受託を続けるには、カウンターまでお越しください",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "目的地、空港または便名を入力",
@@ -64,7 +71,9 @@
     "Hour": "時間",
     "Hours": "時間",
     "Minute": "分",
-    "Minutes": "分"
+    "Minutes": "分",
+    "groundHandling": "お客様のご利用の{{destination}}への便は他の航空会社の運航便に変更されました。アエロメヒコのチェックインカウンターへお越し、{{destination}}への便のチェックインをしてください。 大変ご迷惑をおかけして、申し訳ありません。",
+    "groundHandling_message2": ""
   },
   "flightInfoselect": {
     "section": "フライト選択",
@@ -266,7 +275,7 @@
   },
   "menuPassengerSelection": {
     "title": "何をご希望されますか",
-    "printBoardingPass": "Imprimir pases de abordar",
+    "printBoardingPass": "搭乗券のプリントアウト",
     "seatSelect": "お座席選択",
     "bagSelect": "荷物の確認または重量測定",
     "flyTitle": "フライト",
@@ -286,7 +295,9 @@
     "assigned": "割り当てられた",
     "selection": "選択する",
     "unavailable": "入手不可能",
-    "payment_is_due_on_seats_review": "一部の座席において、支払いが必要, 確認してください。"
+    "payment_is_due_on_seats_review": "一部の座席において、支払いが必要, 確認してください。",
+    "NEXT_PASSENGER": "次の乗客",
+    "SeatDescription":"座席"
   },
   "bagsSelection": {
     "title": "ご受託荷物の確認",
@@ -412,11 +423,11 @@
       "bag_document":  "受託荷物",
       "no_bag_document": "受託手荷物なし",
       "not_eligible": "キオスクチェックインの対象外, カウンターへどうぞ",
-      "premiere":  "Premiere {{seat}}",
-      "am_plus":  "AM Plus {{seat}}",
-      "preferred":  "Preferente {{seat}}",
-      "regular_seat": "レギュラーシート{{seat}}",
-      "regular_seat_include":  "レギュラーシート付 {{seat}}"
+      "premiere":  "Premiere",
+      "am_plus":  "AM Plus",
+      "preferred":  "Preferente",
+      "regular_seat": "レギュラーシート",
+      "regular_seat_include":  "レギュラーシート付"
     }
   },
   "modalPremierDisclaimer": {
@@ -800,6 +811,12 @@
     "documented": "受託されたお荷物",
     "final": "最終目的地"
   },
+  "baggageDropOffCarryOn": {
+    "title": "手続き終了",
+    "subtitle": "アドバイザーにお荷物をお渡しください<br> の地域にあります  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "受託されたお荷物",
+    "final": "最終目的地"
+  },
   "frequent-flyer":{
     "listPassenger":{
       "title": "常連客プログラムを選択",
@@ -815,6 +832,7 @@
     }
   },
   "footer":{
+    "Check-in": "チェックイン",
     "back": "戻る",
     "continue": "続ける",
     "finish": "ファイナライズ",
@@ -836,8 +854,9 @@
     "overweightSuccess": "超過料金の支払いに成功",
     "overweightregistered": "登録された重量",
     "overweightPaid": "超過料金払い済み",
-    "bagsTitle":"Bags extra",
-    "bagsWeight":"Extra weight"
+    "bagsTitle":"追加のスーツケース",
+    "bagsWeight":"Extra weight",
+    "seat": "座席"
   },
   "cartEdit": {
     "yourCart": "お客様のカート",
@@ -853,5 +872,13 @@
     "success": "印刷完了！",
     "description": "スーツケース　{{countBag}}の{{totalBags}}",
     "video": "画面上のビデオを見て、手荷物にタグを正しく配置する方法を確認してください"
+  },
+  "flightStatus": {
+    "on_time": "定時",
+    "delayed": "遅延",
+    "cancelled": "キャンセル",
+    "flown": "飛行",
+    "closed": "閉鎖",
+    "final": "最終"
   }
 }
