@@ -44,6 +44,7 @@
   "goBack": "REGRESAR",
   "iAgree": "SÍ, ESTOY DE ACUERDO",
   "CONTINUE": "CONTINÚE",
+  "PAY": "PAGAR",
   "Total": "Total",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Ingresa la ciudad de destino, aeropuerto o número de vuelo",
@@ -414,10 +415,10 @@
       "bag_document":  "Equipaje documentado",
       "no_bag_document": "Sin equipaje documentado",
       "not_eligible": "No elegible para hacer check-in en quiosco\nPor favor acude con un agente en el mostrador",
-      "premiere":  "Premiere {{seatCode}}",
-      "am_plus":  "AM Plus {{seatCode}}",
-      "preferred":  "Preferente {{seatCode}}",
-      "regular_seat": "Asiento regular {{seatCode}}",
+      "premiere":  "Premiere",
+      "am_plus":  "AM Plus",
+      "preferred":  "Preferente",
+      "regular_seat": "Asiento regular",
       "regular_seat_include":  "Asiento regular incluido"
     }
   },

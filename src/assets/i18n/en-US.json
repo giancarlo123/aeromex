@@ -17,7 +17,7 @@
   "textBaggegeO": "Get 9,600 Aeroméxico Rewards Points",
   "textBaggegeO2": "With your American Express® Aeroméxico Cards card receive this and more benefits.",
   "textBaggegeO3": "Apply at aeromexico.com/american-express-aeromexico",
-  "textBaggegeO4": "Check-in",
+  "textBaggegeO4":"Realiza tu check-in",
   "getBordeginPass": "Get you boarding pass",
   "chooseLanguage": "Select your language",
   "findReservation": "Let's find your reservation",
@@ -45,6 +45,7 @@
   "goBack": "GO BACK",
   "iAgree": "I AGREE",
   "CONTINUE": "CONTINUE",
+  "PAY": "PAY",
   "Total": "Total",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Enter destination, airport or flight number",
@@ -570,11 +571,11 @@
       "bag_document": "Checked baggage",
       "no_bag_document": "No checked baggage",
       "not_eligible": "Not eligible to check-in at the kiosk\nPlease see an agent at the counter",
-      "premiere": "Premiere {{seat}}",
-      "am_plus": "AM Plus {{seat}}",
-      "preferred": "Preferential {{seat}}",
-      "regular_seat": "Regular seat {{seat}}",
-      "regular_seat_include": "Regular seat included {{seat}}"
+      "premiere": "Premiere",
+      "am_plus": "AM Plus",
+      "preferred": "Preferential",
+      "regular_seat": "Regular seat",
+      "regular_seat_include": "Regular seat included"
     }
   },
   "usPerson": {

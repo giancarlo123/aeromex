@@ -176,6 +176,17 @@
   line-height: 2.5625rem;
 }
 
+.am-content-seat {
+  display: flex;
+  height: 28px;
+}
+
+.am-text-seat {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
 .name {
   // text-wrap: avoid;
   align-items: center;

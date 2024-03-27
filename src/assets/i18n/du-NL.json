@@ -17,7 +17,7 @@
   "textBaggegeO": "Ontvang 9.600 Aeroméxico Rewards-punten",
   "textBaggegeO2": "Met uw American Express® Aeroméxico Cards-kaart ontvangt u deze en meer voordelen.",
   "textBaggegeO3": "Solliciteer op aeromexico.com/american-express-aeromexico",
-  "textBaggegeO4":"Inchecken",
+  "textBaggegeO4":"Realiza tu check-in",
   "getBordeginPass": "Haal je instapkaart",
   "chooseLanguage": "Selecteer je taal",
   "findReservation": "Laten we uw reservering zoeken",
@@ -45,6 +45,7 @@
   "Total": "Totaal",
   "goBack": "GA TERUG",
   "iAgree": "IK GA AKKOORD",
+  "PAY": "BEZAHLEN",
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Voer uw bestemming, vliegveld of vluchtnummer in",
     "name": "Naam",
@@ -424,11 +425,11 @@
       "bag_document":  "Gecontroleerde bagage",
       "no_bag_document": "Geen ingecheckte bagage",
       "not_eligible": "Komt niet in aanmerking voor kiosk-inchecken\n3DuAan4#1612aadpleeg een medewerker aan de balie",
-      "premiere":  "Premiere {{seat}}",
-      "am_plus":  "AM Plus {{seat}}",
-      "preferred":  "Voorkeur {{seat}}",
-      "regular_seat": "gewone zitplaats {{seat}}",
-      "regular_seat_include":  "Inclusief gewone stoel {{seat}}"
+      "premiere":  "Premiere",
+      "am_plus":  "AM Plus",
+      "preferred":  "Voorkeur",
+      "regular_seat": "gewone zitplaats",
+      "regular_seat_include":  "Inclusief gewone stoel"
     }
   },
   "modalPremierDisclaimer": {

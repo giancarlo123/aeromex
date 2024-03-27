@@ -108,13 +108,13 @@ export class BagSelectionCarryonComponent implements OnInit {
     let text = '';
 
     if(this.bagsToPay) {
-      text = 'PAGAR';
+      text = 'PAY';
     } else if((this.hasPassengerToCheckIn) || ((!this.hasPassengerToCheckIn && '') && (!this.hasBagsSelected && !this.bagsToPay))) {
       text = 'CHECK-IN';
     } else if(this.hasBagsSelected) {
-      text = 'CONTINUAR';
+      text = 'continue';
     } else {
-      text = 'CONTINUAR';
+      text = 'continue';
     }
 
     return text;
