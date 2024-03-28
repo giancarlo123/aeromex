@@ -73,7 +73,6 @@ export class FindByDestinationComponent implements OnInit {
   //#endregion Functions internals
 
   lookupPNR() {
-    if(this.formIsInvalid()){
       this._keyboardServ.destroy();
       const form = this.destinationFromGroup;
       const toArray = this.pnrValue.split(' ');
@@ -113,7 +112,6 @@ export class FindByDestinationComponent implements OnInit {
         },
         complete() { }
       });
-    }
   }
 
   isCodeError(code: string): code is CodesError {
