@@ -167,7 +167,7 @@ export class FindByDestinationComponent implements OnInit {
 
   filterAirport(tag: string): AirportModel[] {
     return Airports.getAirports().filter((airport: AirportModel) => {
-      return airport.code.includes(tag) || airport.es_MX.includes(tag);
+      return airport.code.includes(tag) || airport.es_MX.toLocaleUpperCase().includes(tag);
     });
 
   }
