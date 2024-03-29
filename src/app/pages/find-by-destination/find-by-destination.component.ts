@@ -15,6 +15,7 @@ import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE } from '@app/enums';
 import { Segment } from '@app/models/cart/segment.model';
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import { TimerEnum } from '@app/enums/timer.enum';
+import { CodesErrorDestination } from '@app/enums/errors.enum';
 
 @Component({
   standalone: true,
@@ -78,7 +79,12 @@ export class FindByDestinationComponent implements OnInit {
     this._apiService.lookupPNRByDestination(postData).subscribe({
       next: this._lookUpPnrService.successLookUpPnr,
       error: (error: ErrorInt) => {
-        this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
+        if(this.isCodeError(error?.error?.code)) {
+          this._messages.errorMessageDestination({error})
+        } else {
+          this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
+        }
+
       },
       complete() { }
     });
@@ -129,6 +135,10 @@ export class FindByDestinationComponent implements OnInit {
       return airport.code.includes(tag) || airport.es_MX.includes(tag);
     });
 
+  }
+
+  isCodeError(code: string): code is CodesErrorDestination {
+    return Object.values(CodesErrorDestination).includes(code as CodesErrorDestination);
   }
 
   cleanAirports() {

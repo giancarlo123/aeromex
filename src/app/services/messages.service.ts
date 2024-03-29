@@ -7,6 +7,7 @@ import { CodesErrorJSON, TypesErrors } from '@app/enums/errors.enum';
 import { format, prepPectabDynamicContent,getTextError } from "@utils/formats/printFormat";
 import { TranslateService } from '@ngx-translate/core';
 import { ErrorsModalComponent } from '@app/shared/modals/errors/errors-modal/errors-modal.component';
+import { ErrorsModalDestinationComponent } from '@app/shared/modals/errors/errors-modal-destination/errors-modal-destination.component';
 import { ATBPrinterDeviceService } from './devices';
 import { errors } from '@utils/constants/errors'
 import { Passenger, Reservation } from '@app/models';
@@ -50,6 +51,23 @@ export class MessagesService {
     .catch( error => {
 
     })
+  }
+
+  errorMessageDestination(message:{
+    error?: ErrorInt
+  },) {
+
+    const modalRef = this.modalService.open(ErrorsModalDestinationComponent, {
+      fullscreen: true,
+      centered: true,
+      keyboard: false,
+      backdrop: false,
+    });
+
+    const uuid = message && message.error?.error?.uuid;
+    const code = message && message.error?.error?.code;
+    modalRef.componentInstance.codeError = code;
+    modalRef.componentInstance.uuidError = uuid;
   }
 
   errorMessage(message:{title?: string, text?: string,typesError?: TypesErrors}, callback: any = () => {} ) {
@@ -113,7 +131,6 @@ export class MessagesService {
       keyboard: false,
       backdrop: false,
     });
-    console.log("[ERROR", messageError)
     modalRef.componentInstance.titleError = titleError;
     modalRef.componentInstance.msgError = messageError;
     modalRef.componentInstance.printCard = '';
