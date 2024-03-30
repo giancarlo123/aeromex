@@ -867,5 +867,9 @@
     "flown": "Volado",
     "closed": "Cerrado",
     "final": "Final"
+  },
+  "searchDestination": {
+    "banner.txt1": "La búsqueda por destino solo puede realizarse a partir de 12 horas antes del vuelo.",
+    "banner.txt2": "Previo a las 12 horas, podrás buscar tu reservación con tu número de reserva o escaneando tu pase de abordar."
   }
 }

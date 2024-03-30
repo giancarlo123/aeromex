@@ -135,7 +135,8 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
             buttonCopy: 'errorMsj.msj.button',
             colorFontButton: 'white-font',
             backGroundButton:'search-bg',
-            fontWeightTitleError: '600'
+            fontWeightTitleError: '600',
+            sizeModal: 'sd'
           })
           //this.message.errorMessage({ typesError: TypesErrors.RESERVATION_PNR_NOT_FOUND }, this.setFocusPnr);
         } else {

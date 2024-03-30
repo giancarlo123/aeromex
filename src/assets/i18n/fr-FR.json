@@ -874,5 +874,9 @@
     "flown": "Volé",
     "closed": "Fermé",
     "final": "Final"
+  },
+  "searchDestination": {
+    "banner.txt1": "La recherche par destination ne peut être effectuée qu'à partir de 12 heures avant le vol.",
+    "banner.txt2": "Avant midi, vous pouvez retrouver votre réservation à l'aide de votre code de réservation ou en scannant votre carte d'embarquement."
   }
 }

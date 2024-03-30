@@ -40,7 +40,8 @@ export class FindByDestinationComponent implements OnInit {
   airports: Array<AirportModel> = [];
   airportsFinder: Array<AirportModel> = [];
   selectedAirport: AirportModel | null;
-
+  showBannerDestination: boolean =  false;
+  showBannerDestinationValue: boolean =  true;
   lookup: Reservation[];
   TimerEnum = TimerEnum;
 
@@ -55,6 +56,7 @@ export class FindByDestinationComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.showKeyboard()
     this._globalService.isMultiFlights = false;
     this.destinationFromGroup.get('pnr')?.valueChanges.subscribe(value => this.onChangeAirport(value))
     const passportData = this._globalService.getDataPassportInfoToPnrLookUp()
@@ -92,6 +94,7 @@ export class FindByDestinationComponent implements OnInit {
 
   onChangeAirport(value: string) {
     if (value) {
+      this.showBannerDestinationValue = false
       let tag = value.toLocaleUpperCase();
       this.airportsFinder = this.filterAirport(tag);
     }
@@ -100,7 +103,7 @@ export class FindByDestinationComponent implements OnInit {
     }
   }
 
-  onSelectAirport(airport: AirportModel) {
+  onSelectAirport(airport: AirportModel) { 
     this.isSelectAirport = true;
     this.pnrValue = airport.code;
     this.selectedAirport = airport;
@@ -123,6 +126,12 @@ export class FindByDestinationComponent implements OnInit {
         pnrCmp.focus();
     }, 1000);
 
+  }
+
+  showKeyboard() {
+    this._keyboardServ.isShow$.subscribe(resp => {
+      this.showBannerDestination = resp
+    })
   }
 
   onBack() {
