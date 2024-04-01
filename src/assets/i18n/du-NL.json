@@ -792,5 +792,9 @@
     "flown": "Gevlogen",
     "closed": "Gesloten",
     "final": "Definitief"
+  },
+  "searchDestination": {
+    "banner.txt1": "Het zoeken op bestemming kan pas vanaf 12 uur voor de vlucht",
+    "banner.txt2": "12 uur van te voren kun je je reservering zoeken met je reserveringsnummer of door je instapkaart te scannen."
   }
 }
