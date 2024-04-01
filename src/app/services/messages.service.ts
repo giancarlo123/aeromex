@@ -271,8 +271,9 @@ export class MessagesService {
   }
 
   closeAll() {
+    console.log("[modalRef]", this.modalRef);
     if(this.modalRef) {
-      this.modalRef.closeAll();
+      this.modalRef?.close();
 
     }
     if (Swal) {
