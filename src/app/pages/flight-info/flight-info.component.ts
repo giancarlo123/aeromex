@@ -118,8 +118,13 @@ export class FlightInfoComponent implements OnInit {
     },2000);
 
   }
+
   onContinue(): void {
     this.router.navigate(['/choose-passagers'])
+  }
+
+  onChange(): void {
+    this.router.navigate(['/srIrops/newFlight'])
   }
 
   get statusFlightCopy(): string{
