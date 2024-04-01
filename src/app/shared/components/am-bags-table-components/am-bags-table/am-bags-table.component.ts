@@ -24,7 +24,7 @@ export class AmBagsTableComponent implements OnInit {
    @Input() isPremier:boolean = false;
    @Input() set setViewPremier(value: boolean) {
     this.isViewPremier = value;
-    if (this.isViewPremier) {
+    if (this.isViewPremier && this.passengers) {
       this.getStatusGlobalBags();
     }
    }
