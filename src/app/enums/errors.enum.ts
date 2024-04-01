@@ -60,6 +60,11 @@ export enum CodesError{
   ETICKET = '22530302',
 }
 
+export enum CodesErrorDestination{
+  RESERVATION_DESTINATION_NOT_FOUND = '204131',
+  RESERVATION_DESTINATION_NOT_FOUND2 = '204131-1',
+}
+
 export enum CodesErrorJSON{
   ERROR_FROM_JSON = 'ERROR_FROM_JSON',
 }

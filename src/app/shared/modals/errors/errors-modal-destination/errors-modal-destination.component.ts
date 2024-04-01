@@ -1,27 +1,39 @@
 import { Component, OnInit,Input } from '@angular/core';
+import { Router } from '@angular/router';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 @Component({
   selector: 'app-errors-modal-destination',
   templateUrl: './errors-modal-destination.component.html',
   styleUrls: ['./errors-modal-destination.component.scss']
 })
 export class ErrorsModalDestinationComponent implements OnInit {
-  @Input() public codeError = '08911';
+  @Input() public codeError: string = '';
   @Input() public printCard: string = '';
- 
-  constructor() { }
+  @Input() public uuidError: string = '';
+
+  constructor( 
+    private _router: Router,
+    private modalService: NgbModal,
+     ) { }
 
   ngOnInit(): void {
   }
   
   actionBtnReservation() {
-    
+    this._router.navigate(['/pnr-lookup']);
+    this.modalService.dismissAll()
+
   }
 
   actionBtnBoarding() {
-    
+    this._router.navigate(['/scan-documents/boardingPass']);
+    this.modalService.dismissAll()
   }
 
   actionBtnPassport() {
+   
+    this._router.navigate(['/scan-documents/passport']);
+    this.modalService.dismissAll()
   
   }
 }

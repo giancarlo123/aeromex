@@ -1,6 +1,13 @@
 <app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
 <section class="d-flex flex-column justify-content-center text-am-white" [appAmInactive]="'md'" >
     <div class="m-5">
+        <div *ngIf="showBannerDestination && showBannerDestinationValue" class="banner-destination animate__animated animate__zoomIn">
+            <img class="banner-destination-img" src="assets/images/Plane_destination.svg" alt="plane">
+            <div>
+            <span class="banner-destination-txt1">{{ "searchDestination.banner.txt1" | translate }}</span>
+            <span class="banner-destination-txt2">{{ "searchDestination.banner.txt2" | translate }}</span>
+            </div>
+        </div>
         <!-- Input código de reservación appAmInactive -->
         <form class="am-form" novalidate [formGroup]="destinationFromGroup">
             <div class="form-group">
