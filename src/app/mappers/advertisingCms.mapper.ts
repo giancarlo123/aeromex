@@ -20,6 +20,7 @@ export class AdvertisingMapper {
     let result = {};
     let itemExists = {}
     for (let item of Json) {
+      if(item.itemsSlider) {
       for (let subItem of item.itemsSlider) {
         if (!result[subItem.language]) {
           result[subItem.language] = [];
@@ -29,6 +30,7 @@ export class AdvertisingMapper {
           result[subItem.language].push(subItem)
         }
       }
+    }
     }
     return result
   }
