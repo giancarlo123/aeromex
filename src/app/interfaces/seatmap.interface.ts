@@ -21,7 +21,7 @@ export interface SeatmapInt {
     seatSelectionFee?: string;
     seatSelectionFeeEquivalent?: string;
     isGenericSeatMap: boolean;
-    seatDistributionCollection: seatDistributionCollectionInt;
+    seatDistributionCollection: [];
     seatFacilitiesMap: object;
 }
 
@@ -35,6 +35,7 @@ export interface SeatMapsInt {
     sectionInfo?: []
     segment?: SegmentInt;
     status?: string;
+    seatDistributionCollection: any;
 }
 
 export interface SeatSummaryInt {

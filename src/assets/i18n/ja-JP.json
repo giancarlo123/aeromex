@@ -297,7 +297,15 @@
     "unavailable": "入手不可能",
     "payment_is_due_on_seats_review": "一部の座席において、支払いが必要, 確認してください。",
     "NEXT_PASSENGER": "次の乗客",
-    "SeatDescription":"座席"
+    "SeatDescription":"座席",
+    "seat_AmPlus": "AM Plus",
+    "seat_FirstClass": "AM Premier",
+    "seat_AmPreferred": "ゆうせんせき",
+    "seat_coach": "正座",
+    "seat_exitRow": "非常口",
+    "aisle": "通路側",
+    "middle": "真ん中",
+    "window": "窓際"
   },
   "bagsSelection": {
     "title": "ご受託荷物の確認",

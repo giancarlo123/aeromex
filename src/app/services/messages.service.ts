@@ -16,6 +16,7 @@ import { Passenger, Reservation } from '@app/models';
   providedIn: 'root'
 })
 export class MessagesService {
+  private modalRef = null;
   opts = {
     width: 570,
     showConfirmButton: true,
@@ -106,6 +107,7 @@ export class MessagesService {
   }
 
   showErrorMessage(params:{code: string, uuid: string, subject: TypesErrors | CodesErrorJSON | string, msg, opts: OptsErrorModal}) {
+    this.closeAll();
     const {code, uuid, subject, msg = '', opts} = params
     let titleError = '' as any;
     let messageError = '' as any;
@@ -121,8 +123,8 @@ export class MessagesService {
       titleError = getTextError(subject).title;
       messageError = getTextError(subject).text;
     } else {
-      titleError = 'errorMsj.generic_header';
-      messageError = subject;
+      titleError = this._translateService.instant(subject as string);
+      messageError = msg;
     }
 
     const modalRef = this.modalService.open(ErrorsModalComponent, {
@@ -146,6 +148,7 @@ export class MessagesService {
     modalRef.componentInstance.sizeModal = opts.sizeModal;
     modalRef.componentInstance.fontWeightTitleError= opts.fontWeightTitleError || '500';
     modalRef.componentInstance.image= opts.image || null;
+    this.modalRef = modalRef
     return modalRef.result;
   }
 
@@ -281,6 +284,17 @@ export class MessagesService {
     return {
       title,
       text
+    }
+  }
+
+  closeAll() {
+    console.log("[modalRef]", this.modalRef);
+    if(this.modalRef) {
+      this.modalRef?.close();
+
+    }
+    if (Swal) {
+      Swal.close();
     }
   }
 }

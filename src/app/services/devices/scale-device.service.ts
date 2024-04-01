@@ -35,6 +35,9 @@ export class ScaleDeviceService implements DeviceInt{
   listen(): Observable<number> {
     return this.listen$.asObservable()
   }
+  isOk() {
+    return this.device.isDeviceOk && this.device.deviceStatus != 305;
+  }
 
   callback = (event: any) => {
     console.log("[SCALE_CALLBACK]", event);

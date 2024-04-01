@@ -2,15 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { SeatPassangerEstatus } from '@app/enums';
 import { TimerEnum } from '@app/enums/timer.enum';
-import {BoardingPassResponseInt, ErrorInt, SeatPassanger} from '@app/interfaces';
+import { BoardingPassResponseInt, ErrorInt, SeatPassanger } from '@app/interfaces';
 import { Passenger } from '@app/models/passenger.model';
 import { Reservation } from '@app/models/reservation.model';
 import { GlobalsService } from '@app/services/globals.service';
 import { PassengerService } from '@app/services/passenger.service';
 import { abbreviateString, shortenFfName } from '@app/utils';
 import { TranslateService } from '@ngx-translate/core';
-import {ApiService} from "@services/api.service";
-import {MessagesService} from "@services/messages.service";
+import { ApiService } from "@services/api.service";
+import { MessagesService } from "@services/messages.service";
 
 @Component({
   selector: 'app-review-seats',
@@ -40,12 +40,13 @@ export class ReviewSeatsComponent implements OnInit {
   passengers: Passenger[];
   SeatPassangerEstatus = SeatPassangerEstatus;
   statusGlobalSeats: SeatPassangerEstatus;
-  totalSeatsPassengers:number;
+  totalSeatsPassengers: number;
   dataBoardingPass: BoardingPassResponseInt;
   loading = false;
   language: string = '';
   missingSomeSeats: any;
   TimerEnum = TimerEnum;
+  seatMap: any;
   //#endregion Vars
 
   constructor(
@@ -55,7 +56,9 @@ export class ReviewSeatsComponent implements OnInit {
     private _apiService: ApiService,
     private _passengerService: PassengerService,
     private _messages: MessagesService,
-  ) { }
+  ) {
+    this.seatMap = this._globalService.getSeatMapInfo();
+  }
 
   ngOnInit(): void {
     this.initPage();
@@ -79,6 +82,7 @@ export class ReviewSeatsComponent implements OnInit {
     for (let passenger of this.passengers) {
       passenger.displayName = abbreviateString(passenger.displayName, 26);
       passenger.frequentFlyerProgramDisplayName = shortenFfName(passenger);
+      passenger.seats[0].type = this.seatDescriptions(passenger.seats)
       /*if (passenger.seats == null)
                 passenger.seats = [];
             var seatsMissing = segments.length - passenger.seats.length;
@@ -128,23 +132,103 @@ export class ReviewSeatsComponent implements OnInit {
     }
     //get total seats
     this.totalSeatsPassengers = 0;
-    if(this.statusGlobalSeats == SeatPassangerEstatus.PENDING_PAYMENT){
-      this.passengers.map(x=> {
-        const seats = x.seats.filter(seat=> seat.status == SeatPassangerEstatus.PENDING_PAYMENT);
-        seats?.map(x=> {
+    if (this.statusGlobalSeats == SeatPassangerEstatus.PENDING_PAYMENT) {
+      this.passengers.map(x => {
+        const seats = x.seats.filter(seat => seat.status == SeatPassangerEstatus.PENDING_PAYMENT);
+        seats?.map(x => {
           this.totalSeatsPassengers += +x.cost;
         })
       });
     }
   }
 
-  get hasPassengerToCheckIn(){
+  seatDescriptions(seat) {
+    let type = undefined
+    if (seat != null) {
+      this.seatMap[0].seatMap
+      if (this.seatMap[0].seatMap[seat[0].code] && this.seatMap[0].seatMap[seat[0].code].section) {
+        switch (this.seatMap[0].seatMap[seat[0].code].section) {
+          case 1:
+            type = 'seatReview.seat_FirstClass'
+            break;
+          case 2:
+            type = 'seatReview.seat_AmPlus'
+            break;
+          case 3:
+            type = 'seatReview.seat_AmPreferred'
+            break;
+          case 4:
+            type = 'seatReview.seat_coach'
+            break;
+          case 5:
+            type = 'seatReview.seat_exitRow'
+            break;
+          case 6:
+            type = 'seatReview.seat_FirstClass'
+            break;
+
+        }
+      }
+    }
+
+    return type;
+  }
+
+  // validateTypeSeat(seat) {
+  //   let colum = seat.colum
+  //   switch (this.seatMap[0].seatMap[seat[0].code].section) {
+  //   }
+  // }
+
+
+  //   this.passengers.map(x => {
+  //     const seats = x.seats.filter(seat => seat.status == SeatPassangerEstatus.PENDING_PAYMENT);
+  //     seats?.map(x => {
+  //       this.totalSeatsPassengers += +x.cost;
+  //     })
+  //   });
+  // }
+
+  validateTypeSeat(seat) {
+    let seatDistributionCollection = this.seatMap[0].seatDistributionCollection.seatDistributions
+    let response: any
+    seatDistributionCollection.map(x => {
+      x.columns.map(y => {
+        if (y.code == this.seatMap[0].seatMap[seat.code].column) {
+          response = { code: y.code, type: y.seatCharacteristics }
+        }
+      })
+    })
+    if (response.type != null)
+      response.type = response.type[0]
+    response = this.asignateTypeSeat(response)
+    return response
+  }
+
+  asignateTypeSeat(response) {
+    let text = null;
+    switch (response.type) {
+      case 'Aisle':
+        text = 'seatReview.aisle'
+        break;
+      case 'Window':
+        text = 'seatReview.window'
+        break;
+
+      default:
+        text = 'seatReview.middle'
+        break;
+    }
+    return text
+  }
+
+  get hasPassengerToCheckIn() {
     let passengersSelect = this.passengers.find((selected) => selected.checkinSelected == true && !selected.checkinStatus);
     return passengersSelect ? true : false;
   }
 
-  get hasSeatToPay(){
-    let existsSeatsToPay = this.passengers.find(passenger => passenger.seats.find(seat=> seat.status == SeatPassangerEstatus.PENDING_PAYMENT));
+  get hasSeatToPay() {
+    let existsSeatsToPay = this.passengers.find(passenger => passenger.seats.find(seat => seat.status == SeatPassangerEstatus.PENDING_PAYMENT));
     return existsSeatsToPay ? true : false;
   }
   //#endregion Functions internals
@@ -171,13 +255,13 @@ export class ReviewSeatsComponent implements OnInit {
     this._router.navigate(['/payment/paymentSelect']);
   }
 
-  onContinue(){
-    if(this.hasPassengerToCheckIn){
+  onContinue() {
+    if (this.hasPassengerToCheckIn) {
       this._router.navigate(['/review-bags/bagSelection']);
-    }else{
-      if(this.hasSeatToPay){
+    } else {
+      if (this.hasSeatToPay) {
         this._router.navigate(['/payment/paymentSelect']);
-      }else{
+      } else {
         // this._router.navigate(['/printingBoardinPasses2']);
         this.toBoardingPasses()
       }
@@ -190,16 +274,16 @@ export class ReviewSeatsComponent implements OnInit {
     const postData = this._globalService.buildReprintBoardingPassInput();
     this._apiService.reprintBoardingPasses(postData).subscribe({
       next: this.toBoardingPassesSuccess.bind(this),
-      error: (error: ErrorInt)=>{
-        this._messages.error({error}, error.code, '', {
+      error: (error: ErrorInt) => {
+        this._messages.error({ error }, error.code, '', {
           showButton: true,
           buttonCopy: 'accept',
           colorFontButton: "white-font"
-        }).finally(()=>{});
+        }).finally(() => { });
       }
     })
   }
-  toBoardingPassesSuccess(response: BoardingPassResponseInt){
+  toBoardingPassesSuccess(response: BoardingPassResponseInt) {
     console.log("[RESPONSE_REPRINT]: ", response)
     this.loading = false
     this._globalService.setBoardingPassPrinter((response as BoardingPassResponseInt));

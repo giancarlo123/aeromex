@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
+import {FormGroup, UntypedFormControl, UntypedFormGroup, Validators} from '@angular/forms';
 import { Router } from '@angular/router';
 import { AirportModel, Airports } from '@models/index';
 import { ErrorInt } from '@interfaces/';
@@ -44,6 +44,9 @@ export class FindByDestinationComponent implements OnInit {
   showBannerDestinationValue: boolean =  true;
   lookup: Reservation[];
   TimerEnum = TimerEnum;
+
+  loading = false;
+  pnrLookupFailureCount: number = 0;
 
   constructor(
     private _router: Router,
@@ -141,7 +144,7 @@ export class FindByDestinationComponent implements OnInit {
 
   filterAirport(tag: string): AirportModel[] {
     return Airports.getAirports().filter((airport: AirportModel) => {
-      return airport.code.includes(tag) || airport.es_MX.includes(tag);
+      return airport.code.includes(tag) || airport.es_MX.toLocaleUpperCase().includes(tag);
     });
 
   }
@@ -166,7 +169,8 @@ export class FindByDestinationComponent implements OnInit {
   }
 
   set lastNameValue(value: string) {
-    this.destinationFromGroup.get('lastName')?.setValue(value)
+    this.destinationFromGroup.get('lastName')?.setValue(value);
+
   }
   get firstNameValue(): string {
     return this.destinationFromGroup.get('firstName')?.value || '';
@@ -175,4 +179,9 @@ export class FindByDestinationComponent implements OnInit {
   set firstNameValue(value: string) {
     this.destinationFromGroup.get('firstName')?.setValue(value)
   }
+
+  formIsInvalid(): boolean {
+    return this.destinationFromGroup.invalid;
+  }
+
 }
