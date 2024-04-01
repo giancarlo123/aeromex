@@ -88,14 +88,15 @@ export class InitialComponent implements OnInit, OnDestroy {
     //this.changeLangServ.start();
     this.initDevice();
 
-    const modalRef = this.modalService.open(AmCalendarComponent,
+    // Pendiente moverlo donde se vaya utilizar
+    /* const modalRef = this.modalService.open(AmCalendarComponent,
       {
         centered: true,
         size: 'lg',
         backdrop : 'static',
         keyboard : false,
         windowClass: 'Calendar-modal'
-      });
+      }); */
   }
 
   ngOnDestroy() {

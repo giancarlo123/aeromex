@@ -17,6 +17,7 @@ import {CHECKIN_STATUS, FLIGHT_STATUS} from "@app/enums";
 import {Airports, FlightSummary, Passenger} from "@app/models";
 import {TimerEnum} from '@app/enums/timer.enum';
 import {TypesErrors} from "@enums/errors.enum";
+import { validateIropsBanner } from '@app/utils/functions/srIrops';
 
 @Component({
   standalone: true,
@@ -42,6 +43,7 @@ export class FlightInfoComponent implements OnInit {
   flightSummary: FlightSummary;
   connections = '';
   showGoCouter: boolean = false;
+  showBannerIrops: any;
   enableTSA = true;
   hasFlightStatus: string = '';
   isChecked = false;
@@ -67,6 +69,7 @@ export class FlightInfoComponent implements OnInit {
     this.getSeapMap();
     this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary);
     this.hasFlightStatus = this.flightStatus;
+    this.showBannerIrops = validateIropsBanner(this.flightSummary.segments._collection);
 
     if (this.hasFlightStatus) {
       this.enableTSA = false

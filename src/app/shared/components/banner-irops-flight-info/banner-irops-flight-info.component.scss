@@ -1,0 +1,37 @@
+@import 'variables';
+
+.BannerIropsFlightInfo {
+    bottom: 0;
+    height: 188px;
+    left: 0;
+    position: absolute;
+    width: 100%;
+}
+
+.BannerIropsFlightInfo-alert {
+    background: $white-3sfade15;
+    border-radius: 6px;
+    border: 1px solid $white-3sfade15;
+    display: flex;
+    gap: 12px;
+    padding: 18px 80px;
+}
+
+.BannerIropsFlightInfo-footer {
+    align-items: center;
+    background: $white-rebrand;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    padding: 20px 80px;
+}
+
+.BannerIropsFlightInfo-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+/* TODO: Borrar clase cuando se haga el rebranding */
+::ng-deep .BannerIropsFlightInfo-button {
+    border-radius: 7px !important;
+}

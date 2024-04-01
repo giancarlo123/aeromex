@@ -781,5 +781,7 @@ export interface iropEligibilityInt {
   isEligibility: boolean;
   cartId: string;
   restriction: string;
+  iropAffected?: boolean;
+  elegibilityToExchange?: boolean;
 }
 

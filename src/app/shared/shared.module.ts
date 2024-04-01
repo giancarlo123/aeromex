@@ -83,6 +83,7 @@ import { AmCalendarItemComponent } from './components/am-calendar/am-calendar-it
 import { AmCalendarMonthComponent } from './components/am-calendar/am-calendar-month/am-calendar-month.component';
 import { MagnifyVideoModalComponent } from './modals/magnify-video-modal/magnify-video-modal.component';
 import {AmFlightStatusPipe} from "@pipes/am-flight-status.pipe";
+import { BannerIropsFlightInfoComponent } from './components/banner-irops-flight-info/banner-irops-flight-info.component';
 @NgModule({
   declarations: [
     NavbarComponent,
@@ -172,6 +173,7 @@ import {AmFlightStatusPipe} from "@pipes/am-flight-status.pipe";
     MagnifyVideoModalComponent,
     LocalizedDatePipe,
     AmFlightStatusPipe,
+    BannerIropsFlightInfoComponent
   ],
     exports: [
         NavbarComponent,
@@ -254,7 +256,8 @@ import {AmFlightStatusPipe} from "@pipes/am-flight-status.pipe";
         AmSeatPlaneComponent,
         MagnifyVideoModalComponent,
         LocalizedDatePipe,
-        AmFlightStatusPipe
+        AmFlightStatusPipe,
+        BannerIropsFlightInfoComponent
     ],
   imports: [
     TranslateModule,

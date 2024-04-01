@@ -203,6 +203,16 @@
 .bg-am-irops-banner-rebranding {
   background: $bg-banner-irops-rebranding;
 }
+
+.bg-am-irops-pink {
+  background: $pink-mex;
+}
+
+.bg-am-irops-white {
+  background: $white;
+  border: 1px solid $blue-rebrand;
+}
+
 .bg-am-light-blue {
   background: $blue-light;
 }
@@ -286,6 +296,10 @@
 
 .text-am-red {
   color: $red;
+}
+
+.text-am-blue-rebrand {
+  color: $blue-rebrand;
 }
 
 .border-am-left {
