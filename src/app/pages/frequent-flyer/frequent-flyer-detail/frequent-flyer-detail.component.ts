@@ -63,6 +63,7 @@ export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
   onChangeLoyaltyProgram() {
     const program = this.formGroup.get('program');
     const numberFlayer = this.formGroup.get('frequentFlyer');
+    numberFlayer?.clearValidators();
     if (program.value){
       const loyaltyProgram = LoyaltyPrograms.findByName(program.value);
       numberFlayer?.setValidators([
@@ -71,9 +72,6 @@ export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
         Validators.maxLength(Number(loyaltyProgram.max))
       ])
       this.loyaltyProgram = loyaltyProgram;
-    }
-    else {
-      numberFlayer?.clearValidators();
     }
   }
 
