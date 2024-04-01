@@ -46,6 +46,8 @@ export class InitialComponent implements OnInit, OnDestroy {
   subs: Subscription[] = [];
   slidesLang = [];
   TimerEnum = TimerEnum;
+  idLang: string = ''
+  slidersLang= [];
 
   constructor(
     private _router: Router,
@@ -66,12 +68,16 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    
     this._globalService.isMultiFlights = false;
     this._globalService.language$.subscribe( {
       next: (id )=> {
-        this.advertising(id)
+      this.slidesLang = this.slidersLang[id]
+        this.idLang = id;
+        
       }
     })
+    this.advertising(this.idLang)
     this._globalService.clearAll()
     const cmsSuscribe = this.imagesServ.connectCms().subscribe(res => {
       const value = res.upsellmodal[0].upsell;
@@ -175,9 +181,11 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   advertising(lang: string) {
+    if(this.slidersLang.length === 0) {
     this._advertising.getAdvertising().subscribe({
       next:(res) => {
-          return this.slidesLang = res[lang] || [];
+        this.slidersLang = res
+         this.slidesLang = res[lang] || [];
       },
       error: (err) => {
          this._messages.error(null,null,err.message,
@@ -194,6 +202,7 @@ export class InitialComponent implements OnInit, OnDestroy {
          });
       }
     })
+  }
   }
 
   removeElementsString(eleString) {
