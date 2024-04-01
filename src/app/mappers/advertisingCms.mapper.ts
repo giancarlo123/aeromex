@@ -19,7 +19,8 @@ export class AdvertisingMapper {
   parseJsonCMS(Json) {
     let result = {};
     let itemExists = {}
-    for (let item of Json) {
+    const isArrayJson = Array.isArray(Json) ? Json : []
+    for (let item of isArrayJson) {
       if(item.itemsSlider) {
       for (let subItem of item.itemsSlider) {
         if (!result[subItem.language]) {
