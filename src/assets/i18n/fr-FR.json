@@ -296,7 +296,15 @@
     "unavailable": "Non disponible",
     "payment_is_due_on_seats_review": "Vous devez payer pour certaines places. S'il-vous-plaît évaluez.",
     "NEXT_PASSENGER": "PASSAGER SUIVANT",
-    "SeatDescription":"Siège"
+    "SeatDescription":"Siège",
+    "seat_AmPlus": "AM Plus",
+    "seat_FirstClass": "AM Premier",
+    "seat_AmPreferred": "Sièges préférentiels",
+    "seat_coach": "Siège régulier",
+    "seat_exitRow": "Sortie de secours",
+    "aisle": "Aile",
+    "middle": "Milieu",
+    "window": "Hublot"
   },
   "bagsSelection": {
     "title": "Vérifiez vos bagages enregistrés",
@@ -874,5 +882,9 @@
     "flown": "Volé",
     "closed": "Fermé",
     "final": "Final"
+  },
+  "searchDestination": {
+    "banner.txt1": "La recherche par destination ne peut être effectuée qu'à partir de 12 heures avant le vol.",
+    "banner.txt2": "Avant midi, vous pouvez retrouver votre réservation à l'aide de votre code de réservation ou en scannant votre carte d'embarquement."
   }
 }

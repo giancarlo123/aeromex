@@ -7,6 +7,7 @@ import { CodesErrorJSON, TypesErrors } from '@app/enums/errors.enum';
 import { format, prepPectabDynamicContent,getTextError } from "@utils/formats/printFormat";
 import { TranslateService } from '@ngx-translate/core';
 import { ErrorsModalComponent } from '@app/shared/modals/errors/errors-modal/errors-modal.component';
+import { ErrorsModalDestinationComponent } from '@app/shared/modals/errors/errors-modal-destination/errors-modal-destination.component';
 import { ATBPrinterDeviceService } from './devices';
 import { errors } from '@utils/constants/errors'
 import { Passenger, Reservation } from '@app/models';
@@ -15,6 +16,7 @@ import { Passenger, Reservation } from '@app/models';
   providedIn: 'root'
 })
 export class MessagesService {
+  private modalRef = null;
   opts = {
     width: 570,
     showConfirmButton: true,
@@ -50,6 +52,23 @@ export class MessagesService {
     .catch( error => {
 
     })
+  }
+
+  errorMessageDestination(message:{
+    error?: ErrorInt
+  },) {
+
+    const modalRef = this.modalService.open(ErrorsModalDestinationComponent, {
+      fullscreen: true,
+      centered: true,
+      keyboard: false,
+      backdrop: false,
+    });
+
+    const uuid = message && message.error?.error?.uuid;
+    const code = message && message.error?.error?.code;
+    modalRef.componentInstance.codeError = code;
+    modalRef.componentInstance.uuidError = uuid;
   }
 
   errorMessage(message:{title?: string, text?: string,typesError?: TypesErrors}, callback: any = () => {} ) {
@@ -88,6 +107,7 @@ export class MessagesService {
   }
 
   showErrorMessage(params:{code: string, uuid: string, subject: TypesErrors | CodesErrorJSON | string, msg, opts: OptsErrorModal}) {
+    this.closeAll();
     const {code, uuid, subject, msg = '', opts} = params
     let titleError = '' as any;
     let messageError = '' as any;
@@ -103,8 +123,8 @@ export class MessagesService {
       titleError = getTextError(subject).title;
       messageError = getTextError(subject).text;
     } else {
-      titleError = 'errorMsj.generic_header';
-      messageError = subject;
+      titleError = this._translateService.instant(subject as string);
+      messageError = msg;
     }
 
     const modalRef = this.modalService.open(ErrorsModalComponent, {
@@ -113,7 +133,6 @@ export class MessagesService {
       keyboard: false,
       backdrop: false,
     });
-    console.log("[ERROR", messageError)
     modalRef.componentInstance.titleError = titleError;
     modalRef.componentInstance.msgError = messageError;
     modalRef.componentInstance.printCard = '';
@@ -129,6 +148,7 @@ export class MessagesService {
     modalRef.componentInstance.sizeModal = opts.sizeModal;
     modalRef.componentInstance.fontWeightTitleError= opts.fontWeightTitleError || '500';
     modalRef.componentInstance.image= opts.image || null;
+    this.modalRef = modalRef
     return modalRef.result;
   }
 
@@ -264,6 +284,17 @@ export class MessagesService {
     return {
       title,
       text
+    }
+  }
+
+  closeAll() {
+    console.log("[modalRef]", this.modalRef);
+    if(this.modalRef) {
+      this.modalRef?.close();
+
+    }
+    if (Swal) {
+      Swal.close();
     }
   }
 }

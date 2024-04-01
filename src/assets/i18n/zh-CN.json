@@ -294,7 +294,15 @@
     "unavailable": "不可用",
     "payment_is_due_on_seats_review": "部分座位已可付款。敬请核对。",
     "NEXT_PASSENGER": "下一名乘客",
-    "SeatDescription":"Seat"
+    "SeatDescription":"Seat",
+    "seat_AmPlus": "AM Plus",
+    "seat_FirstClass": "AM Premier",
+    "seat_AmPreferred": "优惠座位",
+    "seat_coach": "普通座位",
+    "seat_exitRow": "紧急出口",
+    "aisle": "靠通道",
+    "middle": "中间",
+    "window": "靠窗"
   },
   "bagsSelection": {
     "title": "核对您的托运行李",
@@ -867,5 +875,9 @@
     "flown": "飞行",
     "closed": "关闭",
     "final": "最终"
+  },
+  "searchDestination": {
+    "banner.txt1": "按目的地搜索只能在航班起飞前 12 小时内进行。",
+    "banner.txt2":  "在登机前 12 小时，您可以通过预订号码或扫描登机牌搜索您的预订。"
   }
 }

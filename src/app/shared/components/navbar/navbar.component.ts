@@ -1,6 +1,7 @@
 import {Component, Input, OnChanges, OnInit, SimpleChanges} from '@angular/core';
 import { Router } from '@angular/router';
 import { GlobalsService } from '@services/globals.service';
+import {MessagesService} from "@services/messages.service";
 
 @Component({
   selector: 'app-navbar',
@@ -17,7 +18,8 @@ export class NavbarComponent implements OnInit, OnChanges {
 
   constructor(
     private router: Router,
-    private global: GlobalsService
+    private global: GlobalsService,
+    private _messages: MessagesService,
   ) {
   }
 
@@ -26,6 +28,7 @@ export class NavbarComponent implements OnInit, OnChanges {
   }
   onStarOver() {
     this.global.clearAll();
+    this._messages.closeAll();
     this.router.navigate(['/home'])
   }
 

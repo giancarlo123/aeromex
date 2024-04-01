@@ -303,7 +303,15 @@
     "selection": "SELECTEER",
     "unavailable": "Niet beschikbaar",
     "payment_is_due_on_seats_review": "Voor sommige zitplaatsen moet je betalen. Gelieve te beoordelen.",
-    "NEXT_PASSENGER": "VOLGENDE PASSAGIER"
+    "NEXT_PASSENGER": "VOLGENDE PASSAGIER",
+    "aisle": "Gangpad",
+    "middle": "Midden",
+    "window": "Raamkant",
+    "seat_AmPlus": "AM Plus",
+    "seat_FirstClass": "AM Premier",
+    "seat_AmPreferred": "Preferential seating",
+    "seat_coach": "Regular seating",
+    "seat_exitRow": "Emergency exit"
   },
   "bagsSelection": {
     "title": "Controleer uw ingecheckte bagage",
@@ -784,5 +792,9 @@
     "flown": "Gevlogen",
     "closed": "Gesloten",
     "final": "Definitief"
+  },
+  "searchDestination": {
+    "banner.txt1": "Het zoeken op bestemming kan pas vanaf 12 uur voor de vlucht",
+    "banner.txt2": "12 uur van te voren kun je je reservering zoeken met je reserveringsnummer of door je instapkaart te scannen."
   }
 }

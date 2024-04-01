@@ -1,6 +1,13 @@
 <app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
 <section class="d-flex flex-column justify-content-center text-am-white" [appAmInactive]="'md'" >
     <div class="m-5">
+        <div *ngIf="showBannerDestination && showBannerDestinationValue" class="banner-destination animate__animated animate__zoomIn">
+            <img class="banner-destination-img" src="assets/images/Plane_destination.svg" alt="plane">
+            <div>
+            <span class="banner-destination-txt1">{{ "searchDestination.banner.txt1" | translate }}</span>
+            <span class="banner-destination-txt2">{{ "searchDestination.banner.txt2" | translate }}</span>
+            </div>
+        </div>
         <!-- Input código de reservación appAmInactive -->
         <form class="am-form" novalidate [formGroup]="destinationFromGroup">
             <div class="form-group">
@@ -17,11 +24,12 @@
                         autocomplete="off"
                         [ngClass]="{'text-am-white': isSelectAirport}"
                         >
-                    <div class="input-group-append"  style="border: unset">
+                   <div class="input-group-append"  style="border: unset">
                         <button
                             class="btn bg-am-ultra-light-blue search-button"
                             type="button"
                             id="button-addon2"
+                            (click)="lookupPNR()"
                         >
                             <i class="fas fa-search fa-2x"></i>
                         </button>
@@ -100,4 +108,4 @@
         </form>
       </div>
 </section>
-<app-am-footer [showBack]="true" [showContinue]="true" (continue)="lookupPNR()" (back)="onBack()"></app-am-footer>
+<app-am-footer [showBack]="true" [isDisbaleContinue]="formIsInvalid()" [showContinue]="true" (continue)="lookupPNR()" (back)="onBack()"></app-am-footer>

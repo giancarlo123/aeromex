@@ -297,7 +297,15 @@
     "unavailable": "入手不可能",
     "payment_is_due_on_seats_review": "一部の座席において、支払いが必要, 確認してください。",
     "NEXT_PASSENGER": "次の乗客",
-    "SeatDescription":"座席"
+    "SeatDescription":"座席",
+    "seat_AmPlus": "AM Plus",
+    "seat_FirstClass": "AM Premier",
+    "seat_AmPreferred": "ゆうせんせき",
+    "seat_coach": "正座",
+    "seat_exitRow": "非常口",
+    "aisle": "通路側",
+    "middle": "真ん中",
+    "window": "窓際"
   },
   "bagsSelection": {
     "title": "ご受託荷物の確認",
@@ -393,12 +401,12 @@
   "fares": {
     "Basic": {
       "fareBasicBenefit": "身の回り品および手荷物",
-      "fareFamily": "Básica",
+      "fareFamily": "基本",
       "fareBasicSeat": "有料の通常の座席選択"
     },
     "Classic": {
       "fareClassicBenefit": "身の回り品および手荷物",
-      "fareFamily": "Clásica",
+      "fareFamily": "クラシック",
       "fareClassicSeat": "無料の通常の座席選択"
     },
     "AMPlus": {
@@ -880,5 +888,9 @@
     "flown": "飛行",
     "closed": "閉鎖",
     "final": "最終"
+  },
+  "searchDestination": {
+    "banner.txt1": "お手荷物の受託にはカウンターまでお越しください。",
+    "banner.txt2": "ご出発の１２時間前に、予約番号または搭乗券をスキャンしてご予約を検索することができます。"
   }
 }

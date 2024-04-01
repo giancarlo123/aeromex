@@ -55,7 +55,7 @@ export class BagSelectionComponent implements OnInit {
      if( this.fareFamily === this.FARES_FAMILY.PREMIER) {
       this.openModalPremierDisclaimer()
      }
-     
+
    }
 
    //#region Functions internals
@@ -91,7 +91,7 @@ export class BagSelectionComponent implements OnInit {
     const existsBags = this.passengerSelected.find(x => x.bagStack.find(bag =>bag.typeBagWeight == TypeBagsWeight._25KG));
 
     return existsBags ? true: false;
-  } 
+  }
 
   get hasRedeeme(){
     const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.statusBag == StatusBag.REDEEMED || bag.statusBag == StatusBag.REDEEMED_APPLIED));
@@ -112,7 +112,7 @@ export class BagSelectionComponent implements OnInit {
     let existsSeatsToPay = this.passengerSelected.find(passenger => passenger.seats.find(seat=> seat.status == SeatPassangerEstatus.PENDING_PAYMENT));
     return existsSeatsToPay ? true : false;
   }
-   
+
   get showsBags25Kg() {
     return this.fareFamily !== this.FARES_FAMILY.PREMIER;
   }
@@ -266,8 +266,11 @@ export class BagSelectionComponent implements OnInit {
           this._router.navigate(['/review-bags/luggageWeighing']);
         }
       }
-      else if (admin.bagTag){
+      else if (admin.bagTag && this.hasBagsCarryon){
         this._router.navigate(['/review-bags/bagSelectionCarryon']);
+      }
+      else if (this.hasBagsSelected && admin.bagTag && !admin.scale) {
+        this._router.navigate(['/review-bags/luggageWeighing']);
       }
     }
   }

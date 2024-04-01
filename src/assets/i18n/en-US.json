@@ -293,7 +293,15 @@
     "unavailable": "Not available",
     "payment_is_due_on_seats_review": "Payment is due for some seats. Please review.",
     "NEXT_PASSENGER": "NEXT PASSENGER",
-    "SeatDescription":"Seat"
+    "SeatDescription":"Seat",
+    "seat_AmPlus": "AM Plus",
+    "seat_FirstClass": "AM Premier",
+    "seat_AmPreferred": "Preferential seating",
+    "seat_coach": "Regular seating",
+    "seat_exitRow": "Emergency exit",
+    "aisle": "Aisle",
+    "middle": "Middle",
+    "window": "Window"
   },
   "bagsSelection": {
     "title": "Check your checked luggage",
@@ -818,5 +826,9 @@
     "flown": "Flown",
     "closed": "Closed",
     "final": "Final"
+  },
+  "searchDestination": {
+    "banner.txt1": "Search by destination can be made only within 12 hours prior to the flight.",
+    "banner.txt2": "Twelve hours prior to your flight, you can search your booking with your booking number or by scanning your boarding pass."
   }
 }
