@@ -1,13 +1,16 @@
+<!-- TODO: Restructurar maquetado y estilos para los diferentes tipos de botones con este componente -->
 <button
-  class="text-am-white rounded-pill fs-20px"
+  class="text-am-white fs-20px"
   [style.width]="width"
   [style.height]="height"
   (click)="onClick()"
   [disabled]="disabled"
   [ngClass]="{
-    'bg-red border-0': theme === 'primary',
-    'bg-am-medium-blue border-am': theme === 'dark',
-    'bg-transparent border-am': theme === 'transparent',
-    'bg-am-irops-banner-rebranding border-0 border-radius-0': theme === 'iropsRebranding'
+    'bg-red border-0 rounded-pill': theme === 'primary',
+    'bg-am-medium-blue border-am rounded-pill': theme === 'dark',
+    'bg-transparent border-am rounded-pill': theme === 'transparent',
+    'bg-am-irops-banner-rebranding border-0 border-radius-0': theme === 'iropsRebrandingBlue',
+    'bg-am-irops-pink border-0 BannerIropsFlightInfo-button': theme === 'iropsRebrandingPink',
+    'bg-am-irops-white text-am-blue-rebrand': theme === 'iropsRebrandingWhite'
   }"
 >{{ text | translate }}</button>

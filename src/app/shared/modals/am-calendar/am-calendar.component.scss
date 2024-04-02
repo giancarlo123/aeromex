@@ -1,0 +1,70 @@
+@import 'variables';
+
+.AmCalendar {
+    background: $white;
+    border-radius: 10px;
+    color: $blue-dark-x;
+    display: flex;
+    flex-direction: column;
+    height: 811px;
+    padding: 40px 60px 40px 60px;
+    width: 1137px;
+}
+
+.AmCalendar-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.AmCalendar-body {
+    display: flex;
+    gap: 32px;
+}
+
+.AmCalendar-months {
+    display: flex;
+    flex-direction: column;
+}
+
+.AmCalendar-days {
+    display: flex;
+    flex-direction: column;
+    width: 840px;
+    max-height: 645px;
+    /* overflow-y: scroll;
+    overflow-x: hidden; */
+}
+
+.AmCalendar-monthName {
+    margin-bottom: 32px;
+}
+
+.AmCalendar-table {
+    border-collapse: collapse;
+}
+.AmCalendar-table th {
+    padding-bottom: 32px;
+}
+
+.AmCalendar-table td {
+    border: 1px solid $grey-border-rebrand;
+}
+
+.AmCalendar-table td:first-child {
+    border-left: none;
+}
+
+.AmCalendar-table td:last-child {
+    border-right: none;
+}
+
+::ng-deep .AmCalendar-table td:nth-child(n+6) {
+    .AmCalendar-dayItem .AmCalendarItem {
+        background: $grey-light-rebrand;
+    }
+}
+
+::ng-deep .Calendar-modal .modal-dialog {
+    max-width: 1137px;
+}

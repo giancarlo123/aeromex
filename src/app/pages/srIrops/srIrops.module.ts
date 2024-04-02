@@ -7,10 +7,12 @@ import { ReactiveFormsModule } from '@angular/forms';
 
 import { IropsComponent } from './Irops/Irops.component';
 import { WrapperIropsComponent } from './wrapperIrops/wrapperIrops.component';
+import { NewFlightComponent } from './NewFlight/NewFlight.component';
 
 @NgModule({
   declarations: [
     IropsComponent,
+    NewFlightComponent,
     WrapperIropsComponent
   ],
   imports: [

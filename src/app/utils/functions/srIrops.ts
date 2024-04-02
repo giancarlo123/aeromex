@@ -1,3 +1,4 @@
+import { BookedSegmentInt } from "@app/interfaces";
 import { Reservation } from "@app/models";
 
 const SEGMENT_STATUS = ['SC', 'WK'];
@@ -48,6 +49,20 @@ function validateIropsFlow(pnr: Reservation): Boolean {
   isElegible = arrayAfects.length > 0 ? true : false;
 
   return isElegible;
+}
+
+function validateIropsBanner(segments: Array<BookedSegmentInt>) {
+  return segments.find(seg => {
+    const { segment } = seg;
+    const { iropEligibility } = segment;
+    let exist = false;
+    
+    if ( iropEligibility ) {
+      exist = iropEligibility?.iropAffected &&  iropEligibility?.elegibilityToExchange;
+    }
+ 
+    return exist;
+  });
 }
 
 /* End: Validate Functions */
@@ -129,6 +144,7 @@ export {
   showIropCancel,
   showIropDeleyed,
   validateIropsFlow,
+  validateIropsBanner,
   getTime,
   calculateTimeFlight,
   parseTime,
