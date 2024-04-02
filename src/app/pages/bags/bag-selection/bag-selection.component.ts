@@ -149,7 +149,9 @@ export class BagSelectionComponent implements OnInit {
         const extraBags20KG = res.extraBags20KG;
         const extraWeight = res.extraWeight;
       },
-      complete: ()=>{ this.loading = false;},
+      complete: ()=>{
+        this.loading = false;
+      },
       error: (error)=>{}
     });
   }
@@ -184,6 +186,7 @@ export class BagSelectionComponent implements OnInit {
   }
 
   private bagRedeem(passenger:Passenger,cartId: string, extraAncillaries: BagAncillarieInt[], tierLevel: string,legCode:string) {
+    this.loading = true;
     this._bags.bagRedeem(passenger, cartId, extraAncillaries, tierLevel, legCode).subscribe({
       next: (res) => {
         const warning = res.warning;
@@ -199,6 +202,9 @@ export class BagSelectionComponent implements OnInit {
             }
           )
         }
+      },
+      error: (error)=>{
+        this.loading = false;
       },
       complete: () => {
         let [acillary] = extraAncillaries;
@@ -220,6 +226,9 @@ export class BagSelectionComponent implements OnInit {
           currency: acillary?.currency || undefined
         }
         passenger.bagStack.push(newAncillary);
+        passenger.bagStack = passenger.bagStack.filter(bags=> bags.statusBag != StatusBag.REDEEMED)
+        this._globalService.setPassenger(passenger);
+        this.loading = false;
       }
     })
  }
@@ -277,7 +286,7 @@ export class BagSelectionComponent implements OnInit {
   onRedeem( { event, passenger}) {
     const  validate = this.getBagByPassenger(passenger);
     console.log("[VALIDATE]: ", validate,  passenger)
-     if (this.getBagByPassenger(passenger)) {
+     if (validate) {
        this._messages.error({
          typesError: null,
          error: {
