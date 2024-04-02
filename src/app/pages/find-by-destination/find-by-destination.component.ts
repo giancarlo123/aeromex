@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
+import {FormGroup, UntypedFormControl, UntypedFormGroup, Validators} from '@angular/forms';
 import { Router } from '@angular/router';
 import { AirportModel, Airports } from '@models/index';
 import { ErrorInt } from '@interfaces/';
@@ -15,6 +15,7 @@ import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE } from '@app/enums';
 import { Segment } from '@app/models/cart/segment.model';
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import { TimerEnum } from '@app/enums/timer.enum';
+import { CodesErrorDestination } from '@app/enums/errors.enum';
 
 @Component({
   standalone: true,
@@ -39,9 +40,13 @@ export class FindByDestinationComponent implements OnInit {
   airports: Array<AirportModel> = [];
   airportsFinder: Array<AirportModel> = [];
   selectedAirport: AirportModel | null;
-
+  showBannerDestination: boolean =  false;
+  showBannerDestinationValue: boolean =  true;
   lookup: Reservation[];
   TimerEnum = TimerEnum;
+
+  loading = false;
+  pnrLookupFailureCount: number = 0;
 
   constructor(
     private _router: Router,
@@ -54,6 +59,7 @@ export class FindByDestinationComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.showKeyboard()
     this._globalService.isMultiFlights = false;
     this.destinationFromGroup.get('pnr')?.valueChanges.subscribe(value => this.onChangeAirport(value))
     const passportData = this._globalService.getDataPassportInfoToPnrLookUp()
@@ -78,7 +84,12 @@ export class FindByDestinationComponent implements OnInit {
     this._apiService.lookupPNRByDestination(postData).subscribe({
       next: this._lookUpPnrService.successLookUpPnr,
       error: (error: ErrorInt) => {
-        this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
+        if(this.isCodeError(error?.error?.code)) {
+          this._messages.errorMessageDestination({error})
+        } else {
+          this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
+        }
+
       },
       complete() { }
     });
@@ -86,6 +97,7 @@ export class FindByDestinationComponent implements OnInit {
 
   onChangeAirport(value: string) {
     if (value) {
+      this.showBannerDestinationValue = false
       let tag = value.toLocaleUpperCase();
       this.airportsFinder = this.filterAirport(tag);
     }
@@ -94,7 +106,7 @@ export class FindByDestinationComponent implements OnInit {
     }
   }
 
-  onSelectAirport(airport: AirportModel) {
+  onSelectAirport(airport: AirportModel) { 
     this.isSelectAirport = true;
     this.pnrValue = airport.code;
     this.selectedAirport = airport;
@@ -119,6 +131,12 @@ export class FindByDestinationComponent implements OnInit {
 
   }
 
+  showKeyboard() {
+    this._keyboardServ.isShow$.subscribe(resp => {
+      this.showBannerDestination = resp
+    })
+  }
+
   onBack() {
     this._router.navigate(['/pnr-lookup']);
     this._keyboardServ.destroy();
@@ -126,9 +144,13 @@ export class FindByDestinationComponent implements OnInit {
 
   filterAirport(tag: string): AirportModel[] {
     return Airports.getAirports().filter((airport: AirportModel) => {
-      return airport.code.includes(tag) || airport.es_MX.includes(tag);
+      return airport.code.includes(tag) || airport.es_MX.toLocaleUpperCase().includes(tag);
     });
 
+  }
+
+  isCodeError(code: string): code is CodesErrorDestination {
+    return Object.values(CodesErrorDestination).includes(code as CodesErrorDestination);
   }
 
   cleanAirports() {
@@ -147,7 +169,8 @@ export class FindByDestinationComponent implements OnInit {
   }
 
   set lastNameValue(value: string) {
-    this.destinationFromGroup.get('lastName')?.setValue(value)
+    this.destinationFromGroup.get('lastName')?.setValue(value);
+
   }
   get firstNameValue(): string {
     return this.destinationFromGroup.get('firstName')?.value || '';
@@ -156,4 +179,9 @@ export class FindByDestinationComponent implements OnInit {
   set firstNameValue(value: string) {
     this.destinationFromGroup.get('firstName')?.setValue(value)
   }
+
+  formIsInvalid(): boolean {
+    return this.destinationFromGroup.invalid;
+  }
+
 }

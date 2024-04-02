@@ -171,11 +171,8 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   }
 
   onBags() {
-    if(this.hasBagsCarryon){
-      this._router.navigate(['/review-bags/bagSelectionCarryon']);
-    }else{
-      this._router.navigate(['/review-bags/bagSelection']);
-    }
+    const url = this._globalService.hasPremierBags() ? "/review-bags/bagsPremier" : "/review-bags/bagSelection";
+    this._router.navigate([url]);
   }
 
   onFinalize() {
