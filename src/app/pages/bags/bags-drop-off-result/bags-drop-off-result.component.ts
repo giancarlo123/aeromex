@@ -4,6 +4,9 @@ import {FlightSummary, Passenger, Reservation} from "@app/models";
 import {GlobalsService} from "@services/globals.service";
 import {Router} from "@angular/router";
 import {FARES_FAMILY} from "@app/enums";
+import {BoardingPassResponseInt, ErrorInt} from "@interfaces/*";
+import {ApiService} from "@services/api.service";
+import {MessagesService} from "@services/messages.service";
 
 @Component({
   selector: 'app-bags-drop-off-result',
@@ -13,11 +16,14 @@ import {FARES_FAMILY} from "@app/enums";
 export class BagsDropOffResultComponent implements OnInit {
   passengerSelected: Passenger[];
   reservation: Reservation;
-  flightSummary: FlightSummary
+  flightSummary: FlightSummary;
+  loading = false;
   constructor(
     private _global:GlobalsService,
     private _route: Router,
-    private _passegersServ: PassengerService) {
+    private _passegersServ: PassengerService,
+    private _apiService: ApiService,
+    private _messages: MessagesService,) {
 
   }
   ngOnInit(): void {
@@ -49,11 +55,30 @@ export class BagsDropOffResultComponent implements OnInit {
     if (flightSummary.fareFamily === FARES_FAMILY.BASIC){
       this._route.navigate(['/review-bags/bagSelectionCarryon'])
     }else{
-      this._route.navigate(['/printingBoardinPasses'])
+      this.toBoardingPasses()
     }
   }
 
   onFinish(){
     this._route.navigate(['/'])
+  }
+  toBoardingPasses() {
+    this.loading = true;
+    const postData = this._global.buildReprintBoardingPassInput();
+    this._apiService.reprintBoardingPasses(postData).subscribe({
+      next: this.toBoardingPassesSuccess.bind(this),
+      error: (error: ErrorInt) => {
+        this._messages.error({ error }, error.code, '', {
+          showButton: true,
+          buttonCopy: 'accept',
+          colorFontButton: "white-font"
+        }).finally(() => { });
+      }
+    })
+  }
+  toBoardingPassesSuccess(response: BoardingPassResponseInt) {
+    this.loading = false
+    this._global.setBoardingPassPrinter((response as BoardingPassResponseInt));
+    this._route.navigate(['/printingBoardinPasses']);
   }
 }

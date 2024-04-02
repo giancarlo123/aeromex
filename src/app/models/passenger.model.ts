@@ -197,6 +197,7 @@ export class Passenger {
       this.checkedBags = passenger.checkedBags;
       this.checkedBags20KG = passenger.checkedBags20KG;
       this.carryOnChecked = passenger.carryOnChecked ? 1 : 0;
+      this.isCarryOnDroppedOff = passenger.carryOnChecked
       if(this.paxType != PAX_TYPE.INFANT){
         this.getStackBags();
         this.getSeatBenifit(passenger.benefit);
@@ -205,6 +206,7 @@ export class Passenger {
         this.internationFlow = new InternationFlow(passenger.missingCheckinRequiredFields);
         this.hasInfant = passenger.infant ? true : false;
       }
+
       // SSR Remarks
     }
   }
