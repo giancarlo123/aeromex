@@ -45,7 +45,7 @@
   <app-am-flight-itinerary [segments]="flightSummary.segments"
       ></app-am-flight-itinerary>
   <!-- Formato de estadística para mexicanos -->
-  <div *ngIf="showGoCouter && !hasFlightStatus"
+  <div *ngIf="false"
        class="AMBannerMexicansDisclaimer d-flex flex-row justify-content-start align-items-center bg-am-darkblue py-3 px-5 text-am-white fs-22px">
     <img src="../../../assets/images/infoBlue.svg" alt="info">
     <label>{{"flightInfo.labelOnlyMexican" | translate}}
@@ -54,15 +54,18 @@
 </section>
 <am-flight-info-banner
   class="w-100"
-  *ngIf="hasFlightStatus && !showGoCouter"
-  [typeError]="hasFlightStatus"
->
-
+  *ngIf="false"
+  [typeError]="hasFlightStatus">
 </am-flight-info-banner>
 <app-am-footer
   [showBack]="true"
   [showContinue]="true"
   (continue)="onContinue()"
   (back)="onBack()"
-  *ngIf="showFooter && !hasFlightStatus">
+  *ngIf="false">
 </app-am-footer>
+<banner-irops-flight-info
+  *ngIf="true"
+  (clickContinue)="onContinue()"
+  (clickChange)="onChange()"
+></banner-irops-flight-info>
