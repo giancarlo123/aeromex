@@ -12,7 +12,7 @@ export class IropsService {
   constructor(private http: HttpClient) { }
 
   getExchanges() {
-    return this.http.get(`${this.urlIrops}/PBBBVC?lastName=osorio&store=mx&language=es&pos=web&isCheckin=false&isPriorityList=false&isCheckedBags=false`).subscribe((res) => {
+    return this.http.get(`${this.urlIrops}/PBZKHX?lastName=Paz&store=mx&language=es&pos=web&isCheckin=false&isPriorityList=false&isCheckedBags=false`).subscribe((res) => {
       console.log('resp Irops Service ', res);
     });
   }
