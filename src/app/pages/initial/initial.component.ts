@@ -72,7 +72,17 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this._iropsServ.getExchanges();
+    this._iropsServ.getExchanges().subscribe({
+      next: (res) => {
+        console.log('resp Irops Service ', res);
+      },
+      error: (err) => {
+        console.log('error Irops Service ', err);
+      },
+      complete: () => {
+        console.log('finaliza Irops Service');
+      }
+    });
     
     this._globalService.isMultiFlights = false;
     this._globalService.language$.subscribe( {
