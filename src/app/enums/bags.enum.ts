@@ -34,3 +34,9 @@ export enum StatusBag{
   TO_PAY = "toPay",
   DOCUMENT = "Document" //temporal para carryon
 }
+
+export enum StatusBagCarryOn{
+  NONE = 0,
+  USED = 1,
+  USED_WITHOUT_WEIGHT = 2,
+}
