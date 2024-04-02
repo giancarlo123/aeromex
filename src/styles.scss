@@ -183,6 +183,10 @@
   line-height: 48px;
 }
 
+.lh-52px {
+  line-height: 52px;
+}
+
 .lh-58px {
   line-height: 58px;
 }
@@ -210,7 +214,9 @@
 
 .bg-am-irops-white {
   background: $white;
+  /* TODO: Borrar propiedades cuando se haga el rebranding */
   border: 1px solid $blue-rebrand;
+  border-radius: 8px;
 }
 
 .bg-am-light-blue {

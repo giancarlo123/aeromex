@@ -1,12 +1,12 @@
 <div class="AmCalendar">
   <div class="AmCalendar-header">
     <span class="fs-32px fw-medium-x lh-42px">{{ 'Selecciona una fecha, para tu nuevo vuelo.' }}</span>
-    <img alt="" src="../../../../assets/images/close-X.svg" />
+    <img alt="" src="../../../../assets/images/close-X.svg" (click)="onClose()" />
   </div>
   <div class="AmCalendar-body">
     <div class="AmCalendar-months">
       <am-calendar-month
-      [currentDate]="currentDate"
+        [currentDate]="currentDate"
       ></am-calendar-month>
     </div>
     <app-am-scroll>

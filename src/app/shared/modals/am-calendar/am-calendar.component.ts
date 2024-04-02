@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Calendar } from '@app/interfaces/calendar.interface';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import moment from 'moment';
 
 @Component({
@@ -17,7 +18,7 @@ export class AmCalendarComponent implements OnInit {
 
   dayOfMonth: Array<Calendar>;
 
-  constructor() {
+  constructor(public modal: NgbActiveModal) {
   }
 
   ngOnInit() {
@@ -90,8 +91,10 @@ export class AmCalendarComponent implements OnInit {
 
     console.log('Matrix  +++++ ', matrix);
     
-
     return matrix;
   }
 
+  onClose() {
+    this.modal.close();
+  }
 }
