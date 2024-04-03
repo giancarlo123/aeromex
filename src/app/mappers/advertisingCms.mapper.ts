@@ -23,12 +23,12 @@ export class AdvertisingMapper {
     for (let item of isArrayJson) {
       if(item.itemsSlider) {
       for (let subItem of item.itemsSlider) {
-        if (!result[subItem.language]) {
-          result[subItem.language] = [];
+        if (!result[subItem.language.slice(0, 2)]) {
+          result[subItem.language.slice(0, 2)] = [];
         }
-        itemExists = result[subItem.language].find(item => item.nid === subItem.nid);
+        itemExists = result[subItem.language.slice(0, 2)].find(item => item.nid === subItem.nid);
         if (!itemExists) {
-          result[subItem.language].push(subItem)
+          result[subItem.language.slice(0, 2)].push(subItem)
         }
       }
     }
