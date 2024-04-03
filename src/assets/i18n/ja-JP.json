@@ -305,7 +305,28 @@
     "seat_exitRow": "非常口",
     "aisle": "通路側",
     "middle": "真ん中",
-    "window": "窓際"
+    "window": "窓際",
+    "DL": "Delta Airlines",
+    "AF": "Air France",
+    "AS": "Alaska Airlines",
+    "KL": "KLM",
+    "SU": "Aeroflot",
+    "AR": "Aero Lineas",
+    "AZ": "Alitalia",
+    "AV": "Avianca",
+    "AB": "Avianca Brazil",
+    "CI": "China Airlines",
+    "MU": "China Eastern Airlines",
+    "CZ": "China Southern Airlines",
+    "OK": "Czech Airlines",
+    "GA": "Garuda Airlines",
+    "GO": "GOL Airlines",
+    "KE": "Korean Air",
+    "ME": "MEA",
+    "SV": "Saudi Airlines",
+    "VN": "Vietnam Airlines",
+    "WS": "West Jet Airlines",
+    "MF": "Xiamen Airlines"
   },
   "bagsSelection": {
     "title": "ご受託荷物の確認",
@@ -892,5 +913,11 @@
   "searchDestination": {
     "banner.txt1": "お手荷物の受託にはカウンターまでお越しください。",
     "banner.txt2": "ご出発の１２時間前に、予約番号または搭乗券をスキャンしてご予約を検索することができます。"
+  },
+  "bagsAvailability": {
+    "schedule.change.available.3": "フライトの3時間前から受託手荷物の手続きサービスをご利用いただけます",
+    "schedule.change.available.4": "フライトの4時間前から受託手荷物の手続きサービスをご利用いただけます",
+    "schedule.unavailable": "ご利用いただけません",
+    "schedule.apply": "カウンターでもご利用いただけます"
   }
 }

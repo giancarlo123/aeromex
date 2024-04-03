@@ -49,7 +49,7 @@ export class Segment {
       this.departureTime = this.getTime(segment.departureDateTime);
       this.fareBasisCode = segment.fareBasisCode;
       this.fareFamily = segment.fareFamily;
-      this.flightNumber = segment.marketingCarrier + " " + segment.marketingFlightCode;
+      this.flightNumber = segment.operatingCarrier + " " + segment.operatingFlightCode;
       this.flightStatus = segment.flightStatus;
       this.layoverToNextSegmentsInMinutes = segment.layoverToNextSegmentsInMinutes;
       this.segmentCode = segment.segmentCode;

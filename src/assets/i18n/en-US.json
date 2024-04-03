@@ -74,7 +74,28 @@
     "Minutes": "minutes",
     "On_Time": "On Time",
     "groundHandling": "Your departure flight from {{destination}} is operated by another airline. Please go to the check-in counter for Aeromexico to check-in for your trip from {{destination}}. We apologize for this inconvenience",
-    "groundHandling_message2": ""
+    "groundHandling_message2": "",
+    "DL": "Delta Airlines",
+    "AF": "Air France",
+    "AS": "Alaska Airlines",
+    "KL": "KLM",
+    "SU": "Aeroflot",
+    "AR": "Aero Lineas",
+    "AZ": "Alitalia",
+    "AV": "Avianca",
+    "AB": "Avianca Brazil",
+    "CI": "China Airlines",
+    "MU": "China Eastern Airlines",
+    "CZ": "China Southern Airlines",
+    "OK": "Czech Airlines",
+    "GA": "Garuda Airlines",
+    "GO": "GOL Airlines",
+    "KE": "Korean Air",
+    "ME": "MEA",
+    "SV": "Saudi Airlines",
+    "VN": "Vietnam Airlines",
+    "WS": "West Jet Airlines",
+    "MF": "Xiamen Airlines"
   },
   "flightInfoselect": {
     "section": "Flight selection",
@@ -830,5 +851,12 @@
   "searchDestination": {
     "banner.txt1": "Search by destination can be made only within 12 hours prior to the flight.",
     "banner.txt2": "Twelve hours prior to your flight, you can search your booking with your booking number or by scanning your boarding pass."
+  },
+  "bagsAvailability": {
+    "schedule.change.available": "Available",
+    "schedule.change.hours": "hours before",
+    "schedule.change.flight": "your flight",
+    "schedule.unavailable": "Not available",
+    "schedule.apply": "It also applies at the counter"
   }
 }
