@@ -73,7 +73,28 @@
     "Minutes": "minutos",
     "On_Time": "A tiempo",
     "groundHandling": "Tu vuelo saliendo de {{destination}} es operado por otra aerolínea. Por favor, preséntate en los mostradores de Aeroméxico para hacer el Check-in de tu vuelo.",
-    "groundHandling_message2": ""
+    "groundHandling_message2": "",
+    "DL": "Delta Airlines",
+    "AF": "Air France",
+    "AS": "Alaska Airlines",
+    "KL": "KLM",
+    "SU": "Aeroflot",
+    "AR": "Aero Lineas",
+    "AZ": "Alitalia",
+    "AV": "Avianca",
+    "AB": "Avianca Brazil",
+    "CI": "China Airlines",
+    "MU": "China Eastern Airlines",
+    "CZ": "China Southern Airlines",
+    "OK": "Czech Airlines",
+    "GA": "Garuda Airlines",
+    "GO": "GOL Airlines",
+    "KE": "Korean Air",
+    "ME": "MEA",
+    "SV": "Saudi Airlines",
+    "VN": "Vietnam Airlines",
+    "WS": "West Jet Airlines",
+    "MF": "Xiamen Airlines"
   },
   "flightInfoselect": {
     "section": "Selección de vuelo",
@@ -895,5 +916,12 @@
   "searchDestination": {
     "banner.txt1": "La búsqueda por destino solo puede realizarse a partir de 12 horas antes del vuelo.",
     "banner.txt2": "Previo a las 12 horas, podrás buscar tu reservación con tu número de reserva o escaneando tu pase de abordar."
+  },
+  "bagsAvailability": {
+    "schedule.change.available": "Disponible",
+    "schedule.change.hours": "horas antes",
+    "schedule.change.flight": "de tu vuelo",
+    "schedule.unavailable": "No disponible",
+    "schedule.apply": "Aplica también en mostrador"
   }
 }
