@@ -295,7 +295,7 @@ export class ChoosePassagersComponent implements OnInit {
     const dateInit = new Date(dateInitValue);
     const dateEnd = new Date(dateEndValue);
     const hostKiosk =  window.location.host;
-    const validHostKiosk = hostKiosk == 'localhost:4200' || hostKiosk.includes('https://kiosk-am-ui-v2.aero-phoenix.com/');
+    const validHostKiosk = hostKiosk == 'localhost:4200' || hostKiosk.includes('kiosk-am-ui-v2.aero-phoenix');
 
     if(Location === 'MEX' && !validHostKiosk) {
       if (dateInit  > now ) {
