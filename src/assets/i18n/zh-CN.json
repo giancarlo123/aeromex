@@ -900,5 +900,11 @@
   "searchDestination": {
     "banner.txt1": "按目的地搜索只能在航班起飞前 12 小时内进行。",
     "banner.txt2":  "在登机前 12 小时，您可以通过预订号码或扫描登机牌搜索您的预订。"
+  },
+  "bagsAvailability": {
+    "schedule.change.available.3": "飞机起飞前三小时开始办理行李托运手续。",
+    "schedule.change.available.4": "飞机起飞前四小时开始办理行李托运手续。",
+    "schedule.unavailable": "暂时无法办理托运行李",
+    "schedule.apply": "也可以前往柜台办理"
   }
 }

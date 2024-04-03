@@ -20,6 +20,7 @@ import {  BehaviorSubject } from "rxjs";
 })
 export class GlobalsService {
   language$ = new BehaviorSubject<string>('es_MX');
+  disableBagsFlow$ = new BehaviorSubject<boolean>(false);
   languages: Array<LanguagesInt> =
     [
       {

@@ -11,6 +11,7 @@ export class AmFooterComponent implements OnInit {
   @Input() flow = "";
   @Input() continueFullSize = false;
   @Input() isDisbaleContinue = false;
+  @Input() isDisbaleBack = false;
   @Input() showAddToCar = false;
   @Input() showBack = false;
   @Input() showContinue = false;

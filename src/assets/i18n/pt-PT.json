@@ -894,5 +894,12 @@
   "searchDestination": {
     "banner.txt1": "A pesquisa por destino só pode ser feita a partir de 12 horas antes do voo.",
     "banner.txt2": "Antes das 12 horas para seu voo, você poderá obter sua reserva com o número de reserva ou escaneando seu bilhete de embarque."
+  },
+  "bagsAvailability": {
+    "schedule.change.available": "Disponível",
+    "schedule.change.hours": "horas antes",
+    "schedule.change.flight": "do seu voo",
+    "schedule.unavailable": "Não disponível",
+    "schedule.apply": "Aplica-se também no balcão"
   }
 }

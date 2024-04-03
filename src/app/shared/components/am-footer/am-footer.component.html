@@ -8,7 +8,7 @@
         'AmFooter-borderTop': borderTop,
         'AmFooter-onlyContinue': !showBack
     }">
-    <button class="am-button am-button-ligth" (click)="onBack()" *ngIf="showBack"
+    <button class="am-button am-button-ligth" (click)="onBack()" [disabled]="isDisbaleBack" *ngIf="showBack"
         [ngClass]="{
             'am-button-ligth': !themeDark,
             'am-button-dark': themeDark,

@@ -40,9 +40,31 @@
     <div class="AMMenuPassengerSelecction_card AMMenuPassengerSelecction_card_bags"
          (click)="onSelectOpcionclic(OPTIONS_MENU.SELECTION_BAGS)"
          [ngClass]="{'card_active': optionSelected === OPTIONS_MENU.SELECTION_BAGS,
-          'disabled': disabledBags
-         }"
+         'disabled': disabledBags,'btn-unselected':valueDisabledBagTag
+        }"
     >
+  
+    <div *ngIf="valueDisabledBagTag" [ngStyle]="{'height':includesLangAsia ? '65px' : '44px'}" class="bannerDisabledBags">
+      <p class="bannerDisabledBags-text">
+          <img class="bannerDisabledBags-img" src="./assets/images/warning.jpg" alt="warning">
+   <span *ngIf="!includesLang">
+      <span>
+        {{"bagsAvailability.schedule.change.available" | translate }}
+      </span>
+      <span class="bannerDisabledBags-fw-700">
+        {{hourBeforeDeparture}} {{ "bagsAvailability.schedule.change.hours" | translate }}
+      </span>
+      <span >
+        {{ "bagsAvailability.schedule.change.flight" | translate }}
+      </span>
+  </span>
+  <span *ngIf="includesLang" >
+    <span *ngIf="hourBeforeDeparture == 3 ">{{"bagsAvailability.schedule.change.available.3" | translate}}</span>
+    <span *ngIf="hourBeforeDeparture == 4 ">{{"bagsAvailability.schedule.change.available.4" | translate}}</span>
+</span>
+    </p>
+  </div>
+  
       <div class="banner_card" *ngIf="showBannerLimitBags">
         <img src="./assets/images/Alert-icon.svg"> {{ 'Para continuar acude a mostrador'  }}
       </div>
@@ -51,13 +73,20 @@
           <img src="./assets/images/menuPassenger_bagSelection.png" alt="Bag selection">
         </div>
       </div>
-      <div class="text_card">
+      <div *ngIf="!valueDisabledBagTag" class="text_card">
         <p class="text-center text-am-white fs-38px">
           {{ 'menuPassengerSelection.bagSelect' | translate }}
         </p>
       </div>
-    </div>
+      <div *ngIf="valueDisabledBagTag" class="text_card">
+        <p class="text-center text-am-white fs-38px">
+          {{"bagsAvailability.schedule.unavailable" | translate}}
+        </p>
+        <p class="text-center text-am-white fs-16px"> {{"bagsAvailability.schedule.apply" | translate}} </p>
+      </div>
   </div>
+  </div>
+
   <div class="AMMenuPassengerSelecction_flyInfo_container" *ngIf="reservation?.segments?.length == 1">
     <div class="AMMenuPassengerSelecction_flyInfo_leg flex-grow-1">
       <div class="d-flex">
