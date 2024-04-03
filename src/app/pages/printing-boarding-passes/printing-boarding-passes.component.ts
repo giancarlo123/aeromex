@@ -44,6 +44,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   subs: Subscription[] = [];
   passengerSelected: Passenger[];
   fareFamily: FARES_FAMILY;
+  valueDisabledBagTag: boolean = false;
   interval;
   //#endregion Vars
 
@@ -72,6 +73,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   //#region Functions internals
 
   initPage() {
+    this.getValueAvailabilityBagTag()
     this.reservation = this._globalService.getReservation();
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.flightSummary = this.reservation.flightSummary;
@@ -216,6 +218,12 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       return arrival.code + '_large'
     }
     return '';
+  }
+
+  getValueAvailabilityBagTag(){
+    this._globalService.disableBagsFlow$.subscribe(value => {
+      this.valueDisabledBagTag = value;
+    })
   }
   //#endregion Printer Events
 

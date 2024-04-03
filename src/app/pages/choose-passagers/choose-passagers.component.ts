@@ -74,7 +74,7 @@ export class ChoosePassagersComponent implements OnInit {
     this.isDisable = false;
     this.updateContinueButton();
     this._passengerService.setPositionCurrentPassenger(0);
-
+    this.scheduleChange(this.reservation?.flightSummary)
     switch (this.selectedTrip.fareFamily) {
       case 'PREMIER':
         this.fareFamily = 'fares.Premier.fareFamily';
@@ -277,5 +277,33 @@ export class ChoosePassagersComponent implements OnInit {
     });
     this.isDisable = numSelected <= 0;
   }
+
+   scheduleChange(flightSummaryParam) {  
+    const now = new Date();
+    const hour = flightSummaryParam.isDomestic ? 3: 4;
+    const fortyFiveMinutes = 2700000;
+    const hourToMiliSecond = 3600000;
+    const timeMiliSecondsDocumentacion = hour == 3 ? fortyFiveMinutes : hourToMiliSecond;
+    const timeConvertInMilliSeconds = hour == 3 ? 10800000 : 14400000;
+    const deapertureDate = new Date (flightSummaryParam.departureDateTime);
+    const depertureTime = deapertureDate.getTime();
+    const dateInitValue = depertureTime - timeMiliSecondsDocumentacion - timeConvertInMilliSeconds;
+    const dateEndValue = depertureTime - timeMiliSecondsDocumentacion;
+    const dateInit = new Date(dateInitValue);
+    const dateEnd = new Date(dateEndValue);
+    const hostKiosk =  window.location.host;
+    const validHostKiosk = hostKiosk == 'localhost:4200' || hostKiosk.includes('cert');
+
+    if(!validHostKiosk) {
+      if (dateInit  > now ) {
+        this.global.disableBagsFlow$.next(true)
+      } else if(dateEnd <= now){
+        this.global.disableBagsFlow$.next(true)
+      }
+      else {
+        this.global.disableBagsFlow$.next(false)
+      }
+    }
+  } 
 }
 

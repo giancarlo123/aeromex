@@ -892,5 +892,11 @@
   "searchDestination": {
     "banner.txt1": "お手荷物の受託にはカウンターまでお越しください。",
     "banner.txt2": "ご出発の１２時間前に、予約番号または搭乗券をスキャンしてご予約を検索することができます。"
+  },
+  "bagsAvailability": {
+    "schedule.change.available.3": "フライトの3時間前から受託手荷物の手続きサービスをご利用いただけます",
+    "schedule.change.available.4": "フライトの4時間前から受託手荷物の手続きサービスをご利用いただけます",
+    "schedule.unavailable": "ご利用いただけません",
+    "schedule.apply": "カウンターでもご利用いただけます"
   }
 }

@@ -885,5 +885,11 @@
   "searchDestination": {
     "banner.txt1": "目的地検索はフライトの12時間前までしかできません。",
     "banner.txt2": "12시간전에 예약번호나 탑승권을 스캐닝해서 예약할 수 있습니다."
+  },
+  "bagsAvailability": {
+    "schedule.change.available.3": "비행기 출발 3시간전부터 수하물을 부칠 수 있습니다",
+    "schedule.change.available.4": "비행기 출발 4시간전부터 수하물을 부칠 수 있습니다",
+    "schedule.unavailable": "수하물 위탁이 불가능합니다",
+    "schedule.apply": "카운터에서도 적용"
   }
 }

@@ -796,5 +796,11 @@
   "searchDestination": {
     "banner.txt1": "Het zoeken op bestemming kan pas vanaf 12 uur voor de vlucht",
     "banner.txt2": "12 uur van te voren kun je je reservering zoeken met je reserveringsnummer of door je instapkaart te scannen."
+  },
+  "bagsAvailability": {
+   "schedule.change.available.3": "Drie uur voor de vlucht beschikbaar",
+   "schedule.change.available.4": "Vier uur voor de vlucht beschikbaar",
+    "schedule.unavailable": "Niet beschikbaar",
+    "schedule.apply": "Geldt ook bij de balie"
   }
 }

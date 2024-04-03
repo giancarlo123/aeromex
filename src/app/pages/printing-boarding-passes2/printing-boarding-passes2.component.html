@@ -69,6 +69,7 @@
 <app-am-footer *ngIf="showFooter"
                [showContinue]="true" [showOptionalButton]="true" [showBack]="true"
                [textContinue]="'boardingPasses.FINALIZE'" [textOptionalButton]="'boardingPasses.print'" [textOnBack]="'boardingPasses.drop'"
+               [isDisbaleBack]="valueDisabledBagTag"
                (continue)="onFinalize()" (back)="onBags()" (optinalButton)="onImprint()"
 ></app-am-footer>
 

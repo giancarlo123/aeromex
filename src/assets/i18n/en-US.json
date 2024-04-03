@@ -830,5 +830,12 @@
   "searchDestination": {
     "banner.txt1": "Search by destination can be made only within 12 hours prior to the flight.",
     "banner.txt2": "Twelve hours prior to your flight, you can search your booking with your booking number or by scanning your boarding pass."
+  },
+  "bagsAvailability": {
+    "schedule.change.available": "Available",
+    "schedule.change.hours": "hours before",
+    "schedule.change.flight": "your flight",
+    "schedule.unavailable": "Not available",
+    "schedule.apply": "It also applies at the counter"
   }
 }

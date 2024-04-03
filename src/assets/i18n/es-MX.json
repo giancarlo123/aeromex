@@ -895,5 +895,12 @@
   "searchDestination": {
     "banner.txt1": "La búsqueda por destino solo puede realizarse a partir de 12 horas antes del vuelo.",
     "banner.txt2": "Previo a las 12 horas, podrás buscar tu reservación con tu número de reserva o escaneando tu pase de abordar."
+  },
+  "bagsAvailability": {
+    "schedule.change.available": "Disponible",
+    "schedule.change.hours": "horas antes",
+    "schedule.change.flight": "de tu vuelo",
+    "schedule.unavailable": "No disponible",
+    "schedule.apply": "Aplica también en mostrador"
   }
 }
