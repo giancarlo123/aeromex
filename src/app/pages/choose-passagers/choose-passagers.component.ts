@@ -17,6 +17,7 @@ import { AdminService } from "@services/admin.service";
 import { TimerEnum } from '@app/enums/timer.enum';
 import { messages } from '@utils/constants/messagesWarnings'
 import { TranslateService } from '@ngx-translate/core';
+import { AdminDataInt } from '@app/interfaces';
 @Component({
   standalone: true,
   selector: 'app-choose-passagers',
@@ -45,6 +46,7 @@ export class ChoosePassagersComponent implements OnInit {
   PAX_TYPE = PAX_TYPE;
   reservation: Reservation;
   TimerEnum = TimerEnum;
+  admin: AdminDataInt;
 
   constructor(
     private router: Router,
@@ -66,7 +68,7 @@ export class ChoosePassagersComponent implements OnInit {
     this.selectedTrip = this.global.getSelectedTrip();
     this.pnr = this.global.getPNRLookup();
     this.reservation = this.global.getReservation();
-
+    this.admin = this.adminService.admin
     this.fareWeight = this.passengers[0]?.freeBaggageAllowance?.carryOnWeightKG;
     this.fareImage = this.selectedTrip.fareFamily != null ? this.selectedTrip.fareFamily : 'CLASSIC';
     this.fareImageIcon = this.selectedTrip.fareFamily !== 'PREMIER' ? this.fareImage : 'PREMIER_CROWN';
@@ -278,7 +280,8 @@ export class ChoosePassagersComponent implements OnInit {
     this.isDisable = numSelected <= 0;
   }
 
-   scheduleChange(flightSummaryParam) {  
+   scheduleChange(flightSummaryParam) {
+    const { Location } = this.admin;
     const now = new Date();
     const hour = flightSummaryParam.isDomestic ? 3: 4;
     const fortyFiveMinutes = 2700000;
@@ -294,7 +297,7 @@ export class ChoosePassagersComponent implements OnInit {
     const hostKiosk =  window.location.host;
     const validHostKiosk = hostKiosk == 'localhost:4200' || hostKiosk.includes('cert');
 
-    if(!validHostKiosk) {
+    if(Location === 'MEX' && !validHostKiosk) {
       if (dateInit  > now ) {
         this.global.disableBagsFlow$.next(true)
       } else if(dateEnd <= now){
