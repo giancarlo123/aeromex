@@ -1,0 +1,27 @@
+@import 'variables';
+
+.AmCalendarItem {
+    background: $white;
+    border: none;
+    height: 100px;
+    width: 115px;
+    position: relative;
+    outline: unset;
+
+    &-currentDay {
+        color: $white;
+        background: $blue-rebrand;
+    }
+}
+
+.AmCalendarItem-number {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}
+
+.AmCalendarItem-arrow {
+    position: absolute;
+    top: 40px;
+    left: 10px;
+}

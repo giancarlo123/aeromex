@@ -55,14 +55,17 @@
 <am-flight-info-banner
   class="w-100"
   *ngIf="hasFlightStatus && !showGoCouter"
-  [typeError]="hasFlightStatus"
->
-
+  [typeError]="hasFlightStatus">
 </am-flight-info-banner>
 <app-am-footer
   [showBack]="true"
   [showContinue]="true"
   (continue)="onContinue()"
   (back)="onBack()"
-  *ngIf="showFooter && !hasFlightStatus">
+  *ngIf="showFooter && !hasFlightStatus && !showBannerIrops">
 </app-am-footer>
+<banner-irops-flight-info
+  *ngIf="false"
+  (clickContinue)="onContinue()"
+  (clickChange)="onChange()"
+></banner-irops-flight-info>

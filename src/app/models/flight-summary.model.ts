@@ -151,7 +151,7 @@ export class FlightSummary {
       if ( segments && segments._collection && segments._collection.length > 0 ) {
         var firstSegment = segments._collection[0].segment;
         var lastSegment = segments._collection[segments._collection.length - 1].segment;
-        this.flightNumber = firstSegment.marketingCarrier + " " + firstSegment.marketingFlightCode;
+        this.flightNumber = firstSegment.operatingCarrier + " " + firstSegment.operatingFlightCode;
         this.departureAirport = firstSegment.departureAirport;
         this.departureCity = this.getCityName(this.departureAirport);
         this.arrivalAirport = lastSegment.arrivalAirport;

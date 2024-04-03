@@ -1,0 +1,42 @@
+<app-navbar
+  [showStartOver]="true"
+  [showShortIcon]="true"
+></app-navbar>
+<div class="NewFlight">
+  <div class="NewFlight-header">
+    <span class="NewFlight-title fs-42px lh-52px fw-medium-x">
+      {{ 'Continua con tu nueva fecha' }}
+    </span>
+    <span class="NewFlight-subtitle fs-24px lh-34px fw-regular">
+      {{ 'Elije tu nueva fecha o consultar otros horarios para la fecha seleccionada.' }}
+    </span>
+  </div>
+  <div class="NewFlight-body">
+    <div class="NewFlight-routeFlight">
+      <span class="fs-42px lh-48px fw-regular">
+        {{ 'MEX -> CDG' }}
+      </span>
+      <span class="fs-28px lh-32px fw-regular">
+        {{ 'Ciudad de México a Paris' }}
+      </span>
+    </div>
+    <div class="NewFlight-inputCalendar">
+      <span class="fs-28px lh-32px fw-regular">
+        {{ 'Fechas' }}
+      </span>
+      <!-- <input type="date" style="height: 74px; width: 462px; border-radius: 4px;" (click)="handleCalendar()" /> -->
+      <button class="NewFlight-buttonCalendar" (click)="handleCalendar()">
+        <span class="fs-24px ">28 may.</span>
+        <img alt="" src="../../../../assets/images/calendar.svg" />
+      </button>
+      <!-- <am-input-form>
+      </am-input-form> -->
+    </div>
+  </div>
+</div>
+<app-am-footer
+  [showBack]="true"
+  [showContinue]="true"
+  textContinue="continue"
+  textOnBack="goBack"
+></app-am-footer>

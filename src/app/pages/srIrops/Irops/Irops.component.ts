@@ -4,6 +4,7 @@ import { GlobalsService } from '@app/services/globals.service';
 import { TYPE_IROPS } from '@app/enums/irops.enum';
 import { calculateTimeFlight, checkSegmentIsAffected } from '@app/utils/functions/srIrops';
 import { Router } from '@angular/router';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-Irops',
@@ -38,6 +39,7 @@ export class IropsComponent implements OnInit {
   isAfectedLastSeg: any;
 
   constructor(
+    private modalService: NgbModal,
     private _globalService: GlobalsService,
     private _router: Router,
   ) { }

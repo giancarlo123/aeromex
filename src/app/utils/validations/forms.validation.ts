@@ -163,6 +163,7 @@ export default class FormsValidation {
       if (!control.value) return null;
       let validate = false;
       const today = moment()
+      const dateToday = new Date()
       const regExp = new RegExp(/^(\d{4})(\/|-)([0-9]|[0][1-9]|1[0-2])(\/|-)([0-2][0-9]|3[0-1])$/);
       if (regExp.test(control.value)) {
         const day = Number(control.value.split('-')[2]);
@@ -171,7 +172,7 @@ export default class FormsValidation {
         let birthDate = new Date(year, month, day);
         const diferenceDate = today.diff(birthDate,'years');
         if(passenger?.paxType == PAX_TYPE.INFANT){
-          validate = (diferenceDate >= 0 && diferenceDate < 3);
+          validate = (diferenceDate >= 0 && diferenceDate < 3 && birthDate <= dateToday);
         }else if(passenger?.paxType == PAX_TYPE.CHILD){
           validate = diferenceDate >= 3 && diferenceDate < 14;
         }else{

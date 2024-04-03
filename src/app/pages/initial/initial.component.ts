@@ -15,9 +15,12 @@ import { MessagesService } from "@services/messages.service";
 import { PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService } from "@services/devices/";
 import { TypesErrors } from "@enums/errors.enum";
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
-import { AdvertisingService } from '@app/services/advertising.service';
 import moment from "moment";
+import { AmCalendarComponent } from '@app/shared/modals/am-calendar/am-calendar.component';
+import { AdvertisingService } from '@app/services/advertising.service';
 import { TimerEnum } from '@app/enums/timer.enum';
+import { IropsService } from '@app/services/irops.service';
+
 @Component({
   standalone: true,
   selector: 'app-initial',
@@ -61,6 +64,7 @@ export class InitialComponent implements OnInit, OnDestroy {
     private _passportReaderServ: PassportReaderDeviceService,
     private _lookUpPnrService: LookUpPnrService,
     private _advertising: AdvertisingService,
+    private _iropsServ: IropsService
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
@@ -68,11 +72,22 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this._iropsServ.getExchanges().subscribe({
+      next: (res) => {
+        console.log('resp Irops Service ', res);
+      },
+      error: (err) => {
+        console.log('error Irops Service ', err);
+      },
+      complete: () => {
+        console.log('finaliza Irops Service');
+      }
+    });
     
     this._globalService.isMultiFlights = false;
     this._globalService.language$.subscribe( {
       next: (id )=> {
-      this.slidesLang = this.slidersLang[id]
+      this.slidesLang = this.slidersLang[id.slice(0, 2)]
         this.idLang = id;
         
       }
@@ -185,7 +200,7 @@ export class InitialComponent implements OnInit, OnDestroy {
     this._advertising.getAdvertising().subscribe({
       next:(res) => {
         this.slidersLang = res
-         this.slidesLang = res[lang] || [];
+         this.slidesLang = res[lang.slice(0, 2)] || [];
       },
       error: (err) => {
          this._messages.error(null,null,err.message,
