@@ -49,10 +49,38 @@ export class AmpassengerButtonSelectComponent implements OnInit {
 
   getInformationSeat(seat) {
     console.log('seat ----- ', seat);
-    
-    this.seatCode = seat.code;
+    const section  = seat?.section
 
-    if (seat.section == 1) {
+    this.seatCode = seat?.code;
+    switch (section ) {
+      case "":
+      case null:
+      case undefined:
+        this.iconFareSeat = 'seat_selection';
+        this.textFareSeatInfo = 'passengerSelection.passengerButton.regular_seat';
+        break;
+      case 1:
+        this.iconFareSeat = 'F_PREMIER';
+        this.textFareSeatInfo = 'passengerSelection.passengerButton.premiere';
+        break;
+      case 2:
+        this.iconFareSeat = 'F_AMPLUS';
+        this.textFareSeatInfo = 'passengerSelection.passengerButton.am_plus';
+        break;
+      case 3:
+        this.iconFareSeat = 'F_AMPLUS';
+        this.textFareSeatInfo = 'passengerSelection.passengerButton.preferred';
+        break
+      case 4:
+        this.iconFareSeat = 'F_CLASSIC';
+        this.textFareSeatInfo = 'passengerSelection.passengerButton.regular_seat';
+        break
+      default:
+        this.iconFareSeat = 'seat_selection';
+        this.textFareSeatInfo = 'passengerSelection.passengerButton.regular_seat_include';
+        break
+    }
+    /*if (seat.section == 1) {
       this.iconFareSeat = 'F_PREMIER';
       this.textFareSeatInfo = 'passengerSelection.passengerButton.premiere';
     } else if (seat.section == 2) {
@@ -67,7 +95,7 @@ export class AmpassengerButtonSelectComponent implements OnInit {
     } else {
       this.iconFareSeat = 'seat_selection';
       this.textFareSeatInfo = 'passengerSelection.passengerButton.regular_seat_include';
-    }
+    }*/
   }
 
 
