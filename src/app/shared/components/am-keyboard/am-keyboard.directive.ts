@@ -29,8 +29,9 @@ export class AmKeyboardDirective implements OnInit {
     const inputReference = this.el.nativeElement  as HTMLElement; // obtenemos input
     const type = inputReference.getAttribute('type') || 'text'; // obtenemos el tipo de texto
     inputReference.classList.add('input-onfocus')
-    if (this.currentFormGroup)
+    if (this.currentFormGroup) {
       this.control = (this.currentFormGroup.get(inputReference.id) as UntypedFormControl) || new UntypedFormControl();
+    }
 
     if(this.control){
       const isReadOnly = this.el.nativeElement.readOnly;
@@ -38,6 +39,9 @@ export class AmKeyboardDirective implements OnInit {
         this.keyboardServ.show(type, inputReference, this.control, this.showNav, this.nameList, this.isFloat, this.isDarkTheme,this.contentKeyboard);
     }
 
+    if (type === 'checkbox' || type === 'radio') {
+      this.keyboardServ.destroy(true);
+    }
   }
 
 }

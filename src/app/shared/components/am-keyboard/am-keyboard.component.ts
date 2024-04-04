@@ -49,6 +49,7 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
   ngOnInit(): void {
     this.loadKeyboard();
     this.currentLang = this._traslateService.currentLang.replace("-", "_");
+
   }
 
   onNext() {
@@ -64,7 +65,8 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
       const nextHtml = document.getElementById(nextKey);
       console.log('con NextKey', nextControl, nextKey, nextHtml);
       const el = document.getElementById(nextKey)
-      if(el.getAttribute('type') === 'radio') {
+      const typeEl = el.getAttribute('type')
+      if(typeEl === 'radio' || typeEl === 'checkbox') {
         this.keboardServ.destroy(true);
       }
       el.focus()
@@ -84,7 +86,8 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
       const nextHtml = document.getElementById(nextKey);
       console.log('con NextKey', nextControl, nextKey, nextHtml);
       const el = document.getElementById(nextKey)
-      if(el.getAttribute('type') === 'radio') {
+      const typeEl = el.getAttribute('type')
+      if(typeEl === 'radio' || typeEl === 'checkbox') {
         this.keboardServ.destroy(true);
       }
       el.focus()

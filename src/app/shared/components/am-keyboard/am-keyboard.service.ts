@@ -64,6 +64,7 @@ export class AmKeyboardService {
       isFloat: boolean = true,
       isDarkTheme = false,
       contentKeyboard): void {
+
     if (this.keyboardRef){
       this.keyboardRef.instance.type = type;
       this.keyboardRef.instance.inputReference = inputReference;
@@ -101,6 +102,9 @@ export class AmKeyboardService {
       }
       this.isShow = true;
     }
+    setTimeout(() => {
+      inputReference.focus();
+    }, 1000)
   }
   hide() {
     this.divRoot.style.display = 'none';

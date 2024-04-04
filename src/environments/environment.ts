@@ -8,7 +8,7 @@ export const environment = {
   urlApi: 'https://cert-am-kiosk.amlab7.com/checkIn',
   //urlWeb: 'https://mad.amlab7.com/api/v1',
   urlWeb: 'https://www.aeromexico.com/api/v1',
-  cmsV2:  'https://mad.amlab7.com/cms/api/v2',
+  cmsV2:  'https://mad.amlab7.com/',
   languages: {
     'es-MX': 'Español',
     'en-US': 'English',
