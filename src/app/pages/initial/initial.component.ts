@@ -10,13 +10,13 @@ import { ApiService } from '@services/api.service';
 import { GlobalsService } from '@services/globals.service';
 import { SharedModule } from "@shared/shared.module";
 import { CommonModule } from "@angular/common";
-import { unsubscribe, validatePNR } from '@utils/index'
+import {unsubscribe, validatePNR} from '@utils/index'
 import { MessagesService } from "@services/messages.service";
 import { PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService } from "@services/devices/";
 import { TypesErrors } from "@enums/errors.enum";
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import { AdvertisingService } from '@app/services/advertising.service';
-import moment from "moment";
+import packageJson from 'package.json';
 import { TimerEnum } from '@app/enums/timer.enum';
 @Component({
   standalone: true,
@@ -31,15 +31,11 @@ import { TimerEnum } from '@app/enums/timer.enum';
 export class InitialComponent implements OnInit, OnDestroy {
   changeLangSub: Subscription;
   image = environment.urlWeb;
-  image1 = `../../../assets/images/home/Ellipse25Image1.png`;
+  /*image1 = `../../../assets/images/home/Ellipse25Image1.png`;
   image2 = `../../../assets/images/home/Ellipse2526.png`;
-  image3 = `../../../assets/images/home/Ellipse2527.png`;
-  imgageSantander = `${environment.cmsUrl}/sites/default/files/Santander_Platino.png`;
-  imgageSantander1 = `../../../assets/images/home/AMEX.png`;
-  imgageSantander2 = `../../../assets/images/home/CHUBB.png`;
   title = '';
   subtitle = '';
-  subtitle2 = '';
+  subtitle2 = '';*/
   languages: Record<string,string> = environment.languages;
   interval: any;
   cmsSuscribe: Subscription;
@@ -48,6 +44,9 @@ export class InitialComponent implements OnInit, OnDestroy {
   TimerEnum = TimerEnum;
   idLang: string = ''
   slidersLang= [];
+  versionUI = '';
+  versionApi = '';
+  environmentApi= ''
 
   constructor(
     private _router: Router,
@@ -68,25 +67,26 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    
+
     this._globalService.isMultiFlights = false;
     this._globalService.language$.subscribe( {
       next: (id )=> {
       this.slidesLang = this.slidersLang[id]
         this.idLang = id;
-        
+
       }
     })
     this.advertising(this.idLang)
     this._globalService.clearAll()
-    const cmsSuscribe = this.imagesServ.connectCms().subscribe(res => {
+    /*const cmsSuscribe = this.imagesServ.connectCms().subscribe(res => {
       const value = res.upsellmodal[0].upsell;
       this.title = value.title;
       this.subtitle = value.textBenefit3;
       this.subtitle2 = value.textBenefit2;
     });
-    this.subs.push(cmsSuscribe)
-
+    this.subs.push(cmsSuscribe)*/
+    this.versionUI = packageJson.version;
+    this.getApiVersion()
     //this.changeLangServ.start();
     this.initDevice();
   }
@@ -214,6 +214,15 @@ export class InitialComponent implements OnInit, OnDestroy {
   onClick(): void {
     this._router.navigate(['pnr-lookup']);
     // this.translate.use(this.languages.currentLang);
+  }
+
+  getApiVersion() {
+    this._apiService.getApiInfo().subscribe({
+      next: (resp) => {
+        this.versionApi = resp.version;
+        this.environmentApi = resp.environment
+      }
+    })
   }
 
 }
