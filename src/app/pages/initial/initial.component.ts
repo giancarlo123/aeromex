@@ -15,10 +15,10 @@ import { MessagesService } from "@services/messages.service";
 import { PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService } from "@services/devices/";
 import { TypesErrors } from "@enums/errors.enum";
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
-import packageJson from 'package.json';
 import moment from "moment";
 import { AmCalendarComponent } from '@app/shared/modals/am-calendar/am-calendar.component';
 import { AdvertisingService } from '@app/services/advertising.service';
+import packageJson from 'package.json';
 import { TimerEnum } from '@app/enums/timer.enum';
 import { IropsService } from '@app/services/irops.service';
 
