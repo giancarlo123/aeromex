@@ -10,7 +10,7 @@ import { AdvertisingCmsInt } from '@app/interfaces/advertising.interface';
   providedIn: 'root'
 })
 export class AdvertisingService {
-  urlCmsV2 = environment.cmsV2;
+  urlCmsV2 = `${environment.cmsV2}/cms/api/v2`;
   private mapCMS = new AdvertisingMapper();
   constructor(private http: HttpClient) { }
 

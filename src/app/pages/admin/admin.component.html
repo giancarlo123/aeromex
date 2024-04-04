@@ -7,6 +7,7 @@
 <div class="AMAdminComponent p-5 text-am-white" [ngClass]="{ 'AMAdminComponent--keyboard-active': isShowKeyboard }"appAmInactive="gd">
   <h1>Kiosk Settings</h1>
   <form [formGroup]="form" class="w-100">
+    <app-am-scroll [scrollSpeed]="1.5">
     <div class="row my-1 border-light border-bottom py-2 d-flex justify-content-around align-items-center">
       <h4>{{ 'admin.LOCALES' | translate }}</h4>
       <div class="d-flex px-3 flex-wrap justify-content-around">
@@ -70,6 +71,7 @@
 
 
     </div>
+    </app-am-scroll>
   </form>
 
 </div>

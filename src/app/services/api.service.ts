@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '@env/environment';
 import {
   AncillariesInt, BoardingPassInt,
-  ExtrasBagsAncillarieInt,
+  ExtrasBagsAncillarieInt, InfoApiInt,
   PNRLookupInt
 } from '@interfaces/';
 import { map } from 'rxjs/operators';
@@ -237,6 +237,10 @@ export class ApiService {
 
   updateFrequentFlyerNumber(passenger:Passenger,cartId){
     return this.http.put<ResponsePNRUdateInt>(`${this.url}/carts/${cartId}`,CartMapper.mapPasengerToRequestFrequentFly(passenger))
+  }
+
+  getApiInfo(): Observable<InfoApiInt> {
+    return this.http.get<InfoApiInt>(`${ this.url }/`)
   }
 
 }
