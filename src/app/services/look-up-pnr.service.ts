@@ -92,8 +92,7 @@ export class LookUpPnrService {
     } if (reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
       return '/notice-boardingpass';
     } else {
-      //return  '/flight-info';
-      return '/notice-boardingpass';
+      return  '/flight-info';
     }
   }
 
