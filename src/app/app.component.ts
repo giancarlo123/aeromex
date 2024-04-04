@@ -8,10 +8,11 @@ import { Airports, LoyaltyPrograms } from '@models/index';
 import { AirportsService } from '@services/airports.service';
 import { ApiService } from '@services/api.service';
 import { CussService } from '@services/cuss.service';
-import {AdminService} from "@services/admin.service";
+import { AdminService } from "@services/admin.service";
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { UrlService } from './services/url.service';
+import { CloudsService } from './services/clouds.service';
 
 @Component({
   selector: 'app-root',
@@ -19,24 +20,27 @@ import { UrlService } from './services/url.service';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements OnInit, OnDestroy {
+
   title = 'kioskos';
   isReady = false;
   previousUrl: string;
   currentUrl: string;
+  showLoading: boolean = false;
 
   constructor(
-      private _router: Router,
-      private cussServ: CussService,
-      translate: TranslateService,
-      private imageService: ImagesCmsService,
-      private localServ: LocalDataService,
-      private airportServ: AirportsService,
-      private apiServ: ApiService,
-      private adminServ: AdminService,
-      private urlService: UrlService
+    private _router: Router,
+    private cussServ: CussService,
+    translate: TranslateService,
+    private imageService: ImagesCmsService,
+    private localServ: LocalDataService,
+    private airportServ: AirportsService,
+    private apiServ: ApiService,
+    private adminServ: AdminService,
+    private urlService: UrlService,
+    private _cloudsService: CloudsService
   ) {
     const idByURL = this.getKioskIDByURL();
-    if(idByURL) {
+    if (idByURL) {
       cussServ.KioskID = idByURL;
       this.getKioskProfile(idByURL);
     }
@@ -62,32 +66,34 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
 
-  initListenUrl(){
+  initListenUrl() {
     this._router.events.pipe(
       filter((event) => event instanceof NavigationEnd)
-  ).subscribe((event: any) => {
-     this.previousUrl = this.currentUrl;
-     this.currentUrl = event.url;
-    this.urlService.setPreviousUrl(this.previousUrl);
-  });
+    ).subscribe((event: any) => {
+      this.previousUrl = this.currentUrl;
+      this.currentUrl = event.url;
+      this.urlService.setPreviousUrl(this.previousUrl);
+    });
+
+    this._cloudsService.cloudLoading$.subscribe(showCloud => {
+      this.showLoading = showCloud;
+    });
   }
 
   loadLoyaltyPrograms() {
     let response: any;
-
     this.localServ.getLoyaltyPrograms().subscribe({
-      next: res=>
-    {
-      response = res;
-    }
-  ,
-    error: (error: ErrorInt) => {
-      console.warn(error);
-    },
+      next: res => {
+        response = res;
+      }
+      ,
+      error: (error: ErrorInt) => {
+        console.warn(error);
+      },
       complete: () => {
         LoyaltyPrograms.setloyaltyProgram(response);
       }
-  });
+    });
   }
 
   loadDestinations() {
@@ -110,12 +116,12 @@ export class AppComponent implements OnInit, OnDestroy {
     let response: any;
 
     this.airportServ.loadAirports().subscribe({
-      next:(res)=> {
+      next: (res) => {
         response = res;
-        },
-    error: (error: ErrorInt) => {
-      console.warn(error);
-    },
+      },
+      error: (error: ErrorInt) => {
+        console.warn(error);
+      },
       complete: () => {
         Airports.setAirports(response);
       }
@@ -128,7 +134,7 @@ export class AppComponent implements OnInit, OnDestroy {
         next: (countries) => {
           this.localServ.countries = countries;
         },
-        error: () => {}
+        error: () => { }
       }
     )
   }
@@ -139,7 +145,7 @@ export class AppComponent implements OnInit, OnDestroy {
         next: (bagRules) => {
           this.localServ.bagRules = bagRules;
         },
-        error: () => {}
+        error: () => { }
       }
     )
   }
@@ -153,31 +159,33 @@ export class AppComponent implements OnInit, OnDestroy {
         }, 0);
       },
       error: err => {
-        console.error(err) },
-      complete: () => {}
+        console.error(err)
+      },
+      complete: () => { }
     });
   }
 
   findKioksID() {
     this.cussServ.getKioskInfo().subscribe({
-      next: (id )=> {
-        if (id){
+      next: (id) => {
+        if (id) {
           this.cussServ.KioskID = id;
           this.getKioskProfile(id);
           // this.isReady = true;
-        }}
+        }
+      }
     });
   }
 
   getKioskIDByURL(): string {
     const url = window.location.href;
     const params = url.split("?")
-    let multipleParams  = params && params.length > 1 ? params[1].split("&").map(value => {
+    let multipleParams = params && params.length > 1 ? params[1].split("&").map(value => {
       const elemnt = value.split("=");
       const map = new Map();
       return map.set(elemnt[0], elemnt[1]);
     }) : [];
-    return multipleParams && multipleParams.length > 0? multipleParams[0].get('KioskID') : null;
+    return multipleParams && multipleParams.length > 0 ? multipleParams[0].get('KioskID') : null;
   }
 
 }
