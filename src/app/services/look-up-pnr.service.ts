@@ -92,8 +92,15 @@ export class LookUpPnrService {
     } if (reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
       return '/notice-boardingpass';
     } else {
-      return  '/flight-info';
+      //return  '/flight-info';
+      return '/notice-boardingpass';
     }
+  }
+
+  showBoaringpass(){
+    const cartId = this._globalService.getPNRLookup()[0].flightSummary.cartId;
+
+    return false;
   }
 
   goHome() {
