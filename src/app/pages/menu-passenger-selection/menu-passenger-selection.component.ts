@@ -131,13 +131,6 @@ export class MenuPassengerSelectionComponent implements OnInit {
   }
 
   toBagsSuccess(response) {
-    var passengersCheckingIn = [];
-    var passengersSelect = this._globalService.getPassengers();
-    for (var index = 0; index < passengersSelect.length; index++) {
-      var passenger = passengersSelect[index];
-      passenger.checkinSelected = true;
-      passengersCheckingIn.push(passenger);
-    }
     const url = this._globalService.hasPremierBags() ? "/review-bags/bagsPremier" : "/review-bags/bagSelection";
     this._router.navigate([url]);
   }

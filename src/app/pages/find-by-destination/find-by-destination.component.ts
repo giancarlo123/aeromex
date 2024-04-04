@@ -106,7 +106,7 @@ export class FindByDestinationComponent implements OnInit {
     }
   }
 
-  onSelectAirport(airport: AirportModel) { 
+  onSelectAirport(airport: AirportModel) {
     this.isSelectAirport = true;
     this.pnrValue = airport.code;
     this.selectedAirport = airport;
@@ -143,8 +143,9 @@ export class FindByDestinationComponent implements OnInit {
   }
 
   filterAirport(tag: string): AirportModel[] {
+    let tag2 = tag.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     return Airports.getAirports().filter((airport: AirportModel) => {
-      return airport.code.includes(tag) || airport.es_MX.toLocaleUpperCase().includes(tag);
+      return airport.code.includes(tag2) || airport.es_MX.toLocaleUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(tag2);
     });
 
   }
