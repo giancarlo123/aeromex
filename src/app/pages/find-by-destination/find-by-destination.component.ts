@@ -147,7 +147,6 @@ export class FindByDestinationComponent implements OnInit {
     return Airports.getAirports().filter((airport: AirportModel) => {
       return airport.code.includes(tag2) || airport.es_MX.toLocaleUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(tag2);
     });
-
   }
 
   isCodeError(code: string): code is CodesErrorDestination {

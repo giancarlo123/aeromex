@@ -44,6 +44,7 @@
   "goBack": "返回",
   "iAgree": "我同意",
   "CONTINUE": "繼續",
+  "continueCap": "繼續",
   "PAY": "付款",
   "Total": "总计",
   "finderpnr":{
@@ -906,5 +907,10 @@
     "schedule.change.available.4": "飞机起飞前四小时开始办理行李托运手续。",
     "schedule.unavailable": "暂时无法办理托运行李",
     "schedule.apply": "也可以前往柜台办理"
+  },
+  "bannerIropsFlight": {
+    "yourFlightWasAffected": "由于运营原因，您的航班将无法正常起飞。因此，我们为您安排了 <b>下一班航班。</b>",
+    "continueWithCheckIn": "您可以选择继续办理下一班航班的登机手续，或者免费选择其他航班。",
+    "changeFlight": "更改航班。"
   }
 }
