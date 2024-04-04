@@ -38,6 +38,7 @@
   "space": "Espace",
   "startOver": "Recommencer",
   "CONTINUE": "CONTINUER",
+  "continueCap": "Continuer",
   "PAY": "PAYER",
   "Total": "Totale",
   "close": "Fermer",
@@ -914,5 +915,10 @@
     "schedule.change.flight": "votre départ",
     "schedule.unavailable": "Pas disponible",
     "schedule.apply": "S'applique aussi au comptoir"
+  },
+  "bannerIropsFlight": {
+    "yourFlightWasAffected": "Votre itinéraire a été affecté à cause d’une situation qui échappe à nos mains ; voilà pourquoi nous vous avons protégé sur le <b>prochain vol disponible.</b>",
+    "continueWithCheckIn": "Poursuivez votre enregistrement sur votre nouvel itinéraire ou, le cas échéant, choisissez un autre vol sans frais.",
+    "changeFlight": "Changement d'itinéraire"
   }
 }

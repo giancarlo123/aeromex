@@ -44,6 +44,7 @@
   "goBack": "VOLTAR",
   "iAgree": "CONCORDO",
   "CONTINUE": "CONTINUAR",
+  "continueCap": "Continuar",
   "PAY": "PAGAR",
   "finderpnr":{
     "app": "aplicativo",
@@ -901,5 +902,10 @@
     "schedule.change.flight": "do seu voo",
     "schedule.unavailable": "Não disponível",
     "schedule.apply": "Aplica-se também no balcão"
+  },
+  "bannerIropsFlight": {
+    "yourFlightWasAffected": "Seu voo teve afetações externas à nossa operação, pelo qual você será colocado no <b>seguinte voo disponível.</b>",
+    "continueWithCheckIn": "Continue com o seu check-in para o seu novo itinerário ou, se quiser, pode escolher outro voo sem custo.",
+    "changeFlight": "Mudar voo"
   }
 }

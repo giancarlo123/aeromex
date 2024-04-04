@@ -43,6 +43,7 @@
   "accept": "受け入れる",
   "important": "重要",
   "CONTINUE": "続く",
+  "continueCap": "続く",
   "PAY": "お支払い",
   "Total": "合計",
   "finderpnr":{
@@ -919,5 +920,10 @@
     "schedule.change.available.4": "フライトの4時間前から受託手荷物の手続きサービスをご利用いただけます",
     "schedule.unavailable": "ご利用いただけません",
     "schedule.apply": "カウンターでもご利用いただけます"
+  },
+  "bannerIropsFlight": {
+    "yourFlightWasAffected": "お客様のフライトは、弊社の運航とは関係のない原因により影響を受けましたので、お客様のため <b>次の利用可能なフライト</b>",
+    "continueWithCheckIn": "を準備いたしました。新旅程確認のためチェックインを行ってください。または、ご希望であれば、無料で他のフライトもお選びいただけます",
+    "changeFlight": "フライトの変更 。"
   }
 }
