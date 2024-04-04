@@ -304,7 +304,28 @@
     "seat_exitRow": "Sortie de secours",
     "aisle": "Aile",
     "middle": "Milieu",
-    "window": "Hublot"
+    "window": "Hublot",
+    "DL": "Delta Airlines",
+    "AF": "Air France",
+    "AS": "Alaska Airlines",
+    "KL": "KLM",
+    "SU": "Aeroflot",
+    "AR": "Aero Lineas",
+    "AZ": "Alitalia",
+    "AV": "Avianca",
+    "AB": "Avianca Brazil",
+    "CI": "China Airlines",
+    "MU": "China Eastern Airlines",
+    "CZ": "China Southern Airlines",
+    "OK": "Czech Airlines",
+    "GA": "Garuda Airlines",
+    "GO": "GOL Airlines",
+    "KE": "Korean Air",
+    "ME": "MEA",
+    "SV": "Saudi Airlines",
+    "VN": "Vietnam Airlines",
+    "WS": "West Jet Airlines",
+    "MF": "Xiamen Airlines"
   },
   "bagsSelection": {
     "title": "Vérifiez vos bagages enregistrés",
@@ -886,5 +907,12 @@
   "searchDestination": {
     "banner.txt1": "La recherche par destination ne peut être effectuée qu'à partir de 12 heures avant le vol.",
     "banner.txt2": "Avant midi, vous pouvez retrouver votre réservation à l'aide de votre code de réservation ou en scannant votre carte d'embarquement."
+  },
+  "bagsAvailability": {
+    "schedule.change.available": "Disponible",
+    "schedule.change.hours": "heures avant",
+    "schedule.change.flight": "votre départ",
+    "schedule.unavailable": "Pas disponible",
+    "schedule.apply": "S'applique aussi au comptoir"
   }
 }

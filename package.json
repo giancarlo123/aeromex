@@ -1,6 +1,6 @@
 {
   "name": "am-kiosk",
-  "version": "0.4.56",
+  "version": "0.4.64",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -8,7 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "extract": "ngx-translate-extract --input ./src --output ./src/assets/i18n/*.json --format namespaced-json"
-},
+  },
   "private": true,
   "dependencies": {
     "@angular/animations": "^14.3.0",

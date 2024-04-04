@@ -36,6 +36,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   subs: Subscription[] = [];
   loading: boolean;
   typeCartPurcharse: TYPE_CART_PURCHARSE;
+
   issuedBagTags;
   //#endregion Vars
 
@@ -74,6 +75,11 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this.pay();
   }
 
+  get hasChekin() {
+    const total = this._passengerService.getPassengerSelection().length;
+    const passengers = this._passengerService.getPassengerSelection().filter(p => p.checkinStatus).length
+    return total === passengers;
+  }
   getOperationPay() {
     const typeCartPurcharse = this._cartService.getTypeCartPurchase();
     if (typeCartPurcharse == TYPE_CART_PURCHARSE.ONLY_BAGS) {
@@ -115,6 +121,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
         break;
       case TYPE_CART_PURCHARSE.SEATS_AND_BAGS:
         this.doSeatAndBags();
+
         break;
     }
   }
@@ -246,15 +253,21 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
               weatherInfo: res.weatherInfo,
             };
             this.issuedBagTags = res.issuedBagTags;
+            this._globalService.setBoardingPassPrinter(printingBP as BoardingPassResponseInt);
             if (res.receiptPrinterInit) {
               const { receiptPrinterInit, receipt } = res;
               this.ATBPrinter.load(receiptPrinterInit);
               this.ATBPrinter.print(receipt);
-              if (this._adminService.admin.Payment_And_Weighing_Test) {
-                this.goToContinue();
+              if (this.hasChekin) {
+                if (this._adminService.admin.Payment_And_Weighing_Test) {
+                  this.goToContinue();
+                }
+              }
+              else {
+                this._router.navigate(['/printingBoardinPasses']);
               }
             }
-            this._globalService.setBoardingPassPrinter(printingBP as BoardingPassResponseInt);
+
           }
         },
         error: this.errorPay,
@@ -269,8 +282,13 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       error: (err) => { },
       complete: () => {
         this.printigRecipt = false;
-        this.goToContinue();
-      },
+        if(this.hasChekin) {
+          this.goToContinue();
+        }
+        else {
+            this._router.navigate(['/printingBoardinPasses']);
+          }
+        },
     });
     this.subs.push(subsAtbPrinter);
   }
@@ -313,6 +331,28 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       complete: () => { this.loading = false; },
       error: (error) => { }
     });
+  }
+
+  toBoardingPasses() {
+    // this.toBoardingPassesSuccess({});
+    this.loading = true;
+    const postData = this._globalService.buildReprintBoardingPassInput();
+    this._apiService.reprintBoardingPasses(postData).subscribe({
+      next: this.toBoardingPassesSuccess.bind(this),
+      error: (error: ErrorInt) => {
+        this._message.error({ error }, error.code, '', {
+          showButton: true,
+          buttonCopy: 'accept',
+          colorFontButton: "white-font"
+        }).finally(() => { });
+      }
+    })
+  }
+  toBoardingPassesSuccess(response: BoardingPassResponseInt) {
+    console.log("[RESPONSE_REPRINT]: ", response)
+    this.loading = false
+    this._globalService.setBoardingPassPrinter((response as BoardingPassResponseInt));
+    this._router.navigate(['/printingBoardinPasses2']);
   }
   //#endregion Apis
 

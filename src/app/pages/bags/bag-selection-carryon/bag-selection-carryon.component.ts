@@ -55,7 +55,7 @@ export class BagSelectionCarryonComponent implements OnInit {
   }
 
   get hasBagsSelected(){
-    const existsBags = this.passengerSelected.find(x=> x.bagStackCarryon.find(bag=> bag.selected));
+    const existsBags = this.passengerSelected.find(x=> x.bagStackCarryon.find(bag=> bag.selected && !bag.used));
     return !!existsBags;//  ? true: false;
   }
 

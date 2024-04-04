@@ -1,0 +1,17 @@
+.AmCalendarMonth {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 98px;
+}
+
+.AmCalendarMonth-year {
+    &--topSize {
+        margin-top: 40px;
+    }
+}
+
+.AmCalendarMonth-list {
+    display: flex;
+    flex-direction: column;
+}

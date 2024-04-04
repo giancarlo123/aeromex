@@ -1,5 +1,9 @@
 import {TypeBagsWeight, CHECKIN_STATUS, FARES_FAMILY, FLIGHT_STATUS, GROUP_CODE, MARKET_FLIGHT, PAX_TYPE, REGION_KEY} from "@app/enums";
 
+export interface InfoApiInt {
+  environment: string;
+  version: string;
+}
 export interface Meta {
     class: string;
 }
@@ -781,5 +785,7 @@ export interface iropEligibilityInt {
   isEligibility: boolean;
   cartId: string;
   restriction: string;
+  iropAffected?: boolean;
+  elegibilityToExchange?: boolean;
 }
 

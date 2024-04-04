@@ -4,6 +4,11 @@ import {FlightSummary, Passenger, Reservation} from "@app/models";
 import {GlobalsService} from "@services/globals.service";
 import {Router} from "@angular/router";
 import {FARES_FAMILY} from "@app/enums";
+import {BoardingPassResponseInt, ErrorInt} from "@interfaces/*";
+import {CodesError, TypesErrors} from "@enums/errors.enum";
+import {MessagesService} from "@services/messages.service";
+import {ApiService} from "@services/api.service";
+import {Subscription} from "rxjs";
 
 @Component({
   selector: 'app-bags-carryon-drop-off',
@@ -15,10 +20,14 @@ export class BagsCarryOnDropOffComponent implements OnInit {
   reservation: Reservation;
   flightSummary: FlightSummary
   myHTML=`<span class="bg-am-darkblue fw-bold py-2 px-4 rounded-2">BAGGAGE DROP</span>`;
+  loading = false;
+  subs: Subscription[] = [];
   constructor(
     private _global:GlobalsService,
     private _route: Router,
-    private _passegersServ: PassengerService) {
+    private _passegersServ: PassengerService,
+    private _messages: MessagesService,
+    private _apiService: ApiService,) {
 
   }
 
@@ -26,6 +35,7 @@ export class BagsCarryOnDropOffComponent implements OnInit {
     this.reservation = this._global.reservation;
     this.flightSummary = this.reservation.flightSummary
     this.passengerSelected = this._passegersServ.getPassengerSelection()
+    this.apiLookupPNR(this.reservation.pnr);
   }
 
   get countPassengerSelected (): number {
@@ -47,16 +57,58 @@ export class BagsCarryOnDropOffComponent implements OnInit {
   }
 
   onContinue() {
-    const flightSummary = this.flightSummary;
-    if (flightSummary.fareFamily === FARES_FAMILY.BASIC){
-      this._route.navigate(['/review-bags/bagSelectionCarryon'])
-    }else{
-      this._route.navigate(['/printingBoardinPasses'])
-    }
+    this.toBoardingPasses()
   }
 
   onFinish(){
     this._route.navigate(['/'])
+  }
+
+  apiLookupPNR(pnr) {
+    this.loading = true;
+    const suscribeMember = this._apiService.lookupPNR(pnr).subscribe({
+      next: (response) => {
+        this.successLookUpPnr(response);
+      },
+      error: (error: ErrorInt) => {
+        if (error?.error?.code == CodesError.RESERVATION_PNR_NOT_FOUND) {
+          this._messages.error({ error: error },error?.error?.code,'',{})
+        } else {
+          this._messages.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
+        }
+        this.loading = false;
+      },
+      complete: () => {
+        this.loading = false;
+
+      },
+    });
+    this.subs.push(suscribeMember);
+  }
+
+  successLookUpPnr(lookUp: Reservation[]) {
+    this.reservation = lookUp[0];
+    this._passegersServ.updateSelectionsPassenger(lookUp);
+  }
+
+  toBoardingPasses() {
+    this.loading = true;
+    const postData = this._global.buildReprintBoardingPassInput();
+    this._apiService.reprintBoardingPasses(postData).subscribe({
+      next: this.toBoardingPassesSuccess.bind(this),
+      error: (error: ErrorInt) => {
+        this._messages.error({ error }, error.code, '', {
+          showButton: true,
+          buttonCopy: 'accept',
+          colorFontButton: "white-font"
+        }).finally(() => { });
+      }
+    })
+  }
+  toBoardingPassesSuccess(response: BoardingPassResponseInt) {
+    this.loading = false
+    this._global.setBoardingPassPrinter((response as BoardingPassResponseInt));
+    this._route.navigate(['/printingBoardinPasses']);
   }
 
 }

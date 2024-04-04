@@ -42,6 +42,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
   disabledBags:boolean = false;
   TimerEnum = TimerEnum;
   loading = false;
+  valueDisabledBagTag: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -67,6 +68,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
+    this.getValueAvailabilityBagTag();
     //console.log('[pnrLookUp]', pnrLookUp)
     console.log('[reservation]', this.reservation)
     this.ATBDevice.enable();
@@ -129,13 +131,6 @@ export class MenuPassengerSelectionComponent implements OnInit {
   }
 
   toBagsSuccess(response) {
-    var passengersCheckingIn = [];
-    var passengersSelect = this._globalService.getPassengers();
-    for (var index = 0; index < passengersSelect.length; index++) {
-      var passenger = passengersSelect[index];
-      passenger.checkinSelected = true;
-      passengersCheckingIn.push(passenger);
-    }
     const url = this._globalService.hasPremierBags() ? "/review-bags/bagsPremier" : "/review-bags/bagSelection";
     this._router.navigate([url]);
   }
@@ -166,9 +161,9 @@ export class MenuPassengerSelectionComponent implements OnInit {
 
   //#region Events
   onSelectOpcionclic(option: OPTIONS_MENU) {
-
     if (option === OPTIONS_MENU.SELECTION_BAGS) {
-      if(this.disabledBags){
+      if(this.disabledBags || this.valueDisabledBagTag){
+        this.optionSelected = undefined;
         return;
       }
       else {
@@ -229,6 +224,28 @@ export class MenuPassengerSelectionComponent implements OnInit {
     else {
       return true;
     }
+  }
+
+get hourBeforeDeparture() {
+   return this.reservation?.flightSummary?.isDomestic  ? 3 : 4;
+}
+
+ get includesLang() {
+  const arrayLang = ['du-NL','kr-KR','ja-JP','zh-CN']
+  const validateLang = arrayLang.includes(this._traslateService.currentLang);
+  return validateLang;
+}
+
+get includesLangAsia() {
+  const arrayLang = ['kr-KR','ja-JP','zh-CN']
+  const validateLang = arrayLang.includes(this._traslateService.currentLang);
+  return validateLang;
+}
+
+  getValueAvailabilityBagTag(){
+    this._globalService.disableBagsFlow$.subscribe(value => {
+      this.valueDisabledBagTag = value;
+    })
   }
 
   //#endregion Events

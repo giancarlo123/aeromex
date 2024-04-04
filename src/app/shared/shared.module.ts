@@ -78,8 +78,13 @@ import { AmSeatPlaneComponent } from './components/am_plane_config/am-seat-plane
 import { AmMapPlaneComponent } from './components/am_plane_config/am-map-plane/am-map-plane.component';
 import { AmFlightItineraryComponent } from './components/am-flight-itinerary/am-flight-itinerary.component';
 import { AmScrollDirective } from '@app/directives/am-scroll-directive';
+import { AmCalendarComponent } from './modals/am-calendar/am-calendar.component';
+import { AmCalendarItemComponent } from './components/am-calendar/am-calendar-item/am-calendar-item.component';
+import { AmCalendarMonthComponent } from './components/am-calendar/am-calendar-month/am-calendar-month.component';
 import { MagnifyVideoModalComponent } from './modals/magnify-video-modal/magnify-video-modal.component';
 import {AmFlightStatusPipe} from "@pipes/am-flight-status.pipe";
+import { BannerIropsFlightInfoComponent } from './components/banner-irops-flight-info/banner-irops-flight-info.component';
+import { AmButtonCalendarComponent } from './components/am-button-calendar/am-button-calendar.component';
 @NgModule({
   declarations: [
     NavbarComponent,
@@ -163,9 +168,14 @@ import {AmFlightStatusPipe} from "@pipes/am-flight-status.pipe";
     AmMapPlaneComponent,
     AmFlightItineraryComponent,
     AmScrollDirective,
+    AmCalendarComponent,
+    AmCalendarItemComponent,
+    AmCalendarMonthComponent,
     MagnifyVideoModalComponent,
     LocalizedDatePipe,
     AmFlightStatusPipe,
+    BannerIropsFlightInfoComponent,
+    AmButtonCalendarComponent
   ],
     exports: [
         NavbarComponent,
@@ -241,10 +251,16 @@ import {AmFlightStatusPipe} from "@pipes/am-flight-status.pipe";
         AmRowPlaneComponent,
         AmMapPlaneComponent,
         AmFlightItineraryComponent,
+        AmScrollDirective,
+        AmCalendarComponent,
+        AmCalendarItemComponent,
+        AmCalendarMonthComponent,
         AmSeatPlaneComponent,
         MagnifyVideoModalComponent,
         LocalizedDatePipe,
-      AmFlightStatusPipe
+        AmFlightStatusPipe,
+        BannerIropsFlightInfoComponent,
+        AmButtonCalendarComponent
     ],
   imports: [
     TranslateModule,
