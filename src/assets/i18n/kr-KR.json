@@ -47,6 +47,7 @@
   "continueOrAddBags": "계속하거나 수하물을 추가하십시오",
   "continueToBagsPrePaid": "추가 수하물을 계속하십시오",
   "CONTINUE": "계속하다",
+  "continueCap": "계속하다",
   "PAY": "지불하십시오",
   "Total": "총계",
   "finderpnr":{
@@ -912,5 +913,10 @@
     "schedule.change.available.4": "비행기 출발 4시간전부터 수하물을 부칠 수 있습니다",
     "schedule.unavailable": "수하물 위탁이 불가능합니다",
     "schedule.apply": "카운터에서도 적용"
+  },
+  "bannerIropsFlight": {
+    "yourFlightWasAffected": "귀하의 항공편이 저희 사정과는 무관한 외부사정으로 인해서 문제가 생겼습니다. 귀하를 위해 <b>다음 항공편을</b> 준비하겠습니다.",
+    "continueWithCheckIn": "새로운 일정으로 체크인을 계속 하시든가, 혹은 다른 항공편을 추가비용없이 이용하실 수 있습니다.",
+    "changeFlight": "항공편 바꾸기"
   }
 }
