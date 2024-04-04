@@ -105,6 +105,7 @@
   },
   "privacyPolicy": "Política de privacidad",
   "continue": "CONTINUAR",
+  "continueCap": "Continuar",
   "continueOrAddBags": "CONTINUAR O AGREGAR MÁS EQUIPAJE",
   "continueToBagsPrePaid": "CONTINUAR A MALETAS PREPAGADAS",
   "importantInfo": {
@@ -923,5 +924,10 @@
     "schedule.change.flight": "de tu vuelo",
     "schedule.unavailable": "No disponible",
     "schedule.apply": "Aplica también en mostrador"
+  },
+  "bannerIropsFlight": {
+    "yourFlightWasAffected": "Tu vuelo tuvo afectaciones ajenas a nuestra operación, por lo que te hemos protegido en el <b>siguiente vuelo disponible.</b>",
+    "continueWithCheckIn": "Continúa con tu Check-in para tu nuevo itinerario, o si lo deseas, puedes elegir otro vuelo sin costo.",
+    "changeFlight": "Cambiar vuelo"
   }
 }

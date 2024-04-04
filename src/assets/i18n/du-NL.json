@@ -42,6 +42,7 @@
   "important": "Belangrijk",
   "nextToCounter": "Om uw bagage verder te controleren, gaat u naar de balie.",
   "CONTINUE": "DOORGAAN",
+  "continueCap": "Doorgaan",
   "Total": "Totaal",
   "goBack": "GA TERUG",
   "iAgree": "IK GA AKKOORD",
@@ -823,5 +824,10 @@
    "schedule.change.available.4": "Vier uur voor de vlucht beschikbaar",
     "schedule.unavailable": "Niet beschikbaar",
     "schedule.apply": "Geldt ook bij de balie"
+  },
+  "bannerIropsFlight": {
+    "yourFlightWasAffected": "Er zijn problemen met je vlucht die niet aan Aeromexico te wijten zijn. Daarom hebben we je op de <b>volgende beschikbare vlucht</b> geboekt.",
+    "continueWithCheckIn": "Je kunt doorgaan met inchecken voor het nieuwe reisschema of desgewenst kosteloos een andere vlucht kiezen.",
+    "changeFlight": "Vlucht wijzigen"
   }
 }
