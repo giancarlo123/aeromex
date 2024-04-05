@@ -93,7 +93,6 @@ export class LookUpPnrService {
       return '/notice-boardingpass';
     } else {
       return  '/flight-info';
-      //return '/notice-boardingpass';
     }
   }
 

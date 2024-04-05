@@ -1,27 +1,25 @@
 <div class="BannerIropsFlightInfo">
   <div class="BannerIropsFlightInfo-alert">
     <img alt="" src="../../../../assets/images/Alert-icon.svg" />
-    <p class="fs-18px lh-32px fw-regular m-0">
-      {{ 'Tu vuelo tuvo afectaciones ajenas a nuestra operación, por lo que te hemos protegido en el siguiente vuelo disponible.' }}
-    </p>
+    <p class="fs-18px lh-32px fw-regular m-0" [innerHTML]="'bannerIropsFlight.yourFlightWasAffected' | translate"></p>
   </div>
   <div class="BannerIropsFlightInfo-footer">
     <div class="BannerIropsFlightInfo-message">
       <p class="fs-20px lh-28px fw-regular text-am-blue m-0">
-        {{ 'Continúa con tu Check-in para tu nuevo itinerario, o si lo deseas, puedes elegir otro vuelo sin costo.' }}
+        {{ 'bannerIropsFlight.continueWithCheckIn' | translate }}
       </p>
     </div>
     <div class="BannerIropsFlightInfo-buttons">
       <app-button
         theme="iropsRebrandingWhite"
-        text="Cambiar vuelo"
+        text="bannerIropsFlight.changeFlight"
         width="274px"
         height="80px"
         (amClick)="onChange()"
       ></app-button>
       <app-button
         theme="iropsRebrandingPink"
-        text="Continuar"
+        text="continueCap"
         width="274px"
         height="80px"
         (amClick)="onContinue()"
