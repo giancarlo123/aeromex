@@ -5,7 +5,7 @@ import {
   BoardingPassResponseInt,
   ErrorInt,
 } from '@app/interfaces';
-import { Reservation } from '@app/models';
+import { Passenger, Reservation } from '@app/models';
 import { GlobalsService } from '@app/services/globals.service';
 import {
   ATBPrinterDeviceService,
@@ -137,18 +137,29 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
 
   doExtraWeight() {
     const currentBag: BagPassangerInt = this.getCurrentBagExtraWeight();
+    const passenger: Passenger = this.getCurrentPassengerExtraWeight();
     currentBag.weightBag = currentBag.extraWeight;
-    this._cartService.setBagExtraWeight(currentBag, this.getCurrentPassengerExtraWeight());
+    this._cartService.setBagExtraWeight(currentBag, passenger);
     if (this.issuedBagTags) {
       const issuedBagTags = {
         bagTagInfo: this.issuedBagTags.bagTagInfo,
         bagTagNumber: this.issuedBagTags.bagTagNumber,
         currentBag,
-        passenger: this.getCurrentPassengerExtraWeight()
+        passenger: passenger
       }
-      this._bagService.issueBagTag = issuedBagTags
+      this.goToSuccessOverWeight(issuedBagTags);
+    }else{
+      this.getIssueBagTag(passenger,currentBag,this.reservation.flightSummary.cartId,this.successIssueBagTagOverWeight);
     }
+  }
+
+  goToSuccessOverWeight(issuedBagTags){
+    this._bagService.issueBagTag = issuedBagTags
     this._router.navigate(['/payment/payment-success-overweight']);
+  }
+
+  successIssueBagTagOverWeight = (issuedBagTags) => {
+    this.goToSuccessOverWeight(issuedBagTags);
   }
 
   doExtraCarryon() {
@@ -353,6 +364,20 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this.loading = false
     this._globalService.setBoardingPassPrinter((response as BoardingPassResponseInt));
     this._router.navigate(['/printingBoardinPasses2']);
+  }
+
+
+  getIssueBagTag(passenger: Passenger, bag: BagPassangerInt, cartId: string, successIssueBagTag) {
+    this._bagService.getissueBagTag( passenger, bag, cartId ).subscribe({
+      next: successIssueBagTag,
+      error: (error: ErrorInt) => {
+        this._message.error({ error: error },error?.error?.code,'',{}).then(res=>{
+          this._router.navigate(['/home'])
+        })
+      },
+      complete: () => {
+      }
+    })
   }
   //#endregion Apis
 
