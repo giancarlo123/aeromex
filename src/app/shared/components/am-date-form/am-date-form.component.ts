@@ -74,7 +74,16 @@ export class AmDateFormComponent implements ControlValueAccessor {
     }
   }
 
-  onChangeDate(){
+  onChangeDate(elementCurrent = undefined,elementAfter=undefined,length=0){
+    if(elementCurrent?.value?.length == length && elementAfter){
+      if( elementCurrent?.id == "birthDay" && elementCurrent?.value > 31
+      || elementCurrent?.id == "birthMonth" && elementCurrent?.value > 12){
+        return
+      }else{
+        elementAfter.focus();
+      }
+    }
+    console.log('[elementAfter]',elementAfter)
     const date = `${this.textControlYear.value}-${this.textControlMonth?.value?.toString().padStart(2, "0")}-${this.textControlDay?.value?.toString().padStart(2, "0")}`;
     this.value = date;
   }
