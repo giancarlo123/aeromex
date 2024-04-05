@@ -43,7 +43,7 @@
          'disabled': disabledBags,'btn-unselected':valueDisabledBagTag
         }"
     >
-  
+
     <div *ngIf="valueDisabledBagTag" [ngStyle]="{'height':includesLangAsia ? '65px' : '44px'}" class="bannerDisabledBags">
       <p class="bannerDisabledBags-text">
           <img class="bannerDisabledBags-img" src="./assets/images/warning.jpg" alt="warning">
@@ -64,7 +64,7 @@
 </span>
     </p>
   </div>
-  
+
       <div class="banner_card" *ngIf="showBannerLimitBags">
         <img src="./assets/images/Alert-icon.svg"> {{ 'Para continuar acude a mostrador'  }}
       </div>
@@ -123,7 +123,6 @@
     </div>
   </div>
 </div>
-<app-am-loading *ngIf="loading"></app-am-loading>
 <app-am-footer
   [showContinue]="true"
   [showBack]="true"

@@ -32,7 +32,6 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
   language: string = '';
   reservation: Reservation;
   flightSummary: FlightSummary;
-  loading: boolean = false;
   dataBoardingPass: BoardingPassResponseInt;
 
   subs: Subscription[] = [];
@@ -101,7 +100,6 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
   //#region Apis
 
   apiLookupPNR(pnr) {
-    this.loading = true;
     const suscribeMember = this._apiService.lookupPNR(pnr).subscribe({
       next: (response) => {
         this.successLookUpPnr(response);
@@ -112,10 +110,8 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
         } else {
           this._messages.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
         }
-        this.loading = false;
       },
       complete: () => {
-        this.loading = false;
         this.showPrintingBoardingPasess = false;
         setTimeout(() => {
           this.showFooter = true
@@ -152,7 +148,7 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
     }
     return '';
   }
-  
+
   getValueAvailabilityBagTag(){
     this._globalService.disableBagsFlow$.subscribe(value => {
       this.valueDisabledBagTag = value;

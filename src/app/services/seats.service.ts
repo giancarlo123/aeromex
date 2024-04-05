@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { map } from 'rxjs/operators';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { catchError, map } from 'rxjs/operators';
 import { environment } from '@env/environment';
 import { CartPNRUpdateInt, SeatAirplanes, SeatMapsInt, SeatmapCollectionInt } from '@interfaces/';
 import { SeatMapsMapper } from '@app/mappers/seat.mapper';
-import { Observable } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
 import { CartMapper } from '@app/mappers/cart.mapper';
 import { CartRequestPNRInt } from '@app/interfaces/cart.interface';
+import { CloudsService } from './clouds.service';
 @Injectable({
   providedIn: 'root'
 })
@@ -15,7 +16,10 @@ export class SeatsService {
   url = `${environment.urlApi}`;
   seatMap = null;
 
-  constructor(private http: HttpClient) { }
+  constructor(
+    private http: HttpClient,
+    private _cloudsService: CloudsService
+  ) { }
 
   getSeatMap(cartId: string): Observable<SeatMapsInt[]> {
     const timeOfRequest = new Date().getTime().toString();
@@ -34,11 +38,14 @@ export class SeatsService {
     };
 
     const params = new HttpParams({ fromObject: p });
-
+    this._cloudsService.showClouds();
     return this.http.get<SeatmapCollectionInt>(`${this.url}/seatmaps`, { params })/* .pipe( map (( res ) => res as PNRLookupInt ) )*/
-      .pipe(map((res) => {
-        return SeatMapsMapper.getSeatMaps(res);
-      }));
+      .pipe(
+        map((res) => {
+          this._cloudsService.hideClouds();
+          return SeatMapsMapper.getSeatMaps(res);
+        }), catchError(this.handlerError.bind(this))
+      );
   }
 
   getCarts(cartId: string, body: CartPNRUpdateInt) {
@@ -57,8 +64,11 @@ export class SeatsService {
     };
 
     const params = new HttpParams({ fromObject: p });
-
-    return this.http.put(`${this.url}/carts/${cartId}`, body, { params })
+    this._cloudsService.showClouds();
+    return this.http.put(`${this.url}/carts/${cartId}`, body, { params }).pipe(map(res => {
+      this._cloudsService.hideClouds();
+      return res;
+    }), catchError(this.handlerError.bind(this)))
   }
 
   cartPnrUpdate(cartId: string, body: CartRequestPNRInt): Observable<CartRequestPNRInt> {
@@ -78,11 +88,12 @@ export class SeatsService {
     };
 
     const params = new HttpParams({ fromObject: p });
-
+    this._cloudsService.showClouds();
     return this.http.put<CartRequestPNRInt>(`${this.url}/carts/${cartId}`, body, { params })
       .pipe(map((res) => {
+        this._cloudsService.hideClouds();
         return CartMapper.cartPnrUpdate(cartId, res);
-      }));
+      }), catchError(this.handlerError.bind(this)));
   }
 
   getSeatByAirplane(plane: string) {
@@ -99,10 +110,15 @@ export class SeatsService {
         return "P7879";
       case "7M8":
         return "P180";
-     // case "JC2":
+      // case "JC2":
       //  return "P166";
       default:
         return aircraftType;
     }
+  }
+
+  handlerError(error: HttpErrorResponse) {
+    this._cloudsService.hideClouds();
+    return throwError(error);
   }
 }

@@ -54,19 +54,19 @@ export class AmScrollComponent implements AfterViewInit {
 
   constructor() {}
 
-  scroll(direction: number): void {
-    this.scrollContainer.nativeElement.scrollTop += direction * this.scrollSpeed;
-    this.scrolled.emit(direction);
-    this.activeUp = direction < 0;
-    this.activeDown = direction > 0
-  }
-
   ngAfterViewInit() {
     this.scrollContainer.nativeElement.addEventListener('wheel', (event: WheelEvent) => {
       this.scrollContainer.nativeElement.scrollTop += event.deltaY * this.scrollSpeed;
       event.preventDefault();
     });
     this.initShowScroll();
+  }
+
+  scroll(direction: number): void {
+    this.scrollContainer.nativeElement.scrollTop += direction * this.scrollSpeed;
+    this.scrolled.emit(direction);
+    this.activeUp = direction < 0;
+    this.activeDown = direction > 0
   }
 
   initShowScroll(){
@@ -94,8 +94,8 @@ export class AmScrollComponent implements AfterViewInit {
     const {offsetParent,offsetHeight,offsetTop} = element;
     console.log('offsetHeight',offsetHeight)
     console.log('offsetTop',offsetTop)
-    total = total + (parent ? (offsetHeight < 1000 ? offsetHeight: 0 ): offsetHeight) +
-    (parent ? 0 : (offsetTop + 40));//offsetWidth - 40px es el equivalente del ancho del scroll
+    total = total + offsetTop + (parent ? 0 : offsetHeight - 40)//total + (parent ? (offsetHeight < 1000 ? offsetHeight: 0 ): offsetHeight) +
+    //(parent ? 0 : (offsetTop + 40));//offsetWidth - 40px es el equivalente del ancho del scroll
     if(offsetParent && offsetParent?.localName != 'body'){
       return this.getTopMargin(offsetParent,total,true);
     }else{

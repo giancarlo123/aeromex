@@ -1,11 +1,13 @@
 import { Injectable } from '@angular/core';
 import {DataSaleInt, PaymentInfoInt, SaleInt} from "@interfaces/*";
-import {HttpClient} from "@angular/common/http";
+import {HttpClient, HttpErrorResponse} from "@angular/common/http";
 import {environment} from "@env/environment";
-import {map} from "rxjs/operators";
+import {catchError, map} from "rxjs/operators";
 import {PassengerMapper} from "@mappers/passenger.mapper";
 import {GlobalsService} from "@services/globals.service";
 import { OPERATION_PAY } from '@app/enums/cart.enum';
+import { CloudsService } from './clouds.service';
+import { throwError } from 'rxjs';
 
 
 @Injectable({
@@ -16,6 +18,7 @@ export class PaymentService {
   constructor(
     private http: HttpClient,
     private _globalService: GlobalsService,
+    private _cloudsService: CloudsService
   ) { }
 
   pay(cartId: string, payData: PaymentInfoInt, currencyCode: string,operation=OPERATION_PAY.CHECKIN,codeBagge='', amount: string) {
@@ -50,12 +53,12 @@ export class PaymentService {
       }) ;
       body.authorizationResult = payData.autInfo;
     }
-
+    this._cloudsService.showClouds();
     return this.http.post(`${ environment.urlApi }/po`, body).pipe(
       map((res) => {
+        this._cloudsService.hideClouds();
         return new PassengerMapper().checkIn(res,this._globalService.getPNRLookup());
-      })
-    );
+      }), catchError(this.handlerError.bind(this)));
   }
 
   getPaymentInfo(): PaymentInfoInt {
@@ -116,5 +119,10 @@ export class PaymentService {
         expiryDate: ''
       }
     }
+  }
+
+  handlerError(error: HttpErrorResponse) {
+    this._cloudsService.hideClouds();
+    return throwError(error);
   }
 }

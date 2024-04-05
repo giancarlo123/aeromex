@@ -28,7 +28,6 @@ export class BagSelectionCarryonComponent implements OnInit {
    bagsToPay: boolean = false;
    totalAmountBags: number = 0;
    currencyCodeBags: string = 'MXN';
-   loading:boolean=true;
    TimerEnum = TimerEnum;
    //#endregion Vars
 
@@ -69,13 +68,12 @@ export class BagSelectionCarryonComponent implements OnInit {
   //#region Apis
 
   getAncillaries(){
-    this.loading= true;
     const cartId = this.reservation.apiCart.cartId;
     this._apiService.getAncillaries(cartId).subscribe({
       next: (res) => {
         this.extraBagsCarryon = res.carryOn;
       },
-      complete: ()=>{ this.loading= false;},
+      complete: ()=>{},
       error: (error)=>{}
     });
   }
@@ -91,7 +89,7 @@ export class BagSelectionCarryonComponent implements OnInit {
         this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt) );
         this._router.navigate(['/printingBoardinPasses']);
       },
-      complete: ()=>{ this.loading= false;},
+      complete: ()=>{},
       error: (error)=>{}
     });
   }

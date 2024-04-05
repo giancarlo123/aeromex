@@ -26,16 +26,14 @@
           <div class="form-group col-md-5">
             <am-input-form
               [inputFullSize]="true"
-              [errorRequired]="
-                'Esta información es requerida, Por favor ingrésala.'
-              "
-              [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
+              [errorRequired]="'Esta información es requerida, Por favor ingrésala.'"
+              [errorPattern]="loyaltyProgram?.patternError"
               [formControlName]="'frequentFlyer'"
               [formGroup]="formGroup"
               [label]="'frequent-flyer.detail.enterFFNumber'"
               [nameInput]="'frequentFlyer'"
               [textControl]="formCtrl.frequentFlyer"
-              [maxlength]="30"
+              [maxlength]="loyaltyProgram?.max"
               [typeInput]="'number'"
               [className]="'am-input'"
             >
