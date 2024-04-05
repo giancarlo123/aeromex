@@ -824,7 +824,7 @@
   },
   "baggageDropOff": {
     "title": "一切办理完毕！",
-    "subtitle": "请拿好自己的行李，将其交给位于检验区的服务人员。",
+    "subtitle": "请拿好自己的行李，将其交给位于检验区的服务人员。<br><span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
     "documented": "需要托运的行李",
     "final": "最终目的地"
   },
