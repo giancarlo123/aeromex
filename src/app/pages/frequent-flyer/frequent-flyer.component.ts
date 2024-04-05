@@ -20,7 +20,6 @@ import { Subscription } from 'rxjs';
 export class FrequentFlyerComponent implements OnInit, OnDestroy {
 
   passengers: Array<Passenger> = [];
-  loading: boolean = false;
   reservation: Reservation;
   subs: Subscription[] = [];
   TimerEnum = TimerEnum;
@@ -66,7 +65,6 @@ export class FrequentFlyerComponent implements OnInit, OnDestroy {
   //#region Apis
 
   apiLookupPNR(pnr) {
-    this.loading = true;
     const suscribeMember = this._apiService.lookupPNR(pnr).subscribe({
       next: (response) => {
         this.successLookUpPnr(response);
@@ -77,10 +75,8 @@ export class FrequentFlyerComponent implements OnInit, OnDestroy {
         } else {
           this._message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
         }
-        this.loading = false;
       },
       complete: () => {
-        this.loading = false;
         setTimeout(() => {
           this.goToChoosePassengers();
         }, 1500);

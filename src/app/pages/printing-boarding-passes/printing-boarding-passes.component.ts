@@ -35,7 +35,6 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   language: string = '';
   reservation: Reservation;
   flightSummary: FlightSummary;
-  loading: boolean = false;
   dataBoardingPass: BoardingPassResponseInt;
   boarginPassesInfo = {
     total: 0,
@@ -138,7 +137,6 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   //#region Apis
 
   apiLookupPNR(pnr) {
-    this.loading = true;
     const suscribeMember = this._apiService.lookupPNR(pnr).subscribe({
       next: (response) => {
         this.successLookUpPnr(response);
@@ -149,10 +147,8 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
         } else {
           this.message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
         }
-        this.loading = false;
       },
       complete: () => {
-        this.loading = false;
         this.showPrintingBoardingPasess = false;
         setTimeout(() => {
             this.showFooter = true

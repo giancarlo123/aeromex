@@ -34,7 +34,6 @@ export class BagSelectionComponent implements OnInit {
    bagsToPay: boolean = false;
    totalAmountBags: number = 0;
    currencyCodeBags: string = 'MXN';
-   loading:boolean = false;
    TimerEnum = TimerEnum;
    //#endregion Vars
 
@@ -141,7 +140,6 @@ export class BagSelectionComponent implements OnInit {
   //#region Apis
 
   getAncillaries(){
-    this.loading = true;
     const cartId = this.reservation.apiCart.cartId;
     this._apiService.getAncillaries(cartId).subscribe({
       next: (res) => {
@@ -150,7 +148,6 @@ export class BagSelectionComponent implements OnInit {
         const extraWeight = res.extraWeight;
       },
       complete: ()=>{
-        this.loading = false;
       },
       error: (error)=>{}
     });
@@ -180,13 +177,12 @@ export class BagSelectionComponent implements OnInit {
         this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt) );
         this._router.navigate(['/printingBoardinPasses']);
       },
-      complete: ()=>{ this.loading= false;},
+      complete: ()=>{},
       error: (error)=>{}
     });
   }
 
   private bagRedeem(passenger:Passenger,cartId: string, extraAncillaries: BagAncillarieInt[], tierLevel: string,legCode:string) {
-    this.loading = true;
     this._bags.bagRedeem(passenger, cartId, extraAncillaries, tierLevel, legCode).subscribe({
       next: (res) => {
         const warning = res.warning;
@@ -204,7 +200,6 @@ export class BagSelectionComponent implements OnInit {
         }
       },
       error: (error)=>{
-        this.loading = false;
       },
       complete: () => {
         let [acillary] = extraAncillaries;
@@ -228,7 +223,6 @@ export class BagSelectionComponent implements OnInit {
         passenger.bagStack.push(newAncillary);
         passenger.bagStack = passenger.bagStack.filter(bags=> bags.statusBag != StatusBag.REDEEMED)
         this._globalService.setPassenger(passenger);
-        this.loading = false;
       }
     })
  }
