@@ -824,7 +824,7 @@
   },
   "baggageDropOff": {
     "title": "¡Ya estás listo!",
-    "subtitle": "Por favor entregue su equipaje al asesor<br> ubicado en el área de",
+    "subtitle": "Por favor entregue su equipaje al asesor<br> ubicado en el área de <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
     "documented": "MALETAS DOCUMENTADAS",
     "final": "DESTINO FINAL"
   },

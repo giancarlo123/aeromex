@@ -837,7 +837,7 @@
   },
   "baggageDropOff": {
     "title": "手続き終了",
-    "subtitle": "荷物をエリアにいるスタッフにお渡しください。",
+    "subtitle": "荷物をエリアにいるスタッフにお渡しください。<br> <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
     "documented": "受託されたお荷物",
     "final": "最終目的地"
   },

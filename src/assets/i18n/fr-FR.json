@@ -831,7 +831,7 @@
   },
   "baggageDropOff": {
     "title": "Vous êtes prêt !",
-    "subtitle": "Merci de remettre vos bagages au conseiller<br> situé sur place",
+    "subtitle": "Merci de remettre vos bagages au conseiller<br> situé sur place<br> <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
     "documented": "VALISES DOCUMENTÉES",
     "final": "DESTINATION FINALE"
   },

@@ -128,7 +128,14 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   }
 
   get bagLimit() {
-    return this.currentBag.weightBag || 25;
+    if (this.currentBag.typeBagWeight == TypeBagsWeight._20KG) { 
+      return 20
+    } else if (this.currentBag.typeBagWeight == TypeBagsWeight._25KG) { 
+      return 25
+    } else if (this.currentBag.typeBagWeight == TypeBagsWeight._32KG) { 
+      return 32
+    }
+    return  25;
   }
 
   get maxWeight() {

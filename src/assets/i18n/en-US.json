@@ -776,7 +776,7 @@
   },
   "baggageDropOff": {
     "title": "You're ready!",
-    "subtitle": "Please hand over your luggage to the advisor<br> located in the area",
+    "subtitle": "Please hand over your luggage to the advisor<br> located in the area <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
     "documented": "DOCUMENTED SUITCASES",
     "final": "FINAL DESTINATION"
   },
