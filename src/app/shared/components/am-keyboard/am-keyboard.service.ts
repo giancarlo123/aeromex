@@ -102,9 +102,9 @@ export class AmKeyboardService {
       }
       this.isShow = true;
     }
-    setTimeout(() => {
+    /*setTimeout(() => {
       inputReference.focus();
-    }, 1000)
+    }, 1000)*/
   }
   hide() {
     this.divRoot.style.display = 'none';

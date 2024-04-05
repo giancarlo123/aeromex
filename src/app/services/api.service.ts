@@ -265,11 +265,20 @@ export class ApiService {
   }
 
   updateFrequentFlyerNumber(passenger: Passenger, cartId) {
-    return this.http.put<ResponsePNRUdateInt>(`${this.url}/carts/${cartId}`, CartMapper.mapPasengerToRequestFrequentFly(passenger))
+    this._cloudsService.showClouds();
+    return this.http.put<ResponsePNRUdateInt>(`${this.url}/carts/${cartId}`, CartMapper.mapPasengerToRequestFrequentFly(passenger)).
+    pipe(map(res=>{
+      this._cloudsService.hideClouds();
+      return res
+    }), catchError(this.handlerError.bind(this)))
   }
 
   getApiInfo(): Observable<InfoApiInt> {
     return this.http.get<InfoApiInt>(`${this.url}/`)
+    .pipe(map(res=>{
+      this._cloudsService.hideClouds();
+      return res
+    }), catchError(this.handlerError.bind(this)))
   }
 
   handlerError(error: HttpErrorResponse) {
