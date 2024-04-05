@@ -108,6 +108,8 @@ scrollable-area {
   }
 
   &::-webkit-scrollbar{
+    position: absolute !important;
+   left: 0 !important;
     width: 40px;
     background-color: #e2e2e2;
   }

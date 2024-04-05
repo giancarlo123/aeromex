@@ -63,17 +63,16 @@ export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
   onChangeLoyaltyProgram() {
     const program = this.formGroup.get('program');
     const numberFlayer = this.formGroup.get('frequentFlyer');
+    numberFlayer?.clearValidators();
     if (program.value){
       const loyaltyProgram = LoyaltyPrograms.findByName(program.value);
+      console.log('[loyaltyProgram]',loyaltyProgram)
       numberFlayer?.setValidators([
         Validators.required,
         Validators.pattern(loyaltyProgram.pattern),
         Validators.maxLength(Number(loyaltyProgram.max))
       ])
       this.loyaltyProgram = loyaltyProgram;
-    }
-    else {
-      numberFlayer?.clearValidators();
     }
   }
 
@@ -86,7 +85,6 @@ export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
         next: (res: ResponsePNRUdateInt) => {
           console.log('[updateFrequentFlyerNumber]',res);
           // this.router.navigate(['/frequent-flyer'])
-
           let [warning] = res._warnings._collection;
           if (warning) {
             this._message.error({
