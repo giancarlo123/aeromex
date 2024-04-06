@@ -6,7 +6,7 @@
     <div
       class="AmCalendarMonth-item fs-28px lh-42px fw-regular"
       *ngFor="let month of months[year]; let i = index;"
-      [ngStyle]="{'color': isCurrentMonth(+year, i) ? '#FA0073' : '#035CF7'}"
+      [ngStyle]="{'color': isCurrentMonth(+year, month, i) ? '#FA0073' : '#035CF7'}"
     >
       <span>
         {{ month }}.

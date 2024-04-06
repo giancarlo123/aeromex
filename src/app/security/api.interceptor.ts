@@ -31,7 +31,7 @@ export class ApiInterceptor implements HttpInterceptor {
 
 
   addParametersCheckIn(req:HttpRequest<any>){
-    const {store,TSA,DOCV,Location,currency,payment} = this._adminService.admin;
+    const {store,TSA,DOCV,Location,currency,payment, showIrops} = this._adminService.admin;
 
     const timeOfRequest = new Date().getTime().toString();
     return req.clone({params:
@@ -49,6 +49,7 @@ export class ApiInterceptor implements HttpInterceptor {
       .set('languageUI','es_MX')
       .set('language','ES')
       .set('uuid',uuidv4())
+      .set('reaccommed', showIrops)
     });
   }
 
