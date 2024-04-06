@@ -1,14 +1,233 @@
+
+@import 'variables';
+
 .container {
-  // align-items: center;
-  // display: flex;
-  // height: calc(100vh - 101px);
-  // justify-content: center;
-  // left: 0;
-  // position: fixed;
-  // top: 0;
-  // width: 100%;
   align-items: center;
-    display: flex;
-    height: 88%;
-    justify-content: center;
+  display: flex;
+  height: 100vh; //calc(100vh - 101px);
+  justify-content: center;
+  left: 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
+}
+
+.LoadingScreen {
+  animation: fade-in 0.3s cubic-bezier(0, 1, 0.5, 1);
+  height: 150px;
+  position: relative;
+  width: 100%;
+  z-index: 999;
+}
+
+.LoadingScreen-announcement {
+  display: block;
+}
+
+.LoadingScreen-enter {
+  opacity: 0;
+}
+
+.LoadingScreen-enter-active {
+  opacity: 1;
+  transition: opacity 0.3s cubic-bezier(0, 1, 0.5, 1);
+  ;
+}
+
+.LoadingScreen-leave {
+  opacity: 1;
+}
+
+.LoadingScreen-leave-active {
+  opacity: 0.01;
+  transition: opacity 0.3s cubic-bezier(0, 1, 0.5, 1);
+  ;
+}
+
+.LoadingScreen-wrapper {
+  align-items: center;
+  left: 50%;
+  margin-right: -50%;
+  position: fixed;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  width: 100%;
+}
+
+.LoadingScreen-wrapCopy {
+  margin-top: 40px;
+  width: 100%;
+}
+
+/* LoadingComponent: Airplane window
+   ========================================================================== */
+
+.LoadingScreen-wrapAirplaneWindow {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.LoadingScreen-airplaneWindow {
+  animation: loading-fade 4s cubic-bezier(0, 1, 0.5, 1) infinite forwards;
+  background-color: $blue-light;
+  border-radius: 20px;
+  height: 80px;
+  margin-right: 30px;
+  mask-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAA5JREFUeNpiYGBgAAgwAAAEAAGbA+oJAAAAAElFTkSuQmCC');
+  opacity: 0;
+  overflow: hidden;
+  width: 45px;
+}
+
+.LoadingScreen-airplaneWindow:last-child {
+  margin-right: 0;
+}
+
+.LoadingScreen-airplaneWindow:nth-child(1) {
+  animation-delay: 0.15s;
+}
+
+.LoadingScreen-airplaneWindow:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.LoadingScreen-airplaneWindow:nth-child(3) {
+  animation-delay: 0.45s;
+}
+
+.LoadingScreen-airplaneWindowShutter {
+  height: 20px;
+  margin-top: 10px;
+  overflow: hidden;
+  width: 85px;
+}
+
+.LoadingScreen-wrapAirplaneWindowCloud {
+  display: flex;
+  position: relative;
+
+}
+
+.Pictogram {
+  width: 20px;
+}
+
+.LoadingScreen-wrapAirplaneWindowCloud>.Pictogram {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1px;
+}
+
+.LoadingScreen-airplaneWindow:nth-child(1) .LoadingScreen-wrapAirplaneWindowCloud:nth-child(1) {
+  animation: right-to-left 10s linear infinite -3s;
+  left: 0;
+  top: 10px;
+  height: 35px;
+}
+
+.LoadingScreen-airplaneWindow:nth-child(2) .LoadingScreen-wrapAirplaneWindowCloud:nth-child(1) {
+  animation: right-to-left 6s linear infinite -2.5s;
+  left: 0;
+  top: 20px;
+  height: 20px;
+}
+
+.LoadingScreen-airplaneWindow:nth-child(3) .LoadingScreen-wrapAirplaneWindowCloud:nth-child(1) {
+  animation: right-to-left 8s linear infinite -3s;
+  left: 0;
+  top: -5px;
+  height: 25px;
+}
+
+.LoadingScreen-airplaneWindow:nth-child(1) .LoadingScreen-wrapAirplaneWindowCloud:nth-child(2) {
+  animation: right-to-left 7s linear infinite -3s;
+  left: 0;
+  top: 15px;
+  height: 15px;
+}
+
+.LoadingScreen-airplaneWindow:nth-child(2) .LoadingScreen-wrapAirplaneWindowCloud:nth-child(2) {
+  animation: right-to-left 9s linear infinite -2.5s;
+  left: 0;
+  top: 30px;
+  height: 30px;
+}
+
+.LoadingScreen-airplaneWindow:nth-child(3) .LoadingScreen-wrapAirplaneWindowCloud:nth-child(2) {
+  animation: right-to-left 6s linear infinite -3s;
+  left: 0;
+  top: -5px;
+  height: 30px;
+}
+
+.LoadingScreen-airplaneWindow:nth-child(1) .LoadingScreen-wrapAirplaneWindowCloud:nth-child(3) {
+  animation: right-to-left 5s linear infinite -3s;
+  left: 0;
+  top: 10px;
+  height: 40px;
+}
+
+.LoadingScreen-airplaneWindow:nth-child(2) .LoadingScreen-wrapAirplaneWindowCloud:nth-child(3) {
+  animation: right-to-left 7s linear infinite -2.5s;
+  left: 0;
+  top: 40px;
+  height: 15px;
+}
+
+.LoadingScreen-airplaneWindow:nth-child(3) .LoadingScreen-wrapAirplaneWindowCloud:nth-child(3) {
+  animation: right-to-left 11s linear infinite -3s;
+  left: 0;
+  top: 10px;
+  height: 45px;
+}
+
+.LoadingScreen-airplaneWindowCloud {
+  flex: 0 0 auto;
+  width: 80px;
+}
+
+.LoadingScreen-airplaneWindowCloudSmall {
+  flex: 0 0 auto;
+  width: 40px;
+}
+
+@keyframes right-to-left {
+  0% {
+    transform: translateX(150%);
+  }
+
+  100% {
+    transform: translateX(-150%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes loading-fade {
+  0% {
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
 }

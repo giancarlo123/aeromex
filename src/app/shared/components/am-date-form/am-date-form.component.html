@@ -19,8 +19,9 @@
               'input--error': (textControlDay.touched && textControlDay.invalid)
           }"
           type="number"
-          (ngModelChange)="onChangeDate()"
+          (ngModelChange)="onChangeDate(inputDay,inputMonth,2)"
           [readOnly]= "readOnly"
+          #inputDay
       >
       <input
           [formControl]="textControlMonth"
@@ -38,8 +39,9 @@
               'input--error': (textControlMonth.touched && textControlMonth.invalid)
           }"
           type="number"
-          (ngModelChange)="onChangeDate()"
+          (ngModelChange)="onChangeDate(inputMonth,inputYear,2)"
           [readOnly]= "readOnly"
+          #inputMonth
       >
       <input
           [formControl]="textControlYear"
@@ -59,6 +61,7 @@
           type="number"
           (ngModelChange)="onChangeDate()"
           [readOnly]= "readOnly"
+          #inputYear
       >
   </div>
   <app-icon-form-correct

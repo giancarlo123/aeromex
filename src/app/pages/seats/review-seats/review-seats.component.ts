@@ -42,7 +42,6 @@ export class ReviewSeatsComponent implements OnInit {
   statusGlobalSeats: SeatPassangerEstatus;
   totalSeatsPassengers: number;
   dataBoardingPass: BoardingPassResponseInt;
-  loading = false;
   language: string = '';
   missingSomeSeats: any;
   TimerEnum = TimerEnum;
@@ -270,7 +269,6 @@ export class ReviewSeatsComponent implements OnInit {
 
   toBoardingPasses() {
     // this.toBoardingPassesSuccess({});
-    this.loading = true;
     const postData = this._globalService.buildReprintBoardingPassInput();
     this._apiService.reprintBoardingPasses(postData).subscribe({
       next: this.toBoardingPassesSuccess.bind(this),
@@ -285,7 +283,6 @@ export class ReviewSeatsComponent implements OnInit {
   }
   toBoardingPassesSuccess(response: BoardingPassResponseInt) {
     console.log("[RESPONSE_REPRINT]: ", response)
-    this.loading = false
     this._globalService.setBoardingPassPrinter((response as BoardingPassResponseInt));
     this._router.navigate(['/printingBoardinPasses2']);
   }

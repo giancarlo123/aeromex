@@ -41,7 +41,6 @@ export class MenuPassengerSelectionComponent implements OnInit {
   showBannerLimitBags: boolean = false;
   disabledBags:boolean = false;
   TimerEnum = TimerEnum;
-  loading = false;
   valueDisabledBagTag: boolean = false;
   //#endregion Vars
 
@@ -118,7 +117,6 @@ export class MenuPassengerSelectionComponent implements OnInit {
 
   toBoardingPassesSuccess(response: BoardingPassResponseInt){
     console.log("[RESPONSE_REPRINT]: ", response)
-    this.loading = false
     this._globalService.setBoardingPassPrinter((response as BoardingPassResponseInt));
 
     // this.ATBDevice.load(response.pectab)
@@ -184,7 +182,6 @@ export class MenuPassengerSelectionComponent implements OnInit {
   onContinue() {
     switch (this.optionSelected) {
       case OPTIONS_MENU.PRINTING_BOARDING_PASS:
-        this.loading = true;
         this.toBoardingPasses();
         break;
       case OPTIONS_MENU.SELECTION_SEAT:

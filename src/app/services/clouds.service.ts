@@ -1,28 +1,31 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CloudsService {
-  spinnerCount = 0;
-  SHOW_CLOUDS = "SHOW_CLOUDS";
-  HIDE_CLOUDS = "HIDE_CLOUDS";
 
-showClouds() {
-    this.spinnerCount++;
-    if(this.spinnerCount == 1) {
-        // $rootScope.$broadcast(vm.SHOW_CLOUDS);
-    }
-}
+  loadingCount = 0;
+  private cloudLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(null);
+  public cloudLoading$: Observable<boolean> = this.cloudLoading.asObservable();
 
-hideClouds() {
-    this.spinnerCount--;
-    if(this.spinnerCount < 0) {
-        // in case there is a call miss balance
-        this.spinnerCount = 0;
+
+  showClouds() {
+    this.loadingCount++;
+    if (this.loadingCount == 1) {
+      this.cloudLoading.next(true);
     }
-    if(this.spinnerCount == 0) {
-        // $rootScope.$broadcast(vm.HIDE_CLOUDS);
+  }
+
+  hideClouds() {
+    this.loadingCount--;
+    if (this.loadingCount < 0) {
+      // in case there is a call miss balance
+      this.loadingCount = 0;
     }
-}
+    if (this.loadingCount == 0) {
+      this.cloudLoading.next(false);
+    }
+  }
 }

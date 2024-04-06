@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { CloudsService } from '@app/services/clouds.service';
 
 @Component({
   selector: 'app-am-loading',
@@ -7,7 +8,8 @@ import { Component, OnInit } from '@angular/core';
 })
 export class AmLoadingComponent implements OnInit {
 
-  constructor() { }
+  constructor(
+  ) { }
 
   ngOnInit(): void {
   }
