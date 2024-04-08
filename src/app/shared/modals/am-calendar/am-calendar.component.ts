@@ -71,7 +71,7 @@ export class AmCalendarComponent implements OnInit {
       if (m) {
         return {
           selected: this.currentDate == m.toDate(),
-          disabled: m.toDate() < this.currentDate,
+          disabled: m.diff(this.currentDate, 'days', false) < 0,
           date: m,
         }
       }
@@ -83,14 +83,10 @@ export class AmCalendarComponent implements OnInit {
   transformMatrix(array, columns) {
     let matrix = [];
 
-    console.log('array ', array, 'columns ', columns);
-    
     while (array.length) {
       matrix.push(array.splice(0, columns));
     }
 
-    console.log('Matrix  +++++ ', matrix);
-    
     return matrix;
   }
 
