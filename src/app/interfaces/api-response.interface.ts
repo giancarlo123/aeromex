@@ -542,6 +542,7 @@ export interface BookedTravelerInt {
     visaInfo?: any;
     visaInfoAlreadySent: boolean;
     legCode?: string;
+    isUSPerson:boolean;
 }
 
 export interface TravelerInfo {
@@ -640,6 +641,7 @@ export interface SegmentInt {
     scheduledArrivalTime: string;
     domestic: boolean;
     codeShare: boolean;
+    isUSPerson:boolean;
     daysBeforeDeparture: number;
     passFlight: boolean;
     isStandbySeatAviable: boolean;
