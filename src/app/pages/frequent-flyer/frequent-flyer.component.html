@@ -25,7 +25,7 @@
                     </div>
                 </div>
                 <div class="am-column">
-                    <button class="am-add-button" (click)="onAdd(item)">
+                    <button class="am-add-button" (click)="onAdd(item)" *ngIf="!item.frequentFlyerProgram">
                       {{'frequent-flyer.listPassenger.add' | translate}}
                     </button>
                 </div>
