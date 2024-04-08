@@ -48,9 +48,9 @@
             {{ flight.msg }}
           </span>
         </div>
-        <button class="am-close">
+        <button class="am-close" (click)="activecontinue(flight)">
           <span class="mx-2">
-            {{ 'Sin costo' }}
+            {{ flight.text }}
           </span>
         </button>
 
@@ -60,4 +60,4 @@
   </div>
 </div>
 
-<app-am-footer [showBack]="true" [showContinue]="true" textContinue="continue" textOnBack="goBack"></app-am-footer>
+<app-am-footer  *ngIf="validatecontinue" [showBack]="true" [showContinue]="true" textContinue="continue" textOnBack="goBack"></app-am-footer>
