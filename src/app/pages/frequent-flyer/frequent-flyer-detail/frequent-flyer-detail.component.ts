@@ -29,13 +29,13 @@ export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
     private router: Router,
     private _globals: GlobalsService,
     private fb: UntypedFormBuilder,
-    private keyboardServ: AmKeyboardService,
+    private _keyboardServ: AmKeyboardService,
     private _apiService: ApiService,
     private _message: MessagesService,
   ) {}
 
   ngOnDestroy(): void {
-    this.keyboardServ.destroy()
+    this._keyboardServ.destroy()
   }
 
   ngOnInit(): void {
@@ -79,6 +79,7 @@ export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
 
   onSave() {
     if ( this.formGroup.valid && this.passenger) {
+      this._keyboardServ.destroy();
       this.passenger.frequentFlyerProgram = this.loyaltyProgram.id;
       this.passenger.frequentFlyerNumber = this.formGroup.get('frequentFlyer')?.value;
       this.passenger.corporateFrequentFlyerNumber = this.formGroup.get('corporarteNumber')?.value;
@@ -96,11 +97,11 @@ export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
               {
                 showButton: true,
               }
-            ).then(() => {
-              if (  warning?.actionable === "FIX") {
+            ).finally(() => {
+              if (warning?.actionable === "FIX") {
                 this.passenger.frequentFlyerNumber = '';
                 this.passenger.frequentFlyerProgram = '';
-
+                this.passenger.corporateFrequentFlyerNumber = '';
               }
               else if(warning?.actionable === "CONTINUE" ) {
                 this._globals.reloadPnr = true;
