@@ -25,10 +25,15 @@
   display: flex;
   flex-direction: row;
   padding: 30px;
+  gap: 10px;
 }
+
 .am-head-row div, .am-body-row div {
-  flex-basis: 33.34%
+  flex-basis: 33.34%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+
 .am-body-row {
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid #E5E5E5;
