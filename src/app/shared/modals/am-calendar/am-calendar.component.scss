@@ -60,6 +60,7 @@
 }
 
 ::ng-deep .AmCalendar-table td:nth-child(n+6) {
+    background: $grey-light-rebrand;
     .AmCalendar-dayItem .AmCalendarItem {
         background: $grey-light-rebrand;
     }

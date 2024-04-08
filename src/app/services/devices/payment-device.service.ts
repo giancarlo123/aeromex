@@ -4,6 +4,7 @@ import {Observable, BehaviorSubject} from "rxjs";
 import {CussService} from "@services/cuss.service";
 import { Device, deviceIds, TraceLevels } from 'src/embross-device-manager'
 import {getDataOperation, xml2json} from "@cuss/embross/utils/helper";
+import {Subject} from "rxjs/internal/Subject";
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +14,7 @@ export class PaymentDeviceService implements DeviceInt{
   device: Device;
   listen$: BehaviorSubject<any> = new BehaviorSubject(null);
   errorTypes: Array<string> = ['DECLINED', 'FAILURE', 'CANCEL'];
-
+  isComplete = false
   constructor(private cussServ: CussService) {
     if (cussServ.getDeviceManager()){
       this.device = cussServ.getDeviceManager().getDevice(deviceIds.PAYMENT);
@@ -164,6 +165,7 @@ export class PaymentDeviceService implements DeviceInt{
 
         setTimeout(() => {
           this.listen$.complete();
+          this.isComplete = true;
         }, 3000);
         break;
       case 'keyPressed':
@@ -179,6 +181,9 @@ export class PaymentDeviceService implements DeviceInt{
 
 
   listen(): Observable<any> {
+    if (this.isComplete) {
+      this.listen$ = new BehaviorSubject(null);
+    }
     return this.listen$.asObservable();
   }
 

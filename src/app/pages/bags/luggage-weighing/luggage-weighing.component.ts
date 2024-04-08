@@ -15,6 +15,7 @@ import {BagsService} from "@services/bags.service";
 import {MessagesService} from "@services/messages.service";
 import { CartService } from '@app/services/cart.service';
 import {AdminService} from "@services/admin.service";
+import { TypesErrors } from '@app/enums/errors.enum';
 
 
 @Component({
@@ -128,11 +129,11 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   }
 
   get bagLimit() {
-    if (this.currentBag.typeBagWeight == TypeBagsWeight._20KG) { 
+    if (this.currentBag.typeBagWeight == TypeBagsWeight._20KG) {
       return 20
-    } else if (this.currentBag.typeBagWeight == TypeBagsWeight._25KG) { 
+    } else if (this.currentBag.typeBagWeight == TypeBagsWeight._25KG) {
       return 25
-    } else if (this.currentBag.typeBagWeight == TypeBagsWeight._32KG) { 
+    } else if (this.currentBag.typeBagWeight == TypeBagsWeight._32KG) {
       return 32
     }
     return  25;
@@ -260,14 +261,21 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
     this.isDisabledContinue = true;
     this._bagService.getissueBagTag( passenger, bag, cartId ).subscribe({
       next: (value) => {
-        this._bagService.issueBagTag = value
-        this._router.navigate(['review-bags/print-bagtag'])
+        if(value.bagTagInfo){
+          this._bagService.issueBagTag = value
+          this._router.navigate(['review-bags/print-bagtag'])
+        }else{
+          this._message.error({typesError: TypesErrors.GENERIC_ERROR },'','',{buttonCopy: 'accept'}).finally(()=>{
+            this._router.navigate(['/home'])
+          })
+        }
       },
       error: (error: ErrorInt) => {
-        this._message.error({ error: error },error?.error?.code,'',{})
+        this._message.error({ error: error },error?.error?.code,'',{buttonCopy: 'accept'}).finally(()=>{
+          this._router.navigate(['/home'])
+        })
       },
       complete: () => {
-
       }
     })
   }

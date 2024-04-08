@@ -5,14 +5,15 @@ import {BagtagprinterDeviceService} from "@services/devices/bagtagprinter-device
 import {pectabBagTag} from "@utils/functions/pecTab";
 import {BagsService} from "@services/bags.service";
 import {GlobalsService} from "@services/globals.service";
-import {Passenger} from "@app/models";
-import {BagPassangerInt} from "@interfaces/*";
+import {Passenger, Reservation} from "@app/models";
+import {BagPassangerInt, ErrorInt} from "@interfaces/*";
 import {Subscription} from "rxjs";
 import {unsubscribe} from "@app/utils";
 import {PassengerService} from "@services/passenger.service";
 import { CartService } from '@app/services/cart.service';
 import {MagnifyVideoModalComponent} from "@modals/magnify-video-modal/magnify-video-modal.component";
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
+import { MessagesService } from '@app/services/messages.service';
 
 @Component({
   selector: 'app-print-bag-tag',
@@ -27,16 +28,18 @@ export class PrintBagTagComponent implements OnInit, OnDestroy {
   currentBagTag: BagPassangerInt;
   totalBags = 0;
   countBag = 1;
-  subs: Array<Subscription> = []
+  subs: Array<Subscription> = [];
+  reservation: Reservation;
 
   constructor(
     private _router: Router,
     private _bagTagPrinterService: BagtagprinterDeviceService,
-    private _bagsServ: BagsService,
+    private _bagService: BagsService,
     private _global: GlobalsService,
     private _passengerServ: PassengerService,
     private _cartService: CartService,
     private modalService: NgbModal,
+    private _message: MessagesService
   ) {
     const sub = this._bagTagPrinterService.listen().subscribe({
       error: err => {},
@@ -49,24 +52,9 @@ export class PrintBagTagComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    const isueBagTag = this._bagsServ.isueBagTag;
-    const { bagTagInfo, currentBag , passenger} = isueBagTag
-    this.passenger = passenger;
-    //console.log('[isueBagTag]',isueBagTag);
-    this.currentBagTag = currentBag;
-    this._bagTagPrinterService.enable();
-    this._bagTagPrinterService.load(pectabBagTag[this.segmentsAmOperation]);
-    this._bagTagPrinterService.print(bagTagInfo);
-    this.initTotalBagsByPassenger();
-    ///
-    setTimeout( ()=>{
-      this.printingTag = false;
-      this.currentBagTag.used = true
-      // .this._router.navigate(['review-bags/bagsCarryoOnDropOffResult'])
-      if(currentBag.isExtraWeight){
-        this._cartService.setBagExtraWeight(undefined,undefined); //se limpia la maleta extraWeight
-      }
-    },3000)
+    this.reservation = this._global.getReservation();
+    const isueBagTag = this._bagService.isueBagTag;
+    this.print(isueBagTag);
   }
 
   ngOnDestroy(): void {
@@ -127,6 +115,26 @@ export class PrintBagTagComponent implements OnInit, OnDestroy {
 
     modalRef.componentInstance.source = 'assets/video/AMKiosco-BagTag.webm';
 
+  }
+
+  print(isueBagTag){
+    const { bagTagInfo, currentBag , passenger} = isueBagTag
+    this.passenger = passenger;
+    //console.log('[isueBagTag]',isueBagTag);
+    this.currentBagTag = currentBag;
+    this._bagTagPrinterService.enable();
+    this._bagTagPrinterService.load(pectabBagTag[this.segmentsAmOperation]);
+    this._bagTagPrinterService.print(bagTagInfo);
+    this.initTotalBagsByPassenger();
+    ///
+    setTimeout( ()=>{
+      this.printingTag = false;
+      this.currentBagTag.used = true
+      // .this._router.navigate(['review-bags/bagsCarryoOnDropOffResult'])
+      if(currentBag.isExtraWeight){
+        this._cartService.setBagExtraWeight(undefined,undefined); //se limpia la maleta extraWeight
+      }
+    },3000)
   }
 
 }

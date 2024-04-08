@@ -52,6 +52,8 @@ function validateIropsFlow(pnr: Reservation): Boolean {
 }
 
 function validateIropsBanner(segments: Array<BookedSegmentInt>) {
+  console.log('segments in validateIropsBanner ', segments);
+  
   return segments.find(seg => {
     const { segment } = seg;
     const { iropEligibility } = segment;
