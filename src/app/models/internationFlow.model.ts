@@ -118,7 +118,7 @@ export class InternationFlow {
     }
 
     //contactEmergency
-    if (passenger.paxInfo?.contactEmergency) {
+    if (passenger.paxInfo?.contactEmergency && !passenger.paxInfo?.contactEmergency?.contactEmergencCheck) {
       postData.travelerInfo._collection[0].emergencyContact = {
         firstName: passenger.paxInfo?.contactEmergency.contactEmergencyName,
         lastName: "lastName",
@@ -131,6 +131,9 @@ export class InternationFlow {
         relationship: passenger.paxInfo?.contactEmergency.contactEmergenRelationship,
         country: passenger.paxInfo?.contactEmergency.contactEmergenCountryCode
       }
+      delete postData.travelerInfo._collection[0].declinedEmergencyContact;
+    }else{
+      postData.travelerInfo._collection[0].declinedEmergencyContact = true;
     }
 
     //travelDocument
