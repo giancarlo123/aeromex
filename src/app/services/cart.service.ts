@@ -298,7 +298,6 @@ export class CartService {
     const bags = [...extraBags,...carryOn]
     let ancillaries: AncillariesCartInt = { _meta: { class: 'BookedTravelerAncillaryCollection' }, _collection: [] };
     const bagsCarryOnExtraWeight = this.bagExtraWeight.bag////passenger.bagStackCarryon.filter(x => (x.typeBagWeight == TypeBagsWeight._10KG || x.typeBagWeight == TypeBagsWeight._15KG) && x.isExtraWeight);
-    debugger
     for (let extra of bags) {
       const bagExtraCarryOn = extra.type == bagsCarryOnExtraWeight?.type;
       const ancillariesCartInt: AncillaryCartInt = {

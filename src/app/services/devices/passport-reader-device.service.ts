@@ -15,6 +15,7 @@ export class PassportReaderDeviceService implements DeviceInt{
   device;
   listen$: Subject<any> = new Subject<any>();
   timeoutId = undefined;
+  isComplete = false;
 
   constructor(
     private cussService: CussService,
@@ -95,6 +96,9 @@ export class PassportReaderDeviceService implements DeviceInt{
   }
 
   listen(): Observable<any> {
+    if (this.isComplete) {
+      this.listen$ = new Subject();
+    }
     return this.listen$.asObservable();
   }
 
@@ -151,6 +155,7 @@ export class PassportReaderDeviceService implements DeviceInt{
         }*/
         break;
       case 'passportRemoved':
+        this.isComplete = true
         /*if (this.cussGlobal.passportRemoved() !== undefined) {
           this.cussGlobal.passportRemoved();
         }

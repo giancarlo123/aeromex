@@ -10,6 +10,7 @@ import { ErrorInt } from '@app/interfaces';
 import { MessagesService } from '@app/services/messages.service';
 import {ResponsePNRUdateInt} from "@app/interfaces/responsePNRUpdate.interface";
 import { TimerEnum } from '@app/enums/timer.enum';
+import { TypesErrors } from '@app/enums/errors.enum';
 
 @Component({
   selector: 'app-frequent-flyer-detail',
@@ -91,10 +92,9 @@ export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
                 error: (warning as ErrorInt)
               },
               warning.code,
-              '',
+              warning.msg,
               {
                 showButton: true,
-
               }
             ).then(() => {
               if (  warning?.actionable === "FIX") {
