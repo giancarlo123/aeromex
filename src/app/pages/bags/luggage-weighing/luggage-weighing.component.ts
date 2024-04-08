@@ -265,13 +265,13 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
           this._bagService.issueBagTag = value
           this._router.navigate(['review-bags/print-bagtag'])
         }else{
-          this._message.error({typesError: TypesErrors.GENERIC_ERROR },'','',{}).then(()=>{
+          this._message.error({typesError: TypesErrors.GENERIC_ERROR },'','',{buttonCopy: 'accept'}).finally(()=>{
             this._router.navigate(['/home'])
           })
         }
       },
       error: (error: ErrorInt) => {
-        this._message.error({ error: error },error?.error?.code,'',{}).then(()=>{
+        this._message.error({ error: error },error?.error?.code,'',{buttonCopy: 'accept'}).finally(()=>{
           this._router.navigate(['/home'])
         })
       },

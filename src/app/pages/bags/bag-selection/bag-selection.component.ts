@@ -214,7 +214,7 @@ export class BagSelectionComponent implements OnInit {
         }
       },
       error: (error) => {
-        this._messages.error({ error: (error as ErrorInt) }, error.code, error.msg, { showButton: true, }).then(() =>{
+        this._messages.error({ error: (error as ErrorInt) }, error.code, error.msg, { showButton: true, }).finally(() =>{
           this._router.navigate(['/home']);
         })
       },
@@ -227,7 +227,7 @@ export class BagSelectionComponent implements OnInit {
     this._apiService.updateCartInfo(this.reservation).subscribe({
       next: value => { },
       error: (error) => {
-        this._messages.error({ error: (error as ErrorInt) }, error.code, error.msg, { showButton: true, }).then(() =>{
+        this._messages.error({ error: (error as ErrorInt) }, error.code, error.msg, { showButton: true, }).finally(() =>{
           this._router.navigate(['/home']);
         })
       },
@@ -306,7 +306,7 @@ export class BagSelectionComponent implements OnInit {
           uuid: '',
         }
       }, '',
-        'El usuario no tiene permoso pararedimir', {
+        'El usuario no tiene permoso para redimir', {
         backgroundColorModal: 'am-light',
         showButton: true,
         showIconImage: true,
