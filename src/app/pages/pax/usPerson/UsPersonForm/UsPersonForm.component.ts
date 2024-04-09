@@ -120,6 +120,9 @@ export class UsPersonFormComponent implements OnInit {
   onSubmit() {
     if (this.infoUsPersonForm.valid) {
       console.log('values infoUsPersonForm ', this.infoUsPersonForm.value);
+      // const {contact_info} = this.buildContractInformation(this.contactInfoForm.value,this.dataPhone)
+      // this.currentPassenger.paxInfo.us = contact_info;
+      this._passengerService.nextPageIntl();
     }
   }
   // #end: events Footer

@@ -7,7 +7,7 @@ export class PassengerMapper {
 
   private checkinResult: CheckInResultInt = {};
   constructor() {}
-
+//todo : revisar si no truena algo
   checkIn(response: any,reservations: Reservation[]) {
     const reservation = reservations[0]
 
