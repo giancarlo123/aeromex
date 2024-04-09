@@ -15,9 +15,13 @@ export class AmImageComponent implements OnInit {
 
   ngOnInit(): void {
     setTimeout(() => {
-      this.url = 'assets/images/lugares/'+ this.name+'.png'
-      if(this.size == 'am-full' && this.animated){
-        this.size = this. size + ' animate__animated animate__zoomIn animate__slower'
+      if(this.name.includes('https')) {
+        this.url = this.name;
+      } else {
+        this.url = 'assets/images/lugares/'+ this.name+'.png'
+        if(this.size == 'am-full' && this.animated){
+          this.size = this. size + ' animate__animated animate__zoomIn animate__slower'
+        }
       }
     }, 500);
 

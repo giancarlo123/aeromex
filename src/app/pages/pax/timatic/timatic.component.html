@@ -2,7 +2,7 @@
 <div class="AMTimatic text-am-white" [appAmInactive]="'xxl'">
   <div class="AMTimatic-container" [ngClass]="{ 'AMTimatic-container--keyboard-active': isShowKeyboard }">
     <div class="AMTimatic-title fs-64px">
-      {{ 'visaInfo.infoPass' | translate}} {{  currentPassenger.displayName }}
+      {{ 'visaInfo.infoPass' | translate}} {{currentPassenger?.firstName }}
     </div>
     <div class="AMTimatic-description fs-28px fw-light-x lh-38px">
       {{ 'visaInfo.revInfoVisa' | translate}}

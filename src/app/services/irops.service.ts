@@ -7,7 +7,8 @@ import { environment } from '@env/environment';
 })
 export class IropsService {
 
-  urlIrops = environment.urlWeb + '/exchanges/am-exchanges-api/pnr/exchange';
+  urlOrigin = '';
+  urlIrops = environment.urlApiWeb + '/exchanges/am-exchanges-api/pnr/exchange';
 
   constructor(private http: HttpClient) { }
 
