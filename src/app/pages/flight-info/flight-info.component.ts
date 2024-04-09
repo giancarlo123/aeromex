@@ -18,7 +18,6 @@ import {Airports, FlightSummary, Passenger} from "@app/models";
 import {TimerEnum} from '@app/enums/timer.enum';
 import {TypesErrors} from "@enums/errors.enum";
 import { validateIropsBanner } from '@app/utils/functions/srIrops';
-
 @Component({
   standalone: true,
   selector: 'app-flight-info',
@@ -72,11 +71,14 @@ export class FlightInfoComponent implements OnInit {
     this.showBannerIrops = validateIropsBanner(this.flightSummary.segments._collection);
 
     if (this.hasFlightStatus) {
+      let foudDestination = Destinations?.getDestinations()?.find(x => x.cityCode == this.flightSummary.arrivalAirport);
+      this.nameImage= this.loadImageFromCms(foudDestination);
       this.enableTSA = false
     }
   }
 
   preparePage() {
+    
     // obtenemos el trip seleccionado
     this.selectedTrip = this.global.getSelectedTrip();
     this.reservation =  this.global.reservation;
@@ -158,10 +160,15 @@ export class FlightInfoComponent implements OnInit {
   }
 
   loadImage(arrival: DestinationModel) {
-    const image = arrival.secondaryImage.slice(5);
+    const image = arrival?.secondaryImage.slice(5);
     if(this.imageRef){
       this.imageRef.nativeElement.src = `${ environment.cmsUrl }/${ image }`;
     }
+  }
+
+  loadImageFromCms(arrival: DestinationModel) {
+    const image = arrival?.secondaryImage.slice(5);
+    return `${ environment.cmsUrl }/${ image }`;
   }
 
   toggleChecked(){
