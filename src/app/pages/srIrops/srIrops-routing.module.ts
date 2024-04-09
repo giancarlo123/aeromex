@@ -3,7 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { IropsComponent } from './Irops/Irops.component';
 import { WrapperIropsComponent } from './wrapperIrops/wrapperIrops.component';
 import { NewFlightComponent } from './NewFlight/NewFlight.component';
-
+import { SelectNewFlightComponent } from './select-new-flight/select-new-flight.component';
 const routes: Routes = [
   {
     path: 'iropsView',
@@ -16,6 +16,10 @@ const routes: Routes = [
   {
     path: 'wrapperIrops',
     component: WrapperIropsComponent
+  },
+  {
+    path: 'selectNewFlight',
+    component: SelectNewFlightComponent
   },
 ];
 

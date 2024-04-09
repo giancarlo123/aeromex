@@ -8,12 +8,14 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { IropsComponent } from './Irops/Irops.component';
 import { WrapperIropsComponent } from './wrapperIrops/wrapperIrops.component';
 import { NewFlightComponent } from './NewFlight/NewFlight.component';
+import { SelectNewFlightComponent } from './select-new-flight/select-new-flight.component';
 
 @NgModule({
   declarations: [
     IropsComponent,
     NewFlightComponent,
-    WrapperIropsComponent
+    WrapperIropsComponent,
+    SelectNewFlightComponent
   ],
   imports: [
     CommonModule,
