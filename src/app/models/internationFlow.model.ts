@@ -23,7 +23,7 @@ export class InternationFlow {
 
   constructor(missingCheckinRequiredFields: string[]) {
     this.missingCheckinRequiredFields = missingCheckinRequiredFields;
-    console.log(this.missingCheckinRequiredFields,'lakslmalsdnalskdnasdkl')
+    // console.log(this.missingCheckinRequiredFields,'lakslmalsdnalskdnasdkl')
     this.generateFlow();
   }
 
@@ -225,7 +225,7 @@ export class InternationFlow {
       }
     });
 
-    console.log(this.stackViewsInternational)
+    // console.log(this.stackViewsInternational)
     this.mCRFFlow = this.stackViewsInternational
   }
 

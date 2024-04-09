@@ -124,12 +124,12 @@ export class FlightInfoComponent implements OnInit {
   onContinue(): void {
     if (this.reservation.toHavana) {
       this.passengersList.forEach(element => {
-        if(element.isUSPerson == false){
+        if (element.isUSPerson == false) {
           element.missingCheckinRequiredFields.push('USPERSON')
-          new InternationFlow(element.missingCheckinRequiredFields);
+          element.internationFlow = new InternationFlow(element.missingCheckinRequiredFields);
         }
       });
-
+      this.global.setReservation(this.reservation)
       this.router.navigate(['/pax/usPerson/questionUsPerson'])
     } else {
       this.router.navigate(['/choose-passagers'])

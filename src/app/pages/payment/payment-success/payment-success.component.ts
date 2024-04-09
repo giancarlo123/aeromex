@@ -72,7 +72,16 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this.typeCartPurcharse = this._cartService.getTypeCartPurchase();
     this.PaymentDevice.clearTransactionData();
     this.printRecipt();
-    this.pay();
+    let passagersSelect = this._passengerService.getPassengerSelection()
+    const exist = passagersSelect.find((x) => x.checkinStatus == false)
+    // console.log(exist, ' sdfhkljjjjjjjddddddddddddddddddddddddddd')
+    if (exist.checkinStatus == false) {
+      // this.checkInPO()
+      this.checkInPO(this.reservation.flightSummary.cartId, this.successDoSeat);
+    } else {
+      this.pay();
+    }
+
   }
 
   get hasChekin() {
@@ -148,12 +157,12 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
         passenger: passenger
       }
       this.goToSuccessOverWeight(issuedBagTags);
-    }else{
-      this.getIssueBagTag(passenger,currentBag,this.reservation.flightSummary.cartId,this.successIssueBagTagOverWeight);
+    } else {
+      this.getIssueBagTag(passenger, currentBag, this.reservation.flightSummary.cartId, this.successIssueBagTagOverWeight);
     }
   }
 
-  goToSuccessOverWeight(issuedBagTags){
+  goToSuccessOverWeight(issuedBagTags) {
     this._bagService.issueBagTag = issuedBagTags
     this._router.navigate(['/payment/payment-success-overweight']);
   }
@@ -194,7 +203,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this._router.navigate(['/menuPassengerSelection']);
   }
 
-  goToHomeError(){
+  goToHomeError() {
     setTimeout(() => {
       this._message.closeError();
       this._router.navigate(['/home']);
@@ -203,7 +212,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
 
   errorPay = (error_) => {
     let typeError;
-    const {error} = error_
+    const { error } = error_
     switch (error.code) {
       case "204092":
         typeError = TypesErrors.CHECKIN_OVS_ERROR
@@ -293,13 +302,13 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       error: (err) => { },
       complete: () => {
         this.printigRecipt = false;
-        if(this.hasChekin) {
+        if (this.hasChekin) {
           this.goToContinue();
         }
         else {
-            this._router.navigate(['/printingBoardinPasses']);
-          }
-        },
+          this._router.navigate(['/printingBoardinPasses']);
+        }
+      },
     });
     this.subs.push(subsAtbPrinter);
   }
@@ -344,6 +353,14 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     });
   }
 
+  checkInPO(cartId, successCheckIn) {
+    this._apiService.checkin(cartId, null, null, null, null).subscribe({
+      next: successCheckIn,
+      complete: () => { this.pay() },
+      error: (error) => { }
+    });
+  }
+
   toBoardingPasses() {
     // this.toBoardingPassesSuccess({});
     this.loading = true;
@@ -368,10 +385,10 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
 
 
   getIssueBagTag(passenger: Passenger, bag: BagPassangerInt, cartId: string, successIssueBagTag) {
-    this._bagService.getissueBagTag( passenger, bag, cartId ).subscribe({
+    this._bagService.getissueBagTag(passenger, bag, cartId).subscribe({
       next: successIssueBagTag,
       error: (error: ErrorInt) => {
-        this._message.error({ error: error },error?.error?.code,'',{}).then(res=>{
+        this._message.error({ error: error }, error?.error?.code, '', {}).then(res => {
           this._router.navigate(['/home'])
         })
       },
