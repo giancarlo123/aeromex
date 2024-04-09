@@ -230,6 +230,7 @@ export class InitialComponent implements OnInit, OnDestroy {
 
   onClick(): void {
     this._router.navigate(['pnr-lookup']);
+    // this._router.navigate(['/srIrops/selectNewFlight']);
     // this.translate.use(this.languages.currentLang);
   }
 
