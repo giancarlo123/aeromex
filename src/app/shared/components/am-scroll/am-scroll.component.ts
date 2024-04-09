@@ -50,7 +50,6 @@ export class AmScrollComponent implements AfterViewInit {
   activeUp:boolean = false;
   activeDown:boolean = false;
   offsetWidth: 0;
-  buttonDownoffsetTop: 0;
 
   constructor() {}
 
@@ -74,30 +73,15 @@ export class AmScrollComponent implements AfterViewInit {
     if(offsetHeight < scrollHeight){
       this.showScroll = true;
       this.offsetWidth = this.getLeftMargin(this.scrollContainer.nativeElement,0,false);
-      this.buttonDownoffsetTop = this.getTopMargin(this.scrollContainer.nativeElement,0,false);
-      console.log('[buttonDownoffsetTop - final]',this.buttonDownoffsetTop)
     }
 
   }
 
   getLeftMargin(element,total:number,parent:boolean){
     const {offsetParent,offsetWidth,offsetLeft} = element;
-    total = total + offsetLeft + (parent ? 0 : (offsetWidth - 40));//offsetWidth - 40px es el equivalente del ancho del scroll
+    total = total + offsetLeft + (parent ? 0 : (offsetWidth - 0));//offsetWidth - 40px es el equivalente del ancho del scroll
     if(offsetParent && offsetParent?.localName != 'body'){
       return this.getLeftMargin(offsetParent,total,true);
-    }else{
-      return total;
-    }
-  }
-
-  getTopMargin(element,total:number,parent:boolean){
-    const {offsetParent,offsetHeight,offsetTop} = element;
-    console.log('offsetHeight',offsetHeight)
-    console.log('offsetTop',offsetTop)
-    total = total + offsetTop + (parent ? 0 : offsetHeight - 40)//total + (parent ? (offsetHeight < 1000 ? offsetHeight: 0 ): offsetHeight) +
-    //(parent ? 0 : (offsetTop + 40));//offsetWidth - 40px es el equivalente del ancho del scroll
-    if(offsetParent && offsetParent?.localName != 'body'){
-      return this.getTopMargin(offsetParent,total,true);
     }else{
       return total;
     }

@@ -1,15 +1,17 @@
 
 @import 'variables';
 
-.container {
+.container-loading {
+  height: 100vh; //calc(100vh - 101px);
+  width: 100%;
   align-items: center;
   display: flex;
-  height: 100vh; //calc(100vh - 101px);
   justify-content: center;
-  left: 0;
   position: fixed;
+  left: 0;
   top: 0;
-  width: 100%;
+  background-color: rgba(255,255,255,0.2);
+  z-index: 9999999;
 }
 
 .LoadingScreen {

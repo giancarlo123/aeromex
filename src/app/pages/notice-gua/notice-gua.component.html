@@ -1,0 +1,27 @@
+<section class="bg-white py-5 text-am-blue-dark animate__animated animate__fadeInDown" [appAmInactive]="'md'">
+  <div class="d-flex flex-row fs-52px">
+    <span><img style="width: 126px; height: 115px;" src="./assets/images/gua_flag.png"></span>
+    <span class="am-pad-lef-gua">{{ "importantGua.titleGua" | translate }}</span>
+  </div>
+  <div class="d-flex flex-column my-3 w-100">
+    <span class="am-pad-top-gua fs-28px">{{ "importantGua.titleGua2" | translate }}</span>
+  </div>
+  <div class="d-flex flex-row fs-24px">
+    <div class="d-flex flex-column my-3 w-100">
+      <span>{{ "importantGua.point1" | translate }}</span>
+      <span class="am-blue-gua">{{ "importantGua.urlgua" | translate }}</span>
+      <span>{{ "importantGua.point2" | translate }}</span>
+      <span>{{ "importantGua.point3" | translate }}</span>
+    </div>
+    <span><img style="width: 226px; height: 215px;" src="./assets/images/qr-gua.png"></span>
+  </div>
+</section>
+<app-am-footer
+  (back)="onBack()"
+  [borderTop]="true"
+  (continue)="onContinue()"
+  [showBack]="true"
+  [showContinue]="true"
+  textContinue="CONTINUE"
+  textOnBack="goBack"
+></app-am-footer>
