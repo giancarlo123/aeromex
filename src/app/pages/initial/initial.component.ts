@@ -223,13 +223,14 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   removeElementsString(eleString) {
-    return eleString?.replace(/<\/?[^>]+(>|$)/g, "")
+    return eleString?.replace(/<\/?[^>]+(>|$)/g, "").replace(/&nbsp;/g, '');
   }
   //#endregion Apis
 
 
   onClick(): void {
     this._router.navigate(['pnr-lookup']);
+    // this._router.navigate(['/srIrops/selectNewFlight']);
     // this.translate.use(this.languages.currentLang);
   }
 

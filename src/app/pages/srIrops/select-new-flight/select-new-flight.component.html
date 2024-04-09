@@ -1,0 +1,63 @@
+<app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
+<div class="SelectNewFlight">
+  <div class="SelectNewFlight-header text-am-white">
+    <span class="NewFlight-title fs-42px lh-52px fw-medium-x">
+      {{ 'Elige tu nuevo vuelo' }} {{ 'MEX' }}
+      <img alt="" src="../../../../assets/images/arrowRightGray.svg">
+      {{ 'CDG' }}
+    </span>
+
+  </div>
+  <div class="SelectNewFlight-body">
+    <app-am-scroll [scrollSpeed]="1.5">
+      <div class=" SelectNewFlight-message-info-init d-flex" *ngFor="let flight of selectFlight" >
+        <div class="SelectNewFlight-routeFlight">
+          <span class="fs-42px lh-48px fw-regular d-flex gap-2">
+            {{ flight.destinationTime }}
+          </span>
+          <span class="fs-28px lh-32px fw-regular text-am-white">
+            {{ flight.destination }}
+          </span>
+        </div>
+        <div class="SelectNewFlight-seperatator">
+          <div class="SelectNewFlight-cirle-dot"></div>
+
+          <div style="width: 350px; display: flex;">
+            <div class="SelectNewFlight-line">
+              <span class="AMFlightInfo-circle-conexion">
+                1
+              </span>
+            </div>
+
+          </div>
+          <div class="SelectNewFlight-cirle-dot"></div>
+        </div>
+        <div class="SelectNewFlight-routeFlight-right">
+          <span class="fs-42px lh-48px fw-regular d-flex gap-2">
+            {{ flight.originTime }}
+          </span>
+          <span class="fs-28px lh-32px fw-regular text-am-white">
+            {{ flight.origin }}
+          </span>
+        </div>
+        <div class="SelectNewFlight-routeFlight">
+          <span class="fs-42px lh-48px fw-regular d-flex gap-2">
+            {{ flight.flight }}
+          </span>
+          <span class="fs-28px lh-32px fw-regular text-am-white">
+            {{ flight.msg }}
+          </span>
+        </div>
+        <button class="am-close" (click)="activecontinue(flight)">
+          <!-- <span class="mx-2"> -->
+            {{ flight.text }}
+          <!-- </span> -->
+        </button>
+
+      </div>
+    </app-am-scroll>
+
+  </div>
+</div>
+
+<app-am-footer  *ngIf="validatecontinue" [showBack]="true" [showContinue]="true" textContinue="continue" textOnBack="goBack"></app-am-footer>

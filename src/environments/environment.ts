@@ -8,6 +8,7 @@ export const environment = {
   cmsUrl: 'https://live-content-stage.pantheonsite.io',
   //urlApi: 'https://am-kiosk.amlab7.com/checkIn',
   urlApi: 'https://cert-am-kiosk.amlab7.com/checkIn',
+  //urlApi: 'https://am-kiosk.amlab7.com/checkIn',
   //urlApi: 'https://cert-dev-kiosk.amlab7.com/checkIn',
   /* WEB */
   urlWeb: 'https://mad.amlab7.com/',

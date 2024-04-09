@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {FormGroup, UntypedFormControl, UntypedFormGroup, Validators} from '@angular/forms';
 import { Router } from '@angular/router';
 import { AirportModel, Airports } from '@models/index';
@@ -24,7 +24,7 @@ import { CodesErrorDestination } from '@app/enums/errors.enum';
   styleUrls: ['./find-by-destination.component.scss'],
   imports: [SharedModule, CommonModule]
 })
-export class FindByDestinationComponent implements OnInit {
+export class FindByDestinationComponent implements OnInit, OnDestroy {
   destinationFromGroup: UntypedFormGroup = new UntypedFormGroup({
     pnr: new UntypedFormControl(null, [
       Validators.required
@@ -67,6 +67,9 @@ export class FindByDestinationComponent implements OnInit {
       this.firstNameValue = passportData.firstName;
       this.lastNameValue = passportData.lastName;
     }
+  }
+  ngOnDestroy() {
+    this._keyboardServ.destroy();
   }
 
   //#region Functions internals

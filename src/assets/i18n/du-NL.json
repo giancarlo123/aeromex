@@ -835,5 +835,13 @@
     "yourFlightWasAffected": "Er zijn problemen met je vlucht die niet aan Aeromexico te wijten zijn. Daarom hebben we je op de <b>volgende beschikbare vlucht</b> geboekt.",
     "continueWithCheckIn": "Je kunt doorgaan met inchecken voor het nieuwe reisschema of desgewenst kosteloos een andere vlucht kiezen.",
     "changeFlight": "Vlucht wijzigen"
+  },
+  "importantGua": {
+    "titleGua": "Vereisten voor vluchten naar Guatemala",
+    "titleGua2": "Alle passagiers moeten het reizigersverklaringsformulier invullen.",
+    "point1": "1- Ga naar binnen door de QR-code te scannen of via de url: ",
+    "urlgua": "https://farm2.sat.gob.gt/declaDelViajeroGt-web/pages/public/declaracionJuradaDelViajero.html\n",
+    "point2": "2- Beantwoord het formulier.\n",
+    "point3": "3- Zodra het formulier is ingevuld, moet u het aan de balie presenteren."
   }
 }

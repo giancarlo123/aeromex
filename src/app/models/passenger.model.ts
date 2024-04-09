@@ -49,7 +49,7 @@ export class Passenger {
   public travelDocument: any;
   public visaInfo: any;
   public visaInfoAlreadySent;
-
+  public isUSPerson : boolean = false;
   //extra props
   public ancillaries: AncillariesInt;
   public paidAncillaries: AncillaryInt[];
@@ -145,6 +145,7 @@ export class Passenger {
       this.allTicketNumbers = passenger.allTicketNumbers;
       this.checkinStatus = passenger.checkinStatus;
       this.paxType = passenger.paxType;
+      this.isUSPerson = passenger.isUSPerson
       this.countryOfResidence = passenger.countryOfResidence;
       this.dateOfBirth = passenger.dateOfBirth;
       this.destinationAddress = passenger.destinationAddress;
@@ -198,6 +199,7 @@ export class Passenger {
       this.checkedBags20KG = passenger.checkedBags20KG;
       this.carryOnChecked = passenger.carryOnChecked ? 1 : 0;
       this.isCarryOnDroppedOff = passenger.carryOnChecked
+      // passenger.missingCheckinRequiredFields.push('USPERSON')
       if(this.paxType != PAX_TYPE.INFANT){
         this.getStackBags();
         this.getSeatBenifit(passenger.benefit);
@@ -363,7 +365,7 @@ export class Passenger {
 
     if (benefitData) {
       this.bagsBenefit = [];
-      const bagsCount = benefitData.bagBenefit.freeBagAllowance.checked;
+      const bagsCount = benefitData.bagBenefit?.freeBagAllowance?.checked;
       if (benefitData.bagBenefit && bagsCount > 0) {
         this.bagsBenefit.push({
           title: benefitData.bagBenefit.description,

@@ -11,11 +11,13 @@ export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
   device: Device;
   listen$: Subject<any> = new Subject<any>();
   timeout: number = 10000;
+  isComplete: boolean = false;
   constructor(private cussService: CussService) {
     if (cussService.getDeviceManager()){
       this.device = cussService.getDeviceManager().getDevice(deviceIds.ATB_PRINTER);
     }
   }
+
   load(pectab: string): void;
   load(pectab: string[]): void;
   load(pectab: unknown): void {
@@ -45,6 +47,10 @@ export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
     }
   }
   listen(): Observable<any> {
+    if(this.isComplete) {
+      this.listen$ = new Subject<any>();
+      this.isComplete = false
+    }
     return this.listen$.asObservable();
   }
 
@@ -81,7 +87,10 @@ export class ATBPrinterDeviceService implements DeviceInt, DevicePrinterInt{
             this.listen$.next({succes: true, message: "ticketPrinted", value: {current, total}});
 
             if (current === total) {
-              setTimeout(() => this.listen$.complete(), 10000)
+              setTimeout(() => {
+                this.listen$.complete()
+                this.isComplete = true;
+              }, 4000)
             }
             break;
         case 'ticketPrintingComplete':
