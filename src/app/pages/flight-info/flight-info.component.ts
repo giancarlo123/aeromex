@@ -74,11 +74,14 @@ export class FlightInfoComponent implements OnInit {
     this.showBannerIrops = validateIropsBanner(this.flightSummary.segments._collection);
 
     if (this.hasFlightStatus) {
+      let foudDestination = Destinations?.getDestinations()?.find(x => x.cityCode == this.flightSummary.arrivalAirport);
+      this.nameImage= this.loadImageFromCms(foudDestination);
       this.enableTSA = false
     }
   }
 
   preparePage() {
+
     // obtenemos el trip seleccionado
     this.selectedTrip = this.global.getSelectedTrip();
     this.reservation = this.global.reservation;
@@ -171,13 +174,18 @@ export class FlightInfoComponent implements OnInit {
   }
 
   loadImage(arrival: DestinationModel) {
-    const image = arrival.secondaryImage.slice(5);
-    if (this.imageRef) {
-      this.imageRef.nativeElement.src = `${environment.cmsUrl}/${image}`;
+    const image = arrival?.secondaryImage.slice(5);
+    if(this.imageRef){
+      this.imageRef.nativeElement.src = `${ environment.cmsUrl }/${ image }`;
     }
   }
 
-  toggleChecked() {
+  loadImageFromCms(arrival: DestinationModel) {
+    const image = arrival?.secondaryImage.slice(5);
+    return `${ environment.cmsUrl }/${ image }`;
+  }
+
+  toggleChecked(){
 
   }
 

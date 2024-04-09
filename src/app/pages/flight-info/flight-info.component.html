@@ -4,10 +4,12 @@
   <div class="AMFlightInfo-image ">
     <!-- <img #imageRef src="assets/images/lugares/monterrey.png"
       class="AMFlightInfo-image-destination animate__animated animate__zoomIn animate__slower"> -->
-      <app-am-image [name]="nameImage" [size]="'am-full'" [animated]="true"></app-am-image>
-    <span class="AMFlightInfo-title"> {{ titleDest }} </span>
+      <app-am-image [name]="nameImage" [size]="'am-full'" [animated]="true" ></app-am-image>
+      <div class="AMFlightInfo-title">
+    <span> {{ titleDest }} </span>
   </div>
-  <div class="AMFlightInfo-status">
+  </div>
+  <div class="AMFlightInfo-status" [ngStyle]="{'margin-top': titleDest ? '-80px' : '' }">
     <!--<div class="AMFlightInfo-dot-10" >
 
     </div>-->

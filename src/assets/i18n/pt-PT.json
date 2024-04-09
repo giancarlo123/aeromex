@@ -907,5 +907,13 @@
     "yourFlightWasAffected": "Seu voo teve afetações externas à nossa operação, pelo qual você será colocado no <b>seguinte voo disponível.</b>",
     "continueWithCheckIn": "Continue com o seu check-in para o seu novo itinerário ou, se quiser, pode escolher outro voo sem custo.",
     "changeFlight": "Mudar voo"
+  },
+  "importantGua": {
+    "titleGua": "Requisitos para embarcar em voos para a Guatemala",
+    "titleGua2": "Todos os passageiros devem preencher o formulário de declaração de viajante.",
+    "point1": "1- Entre digitalizando o código QR ou através da url: ",
+    "urlgua": "https://farm2.sat.gob.gt/declaDelViajeroGt-web/pages/public/declaracionJuradaDelViajero.html\n",
+    "point2": "2- Responda o formulário.\n",
+    "point3": "3- Uma vez preenchido o formulário deverá apresentá-lo no balcão."
   }
 }

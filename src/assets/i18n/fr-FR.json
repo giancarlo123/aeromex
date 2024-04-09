@@ -920,5 +920,13 @@
     "yourFlightWasAffected": "Votre itinéraire a été affecté à cause d’une situation qui échappe à nos mains ; voilà pourquoi nous vous avons protégé sur le <b>prochain vol disponible.</b>",
     "continueWithCheckIn": "Poursuivez votre enregistrement sur votre nouvel itinéraire ou, le cas échéant, choisissez un autre vol sans frais.",
     "changeFlight": "Changement d'itinéraire"
+  },
+  "importantGua": {
+    "titleGua": "Conditions requises pour embarquer sur des vols vers le Guatemala",
+    "titleGua2": "Tous les passagers doivent remplir le formulaire de déclaration du voyageur.",
+    "point1": "1- Entrez en scannant le QR code ou via l'url : ",
+    "urlgua": "https://farm2.sat.gob.gt/declaDelViajeroGt-web/pages/public/declaracionJuradaDelViajero.html\n",
+    "point2": "2- Répondez au formulaire.\n",
+    "point3": "3- Une fois le formulaire complété, vous devez le présenter au comptoir."
   }
 }

@@ -365,7 +365,7 @@ export class Passenger {
 
     if (benefitData) {
       this.bagsBenefit = [];
-      const bagsCount = benefitData.bagBenefit.freeBagAllowance.checked;
+      const bagsCount = benefitData.bagBenefit?.freeBagAllowance?.checked;
       if (benefitData.bagBenefit && bagsCount > 0) {
         this.bagsBenefit.push({
           title: benefitData.bagBenefit.description,

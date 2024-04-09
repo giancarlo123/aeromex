@@ -262,7 +262,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
               warning.code,
               '',
               { showButton: true }
-            ).then(() => {
+            ).finally(() => {
               this._router.navigate(['/home']);
             })
             this._message.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
@@ -388,7 +388,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this._bagService.getissueBagTag(passenger, bag, cartId).subscribe({
       next: successIssueBagTag,
       error: (error: ErrorInt) => {
-        this._message.error({ error: error }, error?.error?.code, '', {}).then(res => {
+        this._message.error({ error: error },error?.error?.code,'',{buttonCopy: 'accept'}).finally(()=>{
           this._router.navigate(['/home'])
         })
       },
