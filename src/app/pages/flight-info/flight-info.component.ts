@@ -18,6 +18,7 @@ import {Airports, FlightSummary, Passenger} from "@app/models";
 import {TimerEnum} from '@app/enums/timer.enum';
 import {TypesErrors} from "@enums/errors.enum";
 import { validateIropsBanner } from '@app/utils/functions/srIrops';
+import { IropsService } from '@app/services/irops.service';
 
 @Component({
   standalone: true,
@@ -43,7 +44,7 @@ export class FlightInfoComponent implements OnInit {
   flightSummary: FlightSummary;
   connections = '';
   showGoCouter: boolean = false;
-  showBannerIrops: any;
+  showBannerIrops: boolean = false;
   enableTSA = true;
   hasFlightStatus: string = '';
   isChecked = false;
@@ -59,6 +60,7 @@ export class FlightInfoComponent implements OnInit {
     private global: GlobalsService,
     private messages: MessagesService,
     private seatsServ: SeatsService,
+    private _iropsServ: IropsService
     ) {
 
   }
@@ -69,7 +71,6 @@ export class FlightInfoComponent implements OnInit {
     this.getSeapMap();
     this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary);
     this.hasFlightStatus = this.flightStatus;
-    this.showBannerIrops = validateIropsBanner(this.flightSummary.segments._collection);
 
     if (this.hasFlightStatus) {
       this.enableTSA = false
@@ -114,9 +115,9 @@ export class FlightInfoComponent implements OnInit {
 
     // this.selectedTrip.segment.stops.length > 0
     setTimeout(() => {
-      this.showFooter = true;
-    },2000);
-
+      this.showBannerIrops = validateIropsBanner(this.flightSummary.segments._collection);
+      this.showFooter = !this.showBannerIrops;
+    }, 2000);
   }
 
   onContinue(): void {
@@ -124,7 +125,8 @@ export class FlightInfoComponent implements OnInit {
   }
 
   onChange(): void {
-    this.router.navigate(['/srIrops/newFlight'])
+    this._iropsServ.urlOrigin = 'cambios-cancelaciones';
+    this.router.navigate(['/srIrops/wrapperIrops'])
   }
 
   get statusFlightCopy(): string{
@@ -263,6 +265,10 @@ export class FlightInfoComponent implements OnInit {
   private setupFlightErrorMessageByIneligible(ineligibleReasons) {
     const isEarlyCheckin = ineligibleReasons.find(ic => ic === 'TOO_EARLY_FOR_CHECKIN')
     return isEarlyCheckin? 'flightInfo.tooEarlyForCheckin': 'flightInfo.tooLateForCheckin';
+  }
+
+  get validateBannerIrops() {
+    return this.showBannerIrops && !this.hasFlightStatus && !this.showFooter;
   }
 
   validateShowBannerFrontDesk(passengers, flightSummary) {
