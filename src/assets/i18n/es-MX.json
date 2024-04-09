@@ -43,7 +43,7 @@
   "nextToCounter": "Para continuar con la documentación de tu equipaje acude a mostrador.",
   "goBack": "REGRESAR",
   "iAgree": "SÍ, ESTOY DE ACUERDO",
-  "CONTINUE": "CONTINÚE",
+  "CONTINUE": "CONTINUAR",
   "PAY": "PAGAR",
   "Total": "Total",
   "finderpnr":{
@@ -929,5 +929,13 @@
     "yourFlightWasAffected": "Tu vuelo tuvo afectaciones ajenas a nuestra operación, por lo que te hemos protegido en el <b>siguiente vuelo disponible.</b>",
     "continueWithCheckIn": "Continúa con tu Check-in para tu nuevo itinerario, o si lo deseas, puedes elegir otro vuelo sin costo.",
     "changeFlight": "Cambiar vuelo"
+  },
+  "importantGua": {
+    "titleGua": "Requisitos para abordar vuelos hacia Guatemala",
+    "titleGua2": "Todos los pasajeros deberán completar el formulario de declaración de viajero.",
+    "point1": "1- Ingresa escaneando el código QR o a través de la url: ",
+    "urlgua": "https://farm2.sat.gob.gt/declaDelViajeroGt-web/pages/public/declaracionJuradaDelViajero.html\n",
+    "point2": "2- Responde el formulario.\n",
+    "point3": "3- Una vez completado el formulario, deberás presentarlo en mostrador."
   }
 }

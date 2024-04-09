@@ -5,7 +5,7 @@
 
   .AmBagsTable-content{
     height: 315px;
-    overflow: hidden;
+    overflow-y: clip;
     position: relative;
     width: 100%;
 
