@@ -17,10 +17,9 @@
 </div>
 
 <div class="row">
-  <div class="col-md-auto">
+  <div class="col-md-auto baggageDrop">
     <p class="AMPrintingDropOfResult_title fs-100px fw-regular"> {{ 'baggageDropOff.title' | translate }}</p>
-    <p class="fs-36px fw-regular text-center AMPrintingDropOfResult_subtitle">
-      {{ 'baggageDropOff.subtitle' | translate }} <span class="bg-am-darkblue fw-bold py-2 px-4 rounded-2">BAGGAGE DROP</span>
+    <p class="fs-36px fw-regular text-center AMPrintingDropOfResult_subtitle" [innerHTML]= "'baggageDropOff.subtitle' | translate">
     </p>
   </div>
 </div>

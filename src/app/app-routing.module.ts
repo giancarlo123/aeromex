@@ -21,6 +21,10 @@ const routes: Routes = [
     loadChildren: () => import('./pages/notice-child/notice-child.module').then(m => m.NoticeChildModule)
   },
   {
+    path: 'notice-gua',
+    loadChildren: () => import('./pages/notice-gua/notice-gua.module').then(m => m.NoticeGuaModule)
+  },
+  {
     path: 'notice-boardingpass',
     loadChildren: () => import('./pages/notice-boardingpass/notice-boardingpass.module').then(m => m.NoticeBoardingpassModule)
   },

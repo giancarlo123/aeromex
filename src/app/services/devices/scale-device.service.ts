@@ -11,7 +11,7 @@ import {xml2json} from "@cuss/embross/utils/helper";
 export class ScaleDeviceService implements DeviceInt{
   device: Device;
   listen$: Subject<number> = new Subject<number>();
-
+  isComplete = false;
   constructor(private cussService: CussService) {
     if (cussService.getDeviceManager()){
       this.device = cussService.getDeviceManager().getDevice(deviceIds.BAGGAGE_SCALE);

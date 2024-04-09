@@ -33,6 +33,7 @@ interface Collection {
   phones?: Phones
   visaInfo?:VisaInfoCaptureInt
   timaticInfo?:TimaticInfoInt
+  declinedEmergencyContact?:boolean
 }
 
 interface DestinationAddress {

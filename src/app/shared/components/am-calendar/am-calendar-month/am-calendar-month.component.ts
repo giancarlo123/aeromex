@@ -18,7 +18,7 @@ export class AmCalendarMonthComponent implements OnInit {
     const currentDate = moment();
     const currentMonth = currentDate.month();
     const currentYear = currentDate.year();
-
+    
     let monthsToShow = 12;
     let yearToAdd = currentYear;
     let monthToAdd = currentMonth;
@@ -48,8 +48,9 @@ export class AmCalendarMonthComponent implements OnInit {
     }
   }
 
-  isCurrentMonth(year: number, monthIndex: number): boolean {
+  isCurrentMonth(year: number, month: string, monthIndex: number): boolean {
     const today = moment();
-    return year === today.year() && monthIndex === today.month();
+    
+    return year === today.year() && month === today.month(monthIndex).format('MMM');
   }
 }

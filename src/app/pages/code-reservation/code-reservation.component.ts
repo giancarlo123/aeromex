@@ -12,15 +12,12 @@ import PNRValdation from '@utils/validations/pnr.validation';
 import { AmKeyboardService } from '@components/am-keyboard/am-keyboard.service';
 import { TimerEnum } from "@enums/timer.enum";
 import { Reservation } from '@app/models/reservation.model';
-import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE } from '@app/enums';
-import { Segment } from '@app/models/cart/segment.model';
 import { CodesError, CodesErrorJSON, TypesErrors } from '@app/enums/errors.enum';
 import { TranslateService } from '@ngx-translate/core';
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import {AdminService} from "@services/admin.service";
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
-import {IropsonoElegibleModalComponent} from "@modals/irops/IropsonoElegibleModal.component";
 
 @Component({
   standalone: true,
@@ -117,7 +114,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
       next: this._lookUpPnrService.successLookUpPnr,
       error: (error: ErrorInt) => {
         console.log('error ', error, error.error);
-        
+
         this.loading = false;
         this.pnrLookupFailureCount++;
         if (this.pnrLookupFailureCount >= 2) {

@@ -11,7 +11,7 @@ export class BagtagprinterDeviceService implements DeviceInt,DevicePrinterInt{
   device: Device;
   listen$: Subject<any> = new Subject();
   timeout = 10000;
-
+  isComplete = false;
   constructor(private cussService: CussService) {
     if (cussService.getDeviceManager()){
       this.device = cussService.getDeviceManager().getDevice(deviceIds.BAGTAG_PRINTER);
@@ -56,6 +56,9 @@ export class BagtagprinterDeviceService implements DeviceInt,DevicePrinterInt{
   }
 
   listen(): Observable<any> {
+     if(this.isComplete) {
+       this.listen$ = new Subject<any>()
+     }
     return this.listen$.asObservable()
   }
   callback(event: any): void {
@@ -76,6 +79,7 @@ export class BagtagprinterDeviceService implements DeviceInt,DevicePrinterInt{
       case 'bagtagPrintingComplete':
         console.log('[bagtagPrintingComplete]', event);
         this.listen$.complete();
+        this.isComplete = true;
         break;
       case 'bagtagFailed':
         console.log('[bagtagFailed]', event);

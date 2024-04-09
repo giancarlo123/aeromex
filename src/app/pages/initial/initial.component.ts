@@ -223,7 +223,7 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   removeElementsString(eleString) {
-    return eleString?.replace(/<\/?[^>]+(>|$)/g, "")
+    return eleString?.replace(/<\/?[^>]+(>|$)/g, "").replace(/&nbsp;/g, '');
   }
   //#endregion Apis
 

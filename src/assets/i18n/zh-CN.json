@@ -824,7 +824,7 @@
   },
   "baggageDropOff": {
     "title": "一切办理完毕！",
-    "subtitle": "请拿好自己的行李，将其交给位于检验区的服务人员。",
+    "subtitle": "请拿好自己的行李，将其交给位于检验区的服务人员。<br><span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
     "documented": "需要托运的行李",
     "final": "最终目的地"
   },
@@ -912,5 +912,13 @@
     "yourFlightWasAffected": "由于运营原因，您的航班将无法正常起飞。因此，我们为您安排了 <b>下一班航班。</b>",
     "continueWithCheckIn": "您可以选择继续办理下一班航班的登机手续，或者免费选择其他航班。",
     "changeFlight": "更改航班。"
+  },
+  "importantGua": {
+    "titleGua": "搭乘飛往瓜地馬拉班機的要求",
+    "titleGua2": "所有乘客必須填寫旅客申報表。",
+    "point1": "1-透過掃描二維碼或透過url輸入：",
+    "urlgua": "https://farm2.sat.gob.gt/declaDelViajeroGt-web/pages/public/declaracionJuradaDelViajero.html\n",
+    "point2": "2- 回答表格。\n",
+    "point3": "3- 表格填寫完畢後，您必須在櫃檯出示。"
   }
 }

@@ -44,7 +44,8 @@ p.checkin-title {
   margin: 0 0 0 0;
 }
 .am-image-card {
-  height: 94px;
+  height: 90px;
+  width: 90px;
 }
 .box-width {
   width: 94%;
@@ -53,7 +54,7 @@ p.checkin-title {
  .am-message-info {
  position: relative;
   display: flex;
- gap: 12px;
+ gap: 24px;
   // margin: 80px auto;
   // padding: 62px;
  margin: 0 80px;
@@ -73,8 +74,9 @@ p.checkin-title {
 
 .line {
   border-top: 1px solid white;
-    padding: 30px 0;
-    width: 84%;
+    width: 1120px;
+    word-wrap: break-word;
+    padding-top: 15px;
     margin: 0 auto;
 }
 
@@ -87,8 +89,10 @@ p.checkin-title {
 }
 
 .slider-subTitle {
+  opacity: .6;
   width: 78%;
-  padding-top: 15px;
+  width: 636px;
+    word-wrap: break-word;
 }
 
 .text-padding {
@@ -96,8 +100,10 @@ p.checkin-title {
 }
 
 .first-text {
-padding-left: 25px;
+padding-left: 15px;
 padding-top: 15px;
+width: 754px;
+word-wrap: break-word;
   span {
     font-size: 46px;
     line-height: 50px;
@@ -108,12 +114,15 @@ padding-top: 15px;
 }
 
 .text-bank {
-  padding-top: 10px;
+  padding-top: 14px;
+  padding-left: 15px;
+  width: 754px;
+word-wrap: break-word;
 }
 
 .subtitle-slider-contianer {
   padding: 2px 0;
-  gap: 28px;
+  gap: 15px;
 }
 .AMInitial-infoVersion {
   position: fixed;

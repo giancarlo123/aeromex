@@ -11,7 +11,8 @@ import {Observable, Subject} from "rxjs";
 export class BarcodeDeviceService implements DeviceInt{
 
   device: Device;
-  listen$: Subject<any> = new Subject<any>()
+  listen$: Subject<any> = new Subject<any>();
+  isComplete = false
   constructor(
     private cussService: CussService,
     // private cloudServ: CloudsService
@@ -46,6 +47,9 @@ export class BarcodeDeviceService implements DeviceInt{
   }
 
   listen(): Observable<any> {
+    if(this.isComplete) {
+      this.listen$ = new Subject<any>();
+    }
     return this.listen$.asObservable();
   }
 
@@ -76,6 +80,7 @@ export class BarcodeDeviceService implements DeviceInt{
         break;
       case 'barcodeRemoved':
         this.listen$.complete();
+        this.isComplete = true;
         break;
     }
 

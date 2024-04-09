@@ -142,8 +142,11 @@ export class ChoosePassagersComponent implements OnInit {
         if (passangerList.length) {
           if (this.navigateToDocv()) {
             if (this.hasPassengerToCheckIn) {
-              this.router.navigate(['/information']);
-
+              if(this.global.getReservation().showNoticeGuatemala) {
+                this.router.navigate(['/notice-gua']);
+              }else{
+                this.router.navigate(['/information']);
+              }
             } else {
               this.router.navigate(['/pax/scanPassport']);
             }
@@ -164,8 +167,12 @@ export class ChoosePassagersComponent implements OnInit {
 
   navigate() {
     if (this.hasPassengerToCheckIn) {
-      this.router.navigate(['/information']);
-    } else {
+      if(this.global.getReservation().showNoticeGuatemala) {
+        this.router.navigate(['/notice-gua']);
+      }else{
+        this.router.navigate(['/information']);
+      }
+    }else {
       this.router.navigate(['/menuPassengerSelection']);
     }
   }
@@ -307,6 +314,6 @@ export class ChoosePassagersComponent implements OnInit {
         this.global.disableBagsFlow$.next(false)
       }
     }
-  } 
+  }
 }
 

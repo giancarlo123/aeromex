@@ -837,7 +837,7 @@
   },
   "baggageDropOff": {
     "title": "手続き終了",
-    "subtitle": "荷物をエリアにいるスタッフにお渡しください。",
+    "subtitle": "荷物をエリアにいるスタッフにお渡しください。<br> <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
     "documented": "受託されたお荷物",
     "final": "最終目的地"
   },
@@ -925,5 +925,13 @@
     "yourFlightWasAffected": "お客様のフライトは、弊社の運航とは関係のない原因により影響を受けましたので、お客様のため <b>次の利用可能なフライト</b>",
     "continueWithCheckIn": "を準備いたしました。新旅程確認のためチェックインを行ってください。または、ご希望であれば、無料で他のフライトもお選びいただけます",
     "changeFlight": "フライトの変更 。"
+  },
+  "importantGua": {
+    "titleGua": "グアテマラ行きのフライトに搭乗するための要件",
+    "titleGua2": "すべての乗客は旅行者申告フォームに記入する必要があります。",
+    "point1": "1- QR コードをスキャンするか、URL から入力してください: ",
+    "urlgua": "https://farm2.sat.gob.gt/declaDelViajeroGt-web/pages/public/declaracionJuradaDelViajero.html\n",
+    "point2": "2- フォームに回答します。\n",
+    "point3": "3- フォームに記入したら、カウンターで提出する必要があります。"
   }
 }

@@ -4,6 +4,7 @@ export type CallbackEnable = ( ) => void;
 export interface DeviceInt {
   device: Device;
   listen$: Subject<any>;
+  isComplete: boolean;
   enable(...args:any[]): void
   disable(): void
   listen(): Observable<any>;
