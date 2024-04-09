@@ -67,7 +67,7 @@
   *ngIf="showFooter && !hasFlightStatus && !showBannerIrops">
 </app-am-footer>
 <banner-irops-flight-info
-  *ngIf="showBannerIrops && !showFooter && !hasFlightStatus"
+  *ngIf="validateBannerIrops"
   (clickContinue)="onContinue()"
   (clickChange)="onChange()"
 ></banner-irops-flight-info>

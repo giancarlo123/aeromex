@@ -2,6 +2,7 @@ import { Component, ElementRef, HostListener, OnInit,ViewChild } from '@angular/
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { GlobalsService } from '@app/services/globals.service';
+import { IropsService } from '@app/services/irops.service';
 import { environment } from '@env/environment';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -20,6 +21,7 @@ export class WrapperIropsComponent implements OnInit {
     private _globalService: GlobalsService,
     private _translateService: TranslateService,
     private _router: Router,
+    private _iropsServ: IropsService
   ) { }
 
   ngOnInit() {
@@ -29,10 +31,13 @@ export class WrapperIropsComponent implements OnInit {
     const { passengers, pnr } = reservation;
     const [firstPassenger] = passengers;
     const { lastName } = firstPassenger;
+    const urlOrigin = this._iropsServ.urlOrigin;
 
-    console.log('currencyLang ', storeFront, 'reservation ', reservation);
+    console.log('currencyLang ', storeFront, 'reservation ', reservation, 'urlOrigin ', urlOrigin);
 
-    const url = `${environment.urlWeb}/ex/${storeFront}/sr-inicio?pnr=${pnr}&last-name=${lastName}&kioskos=true`;
+    const url = `${environment.urlWeb}ex/${storeFront}/${urlOrigin}?pnr=${pnr}&last-name=${lastName}&kioskos=true`;
+
+    console.log('url ********** ', url);
 
     this.urlSafe = this.sanitizer.bypassSecurityTrustResourceUrl(url);
   }

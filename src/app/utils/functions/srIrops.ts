@@ -6,34 +6,27 @@ const SEGMENT_STATUS = ['SC', 'WK'];
 /* Validate Functions */
 
 function showIropCancel(pnr: Reservation): Boolean {
-  console.log('Entro a showIropCancel');
-
   const arrayCollection = pnr?.flightSummary?.segments?._collection;
   const passengersNotEligible =  pnr?.passengers?.find((p) => !p.isEligibleToCheckin);
   const filterIropEligibility = arrayCollection.filter(x => !x.segment.iropEligibility?.isEligibility || passengersNotEligible);
   const isIropCancel = filterIropEligibility.some(x => (x.segment.isCancelOds || x.segment.isCancelOag) || SEGMENT_STATUS.includes(x.segment.segmentStatus))
 
-  console.log('isIropCancel ', isIropCancel);
+
   return isIropCancel;
 }
 
 function showIropDeleyed(pnr: Reservation): Boolean {
-  console.log('Entro a showIropDeleyed');
-
   const arrayCollection = pnr?.flightSummary?.segments?._collection;
   const passengersNotEligible =  pnr?.passengers?.find((p) => !p.isEligibleToCheckin);
   let arrayAfects = [];
   let isIropDelay = false;
 
-  console.log('passengersNotEligible ', passengersNotEligible);
-  
   arrayAfects = arrayCollection.filter(
     x => ((x.segment.isChangeOds || x.segment.isChangeOag) || SEGMENT_STATUS.includes(x.segment.segmentStatus))
   );
 
   isIropDelay = arrayAfects.length > 0 && passengersNotEligible ? true : false;
-  console.log('isIropDelay ', isIropDelay);
-  
+
   return isIropDelay;
 }
 
@@ -51,20 +44,18 @@ function validateIropsFlow(pnr: Reservation): Boolean {
   return isElegible;
 }
 
-function validateIropsBanner(segments: Array<BookedSegmentInt>) {
-  console.log('segments in validateIropsBanner ', segments);
-  
+function validateIropsBanner(segments: Array<BookedSegmentInt>): boolean {  
   return segments.find(seg => {
     const { segment } = seg;
     const { iropEligibility } = segment;
     let exist = false;
     
     if ( iropEligibility ) {
-      exist = iropEligibility?.iropAffected &&  iropEligibility?.elegibilityToExchange;
+      exist = iropEligibility?.iropAffected && iropEligibility?.elegibilityToExchange;
     }
  
     return exist;
-  });
+  }) ? true : false;
 }
 
 /* End: Validate Functions */
