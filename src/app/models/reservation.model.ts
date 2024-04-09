@@ -29,6 +29,7 @@ export class Reservation {
    standByListPaxLimit: any;
    toHavana: boolean;
    tsaRequired:  boolean = false;
+   showNoticeGuatemala: boolean;
 
   constructor(data?:{pnrCode: string, cart: BookedTravelerCollectionInt, leg: BookedLegInt, kioskLocation: string}) {
     if(data){
@@ -40,6 +41,7 @@ export class Reservation {
       this.showAttestation = cart.showAttestation;
       this.standByListPaxLimit = leg.standByListPaxLimit;
       this.toHavana = cart.toHavana;
+      this.showNoticeGuatemala = cart.showNoticeGuatemala;
       this.checkinStatus = leg.checkinStatus;
     }
   }

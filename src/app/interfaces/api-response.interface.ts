@@ -557,6 +557,7 @@ export interface BookedTravelerCollectionInt {
     seamlessCheckin: boolean;
     airsideFormRequired: boolean;
     toHavana: boolean;
+    showNoticeGuatemala: boolean;
     isETA: boolean;
     machineReadableRequired: boolean;
     travelersCode: string;
