@@ -44,15 +44,18 @@ export class InternationFlow {
 
   //Función que permite ir a la pagina siguiente del flujo de workFlow
   nextPage() {
-    const currentPage = this.stackViewsInternational.find(x => x.active);
-    const nextOrderPage = currentPage.order + 1
-    currentPage.active = false;
-    const nextPage = this.stackViewsInternational.find(x => x.order == nextOrderPage);
-    if (nextPage) {
-      nextPage.active = true;
-      return nextPage.view;
+    let nameNextPage = '';
+    if(this.stackViewsInternational?.length > 0){
+      const currentPage = this.stackViewsInternational.find(x => x.active);
+      const nextOrderPage = currentPage.order + 1
+      currentPage.active = false;
+      const nextPage = this.stackViewsInternational.find(x => x.order == nextOrderPage);
+      if (nextPage) {
+        nextPage.active = true;
+        nameNextPage = nextPage.view;
+      }
     }
-    return ''
+    return nameNextPage
   }
 
   //Función que permite ir a la pagina anterior del flujo de workFlow

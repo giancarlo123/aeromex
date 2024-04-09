@@ -176,8 +176,8 @@ export class ChoosePassagersComponent implements OnInit {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {
         if (this.hasPassengerDocv) {
-          const indexPassenger = this.passengerToSeleccion.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
-          this._passengerService.setPositionCurrentPassenger(indexPassenger - 1);
+          const indexPassenger = this.passengerToSeleccion.filter(x=> x.checkinSelected)?.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
+          this._passengerService.setPositionCurrentPassenger(indexPassenger);
           return true
         }
       }
@@ -189,8 +189,8 @@ export class ChoosePassagersComponent implements OnInit {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {
         if (this.hasPassengerFlowInternational) {
-          const indexPassenger = this.passengerToSeleccion.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
-          this._passengerService.setPositionCurrentPassenger(indexPassenger - 1);
+          const indexPassenger = this.passengerToSeleccion.filter(x=> x.checkinSelected)?.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
+          this._passengerService.setPositionCurrentPassenger(indexPassenger);
           return true
         }
       }
@@ -307,6 +307,6 @@ export class ChoosePassagersComponent implements OnInit {
         this.global.disableBagsFlow$.next(false)
       }
     }
-  } 
+  }
 }
 
