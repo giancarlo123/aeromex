@@ -1,26 +1,29 @@
 import { PaxCartPnrUpdate } from "@app/interfaces";
-import { Reservation } from ".";
 import { Passenger } from "./passenger.model";
+import { Reservation } from '@app/models/reservation.model';
 import { PAX_TYPE } from "@app/enums";
 import { Infant } from "./infant.model";
+import { GlobalsService } from '@app/services/globals.service';
 
 export class InternationFlow {
-
+  reservation: Reservation;
+  global: GlobalsService;
   private mCRFFlow: any[] = [
     { mcrs: ['TRAVEL_DOCUMENT', 'TRAVEL_DOC', 'INFANT_TRAVEL_DOCUMENT', 'TRAVEL_DOCUMENT_INFANT', 'TRAVEL_DOC_INFANT'], view: '/pax/passport', order: 1 },
-    { mcrs: ['PHONE', 'EMAIL'], view: '/pax/contactInformation', order: 2 },
-    { mcrs: ['RESIDENCE_ADDRESS', 'RESIDENCE_COUNTRY', 'COUNTRY_OF_RESIDENCE'], view: '/pax/residence', order: 3 },
-    { mcrs: ['DESTINATION_ADDRESS', 'DESTINATION_ADDRESS_USA'], view: '/pax/destinationAddress', order: 4 },
-    { mcrs: ['EMERGENCY_CONTACT', 'EMERGENCY_CONTACT_USA'], view: '/pax/emergency-contact', order: 5 },
-    { mcrs: ['VISA_REQUIRED', 'INFANT_VISA_REQUIRED'], view: '/pax/visa', order: 6 },
-    { mcrs: ['TIMATIC_STATUS_REQUIRED', 'INFANT_TIMATIC_STATUS_REQUIRED'], view: '/pax/timatic', order: 7 },
+    { mcrs: ['USPERSON'], view: '/pax/usPerson/formUsPerson', order: 2 },
+    { mcrs: ['PHONE', 'EMAIL'], view: '/pax/contactInformation', order: 3 },
+    { mcrs: ['RESIDENCE_ADDRESS', 'RESIDENCE_COUNTRY', 'COUNTRY_OF_RESIDENCE'], view: '/pax/residence', order: 4 },
+    { mcrs: ['DESTINATION_ADDRESS', 'DESTINATION_ADDRESS_USA'], view: '/pax/destinationAddress', order: 5 },
+    { mcrs: ['EMERGENCY_CONTACT', 'EMERGENCY_CONTACT_USA'], view: '/pax/emergency-contact', order: 6 },
+    { mcrs: ['VISA_REQUIRED', 'INFANT_VISA_REQUIRED'], view: '/pax/visa', order: 7 },
+    { mcrs: ['TIMATIC_STATUS_REQUIRED', 'INFANT_TIMATIC_STATUS_REQUIRED'], view: '/pax/timatic', order: 8 },
   ];
   private missingCheckinRequiredFields: string[];
   public stackViewsInternational: any[];
 
   constructor(missingCheckinRequiredFields: string[]) {
-    //constructor(passenger: Passenger) {
     this.missingCheckinRequiredFields = missingCheckinRequiredFields;
+    // console.log(this.missingCheckinRequiredFields,'lakslmalsdnalskdnasdkl')
     this.generateFlow();
   }
 
@@ -189,12 +192,12 @@ export class InternationFlow {
     //timatic
     if (passenger.paxInfo?.timaticInformation) {
       postData.travelerInfo._collection[0].timaticInfo = {
-        typeStay:passenger.paxInfo.timaticInformation.typeStay,
-        countryResidence:passenger.paxInfo.timaticInformation.countryResidenceCode,
-        stayDay:passenger.paxInfo.timaticInformation.stayDay,
-        stayMonth:passenger.paxInfo.timaticInformation.stayMonth,
-        stayYear:passenger.paxInfo.timaticInformation.stayYear,
-        stayDate:passenger.paxInfo.timaticInformation.stayDate
+        typeStay: passenger.paxInfo.timaticInformation.typeStay,
+        countryResidence: passenger.paxInfo.timaticInformation.countryResidenceCode,
+        stayDay: passenger.paxInfo.timaticInformation.stayDay,
+        stayMonth: passenger.paxInfo.timaticInformation.stayMonth,
+        stayYear: passenger.paxInfo.timaticInformation.stayYear,
+        stayDate: passenger.paxInfo.timaticInformation.stayDate
       }
     }
 
@@ -214,7 +217,7 @@ export class InternationFlow {
     return postData;
   }
 
-  deletemCRFFlow(list){
+  deletemCRFFlow(list) {
     let order = 1;
     this.stackViewsInternational = [];
     this.mCRFFlow.forEach(flow => {
@@ -228,7 +231,7 @@ export class InternationFlow {
       }
     });
 
-    console.log(this.stackViewsInternational)
+    // console.log(this.stackViewsInternational)
     this.mCRFFlow = this.stackViewsInternational
   }
 

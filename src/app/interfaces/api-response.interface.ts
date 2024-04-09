@@ -542,6 +542,7 @@ export interface BookedTravelerInt {
     visaInfo?: any;
     visaInfoAlreadySent: boolean;
     legCode?: string;
+    isUSPerson:boolean;
 }
 
 export interface TravelerInfo {
@@ -557,6 +558,7 @@ export interface BookedTravelerCollectionInt {
     seamlessCheckin: boolean;
     airsideFormRequired: boolean;
     toHavana: boolean;
+    showNoticeGuatemala: boolean;
     isETA: boolean;
     machineReadableRequired: boolean;
     travelersCode: string;
@@ -640,6 +642,7 @@ export interface SegmentInt {
     scheduledArrivalTime: string;
     domestic: boolean;
     codeShare: boolean;
+    isUSPerson:boolean;
     daysBeforeDeparture: number;
     passFlight: boolean;
     isStandbySeatAviable: boolean;
