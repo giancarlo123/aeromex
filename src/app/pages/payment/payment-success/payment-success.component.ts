@@ -74,15 +74,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this.printRecipt();
     let passagersSelect = this._passengerService.getPassengerSelection()
     const exist = passagersSelect.find((x) => x.checkinStatus == false)
-    // console.log(exist, ' sdfhkljjjjjjjddddddddddddddddddddddddddd')
-    // if (exist.checkinStatus == false) {
-    //   // this.checkInPO()
-    //   console.log('dentro de sin check-in')
-    //   this.checkInPO(this.reservation.flightSummary.cartId, this.successDoSeat);
-    // } else {
       this.pay();
-    // }
-
   }
 
   get hasChekin() {
@@ -224,6 +216,10 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       case "12140301":
         typeError = TypesErrors.CHECKIN_OVI_ERROR;
         break;
+        case "201013":
+          typeError = error_.actionable;
+          break;
+
       default:
         typeError = TypesErrors.CHECKIN_ERROR;
         break;
@@ -255,7 +251,6 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       )
       .subscribe({
         next: (res) => {
-          console.log(res, ' *******************************pago de algo************************************* ')
           if (res.warnings?.length > 0) {
             let [warning] = res.warnings;
             this._message.error({
@@ -292,7 +287,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
 
           }
         },
-        error: this.errorPay,
+        error:(err)=>{ this.errorPay(err)} ,
         complete: () => { },
       });
     this.subs.push(subsPay);
@@ -349,22 +344,37 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
 
   checkIn(cartId, successCheckIn) {
     this._apiService.checkin(cartId, null, null, null, null).subscribe({
-      next: successCheckIn,
+      next:(res)=> {
+        if (res.warnings?.length > 0) {
+          let [warning] = res.warnings;
+          this._message.error({
+            error: (warning as ErrorInt)
+          },
+            warning.code,
+            '',
+            { showButton: true }
+          ).finally(() => {
+            this._router.navigate(['/home']);
+          })
+          this._message.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
+        }else{
+          successCheckIn
+        }
+      },
       complete: () => { this.loading = false; },
       error: (error: ErrorInt) => {
         this._message.error({ error }, error.code, '', {
           showButton: true,
           buttonCopy: 'accept',
           colorFontButton: "white-font"
-        }).finally(() => { });
+        }).finally(() => { this._router.navigate(['/home']) });
       }
     });
   }
 
   checkInPO(cartId, successCheckIn) {
-    console.log('dentro de update PO')
     this._apiService.checkin(cartId, null, null, null, null).subscribe({
-      next:(res)=> {console.log(res, '***************************************** response ******************************')
+      next:(res)=> {
       if (res.warnings?.length > 0) {
         let [warning] = res.warnings;
         this._message.error({
