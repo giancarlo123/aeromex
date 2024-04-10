@@ -50,7 +50,7 @@ export class EmergencyContactComponent implements OnInit {
   }
 
   ngOnInit(): void {
-
+    this.validateDestination()
     this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
     const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
     if (notApplyAllPassengers) {

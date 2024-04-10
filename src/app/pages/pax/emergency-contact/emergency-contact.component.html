@@ -21,7 +21,7 @@
         </div>
         <div class="AMContactEmergency-form">
             <form [formGroup]="contactInfoForm" (ngSubmit)="onSubmit()">
-                <div class="AMContactEmergency-field mt-4" *ngIf="validateAirUsa">
+                <div class="AMContactEmergency-field mt-4" *ngIf="validateAirUsa == false">
                     <div class="AMContactEmergency-label">
                     </div>
                     <div class="AMContactEmergency-input-checkbox">
