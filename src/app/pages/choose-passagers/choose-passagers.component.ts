@@ -112,7 +112,8 @@ export class ChoosePassagersComponent implements OnInit {
         this.fareFamilyTextColor = 'am-text';
     }
 
-    this._urlService.previousUrl$.subscribe(url=>{
+    this._urlService.previousUrl$.subscribe(url => {
+      url = url === '/menuPassengerSelection' ? '/flight-info' : url;
       this.previousUrl = url;
     });
   }

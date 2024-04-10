@@ -152,7 +152,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       }
       this.goToSuccessOverWeight(issuedBagTags);
     } else {
-      this.getIssueBagTag(passenger, currentBag, this.reservation.flightSummary.cartId, this.successIssueBagTagOverWeight);
+      this.getIssueBagTag(passenger, currentBag, this.reservation.flightSummary.cartId);
     }
   }
 
@@ -161,7 +161,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this._router.navigate(['/payment/payment-success-overweight']);
   }
 
-  successIssueBagTagOverWeight = (issuedBagTags) => {
+  successIssueBagTagOverWeight(issuedBagTags){
     this.goToSuccessOverWeight(issuedBagTags);
   }
 
@@ -454,9 +454,9 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   }
 
 
-  getIssueBagTag(passenger: Passenger, bag: BagPassangerInt, cartId: string, successIssueBagTag) {
+  getIssueBagTag(passenger: Passenger, bag: BagPassangerInt, cartId: string) {
     this._bagService.getissueBagTag(passenger, bag, cartId).subscribe({
-      next: successIssueBagTag,
+      next:(res) => this.successIssueBagTagOverWeight(res),
       error: (error: ErrorInt) => {
         this._message.error({ error: error }, error?.error?.code, '', { buttonCopy: 'accept' }).finally(() => {
           this._router.navigate(['/home'])

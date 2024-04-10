@@ -9,11 +9,12 @@ import { ApiService } from '@app/services/api.service';
 import { BarcodeDeviceService, PassportReaderDeviceService } from '@app/services/devices';
 import { Subscription } from 'rxjs';
 import { MessagesService } from '@app/services/messages.service';
-import { TypesErrors } from '@app/enums/errors.enum';
+import { CodesErrorDestination, TypesErrors } from '@app/enums/errors.enum';
 import { ErrorInt, PassportInfoInt } from '@app/interfaces';
 import { Segment } from '@app/models/cart/segment.model';
 import { unsubscribe, validatePNR } from '@app/utils';
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
+import { AdminService } from '@app/services/admin.service';
 
 @Component({
   standalone: true,
@@ -43,7 +44,8 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     private _globalService: GlobalsService,
     private _traslateService: TranslateService,
     private _apiService: ApiService,
-    private _lookUpPnrService: LookUpPnrService
+    private _lookUpPnrService: LookUpPnrService,
+    private _adminService: AdminService
   ) {
     this.typeDocument = activeRoute.snapshot.params.type;
   }
@@ -90,7 +92,6 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
       });
       this.subs.push(passportSub);
     }
-
   }
 
   successReadBarcode(pnr) {
@@ -111,8 +112,12 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     } else {
       this._passportReaderServ.disable();
       this._globalService.setDataPassportInfoToPnrLookUp(passportInfo);
-      this._router.navigate(['/find-destination']);
+      this.lookupPNRDestination();
     }
+  }
+
+  isCodeError(code: string): code is CodesErrorDestination {
+    return Object.values(CodesErrorDestination).includes(code as CodesErrorDestination);
   }
 
   //#endregion Functions internals
@@ -129,6 +134,23 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
         this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
       },
     })
+  }
+
+  lookupPNRDestination() {
+    const {firstName, lastName} = this._globalService.getDataPassportInfoToPnrLookUp();
+    const from = this._adminService.admin.Location//'MEX'
+    const postData = { from, fname: firstName.toLocaleUpperCase(), lname:lastName.toLocaleUpperCase() }
+    this._apiService.lookupPNRByDestination(postData).subscribe({
+      next: this._lookUpPnrService.successLookUpPnr,
+      error: (error: ErrorInt) => {
+        if(this.isCodeError(error?.error?.code)) {
+          this._messages.errorMessageDestination({error})
+        } else {
+          this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
+        }
+      },
+      complete() { }
+    });
   }
 
   //#endregion Apis

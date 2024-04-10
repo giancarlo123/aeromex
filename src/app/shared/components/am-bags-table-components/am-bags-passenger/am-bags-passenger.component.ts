@@ -11,6 +11,7 @@ export class AmBagsPassengerComponent implements OnInit {
 
   @Input() fareFamily: string;
   @Input() passenger: Passenger;
+  @Input() fareFamilyTextColor: string;
 
   image = '';
   text: string;

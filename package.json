@@ -1,6 +1,6 @@
 {
   "name": "am-kiosk",
-  "version": "0.4.76",
+  "version": "0.4.78",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
