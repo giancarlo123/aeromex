@@ -94,13 +94,14 @@ export class PassengerService {
       if (positionCurrentPassenger == passengers.length - 1) {
         this._router.navigate(['/seat']);
       } else {
+        const passengerWhitCheckin = passenger.checkinStatus;
         const nextPosition = positionCurrentPassenger + 1;
         this.setPositionCurrentPassenger(nextPosition);
-        const passenger = this.getCurrentPassengerIntl();
-        if (passenger && !passenger?.travelDocument?.passportScanned) {
+        const nextPassenger = this.getCurrentPassengerIntl();
+        if (nextPassenger && !nextPassenger?.travelDocument?.passportScanned) {
           this._router.navigate(['/pax/scanPassport']);
-        } else {
-          this.nextPageIntl();
+        } else if(passengerWhitCheckin){ //si el ultimo pasajero tenia checkin
+            this._router.navigate(['/menuPassengerSelection']);
         }
       }
     }
