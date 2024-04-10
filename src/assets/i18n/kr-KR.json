@@ -729,7 +729,8 @@
     "english": "영어",
     "french": "불어",
     "ifPreferGoServiceDesk": "원하시면 카운터로 가십시오",
-
+    "IropsonoElegibleModal.title": "여행 일정이 취소되었습니다.",
+    "IropsonoElegibleModal.subTitle": "새 항공편을 배정하려면 카운터로 가거나 콜센터 +52 (55) 51334000으로 문의하세요.",
     "yourFlight": "귀하의 항공편",
     "hasBeenModified": "변경되었습니다",
     "notHasBeenChanges": "변경되지 않았습니다",

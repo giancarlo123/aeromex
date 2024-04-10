@@ -5,7 +5,6 @@ import { TYPE_IROPS } from '@app/enums/irops.enum';
 import { calculateTimeFlight, checkSegmentIsAffected } from '@app/utils/functions/srIrops';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { IropsService } from '@app/services/irops.service';
 
 @Component({
   selector: 'app-Irops',
@@ -43,7 +42,6 @@ export class IropsComponent implements OnInit {
     private modalService: NgbModal,
     private _globalService: GlobalsService,
     private _router: Router,
-    private _iropsServ: IropsService
   ) { }
 
   ngOnInit() {
@@ -197,7 +195,6 @@ export class IropsComponent implements OnInit {
 
   onCheckIn() {
     console.log('click Check-In');
-    this._iropsServ.urlOrigin = 'sr-inicio';
-    this._router.navigate(['/srIrops/wrapperIrops']);
+    this._router.navigate(['/choose-passagers']);
   }
 }

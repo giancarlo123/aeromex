@@ -822,7 +822,7 @@
     "weatherIn": "WEATHER IN",
     "en": "En",
     "printingBoardingPasses": "Impression des cartes d'embarquement",
-    "count": "de {{total}}",
+    "count": "sur {{total}}",
     "message": "Debido a las características de su reservación, te pedimos presentarte en mostrador.",
     "drop" : "COMPTOIR DE BAGAGES",
     "seat" : "MODIFIER LE SIÈGE",

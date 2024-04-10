@@ -30,16 +30,23 @@ function showIropDeleyed(pnr: Reservation): Boolean {
   return isIropDelay;
 }
 
-function validateIropsFlow(pnr: Reservation): Boolean {
-  const arrayCollection = pnr?.flightSummary?.segments?._collection;
+function validateIropsFlow(pnr: any, typeFlight: boolean): Boolean {
   let arrayAfects = [];
   let isElegible = false;
 
-  arrayAfects = arrayCollection.filter(
-    (seg) => ((seg.segment.isChangeOds || seg.segment.isChangeOag || seg.segment.isCancelOds || seg.segment.isCancelOag) || SEGMENT_STATUS.includes(seg.segment.segmentStatus)) && (seg.segment.iropEligibility != null)
-  );
+  if (typeFlight) { // true: OW, false: RT, MC
+    const arrayCollection = pnr?.flightSummary?.segments?._collection;
+  
+    arrayAfects = arrayCollection.filter(
+      (seg) => ((seg.segment.isChangeOds || seg.segment.isChangeOag || seg.segment.isCancelOds || seg.segment.isCancelOag) || SEGMENT_STATUS.includes(seg.segment.segmentStatus)) && (seg.segment.iropEligibility != null)
+    );
+  
+    isElegible = arrayAfects.length > 0 ? true : false;
+  } else {
+    const segmentAfected = (((pnr.isChangeOds || pnr.isChangeOag || pnr.isCancelOds || pnr.isCancelOag) || SEGMENT_STATUS.includes(pnr.segmentStatus)) && (pnr.iropEligibility != null));
 
-  isElegible = arrayAfects.length > 0 ? true : false;
+    isElegible = segmentAfected ? true : false;
+  }
 
   return isElegible;
 }

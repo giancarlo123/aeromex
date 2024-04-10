@@ -12,6 +12,8 @@ import { Segment } from '@app/models/cart/segment.model';
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import { TimerEnum } from '@app/enums/timer.enum';
+import { validateIropsFlow } from '@app/utils/functions/srIrops';
+import { AdminService } from '@app/services/admin.service';
 
 @Component({
   standalone: true,
@@ -41,6 +43,8 @@ export class FlightSelectComponent implements OnInit {
   departingFlight: any;
   returningFlight: any;
   selected= false
+  reservation: Reservation;
+
   @ViewChild('imageRef ', { static: false }) imageRef: ElementRef;
   TimerEnum = TimerEnum;
 
@@ -50,7 +54,9 @@ export class FlightSelectComponent implements OnInit {
     private airportsService: AirportsService,
     private global: GlobalsService,
     private messages: MessagesService,
+    private _adminService: AdminService,
   ) {
+    this.reservation = global.getReservation();
     // obtenemos el trip seleccionado
     this.selectedTrip = global.getSelectedTrip();
     // obtenemos lenguaje
@@ -114,7 +120,13 @@ export class FlightSelectComponent implements OnInit {
     // this.getPassengers(this.global.getPNRLookup());
   }
   onContinue(): void {
-    this.router.navigate(['/flight-info']);
+    if (validateIropsFlow(this.selectedTrip, false) && this._adminService.admin.showIrops) {
+      this.global.setReservation(this.reservation);
+    
+      this.router.navigate(['/srIrops/iropsView']);
+    } else {
+      this.router.navigate(['/flight-info']);
+    }
   }
   onBack() {
     this.router.navigate(['pnr-lookup']);

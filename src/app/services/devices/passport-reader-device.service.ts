@@ -66,7 +66,7 @@ export class PassportReaderDeviceService implements DeviceInt{
       break;
       case PAX_TYPE.INFANT:
         track1 = "P<USABARFO<<FOOBA<TESTF<<<<<<<<<<<<<<<<<<<<<";
-        track2 = "5798896767USA2103273M2409100137449230<686906";
+        track2 = "5798896767USA2203273M2409100137449230<686906";
       break;
     }
     let passportInfo = parsePassportInfo(track1, track2);

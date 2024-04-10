@@ -18,6 +18,7 @@ import { TimerEnum } from '@app/enums/timer.enum';
 import { messages } from '@utils/constants/messagesWarnings'
 import { TranslateService } from '@ngx-translate/core';
 import { AdminDataInt } from '@app/interfaces';
+import { UrlService } from '@app/services/url.service';
 @Component({
   standalone: true,
   selector: 'app-choose-passagers',
@@ -47,6 +48,7 @@ export class ChoosePassagersComponent implements OnInit {
   reservation: Reservation;
   TimerEnum = TimerEnum;
   admin: AdminDataInt;
+  previousUrl = '';
 
   constructor(
     private router: Router,
@@ -57,6 +59,7 @@ export class ChoosePassagersComponent implements OnInit {
     private _passengerService: PassengerService,
     private adminService: AdminService,
     private _translateService: TranslateService,
+    private _urlService: UrlService
   ) { }
 
   ngOnInit(): void {
@@ -108,6 +111,10 @@ export class ChoosePassagersComponent implements OnInit {
         this.text2 = 'fares.Classic.fareClassicSeat';
         this.fareFamilyTextColor = 'am-text';
     }
+
+    this._urlService.previousUrl$.subscribe(url=>{
+      this.previousUrl = url;
+    });
   }
 
   get passengerToSeleccion() {
@@ -183,8 +190,8 @@ export class ChoosePassagersComponent implements OnInit {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {
         if (this.hasPassengerDocv) {
-          const indexPassenger = this.passengerToSeleccion.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
-          this._passengerService.setPositionCurrentPassenger(indexPassenger - 1);
+          const indexPassenger = this.passengerToSeleccion.filter(x=> x.checkinSelected)?.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
+          this._passengerService.setPositionCurrentPassenger(indexPassenger);
           return true
         }
       }
@@ -196,8 +203,8 @@ export class ChoosePassagersComponent implements OnInit {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {
         if (this.hasPassengerFlowInternational) {
-          const indexPassenger = this.passengerToSeleccion.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
-          this._passengerService.setPositionCurrentPassenger(indexPassenger - 1);
+          const indexPassenger = this.passengerToSeleccion.filter(x=> x.checkinSelected)?.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
+          this._passengerService.setPositionCurrentPassenger(indexPassenger);
           return true
         }
       }
@@ -208,7 +215,7 @@ export class ChoosePassagersComponent implements OnInit {
 
 
   onBack() {
-    this.router.navigate(['/flight-info'])
+    this.router.navigate([this.previousUrl]);
   }
 
   openFrecuentFlyerModal() {
