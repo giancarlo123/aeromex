@@ -97,7 +97,7 @@ export class PassengerService {
         const nextPosition = positionCurrentPassenger + 1;
         this.setPositionCurrentPassenger(nextPosition);
         const passenger = this.getCurrentPassengerIntl();
-        if (!passenger.travelDocument?.passportScanned) {
+        if (passenger && !passenger?.travelDocument?.passportScanned) {
           this._router.navigate(['/pax/scanPassport']);
         } else {
           this.nextPageIntl();
