@@ -87,6 +87,7 @@ export class FlightInfoComponent implements OnInit {
     // obtenemos el trip seleccionado
     this.selectedTrip = this.global.getSelectedTrip();
     this.reservation = this.global.reservation;
+    console.log(this.reservation, ' dslkjhskdjhfksdfhskhjfd')
     this.flightSummary = this.reservation.flightSummary;
     /*if ( this.flightSummary.segments.legType !== 'NON-STOP') {
       this.connections = this.connectionCities;
@@ -106,7 +107,17 @@ export class FlightInfoComponent implements OnInit {
       this.boarding = this.getDateAbording()
     }
     this.status = this.selectedTrip.flightStatus.replace('_', ' ')
-
+    // todo validar que si se ejecute bien
+    if (this.flightSummary?.segments?.legType == 'CONNECTING') {
+      if (this.flightSummary.flightStatus != 'ON_TIME') {
+        let segment = this.reservation.segments[1]
+        if (segment.flightStatus == 'ON_TIME') {
+          this.status = segment.flightStatus.replace('_', ' ')
+          this.flight = `${segment.flightNumber}`
+          this.boarding = this.getDateAbordingSeg(segment)
+        }
+      }
+    }
     // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
 
     // this.selectedTrip.segment.stops.length > 0
@@ -156,6 +167,18 @@ export class FlightInfoComponent implements OnInit {
 
     return boardingTime ? times : null;
   }
+
+
+  getDateAbordingSeg(segment) {
+
+    const { boardingTime } = segment;
+    let times = null;
+    if (boardingTime)
+      times = moment(boardingTime, ["h:mm A"]).format("HH:mm");
+
+    return boardingTime ? times : null;
+  }
+
 
   getPassengers(pnrLookUp: Reservation[]) {
     this.passengersList = pnrLookUp[0].passengers;
