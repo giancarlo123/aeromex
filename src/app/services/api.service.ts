@@ -285,4 +285,32 @@ export class ApiService {
     this._cloudsService.hideClouds();
     return throwError(error);
   }
+
+  usperson(usPerson,cartId){
+    var data = {
+      passengers: usPerson
+  };
+  const timeOfRequest = new Date().getTime().toString();
+  const p = {
+    timeOfRequest,
+    pos: 'kiosk',
+    store: 'MX',
+    overrideTsa: 'true',
+    overrideDocv: 'true',
+    kioskId: 'ATOMEXK01',
+    uiVersion: '4.5.19-109',
+    languageUI: 'es_MX',
+    location: 'MEX',
+    currency: 'MXN',
+    paymentEnabled: 'true',
+    cartId:cartId
+  };
+  const params = new HttpParams({ fromObject: p });
+    return this.http.post<any>(`${this.url}/usperson/`, data, { params }).pipe(
+      map((res) => {data
+        this._cloudsService.hideClouds();
+        return res
+      }), catchError(this.handlerError.bind(this))
+    );
+  }
 }

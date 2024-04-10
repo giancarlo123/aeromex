@@ -81,6 +81,10 @@ export class BagSelectionCarryonComponent implements OnInit {
   checkIn(){
     this._apiService.checkin(this.reservation.flightSummary.cartId,null,null,null,null).subscribe({
       next: (res) => {
+        if (this.reservation.toHavana) {
+          this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
+          });
+        }
         const printingBP: BoardingPassResponseInt = {
           pectab: res.boardingPassPrinterInit,
           value: res.boardingPasses,
@@ -93,6 +97,24 @@ export class BagSelectionCarryonComponent implements OnInit {
       error: (error)=>{}
     });
   }
+
+  validateIsToHavana() {
+    let postData = [];
+    this.passengerSelected.forEach(element => {
+      if (element.isUSPerson) {
+        var uspAn = element.paxInfo.usPerson.usPersonCheck ? 'Y' : 'N';
+        var usPassenger = {};
+        usPassenger = {
+          id: element.id,
+          usPerson: uspAn + element.paxInfo.usPerson.usPersonNumberReason
+        }
+        postData.push()
+      }
+    });
+
+    return postData
+  }
+
   //#endregion Apis
 
   //#region Events

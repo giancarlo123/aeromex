@@ -14,6 +14,22 @@
         alt="infant"
       />
     </span>
+
+    <div class="animate__animated_1 animate__zoomIn animate__faster d-inline-block">
+                  <span
+                    *ngIf="passenger.bagsUsed?.length"
+                    class="fs-18px">
+                   {{ passenger.bagsUsed?.length }}
+                   </span>
+      <img
+        class="am-image"
+        src="./assets/images/Checked_Bag_Used.svg"
+        alt="text">
+      <span  [ngClass]=" passenger.bagsUsed?.length > 0 ? fareFamilyTextColor : 'am-text-NoBags' ">
+                    {{ "passengerSelection.passengerButton.bag_document" | translate }}
+                  </span>
+    </div>
+
     <p class="AmBagsPassenger-detail-club" *ngIf="passenger?.frequentFlyerNumber">
       Club Premier: {{ passenger?.frequentFlyerNumber }}
     </p>

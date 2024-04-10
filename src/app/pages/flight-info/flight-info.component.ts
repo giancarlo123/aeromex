@@ -56,7 +56,7 @@ export class FlightInfoComponent implements OnInit {
   @ViewChild('imageRef ', { static: false }) imageRef: ElementRef;
   TimerEnum = TimerEnum;
   boarding: Date = null;
-
+  departureDateTime:Date;
   constructor(
     private router: Router,
     private traslateService: TranslateService,
@@ -101,11 +101,12 @@ export class FlightInfoComponent implements OnInit {
       let foudDestination = Destinations.findDestination(arrival.code);
       this.loadImage(foudDestination);
 
-      this.flight = `${this.selectedTrip.flightNumber}`
+      this.flight = `${this.flightSummary.flightNumber}`
       this.showMessageGroudAndTSA()
-      this.boarding = this.getDateAbording()
+      this.boarding = this.getDateAbordingSeg()
     }
-    this.status = this.selectedTrip.flightStatus.replace('_', ' ')
+    this.departureDateTime = this.flightSummary.departureDateTime;
+    this.status = this.flightSummary.flightStatus.replace('_', ' ')
 
     // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
 
@@ -141,7 +142,7 @@ export class FlightInfoComponent implements OnInit {
 
   get statusFlightCopy(): string {
 
-    return this.selectedTrip.flightStatus;
+    return this.flightSummary.flightStatus;
   }
   onBack() {
     this.router.navigate([this.global.isMultiFlights ? '/flight-select' : '/pnr-lookup']);
@@ -156,6 +157,18 @@ export class FlightInfoComponent implements OnInit {
 
     return boardingTime ? times : null;
   }
+
+
+  getDateAbordingSeg() {
+
+    const { boardingTime } = this.flightSummary;
+    let times = null;
+    if (boardingTime)
+      times = moment(boardingTime, ["h:mm A"]).format("HH:mm");
+
+    return boardingTime ? times : null;
+  }
+
 
   getPassengers(pnrLookUp: Reservation[]) {
     this.passengersList = pnrLookUp[0].passengers;
