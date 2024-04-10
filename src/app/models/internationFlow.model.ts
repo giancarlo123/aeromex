@@ -80,7 +80,7 @@ export class InternationFlow {
   getRequestCartPnrUpdate(passenger: Passenger, reservation: Reservation): PaxCartPnrUpdate {
     //"dateOfBirth": "2000-11-11",
 
-    /* Idea para tratamiento de infante
+    /* Idea para tratamiento de infante*/
       let id;
       if(passenger.paxType == PAX_TYPE.INFANT){
         id = (passenger as Infant).adultAssociate.id;
@@ -88,7 +88,7 @@ export class InternationFlow {
       }else{
         id = passenger.id;
       }
-    */
+
     let postData: PaxCartPnrUpdate = {
       _meta: { class: "CartPNRUpdate" },
       legCode: reservation.flightSummary.legCode,
@@ -97,7 +97,7 @@ export class InternationFlow {
         _collection: [
           {
             meta: { class: "BookedTravelerUpdate" },
-            id: passenger.id,
+            id: id,
             isSelectedToCheckin: passenger.checkinSelected,
             gender: passenger.gender,
             dateOfBirth: passenger.dateOfBirth,
