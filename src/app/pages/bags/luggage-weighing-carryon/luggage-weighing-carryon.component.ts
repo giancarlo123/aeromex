@@ -49,7 +49,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   /* bagsToPay: boolean = false;
   totalAmountBags: number = 0;
   currencyCodeBags: string = 'MXN'; */
-  currentNumberWeightBag = 1;
+  //currentNumberWeightBag = 1;
   currentPassenger: Passenger;
   currentBag: BagPassangerInt;
   loading: boolean = false;
@@ -89,6 +89,14 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     this.getInitBag();
+  }
+
+  get currentNumberWeightBag(){
+    let total = 1;
+    this.passengerSelected.map(x => {
+      total += x.bagStackCarryon.filter(bag => bag.selected && bag.used)?.length
+    });
+    return total;
   }
 
   getInitBag() {

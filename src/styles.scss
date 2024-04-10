@@ -30,6 +30,16 @@
   font-weight: bold;
   src: url('assets/fonts/Garnett/Garnett-SemiboldItalic.ttf')format('truetype');
 }
+* {
+  user-select: none;
+}
+
+*::selection{
+  background: none;
+}
+*::-moz-selection {
+  background: none;
+}
 .fs-14px {
   font-size: 14px;
 }
