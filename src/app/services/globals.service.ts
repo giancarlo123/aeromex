@@ -134,14 +134,17 @@ export class GlobalsService {
   getSelectedTrip(): Segment {
     if (this.selectedTrip) {
       return this.selectedTrip;
+    } else {
+      let segmentSelectedTrip = sessionStorage.getItem('selectedTrip') || '';
+      this.selectedTrip = new Segment();
+      
+      if (segmentSelectedTrip) {
+        segmentSelectedTrip = JSON.parse(segmentSelectedTrip);
+        Object.assign(this.selectedTrip, segmentSelectedTrip)
+      }
+
+      return this.selectedTrip;
     }
-    let segmentSelectedTrip = sessionStorage.getItem('selectedTrip') || '';
-    this.selectedTrip = new Segment();
-    if (segmentSelectedTrip) {
-      segmentSelectedTrip = JSON.parse(segmentSelectedTrip);
-      Object.assign(this.selectedTrip, segmentSelectedTrip)
-    }
-    return this.selectedTrip;
   }
 
   setDataPassportInfoToPnrLookUp(passportInfo: PassportInfoInt) {
