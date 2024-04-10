@@ -56,7 +56,7 @@ export class FlightInfoComponent implements OnInit {
   @ViewChild('imageRef ', { static: false }) imageRef: ElementRef;
   TimerEnum = TimerEnum;
   boarding: Date = null;
-
+  departureDateTime:Date;
   constructor(
     private router: Router,
     private traslateService: TranslateService,
@@ -87,7 +87,6 @@ export class FlightInfoComponent implements OnInit {
     // obtenemos el trip seleccionado
     this.selectedTrip = this.global.getSelectedTrip();
     this.reservation = this.global.reservation;
-    console.log(this.reservation, ' dslkjhskdjhfksdfhskhjfd')
     this.flightSummary = this.reservation.flightSummary;
     /*if ( this.flightSummary.segments.legType !== 'NON-STOP') {
       this.connections = this.connectionCities;
@@ -102,22 +101,13 @@ export class FlightInfoComponent implements OnInit {
       let foudDestination = Destinations.findDestination(arrival.code);
       this.loadImage(foudDestination);
 
-      this.flight = `${this.selectedTrip.flightNumber}`
+      this.flight = `${this.flightSummary.flightNumber}`
       this.showMessageGroudAndTSA()
-      this.boarding = this.getDateAbording()
+      this.boarding = this.getDateAbordingSeg()
     }
-    this.status = this.selectedTrip.flightStatus.replace('_', ' ')
-    // todo validar que si se ejecute bien
-    if (this.flightSummary?.segments?.legType == 'CONNECTING') {
-      if (this.flightSummary.flightStatus != 'ON_TIME') {
-        let segment = this.reservation.segments[1]
-        if (segment.flightStatus == 'ON_TIME') {
-          this.status = segment.flightStatus.replace('_', ' ')
-          this.flight = `${segment.flightNumber}`
-          this.boarding = this.getDateAbordingSeg(segment)
-        }
-      }
-    }
+    this.departureDateTime = this.flightSummary.departureDateTime;
+    this.status = this.flightSummary.flightStatus.replace('_', ' ')
+
     // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
 
     // this.selectedTrip.segment.stops.length > 0
@@ -152,7 +142,7 @@ export class FlightInfoComponent implements OnInit {
 
   get statusFlightCopy(): string {
 
-    return this.selectedTrip.flightStatus;
+    return this.flightSummary.flightStatus;
   }
   onBack() {
     this.router.navigate([this.global.isMultiFlights ? '/flight-select' : '/pnr-lookup']);
@@ -169,9 +159,9 @@ export class FlightInfoComponent implements OnInit {
   }
 
 
-  getDateAbordingSeg(segment) {
+  getDateAbordingSeg() {
 
-    const { boardingTime } = segment;
+    const { boardingTime } = this.flightSummary;
     let times = null;
     if (boardingTime)
       times = moment(boardingTime, ["h:mm A"]).format("HH:mm");
