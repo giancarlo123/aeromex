@@ -45,6 +45,7 @@ export class InternationFlow {
     });
   }
 
+
   //Función que permite ir a la pagina siguiente del flujo de workFlow
   nextPage() {
     let nameNextPage = '';
@@ -113,7 +114,7 @@ export class InternationFlow {
     //destinationAddress
     if (passenger.paxInfo?.destinationAddress) {
       postData.travelerInfo._collection[0].destinationAddress = {
-        addressOne: "",
+        addressOne: passenger.paxInfo.destinationAddress.addressDestination,
         addressTwo: "",
         city: passenger.paxInfo.destinationAddress.cityDestination,
         state: passenger.paxInfo.destinationAddress.stateDestination,
