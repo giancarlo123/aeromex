@@ -62,11 +62,6 @@ export class FindByDestinationComponent implements OnInit, OnDestroy {
     this.showKeyboard()
     this._globalService.isMultiFlights = false;
     this.destinationFromGroup.get('pnr')?.valueChanges.subscribe(value => this.onChangeAirport(value))
-    const passportData = this._globalService.getDataPassportInfoToPnrLookUp()
-    if(passportData){
-      this.firstNameValue = passportData.firstName;
-      this.lastNameValue = passportData.lastName;
-    }
   }
   ngOnDestroy() {
     this._keyboardServ.destroy();
@@ -78,10 +73,8 @@ export class FindByDestinationComponent implements OnInit, OnDestroy {
 
   lookupPNR() {
     this._keyboardServ.destroy();
-    const form = this.destinationFromGroup;
     const toArray = this.pnrValue.split(' ');
     const to: string = toArray ? this.pnrValue.split(' ')[toArray.length - 1] : '';
-    console.log(to);
     const from = 'MEX'
     const postData = { from, to, fname: this.firstNameValue.toLocaleUpperCase(), lname: this.lastNameValue.toLocaleUpperCase() }
     this._apiService.lookupPNRByDestination(postData).subscribe({
@@ -131,7 +124,6 @@ export class FindByDestinationComponent implements OnInit, OnDestroy {
       if (pnrCmp)
         pnrCmp.focus();
     }, 1000);
-
   }
 
   showKeyboard() {

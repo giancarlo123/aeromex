@@ -50,7 +50,7 @@ export class ApiService {
 
   lookupPNRByDestination(parameters: {
     from: string;
-    to: string;
+    to?: string;
     fname: string;
     lname: string;
   }): Observable<Reservation[]> {
