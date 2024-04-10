@@ -275,15 +275,19 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
             if (res.receiptPrinterInit) {
               const { receiptPrinterInit, receipt } = res;
               this.ATBPrinter.load(receiptPrinterInit);
-              this.ATBPrinter.print(receipt);
-              if (this.hasChekin) {
-                if (this._adminService.admin.Payment_And_Weighing_Test) {
-                  this.goToContinue();
+              setTimeout(() => {
+                this.ATBPrinter.print(receipt);
+                if (this.hasChekin) {
+                  if (this._adminService.admin.Payment_And_Weighing_Test) {
+                    this.goToContinue();
+                  }
                 }
-              }
-              else {
-                this._router.navigate(['/printingBoardinPasses']);
-              }
+                else {
+                  if(this.hasChekin && this._adminService.admin.Payment_And_Weighing_Test)
+                  this._router.navigate(['/printingBoardinPasses']);
+                }
+              }, 500)
+
             }
 
           }
@@ -304,7 +308,10 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
           this.goToContinue();
         }
         else {
-          this._router.navigate(['/printingBoardinPasses']);
+          setTimeout(() => {
+            this._router.navigate(['/printingBoardinPasses']);
+          }, 500)
+
         }
       },
     });
