@@ -1,4 +1,6 @@
 import { Component, OnInit,Input } from '@angular/core';
+import { Router } from '@angular/router';
+import { IropsService } from '@app/services/irops.service';
 
 @Component({
   selector: 'app-banner-irops-view',
@@ -9,9 +11,18 @@ export class BannerIropsViewComponent implements OnInit {
   @Input() copyTextMain = '';
   @Input() showButtonChangeFlight = true;
   @Input() copyButtonBanner = '';
-  constructor() {}
+
+  constructor(
+    private _router: Router,
+    private _iropsServ: IropsService
+  ) {}
 
   ngOnInit(): void {
+  }
+
+  onChangeFlight() {
+    this._iropsServ.urlOrigin = 'sr-inicio';
+    this._router.navigate(['/srIrops/wrapperIrops']);
   }
 
 }

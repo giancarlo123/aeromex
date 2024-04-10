@@ -48,7 +48,6 @@ export class AmpassengerButtonSelectComponent implements OnInit {
   }
 
   getInformationSeat(seat) {
-    console.log('seat ----- ', seat);
     const section  = seat?.section
 
     this.seatCode = seat?.code;

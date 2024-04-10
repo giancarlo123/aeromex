@@ -35,7 +35,7 @@ export class LookUpPnrService {
     this._globalService.setPNRLookUp(lookUp);
     this.reservation = lookUp[0];
     const { flightItineraryType } = this.reservation;
-    if (showIropCancel(this.reservation) && this._adminService.admin.showIrops) {
+    /* if (showIropCancel(this.reservation) && this._adminService.admin.showIrops) {
       const modalRef = this.modalService.open(IropsonoElegibleModalComponent,
         {
           centered: true,
@@ -54,35 +54,36 @@ export class LookUpPnrService {
           keyboard : false,
         });
     }
-    else if (validateIropsFlow(this.reservation) && this._adminService.admin.showIrops) {
-      this._globalService.setReservation(this.reservation);
-
-      this._router.navigate(['/srIrops/iropsView']);
-    } else {
-      switch (flightItineraryType) {
-        case FLIGHT_ITINERARY_TYPE.ONEWAY:
+    else */
+    switch (flightItineraryType) {
+      case FLIGHT_ITINERARY_TYPE.ONEWAY:
+        if (validateIropsFlow(this.reservation, true) && this._adminService.admin.showIrops) {
+          this._globalService.setReservation(this.reservation);
+    
+          this._router.navigate(['/srIrops/iropsView']);
+        } else {
           this._globalService.setReservation(this.reservation);
           let trip: any = lookUp[0].segments[0];
           this._globalService.setSelectedTrip(trip);
-
+  
           this._router.navigate([this.redirectCases(this.reservation)])
-          break;
-        case FLIGHT_ITINERARY_TYPE.ROUNDTRIP: case FLIGHT_ITINERARY_TYPE.MULTICITY:
-          let tripSelected: Segment | null;
-          //busqueda de reservaciones abiertas
-          console.log("[lookUp]: ", lookUp)
-          const openTrips = lookUp.filter(x => x.checkinStatus !== CHECKIN_STATUS.CLOSED);
-          tripSelected = openTrips?.reverse()[0]?.segments[0] || lookUp.reverse()[0].segments[0];
-          this._globalService.setSelectedTrip(tripSelected);
-          if (openTrips?.length > 1) {
-            this._globalService.isMultiFlights = true;
-            this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
-          } else {
-            this._globalService.setReservation(this.reservation);
-            this._router.navigate([this.redirectCases(this.reservation)])
-          }
-          break;
-      }
+        }
+        break;
+      case FLIGHT_ITINERARY_TYPE.ROUNDTRIP: case FLIGHT_ITINERARY_TYPE.MULTICITY:
+        let tripSelected: Segment | null;
+        //busqueda de reservaciones abiertas
+        console.log("[lookUp]: ", lookUp)
+        const openTrips = lookUp.filter(x => x.checkinStatus !== CHECKIN_STATUS.CLOSED);
+        tripSelected = openTrips?.reverse()[0]?.segments[0] || lookUp.reverse()[0].segments[0];
+        this._globalService.setSelectedTrip(tripSelected);
+        if (openTrips?.length > 1) {
+          this._globalService.isMultiFlights = true;
+          this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
+        } else {
+          this._globalService.setReservation(this.reservation);
+          this._router.navigate([this.redirectCases(this.reservation)])
+        }
+        break;
     }
   }
 
