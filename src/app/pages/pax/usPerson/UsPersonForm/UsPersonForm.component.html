@@ -27,7 +27,7 @@
               <div class="UsPersonForm-radioQuestion">
                 <div class="UsPersonForm-question">
                   <span>{{ 'usPerson.havanaisUs' | translate }}</span>
-                  <img alt="" src="../../../../../assets/images/help.svg">
+                  <img alt="" src="../../../../../assets/images/help.svg" (click)="onShowModal()">
                 </div>
                 <div class="UsPersonForm-radios">
                   <div *ngFor="let item of radios">
@@ -79,7 +79,7 @@
       </div>
     </div>
   </div>
-  <div id="keyboard-content">
+  <div id="keyboard-content" [hidden] ="openModal==false">
   </div>
 </div>
 <div class="UsPersonForm-bannerLang text-am-white" *ngIf="currentLang != 'es_MX'">
