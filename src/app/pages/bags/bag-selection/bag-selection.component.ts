@@ -168,39 +168,59 @@ export class BagSelectionComponent implements OnInit {
   checkIn() {
     this._apiService.checkin(this.reservation.flightSummary.cartId, null, null, null, null).subscribe({
       next: (res) => {
-        console.log('[Checkin]', res);
-        if (this.reservation.toHavana) {
-          this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
-          });
+        if (res.warnings?.length > 0) {
+          let [warning] = res.warnings;
+          this._messages.error({
+            error: (warning as ErrorInt)
+          },
+            warning.code,
+            '',
+            { showButton: true }
+          ).finally(() => {
+            this._router.navigate(['/home']);
+          })
+          this._messages.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
+        } else {
+          console.log('[Checkin]', res);
+          if (this.reservation.toHavana) {
+            this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
+            });
+          }
+          const printingBP: BoardingPassResponseInt = {
+            pectab: res.boardingPassPrinterInit,
+            value: res.boardingPasses,
+            weatherInfo: res.weatherInfo
+          }
+          this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt));
+          this._router.navigate(['/printingBoardinPasses']);
         }
-        const printingBP: BoardingPassResponseInt = {
-          pectab: res.boardingPassPrinterInit,
-          value: res.boardingPasses,
-          weatherInfo: res.weatherInfo
-        }
-        this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt));
-        this._router.navigate(['/printingBoardinPasses']);
       },
       complete: () => { },
       error: (error) => { }
     });
   }
 
+
   validateIsToHavana() {
     let postData = [];
-    console.log(this.passengerSelected , ' ******************************** ')
     this.passengerSelected.forEach(element => {
       if (element.isUSPerson == false) {
         var uspAn = element.paxInfo.usPerson.usPersonCheck ? 'Y' : 'N';
         var usPassenger = {};
-        usPassenger = {
-          id: element.id,
-          usPerson: uspAn + element.paxInfo.usPerson.usPersonNumberReason
+        if (uspAn == 'N') {
+          usPassenger = {
+            id: element.id,
+            usPerson: uspAn
+          }
+        } else {
+          usPassenger = {
+            id: element.id,
+            usPerson: uspAn + element.paxInfo.usPerson.usPersonNumberReason
+          }
         }
         postData.push(usPassenger)
       }
     });
-
     return postData
   }
 

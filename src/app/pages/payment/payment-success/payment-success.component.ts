@@ -355,14 +355,14 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
             '',
             { showButton: true }
           ).finally(() => {
-            if (this.reservation.toHavana) {
-              this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
-              });
-            }
             this._router.navigate(['/home']);
           })
           this._message.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
         } else {
+          if (this.reservation.toHavana) {
+            this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
+            });
+          }
           successCheckIn
         }
       },
@@ -377,20 +377,27 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     });
   }
 
+
   validateIsToHavana() {
     let postData = [];
     this.passengerSelected.forEach(element => {
-      if (element.isUSPerson) {
+      if (element.isUSPerson == false) {
         var uspAn = element.paxInfo.usPerson.usPersonCheck ? 'Y' : 'N';
         var usPassenger = {};
-        usPassenger = {
-          id: element.id,
-          usPerson: uspAn + element.paxInfo.usPerson.usPersonNumberReason
+        if (uspAn == 'N') {
+          usPassenger = {
+            id: element.id,
+            usPerson: uspAn
+          }
+        } else {
+          usPassenger = {
+            id: element.id,
+            usPerson: uspAn + element.paxInfo.usPerson.usPersonNumberReason
+          }
         }
-        postData.push()
+        postData.push(usPassenger)
       }
     });
-
     return postData
   }
 

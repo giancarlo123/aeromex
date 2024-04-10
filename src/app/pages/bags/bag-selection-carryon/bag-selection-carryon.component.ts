@@ -2,12 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { FARES_FAMILY } from '@app/enums';
 import { TimerEnum } from '@app/enums/timer.enum';
-import { BagAncillarieInt, BoardingPassResponseInt } from '@app/interfaces';
+import { BagAncillarieInt, BoardingPassResponseInt,ErrorInt } from '@app/interfaces';
 import { Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
 import { GlobalsService } from '@app/services/globals.service';
 import { TranslateService } from '@ngx-translate/core';
 import {PassengerService} from "@services/passenger.service";
+import { MessagesService } from '@app/services/messages.service';
 
 @Component({
   selector: 'app-bag-selection-carryon',
@@ -37,6 +38,7 @@ export class BagSelectionCarryonComponent implements OnInit {
      private _traslateService: TranslateService,
      private _apiService: ApiService,
      private _passengerService: PassengerService,
+     private _message: MessagesService,
    ) { }
 
    ngOnInit(){
@@ -81,17 +83,31 @@ export class BagSelectionCarryonComponent implements OnInit {
   checkIn(){
     this._apiService.checkin(this.reservation.flightSummary.cartId,null,null,null,null).subscribe({
       next: (res) => {
-        if (this.reservation.toHavana) {
-          this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
-          });
+        if (res.warnings?.length > 0) {
+          let [warning] = res.warnings;
+          this._message.error({
+            error: (warning as ErrorInt)
+          },
+            warning.code,
+            '',
+            { showButton: true }
+          ).finally(() => {
+            this._router.navigate(['/home']);
+          })
+          this._message.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
+        } else {
+          if (this.reservation.toHavana) {
+            this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
+            });
+          }
+          const printingBP: BoardingPassResponseInt = {
+            pectab: res.boardingPassPrinterInit,
+            value: res.boardingPasses,
+            weatherInfo:res.weatherInfo
+          }
+          this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt) );
+          this._router.navigate(['/printingBoardinPasses']);
         }
-        const printingBP: BoardingPassResponseInt = {
-          pectab: res.boardingPassPrinterInit,
-          value: res.boardingPasses,
-          weatherInfo:res.weatherInfo
-        }
-        this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt) );
-        this._router.navigate(['/printingBoardinPasses']);
       },
       complete: ()=>{},
       error: (error)=>{}
@@ -101,17 +117,23 @@ export class BagSelectionCarryonComponent implements OnInit {
   validateIsToHavana() {
     let postData = [];
     this.passengerSelected.forEach(element => {
-      if (element.isUSPerson) {
+      if (element.isUSPerson == false) {
         var uspAn = element.paxInfo.usPerson.usPersonCheck ? 'Y' : 'N';
         var usPassenger = {};
-        usPassenger = {
-          id: element.id,
-          usPerson: uspAn + element.paxInfo.usPerson.usPersonNumberReason
+        if(uspAn == 'N'){
+          usPassenger = {
+            id: element.id,
+            usPerson: uspAn
+          }
+        }else{
+          usPassenger = {
+            id: element.id,
+            usPerson: uspAn + element.paxInfo.usPerson.usPersonNumberReason
+          }
         }
-        postData.push()
+        postData.push(usPassenger)
       }
     });
-
     return postData
   }
 

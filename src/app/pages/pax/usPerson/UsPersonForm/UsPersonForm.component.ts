@@ -19,7 +19,7 @@ export class UsPersonFormComponent implements OnInit {
   arrAnswersHav: any[] = [];
   answer: any;
   indexReason: number;
-  usPersonNumberReason:number
+  usPersonNumberReason: number
 
   radios = [
     {
@@ -33,13 +33,13 @@ export class UsPersonFormComponent implements OnInit {
   ];
 
   public isShowKeyboard: boolean = false;
-
+  openModal: boolean = false;
   radioAnswer: boolean = false;
   isChecked: boolean = false;
 
   constructor(
     private _passengerService: PassengerService,
-    private router: Router,
+    private _router: Router,
     private formBuilder: FormBuilder,
     public keyboardService: AmKeyboardService,
     private _traslateService: TranslateService,
@@ -56,10 +56,10 @@ export class UsPersonFormComponent implements OnInit {
     const usPerson = this.currentPassenger?.paxInfo?.usPerson || null;
 
     this.infoUsPersonForm = this.formBuilder.group({
-      usPersonAnswer: [usPerson ? usPerson.usPersonAnswer : false],
+      usPersonAnswer: [],
       usPersonReason: [usPerson ? usPerson.usPersonReason : '', [Validators.required]],
       usPersonCheck: [usPerson ? usPerson.usPersonCheck : false],
-      usPersonNumberReason :[usPerson ? usPerson.usPersonNumberReason : 0]
+      usPersonNumberReason: [usPerson ? usPerson.usPersonNumberReason : 0]
     });
 
     this.keyboardService.getStatusKeyboard().subscribe({
@@ -76,15 +76,18 @@ export class UsPersonFormComponent implements OnInit {
   // #events Actions
   toggleAnswer() {
     this.radioAnswer = this.formCtrl.usPersonAnswer.value;
-
+    if(this.radioAnswer==false){
+      this.openModal = false;
+    }else{
+      this.openModal = true;
+    }
     this.formsValidations(this.radioAnswer);
   }
 
   handleSelected() {
     const valueReason = this.infoUsPersonForm.get('usPersonReason').value;
-
     this._localServ.getAnswersHavanaType().subscribe((res) => {
-      this.arrAnswersHav = res.map((item, index: number) => ({value: item.id, description: item[this.currentLang], selected: index === 0}));
+      this.arrAnswersHav = res.map((item, index: number) => ({ value: item.id, description: item[this.currentLang], selected: index === 0 }));
       this.answer = this.arrAnswersHav.find(reason => (reason.description == valueReason));
       this.indexReason = parseInt(this.answer?.value || -1);
       this.usPersonNumberReason = this.indexReason
@@ -98,6 +101,7 @@ export class UsPersonFormComponent implements OnInit {
     if (radioAnswer) {
       usPersonReason.setValidators([Validators.required]);
     } else {
+      // this.infoUsPersonForm.get('usPersonReason')?.reset();
       usPersonReason.clearValidators();
     }
 
@@ -113,20 +117,19 @@ export class UsPersonFormComponent implements OnInit {
 
   toggleChecked() {
     this.isChecked = !this.isChecked;
-
   }
   // #end: events Actions
 
   // #events Footer
   onBack() {
-    this.router.navigate(['/pax/destinationAddress']);
+    const pagePax = this.currentPassenger.internationFlow.previousPage();
+    this._router.navigate([pagePax || '']);
   }
 
   onSubmit() {
     if (this.infoUsPersonForm.valid) {
       this.currentPassenger.paxInfo.usPerson = this.infoUsPersonForm.value
       this.currentPassenger.paxInfo.usPerson.usPersonNumberReason = this.usPersonNumberReason
-      console.log(this.currentPassenger , ' this.currentPassenger this.currentPassenger this.currentPassenger this.currentPassenger ')
       this._passengerService.nextPageIntl();
     }
   }

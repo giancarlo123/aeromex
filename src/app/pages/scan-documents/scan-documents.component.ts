@@ -14,6 +14,7 @@ import { ErrorInt, PassportInfoInt } from '@app/interfaces';
 import { Segment } from '@app/models/cart/segment.model';
 import { unsubscribe, validatePNR } from '@app/utils';
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
+import { AdminService } from '@app/services/admin.service';
 
 @Component({
   standalone: true,
@@ -43,7 +44,8 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     private _globalService: GlobalsService,
     private _traslateService: TranslateService,
     private _apiService: ApiService,
-    private _lookUpPnrService: LookUpPnrService
+    private _lookUpPnrService: LookUpPnrService,
+    private _adminService: AdminService
   ) {
     this.typeDocument = activeRoute.snapshot.params.type;
   }
@@ -136,7 +138,7 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
 
   lookupPNRDestination() {
     const {firstName, lastName} = this._globalService.getDataPassportInfoToPnrLookUp();
-    const from = 'MEX'
+    const from = this._adminService.admin.Location//'MEX'
     const postData = { from, fname: firstName.toLocaleUpperCase(), lname:lastName.toLocaleUpperCase() }
     this._apiService.lookupPNRByDestination(postData).subscribe({
       next: this._lookUpPnrService.successLookUpPnr,

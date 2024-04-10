@@ -38,12 +38,11 @@ export class FlightSelectComponent implements OnInit {
   isChecked = false;
   isCheckedd = false;
   passengersList: any;
-  selectedFlight: '';
+  selectedFlight = '';
   trip: any
   departingFlight: any;
   returningFlight: any;
   selected= false
-  reservation: Reservation;
 
   @ViewChild('imageRef ', { static: false }) imageRef: ElementRef;
   TimerEnum = TimerEnum;
@@ -56,7 +55,6 @@ export class FlightSelectComponent implements OnInit {
     private messages: MessagesService,
     private _adminService: AdminService,
   ) {
-    this.reservation = global.getReservation();
     // obtenemos el trip seleccionado
     this.selectedTrip = global.getSelectedTrip();
     // obtenemos lenguaje
@@ -119,18 +117,19 @@ export class FlightSelectComponent implements OnInit {
   ngOnInit(): void {
     // this.getPassengers(this.global.getPNRLookup());
   }
+
   onContinue(): void {
-    if (validateIropsFlow(this.selectedTrip, false) && this._adminService.admin.showIrops) {
-      this.global.setReservation(this.reservation);
-    
+    if (validateIropsFlow(this.selectedFlight === 'returning' ? this.returningFlight : this.departingFlight) && this._adminService.admin.showIrops) {
       this.router.navigate(['/srIrops/iropsView']);
     } else {
       this.router.navigate(['/flight-info']);
     }
   }
+
   onBack() {
     this.router.navigate(['pnr-lookup']);
   }
+
   getAirports() {
 
   }
