@@ -47,15 +47,18 @@ export class InternationFlow {
 
   //Función que permite ir a la pagina siguiente del flujo de workFlow
   nextPage() {
-    const currentPage = this.stackViewsInternational.find(x => x.active);
-    const nextOrderPage = currentPage.order + 1
-    currentPage.active = false;
-    const nextPage = this.stackViewsInternational.find(x => x.order == nextOrderPage);
-    if (nextPage) {
-      nextPage.active = true;
-      return nextPage.view;
+    let nameNextPage = '';
+    if(this.stackViewsInternational?.length > 0){
+      const currentPage = this.stackViewsInternational.find(x => x.active);
+      const nextOrderPage = currentPage.order + 1
+      currentPage.active = false;
+      const nextPage = this.stackViewsInternational.find(x => x.order == nextOrderPage);
+      if (nextPage) {
+        nextPage.active = true;
+        nameNextPage = nextPage.view;
+      }
     }
-    return ''
+    return nameNextPage
   }
 
   //Función que permite ir a la pagina anterior del flujo de workFlow
@@ -77,7 +80,7 @@ export class InternationFlow {
   getRequestCartPnrUpdate(passenger: Passenger, reservation: Reservation): PaxCartPnrUpdate {
     //"dateOfBirth": "2000-11-11",
 
-    /* Idea para tratamiento de infante
+    /* Idea para tratamiento de infante*/
       let id;
       if(passenger.paxType == PAX_TYPE.INFANT){
         id = (passenger as Infant).adultAssociate.id;
@@ -85,7 +88,7 @@ export class InternationFlow {
       }else{
         id = passenger.id;
       }
-    */
+
     let postData: PaxCartPnrUpdate = {
       _meta: { class: "CartPNRUpdate" },
       legCode: reservation.flightSummary.legCode,
@@ -94,7 +97,7 @@ export class InternationFlow {
         _collection: [
           {
             meta: { class: "BookedTravelerUpdate" },
-            id: passenger.id,
+            id: id,
             isSelectedToCheckin: passenger.checkinSelected,
             gender: passenger.gender,
             dateOfBirth: passenger.dateOfBirth,

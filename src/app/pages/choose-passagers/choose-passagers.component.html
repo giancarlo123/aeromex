@@ -1,6 +1,4 @@
-<app-navbar
-[showStartOver]="true"
-[showShortIcon]="true">
+<app-navbar [showStartOver]="true" [showShortIcon]="true">
 </app-navbar>
 <section class="am-section px-80px" [appAmInactive]="'xl'">
   <div class="my-4">
@@ -15,10 +13,7 @@
     <div class="d-flex flex-row ">
       <div class="d-flex flex-row ml-5 image-size">
         <div class="am-title">
-          <img
-          class="am-image-title"
-          src="./assets/images/fares/F_{{fareImage}}_w.svg"
-          alt="fareFamily">
+          <img class="am-image-title" src="./assets/images/fares/F_{{fareImage}}_w.svg" alt="fareFamily">
           <span class="am-text-title">
             {{ fareFamily | translate }}
           </span>
@@ -28,18 +23,13 @@
       <div class="d-flex flex-row ml-5 text-formart am-subtitle">
         <div class="d-flex flex-column text-am-white">
           <div class="am-title">
-            <img
-            class="am-image-subtitle"
-            src="./assets/images/Group_1569.svg"
-            alt="fareWeight">
+            <img class="am-image-subtitle" src="./assets/images/Group_1569.svg" alt="fareWeight">
             <span class="am-text-subtitle">
               {{ text1 | translate }} {{ fareWeight }} kg
             </span>
           </div>
           <div class="am-title">
-            <img class="am-image-subtitle"
-            src="./assets/images/fares/F_{{fareImageIcon}}_w.svg"
-            alt="text">
+            <img class="am-image-subtitle" src="./assets/images/fares/F_{{fareImageIcon}}_w.svg" alt="text">
             <span class="am-text-subtitle">
               {{text2 | translate}}
             </span>
@@ -48,28 +38,24 @@
       </div>
     </div>
   </div>
-  <div class="am-passengers">
-    <form class="scroll">
-      <am-passenger-button-select
-        *ngFor="let passanger of passengerToSeleccion; let i = index"
-        (selected)="validateCheck($event)"
-        [passanger]="passanger"
-        [fareFamilyTextColor]="fareFamilyTextColor"
-      ></am-passenger-button-select>
-    </form>
-
+  <div class="am-section-passengers">
+    <app-am-scroll [scrollSpeed]="1.5">
+      <div class="am-passengers">
+        <div class="item-passenger" *ngFor="let passanger of passengerToSeleccion; let i = index">
+          <am-passenger-button-select
+            (selected)="validateCheck($event)" [passanger]="passanger"
+            [fareFamilyTextColor]="fareFamilyTextColor"></am-passenger-button-select>
+        </div>
+      </div>
+    </app-am-scroll>
   </div>
-  <div [ngStyle]="{'position':'absolute','bottom': passengerLength >= 3 ? 'calc(40% - 340px)' : '15%' }">
-  <button class="btnFrecuentFlyer" (click)="openFrecuentFlyerModal()">
-    {{ "passengerSelection.add_FF_number" | translate }}
-  </button>
-</div>
+  <!-- <div [ngStyle]="{'position':'absolute','bottom': passengerLength >= 3 ? 'calc(40% - 340px)' : '15%' }"> -->
+  <div>
+    <button class="btnFrecuentFlyer" (click)="openFrecuentFlyerModal()">
+      {{ "passengerSelection.add_FF_number" | translate }}
+    </button>
+  </div>
 </section>
-<app-am-footer
-  (continue)="doContinue()"
-  (back)="onBack()"
-  [showBack]="true"
-  [showContinue]="continue"
-  [isDisbaleContinue]="isDisable"
->
+<app-am-footer (continue)="doContinue()" (back)="onBack()" [showBack]="true" [showContinue]="continue"
+  [isDisbaleContinue]="isDisable">
 </app-am-footer>

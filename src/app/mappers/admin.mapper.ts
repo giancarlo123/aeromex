@@ -37,7 +37,7 @@ export class AdminMapper {
   }
   determinateValue(value: string): any{
     let data: any = value;
-    if (["true", "false"].includes(value)){
+    if (["true", "false","TRUE", "FALSE"].includes(value)){
       data = value === "true";
     }
     return data

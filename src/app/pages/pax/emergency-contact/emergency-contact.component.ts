@@ -23,12 +23,14 @@ export class EmergencyContactComponent implements OnInit {
   public isShowKeyboard: boolean = false;
   isChecked: boolean = false;
   relationShip: RelationShipTypeInt[] = [];
+  reservation: Reservation;
   @ViewChild('residence', { static: true }) residence!: ElementRef;
   currentLang = '';
   currentPassenger: Passenger;
   passengers: Passenger[] = [];
   showModalApplyPassengers: boolean = false;
   dataPhone: phoneContactInt;
+  validateAirUsa:boolean = false;
   optionsSelect: SelectModalData = {
     title: 'modalSelect.residence.title',
     subtitle: 'modalSelect.residence.subtitle',
@@ -159,6 +161,15 @@ export class EmergencyContactComponent implements OnInit {
     }
     this.nextPagePassenger()
   }
+
+  validateDestination() {
+    // let flightSummaryDestination = this.rese
+    this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
+    // console.log('Dentro vm.flightSummaryDestination ', vm.flightSummaryDestination)
+    if (this.reservation.flightSummary.marketFlight == 'EUROPA' || this.reservation.flightSummary.regionKey == 'AS' || this.reservation.flightSummary.marketFlight == 'TRANSBORDER') {
+        this.validateAirUsa = true
+    }
+}
 
   /*onChangeCountry(country) {
     const { country3 } = this.getCountryByName(country);
