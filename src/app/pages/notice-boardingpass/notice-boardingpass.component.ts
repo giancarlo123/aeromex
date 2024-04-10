@@ -116,20 +116,27 @@ export class NoticeBoardingpassComponent implements OnInit{
     });
   }
 
+
   validateIsToHavana() {
     let postData = [];
     this.passengerSelected.forEach(element => {
-      if (element.isUSPerson) {
+      if (element.isUSPerson == false) {
         var uspAn = element.paxInfo.usPerson.usPersonCheck ? 'Y' : 'N';
         var usPassenger = {};
-        usPassenger = {
-          id: element.id,
-          usPerson: uspAn + element.paxInfo.usPerson.usPersonNumberReason
+        if(uspAn == 'N'){
+          usPassenger = {
+            id: element.id,
+            usPerson: uspAn
+          }
+        }else{
+          usPassenger = {
+            id: element.id,
+            usPerson: uspAn + element.paxInfo.usPerson.usPersonNumberReason
+          }
         }
-        postData.push()
+        postData.push(usPassenger)
       }
     });
-
     return postData
   }
 
