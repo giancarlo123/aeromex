@@ -1,7 +1,7 @@
 <div class="AModalUSPersonContent modal-content am-modal-content modal-md text-white bg-am-medium-blue">
   <div class="d-flex bg-am-medium-blue align-baseline justify-content-between p-4 bg-am-medium-blue w-100">
     <div class="d-flex align-items-center justify-content-center fs-32px margin-title text-center w-100">
-      {{ 'usPerson.modal.title' }}
+      {{ 'usPerson.modal.title' | translate}}
       <!--{{ 'findYouPNR' | translate}}-->
     </div>
     <div class="am-close-div bg-am-medium-blue">
@@ -11,12 +11,12 @@
     </div>
   </div>
   <div class="bg-am-medium-blue d-flex flex-column am-padding-body pt-3 p-5 bg-am-medium-blue body-modal fs-24px fw-light">
-    <p>For traveling purposes, the following will be considered U.S. persons:</p>
+    <p>{{ 'usPerson.subTitle' | translate}}</p>
     <ul>
-      <li>United States citizens (persons with U.S. nationanlity even if traveling with a passport from another country)</li>
-      <li>United States residents (including green card holders)</li>
-      <li>Persons of any nationality who purchase their ticket to Cuba while phisically in the United States</li>
-      <li>Persons of any nationality who transit the United States in route to Cuba.</li>
+      <li>{{ 'usPerson.option1' | translate}}</li>
+      <li>{{ 'usPerson.option2' | translate}}</li>
+      <li>{{ 'usPerson.option3' | translate}}</li>
+      <li>{{ 'usPerson.option4' | translate}}</li>
     </ul>
 
   </div>
