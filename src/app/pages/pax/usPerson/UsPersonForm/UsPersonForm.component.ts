@@ -81,6 +81,8 @@ export class UsPersonFormComponent implements OnInit {
     this.radioAnswer = this.formCtrl.usPersonAnswer.value;
     if(this.radioAnswer==false){
       this.openModal = false;
+      const usPersonReason = this.infoUsPersonForm.get('usPersonReason');
+      usPersonReason.clearValidators();
     }else{
       this.openModal = true;
     }
