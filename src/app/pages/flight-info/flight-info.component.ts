@@ -56,7 +56,7 @@ export class FlightInfoComponent implements OnInit {
   @ViewChild('imageRef ', { static: false }) imageRef: ElementRef;
   TimerEnum = TimerEnum;
   boarding: Date = null;
-
+  departureDateTime:Date;
   constructor(
     private router: Router,
     private traslateService: TranslateService,
@@ -66,7 +66,7 @@ export class FlightInfoComponent implements OnInit {
     private seatsServ: SeatsService,
     private _iropsServ: IropsService,
     private _passengerService: PassengerService,
-    ) { }
+  ) { }
 
   ngOnInit(): void {
     this.preparePage()
@@ -77,7 +77,7 @@ export class FlightInfoComponent implements OnInit {
 
     if (this.hasFlightStatus) {
       let foudDestination = Destinations?.getDestinations()?.find(x => x.cityCode == this.flightSummary.arrivalAirport);
-      this.nameImage= this.loadImageFromCms(foudDestination);
+      this.nameImage = this.loadImageFromCms(foudDestination);
       this.enableTSA = false
     }
   }
@@ -95,17 +95,18 @@ export class FlightInfoComponent implements OnInit {
     // this.language = this.traslateService.currentLang;
     //obtenemos los aeropuertos
     let arrival = Airports.findAriportByCode(this.flightSummary.arrivalAirport);
-    if (arrival){
+    if (arrival) {
       this.titleDest = arrival.es_MX;
-      this.nameImage = arrival.code+'_large'
+      this.nameImage = arrival.code + '_large'
       let foudDestination = Destinations.findDestination(arrival.code);
       this.loadImage(foudDestination);
 
-      this.flight = `${ this.selectedTrip.flightNumber}`
+      this.flight = `${this.flightSummary.flightNumber}`
       this.showMessageGroudAndTSA()
-      this.boarding = this.getDateAbording()
+      this.boarding = this.getDateAbordingSeg()
     }
-    this.status = this.selectedTrip.flightStatus.replace('_', ' ')
+    this.departureDateTime = this.flightSummary.departureDateTime;
+    this.status = this.flightSummary.flightStatus.replace('_', ' ')
 
     // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
 
@@ -115,7 +116,7 @@ export class FlightInfoComponent implements OnInit {
       this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary);
       this.hasFlightStatus = this.flightStatus;
       this.showBannerIrops = false; // validateIropsBanner(this.flightSummary.segments._collection);
-    },2000);
+    }, 2000);
 
   }
 
@@ -141,7 +142,7 @@ export class FlightInfoComponent implements OnInit {
 
   get statusFlightCopy(): string {
 
-    return this.selectedTrip.flightStatus;
+    return this.flightSummary.flightStatus;
   }
   onBack() {
     this.router.navigate([this.global.isMultiFlights ? '/flight-select' : '/pnr-lookup']);
@@ -154,26 +155,48 @@ export class FlightInfoComponent implements OnInit {
     if (boardingTime)
       times = moment(boardingTime, ["h:mm A"]).format("HH:mm");
 
-    return boardingTime? times: null;
+    return boardingTime ? times : null;
   }
+
+
+  getDateAbordingSeg() {
+
+    const { boardingTime } = this.flightSummary;
+    let times = null;
+    if (boardingTime)
+      times = moment(boardingTime, ["h:mm A"]).format("HH:mm");
+
+    return boardingTime ? times : null;
+  }
+
 
   getPassengers(pnrLookUp: Reservation[]) {
     this.passengersList = pnrLookUp[0].passengers;
   }
 
   loadImage(arrival: DestinationModel) {
-    const image = arrival?.secondaryImage.slice(5);
-    if(this.imageRef){
-      this.imageRef.nativeElement.src = `${ environment.cmsUrl }/${ image }`;
+    try {
+      const image = arrival?.secondaryImage.slice(5);
+      if (this.imageRef) {
+        this.imageRef.nativeElement.src = `${environment.cmsUrl}/${image}`;
+      }
+    } catch (error) {
+
     }
+
   }
 
   loadImageFromCms(arrival: DestinationModel) {
-    const image = arrival?.secondaryImage.slice(5);
-    return `${ environment.cmsUrl }/${ image }`;
+    let image = ''
+    try {
+      image = arrival?.secondaryImage.slice(5);
+    } catch (error) {
+
+    }
+    return `${environment.cmsUrl}/${image}`;
   }
 
-  toggleChecked(){
+  toggleChecked() {
 
   }
 

@@ -36,7 +36,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   subs: Subscription[] = [];
   loading: boolean;
   typeCartPurcharse: TYPE_CART_PURCHARSE;
-
+  passengerSelected: Passenger[];
   issuedBagTags;
   //#endregion Vars
 
@@ -57,6 +57,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.initPage();
     this.ATBPrinter.enable();
+    this.passengerSelected = this._passengerService.getPassengerSelection();
   }
 
   ngOnDestroy(): void {
@@ -74,15 +75,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this.printRecipt();
     let passagersSelect = this._passengerService.getPassengerSelection()
     const exist = passagersSelect.find((x) => x.checkinStatus == false)
-    // console.log(exist, ' sdfhkljjjjjjjddddddddddddddddddddddddddd')
-    // if (exist.checkinStatus == false) {
-    //   // this.checkInPO()
-    //   console.log('dentro de sin check-in')
-    //   this.checkInPO(this.reservation.flightSummary.cartId, this.successDoSeat);
-    // } else {
-      this.pay();
-    // }
-
+    this.pay();
   }
 
   get hasChekin() {
@@ -159,7 +152,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       }
       this.goToSuccessOverWeight(issuedBagTags);
     } else {
-      this.getIssueBagTag(passenger, currentBag, this.reservation.flightSummary.cartId, this.successIssueBagTagOverWeight);
+      this.getIssueBagTag(passenger, currentBag, this.reservation.flightSummary.cartId);
     }
   }
 
@@ -168,7 +161,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this._router.navigate(['/payment/payment-success-overweight']);
   }
 
-  successIssueBagTagOverWeight = (issuedBagTags) => {
+  successIssueBagTagOverWeight(issuedBagTags){
     this.goToSuccessOverWeight(issuedBagTags);
   }
 
@@ -224,6 +217,10 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       case "12140301":
         typeError = TypesErrors.CHECKIN_OVI_ERROR;
         break;
+      case "201013":
+        typeError = error_.actionable;
+        break;
+
       default:
         typeError = TypesErrors.CHECKIN_ERROR;
         break;
@@ -255,7 +252,6 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       )
       .subscribe({
         next: (res) => {
-          console.log(res, ' *******************************pago de algo************************************* ')
           if (res.warnings?.length > 0) {
             let [warning] = res.warnings;
             this._message.error({
@@ -292,7 +288,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
 
           }
         },
-        error: this.errorPay,
+        error: (err) => { this.errorPay(err) },
         complete: () => { },
       });
     this.subs.push(subsPay);
@@ -349,45 +345,81 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
 
   checkIn(cartId, successCheckIn) {
     this._apiService.checkin(cartId, null, null, null, null).subscribe({
-      next: successCheckIn,
+      next: (res) => {
+        if (res.warnings?.length > 0) {
+          let [warning] = res.warnings;
+          this._message.error({
+            error: (warning as ErrorInt)
+          },
+            warning.code,
+            '',
+            { showButton: true }
+          ).finally(() => {
+            if (this.reservation.toHavana) {
+              this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
+              });
+            }
+            this._router.navigate(['/home']);
+          })
+          this._message.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
+        } else {
+          successCheckIn
+        }
+      },
       complete: () => { this.loading = false; },
       error: (error: ErrorInt) => {
         this._message.error({ error }, error.code, '', {
           showButton: true,
           buttonCopy: 'accept',
           colorFontButton: "white-font"
-        }).finally(() => { });
+        }).finally(() => { this._router.navigate(['/home']) });
       }
     });
   }
 
-  checkInPO(cartId, successCheckIn) {
-    console.log('dentro de update PO')
-    this._apiService.checkin(cartId, null, null, null, null).subscribe({
-      next:(res)=> {console.log(res, '***************************************** response ******************************')
-      if (res.warnings?.length > 0) {
-        let [warning] = res.warnings;
-        this._message.error({
-          error: (warning as ErrorInt)
-        },
-          warning.code,
-          '',
-          { showButton: true }
-        ).finally(() => {
-          this._router.navigate(['/home']);
-        })
-        this._message.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
-      }else{
-        successCheckIn
+  validateIsToHavana() {
+    let postData = [];
+    this.passengerSelected.forEach(element => {
+      if (element.isUSPerson) {
+        var uspAn = element.paxInfo.usPerson.usPersonCheck ? 'Y' : 'N';
+        var usPassenger = {};
+        usPassenger = {
+          id: element.id,
+          usPerson: uspAn + element.paxInfo.usPerson.usPersonNumberReason
+        }
+        postData.push()
       }
-    },
+    });
+
+    return postData
+  }
+
+  checkInPO(cartId, successCheckIn) {
+    this._apiService.checkin(cartId, null, null, null, null).subscribe({
+      next: (res) => {
+        if (res.warnings?.length > 0) {
+          let [warning] = res.warnings;
+          this._message.error({
+            error: (warning as ErrorInt)
+          },
+            warning.code,
+            '',
+            { showButton: true }
+          ).finally(() => {
+            this._router.navigate(['/home']);
+          })
+          this._message.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
+        } else {
+          successCheckIn
+        }
+      },
       complete: () => { this.pay() },
       error: (error: ErrorInt) => {
         this._message.error({ error }, error.code, '', {
           showButton: true,
           buttonCopy: 'accept',
           colorFontButton: "white-font"
-        }).finally(() => {this._router.navigate(['/home']) });
+        }).finally(() => { this._router.navigate(['/home']) });
       }
     });
   }
@@ -415,11 +447,11 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   }
 
 
-  getIssueBagTag(passenger: Passenger, bag: BagPassangerInt, cartId: string, successIssueBagTag) {
+  getIssueBagTag(passenger: Passenger, bag: BagPassangerInt, cartId: string) {
     this._bagService.getissueBagTag(passenger, bag, cartId).subscribe({
-      next: successIssueBagTag,
+      next:(res) => this.successIssueBagTagOverWeight(res),
       error: (error: ErrorInt) => {
-        this._message.error({ error: error },error?.error?.code,'',{buttonCopy: 'accept'}).finally(()=>{
+        this._message.error({ error: error }, error?.error?.code, '', { buttonCopy: 'accept' }).finally(() => {
           this._router.navigate(['/home'])
         })
       },

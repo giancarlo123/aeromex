@@ -37,6 +37,7 @@ export interface PaxInfoInt {
   timaticInformation?: TimaticInfoInt;
   visaInfoCaptureInt?:VisaInfoCaptureInt;
   residenceInfo?:ResidenceInfo;
+  usPerson?:usPersonInt;
 }
 
 export interface DestinationAddressInt {
@@ -153,5 +154,12 @@ export interface BagBenefitCobrantInt {
 }
 export interface freeBagAllowanceByCardListInt {
   cobrandCode: string;
+}
+
+export interface usPersonInt {
+  usPersonAnswer: boolean;
+  usPersonReason:string;
+  usPersonCheck:boolean;
+  usPersonNumberReason:number;
 }
 //#region FlowInternation
