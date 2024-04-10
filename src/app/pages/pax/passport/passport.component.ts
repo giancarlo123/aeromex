@@ -146,7 +146,7 @@ updateServer(){
     this._apiService.updateCartPax(this.currentPassenger,reservation).subscribe({
       next: ((response:any)=>{
         console.log('[updateCartPaxApi]',response)
-        let passenger = response.data?.travelerInfo?._collection?.find(x=> x.id == this.currentPassenger.id);
+        let passenger = response?.travelerInfo?._collection?.find(x=> x.id == this.currentPassenger.id);
         if(passenger.timaticInfo?.status === "OK TO BOARD"){
           let newStackViews = this.currentPassenger.internationFlow.stackViewsInternational.filter(x=> x.view !="/pax/visa" || x.view != "/pax/timatic");
           this.currentPassenger.internationFlow.stackViewsInternational = newStackViews;

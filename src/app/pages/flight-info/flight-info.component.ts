@@ -18,6 +18,8 @@ import { Airports, FlightSummary, Passenger } from "@app/models";
 import { TimerEnum } from '@app/enums/timer.enum';
 import { TypesErrors } from "@enums/errors.enum";
 import { validateIropsBanner } from '@app/utils/functions/srIrops';
+import moment from "moment";
+
 import { IropsService } from '@app/services/irops.service';
 import { PassengerService } from '@app/services/passenger.service';
 import { InternationFlow } from "@app/models/internationFlow.model";
@@ -53,6 +55,7 @@ export class FlightInfoComponent implements OnInit {
   passengersList: any;
   @ViewChild('imageRef ', { static: false }) imageRef: ElementRef;
   TimerEnum = TimerEnum;
+  boarding: Date = null;
 
   constructor(
     private router: Router,
@@ -85,42 +88,35 @@ export class FlightInfoComponent implements OnInit {
     this.selectedTrip = this.global.getSelectedTrip();
     this.reservation = this.global.reservation;
     this.flightSummary = this.reservation.flightSummary;
-    if (this.flightSummary.segments.legType !== 'NON-STOP') {
+    /*if ( this.flightSummary.segments.legType !== 'NON-STOP') {
       this.connections = this.connectionCities;
-    }
+    }*/
     // obtenemos lenguaje
-    this.language = this.traslateService.currentLang;
+    // this.language = this.traslateService.currentLang;
     //obtenemos los aeropuertos
-    let airportsResponse: Array<AirportsInt>;
-    this.airportsService.loadAirports().subscribe(
-      (res: Array<AirportsInt>) => {
-        airportsResponse = res as Array<AirportsInt>;
-      },
-      (error: ErrorInt) => {
-        this.messages.errorMessage({ title: `Code: ${error.error.code}`, text: error.error.msg });
-      },
-      () => {
-        this.airportsList = airportsResponse as Array<AirportsInt>;
-        let arrival = this.airportsList.find((airport: AirportsInt) => {
-          return airport.code === this.flightSummary.arrivalAirport;
-        });
-        if (arrival) {
-          this.titleDest = arrival.es_MX;
-          this.nameImage = arrival.code + '_large'
-          let foudDestination = Destinations.findDestination(arrival.code);
-          this.loadImage(foudDestination);
-        }
-      });
+    let arrival = Airports.findAriportByCode(this.flightSummary.arrivalAirport);
+    if (arrival){
+      this.titleDest = arrival.es_MX;
+      this.nameImage = arrival.code+'_large'
+      let foudDestination = Destinations.findDestination(arrival.code);
+      this.loadImage(foudDestination);
+
+      this.flight = `${ this.selectedTrip.flightNumber}`
+      this.showMessageGroudAndTSA()
+      this.boarding = this.getDateAbording()
+    }
     this.status = this.selectedTrip.flightStatus.replace('_', ' ')
-    this.flight = `${this.selectedTrip.flightNumber}`
-    this.showMessageGroudAndTSA()
+
     // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
 
     // this.selectedTrip.segment.stops.length > 0
     setTimeout(() => {
-      this.showBannerIrops = validateIropsBanner(this.flightSummary.segments._collection);
-      this.showFooter = !this.showBannerIrops;
-    }, 2000);
+      this.showFooter = true;
+      this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary);
+      this.hasFlightStatus = this.flightStatus;
+      this.showBannerIrops = false; // validateIropsBanner(this.flightSummary.segments._collection);
+    },2000);
+
   }
 
   onContinue(): void {
@@ -151,22 +147,14 @@ export class FlightInfoComponent implements OnInit {
     this.router.navigate([this.global.isMultiFlights ? '/flight-select' : '/pnr-lookup']);
   }
 
-  getAirports() {
-
-  }
-
   getDateAbording() {
+
     const { boardingTime } = this.selectedTrip;
-    const abording = new Date();
-    let dateAbording = '';
-    let arrayDAbording: Array<string> = [];
+    let times = null;
     if (boardingTime)
-      dateAbording = boardingTime?.substr(0, 5);
-    if (boardingTime)
-      arrayDAbording = dateAbording?.split(':');
-    abording.setHours(parseInt(arrayDAbording[0]));
-    abording.setMinutes(parseInt(arrayDAbording[1]));
-    return abording;
+      times = moment(boardingTime, ["h:mm A"]).format("HH:mm");
+
+    return boardingTime? times: null;
   }
 
   getPassengers(pnrLookUp: Reservation[]) {

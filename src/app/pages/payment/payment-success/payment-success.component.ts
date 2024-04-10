@@ -75,12 +75,13 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     let passagersSelect = this._passengerService.getPassengerSelection()
     const exist = passagersSelect.find((x) => x.checkinStatus == false)
     // console.log(exist, ' sdfhkljjjjjjjddddddddddddddddddddddddddd')
-    if (exist.checkinStatus == false) {
-      // this.checkInPO()
-      this.checkInPO(this.reservation.flightSummary.cartId, this.successDoSeat);
-    } else {
+    // if (exist.checkinStatus == false) {
+    //   // this.checkInPO()
+    //   console.log('dentro de sin check-in')
+    //   this.checkInPO(this.reservation.flightSummary.cartId, this.successDoSeat);
+    // } else {
       this.pay();
-    }
+    // }
 
   }
 
@@ -254,6 +255,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       )
       .subscribe({
         next: (res) => {
+          console.log(res, ' *******************************pago de algo************************************* ')
           if (res.warnings?.length > 0) {
             let [warning] = res.warnings;
             this._message.error({
@@ -349,15 +351,44 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this._apiService.checkin(cartId, null, null, null, null).subscribe({
       next: successCheckIn,
       complete: () => { this.loading = false; },
-      error: (error) => { }
+      error: (error: ErrorInt) => {
+        this._message.error({ error }, error.code, '', {
+          showButton: true,
+          buttonCopy: 'accept',
+          colorFontButton: "white-font"
+        }).finally(() => { });
+      }
     });
   }
 
   checkInPO(cartId, successCheckIn) {
+    console.log('dentro de update PO')
     this._apiService.checkin(cartId, null, null, null, null).subscribe({
-      next: successCheckIn,
+      next:(res)=> {console.log(res, '***************************************** response ******************************')
+      if (res.warnings?.length > 0) {
+        let [warning] = res.warnings;
+        this._message.error({
+          error: (warning as ErrorInt)
+        },
+          warning.code,
+          '',
+          { showButton: true }
+        ).finally(() => {
+          this._router.navigate(['/home']);
+        })
+        this._message.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
+      }else{
+        successCheckIn
+      }
+    },
       complete: () => { this.pay() },
-      error: (error) => { }
+      error: (error: ErrorInt) => {
+        this._message.error({ error }, error.code, '', {
+          showButton: true,
+          buttonCopy: 'accept',
+          colorFontButton: "white-font"
+        }).finally(() => {this._router.navigate(['/home']) });
+      }
     });
   }
 
