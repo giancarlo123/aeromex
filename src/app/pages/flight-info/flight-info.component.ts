@@ -66,7 +66,7 @@ export class FlightInfoComponent implements OnInit {
     private seatsServ: SeatsService,
     private _iropsServ: IropsService,
     private _passengerService: PassengerService,
-    ) { }
+  ) { }
 
   ngOnInit(): void {
     this.preparePage()
@@ -77,7 +77,7 @@ export class FlightInfoComponent implements OnInit {
 
     if (this.hasFlightStatus) {
       let foudDestination = Destinations?.getDestinations()?.find(x => x.cityCode == this.flightSummary.arrivalAirport);
-      this.nameImage= this.loadImageFromCms(foudDestination);
+      this.nameImage = this.loadImageFromCms(foudDestination);
       this.enableTSA = false
     }
   }
@@ -95,13 +95,13 @@ export class FlightInfoComponent implements OnInit {
     // this.language = this.traslateService.currentLang;
     //obtenemos los aeropuertos
     let arrival = Airports.findAriportByCode(this.flightSummary.arrivalAirport);
-    if (arrival){
+    if (arrival) {
       this.titleDest = arrival.es_MX;
-      this.nameImage = arrival.code+'_large'
+      this.nameImage = arrival.code + '_large'
       let foudDestination = Destinations.findDestination(arrival.code);
       this.loadImage(foudDestination);
 
-      this.flight = `${ this.selectedTrip.flightNumber}`
+      this.flight = `${this.selectedTrip.flightNumber}`
       this.showMessageGroudAndTSA()
       this.boarding = this.getDateAbording()
     }
@@ -115,7 +115,7 @@ export class FlightInfoComponent implements OnInit {
       this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary);
       this.hasFlightStatus = this.flightStatus;
       this.showBannerIrops = false; // validateIropsBanner(this.flightSummary.segments._collection);
-    },2000);
+    }, 2000);
 
   }
 
@@ -154,7 +154,7 @@ export class FlightInfoComponent implements OnInit {
     if (boardingTime)
       times = moment(boardingTime, ["h:mm A"]).format("HH:mm");
 
-    return boardingTime? times: null;
+    return boardingTime ? times : null;
   }
 
   getPassengers(pnrLookUp: Reservation[]) {
@@ -162,18 +162,28 @@ export class FlightInfoComponent implements OnInit {
   }
 
   loadImage(arrival: DestinationModel) {
-    const image = arrival?.secondaryImage.slice(5);
-    if(this.imageRef){
-      this.imageRef.nativeElement.src = `${ environment.cmsUrl }/${ image }`;
+    try {
+      const image = arrival?.secondaryImage.slice(5);
+      if (this.imageRef) {
+        this.imageRef.nativeElement.src = `${environment.cmsUrl}/${image}`;
+      }
+    } catch (error) {
+
     }
+
   }
 
   loadImageFromCms(arrival: DestinationModel) {
-    const image = arrival?.secondaryImage.slice(5);
-    return `${ environment.cmsUrl }/${ image }`;
+    let image = ''
+    try {
+      image = arrival?.secondaryImage.slice(5);
+    } catch (error) {
+
+    }
+    return `${environment.cmsUrl}/${image}`;
   }
 
-  toggleChecked(){
+  toggleChecked() {
 
   }
 
