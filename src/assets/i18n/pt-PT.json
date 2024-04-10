@@ -97,11 +97,11 @@
     "MF": "Xiamen Airlines"
   },
   "flightInfoselect": {
-    "section": "",
-    "eligible": "",
-    "flight": "",
-    "exit": "",
-    "return": ""
+    "section": "Seleção de voo",
+    "eligible": "Você é elegível para fazer check-in em mais de um voo.",
+    "flight": "Primeiro voo segundo voo.",
+    "exit": "Voo de Saída",
+    "return": "Voo de Retorno"
   },
   "privacyPolicy": "Política de Privacidade",
   "continue": "CONTINUAR",
