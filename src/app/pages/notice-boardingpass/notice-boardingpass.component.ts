@@ -99,6 +99,10 @@ export class NoticeBoardingpassComponent implements OnInit{
   checkIn(){
     this._apiService.checkin(this.reservation.flightSummary.cartId,null,null,null,null).subscribe({
       next: (res) => {
+        if (this.reservation.toHavana) {
+          this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
+          });
+        }
         console.log('[Checkin]', res);
         this._globalService.setBoardingPassPrinter((res as BoardingPassResponseInt) );
         //imprimir pase de abordar
@@ -110,6 +114,23 @@ export class NoticeBoardingpassComponent implements OnInit{
         console.log('imprimir pase de abordar');
       }
     });
+  }
+
+  validateIsToHavana() {
+    let postData = [];
+    this.passengerSelected.forEach(element => {
+      if (element.isUSPerson) {
+        var uspAn = element.paxInfo.usPerson.usPersonCheck ? 'Y' : 'N';
+        var usPassenger = {};
+        usPassenger = {
+          id: element.id,
+          usPerson: uspAn + element.paxInfo.usPerson.usPersonNumberReason
+        }
+        postData.push()
+      }
+    });
+
+    return postData
   }
 
   getPassengers(pnrLookUp: Reservation[]) {

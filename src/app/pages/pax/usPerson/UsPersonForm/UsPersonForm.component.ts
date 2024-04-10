@@ -19,6 +19,7 @@ export class UsPersonFormComponent implements OnInit {
   arrAnswersHav: any[] = [];
   answer: any;
   indexReason: number;
+  usPersonNumberReason:number
 
   radios = [
     {
@@ -47,14 +48,18 @@ export class UsPersonFormComponent implements OnInit {
 
   ngOnInit() {
     this.currentLang = this._traslateService.currentLang.replace("-", "_");
-    console.log('current Lang ', this.currentLang);
-
     this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
+    const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
+    if (notApplyAllPassengers) {
+      this._passengerService.nextPageIntl()
+    }
+    const usPerson = this.currentPassenger?.paxInfo?.usPerson || null;
 
     this.infoUsPersonForm = this.formBuilder.group({
-      usPersonAnswer: [false],
-      usPersonReason: [''],
-      usPersonCheck: [false]
+      usPersonAnswer: [usPerson ? usPerson.usPersonAnswer : false],
+      usPersonReason: [usPerson ? usPerson.usPersonReason : '', [Validators.required]],
+      usPersonCheck: [usPerson ? usPerson.usPersonCheck : false],
+      usPersonNumberReason :[usPerson ? usPerson.usPersonNumberReason : 0]
     });
 
     this.keyboardService.getStatusKeyboard().subscribe({
@@ -82,7 +87,7 @@ export class UsPersonFormComponent implements OnInit {
       this.arrAnswersHav = res.map((item, index: number) => ({value: item.id, description: item[this.currentLang], selected: index === 0}));
       this.answer = this.arrAnswersHav.find(reason => (reason.description == valueReason));
       this.indexReason = parseInt(this.answer?.value || -1);
-
+      this.usPersonNumberReason = this.indexReason
       this.formsValidations(this.radioAnswer, this.indexReason);
     });
   }
@@ -90,7 +95,6 @@ export class UsPersonFormComponent implements OnInit {
   formsValidations(radioAnswer, indexReason = 0) {
     const usPersonReason = this.infoUsPersonForm.get('usPersonReason');
     const usPersonCheck = this.infoUsPersonForm.get('usPersonCheck');
-
     if (radioAnswer) {
       usPersonReason.setValidators([Validators.required]);
     } else {
@@ -109,6 +113,7 @@ export class UsPersonFormComponent implements OnInit {
 
   toggleChecked() {
     this.isChecked = !this.isChecked;
+
   }
   // #end: events Actions
 
@@ -119,9 +124,9 @@ export class UsPersonFormComponent implements OnInit {
 
   onSubmit() {
     if (this.infoUsPersonForm.valid) {
-      console.log('values infoUsPersonForm ', this.infoUsPersonForm.value);
-      // const {contact_info} = this.buildContractInformation(this.contactInfoForm.value,this.dataPhone)
-      // this.currentPassenger.paxInfo.us = contact_info;
+      this.currentPassenger.paxInfo.usPerson = this.infoUsPersonForm.value
+      this.currentPassenger.paxInfo.usPerson.usPersonNumberReason = this.usPersonNumberReason
+      console.log(this.currentPassenger , ' this.currentPassenger this.currentPassenger this.currentPassenger this.currentPassenger ')
       this._passengerService.nextPageIntl();
     }
   }

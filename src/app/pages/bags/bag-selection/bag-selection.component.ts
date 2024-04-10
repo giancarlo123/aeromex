@@ -169,6 +169,10 @@ export class BagSelectionComponent implements OnInit {
     this._apiService.checkin(this.reservation.flightSummary.cartId, null, null, null, null).subscribe({
       next: (res) => {
         console.log('[Checkin]', res);
+        if (this.reservation.toHavana) {
+          this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
+          });
+        }
         const printingBP: BoardingPassResponseInt = {
           pectab: res.boardingPassPrinterInit,
           value: res.boardingPasses,
@@ -180,6 +184,24 @@ export class BagSelectionComponent implements OnInit {
       complete: () => { },
       error: (error) => { }
     });
+  }
+
+  validateIsToHavana() {
+    let postData = [];
+    console.log(this.passengerSelected , ' ******************************** ')
+    this.passengerSelected.forEach(element => {
+      if (element.isUSPerson == false) {
+        var uspAn = element.paxInfo.usPerson.usPersonCheck ? 'Y' : 'N';
+        var usPassenger = {};
+        usPassenger = {
+          id: element.id,
+          usPerson: uspAn + element.paxInfo.usPerson.usPersonNumberReason
+        }
+        postData.push(usPassenger)
+      }
+    });
+
+    return postData
   }
 
   private bagRedeem(passenger: Passenger, cartId: string, extraAncillaries: BagAncillarieInt[], tierLevel: string, legCode: string) {
@@ -214,7 +236,7 @@ export class BagSelectionComponent implements OnInit {
         }
       },
       error: (error) => {
-        this._messages.error({ error: (error as ErrorInt) }, error.code, error.msg, { showButton: true, }).finally(() =>{
+        this._messages.error({ error: (error as ErrorInt) }, error.code, error.msg, { showButton: true, }).finally(() => {
           this._router.navigate(['/home']);
         })
       },
@@ -227,7 +249,7 @@ export class BagSelectionComponent implements OnInit {
     this._apiService.updateCartInfo(this.reservation).subscribe({
       next: value => { },
       error: (error) => {
-        this._messages.error({ error: (error as ErrorInt) }, error.code, error.msg, { showButton: true, }).finally(() =>{
+        this._messages.error({ error: (error as ErrorInt) }, error.code, error.msg, { showButton: true, }).finally(() => {
           this._router.navigate(['/home']);
         })
       },
