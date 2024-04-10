@@ -6,6 +6,8 @@ import { LocalDataService } from '@app/services/local-data.service';
 import { PassengerService } from '@app/services/passenger.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
 import { TranslateService } from '@ngx-translate/core';
+import {ModalDisclaimerUSPersonComponent} from "@modals/modal-disclaimer-usperson/modal-disclaimer-usperson.component";
+import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
   selector: 'app-UsPersonForm',
@@ -44,6 +46,7 @@ export class UsPersonFormComponent implements OnInit {
     public keyboardService: AmKeyboardService,
     private _traslateService: TranslateService,
     private _localServ: LocalDataService,
+    private modalService: NgbModal,
   ) { }
 
   ngOnInit() {
@@ -132,6 +135,15 @@ export class UsPersonFormComponent implements OnInit {
       this.currentPassenger.paxInfo.usPerson.usPersonNumberReason = this.usPersonNumberReason
       this._passengerService.nextPageIntl();
     }
+  }
+  onShowModal(){
+    this.modalService.open(ModalDisclaimerUSPersonComponent,
+      {
+        size: 'xl',
+        backdrop: true,
+        centered: true,
+        fullscreen: 'md'
+      });
   }
   // #end: events Footer
 
