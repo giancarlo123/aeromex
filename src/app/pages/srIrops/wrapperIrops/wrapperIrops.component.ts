@@ -26,7 +26,7 @@ export class WrapperIropsComponent implements OnInit {
 
   ngOnInit() {
     const storeFront = this._translateService.currentLang.toLowerCase();
-    
+
     const reservation = this._globalService.getReservation();
     const { passengers, pnr } = reservation;
     const [firstPassenger] = passengers;
