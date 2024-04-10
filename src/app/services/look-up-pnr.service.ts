@@ -57,7 +57,7 @@ export class LookUpPnrService {
     else */
     switch (flightItineraryType) {
       case FLIGHT_ITINERARY_TYPE.ONEWAY:
-        if (validateIropsFlow(this.reservation, true) && this._adminService.admin.showIrops) {
+        if (validateIropsFlow(this.reservation) && this._adminService.admin.showIrops) {
           this._globalService.setReservation(this.reservation);
     
           this._router.navigate(['/srIrops/iropsView']);
