@@ -88,6 +88,11 @@ export class ResidenceComponent implements OnInit, AfterViewInit {
   }
 
 
+  onBack() {
+    const pagePax = this.currentPassenger.internationFlow.previousPage();
+    this._router.navigate([pagePax || '']);
+  }
+
   onSubmit() {
     this.currentPassenger.residenceInfo = this.formResidence.value;
     this._passengerService.nextPageIntl();

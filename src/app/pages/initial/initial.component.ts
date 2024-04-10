@@ -15,12 +15,12 @@ import { MessagesService } from "@services/messages.service";
 import { PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService } from "@services/devices/";
 import { TypesErrors } from "@enums/errors.enum";
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
-import moment from "moment";
-import { AmCalendarComponent } from '@app/shared/modals/am-calendar/am-calendar.component';
 import { AdvertisingService } from '@app/services/advertising.service';
 import packageJson from 'package.json';
 import { TimerEnum } from '@app/enums/timer.enum';
 import { IropsService } from '@app/services/irops.service';
+import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
+import {ModalDisclaimerUSPersonComponent} from "@modals/modal-disclaimer-usperson/modal-disclaimer-usperson.component";
 
 @Component({
   standalone: true,
@@ -33,16 +33,9 @@ import { IropsService } from '@app/services/irops.service';
   ]
 })
 export class InitialComponent implements OnInit, OnDestroy {
-  changeLangSub: Subscription;
   image = environment.cmsV2;
-  /*image1 = `../../../assets/images/home/Ellipse25Image1.png`;
-  image2 = `../../../assets/images/home/Ellipse2526.png`;
-  title = '';
-  subtitle = '';
-  subtitle2 = '';*/
   languages: Record<string,string> = environment.languages;
   interval: any;
-  cmsSuscribe: Subscription;
   subs: Subscription[] = [];
   slidesLang = [];
   TimerEnum = TimerEnum;
@@ -64,7 +57,7 @@ export class InitialComponent implements OnInit, OnDestroy {
     private _passportReaderServ: PassportReaderDeviceService,
     private _lookUpPnrService: LookUpPnrService,
     private _advertising: AdvertisingService,
-    private _iropsServ: IropsService
+    private _iropsServ: IropsService,
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
