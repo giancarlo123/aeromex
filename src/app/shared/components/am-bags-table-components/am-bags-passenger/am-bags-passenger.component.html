@@ -15,7 +15,7 @@
       />
     </span>
 
-    <div class="animate__animated_1 animate__zoomIn animate__faster d-inline-block">
+    <div *ngIf="passenger.bagsUsed?.length" class="animate__animated_1 animate__zoomIn animate__faster d-inline-block">
                   <span
                     *ngIf="passenger.bagsUsed?.length"
                     class="fs-18px">
