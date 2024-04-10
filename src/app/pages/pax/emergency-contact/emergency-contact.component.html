@@ -12,7 +12,7 @@
     <div class="AMContactEmergency-content">
         <div class="AMContactEmergency-contentIndications">
             <div class="AMContactEmergency-info fs-32px fw-regular lh-48px">
-                <span>{{ 'Verifica tu información de contacto' }}</span>
+                <span>{{ 'ContactInformation.checkContactInformation' | translate }}</span>
                  <div class="AMContactEmergency-mandatory">
                     <img alt="" src="../../../assets/images/infoBlue.svg">
                     <span class="fs-20px opacity-60">{{ 'Obligatorio' }}</span>
@@ -21,7 +21,7 @@
         </div>
         <div class="AMContactEmergency-form">
             <form [formGroup]="contactInfoForm" (ngSubmit)="onSubmit()">
-                <div class="AMContactEmergency-field mt-4">
+                <div class="AMContactEmergency-field mt-4" *ngIf="validateAirUsa">
                     <div class="AMContactEmergency-label">
                     </div>
                     <div class="AMContactEmergency-input-checkbox">
@@ -81,6 +81,8 @@
                   [nameInput]="'contactEmergenPhone'"
                   [label] = "'contactEmergency.phone'"
                   styleInput="width: 24%"
+                  [typeInput]="'number'"
+                  [maxlength]="'10'"
                   (dataPhoneInformation)="setDataPhone($event)"
               >
               </app-phone-input>
