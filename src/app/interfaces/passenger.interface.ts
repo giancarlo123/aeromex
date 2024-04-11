@@ -91,6 +91,7 @@ export interface TimaticInfoInt {
   stayMonth?: string;
   stayYear?: string;
   stayDate?: string;
+  eTA?:boolean
 }
 
 export interface PassengerContactInformationInt {
