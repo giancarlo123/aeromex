@@ -221,7 +221,7 @@ export class InternationFlow {
         returnDate: passenger.paxInfo.timaticInformation.stayDate,
         stayType: 'VACATION'//passenger.paxInfo.timaticInformation.typeStay
       }
-      if (visaInfo.visaEta) {
+      if (visaInfo?.visaEta) {
         postData.travelerInfo._collection[0].timaticInfo.eTA = true;
       }
     }
