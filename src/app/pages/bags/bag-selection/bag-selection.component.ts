@@ -207,8 +207,6 @@ export class BagSelectionComponent implements OnInit {
   checkIn() {
     this._apiService.checkin(this.reservation.flightSummary.cartId, null, null, null, null).subscribe({
       next: (res) => {
-        debugger
-
         const printingBP: BoardingPassResponseInt = {
           pectab: res.boardingPassPrinterInit,
           value: res.boardingPasses,
@@ -218,26 +216,16 @@ export class BagSelectionComponent implements OnInit {
 
         if (res.warnings?.length > 0) {
           let [warning] = res.warnings;
-
-          if (warning?.actionable === "FIX") {
             this._messages.error({
               error: (warning as ErrorInt)
             },
               warning.code,
-              warning.code,
-              { showButton: true }
+              null,
+              { showButton: true,buttonCopy: 'accept' }
             ).finally(() => {
               this._router.navigate(['/home']);
             })
             this._messages.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
-          }
-          else if (warning?.actionable === "CONTINUE") {
-            if (this.reservation.toHavana) {
-              this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
-              });
-            }
-            this.goToBoardingPassPrinter();
-          }
         } else {
           if (this.reservation.toHavana) {
             this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
