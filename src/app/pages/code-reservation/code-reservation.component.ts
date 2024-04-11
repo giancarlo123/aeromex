@@ -5,7 +5,7 @@ import { FinderpnrModalComponent } from '@modals/finderpnr-modal/finderpnr-modal
 import { ApiService } from "@services/api.service";
 import { Router } from '@angular/router';
 import { MessagesService } from '@services/messages.service';
-import { ErrorInt } from '@interfaces/';
+import {ErrorInt, PassportInfoInt} from '@interfaces/';
 import { GlobalsService } from '@services/globals.service';
 import { Subscription } from "rxjs";
 import PNRValdation from '@utils/validations/pnr.validation';
@@ -18,6 +18,8 @@ import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import {AdminService} from "@services/admin.service";
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
+import {BarcodeDeviceService, PassportReaderDeviceService} from "@services/devices";
+import {unsubscribe, validatePNR} from "@app/utils";
 
 @Component({
   standalone: true,
@@ -50,6 +52,8 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
     private formBuilder: FormBuilder,
     private keyboardServ: AmKeyboardService,
     private traslateService: TranslateService,
+    private _barcodeServ: BarcodeDeviceService,
+    private _passportReaderServ: PassportReaderDeviceService,
     private admin: AdminService,
     private _lookUpPnrService: LookUpPnrService
   ) { }
@@ -59,10 +63,11 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
     this.initForm();
     this.global.isMultiFlights = false;
     //this.showModalIrops();
+    this.initDevice();
   }
 
   ngOnDestroy(): void {
-    this.suscribtions.map(x => x.unsubscribe());
+    unsubscribe(this.suscribtions);
     this.keyboardServ.destroy();
   }
 
@@ -74,6 +79,48 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
         PNRValdation.PNRmatch()
       ]]
     });
+  }
+
+  initDevice() {
+    this._barcodeServ.enable();
+    this._passportReaderServ.enable();
+    const barcodeSub = this._barcodeServ.listen().subscribe({
+      next: (pnr) => { this.successReadBarcode(pnr) },
+      error: (err) => {
+        this.message.errorMessage({ title: 'Errror', text: err.toString(), typesError: TypesErrors.PP_SCAN_FAIL })
+      }
+    })
+    this.suscribtions.push(barcodeSub);
+
+    const passportSub = this._passportReaderServ.listen().subscribe({
+      next: (passportInfo) => { this.successReadPassport(passportInfo) },
+      error: (err) => {
+        this.message.errorMessage({ title: 'Errror', text: err.toString(), typesError: TypesErrors.PP_SCAN_FAIL })
+      }
+    });
+    this.suscribtions.push(passportSub);
+
+  }
+
+  successReadBarcode(pnr) {
+    console.log('[Lectura de barcode]',pnr)
+    if (validatePNR(pnr)) {
+      this.apiLookupPNR(pnr);
+    } else {
+      //this._messages.errorMessage({ typesError: TypesErrors.RESERVATION_ERROR_CODE});
+    }
+  }
+
+  successReadPassport(passportInfo: PassportInfoInt) {
+    const firstName = passportInfo.firstName;
+    const lastName = passportInfo.lastName
+    if (!firstName || !lastName) {
+      this.message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
+    } else {
+      this.global.setDataPassportInfoToPnrLookUp(passportInfo)
+      this._passportReaderServ.disable();
+      this.router.navigate(['/find-destination']);
+    }
   }
 
   openCodeInfoModal(): void {
