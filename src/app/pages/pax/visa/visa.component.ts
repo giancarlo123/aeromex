@@ -66,7 +66,7 @@ export class VisaComponent implements OnInit {
   }
 
   initForm() {
-    const visaInfoCapture:VisaInfoCaptureInt = this.currentPassenger?.visaInfoCapture;
+    const visaInfoCapture:VisaInfoCaptureInt = this.currentPassenger?.paxInfo?.visaInfoCaptureInt;
     this.visaForm = this._formBuilder.group({
       type: [visaInfoCapture?.type, [Validators.required]],
       numberVisa: [visaInfoCapture?.numberVisa, [Validators.required]],
@@ -105,7 +105,7 @@ export class VisaComponent implements OnInit {
   }
 
   goToPage(){
-    const passengers = this._passengerService.getPassengerSelection(true);
+    /*const passengers = this._passengerService.getPassengerSelection(true);
     const positionCurrentPassenger = this._passengerService.getPositionCurrentPassenger();
     if( positionCurrentPassenger == (passengers.length - 1)){
       this._router.navigate(['/seat']); //paxVisaInfo
@@ -113,7 +113,7 @@ export class VisaComponent implements OnInit {
       const nextPosition = positionCurrentPassenger + 1;
       this._passengerService.setPositionCurrentPassenger(nextPosition)
       this._router.navigate(['/pax/passportScanned']); //paxVisaInfo
-    }
+    }*/
   }
 
   getCountryByName(name){
@@ -158,8 +158,7 @@ export class VisaComponent implements OnInit {
   }
 
   onSubmit() {
-    this.currentPassenger.visaInfoCapture = this.visaForm.value;
-    //this._passengerService.setPassenger(this.currentPassenger);
+    this.currentPassenger.paxInfo.visaInfoCaptureInt = this.visaForm.value;
     if (this.formCtrl.hasVisa.value) {
       //this._router.navigate(['/pax/timatic']); //paxVisaInfo
     }else if (this.formCtrl.visaEta.value) {
@@ -169,8 +168,8 @@ export class VisaComponent implements OnInit {
         //paxService.updateServerVisaInfo(vm.passengers[vm.currentPassengerIndex]).then(updateVisaInfoSuccess, failedToUpdateVisaInfo);
       }
     }
-
-    this.goToPage();
+    this._passengerService.nextPageIntl();
+    //this.goToPage();
   }
 
   //#endregion Events

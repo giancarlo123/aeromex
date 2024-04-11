@@ -116,10 +116,11 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
     const lastName = passportInfo.lastName
     if (!firstName || !lastName) {
       this.message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
+      return;
     } else {
-      this.global.setDataPassportInfoToPnrLookUp(passportInfo)
       this._passportReaderServ.disable();
-      this.router.navigate(['/find-destination']);
+      this.global.setDataPassportInfoToPnrLookUp(passportInfo);
+      this.lookupPNRDestination();
     }
   }
 
@@ -220,6 +221,22 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
     else {
       this.router.navigate(['']);
     }
+  }
+  lookupPNRDestination() {
+    const {firstName, lastName} = this.global.getDataPassportInfoToPnrLookUp();
+    const from = this.admin.admin.Location//'MEX'
+    const postData = { from, fname: firstName.toLocaleUpperCase(), lname:lastName.toLocaleUpperCase() }
+    this.apiService.lookupPNRByDestination(postData).subscribe({
+      next: this._lookUpPnrService.successLookUpPnr,
+      error: (error: ErrorInt) => {
+        if(this.isCodeError(error?.error?.code)) {
+          this.message.errorMessageDestination({error})
+        } else {
+          this.message.errorMessage({ title: error.error.code, text: error.error.msg })
+        }
+      },
+      complete() { }
+    });
   }
 
   onPNRClear() {
