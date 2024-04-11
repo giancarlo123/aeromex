@@ -447,6 +447,7 @@
       "check_in_complete": "Check-in Concluído",
       "minor": "Menor",
       "bag_document": "Bagagem despachada",
+      "bag_document2":  "bagagem já despachada",
       "no_bag_document": "Sem bagagem despachada",
       "not_eligible": "Não elegível para check-in automático\nPor favor, dirija-se a um agente no balcão",
       "premiere": "Premiere",

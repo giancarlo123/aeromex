@@ -464,6 +464,7 @@
       "check_in_complete": "Volledige check-in",
       "minor": "Minderjarige",
       "bag_document":  "Gecontroleerde bagage",
+      "bag_document2":  "reeds afgegeven bagage-eenheden",
       "no_bag_document": "Geen ingecheckte bagage",
       "not_eligible": "Komt niet in aanmerking voor kiosk-inchecken\n3DuAan4#1612aadpleeg een medewerker aan de balie",
       "premiere":  "Premiere",
