@@ -100,7 +100,7 @@ export class MessagesService {
    opts: OptsErrorModal
    ) {
 
-    const msg = message && message.error?.error?.msg;
+    const msg = message.error?.error?.msg || message.error?.msg;
     const uuid = message && message.error?.error?.uuid;
 
    return this.showErrorMessage({code, uuid, subject, msg, opts});

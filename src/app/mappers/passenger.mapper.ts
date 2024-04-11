@@ -6,18 +6,17 @@ import { GlobalsService } from "@app/services/globals.service";
 export class PassengerMapper {
 
   private checkinResult: CheckInResultInt = {};
+
   constructor() {}
-//todo : revisar si no truena algo
+  //todo : revisar si no truena algo
   checkIn(response: any,reservations: Reservation[]) {
     const reservation = reservations[0]
 
     if (response._warnings && response._warnings._collection && response._warnings._collection.length &&
       response._warnings._collection.length > 0) {
       if (response._warnings._collection[0].msg) {
-        if(this.checkinResult.warnings == undefined){
-          this.checkinResult.warnings = []
-        }
-        this.checkinResult.warnings.push(response._warnings._collection[0].msg);
+        this.checkinResult.warnings = []
+        this.checkinResult.warnings.push(response._warnings._collection[0]);
       }
     }
 

@@ -13,6 +13,7 @@ import {FARES_FAMILY} from "@app/enums";
 import {MessagesService} from "@services/messages.service";
 import {unsubscribe} from "@app/utils";
 import {CodesError, TypesErrors} from "@enums/errors.enum";
+import {environment} from "@env/environment";
 
 @Component({
   standalone: true,
@@ -39,6 +40,7 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
   fareFamily: FARES_FAMILY;
   interval;
   valueDisabledBagTag: boolean = false;
+  show24Format: boolean =  environment.show24Format;
   //#endregion Vars
 
 

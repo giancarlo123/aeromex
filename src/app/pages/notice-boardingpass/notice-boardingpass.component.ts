@@ -1,7 +1,7 @@
 import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import { GlobalsService } from '@services/globals.service';
 import { Router } from '@angular/router';
-import {DestinationModel, Destinations, Passenger, Reservation} from '@app/models';
+import {DestinationModel, Destinations, FlightSummary, Passenger, Reservation} from '@app/models';
 import {Segment} from "@models/cart/segment.model";
 import {AirportsInt, BoardingPassResponseInt, ErrorInt} from "@interfaces/*";
 import {TranslateService} from "@ngx-translate/core";
@@ -35,6 +35,7 @@ export class NoticeBoardingpassComponent implements OnInit{
   reservation: Reservation;
   passengerSelected: Passenger[];
   TimerEnum = TimerEnum;
+  flightSummary:FlightSummary;
 
   @ViewChild('imageRef ', {static: false}) imageRef : ElementRef;
   constructor(
@@ -89,6 +90,7 @@ export class NoticeBoardingpassComponent implements OnInit{
   ngOnInit(): void {
     this.getPassengers(this.global.getPNRLookup());
     this.reservation = this._globalService.getReservation();
+    this.flightSummary = this.reservation.flightSummary
     this.getSeapMap();
   }
   onContinue(): void {

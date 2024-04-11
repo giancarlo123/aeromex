@@ -14,6 +14,8 @@ import { BagsService } from "@services/bags.service";
 import { MessagesService } from "@services/messages.service";
 import { getUniqueId } from "@app/utils";
 import { TimerEnum } from '@app/enums/timer.enum';
+import { TypesErrors } from '@app/enums/errors.enum';
+import { error } from 'console';
 
 @Component({
   selector: 'app-bag-selection',
@@ -134,7 +136,44 @@ export class BagSelectionComponent implements OnInit {
     return !!(passenger.bagStack.find(bag => bag.used || bag.statusBag === StatusBag.REDEEMED_APPLIED || bag.statusBag === StatusBag.PAID))
   }
 
+  goToHomeError() {
+    setTimeout(() => {
+      this._messages.closeError();
+      this._router.navigate(['/home']);
+    }, 5000);
+  }
 
+  checkinFailure(error_) {
+    let typeError;
+    const { error } = error_
+    switch (error.code) {
+      case "204092":
+        typeError = TypesErrors.CHECKIN_OVS_ERROR
+        break;
+      case "204020":
+        typeError = TypesErrors.CHECKIN_ABOVE_AUTHORIZATION_ERROR
+        break;
+      case "12140301":
+        typeError = TypesErrors.CHECKIN_OVI_ERROR
+        break;
+      default:
+        typeError = TypesErrors.CHECKIN_ERROR
+        break;
+    }
+    this._messages.error({
+      error: (error as ErrorInt)
+    },
+      error.code,
+      typeError,
+      { showButton: true }
+    );
+    this._messages.printErrorCard(typeError, error, this.reservation.pnr, this.reservation);
+    this.goToHomeError();
+  }
+
+  goToBoardingPassPrinter() {
+    this._router.navigate(['/printingBoardinPasses']);
+  }
   //#endregion Functions internals
 
   //#region Apis
@@ -168,35 +207,35 @@ export class BagSelectionComponent implements OnInit {
   checkIn() {
     this._apiService.checkin(this.reservation.flightSummary.cartId, null, null, null, null).subscribe({
       next: (res) => {
+        const printingBP: BoardingPassResponseInt = {
+          pectab: res.boardingPassPrinterInit,
+          value: res.boardingPasses,
+          weatherInfo: res.weatherInfo
+        }
+        this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt));
+
         if (res.warnings?.length > 0) {
           let [warning] = res.warnings;
-          this._messages.error({
-            error: (warning as ErrorInt)
-          },
-            warning.code,
-            '',
-            { showButton: true }
-          ).finally(() => {
-            this._router.navigate(['/home']);
-          })
-          this._messages.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
+            this._messages.error({
+              error: (warning as ErrorInt)
+            },
+              warning.code,
+              null,
+              { showButton: true,buttonCopy: 'accept' }
+            ).finally(() => {
+              this._router.navigate(['/home']);
+            })
+            this._messages.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
         } else {
-          console.log('[Checkin]', res);
           if (this.reservation.toHavana) {
             this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
             });
           }
-          const printingBP: BoardingPassResponseInt = {
-            pectab: res.boardingPassPrinterInit,
-            value: res.boardingPasses,
-            weatherInfo: res.weatherInfo
-          }
-          this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt));
-          this._router.navigate(['/printingBoardinPasses']);
+          this.goToBoardingPassPrinter();
         }
       },
       complete: () => { },
-      error: (error) => { }
+      error: (error) => { this.checkinFailure(error) }
     });
   }
 
