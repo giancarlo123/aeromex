@@ -542,6 +542,7 @@
       "check_in_complete": "체크인됨",
       "minor": "체크인됨",
       "bag_document":  "체크한 수하물",
+      "bag_document2":  "개 피스가 이미 드롭되었습니다",
       "no_bag_document": "위탁수하물 없음",
       "not_eligible": "발권기에서 체크인할 수 없습니다. 카운터로 이동하십시오.",
       "premiere":  "Premiere",

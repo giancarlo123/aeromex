@@ -451,6 +451,7 @@
       "check_in_complete": "チェックイン済み",
       "minor": "子供",
       "bag_document":  "受託荷物",
+      "bag_document2":  "受託荷物の預かり済み",
       "no_bag_document": "受託手荷物なし",
       "not_eligible": "キオスクチェックインの対象外, カウンターへどうぞ",
       "premiere":  "Premiere",

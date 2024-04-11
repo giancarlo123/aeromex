@@ -451,6 +451,7 @@
       "check_in_complete": "Enregistrement complet",
       "minor": "Mineure",
       "bag_document":  "Bagages enregistrés",
+      "bag_document2":  "bagages préalablement déposés",
       "no_bag_document": "Aucun bagage enregistré",
       "not_eligible": "Non éligible à l'enregistrement au kiosque\nVeuillez consulter un agent au comptoir",
       "premiere":  "Premiere",
