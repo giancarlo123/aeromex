@@ -232,6 +232,10 @@ export class BagSelectionComponent implements OnInit {
             this._messages.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
           }
           else if (warning?.actionable === "CONTINUE") {
+            if (this.reservation.toHavana) {
+              this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
+              });
+            }
             this.goToBoardingPassPrinter();
           }
         } else {
