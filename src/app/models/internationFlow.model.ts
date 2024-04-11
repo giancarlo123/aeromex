@@ -15,7 +15,7 @@ export class InternationFlow {
     { mcrs: ['RESIDENCE_ADDRESS', 'RESIDENCE_COUNTRY', 'COUNTRY_OF_RESIDENCE'], view: '/pax/residence', order: 4 },
     { mcrs: ['DESTINATION_ADDRESS', 'DESTINATION_ADDRESS_USA'], view: '/pax/destinationAddress', order: 5 },
     { mcrs: ['EMERGENCY_CONTACT', 'EMERGENCY_CONTACT_USA'], view: '/pax/emergency-contact', order: 6 },
-    { mcrs: ['VISA_REQUIRED', 'INFANT_VISA_REQUIRED'], view: '/pax/visa', order: 7 },
+    { mcrs: ['VISA_REQUIRED', 'INFANT_VISA_REQUIRED','DESTINATION_ADDRESS_USA'], view: '/pax/visa', order: 7 },
     { mcrs: ['TIMATIC_STATUS_REQUIRED', 'INFANT_TIMATIC_STATUS_REQUIRED'], view: '/pax/timatic', order: 8 },
   ];
   private missingCheckinRequiredFields: string[];
@@ -40,14 +40,6 @@ export class InternationFlow {
           this.stackViewsInternational.push({ view: flow.view, order, active: order == 1 ? true : false });
           order++;
           break;
-        } else {
-          if (mcr == 'VISA_REQUIRED') {
-            const requiredTimatic = this.mCRFFlow.find(flow => flow.mcrs.find(mrc_ => mrc_ == 'TIMATIC_STATUS_REQUIRED'))
-            if (requiredTimatic) {
-              this.stackViewsInternational.push({ view: flow.view, order, active: order == 1 ? true : false });
-              order++;
-            }
-          }
         }
       }
     });
