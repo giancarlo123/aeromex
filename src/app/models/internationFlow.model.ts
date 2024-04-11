@@ -40,6 +40,14 @@ export class InternationFlow {
           this.stackViewsInternational.push({ view: flow.view, order, active: order == 1 ? true : false });
           order++;
           break;
+        } else {
+          if (mcr == 'VISA_REQUIRED') {
+            const requiredTimatic = this.mCRFFlow.find(flow => flow.mcrs.find(mrc_ => mrc_ == 'TIMATIC_STATUS_REQUIRED'))
+            if (requiredTimatic) {
+              this.stackViewsInternational.push({ view: flow.view, order, active: order == 1 ? true : false });
+              order++;
+            }
+          }
         }
       }
     });
@@ -49,7 +57,7 @@ export class InternationFlow {
   //Función que permite ir a la pagina siguiente del flujo de workFlow
   nextPage() {
     let nameNextPage = '';
-    if(this.stackViewsInternational?.length > 0){
+    if (this.stackViewsInternational?.length > 0) {
       const currentPage = this.stackViewsInternational.find(x => x.active);
       const nextOrderPage = currentPage.order + 1
       currentPage.active = false;
@@ -82,13 +90,13 @@ export class InternationFlow {
     //"dateOfBirth": "2000-11-11",
 
     /* Idea para tratamiento de infante*/
-      let id;
-      if(passenger.paxType == PAX_TYPE.INFANT){
-        id = (passenger as Infant).adultAssociate.id;
+    let id;
+    if (passenger.paxType == PAX_TYPE.INFANT) {
+      id = (passenger as Infant).adultAssociate.id;
 
-      }else{
-        id = passenger.id;
-      }
+    } else {
+      id = passenger.id;
+    }
 
     let postData: PaxCartPnrUpdate = {
       _meta: { class: "CartPNRUpdate" },
@@ -125,26 +133,29 @@ export class InternationFlow {
     }
 
     //contactEmergency
-    if (passenger.paxInfo?.contactEmergency && !passenger.paxInfo?.contactEmergency?.contactEmergencCheck) {
-      postData.travelerInfo._collection[0].emergencyContact = {
-        firstName: passenger.paxInfo?.contactEmergency.contactEmergencyName,
-        lastName: "lastName",
-        phone: {
-          meta: { class: "Phone" },
-          type: "mobile",
-          country: passenger.paxInfo?.contactEmergency.contactEmergenCountryCode,
-          number: passenger.paxInfo?.contactEmergency.contactEmergenPhone
-        },
-        relationship: passenger.paxInfo?.contactEmergency.contactEmergenRelationship,
-        country: passenger.paxInfo?.contactEmergency.contactEmergenCountryCode
+    if (passenger.paxInfo?.contactEmergency) {
+      if(!passenger.paxInfo?.contactEmergency?.contactEmergencCheck){
+        postData.travelerInfo._collection[0].emergencyContact = {
+          firstName: passenger.paxInfo?.contactEmergency.contactEmergencyName,
+          lastName: "lastName",
+          phone: {
+            meta: { class: "Phone" },
+            type: "mobile",
+            country: passenger.paxInfo?.contactEmergency.contactEmergenCountryCode,
+            number: passenger.paxInfo?.contactEmergency.contactEmergenPhone
+          },
+          relationship: passenger.paxInfo?.contactEmergency.contactEmergenRelationship,
+          country: passenger.paxInfo?.contactEmergency.contactEmergenCountryCode
+        }
+        delete postData.travelerInfo._collection[0].declinedEmergencyContact;
       }
-      delete postData.travelerInfo._collection[0].declinedEmergencyContact;
-    }else{
-      postData.travelerInfo._collection[0].declinedEmergencyContact = true;
+      else {
+        postData.travelerInfo._collection[0].declinedEmergencyContact = true;
+      }
     }
 
     //travelDocument
-    if (passenger.paxInfo?.passportDocument) {
+    if (passenger.paxInfo?.passportDocument && passenger.paxInfo?.passportDocument?.passportScanned) {
       postData.travelerInfo._collection[0].travelDocument = {
         _meta: { class: "TravelDocument" },
         documentNumber: passenger.paxInfo?.passportDocument.documentNumber,
@@ -171,9 +182,8 @@ export class InternationFlow {
     }
 
     //visa
-    if (passenger.paxInfo?.visaInfoCaptureInt) {
-      postData.travelerInfo._collection[0].visaInfo = {
-        type: `${passenger.paxInfo.visaInfoCaptureInt.type}`,
+    /*
+     type: `${passenger.paxInfo.visaInfoCaptureInt.type}`,
         numberVisa: `${passenger.paxInfo.visaInfoCaptureInt.numberVisa}`,
         broadcastDateDay: `${passenger.paxInfo.visaInfoCaptureInt.broadcastDateDay}`,
         broadcastDateM: `${passenger.paxInfo.visaInfoCaptureInt.broadcastDateM}`,
@@ -181,24 +191,46 @@ export class InternationFlow {
         expirationDateDd: `${passenger.paxInfo.visaInfoCaptureInt.expirationDateDd}`,
         expirationDateMo: `${passenger.paxInfo.visaInfoCaptureInt.expirationDateMo}`,
         expirationDateYe: `${passenger.paxInfo.visaInfoCaptureInt.expirationDateYe}`,
-        issuingCity: `${passenger.paxInfo.visaInfoCaptureInt.issuingCityCode}`,
+        //issuingCity: `${passenger.paxInfo.visaInfoCaptureInt.issuingCityCode}`,
         destinationCountry: `${passenger.paxInfo.visaInfoCaptureInt.destinationCountry}`,
         hasVisa: passenger.paxInfo.visaInfoCaptureInt.hasVisa,
         visaEta: passenger.paxInfo.visaInfoCaptureInt.visaEta,
         broadcastDate: `${passenger.paxInfo.visaInfoCaptureInt.broadcastDate}`,
         expirationDate: `${passenger.paxInfo.visaInfoCaptureInt.expirationDate}`,
+     */
+    const visaInfo = passenger.paxInfo?.visaInfoCaptureInt;
+    if (visaInfo?.numberVisa) {
+      postData.travelerInfo._collection[0].visaInfo = {
+        _meta: { class: 'VisaInfo' },
+        number: passenger.paxInfo.visaInfoCaptureInt.numberVisa,
+        issueCity: passenger.paxInfo.visaInfoCaptureInt.issuingCity,
+        issueDate: passenger.paxInfo.visaInfoCaptureInt.broadcastDate,
+        applicableCountryCode: passenger.paxInfo.visaInfoCaptureInt.destinationCountryCode,
+        birthPlace: passenger.paxInfo.passportDocument.issuingCountryCode,
+        expirationDate: passenger.paxInfo.visaInfoCaptureInt.expirationDate
       }
     }
 
+
     //timatic
-    if (passenger.paxInfo?.timaticInformation) {
-      postData.travelerInfo._collection[0].timaticInfo = {
-        typeStay: passenger.paxInfo.timaticInformation.typeStay,
+    /**
+     *  typeStay: passenger.paxInfo.timaticInformation.typeStay,
         countryResidence: passenger.paxInfo.timaticInformation.countryResidenceCode,
         stayDay: passenger.paxInfo.timaticInformation.stayDay,
         stayMonth: passenger.paxInfo.timaticInformation.stayMonth,
         stayYear: passenger.paxInfo.timaticInformation.stayYear,
-        stayDate: passenger.paxInfo.timaticInformation.stayDate
+        stayDate: passenger.paxInfo.timaticInformation.stayDate,
+     */
+    if (passenger.paxInfo?.timaticInformation) {
+      postData.travelerInfo._collection[0].timaticInfo = {
+        _meta: {class: 'TimaticInfo'},
+        documentType: 1,
+        residencyCountry: passenger.paxInfo.timaticInformation.countryResidenceCode,
+        returnDate: passenger.paxInfo.timaticInformation.stayDate,
+        stayType: 'VACATION'//passenger.paxInfo.timaticInformation.typeStay
+      }
+      if (visaInfo.visaEta) {
+        postData.travelerInfo._collection[0].timaticInfo.eTA = true;
       }
     }
 

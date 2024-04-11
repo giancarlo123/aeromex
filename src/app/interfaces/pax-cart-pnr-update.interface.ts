@@ -31,8 +31,8 @@ interface Collection {
   emergencyContact?: EmergencyContact
   travelDocument?: TravelDocument
   phones?: Phones
-  visaInfo?:VisaInfoCaptureInt
-  timaticInfo?:TimaticInfoInt
+  visaInfo?:VisaInfoCapture
+  timaticInfo?:TimaticInfo
   declinedEmergencyContact?:boolean
 }
 
@@ -96,4 +96,23 @@ interface CollectionBookingClasses {
   bookingCabin: string
   passengerId: string
   flight: string
+}
+
+interface VisaInfoCapture{
+  _meta: Meta
+  number?: string,
+  issueCity?: string,
+  issueDate?: string,
+  applicableCountryCode?: string,
+  birthPlace?: string,
+  expirationDate?:  string
+}
+
+interface TimaticInfo{
+  _meta: Meta
+  stayType?: string,
+  documentType?: number,
+  residencyCountry?: string,
+  returnDate?: string
+  eTA?: boolean
 }
