@@ -38,7 +38,7 @@
     <div class="animate__animated animate__fadeInRight animate__faster border-AMFlightInfo-left"
       >
       <div class="opacity-50 fs-22px">{{"flightInfo.board" | translate}}</div>
-      <div class="fs-42px">{{ boarding  || 'N/A' }}</div>
+      <div class="fs-42px">{{ boarding  | HourTo24FromAMPM: show24Format }}</div>
     </div>
 
   </div>

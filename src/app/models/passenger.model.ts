@@ -76,7 +76,6 @@ export class Passenger {
   public redressNumber: string;
   public savedEmails: string[];
   public ssrRemarks: any;
-  public visaInfoCapture: VisaInfoCaptureInt;
   public internationFlow: InternationFlow
   public hasInfant:boolean;
   public residenceInfo:ResidenceInfo
@@ -208,7 +207,6 @@ export class Passenger {
         this.internationFlow = new InternationFlow(passenger.missingCheckinRequiredFields);
         this.hasInfant = passenger.infant ? true : false;
       }
-
       // SSR Remarks
     }
   }

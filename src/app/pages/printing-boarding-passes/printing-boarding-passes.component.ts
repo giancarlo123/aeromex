@@ -14,6 +14,7 @@ import { Subscription} from 'rxjs';
 import { MessagesService } from '@app/services/messages.service';
 import { unsubscribe } from '@app/utils';
 import { FARES_FAMILY } from '@app/enums';
+import {environment} from "@env/environment";
 
 @Component({
   standalone: true,
@@ -44,6 +45,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   passengerSelected: Passenger[];
   fareFamily: FARES_FAMILY;
   valueDisabledBagTag: boolean = false;
+  show24Format: boolean =  environment.show24Format;
   interval;
   //#endregion Vars
 
@@ -80,8 +82,8 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
     this.dataBoardingPass = this._globalService.getBoardingPassPrinter() as BoardingPassResponseInt;
     console.log('[dataBoardingPass]', this.dataBoardingPass);
     if (this.dataBoardingPass) {
-      this.showPrintingBoardingPasess = true;
       this.boarginPassesInfo.total = this.dataBoardingPass.value.length;
+      this.showPrintingBoardingPasess = this.boarginPassesInfo.total > 0;
       this.ATBDevice.load(this.dataBoardingPass.pectab);
       this.ATBDevice.print(this.dataBoardingPass.value);
       this.printBoardinPasses();

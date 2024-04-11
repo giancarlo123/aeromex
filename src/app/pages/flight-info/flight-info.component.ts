@@ -55,7 +55,8 @@ export class FlightInfoComponent implements OnInit {
   passengersList: any;
   @ViewChild('imageRef ', { static: false }) imageRef: ElementRef;
   TimerEnum = TimerEnum;
-  boarding: Date = null;
+  boarding: string = null;
+  show24Format: boolean =  environment.show24Format;
   departureDateTime:Date;
   constructor(
     private router: Router,
@@ -103,7 +104,7 @@ export class FlightInfoComponent implements OnInit {
 
       this.flight = `${this.flightSummary.flightNumber}`
       this.showMessageGroudAndTSA()
-      this.boarding = this.getDateAbordingSeg()
+      this.boarding =  this.flightSummary.boardingTime;
     }
     this.departureDateTime = this.flightSummary.departureDateTime;
     this.status = this.flightSummary.flightStatus.replace('_', ' ')

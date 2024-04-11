@@ -26,6 +26,7 @@ export const environment = {
     'zh-CN': '中文',
     'kr-KR': '한국어'
   },
+  show24Format: true,
   isAM: true,
 };
 /*

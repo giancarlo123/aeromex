@@ -1,11 +1,11 @@
 @import 'variables';
 
 .AmBagsPassenger-container {
-  width: calc(100% - 20px);
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
+  width: 100%;
 
   .AmBagsPassenger-detail {
     overflow: hidden;

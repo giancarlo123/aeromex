@@ -13,7 +13,7 @@ import { CommonModule } from "@angular/common";
 import {unsubscribe, validatePNR} from '@utils/index'
 import { MessagesService } from "@services/messages.service";
 import { PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService } from "@services/devices/";
-import { TypesErrors } from "@enums/errors.enum";
+import {CodesError, TypesErrors} from "@enums/errors.enum";
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import { AdvertisingService } from '@app/services/advertising.service';
 import packageJson from 'package.json';
@@ -21,6 +21,7 @@ import { TimerEnum } from '@app/enums/timer.enum';
 import { IropsService } from '@app/services/irops.service';
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {ModalDisclaimerUSPersonComponent} from "@modals/modal-disclaimer-usperson/modal-disclaimer-usperson.component";
+import {AdminService} from "@services/admin.service";
 
 @Component({
   standalone: true,
@@ -58,6 +59,7 @@ export class InitialComponent implements OnInit, OnDestroy {
     private _lookUpPnrService: LookUpPnrService,
     private _advertising: AdvertisingService,
     private _iropsServ: IropsService,
+    private _admin:  AdminService,
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
@@ -153,10 +155,11 @@ export class InitialComponent implements OnInit, OnDestroy {
     const lastName = passportInfo.lastName
     if (!firstName || !lastName) {
       this._messages.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
+      return;
     } else {
-      this._globalService.setDataPassportInfoToPnrLookUp(passportInfo)
       this._passportReaderServ.disable();
-      this._router.navigate(['/find-destination']);
+      this._globalService.setDataPassportInfoToPnrLookUp(passportInfo);
+      this.lookupPNRDestination();
     }
   }
   //#endregion Functions internals
@@ -234,6 +237,25 @@ export class InitialComponent implements OnInit, OnDestroy {
         this.environmentApi = resp.environment
       }
     })
+  }
+  isCodeError(code: string): code is CodesError {
+    return Object.values(CodesError).includes(code as CodesError);
+  }
+  lookupPNRDestination() {
+    const {firstName, lastName} = this._globalService.getDataPassportInfoToPnrLookUp();
+    const from = this._admin.admin.Location//'MEX'
+    const postData = { from, fname: firstName.toLocaleUpperCase(), lname:lastName.toLocaleUpperCase() }
+    this._apiService.lookupPNRByDestination(postData).subscribe({
+      next: this._lookUpPnrService.successLookUpPnr,
+      error: (error: ErrorInt) => {
+        if(this.isCodeError(error?.error?.code)) {
+          this._messages.errorMessageDestination({error})
+        } else {
+          this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
+        }
+      },
+      complete() { }
+    });
   }
 
 }
