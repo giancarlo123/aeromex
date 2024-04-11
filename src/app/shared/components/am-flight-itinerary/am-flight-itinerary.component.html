@@ -11,17 +11,21 @@
     </div>
     <div class="mx-3">
       <div class="AMFlightInfo-seperatator">
-        <div class="AMFlightInfo-cirle-dot"></div>
+        <div class="AMFlightInfo-cirle-dot" [ngClass]="{ 'AMFlightInfo-cirle-dot--dark': isDarkTheme }"></div>
 
         <div style="width: 350px; display: flex;">
-          <div class="AMFlightInfo-line">
-              <span class="AMFlightInfo-circle-conexion" *ngIf="!isNonStop">
+          <div class="AMFlightInfo-line" [ngClass]="{ 'AMFlightInfo-line--dark': isDarkTheme }">
+              <span
+                class="AMFlightInfo-circle-conexion"
+                *ngIf="!isNonStop"
+                [ngClass]="{ 'AMFlightInfo-circle-conexion--dark': isDarkTheme }"
+              >
                 {{ segments.length -1 }}
               </span>
           </div>
 
         </div>
-        <div class="AMFlightInfo-cirle-dot"></div>
+        <div class="AMFlightInfo-cirle-dot" [ngClass]="{ 'AMFlightInfo-cirle-dot--dark': isDarkTheme }"></div>
 
       </div>
       <div class="text-center fs-22px" *ngIf="!isNonStop">

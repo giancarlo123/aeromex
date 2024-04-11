@@ -24,7 +24,7 @@ import { AmRowSeatComponent } from '@components/am-row-seat/am-row-seat.componen
 import { AmColumnSeatComponent } from '@components/am-column-seat/am-column-seat.component';
 import { WaitModalComponent } from '@modals/wait-modal/wait-modal.component';
 import { AmSelectPassengerComponent } from '@components/am-select-passenger/am-select-passenger.component'
-import { AMPMPipe, LocalizedDatePipe, LoyaltyProgramsPipe } from '@pipes/loyalty-programs.pipe';
+import {AMPMPipe, HourTo24FromAMPMDatePipe, LocalizedDatePipe, LoyaltyProgramsPipe} from '@pipes/loyalty-programs.pipe';
 import { ShortUUIDPipe } from '@pipes/short-uuid.pipe';
 import { AmShowVideoComponent } from './components/am-show-video/am-show-video.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -135,6 +135,7 @@ import { ModalDisclaimerUSPersonComponent } from './modals/modal-disclaimer-uspe
     AmImageComponent,
     BagsModalComponent,
     AMPMPipe,
+    HourTo24FromAMPMDatePipe,
     AmBagsTableCarryonComponent,
     AmBagDetailCarryonComponent,
     AmBagPriceCarryonComponent,
@@ -260,6 +261,7 @@ import { ModalDisclaimerUSPersonComponent } from './modals/modal-disclaimer-uspe
         AmSeatPlaneComponent,
         MagnifyVideoModalComponent,
         LocalizedDatePipe,
+        HourTo24FromAMPMDatePipe,
         AmFlightStatusPipe,
         BannerIropsFlightInfoComponent,
         AmButtonCalendarComponent,

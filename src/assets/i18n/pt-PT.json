@@ -97,11 +97,11 @@
     "MF": "Xiamen Airlines"
   },
   "flightInfoselect": {
-    "section": "",
-    "eligible": "",
-    "flight": "",
-    "exit": "",
-    "return": ""
+    "section": "Seleção de voo",
+    "eligible": "Você é elegível para fazer check-in em mais de um voo.",
+    "flight": "Primeiro voo segundo voo.",
+    "exit": "Voo de Saída",
+    "return": "Voo de Retorno"
   },
   "privacyPolicy": "Política de Privacidade",
   "continue": "CONTINUAR",
@@ -659,6 +659,9 @@
   },
   "usPerson": {
     "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
+    "havanaBanner1": "Important",
+    "havanaBanner2": "According to sanctions regulations, anyone who engages in any travel-related transactions without authorization from a general or specific license is in violation of the regulations and may face civil and criminal penalties.",
+
     "havanaMng1": "Travel to Cuba for tourist activities remains prohibited by statute.",
     "havanaMng2": "People from the US cannot travel for tourism and will have to justify the reason for their travel.",
     "havanaMng3": "The U.S. Department of the Treasury’s Office of Foreign Assets Control (OFAC) has issued general licenses for 12 categories of travel. Individuals are not required to obtain licenses from OFAC if their respective travel is covered by a general license.",
