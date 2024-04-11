@@ -5,7 +5,8 @@
       <div class="th">
         {{ "bagsSelection.table.headers.passenger" | translate }}
       </div>
-      <div *ngIf="hasRedeeme" class="th"></div><!-- beneficio -->
+      <div *ngIf="hasRedeeme" class="th thRedeem">
+      </div><!-- beneficio -->
       <div
         class="th"
         *ngIf="isReviewBags"
@@ -30,7 +31,7 @@
     <app-am-scroll [scrollSpeed]="1.5">
       <div class="AmBagsTable-body">
         <div *ngFor="let item of passengers" class="tr">
-          <div class="td">
+          <div class="td" [ngClass]="{ 'tdHasRedeem' : item.hasRedeeme }">
             <am-bags-passenger class="w-100"
               [passenger]="item"
             >

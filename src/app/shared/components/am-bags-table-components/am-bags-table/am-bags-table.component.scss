@@ -1,15 +1,15 @@
 
-.AmBagsTable{
+.AmBagsTable {
   color: white;
   width: 100%;
 
-  .AmBagsTable-content{
+  .AmBagsTable-content {
     height: 315px;
     overflow-y: clip;
     position: relative;
     width: 100%;
 
-    .AmBagsTable-header{
+    .AmBagsTable-header {
       align-items: center;
       display: flex;
       gap: 32px;
@@ -17,7 +17,7 @@
       justify-content: space-between;
       width: 100%;
 
-      .th{
+      .th {
         align-items: center;
         color: #FFF;
         display: flex;
@@ -34,12 +34,12 @@
         width: 40%;
 
 
-        &:not(:nth-child(1)){
+        &:not(:nth-child(1)) {
           justify-content: center;
           position: relative;
           width: 30%;
 
-          &::before{
+          &::before {
             background-color: rgba(255, 255, 255, 0.05);
             border-radius: 5px 5px 0px 0px;
             content: "";
@@ -51,21 +51,29 @@
           }
         }
 
-        &:last-child{
+        &:last-child {
           justify-content: center;
           position: relative;
           width: 20%;
         }
+      }
 
+      .thRedeem {
+        position: relative;
+        width: 30%;
+
+        &::before {
+          content: none !important;
+        }
       }
 
     }
 
-    .AmBagsTable-body{
+    .AmBagsTable-body {
       width: 100%;
       height: 270px;
 
-      .tr{
+      .tr {
         align-items: center;
         background: rgba(255, 255, 255, 0.05);
         display: flex;
@@ -75,11 +83,11 @@
         justify-content: space-between;
         width: 100%;
 
-        &:last-child{
+        &:last-child {
           margin-bottom: 0px;
         }
 
-        .td{
+        .td {
           align-items: center;
           display: flex;
           flex-wrap: wrap;
@@ -88,16 +96,20 @@
           padding: 10px 30px;
           width: 40%;
 
-          &:not(:nth-child(1)){
+          &:not(:nth-child(1)) {
             justify-content: center;
             width: 30%;
           }
 
-          &:last-child{
+          &:last-child {
             justify-content: center;
             position: relative;
             width: 20%;
           }
+        }
+
+        .tdHasRedeem {
+          padding: 10px 10px 10px 30px;
         }
       }
 
@@ -112,7 +124,7 @@
     gap: 32px;
     height: 85px;
     justify-content: space-between;
-    margin-top: 40px;
+    margin-top: 15px;
     width: 100%;
 
     .tf{

@@ -193,7 +193,7 @@ export class ReviewSeatsComponent implements OnInit {
     let response: any
     seatDistributionCollection.map(x => {
       x.columns.map(y => {
-        if (y.code == this.seatMap[0].seatMap[seat.code].column) {
+        if (y.code == this.seatMap[0]?.seatMap[seat.code]?.column) {
           response = { code: y.code, type: y.seatCharacteristics }
         }
       })

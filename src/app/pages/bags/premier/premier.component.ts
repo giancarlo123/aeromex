@@ -169,9 +169,7 @@ export class PremierComponent implements OnInit {
 
     if (typeModal) {
       modalRef.result
-        .then((res)=>{
-          console.log('es si');
-
+        .then((res) => {
           if (res?.buyMore) {
             this.showBags25Kg = true;
           }else {
