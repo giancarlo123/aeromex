@@ -19,7 +19,7 @@
       </div>
     </div>
   </div>
-  <div class="AMFlightInfo-segment">
+  <!--<div class="AMFlightInfo-segment">
     <div class="text-center opacity-50 fs-22px mb-4" *ngIf="selectedTrip?.stops?.length > 0">
       <span> Duration - 6h 5m</span>
     </div>
@@ -52,7 +52,11 @@
         <div class="fs-22px my-3">{{ selectedTrip?.arrivalAirport }}</div>
       </div>
     </div>
-  </div>
+  </div>-->
+
+  <app-am-flight-itinerary [segments]="flightSummary.segments"
+                           [isDarkTheme]="true"
+  ></app-am-flight-itinerary>
 
   <div class="text-center aling-bp-box">
     <div class="mess-bp-box text-center text-24-regular">

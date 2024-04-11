@@ -3,6 +3,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { LoyaltyPrograms } from '@models/index';
 import { TranslateService } from '@ngx-translate/core';
 import { languagesPipe } from '@utils/constants/languagesPipe'
+import moment from "moment/moment";
 @Pipe({
   name: 'loyaltyPrograms'
 })
@@ -42,5 +43,28 @@ export class LocalizedDatePipe implements PipeTransform {
    const lang = languagesPipe[this.translateService.currentLang];
     const datePipe = new DatePipe( lang );
     return value? datePipe.transform(value, format) : 'N/A';
+  }
+}
+
+
+@Pipe({
+  name: 'HourTo24FromAMPM',
+  pure: false,
+})
+export class HourTo24FromAMPMDatePipe implements PipeTransform {
+  constructor() {}
+
+  transform(value: string, apply = true): string {
+    let dateFormat = 'N/A';
+    const date = moment(value, ["h:mm A"]);
+    if (date.isValid())
+      if(value  && apply) {
+        dateFormat = date.format("HH:mm");
+      }
+      else {
+        if (!apply && value)
+          dateFormat = value;
+      }
+    return dateFormat;
   }
 }

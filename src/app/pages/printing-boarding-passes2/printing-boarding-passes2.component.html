@@ -33,7 +33,7 @@
         {{ 'boardingPasses.flightBoarding' | translate }}
       </p>
       <p>
-        {{ flightSummary.boardingTime }}
+        {{ flightSummary.boardingTime | HourTo24FromAMPM: show24Format }}
       </p>
     </div>
     <div *ngIf="dataBoardingPass?.weatherInfo">

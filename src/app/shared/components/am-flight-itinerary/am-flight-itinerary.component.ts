@@ -10,6 +10,7 @@ import {Segment} from "@models/cart/segment.model";
 export class AmFlightItineraryComponent implements OnInit {
   @Input('segments') segmentsModel: Segments;
   @Input() showDuration: boolean = true;
+  @Input() isDarkTheme: boolean = false
   segments:Array<BookedSegmentInt> = null;
   isNonStop: boolean = true;
   connections: string = ''
