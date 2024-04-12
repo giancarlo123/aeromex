@@ -235,7 +235,9 @@ export class BagSelectionComponent implements OnInit {
         }
       },
       complete: () => { },
-      error: (error) => { this.checkinFailure(error) }
+      error: (error) => {
+        this.checkinFailure(error)
+      }
     });
   }
 
