@@ -5,7 +5,7 @@
 <div class="Passport text-am-white" [appAmInactive]="'xxl'">
   <div class="Passport-container">
     <div class="Passport-title fs-64px">
-      {{ "visaInfo.infoPass" | translate }} {{currentPassenger?.firstName}}
+      {{ "visa.infoPass" | translate }} {{currentPassenger?.firstName}}
     </div>
     <div class="Passport-description fs-28px fw-light-x lh-38px">
       {{ "scanPassportInfo.revInfoPass" | translate }}
@@ -111,7 +111,7 @@
             <am-select-form
             [errorRequired]="'paxForms.destinationAddress.addressDestination'"
             [formControlName]= "'nationality'"
-            [label] = "'passport.nationality '"
+            [label] = "'passport.nationality'"
             [placeholder]="'passport.nationality'"
             [textControl]="formCtrl.nationality"
             [optionsSelect]="optionsSelect"
@@ -120,7 +120,7 @@
             ></am-select-form>
 
             <am-date-form
-            [label]="'visaInfo.expirationDate'"
+            [label]="'visa.expirationDate'"
             [formGroup]="passportForm"
             [textControlDay]="formCtrl.expDay"
             [nameInputDay]="'expDay'"

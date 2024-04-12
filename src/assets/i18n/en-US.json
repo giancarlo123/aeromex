@@ -514,7 +514,8 @@
     "info-capture-content-text": "You must scan your passport so that it is a verified document.",
     "info-capture-content-text2": "If you enter your information manually, it must be validated in a counter.",
     "info-footer-retry": "TRY AGAIN",
-    "info-footer-retry-capture": "ENTER MANUALLY"
+    "info-footer-retry-capture": "ENTER MANUALLY",
+    "expirationDate": "Expiration date"
 
   },
 
