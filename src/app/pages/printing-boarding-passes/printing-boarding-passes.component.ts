@@ -1,4 +1,4 @@
-import {Component, ElementRef, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
 import { BoardingPassResponseInt, ErrorInt } from '@app/interfaces';
 import { Airports, FlightSummary, Passenger, Reservation } from '@app/models';
@@ -12,9 +12,10 @@ import { ATBPrinterDeviceService } from "@services/devices";
 import { CodesError, TypesErrors } from '@app/enums/errors.enum';
 import { Subscription} from 'rxjs';
 import { MessagesService } from '@app/services/messages.service';
-import { unsubscribe } from '@app/utils';
+import {scheduleChange, unsubscribe} from '@app/utils';
 import { FARES_FAMILY } from '@app/enums';
 import {environment} from "@env/environment";
+import {AdminService} from "@services/admin.service";
 
 @Component({
   standalone: true,
@@ -31,7 +32,6 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
 
   //#region Vars
   showPrintingBoardingPasess = false;
-  showHeader = false;
   showFooter = false;
   language: string = '';
   reservation: Reservation;
@@ -58,6 +58,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
     private _passengerService: PassengerService,
     private ATBDevice: ATBPrinterDeviceService,
     private message: MessagesService,
+    private _admin: AdminService,
   ) { }
 
   ngOnInit() {
@@ -74,13 +75,13 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   //#region Functions internals
 
   initPage() {
-    this.getValueAvailabilityBagTag()
     this.reservation = this._globalService.getReservation();
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.flightSummary = this.reservation.flightSummary;
     this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
     this.dataBoardingPass = this._globalService.getBoardingPassPrinter() as BoardingPassResponseInt;
     console.log('[dataBoardingPass]', this.dataBoardingPass);
+    this.getValueAvailabilityBagTag();
     if (this.dataBoardingPass) {
       this.boarginPassesInfo.total = this.dataBoardingPass.value.length;
       this.showPrintingBoardingPasess = this.boarginPassesInfo.total > 0;
@@ -219,9 +220,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   }
 
   getValueAvailabilityBagTag(){
-    this._globalService.disableBagsFlow$.subscribe(value => {
-      this.valueDisabledBagTag = value;
-    })
+    return this.valueDisabledBagTag = scheduleChange(this.flightSummary, this._admin.admin.Location);
   }
   //#endregion Printer Events
 
