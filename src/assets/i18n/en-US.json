@@ -475,7 +475,50 @@
   "recidivism": {
     "recidivism": "Recidivism"
   },
-  "visaInfo": {
+
+
+  "passport": {
+    "Residence": "Residence",
+    "Country": "Country",
+    "Nationality": "Nationality",
+    "enter_residence_country": "Enter country of residence",
+    "select_residence_country": "Select country from below",
+    "no_match_residence_country": "No matching country",
+    "emergency_contact_area_code": "Emergency contact country code",
+    "contact_info_area_code": "Country code for passenger contact",
+    "enter_area_code": "Enter country code",
+    "select_area_code": "Select country code from below",
+    "no_match_area_code": "No matching country code",
+    "passport_issuing_country_title": "Passport Issuing Country",
+    "enter_issuing_country": "Enter issuing country",
+    "select_issuing_country": "Select issuing country from below",
+    "enter_nationality": "Enter nationality",
+    "select_nationality": "Select nationality from below",
+    "no_match_nationality": "No matching nationality",
+    "emergency_applies_to_all": "This contact applies to all passengers",
+    "emergence_contact": "Emergency Contact",
+    "emergence_contact.skip_prompt": "Would you like to add an emergency contact information?",
+    "enter_info_manually": "Enter information manually",
+    "ktn": "KTN Number",
+    "indications": "Enter your passport data faster, easier and with more safety by simply scanning it",
+    "scan_passport": "Scan passport",
+    "capture_passport": "Enter data manually",
+    "step-scan-passport": "Scanning passport",
+    "step-success-scan-passport": "Success",
+    "step-error-scan-passport": "Error",
+    "info-success-title": "Verified passport",
+    "info-no-verified-title": "Passport not verified",
+    "info-success-content-text": "Your passport has been scanned successfully and now it is a verified passport, ",
+    "info-success-content-text-strong": "expediting your boarding.",
+    "info-success-content-text2": "If any data is incorrect, you can scan your passport again.",
+    "info-capture-content-text": "You must scan your passport so that it is a verified document.",
+    "info-capture-content-text2": "If you enter your information manually, it must be validated in a counter.",
+    "info-footer-retry": "TRY AGAIN",
+    "info-footer-retry-capture": "ENTER MANUALLY"
+
+  },
+
+  "visa": {
     "infoPass": "Information about",
     "revInfoVisa": "Please review and complete the required information.",
     "subTitle": "Visa Information",
