@@ -21,7 +21,7 @@
       name="passengers"
       (click)="onSelect(passanger)" />
     <span class="am-checkbox-icon"></span>
-    <div class="am-label w-100">
+    <div class="am-label w-100" [ngClass]="{ 'd-flex flex-column gap-2' : !passanger.isEligibleToCheckin }">
       <div >
         <div
           class="am-information-club"
@@ -93,8 +93,8 @@
             passanger.frequentFlyerNumber }}
         </p>
       </div>-->
-      <div *ngIf="!passanger.isEligibleToCheckin">
-        <p class="fs-18px text-am-light-gray text-am-red">
+      <div *ngIf="!passanger.isEligibleToCheckin" class="fs-18px text-am-red text-wrap">
+        <p>
           {{ 'passengerSelection.passengerButton.not_eligible' | translate }}
         </p>
       </div>
