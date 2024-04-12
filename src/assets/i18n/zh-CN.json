@@ -513,7 +513,8 @@
     "relationship": "与填写人关系",
     "country": "国家/地区",
     "phone": "电话号码",
-    "nameContact": "联络人姓名"
+    "nameContact": "联络人姓名",
+    "emergency": "紧急信息"
   },
   "ContactInformation": {
     "email": "电子邮箱",

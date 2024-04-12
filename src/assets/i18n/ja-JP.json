@@ -516,7 +516,8 @@
     "relationship": "関係",
     "country": "国",
     "phone": "電話番号",
-    "nameContact": "連絡先"
+    "nameContact": "連絡先",
+    "emergency": "緊急情報"
   },
   "ContactInformation": {
     "email": "メールアドレス",
