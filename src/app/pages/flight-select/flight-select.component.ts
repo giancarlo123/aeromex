@@ -154,7 +154,7 @@ export class FlightSelectComponent implements OnInit {
   }
 
   loadImage(arrival: DestinationModel) {
-    const image = arrival.secondaryImage.slice(5);
+    const image = arrival?.secondaryImage?.slice(5);
     if (this.imageRef) {
       this.imageRef.nativeElement.src = `${environment.cmsUrl}/${image}`;
     }
