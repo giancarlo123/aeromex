@@ -22,6 +22,7 @@ export class PassengerMapper {
 
     this.checkinResult.mustOfferOverbooking = response.mustOfferOverbooking;
     this.checkinResult.boardingPasses = []
+    this.checkinResult.notOkToBoard = [];
 
     let checkedInCarts = response.checkedInCarts._collection;
     if (checkedInCarts && checkedInCarts.length && checkedInCarts.length > 0) {

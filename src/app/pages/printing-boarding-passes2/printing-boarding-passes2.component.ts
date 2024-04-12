@@ -11,9 +11,10 @@ import {BoardingPassResponseInt, ErrorInt} from "@interfaces/*";
 import {Subscription} from "rxjs";
 import {FARES_FAMILY} from "@app/enums";
 import {MessagesService} from "@services/messages.service";
-import {unsubscribe} from "@app/utils";
+import {scheduleChange, unsubscribe} from "@app/utils";
 import {CodesError, TypesErrors} from "@enums/errors.enum";
 import {environment} from "@env/environment";
+import {AdminService} from "@services/admin.service";
 
 @Component({
   standalone: true,
@@ -47,10 +48,10 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
   constructor(
     private _router: Router,
     private _globalService: GlobalsService,
-    private _traslateService: TranslateService,
     private _apiService: ApiService,
     private _passengerService: PassengerService,
     private _messages: MessagesService,
+    private _admin:AdminService,
   ) { }
 
   ngOnInit(): void {
@@ -63,12 +64,12 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
   }
 
   initPage() {
-    this.getValueAvailabilityBagTag()
     this.reservation = this._globalService.getReservation();
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.flightSummary = this.reservation.flightSummary;
     this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
     this.dataBoardingPass = this._globalService.getBoardingPassPrinter() as BoardingPassResponseInt;
+    this.getValueAvailabilityBagTag()
     this.apiLookupPNR(this.reservation.pnr);
 
   }
@@ -152,8 +153,6 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
   }
 
   getValueAvailabilityBagTag(){
-    this._globalService.disableBagsFlow$.subscribe(value => {
-      this.valueDisabledBagTag = value;
-    })
+    return this.valueDisabledBagTag = scheduleChange(this.flightSummary, this._admin.admin.Location);
   }
 }
