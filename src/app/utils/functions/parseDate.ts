@@ -179,7 +179,6 @@ function validateLimitBag(passengers: Passenger[]) {
 }
 
 function scheduleChange(flightSummaryParam: FlightSummary, location: string) {
-  debugger;
   const {departureDateTime, isDomestic} = flightSummaryParam;
   const now = moment().local(true);
   const departureDateTimeMoment = moment(departureDateTime);
