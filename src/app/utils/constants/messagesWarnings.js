@@ -6,8 +6,8 @@ export const messages = [
       "message": "You must select a passenger"
     },
     "es_MX": {
-      "title": "cuidado",
-      "message": "Debe seleccionar una pasajero"
+      "title": "Cuidado",
+      "message": "Debe seleccionar un pasajero"
     },
     "ja_JP": {
       "title": "注意深い",

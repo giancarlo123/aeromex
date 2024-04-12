@@ -529,7 +529,8 @@
     "relationship": "Relatie",
     "country": "Land",
     "phone": "Telefoon",
-    "nameContact": "Contactnaam"
+    "nameContact": "Contactnaam",
+    "emergency": "Gegevens voor noodsituaties"
   },
   "ContactInformation": {
     "email": "E-mail",
@@ -633,6 +634,46 @@
       }
     }
   },
+
+"passport":{
+  "Nationality": "Nationaliteit",
+  "enter_residence_country": "Voer land van vestiging in",
+  "select_residence_country": "Selecteer een van de onderstaande landen",
+  "no_match_residence_country": "Het juiste land niet gevonden",
+  "emergency_contact_area_code": "Netnummer contactpersoon voor noodgevallen",
+  "enter_area_code": "Voer het netnummer in",
+  "select_area_code": "Selecteer een van de onderstaande netnummers",
+  "no_match_area_code": "Juiste netnummer niet gevonden",
+  "passport_issuing_country_title": "Land van afgifte paspoort",
+  "enter_issuing_country": "Voer het land van afgifte paspoort in",
+  "select_issuing_country": "Selecteer een van de onderstaande landen van afgifte",
+  "enter_nationality": "Voer nationaliteit in",
+  "select_nationality": "Selecteer een van de onderstaande nationaliteiten",
+  "no_match_nationality": "Juiste nationaliteit niet gevonden",
+  "emergency_applies_to_all": "Deze contactpersoon geldt voor alle passagiers",
+  "emergence_contact": "Contactpersoon voor noodgevallen",
+  "emergence_contact.skip_prompt": "Wilt u een contactpersoon voor noodgevallen toevoegen?",
+  "enter_info_manually": "Voer gegevens handmatig in",
+  "ktn": "KTN Number",
+  "indications": "Voer sneller, gemakkelijk en veilig je paspoortgegevens in door ze te scannen",
+  "scan_passport": "Paspoort scannen",
+  "capture_passport": "Gegevens handmatig invoeren",
+  "step-scan-passport": "paspoort scannen",
+  "step-success-scan-passport": "Success",
+  "step-error-scan-passport": "Error",
+  "info-success-title": "Paspoort geverifieerd",
+  "info-no-verified-title": "Paspoort niet geverifieerd",
+  "info-success-content-text": "Je paspoort is gescand en is nu een geverifieerd document ",
+  "info-success-content-text-strong": "dat het instappen versnelt",
+  "info-success-content-text2": "Als een van de gegevens onjuist is, kun je het paspoort opnieuw scannen",
+  "info-capture-content-text": "Je paspoort moet gescand worden om het te laten gelden als geverifieerd document",
+  "info-capture-content-text2": "Als je de informatie handmatig invoert, moet je je paspoort laten verifiëren bij de balie",
+  "info-footer-retry": "OPNIEUW PROBEREN",
+  "info-footer-retry-capture": "HANDMATIG INVOEREN"
+},
+"visa":{
+
+},
 
   "usPerson": {
     "pleaseCheckInfoComplete": "Please check information and complete any required details below.",

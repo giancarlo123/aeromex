@@ -5,7 +5,7 @@
 <div class="Passport text-am-white" [appAmInactive]="'xxl'">
   <div class="Passport-container">
     <div class="Passport-title fs-64px">
-      {{ "visaInfo.infoPass" | translate }} {{currentPassenger?.firstName}}
+      {{ "visa.infoPass" | translate }} {{currentPassenger?.firstName}}
     </div>
     <div class="Passport-description fs-28px fw-light-x lh-38px">
       {{ "scanPassportInfo.revInfoPass" | translate }}
@@ -54,7 +54,7 @@
                     <div>
                         <img alt="" src="../../../assets/images/infoBlue.svg">
                     </div>
-                    <span>{{ 'Si ingresas tu información de manera manual, deberá ser validada en mostrador.' }}</span>
+                    <span>{{ 'passport.info-capture-content-text2' | translate}}</span>
                 </div>
             </div>
             <div class="Passport-scanAgain" *ngIf="isScannPassport">
@@ -63,7 +63,7 @@
                 </div>
                 <div class="Passport-textScanAgain fs-24px" (click)="onToScannPassport()">
                     <div>
-                        {{ 'Escanear de nuevo' }}
+                     {{ 'passport.info-footer-retry' | translate}}
                     </div>
                 </div>
             </div>
@@ -73,14 +73,14 @@
                 </div>
                 <div class="Passport-textScanAgain fs-24px" (click)="onToScannPassport()">
                     <div>
-                        {{ 'Escanear pasaporte' }}
+                       {{ 'passport.scan_passport' | translate}}
                     </div>
                 </div>
             </div>
         </div>
         <div class="fs-22px" *ngIf="isScannPassport" (click)="onToggleCaptureData()">
             <span class="Passport-enterDataManually">
-                {{ 'O ingresar datos manualmente' }}
+                {{ 'passport.info-footer-retry-capture' | translate}}
             </span>
         </div>
     </div>
@@ -90,9 +90,9 @@
             [errorRequired]="'paxForms.destinationAddress.addressDestination'"
             [formControlName]= "'documentNumber'"
             [formGroup]="passportForm"
-            [label] = "'Número'"
+            [label] = "'passport.documentNumber'"
             [nameInput] = "'documentNumber'"
-            [placeholder]="'Número'"
+            [placeholder]="'passport.documentNumber'"
             [textControl]="formCtrl.documentNumber"
             [readOnly]= "isScannPassport"
             ></am-input-form>
@@ -100,8 +100,8 @@
             <am-select-form
             [errorRequired]="'paxForms.destinationAddress.addressDestination'"
             [formControlName]= "'issuingCountry'"
-            [label] = "'País de emisión'"
-            [placeholder]="'País de emisión'"
+            [label] = "'passport.passport_issuing_country'"
+            [placeholder]="'passport.passport_issuing_country'"
             [textControl]="formCtrl.issuingCountry"
             [optionsSelect]="optionsSelect"
             [readOnly]= "isScannPassport"
@@ -111,8 +111,8 @@
             <am-select-form
             [errorRequired]="'paxForms.destinationAddress.addressDestination'"
             [formControlName]= "'nationality'"
-            [label] = "'Nacionalidad'"
-            [placeholder]="'Nacionalidad'"
+            [label] = "'passport.nationality'"
+            [placeholder]="'passport.nationality'"
             [textControl]="formCtrl.nationality"
             [optionsSelect]="optionsSelect"
             [readOnly]= "isScannPassport"
@@ -120,7 +120,7 @@
             ></am-select-form>
 
             <am-date-form
-            [label]="'visaInfo.expirationDate'"
+            [label]="'visa.expirationDate'"
             [formGroup]="passportForm"
             [textControlDay]="formCtrl.expDay"
             [nameInputDay]="'expDay'"
@@ -177,9 +177,9 @@
             [errorRequired]="'paxForms.destinationAddress.addressDestination'"
             [formControlName]= "'numberKTN'"
             [formGroup]="passportForm"
-            [label] = "'Número KTN'"
+            [label] = "'passport.ktn'"
             [nameInput] = "'numberKTN'"
-            [placeholder]="'Número KTN'"
+            [placeholder]="'passport.ktn'"
             [textControl]="formCtrl.numberKTN"
             ></am-input-form>
 

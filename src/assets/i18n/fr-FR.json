@@ -516,7 +516,8 @@
     "relationship": "Relation",
     "country": "Pays",
     "phone": "Téléphone",
-    "nameContact": "Nom du contact"
+    "nameContact": "Nom du contact",
+    "emergency": "Informations en cas d'urgence"
   },
   "ContactInformation": {
     "email": "Email",
