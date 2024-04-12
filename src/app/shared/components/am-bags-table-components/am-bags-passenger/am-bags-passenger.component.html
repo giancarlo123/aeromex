@@ -2,18 +2,12 @@
   <div class="AmBagsPassenger-detail">
     <p class="AmBagsPassenger-detail-name">
       {{ passenger?.displayName | titlecase }}
-    </p>
-    <span
-      class="d-flex gap-1 align-items-center"
-      *ngIf="passenger.hasInfant"
-    >
+      <span class="gap-1 align-items-center"
+            *ngIf="passenger.hasInfant">
       +1
-      <img
-        class="am-image-child"
-        src="./assets/images/child.svg"
-        alt="infant"
-      />
+      <img class="am-image-child" src="./assets/images/child.svg" alt="infant"/>
     </span>
+    </p>
 
     <div *ngIf="passenger.bagsUsed?.length" class="animate__animated_1 animate__zoomIn animate__faster d-inline-block">
                   <span
@@ -21,13 +15,9 @@
                     class="fs-18px">
                    {{ passenger.bagsUsed?.length }}
                    </span>
-      <img
-        class="am-image"
-        src="./assets/images/Checked_Bag_Used.svg"
-        alt="text">
       <span  [ngClass]=" passenger.bagsUsed?.length > 0 ? fareFamilyTextColor : 'am-text-NoBags' ">
-                    {{ "passengerSelection.passengerButton.bag_document" | translate }}
-                  </span>
+                    {{ "passengerSelection.passengerButton.bag_document2" | translate }}
+      </span>
     </div>
 
     <p class="AmBagsPassenger-detail-club" *ngIf="passenger?.frequentFlyerNumber">

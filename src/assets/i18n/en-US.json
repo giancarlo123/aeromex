@@ -604,6 +604,7 @@
       "check_in_complete": "Check-in Complete",
       "minor": "Minor",
       "bag_document": "Checked baggage",
+      "bag_document2":  "pieces already dropped",
       "no_bag_document": "No checked baggage",
       "not_eligible": "Not eligible to check-in at the kiosk\nPlease see an agent at the counter",
       "premiere": "Premiere",
