@@ -537,7 +537,8 @@
     "relationship": "Relationship",
     "country": "Country",
     "phone": "Phone",
-    "nameContact": "Contact name"
+    "nameContact": "Contact name",
+    "emergency": "Emergency Info"
   },
   "ContactInformation": {
     "email": "Email",

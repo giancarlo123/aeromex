@@ -607,7 +607,8 @@
     "relationship": "관계",
     "country": "국가",
     "phone": "전화번호",
-    "nameContact": "연락처 이름"
+    "nameContact": "연락처 이름",
+    "emergency": "비상 연락 정보"
   },
   "ContactInformation": {
     "email": "이메일 주소",

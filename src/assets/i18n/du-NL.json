@@ -529,7 +529,8 @@
     "relationship": "Relatie",
     "country": "Land",
     "phone": "Telefoon",
-    "nameContact": "Contactnaam"
+    "nameContact": "Contactnaam",
+    "emergency": "Gegevens voor noodsituaties"
   },
   "ContactInformation": {
     "email": "E-mail",
