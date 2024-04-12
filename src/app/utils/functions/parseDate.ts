@@ -1,8 +1,9 @@
 import * as moment from 'moment';
 import {Subscription} from "rxjs";
 import {PassportInfoInt} from "@interfaces/*";
-import {Passenger} from "@app/models";
+import {FlightSummary, Passenger} from "@app/models";
 import {StatusBag} from "@app/enums";
+import {environment} from "@env/environment";
 
 const specialCountryCodeMapping = {
   "D": "DE"
@@ -177,6 +178,27 @@ function validateLimitBag(passengers: Passenger[]) {
         && p.checkinStatus === true );
 }
 
+function scheduleChange(flightSummaryParam: FlightSummary, location: string) {
+  const {departureDateTime, isDomestic} = flightSummaryParam;
+  const now = moment().local(true);
+  const departureDateTimeMoment = moment(departureDateTime);
+  const hour: number = isDomestic ? 3: 4;
+  const dateInitValue = departureDateTimeMoment.clone().subtract(hour, "hours");
+  const dateEndValue = departureDateTimeMoment.clone().subtract(isDomestic? 45: 1, isDomestic?"hours": "minutes");
+  const hostKiosk =  window.location.host;
+  let validHostKiosk = false;
+  if(!environment.isCert) {
+    validHostKiosk = hostKiosk == 'localhost:4200' || hostKiosk.includes('kiosk-am-ui-v2.aero-phoenix');
+  }
+  let disable  = false;
+  if (location === 'MEX' && !validHostKiosk) {
+    if (!now.isBetween(dateInitValue, dateEndValue)) {
+      disable = true;
+    }
+  }
+  return disable
+}
+
 export {
   parseDate,
   abbreviateString,
@@ -186,4 +208,5 @@ export {
   parsePassportInfo,
   unsubscribe,
   validateLimitBag,
+  scheduleChange,
 }

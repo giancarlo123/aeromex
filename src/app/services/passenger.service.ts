@@ -102,6 +102,8 @@ export class PassengerService {
           this._router.navigate(['/pax/scanPassport']);
         } else if(passengerWhitCheckin){ //si el ultimo pasajero tenia checkin
             this._router.navigate(['/menuPassengerSelection']);
+        }else{ //si es el ultimo pasajero seleccionado sin checkin
+          this._router.navigate(['/seat']);
         }
       }
     }

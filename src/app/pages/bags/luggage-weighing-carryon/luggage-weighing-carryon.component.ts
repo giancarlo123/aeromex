@@ -326,7 +326,8 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   saveData() {
     this._bagService.bagCarryOnUpdate( this._globalService.getReservation(), this.reservation.flightSummary.cartId ).subscribe({
       next: (value) => {
-        this._router.navigate(['/review-bags/bagsCarryoOnDropOffResult']);
+        //this._router.navigate(['/review-bags/bagsCarryoOnDropOffResult']);
+        this._router.navigate(['/printingBoardinPasses']);
       },
       error: (error: ErrorInt) => {
         this._message.error({ error: error },error?.error?.code,'',{})
