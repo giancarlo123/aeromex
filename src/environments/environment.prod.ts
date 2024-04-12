@@ -1,5 +1,6 @@
 export const environment = {
   production: true,
+  isCert: false,
   cmsUrl: 'https://live-content-stage.pantheonsite.io',
   urlApi: 'https://cert-am-kiosk.amlab7.com/checkIn',
   urlWeb: 'https://mad.amlab7.com',

@@ -14,10 +14,11 @@ import {ATBPrinterDeviceService} from "@services/devices";
 import {BoardingPassResponseInt, ErrorInt} from "@interfaces/*";
 import {PassengerService} from "@services/passenger.service";
 import {CartService} from '@app/services/cart.service';
-import {validateLimitBag} from "@app/utils";
+import {scheduleChange, validateLimitBag} from "@app/utils";
 import {MessagesService} from "@services/messages.service";
 import {TypesErrors} from "@enums/errors.enum";
 import { TimerEnum } from '@app/enums/timer.enum';
+import {AdminService} from "@services/admin.service";
 
 @Component({
   standalone: true,
@@ -53,7 +54,8 @@ export class MenuPassengerSelectionComponent implements OnInit {
     private ATBDevice: ATBPrinterDeviceService,
     private _passengerService: PassengerService,
     private _cartService: CartService,
-    private _messages: MessagesService
+    private _messages: MessagesService,
+    private _admin: AdminService,
   ) { }
 
   ngOnInit(): void {
@@ -81,7 +83,6 @@ export class MenuPassengerSelectionComponent implements OnInit {
 
 
   toBoardingPasses() {
-    // this.toBoardingPassesSuccess({});
     const postData = this._globalService.buildReprintBoardingPassInput();
     this._apiService.reprintBoardingPasses(postData).subscribe({
       next: this.toBoardingPassesSuccess.bind(this),
@@ -240,9 +241,7 @@ get includesLangAsia() {
 }
 
   getValueAvailabilityBagTag(){
-    this._globalService.disableBagsFlow$.subscribe(value => {
-      this.valueDisabledBagTag = value;
-    })
+    this.valueDisabledBagTag = scheduleChange(this.reservation.flightSummary, this._admin.admin.Location);
   }
 
   //#endregion Events
