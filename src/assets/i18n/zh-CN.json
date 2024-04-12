@@ -254,6 +254,10 @@
     "bags25": "行李：<b>25 公斤 / 55 磅</b>",
     "policybag": "行李政策"
   },
+  "key": {
+    "prev_field": "上个字段",
+    "next_field": "下个字段"
+  },
   "luggageRules": {
     "baggagePolicy": "免费行李",
     "mexTo": "从墨西哥至",

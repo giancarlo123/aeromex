@@ -234,7 +234,10 @@
     "bags25": "Bagage de <b>25 KG / 55 LB</b>",
     "policybag": "Politique relative aux bagages"
   },
-
+  "key": {
+    "prev_field": "Champ Précédent",
+    "next_field": "VOLGEND VELD"
+  },
   "luggageRules": {
     "baggagePolicy": "Politique en matière de bagages",
     "mexTo": "Depuis le Mexique vers",

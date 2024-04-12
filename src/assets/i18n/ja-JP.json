@@ -234,7 +234,10 @@
     "bags25": "荷物 <b>25 KG / 55 ポンド</b>",
     "policybag": "手荷物ポリシー"
   },
-
+  "key": {
+    "prev_field": "前のフィールド",
+    "next_field": "次のフィールド"
+  },
   "luggageRules": {
     "baggagePolicy": "手荷物ポリシー",
     "mexTo": "メキシコから",

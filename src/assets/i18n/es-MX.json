@@ -254,6 +254,10 @@
     "bags25": "Equipajes de <b>25 KG / 55 LB</b>",
     "policybag": "Politica de Maletas"
   },
+  "key": {
+    "prev_field": "Campo anterior",
+    "next_field": "Campo siguiente"
+  },
   "luggageRules": {
     "baggagePolicy": "Política de Equipaje",
     "mexTo": "De México a",

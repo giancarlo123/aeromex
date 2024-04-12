@@ -235,6 +235,11 @@
     "policybag": "수하물 정책"
   },
 
+  "key": {
+    "prev_field": "이전 필드",
+    "next_field": "다음 필드"
+  },
+
   "luggageRules": {
     "baggagePolicy": "추가 수하물 규칙",
     "mexTo": "멕시코에서 다음 목적지로 이동",

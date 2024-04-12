@@ -253,6 +253,10 @@
     "bags25": "Baggage <b>25 KG / 55 LB</b>",
     "policybag": "Baggage Policy"
   },
+  "key": {
+    "prev_field": "Prev Field",
+    "next_field": "Next Field"
+  },
   "luggageRules": {
     "baggagePolicy": "Additional Baggage Rules",
     "mexTo": "From Mexico To",
@@ -438,6 +442,7 @@
       "farePremierSeat": "Free Premier seat selection"
     }
   },
+
   "modalPremierDisclaimer": {
     "addluggagee": {
       "title": "Do you want to add more luggage of 25 kg?"
