@@ -94,7 +94,7 @@
             [nameInput] = "'documentNumber'"
             [placeholder]="'passport.documentNumber'"
             [textControl]="formCtrl.documentNumber"
-            [readOnly]= "isScannPassport"
+            [readOnly]="isScannPassport"
             ></am-input-form>
 
             <am-select-form
@@ -104,7 +104,7 @@
             [placeholder]="'passport.passport_issuing_country'"
             [textControl]="formCtrl.issuingCountry"
             [optionsSelect]="optionsSelect"
-            [readOnly]= "isScannPassport"
+            [readOnly]="isScannPassport"
             (ngModelChange)="onChangeIssuingCountry($event)"
             ></am-select-form>
 
@@ -115,7 +115,7 @@
             [placeholder]="'passport.nationality'"
             [textControl]="formCtrl.nationality"
             [optionsSelect]="optionsSelect"
-            [readOnly]= "isScannPassport"
+            [readOnly]="isScannPassport"
             (ngModelChange)="onChangeNationality($event)"
             ></am-select-form>
 
@@ -133,7 +133,7 @@
             [placeholderYear]="'YYYY'"
             [textControlDate]="formCtrl.expirationDate"
             [formControlName]="'expirationDate'"
-            [readOnly]= "isScannPassport"
+            [readOnly]="isScannPassport"
             ></am-date-form>
 
             <div class="Passport-field mb-4">
@@ -170,7 +170,7 @@
             [placeholderYear]="'YYYY'"
             [textControlDate]="formCtrl.birthDate"
             [formControlName]="'birthDate'"
-            [readOnly]= "isScannPassport"
+            [readOnly]="isScannPassport"
             ></am-date-form>
 
             <am-input-form
