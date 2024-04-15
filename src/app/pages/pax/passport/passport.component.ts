@@ -26,7 +26,7 @@ export class PassportComponent implements OnInit {
   //#region Vars
   isShowKeyboard: boolean = false;
   passportForm: FormGroup;
-  genders = [{label: 'Hombre',value: 'M'}, {label: 'Mujer', value: 'F'}];
+  genders = [{label: 'paxForms.passport.male',value: 'M'}, {label: 'paxForms.passport.female', value: 'F'}];
   optionsSelect: SelectModalData = {
     title: 'modalSelect.residence.title',
     subtitle: 'modalSelect.residence.subtitle',
