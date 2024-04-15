@@ -610,7 +610,7 @@
       "residence_country": "Land van vestiging"
     },
     "passport": {
-        "Nationality": "Nationaliteit",
+        "nationality": "Nationaliteit",
         "enter_residence_country": "Voer land van vestiging in",
         "select_residence_country": "Selecteer een van de onderstaande landen",
         "no_match_residence_country": "Het juiste land niet gevonden",
@@ -649,7 +649,10 @@
       "gender": "Geslacht",
       "male": "Mannelijk",
       "female": "Vrouwelijk",
-      "date_of_birth": "Geboortedatum"
+      "date_of_birth": "Geboortedatum",
+      "documentNumber": "Nummer",
+      "passport_issuing_country": "Land van afgifte",
+      "passport_expiry": "Vervaldatum"
     },
     "visa": {
       "infoPass": "Informatie van",

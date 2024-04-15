@@ -7,12 +7,22 @@
   >
   <div body class="containerError">
     <p class="errorNumber"><b>{{ "errorMsj.world" | translate }} {{codeError}} - {{ uuidError | shortUUID }}</b></p>
-    <h1 class="tittleError">{{ "errorMsjDestination.error.msjDestination.title" | translate }}</h1>
-    <p class="fs-28px descError" style="margin-bottom: 0;">{{ "errorMsjDestination.error.msjDestination.subtitle" | translate }}</p>
-    <div class="errorsBtns">
-    <button class="btnsErrorDestination" (click)="actionBtnReservation()"><b>{{ "errorMsjDestination.error.reservation.btn" | translate }}</b></button>
-    <button class="btnsErrorDestination" (click)="actionBtnPassport()"><b>{{ "errorMsjDestination.error.passport.btn" | translate }}</b></button>
-    <button class="btnsErrorDestination" (click)="actionBtnBoarding()"><b>{{ "errorMsjDestination.error.boarding.btn" | translate }}</b></button>
-  </div>
+    <h1 *ngIf="codeError == '204131-1'" class="tittleError">{{ "errorMsjDestination.error.msjDestination.title" | translate }}</h1>
+    <p *ngIf="codeError == '204131-1'" class="fs-28px descError" style="margin-bottom: 0;">
+      {{ "errorMsjDestination.error.msjDestination.subtitle" | translate }}</p>
+      <h1 *ngIf="codeError == '204131'" class="tittleError">{{ "errors.pnrLookup.reservationNoFound.title" | translate }}</h1>
+      <p *ngIf="codeError == '204131'" class="fs-28px descError" style="margin-bottom: 0;"  [innerHTML]="'errors.pnrLookup.reservationNoFound.text' | translate">
+      </p>
+    <div *ngIf="codeError == '204131-1'" class="errorsBtns">
+      <button class="btnsErrorDestination"
+        (click)="actionBtnReservation()"><b>{{ "errorMsjDestination.error.reservation.btn" | translate }}</b></button>
+      <button class="btnsErrorDestination"
+        (click)="actionBtnPassport()"><b>{{ "errorMsjDestination.error.passport.btn" | translate }}</b></button>
+      <button class="btnsErrorDestination"
+        (click)="actionBtnBoarding()"><b>{{ "errorMsjDestination.error.boarding.btn" | translate }}</b></button>
+    </div>
+    <div *ngIf="codeError == '204131'" class="errorsBtnsPnr">
+      <button class="error-confirm-btn" (click)="actionBtnReservation()"><b>{{ "OK" }}</b></button>
+    </div>
   </div>
 </app-modal-refactor>
