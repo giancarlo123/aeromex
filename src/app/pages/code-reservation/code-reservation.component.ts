@@ -230,6 +230,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
       next: this._lookUpPnrService.successLookUpPnr,
       error: (error: ErrorInt) => {
         if(this.isCodeError(error?.error?.code)) {
+          this.message.printErrorCard(TypesErrors.DEST_SEARCH_FAIL , error?.error);
           this.message.errorMessageDestination({error})
         } else {
           this.message.errorMessage({ title: error.error.code, text: error.error.msg })
