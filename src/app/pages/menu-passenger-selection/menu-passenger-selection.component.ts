@@ -19,6 +19,7 @@ import {MessagesService} from "@services/messages.service";
 import {TypesErrors} from "@enums/errors.enum";
 import { TimerEnum } from '@app/enums/timer.enum';
 import {AdminService} from "@services/admin.service";
+import {environment} from "@env/environment";
 
 @Component({
   standalone: true,
@@ -43,6 +44,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
   disabledBags:boolean = false;
   TimerEnum = TimerEnum;
   valueDisabledBagTag: boolean = false;
+  show24Format: boolean =  environment.show24Format;
   //#endregion Vars
 
   constructor(

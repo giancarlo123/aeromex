@@ -177,6 +177,9 @@ function validateLimitBag(passengers: Passenger[]) {
         p.bagStack.filter(b => b.statusBag == StatusBag.INCLUDE).length >= 7
         && p.checkinStatus === true );
 }
+function removeAccents (str: string) {
+  return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
 
 function scheduleChange(flightSummaryParam: FlightSummary, location: string) {
   const {departureDateTime, isDomestic} = flightSummaryParam;
@@ -186,7 +189,7 @@ function scheduleChange(flightSummaryParam: FlightSummary, location: string) {
   const dateInitValue = departureDateTimeMoment.clone().subtract(hour, "hours");
   const dateEndValue = departureDateTimeMoment.clone().subtract(isDomestic? 45: 1, isDomestic?"hours": "minutes");
   const hostKiosk =  window.location.host;
-  let validHostKiosk = false;
+  let validHostKiosk = true; //LOCAL
   if(!environment.isCert) {
     validHostKiosk = hostKiosk == 'localhost:4200' || hostKiosk.includes('kiosk-am-ui-v2.aero-phoenix');
   }
@@ -208,5 +211,6 @@ export {
   parsePassportInfo,
   unsubscribe,
   validateLimitBag,
+  removeAccents,
   scheduleChange,
 }

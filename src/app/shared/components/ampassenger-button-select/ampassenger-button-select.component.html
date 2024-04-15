@@ -24,9 +24,9 @@
     <div class="am-label w-100" [ngClass]="{ 'd-flex flex-column gap-2' : !passanger.isEligibleToCheckin }">
       <div >
         <div
-          class="am-information-club"
+          class="am-information-club fs-16px lh-22px fw-medium"
           *ngIf="passanger.frequentFlyerNumber && passanger.frequentFlyerProgram">
-          {{passanger.frequentFlyerProgram || 'Club Premier'}} {{passanger.frequentFlyerNumber|| '98522222'}}
+          {{ passanger?.frequentFlyerProgram | loyaltyPrograms }} {{ passanger?.frequentFlyerNumber }}
         </div>
         <!--  -->
         <p

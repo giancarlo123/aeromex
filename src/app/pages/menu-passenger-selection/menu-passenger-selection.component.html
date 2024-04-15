@@ -118,7 +118,7 @@
         {{ 'menuPassengerSelection.boarding' | translate }}
       </div>
       <div class="fs-32px text-center text-am-white">
-        {{reservation?.segments[0]?.boardingTime}}
+        {{ reservation?.segments[0]?.boardingTime  | HourTo24FromAMPM: show24Format }}
       </div>
     </div>
   </div>
