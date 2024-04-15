@@ -5,7 +5,7 @@
 <div class="Passport text-am-white" [appAmInactive]="'xxl'">
   <div class="Passport-container">
     <div class="Passport-title fs-64px">
-      {{ "visa.infoPass" | translate }} {{currentPassenger?.firstName}}
+      {{ "paxForms.passport.review" | translate }} {{currentPassenger?.firstName}}
     </div>
     <div class="Passport-description fs-28px fw-light-x lh-38px">
       {{ "scanPassportInfo.revInfoPass" | translate }}
@@ -23,7 +23,7 @@
                 </div>
                 <div class="Passport-textVerified fs-24px">
                     <div>
-                      {{ "passport.step-success-scan-passport" | translate }}
+                      {{ "paxForms.passport.step-success-scan-passport" | translate }}
                     </div>
                 </div>
             </div>
@@ -35,7 +35,7 @@
                 </div>
                 <div class="Passport-textVerified fs-24px">
                     <div>
-                      {{ "passport.info-no-verified-title" | translate }}
+                      {{ "paxForms.passport.info-no-verified-title" | translate }}
                     </div>
                 </div>
             </div>
@@ -45,16 +45,16 @@
                     <div>
                         <img alt="" src="../../../assets/images/infoBlue.svg">
                     </div>
-                    <span>{{ "passport.info-success-content-text2" | translate }}</span>
+                    <span>{{ "paxForms.passport.info-success-content-text2" | translate }}</span>
                 </div>
             </div>
             <div class="Passport-info fs-22px text-am-blue-dark fw-regular lh-32px" *ngIf="!isScannPassport">
-                <span>{{ "passport.info-capture-content-text" | translate }}</span>
+                <span>{{ "paxForms.passport.info-capture-content-text" | translate }}</span>
               <div class="Passport-advertisement">
                     <div>
                         <img alt="" src="../../../assets/images/infoBlue.svg">
                     </div>
-                    <span>{{ 'passport.info-capture-content-text2' | translate}}</span>
+                    <span>{{ 'paxForms.passport.info-capture-content-text2' | translate}}</span>
                 </div>
             </div>
             <div class="Passport-scanAgain" *ngIf="isScannPassport">
@@ -63,7 +63,7 @@
                 </div>
                 <div class="Passport-textScanAgain fs-24px" (click)="onToScannPassport()">
                     <div>
-                     {{ 'passport.info-footer-retry' | translate}}
+                     {{ 'paxForms.passport.info-footer-retry' | translate}}
                     </div>
                 </div>
             </div>
@@ -73,14 +73,14 @@
                 </div>
                 <div class="Passport-textScanAgain fs-24px" (click)="onToScannPassport()">
                     <div>
-                       {{ 'passport.scan_passport' | translate}}
+                       {{ 'paxForms.passport.scan_passport' | translate}}
                     </div>
                 </div>
             </div>
         </div>
         <div class="fs-22px" *ngIf="isScannPassport" (click)="onToggleCaptureData()">
             <span class="Passport-enterDataManually">
-                {{ 'passport.info-footer-retry-capture' | translate}}
+                {{ 'paxForms.passport.info-footer-retry-capture' | translate}}
             </span>
         </div>
     </div>
@@ -90,9 +90,9 @@
             [errorRequired]="'paxForms.destinationAddress.addressDestination'"
             [formControlName]= "'documentNumber'"
             [formGroup]="passportForm"
-            [label] = "'passport.documentNumber'"
+            [label] = "'paxForms.passport.documentNumber'"
             [nameInput] = "'documentNumber'"
-            [placeholder]="'passport.documentNumber'"
+            [placeholder]="'paxForms.passport.documentNumber'"
             [textControl]="formCtrl.documentNumber"
             [readOnly]= "isScannPassport"
             ></am-input-form>
@@ -100,8 +100,8 @@
             <am-select-form
             [errorRequired]="'paxForms.destinationAddress.addressDestination'"
             [formControlName]= "'issuingCountry'"
-            [label] = "'passport.passport_issuing_country'"
-            [placeholder]="'passport.passport_issuing_country'"
+            [label] = "'paxForms.passport.passport_issuing_country'"
+            [placeholder]="'paxForms.passport.passport_issuing_country'"
             [textControl]="formCtrl.issuingCountry"
             [optionsSelect]="optionsSelect"
             [readOnly]= "isScannPassport"
@@ -111,8 +111,8 @@
             <am-select-form
             [errorRequired]="'paxForms.destinationAddress.addressDestination'"
             [formControlName]= "'nationality'"
-            [label] = "'passport.nationality'"
-            [placeholder]="'passport.nationality'"
+            [label] = "'paxForms.passport.nationality'"
+            [placeholder]="'paxForms.passport.nationality'"
             [textControl]="formCtrl.nationality"
             [optionsSelect]="optionsSelect"
             [readOnly]= "isScannPassport"
@@ -120,7 +120,7 @@
             ></am-select-form>
 
             <am-date-form
-            [label]="'visa.expirationDate'"
+            [label]="'paxForms.passport.expirationDate'"
             [formGroup]="passportForm"
             [textControlDay]="formCtrl.expDay"
             [nameInputDay]="'expDay'"
@@ -138,7 +138,7 @@
 
             <div class="Passport-field mb-4">
               <div class="Passport-label fs-22px">
-                  {{ 'Genero' }}
+                  {{ 'paxForms.passport.gender' | translate }}
               </div>
               <div class="Passport-input-radio">
                 <div *ngFor="let item of genders">
@@ -150,14 +150,14 @@
                       [value]="item.value"
                       [attr.disabled]="isScannPassport ? true: null"
                     >
-                    {{ item.label }}
+                    {{ item.label | translate }}
                   </label>
                 </div>
               </div>
             </div>
 
             <am-date-form
-            [label]="'Fecha de Nacimiento'"
+            [label]="'paxForms.passport.date_of_birth'"
             [formGroup]="passportForm"
             [textControlDay]="formCtrl.birthDay"
             [nameInputDay]="'birthDay'"
@@ -177,9 +177,9 @@
             [errorRequired]="'paxForms.destinationAddress.addressDestination'"
             [formControlName]= "'numberKTN'"
             [formGroup]="passportForm"
-            [label] = "'passport.ktn'"
+            [label] = "'paxForms.passport.ktn'"
             [nameInput] = "'numberKTN'"
-            [placeholder]="'passport.ktn'"
+            [placeholder]="'paxForms.passport.ktn'"
             [textControl]="formCtrl.numberKTN"
             ></am-input-form>
 

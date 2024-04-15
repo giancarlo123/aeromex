@@ -6,18 +6,18 @@
     [ngClass]="{ 'AMVisa-container--keyboard-active': isShowKeyboard }"
   >
     <div class="AMVisa-title fs-64px">
-      {{ "visa.infoPass" | translate }} {{currentPassenger?.firstName}}
+      {{ "paxForms.visa.infoPass" | translate }} {{currentPassenger?.firstName}}
     </div>
     <div class="AMVisa-description fs-28px fw-light-x lh-38px">
-      {{ "visa.revInfoVisa" | translate }}
+      {{ "paxForms.visa.revInfoVisa" | translate }}
     </div>
     <div class="AMVisa-content">
       <div class="AMVisa-contentIndications">
         <div class="AMVisa-info fs-32px fw-regular lh-48px">
-          <span>{{ "visa.subTitle" | translate }}</span>
+          <span>{{ "paxForms.visa.subTitle" | translate }}</span>
           <div class="AMVisa-mandatory">
             <img alt="" src="../../../assets/images/infoBlue.svg" />
-            <span class="fs-20px opacity-60">{{ "Obligatorio" }}</span>
+            <span class="fs-20px opacity-60">{{ 'paxForms.visa.emergency_info_mandatory' | translate }}</span>
           </div>
         </div>
       </div>
@@ -37,7 +37,7 @@
                   <span class="checkmark"></span>
                 </label>
                 <span class="AMVisa-label-check-">{{
-                  "visa.checkNotVisa" | translate
+                  "paxForms.visa.checkNotVisa" | translate
                 }}</span>
               </label>
             </div>
@@ -56,7 +56,7 @@
                   <span class="checkmark"></span>
                 </label>
                 <span class="AMVisa-label-check-">{{
-                  "visa.checkVisa" | translate
+                  "paxForms.visa.checkVisa" | translate
                 }}</span>
               </label>
             </div>
@@ -67,9 +67,9 @@
               [errorRequired]="'paxForms.visa.type'"
               [formControlName]= "'type'"
               [formGroup]="visaForm"
-              [label] = "'visa.type'"
+              [label] = "'paxForms.visa.type'"
               [nameInput] = "'type'"
-              [placeholder]="'visa.type'"
+              [placeholder]="'paxForms.visa.type'"
               [textControl]="formCtrl.type"
               [nameList]="'visaType'"
             ></am-input-form>
@@ -78,15 +78,15 @@
               [errorRequired]="'paxForms.visa.numberVisa'"
               [formControlName]= "'numberVisa'"
               [formGroup]="visaForm"
-              [label] = "'visa.numberVisa'"
+              [label] = "'paxForms.visa.numberVisa'"
               [nameInput] = "'numberVisa'"
-              [placeholder]="'visa.numberVisa'"
+              [placeholder]="'paxForms.visa.numberVisa'"
               [textControl]="formCtrl.numberVisa"
             ></am-input-form>
 
             <am-date-form
             [errorRequired]="'paxForms.visa.broadcastDate'"
-            [label]="'visa.broadcastDate'"
+            [label]="'paxForms.visa.broadcastDate'"
             [formGroup]="visaForm"
             [textControlDay]="formCtrl.broadcastDateDay"
             [nameInputDay]="'broadcastDateDay'"
@@ -103,7 +103,7 @@
 
             <am-date-form
             [errorRequired]="'paxForms.visa.expirationDate'"
-            [label]="'visa.expirationDate'"
+            [label]="'paxForms.visa.expirationDate'"
             [formGroup]="visaForm"
             [textControlDay]="formCtrl.expirationDateDd"
             [nameInputDay]="'expirationDateDd'"
@@ -122,17 +122,17 @@
               [errorRequired]="'paxForms.visa.issuingCity'"
               [formControlName]= "'issuingCity'"
               [formGroup]="visaForm"
-              [label] = "'visa.issuingCity'"
+              [label] = "'paxForms.visa.issuingCity'"
               [nameInput] = "'issuingCity'"
-              [placeholder]="'visa.issuingCity'"
+              [placeholder]="'paxForms.visa.issuingCity'"
               [textControl]="formCtrl.issuingCity"
             ></am-input-form>
 
             <am-select-form
               [errorRequired]="'paxForms.visa.destinationCountry'"
               [formControlName]= "'destinationCountry'"
-              [label] = "'visa.destinationCountry'"
-              [placeholder]="'visa.destinationCountry'"
+              [label] = "'paxForms.visa.destinationCountry'"
+              [placeholder]="'paxForms.visa.destinationCountry'"
               [textControl]="formCtrl.destinationCountry"
               [optionsSelect]="optionsSelect"
               (ngModelChange)="onChangeDestinationCountry($event)"
