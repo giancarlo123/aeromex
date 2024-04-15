@@ -3,6 +3,7 @@ import {FormControl, FormGroup} from "@angular/forms";
 import {NgbActiveModal} from "@ng-bootstrap/ng-bootstrap";
 import {CountriesInt} from "@interfaces/*";
 import {TranslateService} from "@ngx-translate/core";
+import {removeAccents} from "@app/utils";
 
 @Component({
   selector: 'app-select-modal',
@@ -61,13 +62,16 @@ export class SelectModalComponent implements OnInit {
   }
 
   getListButtons (search: string = "A"){
+    search = search.toLocaleUpperCase();
     const important = this.list.filter(opt =>
       (opt.country === 'US' || opt.country === 'MX') );
+
     const filterData = this.list.filter((opt: CountriesInt) =>
-      (opt[this.currentLang]?.startsWith(search) || opt?.searchCriteria?.includes(search)) &&
+      (removeAccents(opt[this.currentLang])?.toLocaleUpperCase()?.startsWith(search) || opt?.searchCriteria?.map(el => removeAccents(el)?.toLocaleUpperCase()).includes(search)) &&
          (opt.country !== 'US' && opt.country !== 'MX'));
     const data = filterData.slice(0, 4);
-    this.buttons = important.concat(data);;
+
+    this.buttons = important.concat(data);
   }
 
 }
