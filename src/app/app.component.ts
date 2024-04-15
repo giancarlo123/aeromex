@@ -10,7 +10,7 @@ import { ApiService } from '@services/api.service';
 import { CussService } from '@services/cuss.service';
 import { AdminService } from "@services/admin.service";
 import { NavigationEnd, Router } from '@angular/router';
-import { filter } from 'rxjs';
+import {filter, Observable} from 'rxjs';
 import { UrlService } from './services/url.service';
 import { CloudsService } from './services/clouds.service';
 
@@ -25,7 +25,8 @@ export class AppComponent implements OnInit, OnDestroy {
   isReady = false;
   previousUrl: string;
   currentUrl: string;
-  showLoading: boolean = false;
+  // showLoading: boolean = false;
+  showLoading: Observable<any>;
 
   constructor(
     private _router: Router,
@@ -74,10 +75,10 @@ export class AppComponent implements OnInit, OnDestroy {
       this.currentUrl = event.url;
       this.urlService.setPreviousUrl(this.previousUrl);
     });
-
-    this._cloudsService.cloudLoading$.subscribe(showCloud => {
+    this.showLoading =  this._cloudsService.cloudLoading$
+    /*this._cloudsService.cloudLoading$.subscribe(showCloud => {
       this.showLoading = showCloud;
-    });
+    });*/
   }
 
   loadLoyaltyPrograms() {

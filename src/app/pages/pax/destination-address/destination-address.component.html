@@ -5,21 +5,21 @@
 <div class="DestinationAddress text-am-white" [appAmInactive]="'xxl'">
   <div class="DestinationAddress-container" [ngClass]="{ 'DestinationAddress-container--keyboard-active': isShowKeyboard }">
     <div class="DestinationAddress-title fs-64px">
-      {{ 'visa.infoPass' | translate}} {{currentPassenger?.firstName}}
+      {{ 'paxForms.destinationAddress.review' | translate}} {{currentPassenger?.firstName}}
     </div>
     <div class="DestinationAddress-description fs-28px fw-light-x lh-38px">
-        {{ 'Por favor, facilite su información de contacto.' }}
+        {{ 'paxForms.destinationAddress.please_check_info_and_complete_contact' | translate }}
     </div>
     <div class="DestinationAddress-content">
         <div class="DestinationAddress-contentIndications">
             <div class="DestinationAddress-info fs-32px fw-regular lh-48px">
-                {{ 'Dirección de destino' }}
+                {{ 'paxForms.destinationAddress.destinationoFAddress' | translate }}
             </div>
         </div>
         <div class="DestinationAddress-form">
             <form [formGroup]="destinationAddressForm" (ngSubmit)="onSubmit()">
                 <div class="DestinationAddress-content-checkbox fs-20px">
-                    {{ 'En tránsito' }}
+                    {{ 'paxForms.destinationAddress.to_usa_in_transit' | translate }}
                     <label class="custom-checkbox">
                         <input
                             (change)="toggleChecked()"
@@ -30,14 +30,14 @@
                         />
                         <span class="checkmark"></span>
                     </label>
-                    {{ 'Viajo a Estados Unidos únicamente por tránsito.' }}
+                    {{ 'paxForms.destinationAddress.to_usa_only_for_transit' | translate }}
                 </div>
                 <am-input-form
-                  [errorRequired]="'Esta información es requerida, Por favor ingrésala.'"
-                  [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
+                  [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+                  [errorPattern]="'paxForms.destinationAddress.campoAlfanumerico'"
                   [formControlName]="'addressDestination'"
                   [formGroup]="destinationAddressForm"
-                  [label]="'Dirección'"
+                  [label]="'paxForms.destinationAddress.destination_address_1'"
                   [nameInput]="'addressDestination'"
                   [textControl]="formCtrl.addressDestination"
                   [maxlength]="30"
@@ -45,33 +45,33 @@
                 >
                 </am-input-form>
                 <am-input-form
-                  [errorRequired]="'Esta información es requerida, Por favor ingrésala.'"
-                  [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
+                  [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+                  [errorPattern]="'paxForms.destinationAddress.campoAlfanumerico'"
                   [formControlName]= "'cityDestination'"
                   [formGroup]="destinationAddressForm"
-                  [label]="'Ciudad'"
+                  [label]="'paxForms.destinationAddress.destination_city'"
                   [nameInput]="'cityDestination'"
                   [textControl]="formCtrl.cityDestination"
                   [maxlength]="30"
                 >
                 </am-input-form>
                 <am-input-form
-                  [errorRequired]="'Esta información es requerida, Por favor ingrésala.'"
-                  [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
+                  [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+                  [errorPattern]="'paxForms.destinationAddress.campoAlfanumerico'"
                   [formControlName]="'stateDestination'"
                   [formGroup]="destinationAddressForm"
-                  [label]="'Estado/Provincia'"
+                  [label]="'paxForms.destinationAddress.destination_state'"
                   [nameInput]="'stateDestination'"
                   [textControl]="formCtrl.stateDestination"
                   [maxlength]="30"
                 >
                 </am-input-form>
                 <am-input-form
-                  [errorRequired]="'Esta información es requerida, Por favor ingrésala.'"
-                  [errorPattern]="'Campo anumero de 5 caracteres'"
+                  [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+                  [errorPattern]="'paxForms.destinationAddress.campoAlfanumerico5'"
                   [formControlName]="'postalCodeDestination'"
                   [formGroup]="destinationAddressForm"
-                  [label]="'Código postal'"
+                  [label]="'paxForms.destinationAddress.destination_zip_code'"
                   [nameInput]="'postalCodeDestination'"
                   [textControl]="formCtrl.postalCodeDestination"
                   [maxlength]="5"
@@ -80,11 +80,11 @@
                 >
                 </am-input-form>
                 <am-input-form
-                  [errorRequired]="'Esta información es requerida, Por favor ingrésala.'"
-                  [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
+                  [errorRequired]="'paxForms.destinationAddress.addressDestination'"
+                  [errorPattern]="'paxForms.destinationAddress.campoAlfanumerico'"
                   [formControlName]="'arrivalDestination'"
                   [formGroup]="destinationAddressForm"
-                  [label]="'Destino'"
+                  [label]="'paxForms.destinationAddress.destination_final_city'"
                   [nameInput]="'arrivalDestination'"
                   [textControl]="formCtrl.arrivalDestination"
                   [maxlength]="30"

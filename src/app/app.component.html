@@ -1,2 +1,2 @@
 <router-outlet *ngIf="isReady"></router-outlet>
-<app-am-loading *ngIf="showLoading"></app-am-loading>
+<app-am-loading *ngIf="showLoading | async"></app-am-loading>
