@@ -1,7 +1,7 @@
 [
   {
     "id": "AM",
-    "name": "Aeromexico Rewards",
+    "name": "Aeroméxico Rewards",
     "pattern": "^[0-9]{5,12}?$",
     "patternError": "frequent-flyer.detail.invalidNumber.5_12_msg",
     "max": "12",

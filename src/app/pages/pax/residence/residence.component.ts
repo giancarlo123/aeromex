@@ -1,7 +1,5 @@
 import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
-import { SelectModalComponent } from "@modals/select-modal/select-modal.component";
-import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MessagesService } from "@services/messages.service";
 import { CountriesInt, SelectModalData, ResidenceInfo } from "@interfaces/*";
 import { LocalDataService } from "@services/local-data.service";

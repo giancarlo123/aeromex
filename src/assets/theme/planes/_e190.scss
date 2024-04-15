@@ -6,4 +6,216 @@
   height: 4450px;
   background-position: -1900px 150px;
 
+  .premier {
+    position: relative;
+    top: 160px;
+    width: 350px;
+    height: 370px;
+    padding: 20px;
+    gap: 8px;
+    .prow{
+      width: 300px;
+      height: 80px;
+    }
+    .pseatL{
+      background: url("/assets/images/seat/B-737-9-L-premier.svg");
+      background-size: 65px;
+      background-repeat: no-repeat;
+      font-size: 50px;
+      width: 60px;
+    }
+    .pseatR{
+      background: url("/assets/images/seat/B-737-9-R-premier.svg");
+      background-size: 65px;
+      background-repeat: no-repeat;
+      font-size: 50px;
+      width: 60px;
+    }
+    .palinbnt{
+      justify-content: center;
+      padding-left: 55px;
+    }
+  }
+
+  .amplus {
+    position: relative;
+    top: 200px;
+    width: 350px;
+    height: 290px;
+    padding: 20px;
+    gap: 8px;
+    .arow{
+      width: 300px;
+      height: 80px;
+    }
+    .aseatL{
+      background: url("/assets/images/seat/B-737-L-amplus.svg");
+      background-size: 45px;
+      background-repeat: no-repeat;
+      font-size: 35px;
+      width: 40px;
+    }
+    .aseatC{
+      background: url("/assets/images/seat/B-737-C-amplus.svg");
+      background-size: 40px;
+      background-repeat: no-repeat;
+      font-size: 35px;
+      width: 40px;
+    }
+    .aseatR{
+      background: url("/assets/images/seat/B-737-R-amplus.svg");
+      background-size: 45px;
+      background-repeat: no-repeat;
+      font-size: 35px;
+      width: 40px;
+    }
+    .aalinbnt{
+      justify-content: center;
+      padding-left: 50px;
+    }
+  }
+
+  .preferred {
+    position: relative;
+    top: 230px;
+    width: 350px;
+    height: 300px;
+    padding: 0px 4px 0px 4px;
+    gap: 8px;
+    padding-top: 30px;
+    .prrow{
+      width: 330px;
+      height: 60px;
+    }
+
+    .prseatL{
+      background: url("/assets/images/seat/B-737-L-prefer.svg");
+      background-size: 45px;
+      background-repeat: no-repeat;
+      font-size: 35px;
+      width: 40px;
+    }
+    .prseatC{
+      background: url("/assets/images/seat/B-737-C-prefer.svg");
+      background-size: 40px;
+      background-repeat: no-repeat;
+      font-size: 35px;
+      width: 40px;
+    }
+    .prseatR{
+      background: url("/assets/images/seat/B-737-R-prefer.svg");
+      background-size: 45px;
+      background-repeat: no-repeat;
+      font-size: 35px;
+      width: 40px;
+    }
+    .pralinbnt{
+      justify-content: center;
+      padding-left: 80px;
+    }
+  }
+
+  .coachgen {
+    position: relative;
+    top: 110px;
+    width: 350px;
+    height: 1100px;
+    padding: 0px 4px 0px 4px;
+    gap: 8px;
+    .crow{
+      width: 330px;
+      height: 80px;;
+    }
+
+    .cseatL{
+      background: url("/assets/images/seat/B-737-L-standar.svg");
+      background-size: 45px;
+      background-repeat: no-repeat;
+      font-size: 35px;
+      width: 40px;
+    }
+    .cseatC{
+      background: url("/assets/images/seat/B-737-C-standar.svg");
+      background-size: 40px;
+      background-repeat: no-repeat;
+      font-size: 35px;
+      width: 40px;
+    }
+    .cseatR{
+      background: url("/assets/images/seat/B-737-R-standar.svg");
+      background-size: 45px;
+      background-repeat: no-repeat;
+      font-size: 35px;
+      width: 40px;
+    }
+    .calinbnt{
+      justify-content: center;
+      padding-left: 80px;
+    }
+  }
+
+  .exit {
+    position: relative;
+    top: 250px;
+    width: 350px;
+    height: 210px;
+    padding: 0px 4px 0px 4px;
+    gap: 8px;
+
+    .erow{
+      width: 330px;
+      height: 60px;
+    }
+
+    .erow2{
+      width: 330px;
+      height: 60px;
+      padding-top: 50px;
+    }
+    .eseatL{
+      background: url("/assets/images/seat/B-737-L-amplus.svg");
+      background-size: 45px;
+      background-repeat: no-repeat;
+      font-size: 35px;
+      width: 40px;
+    }
+    .eseatC{
+      background: url("/assets/images/seat/B-737-C-amplus.svg");
+      background-size: 40px;
+      background-repeat: no-repeat;
+      font-size: 35px;
+      width: 40px;
+    }
+    .eseatR{
+      background: url("/assets/images/seat/B-737-R-amplus.svg");
+      background-size: 45px;
+      background-repeat: no-repeat;
+      font-size: 35px;
+      width: 40px;
+    }
+    .ealinbnt{
+      justify-content: center;
+      padding-left: 80px;
+    }
+  }
+  //modal asientos
+  .premiermodal{
+    background: rgba(82, 21, 252, 1);
+  }
+  .amplusmodal{
+    background: rgba(3, 92, 247, 1);
+  }
+  .preferredmodal{
+    background: rgba(1, 113, 151, 1);
+  }
+  .coachgenmodal{
+    background: rgba(73, 61, 58, 1);
+  }
+  .exitmodal{
+    background: rgba(3, 92, 247, 1);
+  }
+  //SEAT DISABLE
+  .seatop{
+    opacity: 0.2;
+  }
 }

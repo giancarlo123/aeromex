@@ -17,6 +17,8 @@ export class ErrorsModalDestinationComponent implements OnInit {
      ) { }
 
   ngOnInit(): void {
+    console.log('codeError',this.codeError);
+    
   }
   
   actionBtnReservation() {
