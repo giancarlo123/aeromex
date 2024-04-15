@@ -186,7 +186,7 @@ function scheduleChange(flightSummaryParam: FlightSummary, location: string) {
   const dateInitValue = departureDateTimeMoment.clone().subtract(hour, "hours");
   const dateEndValue = departureDateTimeMoment.clone().subtract(isDomestic? 45: 1, isDomestic?"hours": "minutes");
   const hostKiosk =  window.location.host;
-  let validHostKiosk = false;
+  let validHostKiosk = true; //LOCAL
   if(!environment.isCert) {
     validHostKiosk = hostKiosk == 'localhost:4200' || hostKiosk.includes('kiosk-am-ui-v2.aero-phoenix');
   }
