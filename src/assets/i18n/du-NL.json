@@ -590,6 +590,11 @@
 
 
   },
+  "paxForms": {
+    "residence": {
+      "residence_country": "Land van vestiging"
+    }
+  },
   "admin": {
     "AM_PLUS_UPSELL": "AM Plus Offer",
     "DEFAULT_LANGUAGE": "Default Language",

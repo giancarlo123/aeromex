@@ -598,6 +598,11 @@
     "flight": "flight",
     "boarding": "boarding"
   },
+  "paxForms": {
+    "residence": {
+      "residence_country": "Country of Residence"
+    }
+  },
   "admin": {
     "AM_PLUS_UPSELL": "AM Plus Offer",
     "DEFAULT_LANGUAGE": "Default Language",
