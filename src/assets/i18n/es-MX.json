@@ -826,7 +826,7 @@
   "errorMsjDestination": {
     "error.msjDestination.title": "¡Lo sentimos!",
     "error.msjDestination.subtitle": "Se ha encontrado más de una reserva con el mismo nombre. Realiza tu búsqueda con alguno de los siguientes criterios:",
-    "error.reservation.btn": "BUSCAR POR CÓDIGO DE RESRVACIÓN",
+    "error.reservation.btn": "BUSCAR POR CÓDIGO DE RESERVACIÓN",
     "error.passport.btn": "ESCANEAR PASAPORTE",
     "error.boarding.btn": "ESCANEAR PASE DE ABORDAR"
   },
