@@ -490,7 +490,19 @@
   "paxForms": {
     "destinationAddress": {
       "addressDestination": "이 정보는 필수 항목이므로 반드시 기재해 주시기 바랍니다.",
-      "cityDestination": "멕시코의 도시를 입력하세요"
+      "cityDestination": "멕시코의 도시를 입력하세요",
+      "campoAlfanumerico": "1~30자 사이의 영숫자 필드",
+      "campoAlfanumerico5": "5자리 숫자 필드",
+      "destinationoFAddress": "목적지 주소",
+      "please_check_info_and_complete_contact": "승객 연락처 국가 코드",
+      "to_usa_in_transit": "환승시",
+      "to_usa_only_for_transit": "환승목적으로만 미국으로 여행",
+      "destination_address_1": "주소 라인 1",
+      "destination_city": "도시",
+      "destination_state": "주",
+      "destination_zip_code": "우편번호",
+      "destination_final_city": "행선지",
+      "review": "검토"
     },
     "contactInformation": {
       "contactEmail": "이 정보는 필수 항목이므로 반드시 기재해 주시기 바랍니다.",
@@ -520,15 +532,28 @@
       "documentNumber": "번호",
       "passport_issuing_country": "발행 국가",
       "passport_expiry": "만료",
-      "nationality":"국적"
+      "nationality":"국적",
+      "review": "검토",
+      "gender": "성별",
+      "male": "남성",
+      "female": "여성",
+      "ktn": "KTN 번호",
+      "date_of_birth": "생년월일",
+      "expirationDate": "비자 발행일"
     },
     "visa":{
-      "type": "비자 종류를 선택하세요",
-      "numberVisa": "이 정보는 필수 항목입니다. 반드시 기재해 주시기 바랍니다.",
-      "broadcastDate": "유효한 날짜를 입력해 주십시오.",
-      "expirationDate": "유효한 날짜를 입력해 주십시오",
-      "issuingCity": "이 정보는 필수 항목입니다. 반드시 기재해 주시기 바랍니다.",
-      "destinationCountry": "이 정보는 필수 항목입니다. 반드시 기재해 주시기 바랍니다."
+      "type": "유형",
+      "numberVisa": "비자 번호",
+      "broadcastDate": "비자 발행일",
+      "expirationDate": "만료일",
+      "issuingCity": "비자 발급 지역",
+      "destinationCountry": "비자 적용 국가 ",
+      "infoPass": "검토",
+      "revInfoVisa": "필수 정보를 검토하고 작성해 주세요.",
+      "subTitle": "비자 정보",
+      "checkNotVisa": "나는 여행 비자를 제공 할 필요가 없다.",
+      "checkVisa": "나는 전자 비자를 가지고있다.eTA",
+      "emergency_info_mandatory" : "의무사항"
     },
     "timatic":{
       "countryResidence": "이 정보는 필수 항목입니다. 반드시 기재해 주시기 바랍니다.",

@@ -616,7 +616,19 @@
   "paxForms": {
     "destinationAddress": {
       "addressDestination": "Esta informação é obrigatória, por favor insira.",
-      "cityDestination": "Insira uma cidade do México"
+      "cityDestination": "Insira uma cidade do México",
+      "campoAlfanumerico": "Campo alfanumérico entre 1 e 30 caracteres",
+      "campoAlfanumerico5": "Campo numérico de 5 caracteres",
+      "destinationoFAddress": "Endereço de destino",
+      "please_check_info_and_complete_contact": "Forneça suas informações de contato",
+      "to_usa_in_transit": "Em trânsito",
+      "to_usa_only_for_transit": "Estou viajando aos Estados Unidos unicamente em trânsito.",
+      "destination_address_1": "Linha de endereço 1",
+      "destination_city": "Cidade",
+      "destination_state": "Estado",
+      "destination_zip_code": "CEP",
+      "destination_final_city": "Escreva o nome da cidade do seu destino",
+      "review": "Revisar os dados de"
     },
     "contactInformation": {
       "contactEmail": "Esta informação é obrigatória, por favor insira.",
@@ -646,15 +658,28 @@
       "documentNumber": "Número",
       "passport_issuing_country": "País de emissão",
       "passport_expiry": "Validade",
-      "nationality": "Nacionalidade"
+      "nationality": "Nacionalidade",
+      "review": "Revisar os dados de",
+      "gender": "Sexo",
+      "male": "Masculino",
+      "female": "Feminino",
+      "ktn": "KTN Number",
+      "date_of_birth": "Data de Nascimento",
+      "expirationDate": "Data de expiração"
     },
     "visa": {
-      "type": "Selecione um tipo de visto",
-      "numberVisa": "Esta informação é obrigatória, por favor insira.",
-      "broadcastDate": "Por favor, insira uma data válida",
-      "expirationDate": "Por favor, insira uma data válida",
-      "issuingCity": "Esta informação é obrigatória, por favor insira.",
-      "destinationCountry": "Esta informação é obrigatória, por favor insira."
+      "type": "Tipo",
+      "numberVisa": "Numero do Visto",
+      "broadcastDate": "Data de Emissão do Visto",
+      "expirationDate": "Data de validade",
+      "issuingCity": "Cidade de Emissão do Visto",
+      "destinationCountry": "País Com Exigência de Visto",
+      "infoPass": "Revisar os dados de",
+      "revInfoVisa": "Revise e preencha as informações necessárias.",
+      "subTitle": "Informações Sobre o Visto",
+      "checkNotVisa": "Eu não tenho um Travel VISA para fornecer",
+      "checkVisa": "Eu tenho um visto eletrônico eTA",
+      "emergency_info_mandatory" : "Obrigatório"
     },
     "timatic": {
       "countryResidence": "Esta informação é obrigatória, por favor insira.",

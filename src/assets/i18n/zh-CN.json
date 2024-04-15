@@ -617,7 +617,19 @@
   "paxForms": {
     "destinationAddress": {
       "addressDestination": "这一信息为必填内容，请完整填写。",
-      "cityDestination": "輸入城市"
+      "cityDestination": "輸入城市",
+      "campoAlfanumerico": "1 到 30 個字元之間的字母數字字段",
+      "campoAlfanumerico5": "5 個字元的數字字段",
+      "destinationoFAddress": "目的地地址",
+      "please_check_info_and_complete_contact": "請提供您的聯繫方式",
+      "to_usa_in_transit": "在转机",
+      "to_usa_only_for_transit": "只在美国转机",
+      "destination_address_1": "地址第 1 行",
+      "destination_city": "城市",
+      "destination_state": "州/省",
+      "destination_zip_code": "邮政编码",
+      "destination_final_city": "目的地",
+      "review": "核对"
     },
     "contactInformation": {
       "contactEmail": "这一信息为必填内容，请完整填写。",
@@ -647,15 +659,28 @@
       "documentNumber": "编号",
       "passport_issuing_country": "发放国家",
       "passport_expiry": "过期时间",
-      "nationality":"国籍"
+      "nationality":"国籍",
+      "review": "核对",
+      "gender": "性别",
+      "male": "男性",
+      "female": "女性",
+      "ktn": "KTN Number",
+      "date_of_birth": "出生日期",
+      "expirationDate": "到期日期"
     },
     "visa":{
-      "type": "選擇簽證類型",
-      "numberVisa": "这一信息为必填内容，请完整填写",
-      "broadcastDate": "请输入有效的日期",
-      "expirationDate": "请输入有效的日期",
-      "issuingCity": "这一信息为必填内容，请完整填写",
-      "destinationCountry": "这一信息为必填内容，请完整填写"
+      "type": "类型",
+      "numberVisa": "簽證號碼",
+      "broadcastDate": "簽證簽發日期",
+      "expirationDate": "截止日期",
+      "issuingCity": "簽發簽證的城市",
+      "destinationCountry": "簽證適用國家",
+      "infoPass": "核对",
+      "revInfoVisa": "請檢查並填寫所需資訊。",
+      "subTitle": "簽證信息",
+      "checkNotVisa": "我没有提供旅行签证",
+      "checkVisa": "我有電子簽證 eTA",
+      "emergency_info_mandatory" : "必填项"
     },
     "timatic":{
       "countryResidence": "这一信息为必填内容，请完整填写。",

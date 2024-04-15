@@ -619,7 +619,19 @@
   "paxForms": {
     "destinationAddress": {
       "addressDestination": "この情報は必須です。",
-      "cityDestination": "Ingrese una ciudad de méxico"
+      "cityDestination": "メキシコの都市を入力してください",
+      "campoAlfanumerico": "1 ～ 30 文字の英数字フィールド",
+      "campoAlfanumerico5": "5文字の数字フィールド",
+      "destinationoFAddress": "目的地 での住所",
+      "please_check_info_and_complete_contact": "連絡先情報を入力してください",
+      "to_usa_in_transit": "トランジット",
+      "to_usa_only_for_transit": "トランジットのみ米国へ旅行.",
+      "destination_address_1": "アドレス欄 1",
+      "destination_city": "市",
+    "destination_state": "都道府県",
+    "destination_zip_code": "郵便番号",
+    "destination_final_city": "目的地",
+    "review": "の情報"
     },
     "contactInformation": {
       "contactEmail": "この情報は必須です。",
@@ -649,15 +661,28 @@
       "documentNumber": "番号",
       "passport_issuing_country": "発行国",
       "passport_expiry": "有効期間",
-      "nationality":"国籍"
+      "nationality":"国籍",
+      "review": "の情報",
+      "gender": "性別",
+      "male": "男性",
+      "female": "女性",
+      "ktn": "KTN Number",
+      "date_of_birth": "生年月日",
+      "expirationDate": "有効期限"
     },
     "visa":{
-      "type": "ビザの種類を選択してください",
-      "numberVisa": "この情報は必須です、完成させてください。",
-      "broadcastDate": "有効な日付を入力してください",
-      "expirationDate": "有効な日付を入力してください",
-      "issuingCity": "この情報は必須です、完成させてください。",
-      "destinationCountry": "この情報は必須です、完成させてください。"
+      "type": "タイプ",
+      "numberVisa": "VISA番号",
+      "broadcastDate": "VISA発行日",
+      "expirationDate": "有効期限",
+      "issuingCity": "VISAが発行された市",
+      "destinationCountry": "VISA対象国",
+      "infoPass": "の情報",
+      "revInfoVisa": "必要な情報を確認して記入してください。",
+      "subTitle": "VISA情報",
+      "checkNotVisa": "私は旅行ビザを持っていない",
+      "checkVisa": "私は電子旅行認可を持っています eTA",
+      "emergency_info_mandatory" : "必須"
     },
     "timatic":{
       "countryResidence": "この情報は必須です、完成させてください。",
