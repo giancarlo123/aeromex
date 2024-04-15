@@ -6,10 +6,10 @@
 </app-navbar>
 <div class="AMResidence text-am-white" [appAmInactive]="'xxl'">
   <p class="fs-52px">
-    {{ 'visaInfo.infoPass' | translate }} {{ 'John' }}
+    {{ 'visa.infoPass' | translate }} {{ 'John' }}
   </p>
   <p class="fs-22px mt-3 mb-5">
-    {{ 'visaInfo.revInfoVisa' | translate }}
+    {{ 'visa.revInfoVisa' | translate }}
   </p>
   <hr>
   <div class="mt-4 AMResidence_content">
@@ -21,7 +21,7 @@
         <am-select-form
         [errorRequired]="'paxForms.destinationAddress.addressDestination'"
         [formControlName]= "'residence'"
-        [label] = "'País de residencia'"
+        [label] = "'paxForms.residence.residence_country'"
         [placeholder]="'País de residencia'"
         [textControl]="formCtrl.residence"
         [optionsSelect]="optionsSelect"

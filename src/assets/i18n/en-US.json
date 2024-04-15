@@ -253,6 +253,10 @@
     "bags25": "Baggage <b>25 KG / 55 LB</b>",
     "policybag": "Baggage Policy"
   },
+  "key": {
+    "prev_field": "Prev Field",
+    "next_field": "Next Field"
+  },
   "luggageRules": {
     "baggagePolicy": "Additional Baggage Rules",
     "mexTo": "From Mexico To",
@@ -438,6 +442,7 @@
       "farePremierSeat": "Free Premier seat selection"
     }
   },
+
   "modalPremierDisclaimer": {
     "addluggagee": {
       "title": "Do you want to add more luggage of 25 kg?"
@@ -475,7 +480,11 @@
   "recidivism": {
     "recidivism": "Recidivism"
   },
-  "visaInfo": {
+
+
+  
+
+  "visa": {
     "infoPass": "Information about",
     "revInfoVisa": "Please review and complete the required information.",
     "subTitle": "Visa Information",
@@ -493,7 +502,8 @@
     "relationship": "Relationship",
     "country": "Country",
     "phone": "Phone",
-    "nameContact": "Contact name"
+    "nameContact": "Contact name",
+    "emergency": "Emergency Info"
   },
   "ContactInformation": {
     "email": "Email",
@@ -547,6 +557,85 @@
     "point4": "Child's passport for international flights",
     "flight": "flight",
     "boarding": "boarding"
+  },
+  "paxForms": {
+    "destinationAddress": {
+      "addressDestination": "This information is required, please enter it.",
+      "campoAlfanumerico": "Alphanumeric field between 1 and 30 characters",
+      "campoAlfanumerico5": "5 character number field",
+      "destinationoFAddress": "Destination address",
+      "please_check_info_and_complete_contact": "Please provide your contact information.",
+      "to_usa_in_transit": "In transit",
+      "to_usa_only_for_transit": "I travel to the United States only for transit.",
+      "destination_address_1": "Address line 1",
+      "destination_city": "City",
+      "destination_state": "State",
+      "destination_zip_code": "Zip Code",
+      "destination_final_city": "Final destination city",
+      "review": "Review"
+    },
+    "residence": {
+      "residence_country": "Country of Residence"
+    },
+    "passport": {
+        "Residence": "Residence",
+        "Country": "Country",
+        "Nationality": "Nationality",
+        "enter_residence_country": "Enter country of residence",
+        "select_residence_country": "Select country from below",
+        "no_match_residence_country": "No matching country",
+        "emergency_contact_area_code": "Emergency contact country code",
+        "contact_info_area_code": "Country code for passenger contact",
+        "enter_area_code": "Enter country code",
+        "select_area_code": "Select country code from below",
+        "no_match_area_code": "No matching country code",
+        "passport_issuing_country_title": "Passport Issuing Country",
+        "enter_issuing_country": "Enter issuing country",
+        "select_issuing_country": "Select issuing country from below",
+        "enter_nationality": "Enter nationality",
+        "select_nationality": "Select nationality from below",
+        "no_match_nationality": "No matching nationality",
+        "emergency_applies_to_all": "This contact applies to all passengers",
+        "emergence_contact": "Emergency Contact",
+        "emergence_contact.skip_prompt": "Would you like to add an emergency contact information?",
+        "enter_info_manually": "Enter information manually",
+        "ktn": "KTN Number",
+        "indications": "Enter your passport data faster, easier and with more safety by simply scanning it",
+        "scan_passport": "Scan passport",
+        "capture_passport": "Enter data manually",
+        "step-scan-passport": "Scanning passport",
+        "step-success-scan-passport": "Success",
+        "step-error-scan-passport": "Error",
+        "info-success-title": "Verified passport",
+        "info-no-verified-title": "Passport not verified",
+        "info-success-content-text": "Your passport has been scanned successfully and now it is a verified passport, ",
+        "info-success-content-text-strong": "expediting your boarding.",
+        "info-success-content-text2": "If any data is incorrect, you can scan your passport again.",
+        "info-capture-content-text": "You must scan your passport so that it is a verified document.",
+        "info-capture-content-text2": "If you enter your information manually, it must be validated in a counter.",
+        "info-footer-retry": "TRY AGAIN",
+        "info-footer-retry-capture": "ENTER MANUALLY",
+        "expirationDate": "Expiration date",
+      "review": "Review",
+      "gender": "Gender",
+      "male": "Male",
+      "female": "Female",
+      "date_of_birth": "Date of Birth"
+    },
+    "visa": {
+      "infoPass": "Information about",
+      "revInfoVisa": "Please review and complete the required information.",
+      "subTitle": "Visa Information",
+      "checkNotVisa": "I do not have a travel VISA",
+      "checkVisa": "I have an eTA electronic VISA",
+      "type": "Type",
+      "numberVisa": "Visa number",
+      "broadcastDate": "Broadcast Date",
+      "expirationDate": "Expiration date",
+      "issuingCity": "Issuing City",
+      "destinationCountry": "Destination Country",
+      "emergency_info_mandatory" : "Mandatory"
+    }
   },
   "admin": {
     "AM_PLUS_UPSELL": "AM Plus Offer",

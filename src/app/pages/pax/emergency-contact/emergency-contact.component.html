@@ -4,15 +4,15 @@
 <div class="AMContactEmergency text-am-white" [appAmInactive]="'xxl'">
   <div class="AMContactEmergency-container" [ngClass]="{ 'AMContactEmergency-container--keyboard-active': isShowKeyboard }">
     <div class="AMContactEmergency-title fs-64px">
-       {{ 'visaInfo.infoPass' | translate}} {{currentPassenger?.firstName}}
+       {{ 'visa.infoPass' | translate}} {{currentPassenger?.firstName}}
     </div>
     <div class="AMContactEmergency-description fs-28px fw-light-x lh-38px">
-       {{ 'visaInfo.revInfoVisa' | translate}}
+       {{ 'visa.revInfoVisa' | translate}}
     </div>
     <div class="AMContactEmergency-content">
         <div class="AMContactEmergency-contentIndications">
             <div class="AMContactEmergency-info fs-32px fw-regular lh-48px">
-                <span>{{ 'ContactInformation.checkContactInformation' | translate }}</span>
+                <span>{{ 'contactEmergency.emergency' | translate }}</span>
                  <div class="AMContactEmergency-mandatory">
                     <img alt="" src="../../../assets/images/infoBlue.svg">
                     <span class="fs-20px opacity-60">{{ 'Obligatorio' }}</span>

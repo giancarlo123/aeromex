@@ -2,10 +2,10 @@
     <div class="am-keyboard-navigation border-am-bottom" *ngIf="showNavigateBar">
         <button class="am-navigate-button my-4 mx-4 d-flex align-items-center" (click)="onPrev()">
             <i class="fas fa-angle-left fa-2x"></i>
-            <span class="ml-4">Campo Anterior</span>
+            <span class="ml-4">{{ 'key.prev_field' | translate }}</span>
         </button>
         <button class="am-navigate-button my-4 mx-4 d-flex align-items-center" (click)="onNext()">
-            <span class="mr-4">Campo Siguiente</span>
+            <span class="mr-4">{{'key.next_field' | translate}}</span>
             <i class="fas fa-angle-right fa-2x"></i>
 
         </button>

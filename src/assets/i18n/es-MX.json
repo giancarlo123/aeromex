@@ -17,7 +17,7 @@
   "textBaggegeO": "Obtén 9,600 Puntos Aeroméxico Rewards",
   "textBaggegeO2": "Con tu tarjeta Tarjetas American Express® Aeroméxico recibe este y más beneficios.",
   "textBaggegeO3": "Solicita en aeromexico.com/american-express-aeromexico",
-  "textBaggegeO4":"Realiza tu check-in",
+  "textBaggegeO4": "Realiza tu check-in",
   "getBordeginPass": "Obtenga su pase de abordar",
   "chooseLanguage": "Selecciona tu idioma",
   "findReservation": "Busquemos tu reservación",
@@ -46,7 +46,7 @@
   "CONTINUE": "CONTINUAR",
   "PAY": "PAGAR",
   "Total": "Total",
-  "finderpnr":{
+  "finderpnr": {
     "app": "app",
     "correo": "Correo de confirmación",
     "reservation": "Tu reservación"
@@ -254,6 +254,10 @@
     "bags25": "Equipajes de <b>25 KG / 55 LB</b>",
     "policybag": "Politica de Maletas"
   },
+  "key": {
+    "prev_field": "Campo anterior",
+    "next_field": "Campo siguiente"
+  },
   "luggageRules": {
     "baggagePolicy": "Política de Equipaje",
     "mexTo": "De México a",
@@ -316,7 +320,7 @@
     "unavailable": "No disponible",
     "payment_is_due_on_seats_review": "Se debe pagar por algunos asientos. Por favor revisa.",
     "NEXT_PASSENGER": "Siguiente pasajero",
-    "SeatDescription":"Asiento",
+    "SeatDescription": "Asiento",
     "seat_AmPlus": "AM Plus",
     "seat_FirstClass": "AM Premier",
     "seat_AmPreferred": "Asiento preferencial",
@@ -394,7 +398,7 @@
         "detail": "Equipaje de mano",
         "price": "Precio",
         "bagsAddExtra": "AÑADE PESO ADICIONAL",
-        "news":"¡NUEVO!"
+        "news": "¡NUEVO!"
       },
       "footer": {
         "passenger": "Equipaje de mano total",
@@ -447,15 +451,15 @@
     "passengerButton": {
       "check_in_complete": "Check-in Completo",
       "minor": "Menor",
-      "bag_document":  "Equipaje documentado",
-      "bag_document2":  "maleta(s) documentada(s)",
+      "bag_document": "Equipaje documentado",
+      "bag_document2": "maleta(s) documentada(s)",
       "no_bag_document": "Sin equipaje documentado",
       "not_eligible": "No elegible para hacer check-in en quiosco\nPor favor acude con un agente en el mostrador",
-      "premiere":  "Premiere",
-      "am_plus":  "AM Plus",
-      "preferred":  "Preferente",
+      "premiere": "Premiere",
+      "am_plus": "AM Plus",
+      "preferred": "Preferente",
       "regular_seat": "Asiento regular",
-      "regular_seat_include":  "Asiento regular incluido"
+      "regular_seat_include": "Asiento regular incluido"
     }
   },
   "modalPremierDisclaimer": {
@@ -495,7 +499,7 @@
   "recidivism": {
     "recidivism": "Residencia"
   },
-  "visaInfo": {
+  "visa": {
     "infoPass": "Información de",
     "revInfoVisa": "Por favor revisa y completa la información requerida.",
     "subTitle": "Información de Visa",
@@ -507,13 +511,15 @@
     "expirationDate": "Fecha expiración",
     "issuingCity": "Ciudad de emisión",
     "destinationCountry": "País de destino"
+
   },
   "contactEmergency": {
     "textCheckbox": "No tengo contacto de emergencia",
     "relationship": "Relación",
     "country": "País",
     "phone": "Teléfono",
-    "nameContact": "Nombre del contacto"
+    "nameContact": "Nombre del contacto",
+    "emergency": "Contacto de emergencia"
   },
   "ContactInformation": {
     "email": "Correo electrónico",
@@ -612,7 +618,19 @@
   "paxForms": {
     "destinationAddress": {
       "addressDestination": "Esta información es requerida,  favor de ingresarla.",
-      "cityDestination": "Ingrese una ciudad"
+      "cityDestination": "Ingrese una ciudad",
+      "campoAlfanumerico": "Campo alfanumero entre 1 y 30 caracteres",
+      "campoAlfanumerico5": "Campo anumero de 5 caracteres",
+      "destinationoFAddress": "Dirección de destino",
+      "please_check_info_and_complete_contact": "Por favor, facilite su información de contacto.",
+      "to_usa_in_transit": "En tránsito",
+      "to_usa_only_for_transit": "Viajo a Estados Unidos únicamente por tránsito.",
+      "destination_address_1": "Dirección",
+      "destination_city": "Ciudad",
+      "destination_state": "Estado/Provincia",
+      "destination_zip_code": "Código postal",
+      "destination_final_city": "Destino",
+      "review": "Información de"
     },
     "contactInformation": {
       "contactEmail": "Esta información es requerida, Por favor ingrésala.",
@@ -642,22 +660,30 @@
       "documentNumber": "Número",
       "passport_issuing_country": "País de emisión",
       "passport_expiry": "Expiración",
-      "nationality":"Nacionalidad"
+      "nationality": "Nacionalidad",
+      "ktn": "KTN Número",
+      "review": "Información de",
+      "expirationDate": "Fecha expiración",
+      "gender": "Género",
+      "male": "Hombre",
+  "female": "Mujer",
+  "date_of_birth": "Fecha de nacimiento"
     },
-    "visa":{
-      "type": "Seleccione un tipo de visa",
-      "numberVisa": "Esta información es requerida.  Por favor ingrésala.",
-      "broadcastDate": "Por favor ingrese una fecha válida",
-      "expirationDate": "Por favor ingrese una fecha válida",
-      "issuingCity": "Esta información es requerida.  Por favor ingrésala.",
-      "destinationCountry": "Esta información es requerida.  Por favor ingrésala."
+    "visa": {
+      "infoPass": "Información de",
+      "revInfoVisa": "Por favor revisa y completa la información requerida.",
+      "subTitle": "Información de Visa",
+      "checkNotVisa": "No tengo una VISA de viaje",
+      "checkVisa": "Tengo una VISA electrónica eTA",
+      "type": "Tipo",
+      "numberVisa": "Número de visa",
+      "broadcastDate": "Fecha emisión",
+      "expirationDate": "Fecha expiración",
+      "issuingCity": "Ciudad de emisión",
+      "destinationCountry": "País de destino",
+      "emergency_info_mandatory" : "Obligatorio"
     },
-    "timatic":{
-      "countryResidence": "Esta información es requerida,  favor de ingresarla.",
-      "typeStay":"Esta información es requerida,  favor de ingresarla.",
-      "returnDate":"Por favor ingrese una fecha válida"
-    },
-    "emergency-contact":{}
+    "emergency-contact": {}
   },
   "usPerson": {
     "pleaseCheckInfoComplete": "Por favor revisa y completa la información de tu pasaporte.",
@@ -747,67 +773,63 @@
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo",
     "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador."
   },
-   "errorMsj": {
-     "world": "Error",
-     "msj.title": "¡Lo sentimos!",
-     "msj.desc": "No hemos encontrado tu reserva con la información ingresada. Por favor revisa que sea correcta e inténtalo de nuevo. Recuerda que cuentas con otras opciones para encontrar tu reserva",
-     "msj.button": "BUSCAR DE NUEVO",
-     "generic_header": "System Error!",
-  "payment_header": "¡Lo sentimos!",
-  "timeout_header": "¿Necesitas más tiempo?",
-  "counter_checkin": "Hacer Check-in en mostrador",
-
-  "generic_message": "Ocurrió un y no podemos hacer tu Check-in en mostrador electrónico. Por favor haz tu Check-in en un mostrador con un agente y tu forma de autorización.",
-  "payment_retry_message": "Ocurrió un y no podemos procesar tu pago. Por favor inténtalo de nuevo.",
-  "payment_counter_message": "Algo ocurrió y no podemos procesar tu pago en el mostrador automático. Por favor haz tu Check-in en un mostrador con un agente y tu forma de autorización.",
-  "unaccompanied_minor": "Este itinerario tiene un menor sin acompañante. Por favor haz tu Check-in en un mostrador con un agente y tu forma de autorización.",
-  "reading_credit_card": "Hubo un al leer tu información de tarjeta de crédito. ¿Quieres volver a intentarlo?",
-  "edit_cart.unable_to_remove": "No se puede quitar el elemento del carrito.",
-  "credit_card_declined_header": "Pago declinado",
-  "credit_card_declined": "Por favor vuelve a intentarlo o edita tu cuenta para no tener productos adicionales.",
-  "credit_card_host_error_header": "¡Lo sentimos!",
-  "credit_card_host_error": "No se pudo completar la transacción, inténtalo de nuevo o edita tu cuenta para no tener productos adicionales.",
-  "checkin_error_header": "¡Lo sentimos!",
-  "checkin_error_message": "El Check-in no ha sido completado. Por favor acude a un mostrador de Aeroméxico para completarlo.",
-  "checkin_over_flight_error_header": "¡Lo sentimos!",
-  "checkin_over_flight_error_message": "Estimado cliente,\nNuestra prioridad es brindarte el mejor servicio; tu vuelo presenta alta demanda y es necesario un proceso adicional para concluir con la asignación de tus asientos, por favor pasa a nuestros mostradores",
-  "checkin_ovi_error_message": "Tu vuelo presenta alta demanda y es necesario un proceso   adicional para asignarte asiento. Pasa a nuestros mostradores",
-  "scan_passport": "Lo sentimos, no pudimos leer la información de tu pasaporte",
-  "scan_visa": "No se puede leer la informacion de visa",
-  "Unable_to_read_passport": "Error de lectura",
-  "Unable_to_read_passport.description": "Retira el pasaporte del lector y vuelve a intentarlo.",
-  "timeout_error1" : "Tu sesión expirará en",
-  "timeout_error2" : "segundos.",
-  "reprint_boarding_passes": "El sistema no puede volver a imprimir su pase de abordar. Por favor pasa a un mostrador para recibir ayuda.",
-  "FAILED_TO_RESERVE_PREMIERE_UPGRADE": "El ascenso a Clase Premier no se pudo realizar.",
-  "all_seats_selected": "No está disponible la selección de asientos. Por favor, haga su check in",
-  "PAYMENT_NOT_SUPPORTED": "Hay un saldo adeudado, por favor vaya al mostrador",
-  "CART_UPDATE_FAILED": " El sistema no pudo procesar su solicitud. Acude a mostrador para obtener ayuda.",
-  "AGENT_SCAN_FAILED": "Invalid authorization code",
-  "FREQUENT_FLIER_ERROR": "Error agregando el número de viajero frecuente.",
-
-  "yes" : "Sí",
-  "no" : "No",
-  "endsession" : "Terminar",
-  "continue" : "Continuar",
-     "cancel": "Cancelar",
-
-  "static_profile_update": "Perfiles estáticos no pueden ser editados",
-  "profile_update": "No se pudo actualizar el perfil",
-  "pinpad-init-fail": "Error al iniciar la pin-pad, por favor intenta de nuevo.",
-  "pinpad_not_read_error": "La terminal no está lista, retire la tarjeta de crédito de la terminal e intente de nuevo.",
-  "pinpad_manually_entered_error": "La información de la tarjeta de crédito no puede ingresarse manualmente.",
-  "overweight_bag_checkin_error": "Lo sentimos. Tu maleta tiene sobrepeso. Por favor quítale peso y vuelve a intentarlo.",
-
-  "email-error": "No se pudo mandar el correo."
-   },
-   "errorMsjDestination": {
+  "errorMsj": {
+    "world": "Error",
+    "msj.title": "¡Lo sentimos!",
+    "msj.desc": "No hemos encontrado tu reserva con la información ingresada. Por favor revisa que sea correcta e inténtalo de nuevo. Recuerda que cuentas con otras opciones para encontrar tu reserva",
+    "msj.button": "BUSCAR DE NUEVO",
+    "generic_header": "System Error!",
+    "payment_header": "¡Lo sentimos!",
+    "timeout_header": "¿Necesitas más tiempo?",
+    "counter_checkin": "Hacer Check-in en mostrador",
+    "generic_message": "Ocurrió un y no podemos hacer tu Check-in en mostrador electrónico. Por favor haz tu Check-in en un mostrador con un agente y tu forma de autorización.",
+    "payment_retry_message": "Ocurrió un y no podemos procesar tu pago. Por favor inténtalo de nuevo.",
+    "payment_counter_message": "Algo ocurrió y no podemos procesar tu pago en el mostrador automático. Por favor haz tu Check-in en un mostrador con un agente y tu forma de autorización.",
+    "unaccompanied_minor": "Este itinerario tiene un menor sin acompañante. Por favor haz tu Check-in en un mostrador con un agente y tu forma de autorización.",
+    "reading_credit_card": "Hubo un al leer tu información de tarjeta de crédito. ¿Quieres volver a intentarlo?",
+    "edit_cart.unable_to_remove": "No se puede quitar el elemento del carrito.",
+    "credit_card_declined_header": "Pago declinado",
+    "credit_card_declined": "Por favor vuelve a intentarlo o edita tu cuenta para no tener productos adicionales.",
+    "credit_card_host_error_header": "¡Lo sentimos!",
+    "credit_card_host_error": "No se pudo completar la transacción, inténtalo de nuevo o edita tu cuenta para no tener productos adicionales.",
+    "checkin_error_header": "¡Lo sentimos!",
+    "checkin_error_message": "El Check-in no ha sido completado. Por favor acude a un mostrador de Aeroméxico para completarlo.",
+    "checkin_over_flight_error_header": "¡Lo sentimos!",
+    "checkin_over_flight_error_message": "Estimado cliente,\nNuestra prioridad es brindarte el mejor servicio; tu vuelo presenta alta demanda y es necesario un proceso adicional para concluir con la asignación de tus asientos, por favor pasa a nuestros mostradores",
+    "checkin_ovi_error_message": "Tu vuelo presenta alta demanda y es necesario un proceso   adicional para asignarte asiento. Pasa a nuestros mostradores",
+    "scan_passport": "Lo sentimos, no pudimos leer la información de tu pasaporte",
+    "scan_visa": "No se puede leer la informacion de visa",
+    "Unable_to_read_passport": "Error de lectura",
+    "Unable_to_read_passport.description": "Retira el pasaporte del lector y vuelve a intentarlo.",
+    "timeout_error1": "Tu sesión expirará en",
+    "timeout_error2": "segundos.",
+    "reprint_boarding_passes": "El sistema no puede volver a imprimir su pase de abordar. Por favor pasa a un mostrador para recibir ayuda.",
+    "FAILED_TO_RESERVE_PREMIERE_UPGRADE": "El ascenso a Clase Premier no se pudo realizar.",
+    "all_seats_selected": "No está disponible la selección de asientos. Por favor, haga su check in",
+    "PAYMENT_NOT_SUPPORTED": "Hay un saldo adeudado, por favor vaya al mostrador",
+    "CART_UPDATE_FAILED": " El sistema no pudo procesar su solicitud. Acude a mostrador para obtener ayuda.",
+    "AGENT_SCAN_FAILED": "Invalid authorization code",
+    "FREQUENT_FLIER_ERROR": "Error agregando el número de viajero frecuente.",
+    "yes": "Sí",
+    "no": "No",
+    "endsession": "Terminar",
+    "continue": "Continuar",
+    "cancel": "Cancelar",
+    "static_profile_update": "Perfiles estáticos no pueden ser editados",
+    "profile_update": "No se pudo actualizar el perfil",
+    "pinpad-init-fail": "Error al iniciar la pin-pad, por favor intenta de nuevo.",
+    "pinpad_not_read_error": "La terminal no está lista, retire la tarjeta de crédito de la terminal e intente de nuevo.",
+    "pinpad_manually_entered_error": "La información de la tarjeta de crédito no puede ingresarse manualmente.",
+    "overweight_bag_checkin_error": "Lo sentimos. Tu maleta tiene sobrepeso. Por favor quítale peso y vuelve a intentarlo.",
+    "email-error": "No se pudo mandar el correo."
+  },
+  "errorMsjDestination": {
     "error.msjDestination.title": "¡Lo sentimos!",
     "error.msjDestination.subtitle": "Se ha encontrado más de una reserva con el mismo nombre. Realiza tu búsqueda con alguno de los siguientes criterios:",
     "error.reservation.btn": "BUSCAR POR CÓDIGO DE RESRVACIÓN",
     "error.passport.btn": "ESCANEAR PASAPORTE",
     "error.boarding.btn": "ESCANEAR PASE DE ABORDAR"
-   },
+  },
   "boardingPasses": {
     "youareCheckedIn": "¡Listo para abordar!",
     "gate": "SALA",
@@ -815,13 +837,13 @@
     "flightBoarding": "ABORDANDO",
     "weatherIn": "EL CLIMA EN",
     "en": "En",
-    "printingBoardingPasses":"Imprimiendo pases de abordar",
+    "printingBoardingPasses": "Imprimiendo pases de abordar",
     "count": "de {{total}}",
     "message": "Debido a las características de su reservación, te pedimos presentarte en mostrador.",
-    "drop" : "DOCUMENTAR EQUIPAJE",
-    "seat" : "CAMBIAR ASIENTOS",
-    "print" : "IMPRIMIR PASE DE ABORDAR",
-    "FINALIZE":"FINALIZAR"
+    "drop": "DOCUMENTAR EQUIPAJE",
+    "seat": "CAMBIAR ASIENTOS",
+    "print": "IMPRIMIR PASE DE ABORDAR",
+    "FINALIZE": "FINALIZAR"
   },
   "baggageDropOff": {
     "title": "¡Ya estás listo!",
@@ -835,8 +857,8 @@
     "documented": "MALETAS DOCUMENTADAS",
     "final": "DESTINO FINAL"
   },
-  "frequent-flyer":{
-    "listPassenger":{
+  "frequent-flyer": {
+    "listPassenger": {
       "title": "Programa de viajero frecuente",
       "subtitle": "Elige los pasajeros que deseas ingresar al programa de viajero frecuente",
       "header.table.colum1": "Pasajeros",
@@ -845,7 +867,7 @@
       "no.frequent.flyer.mumber": "No hay número de viajero frecuente",
       "add": "Agregar"
     },
-    "detail":{
+    "detail": {
       "selectFFProgram": "Selecciona tu programa de viajero frecuente",
       "invalidSelectFFProgram": "Esta información es requerida,  favor de ingresarla.",
       "enterFFNumber": "Ingresa tu número de pasajero frecuente",
@@ -865,7 +887,7 @@
       "invalidNumber.2d_9c_msg": "2 caracteres y 7 dígitos"
     }
   },
-  "footer":{
+  "footer": {
     "Check-in": "Check-in",
     "back": "REGRESAR",
     "continue": "CONTINUAR",
@@ -888,8 +910,8 @@
     "overweightSuccess": "Sobrepeso pagado exitosamente",
     "overweightregistered": "PESO REGISTRADO",
     "overweightPaid": "SOBREPESO PAGADO",
-    "bagsTitle":"Maleta extra",
-    "bagsWeight":"Sobre Peso",
+    "bagsTitle": "Maleta extra",
+    "bagsWeight": "Sobre Peso",
     "seat": "Asiento(s)"
   },
   "cartEdit": {
