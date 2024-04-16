@@ -6,7 +6,7 @@
 </app-navbar>
 <div class="AMResidence text-am-white" [appAmInactive]="'xxl'">
   <p class="fs-52px">
-    {{ 'visa.infoPass' | translate }} {{ 'John' }}
+    {{ 'visa.infoPass' | translate }} {{ currentPassenger?.firstName }}
   </p>
   <p class="fs-22px mt-3 mb-5">
     {{ 'visa.revInfoVisa' | translate }}
