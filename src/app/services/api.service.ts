@@ -181,6 +181,7 @@ export class ApiService {
           this._cloudsService.hideClouds();
           const ancillaries = AncillariesMapper.getAncillaries(res, reservation);
           this._globalService.setAncillaries(ancillaries);
+
           return ancillaries;
         }), catchError(this.handlerError.bind(this))
       );

@@ -327,7 +327,10 @@
     "seat_exitRow": "Emergency exit",
     "aisle": "Aisle",
     "middle": "Middle",
-    "window": "Window"
+    "window": "Window",
+    "subtitleSeat":"Touch a seat to select it",
+    "save&exist":"SAVE AND EXIT",
+    "subtotal":"Sub Total"
   },
   "bagsSelection": {
     "title": "Check your checked luggage",
@@ -482,7 +485,7 @@
   },
 
 
-  
+
 
   "visa": {
     "infoPass": "Information about",
@@ -620,7 +623,11 @@
       "gender": "Gender",
       "male": "Male",
       "female": "Female",
-      "date_of_birth": "Date of Birth"
+      "date_of_birth": "Date of Birth",
+      "documentNumber": "Number",
+      "passport_issuing_country": "Issuing Country",
+      "passport_expiry": "Expiry",
+      "nationality": "Nationality"
     },
     "visa": {
       "infoPass": "Information about",

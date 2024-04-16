@@ -328,7 +328,10 @@
     "seat_exitRow": "Salida de emergencia",
     "aisle": "Pasillo",
     "middle": "En medio",
-    "window": "Ventana"
+    "window": "Ventana",
+    "subtitleSeat":"Toca un asiento para seleccionarlo",
+    "save&exist":"GUARDAR Y SALIR",
+    "subtotal":"Sub Total"
   },
   "bagsSelection": {
     "title": "Revisa tu equipaje documentado",
@@ -557,7 +560,7 @@
       },
       "reservationNoFound": {
         "title": "Reservación no encontrada",
-        "text": "Estimado cliente, \nNuestra prioridad es brindarte el mejor servicio. \nPara continuar con el proceso por favor verifica que la información proporcionada sea correcta e intenta nuevamente o imprime tu tarjeta informativa y dirígete a nuestros mostradores."
+        "text": "Estimado cliente, <br>Nuestra prioridad es brindarte el mejor servicio.  <br>Para continuar con el proceso por favor verifica que la información proporcionada sea correcta e intenta nuevamente o imprime tu tarjeta informativa y dirígete a nuestros mostradores."
       }
     }
   },
@@ -826,7 +829,7 @@
   "errorMsjDestination": {
     "error.msjDestination.title": "¡Lo sentimos!",
     "error.msjDestination.subtitle": "Se ha encontrado más de una reserva con el mismo nombre. Realiza tu búsqueda con alguno de los siguientes criterios:",
-    "error.reservation.btn": "BUSCAR POR CÓDIGO DE RESRVACIÓN",
+    "error.reservation.btn": "BUSCAR POR CÓDIGO DE RESERVACIÓN",
     "error.passport.btn": "ESCANEAR PASAPORTE",
     "error.boarding.btn": "ESCANEAR PASE DE ABORDAR"
   },
