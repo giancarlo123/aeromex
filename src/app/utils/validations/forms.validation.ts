@@ -79,7 +79,7 @@ export default class FormsValidation {
     };
   }
 
-  static broadcastDate(message = 'validationsForms.dateRequired'): ValidatorFn {  //Fecha de expedición
+  static broadcastDate(message = 'validationsForms.dateRequired'): ValidatorFn {  //Fecha de expedición Visa
     return (control: AbstractControl): ValidationErrors | null => {
       if (!control.value) return null;
       let validate = false;
@@ -137,23 +137,31 @@ export default class FormsValidation {
 
 
 
-  static expireDate(message = 'validationsForms.dateRequired'): ValidatorFn { //Fecha de expiración
+  static expireDate(message = 'validationsForms.dateRequired'): ValidatorFn {  //Fecha de expedición Passport
     return (control: AbstractControl): ValidationErrors | null => {
       if (!control.value) return null;
+
       let validate = false;
       let today = new Date();
       today = new Date(today);
       today.setDate(today.getDate());
-      const regExp = new RegExp(/^(\d{4})(\/|-)([0-9]|[0][1-9]|1[0-2])(\/|-)([0-2][0-9]|3[0-1])$/);
-      if (regExp.test(control.value)) {
-        const day = Number(control.value.split('-')[2]);
-        const month = Number(control.value.split('-')[1]) - 1;
-        const year = Number(control.value.split('-')[0]);
-        let dateOfVisaExpirationDate = new Date(year, month, day);
-        validate = dateOfVisaExpirationDate > today;
+
+      const day = Number(control.value.split('-')[2]);
+      const month = Number(control.value.split('-')[1]) - 1;
+      const year = Number(control.value.split('-')[0]);
+
+      const dateTest = moment({
+        day: day,
+        month: month,
+        year: year
+      });
+
+      if (dateTest.isValid()) {
+        validate = dateTest.isAfter(today);
       } else {
         validate = false;
       }
+
       return validate ? null : { nameForm: message };
     };
   }
