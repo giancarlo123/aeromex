@@ -514,6 +514,10 @@ function getTextError(id){
           title:'important',
           text:'nextToCounter'
         },
+        [TypesErrors.MAX_BAGGAGE_OVERWEIGHT_LIMIT]:{
+          title:'errorMsj.msj.title',
+          text:'errorMsj.baggageOverweightLimit'
+        }
     }
     return errors[id] || '';
 }

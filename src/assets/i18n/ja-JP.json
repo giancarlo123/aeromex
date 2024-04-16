@@ -841,7 +841,8 @@
   "pinpad_manually_entered_error": "手動でクレジットカードの情報を入力できません。",
   "overweight_bag_checkin_error": "お荷物が重量オーバーです。再試行してみますか。いいえの場合は、カウンターへお越しください。",
 
-  "email-error": "メールの送信ができませんでした"
+  "email-error": "メールの送信ができませんでした",
+  "baggageOverweightLimit": "最大重量は まで."
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "申し訳ございません。",
