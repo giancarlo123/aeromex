@@ -127,6 +127,7 @@ export class Passenger {
   public freeBaggageAllowancePerLegsArray;
   public freeBaggageAllowance;
   public benefit: any;
+  public totalBags = 0;
   public bagStack: Array<BagPassangerInt> = [];
   public bagStackCarryon: Array<BagPassangerInt> = [];
   ///
@@ -485,7 +486,7 @@ export class Passenger {
 
   //Función que se permite determinar si habilita el boton de agregar maletas en el contador de acuerdo a la columna indicada
   public availableBagsAdd(bagWeight:TypeBagsWeight){
-    const totalBags = 7;
+    const totalBags = this.totalBags;
 
     if(bagWeight == TypeBagsWeight._20KG){
       return this.bagStack.filter(x=> x.typeBagWeight == TypeBagsWeight._20KG && !x.used && x.selected == false)?.length > 0 ;
