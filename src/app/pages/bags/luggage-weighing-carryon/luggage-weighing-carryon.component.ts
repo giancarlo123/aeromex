@@ -138,6 +138,12 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
 
   getCurrentBag() {
     this.currentBag = this.currentPassenger?.bagStackCarryon.find(bag => bag.selected) || null;
+      console.log("[currentBag: ]",this.currentBag);
+      console.log("[Estatus: ]",this.currentBag.statusBag)
+  }
+
+  getStatusBag(){
+    let status= this.currentPassenger.getStatusBagColumnCarryon;
   }
 
   enableScale() {
