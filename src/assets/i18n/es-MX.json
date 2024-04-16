@@ -328,7 +328,10 @@
     "seat_exitRow": "Salida de emergencia",
     "aisle": "Pasillo",
     "middle": "En medio",
-    "window": "Ventana"
+    "window": "Ventana",
+    "subtitleSeat":"Toca un asiento para seleccionarlo",
+    "save&exist":"GUARDAR Y SALIR",
+    "subtotal":"Sub Total"
   },
   "bagsSelection": {
     "title": "Revisa tu equipaje documentado",

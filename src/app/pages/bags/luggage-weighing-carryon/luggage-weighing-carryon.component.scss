@@ -8,6 +8,14 @@
     padding: 0 46px;
 }
 
+.LuggageWeighingCarryOn-title{
+  display:inline-block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 1000px;
+}
+
 .LuggageWeighingCarryOn-contentWeight {
     display: flex;
     justify-content: center;

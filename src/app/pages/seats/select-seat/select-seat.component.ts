@@ -14,6 +14,8 @@ import { MessagesService } from '@services/messages.service';
 import { SeatsService } from '@services/seats.service';
 import { BookedTravelerInt } from '@interfaces/*';
 import { Passenger } from '@app/models/passenger.model';
+import { Segment } from '@app/models/cart/segment.model';
+import { Reservation } from '@app/models';
 
 @Component({
   selector: 'app-select-seat',
@@ -22,6 +24,7 @@ import { Passenger } from '@app/models/passenger.model';
 })
 export class SelectSeatComponent implements OnInit {
   // passengers: Array<BookedTravelerInt> = [];
+  selectedTrip: Segment;
   airplaneMap: null | SeatmapCollectionInt = null;
   seatMap: null | SeatAirplanes;
   seatMapsInt: null | SeatMapsInt;
@@ -38,6 +41,7 @@ export class SelectSeatComponent implements OnInit {
   passengers: Array<Passenger> = [];
   currentPassenger: Passenger;
   nextPosition = 0
+  reservation: Reservation;
   //newarray
   sitcoachtoamplusrow: SeatmapRowInt;
   sitcoachtoprefer1: SeatmapRowInt;
@@ -59,9 +63,12 @@ export class SelectSeatComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.reservation = this.global.reservation;
+    this.selectedTrip = this.global.getSelectedTrip();
     const cartId = this.global.getPNRLookup()[0].flightSummary.cartId;
     this.setSiteMap(cartId);
     this.passengers = this.passengerSelect.getPassengerSelection();
+    // console.log(this.passengers, ' dljkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjk')
     this.currentPassenger = this.passengerSelect.getCurrentPassengerIntl();
     this.nextPosition = this.passengerSelect.getPositionCurrentPassenger()
   }

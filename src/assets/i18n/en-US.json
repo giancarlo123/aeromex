@@ -327,7 +327,10 @@
     "seat_exitRow": "Emergency exit",
     "aisle": "Aisle",
     "middle": "Middle",
-    "window": "Window"
+    "window": "Window",
+    "subtitleSeat":"Touch a seat to select it",
+    "save&exist":"SAVE AND EXIT",
+    "subtotal":"Sub Total"
   },
   "bagsSelection": {
     "title": "Check your checked luggage",
