@@ -137,7 +137,7 @@ export class GlobalsService {
     } else {
       let segmentSelectedTrip = sessionStorage.getItem('selectedTrip') || '';
       this.selectedTrip = new Segment();
-      
+
       if (segmentSelectedTrip) {
         segmentSelectedTrip = JSON.parse(segmentSelectedTrip);
         Object.assign(this.selectedTrip, segmentSelectedTrip)
@@ -303,6 +303,7 @@ export class GlobalsService {
 
   setAncillaries(ancillaries: ExtrasBagsAncillarieInt) {
     this.ancillaries = ancillaries;
+    this.setTotalAncillariesPassengers(ancillaries);
     sessionStorage.setItem('ancillaries', JSON.stringify(ancillaries));
   }
 
@@ -315,6 +316,14 @@ export class GlobalsService {
       Object.assign(this.ancillaries, ancillariesStorage);
     }
     return this.ancillaries;
+  }
+
+  setTotalAncillariesPassengers(ancillaries: ExtrasBagsAncillarieInt) {
+    if(ancillaries.extraBags?.length > 0){
+      const lengthExtraBags = ancillaries.extraBags.length - 1
+      const finalBag = ancillaries.extraBags[lengthExtraBags];
+      this.getPassengers().map(x=> x.totalBags = finalBag.order || 7)
+    }
   }
 
   //#endregion Cart
