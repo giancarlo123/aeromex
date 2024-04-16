@@ -616,8 +616,8 @@
     "dayMatch": "Entrez un jour correct",
     "dateRequired": "Veuillez entrer une date valide"
   },
-  "paxForms": { "destination Address": {
-    "address Destination": "Cette information est obligatoire,veuillez saisir.",
+  "paxForms": { "destinationAddress": {
+    "addressDestination": "Cette information est obligatoire,veuillez saisir.",
     "cityDestination": "Entrez une ville au Mexique",
     "campoAlfanumerico": "Champ alphanumérique entre 1 et 30 caractères",
     "campoAlfanumerico5": "Champ numérique à 5 caractères",
@@ -633,10 +633,8 @@
       "review": "Vérification"
   },
     "contactInformation": {
-      "coordonnées": {
         "contactEmail": "Cette information est obligatoire, merci de la saisir.",
         "contactPhone": "Cette information est obligatoire, veuillez la saisir."
-      }
     },
     "residence": {
       "residence_country": "Pays de residence"
