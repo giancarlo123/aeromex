@@ -834,7 +834,8 @@
     "pinpad_manually_entered_error": "Les données de la carte de crédit ne peuvent être saisies manuellement.",
     "overweight_bag_checkin_error": "Votre bagage présente un excédent de poids.  Souhaitez-vous essayer de nouveau ? Sinon, veuillez vous rendre au comptoir d'enregistrement.",
 
-    "email-error": "Échec de l'envoi de courriel"
+    "email-error": "Échec de l'envoi de courriel",
+    "baggageOverweightLimit": "Le poids maximum toléré pouvant être enregistré"
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "Désolé !",

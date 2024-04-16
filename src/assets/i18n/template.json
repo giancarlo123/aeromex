@@ -740,7 +740,8 @@
     "pinpad_manually_entered_error": "",
     "overweight_bag_checkin_error": "",
 
-    "email-error": ""
+    "email-error": "",
+    "baggageOverweightLimit": ""
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "",

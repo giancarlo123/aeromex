@@ -482,7 +482,7 @@
   },
 
 
-  
+
 
   "visa": {
     "infoPass": "Information about",
@@ -844,7 +844,8 @@
     "pinpad_not_read_error": "Terminal not ready, remove any credit cards that might still be in the terminal and try again.",
     "pinpad_manually_entered_error": "Credit card information cannot be entered manually.",
     "overweight_bag_checkin_error": "Your bag is overweight.  Would you like to try again? If 'No', please proceed to the counter.",
-    "email-error": "Failed to send email"
+    "email-error": "Failed to send email",
+    "baggageOverweightLimit": "Please proceed to the airport counter to check your baggage."
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "We are sorry!",

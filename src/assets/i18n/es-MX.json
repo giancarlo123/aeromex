@@ -821,7 +821,8 @@
     "pinpad_not_read_error": "La terminal no está lista, retire la tarjeta de crédito de la terminal e intente de nuevo.",
     "pinpad_manually_entered_error": "La información de la tarjeta de crédito no puede ingresarse manualmente.",
     "overweight_bag_checkin_error": "Lo sentimos. Tu maleta tiene sobrepeso. Por favor quítale peso y vuelve a intentarlo.",
-    "email-error": "No se pudo mandar el correo."
+    "email-error": "No se pudo mandar el correo.",
+    "baggageOverweightLimit": "Por favor acude a un mostrador para documentar tu equipaje."
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "¡Lo sentimos!",

@@ -205,6 +205,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
           this.disabledContinue(false)
         } else {
           this.disabledContinue()
+          this.showMaxAllowableWeightError()
         }
       } else {//si no es sobre peso, se marca la maleta sin sobrepreso, y hasta q se imprime se marca como usada
         this.currentBag.isExtraWeight = false;
@@ -220,7 +221,9 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
     this.textButtonContinue = textContinue;
   }
 
-
+  showMaxAllowableWeightError(){
+    this._message.error({},'',TypesErrors.MAX_BAGGAGE_OVERWEIGHT_LIMIT,{buttonCopy: 'accept'});
+  }
   //#endregion Functions internals
 
   //#region Apis
