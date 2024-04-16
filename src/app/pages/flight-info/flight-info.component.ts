@@ -23,6 +23,8 @@ import moment from "moment";
 import { IropsService } from '@app/services/irops.service';
 import { PassengerService } from '@app/services/passenger.service';
 import { InternationFlow } from "@app/models/internationFlow.model";
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalNoticeCanadaComponent } from '@app/shared/modals/modal-canada/modal-canada.component'
 @Component({
   standalone: true,
   selector: 'app-flight-info',
@@ -67,6 +69,7 @@ export class FlightInfoComponent implements OnInit {
     private seatsServ: SeatsService,
     private _iropsServ: IropsService,
     private _passengerService: PassengerService,
+    private modalService: NgbModal,
   ) { }
 
   ngOnInit(): void {
@@ -84,7 +87,6 @@ export class FlightInfoComponent implements OnInit {
   }
 
   preparePage() {
-
     // obtenemos el trip seleccionado
     this.selectedTrip = this.global.getSelectedTrip();
     this.reservation = this.global.reservation;
@@ -95,6 +97,19 @@ export class FlightInfoComponent implements OnInit {
     // obtenemos lenguaje
     // this.language = this.traslateService.currentLang;
     //obtenemos los aeropuertos
+    
+    if (Airports.findAriportByCode(this.flightSummary.arrivalAirport).country3 === "CAN" || Airports.findAriportByCode(this.flightSummary.departureAirport).country3 === "CAN") {
+      const modalRef = this.modalService.open(ModalNoticeCanadaComponent,{
+        fullscreen: true,
+        centered: true,
+        keyboard: false,
+        backdrop: false,
+        windowClass: 'modal-canada'
+      })
+      modalRef.result.then(() => this.router.navigate(['/flightInfo']))
+      modalRef.result.catch(() => this.router.navigate(['/']))
+    }
+
     let arrival = Airports.findAriportByCode(this.flightSummary.arrivalAirport);
     if (arrival) {
       this.titleDest = arrival.es_MX;
@@ -158,7 +173,6 @@ export class FlightInfoComponent implements OnInit {
 
     return boardingTime ? times : null;
   }
-
 
   getDateAbordingSeg() {
 

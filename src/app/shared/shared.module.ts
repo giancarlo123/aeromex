@@ -86,6 +86,7 @@ import {AmFlightStatusPipe} from "@pipes/am-flight-status.pipe";
 import { BannerIropsFlightInfoComponent } from './components/banner-irops-flight-info/banner-irops-flight-info.component';
 import { AmButtonCalendarComponent } from './components/am-button-calendar/am-button-calendar.component';
 import { ModalDisclaimerUSPersonComponent } from './modals/modal-disclaimer-usperson/modal-disclaimer-usperson.component';
+import { ModalNoticeCanadaComponent } from './modals/modal-canada/modal-canada.component';
 @NgModule({
   declarations: [
     NavbarComponent,
@@ -179,6 +180,7 @@ import { ModalDisclaimerUSPersonComponent } from './modals/modal-disclaimer-uspe
     BannerIropsFlightInfoComponent,
     AmButtonCalendarComponent,
     ModalDisclaimerUSPersonComponent,
+    ModalNoticeCanadaComponent,
   ],
     exports: [
         NavbarComponent,
@@ -265,7 +267,8 @@ import { ModalDisclaimerUSPersonComponent } from './modals/modal-disclaimer-uspe
         AmFlightStatusPipe,
         BannerIropsFlightInfoComponent,
         AmButtonCalendarComponent,
-      ModalDisclaimerUSPersonComponent
+      ModalDisclaimerUSPersonComponent,
+      ModalNoticeCanadaComponent
     ],
   imports: [
     TranslateModule,
