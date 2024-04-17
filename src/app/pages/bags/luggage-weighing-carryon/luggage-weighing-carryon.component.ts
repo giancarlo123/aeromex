@@ -96,7 +96,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
 
   get currentNumberWeightBag(){
     let total = 1;
-    this.passengerSelectedUse.map(x => {
+    this.passengerSelected.map(x => {
       total += x.bagStackCarryon.filter(bag => bag.selected && bag.used)?.length
     });
     return total;
@@ -137,6 +137,9 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   }
 
   getLastPassengers() {
+    let last = this.passengerSelectedUse.filter(x =>
+      x.bagStackCarryon.find(bag => bag.selected && !bag.used))[this.passengerSelectedUse.length];
+    console.log("getLastPassengers",last)
     return this.passengerSelectedUse.filter(x =>
       x.bagStackCarryon.find(bag => bag.selected && !bag.used))[this.currentNumberWeightBag - 1];
   }
@@ -292,6 +295,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   onContinue() {
     if (this.weight <= this.limitWeight)  {
       this.saveBagCarryOn();
+      //!this.getLastPassengers()
       if(!this.getLastPassengers()) {
         this.saveData();
       }
