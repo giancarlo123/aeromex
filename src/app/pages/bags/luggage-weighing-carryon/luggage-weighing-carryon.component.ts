@@ -52,6 +52,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   currencyCodeBags: string = 'MXN'; */
   //currentNumberWeightBag = 1;
   currentPassenger: Passenger;
+  finalPassenger: Passenger;
   currentBag: BagPassangerInt;
   loading: boolean = false;
   finalPass: boolean = false;
@@ -107,6 +108,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
     this.getCurrentPassenger();
     this.getCurrentBag();
     this.enableScale();
+    this.getFinalPassengers()
   }
   //#endregion Functions internals
 
@@ -138,10 +140,16 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
 
   getLastPassengers() {
     let last = this.passengerSelectedUse.filter(x =>
-      x.bagStackCarryon.find(bag => bag.selected && !bag.used))[this.passengerSelectedUse.length];
+      x.bagStackCarryon.find(bag => bag.selected && !bag.used))[this.currentNumberWeightBag - 1];
     console.log("getLastPassengers",last)
     return this.passengerSelectedUse.filter(x =>
       x.bagStackCarryon.find(bag => bag.selected && !bag.used))[this.currentNumberWeightBag - 1];
+  }
+
+  getFinalPassengers() {
+    this.finalPassenger = this.passengerSelectedUse.filter(x =>
+      x.bagStackCarryon.find(bag => bag.selected && !bag.used))[this.passengerSelected.length - 1];
+    console.log("[ULTIMOOOOOOOOO]",this.finalPassenger);
   }
 
   getCurrentBag() {
@@ -294,24 +302,25 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
 
   onContinue() {
     if (this.weight <= this.limitWeight)  {
-      this.saveBagCarryOn();
-      //!this.getLastPassengers()
-      if(!this.getLastPassengers()) {
-        this.saveData();
-      }
-      else {
+
+      if(this.finalPassenger === this.currentPassenger) {
+        if (this.getLastPassengers() === undefined) {
+          console.log("ENTROOOOOOOOOOO!!!");
+          this.saveData();
+        }
+      }else{
+        this.saveBagCarryOn();
         this.getCurrentPassenger()
         this.getCurrentBag();
         this.weight = 0;
         this.cost = 0;
         this.costValue = '';
       }
-
+      //!this.getLastPassengers()
     }
     else if (this.weight > this.limitWeight) {
       this._router.navigate([this.routeExtraWeight]);
-    }
-    else {
+    }else {
       this._message.error({}, '', TypesErrors.BAGGAGE_OVERWEIGHT_ERROR, {})
     }
     /*if (this.weight == 0) {
