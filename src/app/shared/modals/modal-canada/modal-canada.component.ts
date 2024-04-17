@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
@@ -8,9 +9,20 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 })
 export class ModalNoticeCanadaComponent implements OnInit {
 
-  constructor(private modalService: NgbModal) { }
+  constructor(
+    private modalService: NgbModal,
+    private router: Router,
+    ) { }
 
   ngOnInit(): void {
   }
 
+  goToFlightInfo() {
+    this.modalService.dismissAll()
+  }
+ 
+  goToInit() {
+    this.router.navigate(['/'])
+    this.modalService.dismissAll()
+  }
 }

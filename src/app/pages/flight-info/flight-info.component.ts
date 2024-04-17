@@ -98,7 +98,7 @@ export class FlightInfoComponent implements OnInit {
     // this.language = this.traslateService.currentLang;
     //obtenemos los aeropuertos
     
-    if (Airports.findAriportByCode(this.flightSummary.arrivalAirport).country3 === "CAN" || Airports.findAriportByCode(this.flightSummary.departureAirport).country3 === "CAN") {
+    if (Airports.findAriportByCode(this.flightSummary.arrivalAirport).country3 === "CAN" ) {
       const modalRef = this.modalService.open(ModalNoticeCanadaComponent,{
         fullscreen: true,
         centered: true,
@@ -106,8 +106,6 @@ export class FlightInfoComponent implements OnInit {
         backdrop: false,
         windowClass: 'modal-canada'
       })
-      modalRef.result.then(() => this.router.navigate(['/flightInfo']))
-      modalRef.result.catch(() => this.router.navigate(['/']))
     }
 
     let arrival = Airports.findAriportByCode(this.flightSummary.arrivalAirport);
