@@ -686,7 +686,16 @@
       "destinationCountry": "País de destino",
       "emergency_info_mandatory" : "Obligatorio"
     },
-    "emergency-contact": {}
+    "emergency-contact": {
+      "emergency_info_mandatory" : "Obligatorio",
+      "alfanumerico": "Campo alfanumero entre 1 y 30 caracteres"
+    }
+    ,
+  "timatic": {
+    "countryResidence": "País de residencia",
+    "typeStay": "Tipo de estancia",
+    "returnDate": "Fecha de regreso"
+  }
   },
   "usPerson": {
     "pleaseCheckInfoComplete": "Por favor revisa y completa la información de tu pasaporte.",
@@ -964,5 +973,14 @@
     "urlgua": "https://farm2.sat.gob.gt/declaDelViajeroGt-web/pages/public/declaracionJuradaDelViajero.html\n",
     "point2": "2- Responde el formulario.\n",
     "point3": "3- Una vez completado el formulario, deberás presentarlo en mostrador."
+  },
+  "videoScanner": {
+    "wait": "Coloca tu pasaporte sobre el lector que se encuentra en la parte inferior",
+    "scannerPassport": "Escaneando pasaporte",
+    "verifiedPassport": "Pasaporte verificado",
+    "errorPassport": "Error al verficar tu pasaporte",
+    "manualPassport": "O también puedes llenar el formulario manualmente",
+    "enterManually": "INGRESA MANUALMENTE",
+    "enterError": "INTENTA DE NUEVO"
   }
 }

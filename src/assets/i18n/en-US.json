@@ -561,6 +561,12 @@
     "flight": "flight",
     "boarding": "boarding"
   },
+  "validationsForms": {
+    "addressMatch": "Please enter a correct address",
+    "cityMatch": "Enter a correct city",
+    "dayMatch": "Enter a correct day",
+    "dateRequired": "Please enter a valid date"
+  },
   "paxForms": {
     "destinationAddress": {
       "addressDestination": "This information is required, please enter it.",
@@ -629,6 +635,10 @@
       "passport_expiry": "Expiry",
       "nationality": "Nationality"
     },
+    "contactInformation": {
+      "contactEmail": "This information is required, please enter it.",
+      "contactPhone": "This information is required, please enter it."
+    },
     "visa": {
       "infoPass": "Information about",
       "revInfoVisa": "Please review and complete the required information.",
@@ -642,6 +652,15 @@
       "issuingCity": "Issuing City",
       "destinationCountry": "Destination Country",
       "emergency_info_mandatory" : "Mandatory"
+    },
+    "emergency-contact": {
+      "emergency_info_mandatory" : "Mandatory",
+      "alfanumerico": "Alphanumeric field between 1 and 30 characters"
+    },
+    "timatic": {
+      "countryResidence": "Country of residence",
+      "typeStay": "Stay type",
+      "returnDate": "Return date"
     }
   },
   "admin": {
@@ -895,6 +914,9 @@
       "add": "Add"
     },
     "detail": {
+      "selectFFProgram": "Select Frequent Flyer Program",
+      "invalidSelectFFProgram": "",
+      "enterFFNumber": "Frequent Flyer Number"
     }
   },
   "footer": {
@@ -970,5 +992,14 @@
     "urlgua": "https://farm2.sat.gob.gt/declaDelViajeroGt-web/pages/public/declaracionJuradaDelViajero.html\n",
     "point2": "2- Answer the form.\n",
     "point3": "3- Once the form is completed, you must present it at the counter."
+},
+"videoScanner": {
+  "wait": "",
+  "scannerPassport": "Scanning passport",
+  "verifiedPassport": "Success",
+  "errorPassport": "Error",
+  "manualPassport": "",
+  "enterManually": "",
+  "enterError": ""
 }
 }

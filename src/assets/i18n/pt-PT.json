@@ -682,11 +682,14 @@
       "emergency_info_mandatory" : "Obrigatório"
     },
     "timatic": {
-      "countryResidence": "Esta informação é obrigatória, por favor insira.",
-      "typeStay": "Esta informação é obrigatória, por favor insira.",
-      "returnDate": "Por favor, insira uma data válida"
+      "countryResidence": "País de residência",
+      "typeStay": "Tipo de estadia",
+      "returnDate": "Data de retorno"
     },
-    "emergency-contact": {}
+    "emergency-contact": {
+      "emergency_info_mandatory" : "Obrigatório",
+      "alfanumerico": "Campo alfanumérico entre 1 e 30 caracteres"
+    }
   },
   "usPerson": {
     "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
@@ -875,7 +878,11 @@
       "no.frequent.flyer.mumber": "Sem número de passageiro frequente",
       "add": "Adicionar"
     },
-    "detail": {}
+    "detail": {
+      "selectFFProgram": "Selecione Programa de Fidelidade",
+      "invalidSelectFFProgram": "",
+      "enterFFNumber": "Insira Número do Programa"
+    }
   },
   "footer": {
     "Check-in": "Check-in",
@@ -950,5 +957,14 @@
     "urlgua": "https://farm2.sat.gob.gt/declaDelViajeroGt-web/pages/public/declaracionJuradaDelViajero.html\n",
     "point2": "2- Responda o formulário.\n",
     "point3": "3- Uma vez preenchido o formulário deverá apresentá-lo no balcão."
+  },
+  "videoScanner": {
+    "wait": "",
+    "scannerPassport": "Escaneando pasaporte",
+    "verifiedPassport": "Success",
+    "errorPassport": "Error",
+    "manualPassport": "",
+    "enterManually": "",
+    "enterError": ""
   }
 }
