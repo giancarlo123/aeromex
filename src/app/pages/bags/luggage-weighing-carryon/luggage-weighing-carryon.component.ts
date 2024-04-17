@@ -31,6 +31,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   language: string = '';
   reservation: Reservation;
   passengerSelected: Passenger[];
+  passengerSelectedUse: Passenger[];
 
   extraBags: BagAncillarieInt[] = [];
   extraBags20KG: BagAncillarieInt[] = [];
@@ -53,6 +54,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   currentPassenger: Passenger;
   currentBag: BagPassangerInt;
   loading: boolean = false;
+  finalPass: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -86,7 +88,8 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   initPage() {
     this.reservation = this._globalService.getReservation();// pnrLookUp[0];
     this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
-    this.passengerSelected = this._passengerService.getPassengerSelection();
+    this.passengerSelected = this._passengerService.getPassengerSelectionbycarryon();
+    this.passengerSelectedUse = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     this.getInitBag();
   }
@@ -128,22 +131,21 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   //#endregion Apis
 
   getCurrentPassenger() {
-    this.currentPassenger = this.passengerSelected.filter(x => x.bagStackCarryon.find(bag => bag.selected && !bag.used))[this.currentNumberWeightBag - 1];
+    console.log("[currentNumberWeightBag]",this.currentNumberWeightBag - 1);
+    this.currentPassenger = this.passengerSelected.filter(x => x.bagStackCarryon.find(bag => bag.selected && !bag.used))[0];
+  console.log("getCurrentPassenger",this.currentPassenger );
   }
 
   getLastPassengers() {
-    return this.passengerSelected.filter(x =>
+    let last = this.passengerSelectedUse.filter(x =>
+      x.bagStackCarryon.find(bag => bag.selected && !bag.used))[this.passengerSelectedUse.length];
+    console.log("getLastPassengers",last)
+    return this.passengerSelectedUse.filter(x =>
       x.bagStackCarryon.find(bag => bag.selected && !bag.used))[this.currentNumberWeightBag - 1];
   }
 
   getCurrentBag() {
     this.currentBag = this.currentPassenger?.bagStackCarryon.find(bag => bag.selected) || null;
-      console.log("[currentBag: ]",this.currentBag);
-      console.log("[Estatus: ]",this.currentBag.statusBag)
-  }
-
-  getStatusBag(){
-    let status= this.currentPassenger.getStatusBagColumnCarryon;
   }
 
   enableScale() {
@@ -284,7 +286,6 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
     this.currentBag.weightBag = this.weight;
     this.currentBag.used = true;
     this.currentPassenger.carryOnChecked = this.weight === 0 ? StatusBagCarryOn.USED_WITHOUT_WEIGHT: StatusBagCarryOn.USED
-    console.log('this.passengerSelected',this.passengerSelected);
   }
 
   onBack() {
@@ -294,6 +295,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   onContinue() {
     if (this.weight <= this.limitWeight)  {
       this.saveBagCarryOn();
+      //!this.getLastPassengers()
       if(!this.getLastPassengers()) {
         this.saveData();
       }
