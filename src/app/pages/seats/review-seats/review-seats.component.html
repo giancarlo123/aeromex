@@ -39,7 +39,7 @@
       <div class="am-table-row" *ngFor="let passenger of passengers; let iPassenger = index"
         style="margin-bottom: 12px;">
         <div class="am-table-columns-description">
-            <p class="name fs-24px mb-0">{{ passenger.displayName | titlecase }}
+            <p class="name fs-24px">{{ passenger.displayName | titlecase }}
               <!-- <span *ngIf="passenger.classificationPaxType == 'CHILD'" class="am-child" > {{ "passengerSelection.passengerButton.minor" | translate}}</span> -->
             </p>
             <p class="fs-16px mb-0" *ngIf="passenger.frequentFlyerNumber">
