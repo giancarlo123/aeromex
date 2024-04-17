@@ -53,6 +53,7 @@ export enum TypesErrors {
   PREMIER_TYPE_WITH_BAGGAGE,
   PREMIER_TYPE_ADD,
   LIMIT_BAGS,
+  MAX_BAGGAGE_OVERWEIGHT_LIMIT
 }
 
 export enum CodesError{

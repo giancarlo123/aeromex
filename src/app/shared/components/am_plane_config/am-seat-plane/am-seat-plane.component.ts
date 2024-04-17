@@ -137,7 +137,7 @@ export class AmSeatPlaneComponent implements OnInit {
   }
 
   asignateClass(){
-    console.log('this.classTypethis.classType ' , this.classType)
+   // console.log('this.classTypethis.classType ' , this.classType)
     let nameClass = ''
     switch (this.classType) {
       case 'FIRST_CLASS':
@@ -155,7 +155,7 @@ export class AmSeatPlaneComponent implements OnInit {
       case 'EXIT_ROW':
         nameClass = 'exitmodal';
     }
-    console.log(nameClass)
+    //console.log(nameClass)
     return nameClass;
   }
 

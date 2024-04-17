@@ -831,7 +831,8 @@
     "pinpad_manually_entered_error": "信用卡信息无法手动输入。",
     "overweight_bag_checkin_error": "您的行李超重。要重试吗？如果选择“否”，请前往柜台。",
 
-    "email-error": "无法发送电子邮件"
+    "email-error": "无法发送电子邮件",
+    "baggageOverweightLimit": "托运超重行李不可超过"
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "对不起！",
