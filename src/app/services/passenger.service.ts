@@ -65,6 +65,11 @@ export class PassengerService {
     return includeInfant ?  allPassengers.filter(x=> x.checkinSelected): allPassengers.filter(x => x.checkinSelected && x.paxType != PAX_TYPE.INFANT);
   }
 
+  getPassengerSelectionbycarryon(includeInfant = false): Array<Passenger> {
+    const allPassengers = this._globalService.getPassengers()
+    return includeInfant ?  allPassengers.filter(x=> x.checkinSelected): allPassengers.filter(x => x.checkinSelected && x.paxType != PAX_TYPE.INFANT && !x.bagCarryon.used);
+  }
+
   get hasPassengerToCheckIn(){
     let passengersSelect = this.getPassengerSelection().find(x => x.checkinSelected == true && !x.checkinStatus);
     return passengersSelect ? true : false;
