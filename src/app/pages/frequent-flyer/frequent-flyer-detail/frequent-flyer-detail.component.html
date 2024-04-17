@@ -1,7 +1,7 @@
 <div class="am-container text-am-blue-dark animate__animated animate__fadeInUp animate__slow">
   <!-- -->
   <div class="FrequentFlyerContent" [appAmInactive]="'md'" >
-    <p class="am-title fs-52px my-3">{{ passenger?.displayName }}</p>
+    <p class="am-title fs-52px my-3">{{ passenger?.displayName | titlecase }}</p>
 
     <div class="frequent-flyer-Form">
       <form [formGroup]="formGroup" novalidate>
