@@ -194,7 +194,12 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   //#region Events
   handleAddWeight() {
     let intWeight = prompt("Ingresa el peso del equipaje");
-    this.weight = parseInt(intWeight);
+    if(intWeight === null || intWeight === undefined || intWeight === "" || intWeight === " "){
+      this.weight = 0;
+    }else{
+      this.weight = parseInt(intWeight);
+    }
+
 
     this.readWeight(this.weight);
   }
@@ -303,7 +308,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
       this.passengerSelected[i].bagStackCarryon[0].weightBag = 0;
       this.passengerSelected[i].carryOnChecked = StatusBagCarryOn.NONE;
     }
-    
+
     this.passengerSelected = null;
     this.passengerSelectedUse = null;
     this._router.navigate(['/review-bags/bagSelectionCarryon']);
