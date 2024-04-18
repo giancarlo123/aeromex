@@ -31,9 +31,9 @@ export class VisaComponent implements OnInit {
   showVisaInfo: boolean = true;
   visaForm: FormGroup;
   optionsSelect: SelectModalData = {
-    title: 'modalSelect.residence.title',
-    subtitle: 'modalSelect.residence.subtitle',
-    notice: 'modalSelect.residence.notice',
+    title: 'modalSelect.country.title',
+    subtitle: 'modalSelect.country.subtitle',
+    notice: 'modalSelect.country.notice',
     list: this._localDataServ.countries,
   };
   currentPassenger: Passenger;

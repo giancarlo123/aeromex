@@ -536,6 +536,22 @@
     "returnDate": "歸期"
   },
   "modalSelect": {
+    "noMatchResult": "沒有匹配的國家",
+    "issuing": {
+      "title": "护照发放国家",
+      "subtitle": "输入发放国家",
+      "notice": "从以下发放国家中选择"
+    },
+    "nacionality": {
+      "title": "国籍",
+      "subtitle": "输入国籍",
+      "notice": "从以下国籍中选择"
+    },
+    "country": {
+      "title": "簽證適用國家",
+      "subtitle": "輸入VISA適用的國家/地區",
+      "notice": "從下面選擇國家"
+    },
     "residence": {
       "title": "居住国/地区",
       "subtitle": "输入居住国家/地区",

@@ -46,6 +46,7 @@ export class SelectModalComponent implements OnInit {
 
   clearField() {
     this.findForm.get('find').reset();
+    this.getListButtons();
   }
 
   onSelected(opt: CountriesInt | any) {
@@ -62,16 +63,20 @@ export class SelectModalComponent implements OnInit {
   }
 
   getListButtons (search: string = "A"){
-    search = search.toLocaleUpperCase();
+    console.log("[SEARCH]: ", search)
+    const value = search && search.length > 1
+    search = search?.toLocaleUpperCase();
     const important = this.list.filter(opt =>
       (opt.country === 'US' || opt.country === 'MX') );
 
     const filterData = this.list.filter((opt: CountriesInt) =>
-      (removeAccents(opt[this.currentLang])?.toLocaleUpperCase()?.startsWith(search) || opt?.searchCriteria?.map(el => removeAccents(el)?.toLocaleUpperCase()).includes(search)) &&
-         (opt.country !== 'US' && opt.country !== 'MX'));
-    const data = filterData.slice(0, 4);
+      (removeAccents(opt[this.currentLang])?.toLocaleUpperCase()?.startsWith(search)
+        || opt?.searchCriteria?.map(el => removeAccents(el)?.toLocaleUpperCase()).includes(search))
+      /*&& (!value && (opt.country !== 'US' && opt.country !== 'MX'))*/
+       );
+    const data = filterData.slice(0, value ? 6: 4);
 
-    this.buttons = important.concat(data);
+    this.buttons = value? data : important.concat(data);
   }
 
 }

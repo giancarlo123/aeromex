@@ -524,6 +524,22 @@
     "returnDate": "Return date"
   },
   "modalSelect": {
+    "noMatchResult": "No matching country",
+    "issuing": {
+      "title": "Passport Issuing Country",
+      "subtitle": "Enter issuing country",
+      "notice": "Select issuing country from below"
+    },
+    "nacionality": {
+      "title": "Nationality",
+      "subtitle": "Enter nationality",
+      "notice": "Select nationality from below"
+    },
+    "country": {
+      "title": "Visa Applicable Country",
+      "subtitle": "Enter visa applicable country",
+      "notice": "Select country from below"
+    },
     "residence": {
       "title": "Country of residence",
       "subtitle": "Enter country of residence",
