@@ -307,6 +307,14 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
         if (this.getLastPassengers() === undefined) {
           console.log("ENTROOOOOOOOOOO!!!");
           this.saveData();
+        }else{
+          this.saveBagCarryOn();
+          this.getCurrentPassenger()
+          this.getCurrentBag();
+          this.weight = 0;
+          this.cost = 0;
+          this.costValue = '';
+          this.saveData();
         }
       }else{
         this.saveBagCarryOn();
@@ -341,8 +349,8 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   saveData() {
     this._bagService.bagCarryOnUpdate( this._globalService.getReservation(), this.reservation.flightSummary.cartId ).subscribe({
       next: (value) => {
-        //this._router.navigate(['/review-bags/bagsCarryoOnDropOffResult']);
-        this._router.navigate(['/printingBoardinPasses']);
+        this._router.navigate(['/review-bags/bagsCarryoOnDropOffResult']);
+        //this._router.navigate(['/printingBoardinPasses']);
       },
       error: (error: ErrorInt) => {
         this._message.error({ error: error },error?.error?.code,'',{})
