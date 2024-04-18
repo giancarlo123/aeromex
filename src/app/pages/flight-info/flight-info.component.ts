@@ -98,7 +98,7 @@ export class FlightInfoComponent implements OnInit {
     // this.language = this.traslateService.currentLang;
     //obtenemos los aeropuertos
     
-    if (Airports.findAriportByCode(this.flightSummary.arrivalAirport).country3 === "CAN" ) {
+    if (this.validateShowModalNoticeCanada(this.flightSummary,this.reservation.passengers) ) {
       const modalRef = this.modalService.open(ModalNoticeCanadaComponent,{
         fullscreen: true,
         centered: true,
@@ -312,6 +312,17 @@ export class FlightInfoComponent implements OnInit {
 
   get validateBannerIrops() {
     return this.showBannerIrops && !this.hasFlightStatus && !this.showFooter;
+  }
+
+  validateShowModalNoticeCanada(flightSummary,passengers) {
+    let hasPaxCanada = true;
+    let airport = Airports.findAriportByCode(flightSummary.arrivalAirport);
+    let airportCanada = airport && airport.country3 === "CAN";
+    let hasCheckin = passengers.find(pax => pax.checkinStatus);
+    if (hasCheckin) {
+      hasPaxCanada = this.findPaxMexInternationalDestinatination(passengers);
+    }
+    return airportCanada && hasPaxCanada;
   }
 
   validateShowBannerFrontDesk(passengers, flightSummary) {
