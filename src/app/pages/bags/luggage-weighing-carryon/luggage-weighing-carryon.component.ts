@@ -297,6 +297,15 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   }
 
   onBack() {
+    for(let i= 0; i < this.passengerSelected.length; i++){
+      this.passengerSelected[i].bagStackCarryon[0].used = false;
+      this.passengerSelected[i].bagStackCarryon[0].isExtraWeight = false;
+      this.passengerSelected[i].bagStackCarryon[0].weightBag = 0;
+      this.passengerSelected[i].carryOnChecked = StatusBagCarryOn.NONE;
+    }
+    
+    this.passengerSelected = null;
+    this.passengerSelectedUse = null;
     this._router.navigate(['/review-bags/bagSelectionCarryon']);
   }
 
