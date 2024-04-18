@@ -194,23 +194,33 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   //#region Events
   handleAddWeight() {
     let intWeight = prompt("Ingresa el peso del equipaje");
-    this.weight = parseInt(intWeight);
+    if(intWeight === null || intWeight === undefined || intWeight === "" || intWeight === " "){
+      this.weight = 0;
+    }else{
+      this.weight = parseInt(intWeight);
+    }
+
 
     this.readWeight(this.weight);
   }
 
   readWeight(weight) {
-    if (weight > this.limitWeight) {
+    if(this.limitWeight == TypeBagsWeight._10KG){
+      if (weight > this.limitWeight) {
+        this.compareBags();
+        this.cost = this.currentBag?.currency?.total;
+
+        const costFormat = formatCurrency(this.cost, this.locale, 'MXN');
+        const costLength = costFormat.length;
+
+        const currencyCode = costFormat.substring(0, 3);
+        const costNumber = costFormat.substring(3, costLength);
+
+        this.costValue = `${costNumber} ${currencyCode}`;
+      }
+    }else{
       this.compareBags();
-      this.cost = this.currentBag?.currency?.total;
-
-      const costFormat = formatCurrency(this.cost, this.locale, 'MXN');
-      const costLength = costFormat.length;
-
-      const currencyCode = costFormat.substring(0, 3);
-      const costNumber = costFormat.substring(3, costLength);
-
-      this.costValue = `${costNumber} ${currencyCode}`;
+      this.cost = 0;
     }
   }
 
@@ -297,15 +307,30 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   }
 
   onBack() {
+    for(let i= 0; i < this.passengerSelected.length; i++){
+      this.passengerSelected[i].bagStackCarryon[0].used = false;
+      this.passengerSelected[i].bagStackCarryon[0].isExtraWeight = false;
+      this.passengerSelected[i].bagStackCarryon[0].weightBag = 0;
+      this.passengerSelected[i].carryOnChecked = StatusBagCarryOn.NONE;
+    }
+
+    this.passengerSelected = null;
+    this.passengerSelectedUse = null;
     this._router.navigate(['/review-bags/bagSelectionCarryon']);
   }
 
   onContinue() {
     if (this.weight <= this.limitWeight)  {
-
       if(this.finalPassenger === this.currentPassenger) {
-        if (this.getLastPassengers() === undefined) {
-          console.log("ENTROOOOOOOOOOO!!!");
+        if (this.getLastPassengers() === undefined) {;
+          this.saveData();
+        }else{
+          this.saveBagCarryOn();
+          this.getCurrentPassenger()
+          this.getCurrentBag();
+          this.weight = 0;
+          this.cost = 0;
+          this.costValue = '';
           this.saveData();
         }
       }else{
@@ -341,8 +366,8 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   saveData() {
     this._bagService.bagCarryOnUpdate( this._globalService.getReservation(), this.reservation.flightSummary.cartId ).subscribe({
       next: (value) => {
-        //this._router.navigate(['/review-bags/bagsCarryoOnDropOffResult']);
-        this._router.navigate(['/printingBoardinPasses']);
+        this._router.navigate(['/review-bags/bagsCarryoOnDropOffResult']);
+        //this._router.navigate(['/printingBoardinPasses']);
       },
       error: (error: ErrorInt) => {
         this._message.error({ error: error },error?.error?.code,'',{})

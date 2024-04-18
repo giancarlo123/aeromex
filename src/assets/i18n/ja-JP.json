@@ -260,6 +260,7 @@
   "luggageWeighing": {
     "overweight": "受託手荷物は制限を <span class='Luggage Weighing-tagYellow'>{{value}} KG</span> 超過しています",
     "extraCost": "受託手荷物の費用を負担する必要があります: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost2": "受託手荷物の費用を負担する必要があります",
     "documentw": "の受託手荷物",
     "surface": "スーツケースあたりの最大直線センチメートル：158センチメートル/62インチ",
     "kg": "KG",
@@ -684,12 +685,15 @@
       "checkVisa": "私は電子旅行認可を持っています eTA",
       "emergency_info_mandatory" : "必須"
     },
-    "timatic":{
-      "countryResidence": "この情報は必須です、完成させてください。",
-      "typeStay":"この情報は必須です、完成させてください。",
-      "returnDate":"有効な日付を入力してください"
+    "timatic": {
+      "countryResidence": "居住国",
+      "typeStay": "滞在のタイプ",
+      "returnDate": "返却日"
     },
-    "emergency-contact":{}
+    "emergency-contact":{
+      "emergency_info_mandatory" : "必須",
+      "alfanumerico": "1 ～ 30 文字の英数字フィールド"
+    }
   },
   "usPerson": {
     "pleaseCheckInfoComplete": "ご確認の上，下記の項目を完成させてください。",
@@ -889,7 +893,9 @@
       "add": "追加"
     },
     "detail":{
-
+      "selectFFProgram": "常連客プログラムを選択",
+      "invalidSelectFFProgram": "",
+      "enterFFNumber": "プログラム番号を入力"
     }
   },
   "footer":{
@@ -964,5 +970,14 @@
     "urlgua": "https://farm2.sat.gob.gt/declaDelViajeroGt-web/pages/public/declaracionJuradaDelViajero.html\n",
     "point2": "2- フォームに回答します。\n",
     "point3": "3- フォームに記入したら、カウンターで提出する必要があります。"
+  },
+  "videoScanner": {
+    "wait": "",
+    "scannerPassport": "パスポートのスキャン",
+    "verifiedPassport": "Success",
+    "errorPassport": "Error",
+    "manualPassport": "",
+    "enterManually": "",
+    "enterError": ""
   }
 }

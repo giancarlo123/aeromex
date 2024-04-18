@@ -262,6 +262,7 @@
   "luggageWeighing": {
     "overweight": "귀하의 위탁 수하물은 <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> 한계를 넘어서",
     "extraCost": "부치는 수하물 비용을 내셔야 합니다: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost2": "부치는 수하물 비용을 내셔야 합니다",
     "documentw": "체크한 수하물",
     "surface": "각 수하물의 최대 직선 면적: 158cm/62인치",
     "kg": "KG",
@@ -555,12 +556,15 @@
       "checkVisa": "나는 전자 비자를 가지고있다.eTA",
       "emergency_info_mandatory" : "의무사항"
     },
-    "timatic":{
-      "countryResidence": "이 정보는 필수 항목입니다. 반드시 기재해 주시기 바랍니다.",
-      "typeStay":"이 정보는 필수 항목입니다. 반드시 기재해 주시기 바랍니다.",
-      "returnDate":"유효한 날짜를 입력해 주십시오"
+    "timatic": {
+      "countryResidence": "거주 국가",
+      "typeStay": "방문 목적",
+      "returnDate": "돌아가는 날짜"
     },
-    "emergency-contact":{}
+    "emergency-contact":{
+      "emergency_info_mandatory" : "의무사항",
+      "alfanumerico": "1~30자 사이의 영숫자 필드"
+    }
   },
 
   "passengerSelection": {
@@ -885,7 +889,9 @@
       "add": "추가하다"
     },
     "detail":{
-
+      "selectFFProgram": "상용 고객 우대 프로그램 선택",
+      "invalidSelectFFProgram": "",
+      "enterFFNumber": "프로그램 번호 입력"
     }
   },
   "footer":{
@@ -960,5 +966,14 @@
     "urlgua": "https://farm2.sat.gob.gt/declaDelViajeroGt-web/pages/public/declaracionJuradaDelViajero.html\n",
     "point2": "2- 양식에 답변하세요.\n",
     "point3": "3- 양식을 작성한 후 카운터에 제시해야 합니다."
+  },
+  "videoScanner": {
+    "wait": "",
+    "scannerPassport": "여권 스캐닝",
+    "verifiedPassport": "Success",
+    "errorPassport": "Error",
+    "manualPassport": "",
+    "enterManually": "",
+    "enterError": ""
   }
 }

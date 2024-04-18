@@ -260,6 +260,7 @@
   "luggageWeighing": {
     "overweight": "Vos bagages enregistrés sont <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> au delà des limites",
     "extraCost": "Il est nécessaire de prendre en charge le coût des bagages enregistrés : <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost2": "Il est nécessaire de prendre en charge le coût des bagages enregistrés",
     "documentw": "Bagages enregistrés",
     "surface": "Surface linéaire maximale de chaque bagage : 158 cm/62 in",
     "kg": "KG",
@@ -676,15 +677,23 @@
       "expirationDate": "Date d'expiration",
       "issueingCity": "Ville de délivrance du VISA",
       "destinationCountry": "VISA Pays Applicable",
-      "infoPass": "Información de",
-      "revInfoVisa": "Por favor revisa y completa la información requerida.",
+      "infoPass": "Vérification",
+      "revInfoVisa": "Veuillez vérifier les informations et compléter tous les éléments mentionnés ci-dessous.",
       "subTitle": "Informations sur les visas",
       "checkNotVisa": "Je n'ai pas de VISA de voyage",
       "checkVisa": "J'ai un VISA électronique eTA",
       "issuingCity": "Ville d'émission",
       "emergency_info_mandatory" : "Obligatoire"
     },
-    "emergency-contact":{}
+    "emergency-contact":{
+      "emergency_info_mandatory" : "Obligatoire",
+      "alfanumerico": "Champ alphanumérique entre 1 et 30 caractères"
+    },
+    "timatic": {
+      "countryResidence": "Pays de residence",
+      "typeStay": "Type de séjour",
+      "returnDate": "Date de retour"
+    }
   },
   "usPerson": {
     "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
@@ -879,10 +888,12 @@
       "header.table.colum2": "Programme de fidélisation",
       "header.table.colum3": "Modifier",
       "no.frequent.flyer.mumber": "Il n'y a pas de numéro de voyageur fréquent",
-      "ajouter": "Ajouter"
+      "add": "Ajouter"
     },
     "detail":{
-
+      "selectFFProgram": "Sélectionnez le Programme FF de passager régulier",
+      "invalidSelectFFProgram": "",
+      "enterFFNumber": "Saisissez le Numéro du Programme"
     }
   },
   "footer":{
@@ -958,5 +969,14 @@
     "urlgua": "https://farm2.sat.gob.gt/declaDelViajeroGt-web/pages/public/declaracionJuradaDelViajero.html\n",
     "point2": "2- Répondez au formulaire.\n",
     "point3": "3- Une fois le formulaire complété, vous devez le présenter au comptoir."
+  },
+  "videoScanner": {
+    "wait": "",
+    "scannerPassport": "Balayage du passeport",
+    "verifiedPassport": "Success",
+    "errorPassport": "Error",
+    "manualPassport": "",
+    "enterManually": "",
+    "enterError": ""
   }
 }
