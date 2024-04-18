@@ -51,6 +51,7 @@ export class SelectSeatComponent implements OnInit {
   sitcoachtocoach: SeatmapRowInt;
   totalSeatsPassengers: number = 0;
   refreshCheck: boolean = false;
+  indexSegment : number
   private refreshdata: Subject<any> = new Subject()
   private refreshdatab: BehaviorSubject<any> = new BehaviorSubject(this.refreshCheck)
 
@@ -210,9 +211,10 @@ export class SelectSeatComponent implements OnInit {
       () => {
         this.global.setSeatMap(resp);
         let segmentSelected
-        resp.forEach(segment => {
+        resp.forEach((segment,index) => {
           if (segment.segment.segmentCode == this.selectedTrip.segmentCode) {
             segmentSelected = segment
+            this.indexSegment = index +1
           }
         });
         this.airplane = segmentSelected.segment.aircraftType;

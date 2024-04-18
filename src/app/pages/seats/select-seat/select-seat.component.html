@@ -4,7 +4,7 @@
     <div class="header bg-white am-main-size">
       <div class="px-2 am-header-class">
         <div class="d-flex">
-          <div class="nav-counter"> 1 de {{reservation.segments.length}} </div>
+          <div class="nav-counter"> {{indexSegment}} de {{reservation.segments.length}} </div>
           <div class="nav-trip"> {{selectedTrip.departureAirport}} -> {{selectedTrip.arrivalAirport}}</div>
           <div class="px-2 header-picker border-am-left">
             <a class="button-picker" (click)="validateShowDiv('nav')" data-bs-toggle="collapse" role="button" href="#id"
