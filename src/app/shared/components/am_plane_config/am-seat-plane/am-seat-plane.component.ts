@@ -7,9 +7,11 @@ import { Reservation } from '@app/models/reservation.model';
 import { ApiService } from "@services/api.service";
 import { Router } from '@angular/router';
 import { CartService } from "@services/cart.service";
-import {MessagesService} from "@services/messages.service";
-import {TypesErrors} from "@enums/errors.enum";
+import { MessagesService } from "@services/messages.service";
+import { TypesErrors } from "@enums/errors.enum";
 import { error } from 'console';
+import { Segment } from '@app/models/cart/segment.model';
+import {  SelectSeatComponent} from "@app/pages/seats/select-seat/select-seat.component";
 
 @Component({
   selector: 'app-am-seat-plane',
@@ -21,6 +23,7 @@ export class AmSeatPlaneComponent implements OnInit {
   rowsOfBlock: Array<any> = [];
   @Input() index
   @Input() classType;
+  selectedTrip: Segment;
   seatMap: any
   passengers: Array<Passenger> = [];
   status: number;
@@ -31,6 +34,7 @@ export class AmSeatPlaneComponent implements OnInit {
   row = ''
   reservation: Reservation;
   currentPassenger: Passenger
+  segmentSelected: any;
   @ViewChild('popover-body', { static: true, read: ElementRef }) popover: ElementRef<HTMLElement>;
 
   benefits = [
@@ -58,7 +62,8 @@ export class AmSeatPlaneComponent implements OnInit {
     private cartService: CartService,
     private apiService: ApiService,
     private router: Router,
-    private messages: MessagesService) {
+    private messages: MessagesService,
+    private selectSeat : SelectSeatComponent) {
     this.seatMap = this.global.getSeatMap();
     const pnrLookUp = this._globalService.getPNRLookup();
     this.seatMap = this.global.getSeatMap();
@@ -67,18 +72,23 @@ export class AmSeatPlaneComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    //console.log('[DIV3]: ',  this.seatDiv3);
+    this.selectedTrip = this.global.getSelectedTrip();
     this.currentPassenger = this._passengerService.getCurrentPassenger();
+    this.seatMap.forEach(segment => {
+      if (segment.segment.segmentCode == this.selectedTrip.segmentCode) {
+        this.segmentSelected = segment
+      }
+    });
     this.name = this.seatDiv3.code;
     this.column = this.seatDiv3.column;
     this.row = this.seatDiv3.row;
-    if (this.seatMap[0].seatMap[this.name] && this.seatMap[0].seatMap[this.name].choice.currency && this.seatMap[0].seatMap[this.name].choice.currency.base) {
-      this.cost = this.seatMap[0].seatMap[this.name].choice.currency.total
-      this.type = this.seatMap[0].seatMap[this.name].choice.type
+    if (this.segmentSelected.seatMap[this.name] && this.segmentSelected.seatMap[this.name].choice.currency && this.segmentSelected.seatMap[this.name].choice.currency.base) {
+      this.cost = this.segmentSelected.seatMap[this.name].choice.currency.total
+      this.type = this.segmentSelected.seatMap[this.name].choice.type
     } else {
       this.cost = 0
     }
-    if (this.seatMap[0].seatMap[this.name].status == 'UNAVAILABLE') {
+    if (this.segmentSelected.seatMap[this.name].status == 'UNAVAILABLE') {
       this.status = 2
     }
 
@@ -87,31 +97,14 @@ export class AmSeatPlaneComponent implements OnInit {
 
   validateCost() {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
-    console.log(this.currentPassenger, ' pasajero')
-    let seat = {
-      "_meta": this.seatMap[0].seatMap[this.name].choice._meta,
-      "code": this.seatMap[0].seatMap[this.name].code,
-      "type": this.seatMap[0].seatMap[this.name].type,
-      "currency": null,
-      "status": 0,
-      "paidSeat": false,
-      "paymentDue": false,
-      "segmentCode": this.reservation.segments[0].segmentCode,
-      "cost": null
-    }
-    if (this.seatMap[0].seatMap[this.name].choice.currency != null) {
-      seat.currency = this.seatMap[0].seatMap[this.name].choice.currency
-      if (this.seatMap[0].seatMap[this.name].choice.currency.base) {
-        seat.status = 3
-        seat.cost = this.seatMap[0].seatMap[this.name].choice.currency.total
-        if(seat.cost == 0){
-          seat.status = 1
-        }
+    let seatAsignated = this.generateSeatSelected();
+    let indexSeat
+    this.currentPassenger.seats.forEach((seat, index) => {
+      if (seat.segmentCode == this.selectedTrip.segmentCode) {
+        indexSeat = index
       }
-      // if()
-    }
-    this.currentPassenger.seats = []
-    this.currentPassenger.seats.push(seat)
+    });
+    this.currentPassenger.seats[indexSeat] = seatAsignated
     let dataPost = this.cartService.buildCartSeats(this.currentPassenger.id);
 
     this.apiService.updateCartInfoSeat(this.global.getReservation(), dataPost).subscribe({
@@ -123,12 +116,12 @@ export class AmSeatPlaneComponent implements OnInit {
           this.router.navigate(['/seat'])
         } else {
           this._passengerService.setPositionCurrentPassenger(nextPosition)
-
+          this.selectSeat.validateCheck(true)
+          this.currentPassenger = this._passengerService.getCurrentPassenger();
         }
       },
       error: err => {
-        // this.messages.error({title:'', text:'Error al actualizar', typesError: TypesErrors.GENERIC_ERROR})
-        this.messages.error({error:err} , err.code , TypesErrors.GENERIC_ERROR, {})
+        this.messages.error({ error: err }, err.code, TypesErrors.GENERIC_ERROR, {})
       },
       complete: () => {
       }
@@ -136,8 +129,8 @@ export class AmSeatPlaneComponent implements OnInit {
 
   }
 
-  asignateClass(){
-   // console.log('this.classTypethis.classType ' , this.classType)
+  asignateClass() {
+    // console.log('this.classTypethis.classType ' , this.classType)
     let nameClass = ''
     switch (this.classType) {
       case 'FIRST_CLASS':
@@ -159,12 +152,34 @@ export class AmSeatPlaneComponent implements OnInit {
     return nameClass;
   }
 
+  generateSeatSelected() {
+    let seat = {
+      "_meta": this.segmentSelected.seatMap[this.name].choice._meta,
+      "code": this.segmentSelected.seatMap[this.name].code,
+      "type": this.segmentSelected.seatMap[this.name].type,
+      "currency": null,
+      "status": 0,
+      "paidSeat": false,
+      "paymentDue": false,
+      "segmentCode": this.selectedTrip.segmentCode,
+      "cost": null
+    }
+    if (this.segmentSelected.seatMap[this.name].choice.currency != null) {
+      seat.currency = this.segmentSelected.seatMap[this.name].choice.currency
+      if (this.segmentSelected.seatMap[this.name].choice.currency.base) {
+        seat.status = 3
+        seat.cost = this.segmentSelected.seatMap[this.name].choice.currency.total
+        if (seat.cost == 0) {
+          seat.status = 1
+        }
+      }
+    }
+    return seat
+  }
+
 }
 
 
-// todo: Sustituir asientos
-// todo: PopPover se pinte todo
 // todo: Refrescar pasajero despues de seleccionar asientos
 // todo: cambiar color del costo a blanco
 // todo: validar warning
-// todo: validar si es con costo o no asiento, servicio

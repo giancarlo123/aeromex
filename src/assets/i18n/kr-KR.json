@@ -659,6 +659,22 @@
     "returnDate": "돌아가는 날짜"
   },
   "modalSelect": {
+    "noMatchResult": "일치하는 국가 없음",
+    "issuing": {
+      "title": "여권 발행 국가",
+      "subtitle": "발행 국가를 입력해 주십시오",
+      "notice": "아래에서 발행 국가를 선택해 주십시오"
+    },
+    "nacionality": {
+      "title": "국적",
+      "subtitle": "국적을 입력해 주십시오",
+      "notice": "아래에서 국적을 선택해 주십시오"
+    },
+    "country": {
+      "title": "비자 적용 국가 ",
+      "subtitle": "비자 적용 국가 입력",
+      "notice": "하기 국가 선택"
+    },
     "residence": {
       "title": "거주 국가",
       "subtitle": "거주 국가를 입력해 주십시오",

@@ -540,6 +540,22 @@
     "returnDate": "Fecha de regreso"
   },
   "modalSelect": {
+    "noMatchResult": "No coincide el país",
+    "issuing": {
+      "title": "País de emisión",
+      "subtitle": "Ingresa el país de emisión",
+      "notice": "Selecciona abajo el país de emisión"
+    },
+    "nacionality": {
+      "title": "Nacionalidad",
+      "subtitle": "Ingresa la nacionalidad",
+      "notice": "Selecciona abajo la nacionalidad"
+    },
+    "country": {
+      "title": "País de destino",
+      "subtitle": "Ingrese país de destino",
+      "notice": "Seleccione  país de destino"
+    },
     "residence": {
       "title": "País de residencia",
       "subtitle": "Ingresa el país de residencia",

@@ -24,8 +24,13 @@ export class PassengerService {
   ) { }
 
   updateSelectionsPassenger(lookUp: Reservation[]){
+    const reservationSelection = this._globalService.getReservation();
+    const reservarionUpdate = lookUp.find(reservation=>
+      reservation.flightSummary.arrivalAirport == reservationSelection.flightSummary.arrivalAirport &&
+      reservation.flightSummary.departureAirport == reservationSelection.flightSummary.departureAirport
+    );
     this._globalService.setPNRLookUp(lookUp);
-    this._globalService.setReservation(lookUp[0]);
+    this._globalService.setReservation(reservarionUpdate);
     this.setPassengerSelection(this.passengersSelections);
   }
 

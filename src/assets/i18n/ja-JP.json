@@ -538,6 +538,22 @@
     "returnDate": "返却日"
   },
   "modalSelect": {
+    "noMatchResult": "一致する国がありません",
+    "issuing": {
+      "title": "旅券発行国",
+      "subtitle": "発行国を入力",
+      "notice": "発行国を選択"
+    },
+    "nacionality": {
+      "title": "国籍",
+      "subtitle": "国籍を入力",
+      "notice": "国籍を選択"
+    },
+    "country": {
+      "title": "VISA対象国",
+      "subtitle": "VISA適用国を入力してください",
+      "notice": "下から国を選択"
+    },
     "residence": {
       "title": "居住国",
       "subtitle": "居住国を入力",

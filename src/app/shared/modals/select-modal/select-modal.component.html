@@ -34,10 +34,13 @@
     <p class="fs-20px my-3">
       {{ notice | translate}}
     </p>
-    <div class="AMSelectModal_selections">
+    <div class="AMSelectModal_selections" *ngIf="buttons.length > 0">
       <button (click)="onSelected(item)" *ngFor="let item of buttons">
         {{ item[currentLang] }}
       </button>
+    </div>
+    <div class="AMSelectModal_selections justify-content-center fs-24px text-am-medium-gray" *ngIf="buttons.length === 0 ">
+      {{  "modalSelect.noMatchResult" | translate }}
     </div>
 
   </div>

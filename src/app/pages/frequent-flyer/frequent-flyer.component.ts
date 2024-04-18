@@ -26,7 +26,7 @@ export class FrequentFlyerComponent implements OnInit, OnDestroy {
 
   constructor(
     private _router: Router,
-    private _globals: GlobalsService,
+    private _globalService: GlobalsService,
     private _passengerService: PassengerService,
     private _apiService: ApiService,
     private _message: MessagesService,
@@ -42,14 +42,14 @@ export class FrequentFlyerComponent implements OnInit, OnDestroy {
 
   //#region Functions internals
   initPage(){
-    this.reservation =  this._globals.reservation;
+    this.reservation =  this._globalService.getReservation();
     this.passengers = this._passengerService.getPassengerSelection();
   }
 
   successLookUpPnr(lookUp: Reservation[]) {
-    this.reservation = lookUp[0];
     this._passengerService.updateSelectionsPassenger(lookUp);
-    this._globals.reloadPnr = false;
+    this.reservation = this._globalService.getReservation();
+    this._globalService.reloadPnr = false;
   }
 
   goToChoosePassengers() {
@@ -88,13 +88,13 @@ export class FrequentFlyerComponent implements OnInit, OnDestroy {
 
   onAdd(item: Passenger) {
     if ( item) {
-      this._globals.passengerSelected = item;
+      this._globalService.passengerSelected = item;
       this._router.navigate(['/frequent-flyer/detail'])
     }
   }
 
   onSave() {
-    if(this._globals.reloadPnr){
+    if(this._globalService.reloadPnr){
       this.apiLookupPNR(this.reservation.pnr);
     }else{
       this.goToChoosePassengers();

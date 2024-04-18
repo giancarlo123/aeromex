@@ -538,6 +538,22 @@
     "returnDate": "Date de retour"
   },
   "modalSelect": {
+    "noMatchResult": "Aucun Pays Correspondant",
+    "issuing": {
+      "title": "Pays de délivrance du passeport",
+      "subtitle": "Saisissez le pays de délivrance",
+      "notice": "Sélectionnez le pays de délivrance dans la liste ci-dessous"
+    },
+    "nacionality": {
+      "title": "Nationalité",
+      "subtitle": "Saisissez la nationalité",
+      "notice": "Sélectionner la nationalité dans la liste ci-dessous"
+    },
+    "country": {
+      "title": "VISA Pays Applicable",
+      "subtitle": "Entrez Le Pays En Question Pour Le VISA",
+      "notice": "Sélectionnez un Pays Ci-dessous"
+    },
     "residence": {
       "title": "Pays de residence",
       "subtitle": "Entrez le pays de résidence",

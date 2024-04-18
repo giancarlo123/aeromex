@@ -21,11 +21,11 @@ export const messages = [
       "title": "小心",
       "message": "您必須選擇一名乘客"
     },
-    "nl_NL": {
+    "du_NL": {
       "title": "voorzichtig",
       "message": "U moet een passagier selecteren"
     },
-    "pt_BR": {
+    "pt_PT": {
       "title": "cuidadoso",
       "message": "Você deve selecionar um passageiro"
     },
