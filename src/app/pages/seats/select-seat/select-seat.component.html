@@ -21,7 +21,7 @@
       data-parent="#rateBox">
       <div class="am-content-options" *ngFor="let reservatio of reservation.segments; let i = index">
         <div class="d-flex am-nav-div">
-          <div class="nav-counter"> {{i+1}} de {{reservation.segments.length}} </div>
+          <div class="nav-counter"> {{i+1}} {{'OF' | translate}} {{reservation.segments.length}} </div>
           <div class="nav-trip"> {{reservatio.departureAirport}} -> {{reservatio.arrivalAirport}}</div>
         </div>
 
@@ -103,7 +103,7 @@
 <div id="Bloquear" *ngIf="showDiv==true"></div>
 <footer class="fs-26px am-footer">
   <div class="footer-passengers am-footer-he  am-footer-class">
-    {{'bagsSelection.table.headers.passenger' | translate}} {{nextPosition + 1}} of {{passengers.length}}
+    {{'bagsSelection.table.headers.passenger' | translate}} {{nextPosition + 1}} {{'OF' | translate}} {{passengers.length}}
   </div>
   <div class="main footer-current-passengers am-footer-he ">
     <div class="header bg-white am-footer-list">

@@ -46,6 +46,7 @@
   "CONTINUE": "CONTINUAR",
   "continueCap": "Continuar",
   "PAY": "PAGAR",
+  "OF": "de",
   "finderpnr":{
     "app": "aplicativo",
     "correo": "E-mail de confirmação",
@@ -306,6 +307,7 @@
     "boarding": "Embarque"
   },
   "seatReview": {
+    "subtitleSeat":"Touch a seat to select it",
     "continue_save_time": "Pressione CONTINUAR para economizar tempo. Nós vamos selecionar o assento para você",
     "review_your_seats": "Reveja seus assentos",
     "select_seats": "Selecionar assentos",

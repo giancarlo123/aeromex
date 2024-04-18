@@ -47,6 +47,7 @@
   "goBack": "GA TERUG",
   "iAgree": "IK GA AKKOORD",
   "PAY": "BEZAHLEN",
+  "OF": "van",
   "finderpnr":{
     "app": "app",
     "correo": "Bevestigingsmail",
@@ -352,6 +353,7 @@
     "boarding": "Benadering"
   },
   "seatReview": {
+    "subtitleSeat":"Touch a seat to select it",
     "continue_save_time": "Druk op DOORGAAN om tijd te besparen. Wij selecteren de stoel voor u",
     "review_your_seats": "Controleer uw stoelen",
     "select_seats": "Selecteer stoelen",

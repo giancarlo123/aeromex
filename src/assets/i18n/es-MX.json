@@ -46,6 +46,7 @@
   "CONTINUE": "CONTINUAR",
   "PAY": "PAGAR",
   "Total": "Total",
+  "OF": "de",
   "finderpnr": {
     "app": "app",
     "correo": "Correo de confirmación",
