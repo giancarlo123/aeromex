@@ -1,5 +1,5 @@
 <div class="am-bag-add-content">
- <div class="am-bag-add" *ngIf="statusBag != StatusBag.PAID">
+ <div class="am-bag-add" *ngIf="statusBag != StatusBag.PAID && statusBag != StatusBag.DOCUMENT">
     <app-am-check-box [check]="statusBag == StatusBag.TO_PAY ? true: false" (handleCheck)="onHandleCheck($event)"></app-am-check-box>
     <span>{{ 'bagsSelection.carryOnaddLabel' | translate }}</span>
   </div>
