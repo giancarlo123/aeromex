@@ -279,6 +279,7 @@
   "luggageWeighing": {
     "overweight": "Your checked baggage is <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> over the limit",
     "extraCost": "It is necessary to cover the cost of checked luggage: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost2": "It is necessary to cover the cost of checked luggage.",
     "documentw": "Checked baggage of",
     "surface": "Maximum linear surface area of each piece of luggage: 158 cm/62 in",
     "kg": "KG",

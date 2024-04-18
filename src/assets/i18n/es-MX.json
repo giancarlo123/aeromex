@@ -289,6 +289,7 @@
   "LuggageWeighingCarryOn": {
     "overweight": "Tu equipaje de mano está <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> sobre el límite",
     "extraCost": "Es necesario cubrir el costo de un equipaje documentado: <span class='LuggageWeighingCarryOn-tagYellow'>{{symbol}}{{cost}}</span>",
+    "extraCost2": "Es necesario cubrir el costo de un equipaje documentado.",
     "oneSentence": "Tu maleta tiene <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> de sobre-peso, tiene un costo <span class='LuggageWeighing-tagYellow2'>{{symbol}}{{cost}}</span>",
     "carryon": " Equipaje de mano de",
     "measures": "Maletas de mano con o sin ruedas cuyas dimensiones no rebasen los 55 cm x 40 cm x 25 cm",
@@ -866,7 +867,7 @@
   },
   "baggageDropOffCarryOn": {
     "title": "¡Ya estás listo!",
-    "subtitle": "Por favor entregue su equipaje al asesor<br> ubicado en el área de  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "subtitle": "Por favor entregue su equipaje al asesor en los mostradores",
     "documented": "MALETAS DOCUMENTADAS",
     "final": "DESTINO FINAL"
   },
