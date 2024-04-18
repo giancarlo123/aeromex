@@ -555,12 +555,15 @@
       "checkVisa": "나는 전자 비자를 가지고있다.eTA",
       "emergency_info_mandatory" : "의무사항"
     },
-    "timatic":{
-      "countryResidence": "이 정보는 필수 항목입니다. 반드시 기재해 주시기 바랍니다.",
-      "typeStay":"이 정보는 필수 항목입니다. 반드시 기재해 주시기 바랍니다.",
-      "returnDate":"유효한 날짜를 입력해 주십시오"
+    "timatic": {
+      "countryResidence": "거주 국가",
+      "typeStay": "방문 목적",
+      "returnDate": "돌아가는 날짜"
     },
-    "emergency-contact":{}
+    "emergency-contact":{
+      "emergency_info_mandatory" : "의무사항",
+      "alfanumerico": "1~30자 사이의 영숫자 필드"
+    }
   },
 
   "passengerSelection": {
@@ -885,7 +888,9 @@
       "add": "추가하다"
     },
     "detail":{
-
+      "selectFFProgram": "상용 고객 우대 프로그램 선택",
+      "invalidSelectFFProgram": "",
+      "enterFFNumber": "프로그램 번호 입력"
     }
   },
   "footer":{
@@ -960,5 +965,14 @@
     "urlgua": "https://farm2.sat.gob.gt/declaDelViajeroGt-web/pages/public/declaracionJuradaDelViajero.html\n",
     "point2": "2- 양식에 답변하세요.\n",
     "point3": "3- 양식을 작성한 후 카운터에 제시해야 합니다."
+  },
+  "videoScanner": {
+    "wait": "",
+    "scannerPassport": "여권 스캐닝",
+    "verifiedPassport": "Success",
+    "errorPassport": "Error",
+    "manualPassport": "",
+    "enterManually": "",
+    "enterError": ""
   }
 }
