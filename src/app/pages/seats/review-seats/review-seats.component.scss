@@ -45,9 +45,22 @@
 
 .am-table-columns-description {
   color: #fff;
+  height: 60px;
+  padding-left: 35px;
+  // min-width: 300px;
+  max-width: 400px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.am-table-columns-description-footer {
+  color: #fff;
   height: 85px;
   padding-left: 35px;
-  min-width: 300px;
+  // min-width: 300px;
   max-width: 400px;
   overflow: hidden;
   display: flex;
@@ -144,5 +157,6 @@
 
 .am-child{
   text-align: end;
-    margin-top: 26px;
+    margin-top: 15px;
+    margin-left: 80px;
 }

@@ -7,18 +7,20 @@
           <div class="nav-counter"> 1 de {{reservation.segments.length}} </div>
           <div class="nav-trip"> {{selectedTrip.departureAirport}} -> {{selectedTrip.arrivalAirport}}</div>
           <div class="px-2 header-picker border-am-left">
-            <a class="button-picker"  (click)="validateShowDiv('nav')" data-bs-toggle="collapse" role="button" href="#id" aria-expanded="false"
-              aria-controls="id">
-              <i class="fas fa-caret-down fa-2x ml-2 am-icon" [ngClass]="{'fa-caret-up': navTab === true, 'fa-caret-down': navTab == false}"></i>
+            <a class="button-picker" (click)="validateShowDiv('nav')" data-bs-toggle="collapse" role="button" href="#id"
+              aria-expanded="false" aria-controls="id">
+              <i class="fas fa-caret-down fa-2x ml-2 am-icon"
+                [ngClass]="{'fa-caret-up': navTab === true, 'fa-caret-down': navTab == false}"></i>
             </a>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="p-4 class-properties collapse am-collade am-background-color" id="id" aria-labelledby="id" data-parent="#rateBox">
+    <div class="p-4 class-properties collapse am-collade am-background-color" id="id" aria-labelledby="id"
+      data-parent="#rateBox">
       <div class="am-content-options" *ngFor="let reservatio of reservation.segments; let i = index">
-        <div class="d-flex am-nav-div" >
+        <div class="d-flex am-nav-div">
           <div class="nav-counter"> {{i+1}} de {{reservation.segments.length}} </div>
           <div class="nav-trip"> {{reservatio.departureAirport}} -> {{reservatio.arrivalAirport}}</div>
         </div>
@@ -58,8 +60,8 @@
 
 
 <section class="am-seat-view">
-    <!--<div id="airplane" #airplane> -->
-    <div [ngClass]="{
+  <!--<div id="airplane" #airplane> -->
+  <div [ngClass]="{
           'Plane-B737-180': airplane === 'P180',
           'Plane-B737-166': airplane === 'P166',
           'Plane-B737-9': airplane === 'P7379',
@@ -67,34 +69,35 @@
           'Plane-B787-8': airplane === 'P7878',
           'Plane-B787-9': airplane === 'P7879'
           }">>
-      <div class="am-seats d-flex flex-column" *ngIf="seatMapSections && seatMapSections">
-        <app-am-map-plane [airplane]='airplane' [seatDiv]='row' [index]="i"  *ngFor="let row of seatMapSections ; index as i"></app-am-map-plane>
-      </div>
+    <div class="am-seats d-flex flex-column" *ngIf="seatMapSections && seatMapSections">
+      <app-am-map-plane [airplane]='airplane' [seatDiv]='row' [index]="i"
+        *ngFor="let row of seatMapSections ; index as i"></app-am-map-plane>
     </div>
-    <div class="am-class-boxes" id="rateBox">
-      <!-- <app-am-seat-circle classType="EXIT"></app-am-seat-circle>
+  </div>
+  <div class="am-class-boxes" id="rateBox">
+    <!-- <app-am-seat-circle classType="EXIT"></app-am-seat-circle>
       <app-am-seat-circle name="A2" classType="PREMIER"></app-am-seat-circle>
       <app-am-seat-circle name="A3" classType="PLUS"></app-am-seat-circle> -->
-       <div *ngIf="seatMap" class="text-am-dark-gray fs-18px am-name-airplane">
-        {{ seatMap.name }}
-      </div>
-
-      <app-booking-class-boxes [id]="'premier'" [amClass]="'premier'">
-
-      </app-booking-class-boxes>
-      <app-booking-class-boxes [id]="'amplus'" [amClass]="'amplus'">
-
-      </app-booking-class-boxes>
-      <app-booking-class-boxes [id]="'preferred'" [amClass]="'preferred'">
-
-      </app-booking-class-boxes>
-      <app-booking-class-boxes [id]="'exitrow'" [amClass]="'exitrow'">
-
-      </app-booking-class-boxes>
-      <app-booking-class-boxes [id]="'default'" [amClass]="'default'">
-
-      </app-booking-class-boxes>
+    <div *ngIf="seatMap" class="text-am-dark-gray fs-18px am-name-airplane">
+      {{ seatMap.name }}
     </div>
+
+    <app-booking-class-boxes [id]="'premier'" [amClass]="'premier'">
+
+    </app-booking-class-boxes>
+    <app-booking-class-boxes [id]="'amplus'" [amClass]="'amplus'">
+
+    </app-booking-class-boxes>
+    <app-booking-class-boxes [id]="'preferred'" [amClass]="'preferred'">
+
+    </app-booking-class-boxes>
+    <app-booking-class-boxes [id]="'exitrow'" [amClass]="'exitrow'">
+
+    </app-booking-class-boxes>
+    <app-booking-class-boxes [id]="'default'" [amClass]="'default'">
+
+    </app-booking-class-boxes>
+  </div>
 </section>
 
 <div id="Bloquear" *ngIf="showDiv==true"></div>
@@ -108,10 +111,11 @@
         <div class="d-flex">
           <div class="am-passengers"> {{currentPassenger.displayName}}</div>
 
-          <div  class="px-2 header-picker border-am-right am-passengers-up">
-            <a  class="button-picker" data-bs-toggle="collapse" role="button" href="#passengersList"
-              aria-expanded="false" aria-controls="passengersList" (click)="validateShowDiv('footer')">
-              <i class="fas fa-caret-up fa-2x ml-2 am-icon" [ngClass]="{'fa-caret-up': footerTab === false, 'fa-caret-down': footerTab == true}"></i>
+          <div class="px-2 header-picker border-am-right am-passengers-up">
+            <a class="button-picker" data-bs-toggle="collapse" role="button" href="#passengersList"
+              aria-expanded="false" aria-controls="passengersList" (click)="  ('footer')">
+              <i class="fas fa-caret-up fa-2x ml-2 am-icon"
+                [ngClass]="{'fa-caret-up': footerTab === false, 'fa-caret-down': footerTab == true}"></i>
             </a>
           </div>
         </div>
@@ -124,7 +128,8 @@
       <table class="am-table">
         <thead class="am-thead">
           <tr class="am-table-row">
-            <th class="fs-14px" style="background-color: unset" >{{'frequent-flyer.listPassenger.header.table.colum1' | translate}}</th>
+            <th class="fs-14px" style="background-color: unset">{{'frequent-flyer.listPassenger.header.table.colum1' |
+              translate}}</th>
             <th class="am-table-column fs-14px" style="width:  20%;">{{'seatReview.SeatDescription'| translate}}</th>
             <th class="am-table-column fs-14px" style="width:  20%;"> {{'visa.type'| translate}}</th>
             <th class="am-table-column fs-14px" style="width:  20%;"> {{'seatReview.titlePrice'| translate}}</th>
@@ -145,58 +150,15 @@
             </td>
 
           </tr>
-          <!-- <tr class="am-table-row">
-            <td class="am-table-column fs-18px"><span>MARJORIE SIMPSON</span></td>
-            <td class="am-table-column fs-18px opacity-50">14F Window</td>
-            <td class="am-table-column fs-18px opacity-50">Preferred</td>
-            <td class="am-table-column fs-18px opacity-50">
-              <div class="d-flex">
-                <div class="fs-18px"> <b>$38</b> USD </div>
-                <div class="am-icon-circle">
-                  <i class="fas fa-check-circle  fa-2x ml-2 am-icon-circle"></i>
-                </div>
-              </div>
-            </td>
-
-          </tr>
-          <tr class="am-table-row" cols>
-            <td class="am-table-column fs-18px"><span>MARJORIE SIMPSON</span></td>
-            <td class="am-table-column fs-18px opacity-50" colspan="2">14F Window</td>
-
-
-          </tr> -->
         </tbody>
       </table>
 
-
-      <!-- <div class="am-content-options">
-              <div class="row">
-                <div class="d-flex">
-                  <div class="am-passengers-list"> Marjorie Simpson 14F - Window</div>
-                </div>
-              </div>
-              <div class="row">
-                <div class="d-flex">
-                  <div class="am-passengers-list"> Bartholomew Simpson 14F - Window</div>
-                </div>
-              </div>
-              <div class="row">
-                <div class="d-flex">
-                  <div class="am-passengers-list"> Bartholomew Simpson - Window</div>
-                </div>
-              </div>
-              <div class="row">
-                <div class="d-flex">
-                  <div class="am-passengers-list"> Milhouse Van Houten - Window</div>
-                </div>
-              </div>
-
-            </div> -->
     </div>
   </div>
 
   <div class="footer-button ">
     <!-- <button>NEXT PASSANGER</button> -->
-    <app-button [text]="'seatReview.NEXT_PASSENGER'" [width]="'325px'" height="85px" (amClick)="nextPassenger()"></app-button>
+    <app-button [text]="'seatReview.NEXT_PASSENGER'" [width]="'325px'" height="85px"
+      (amClick)="nextPassenger()"></app-button>
   </div>
 </footer>
