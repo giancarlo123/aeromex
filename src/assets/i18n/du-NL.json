@@ -325,6 +325,7 @@
   "luggageWeighing": {
     "overweight": "Uw ingecheckte bagage is <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> over het limiet",
     "extraCost": "Het is noodzakelijk om de kosten van ingecheckte bagage te dekken: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost2": "Het is noodzakelijk om de kosten van ingecheckte bagage te dekken",
     "documentw": "Gecontroleerde bagage",
     "surface": "Maximaal lineair oppervlak van elk stuk bagage: 158 cm/62 in",
     "kg": "KG",

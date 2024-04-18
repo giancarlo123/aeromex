@@ -262,6 +262,7 @@
   "luggageWeighing": {
     "overweight": "귀하의 위탁 수하물은 <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> 한계를 넘어서",
     "extraCost": "부치는 수하물 비용을 내셔야 합니다: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost2": "부치는 수하물 비용을 내셔야 합니다",
     "documentw": "체크한 수하물",
     "surface": "각 수하물의 최대 직선 면적: 158cm/62인치",
     "kg": "KG",

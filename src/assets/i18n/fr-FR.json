@@ -260,6 +260,7 @@
   "luggageWeighing": {
     "overweight": "Vos bagages enregistrés sont <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> au delà des limites",
     "extraCost": "Il est nécessaire de prendre en charge le coût des bagages enregistrés : <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost2": "Il est nécessaire de prendre en charge le coût des bagages enregistrés",
     "documentw": "Bagages enregistrés",
     "surface": "Surface linéaire maximale de chaque bagage : 158 cm/62 in",
     "kg": "KG",

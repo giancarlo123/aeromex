@@ -280,6 +280,7 @@
   "luggageWeighing": {
     "overweight": "您的托运行李超过了限额 <span class='LuggageWeighing-tagYellow'>{{value}} 公斤</span>",
     "extraCost": "您需要支付额外的托运行李费用：<span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost2": "您需要支付额外的托运行李费用",
     "documentw": "托运行李重量为",
     "surface": "每件托运行李的最大线性尺寸为：158 厘米/62 英寸",
     "kg": "公斤",

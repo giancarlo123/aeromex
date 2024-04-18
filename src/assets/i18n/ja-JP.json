@@ -260,6 +260,7 @@
   "luggageWeighing": {
     "overweight": "受託手荷物は制限を <span class='Luggage Weighing-tagYellow'>{{value}} KG</span> 超過しています",
     "extraCost": "受託手荷物の費用を負担する必要があります: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost2": "受託手荷物の費用を負担する必要があります",
     "documentw": "の受託手荷物",
     "surface": "スーツケースあたりの最大直線センチメートル：158センチメートル/62インチ",
     "kg": "KG",

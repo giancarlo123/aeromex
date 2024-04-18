@@ -279,6 +279,7 @@
   "luggageWeighing": {
     "overweight": "Sua bagagem despachada <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> ultrapassou o limite",
     "extraCost": "É necessário cobrir o custo da bagagem despachada: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost2": "É necessário cobrir o custo da bagagem despachada",
     "documentw": "Bagagem despachada",
     "surface": "Superfície linear máxima de cada peça de bagagem: 158 cm/62 in",
     "kg": "KG",

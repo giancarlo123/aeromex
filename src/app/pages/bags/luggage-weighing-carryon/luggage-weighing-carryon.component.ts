@@ -205,17 +205,22 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   }
 
   readWeight(weight) {
-    if (weight > this.limitWeight) {
+    if(this.limitWeight == TypeBagsWeight._10KG){
+      if (weight > this.limitWeight) {
+        this.compareBags();
+        this.cost = this.currentBag?.currency?.total;
+
+        const costFormat = formatCurrency(this.cost, this.locale, 'MXN');
+        const costLength = costFormat.length;
+
+        const currencyCode = costFormat.substring(0, 3);
+        const costNumber = costFormat.substring(3, costLength);
+
+        this.costValue = `${costNumber} ${currencyCode}`;
+      }
+    }else{
       this.compareBags();
-      this.cost = this.currentBag?.currency?.total;
-
-      const costFormat = formatCurrency(this.cost, this.locale, 'MXN');
-      const costLength = costFormat.length;
-
-      const currencyCode = costFormat.substring(0, 3);
-      const costNumber = costFormat.substring(3, costLength);
-
-      this.costValue = `${costNumber} ${currencyCode}`;
+      this.cost = 0;
     }
   }
 
@@ -316,10 +321,8 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
 
   onContinue() {
     if (this.weight <= this.limitWeight)  {
-
       if(this.finalPassenger === this.currentPassenger) {
-        if (this.getLastPassengers() === undefined) {
-          console.log("ENTROOOOOOOOOOO!!!");
+        if (this.getLastPassengers() === undefined) {;
           this.saveData();
         }else{
           this.saveBagCarryOn();
