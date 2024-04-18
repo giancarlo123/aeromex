@@ -581,6 +581,22 @@
     "returnDate": "Retourdatum"
   },
   "modalSelect": {
+    "noMatchResult": "Geen Vereenkomstig Land",
+    "issuing": {
+      "title": "Land van afgifte paspoort",
+      "subtitle": "Voer het land van afgifte paspoort in",
+      "notice": "Selecteer een van de onderstaande landen van afgifte"
+    },
+    "nacionality": {
+      "title": "Nationaliteit",
+      "subtitle": "Voer nationaliteit in",
+      "notice": "Selecteer een van de onderstaande nationaliteiten"
+    },
+    "country": {
+      "title": "Land Van Toepassing Voor VISA",
+      "subtitle": "Voer Het Land Voor De VISA In",
+      "notice": "Selecteer Hieronder Een Land"
+    },
     "residentie": {
       "title": "Land van verblijf",
       "subtitle": "Voer het land van verblijf in",
