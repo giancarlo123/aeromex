@@ -105,8 +105,13 @@ export class BagSelectionCarryonComponent implements OnInit {
             value: res.boardingPasses,
             weatherInfo:res.weatherInfo
           }
-          this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt) );
-          this._router.navigate(['/printingBoardinPasses']);
+
+          if(this.bagsToPay){
+            this._router.navigate(['/payment/paymentSelect']);
+          }else{
+            this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt) );
+            this._router.navigate(['/printingBoardinPasses']);
+          }
         }
       },
       complete: ()=>{},
