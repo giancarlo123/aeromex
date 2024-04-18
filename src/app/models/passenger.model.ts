@@ -113,7 +113,7 @@ export class Passenger {
   public numBagsDroppedOff: number;
   public numBagsDroppedOff20KG: number;
   public numCheckedInBagsPremier: number;
-
+  public totalseatscurrency: number
   public paidBags = 0;
   public paidBagsAndUsed = 0;
   public reedemBagsAndUSed = 0;

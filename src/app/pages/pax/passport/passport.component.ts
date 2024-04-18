@@ -28,9 +28,16 @@ export class PassportComponent implements OnInit {
   passportForm: FormGroup;
   genders = [{label: 'paxForms.passport.male',value: 'M'}, {label: 'paxForms.passport.female', value: 'F'}];
   optionsSelect: SelectModalData = {
-    title: 'modalSelect.residence.title',
-    subtitle: 'modalSelect.residence.subtitle',
-    notice: 'modalSelect.residence.notice',
+    title: 'modalSelect.issuing.title',
+    subtitle: 'modalSelect.issuing.subtitle',
+    notice: 'modalSelect.issuing.notice',
+    list: this._localDataServ.countries,
+  };
+
+  optionsSelectNacionality: SelectModalData = {
+    title: 'modalSelect.nacionality.title',
+    subtitle: 'modalSelect.nacionality.subtitle',
+    notice: 'modalSelect.nacionality.notice',
     list: this._localDataServ.countries,
   };
   optionsModal: NgbModalOptions = {
