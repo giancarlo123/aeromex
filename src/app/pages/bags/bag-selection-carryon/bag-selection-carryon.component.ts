@@ -172,7 +172,7 @@ export class BagSelectionCarryonComponent implements OnInit {
   }
 
   onContinue(){
-    if(this._passengerService.hasPassengerToCheckIn){
+    if(this._passengerService.hasPassengerToCheckIn || !this.bagsToPay){
       this.checkIn();
     }else if(this.bagsToPay){
       this._router.navigate(['/payment/paymentSelect']);
