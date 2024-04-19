@@ -120,4 +120,5 @@ export interface BookedCartInt {
     code: string
     type: string
     currency: Currency
+    subjectToSeatSelectionFee?:any
   }

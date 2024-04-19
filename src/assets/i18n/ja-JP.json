@@ -43,8 +43,10 @@
   "accept": "受け入れる",
   "important": "重要",
   "CONTINUE": "続く",
+  "APPLY": "利用する",
   "continueCap": "続く",
   "PAY": "お支払い",
+  "OF": "の",
   "Total": "合計",
   "finderpnr":{
     "app": "アプリ",
@@ -288,6 +290,7 @@
     "not_eligible": "キオスクチェックインの対象外, カウンターへどうぞ"
   },
   "seatReview": {
+    "subtitleSeat":"Touch a seat to select it",
     "continue_save_time": "「続く」を押すと時間を節約できます。お座席は選択いたします ",
     "review_your_seats": "お座席の指定",
     "select_seats": "複数の座席選択",

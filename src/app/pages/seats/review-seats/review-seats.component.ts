@@ -77,6 +77,7 @@ export class ReviewSeatsComponent implements OnInit {
   preparePassengers() {
     const segments = this.reservation.segments;
     this.passengers = this._passengerService.getPassengerSelection();//?.filter(x=> x.checkinSelected && x.isEligibleToCheckin);
+    console.log(' ****************************************************  ', this.passengers )
     for (let passenger of this.passengers) {
       passenger.displayName = abbreviateString(passenger.displayName, 26);
       passenger.frequentFlyerProgramDisplayName = shortenFfName(passenger);

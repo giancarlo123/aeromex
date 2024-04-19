@@ -38,8 +38,10 @@
   "space": "Espace",
   "startOver": "Recommencer",
   "CONTINUE": "CONTINUER",
+  "APPLY": "Appliquer",
   "continueCap": "Continuer",
   "PAY": "PAYER",
+  "OF": "de",
   "Total": "Totale",
   "close": "Fermer",
   "accept": "Accepter",
@@ -287,6 +289,7 @@
     "boarding": "Abordaje"
   },
   "seatReview": {
+    "subtitleSeat":"Touch a seat to select it",
     "continue_save_time": "Appuyez sur CONTINUER pour gagner du temps. Nous sélectionnerons le siège pour vous",
     "review_your_seats": "Vérifiez vos sièges",
     "select_seats": "Sélectionnez des sièges",

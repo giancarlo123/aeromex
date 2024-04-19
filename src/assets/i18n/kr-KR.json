@@ -47,8 +47,10 @@
   "continueOrAddBags": "계속하거나 수하물을 추가하십시오",
   "continueToBagsPrePaid": "추가 수하물을 계속하십시오",
   "CONTINUE": "계속하다",
+  "APPLY": "적용하기",
   "continueCap": "계속하다",
   "PAY": "지불하십시오",
+  "OF": "/",
   "Total": "총계",
   "finderpnr":{
     "app": "앱",
@@ -289,6 +291,7 @@
     "boarding": "탑승 중"
   },
   "seatReview": {
+    "subtitleSeat":"Touch a seat to select it",
     "continue_save_time": "시간을 절약하기 위해 “계속\" 버튼을 누르십시오. 저희가 귀하의 좌석을 정하겠습니다",
     "review_your_seats": "좌석을 확인하십시오",
     "select_seats": "좌석 선택",

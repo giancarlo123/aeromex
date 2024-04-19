@@ -37,8 +37,10 @@
     </div>
 </div>
 <app-am-footer
-    [showBack]="false"
+    [showBack]="true"
     [showContinue]="true"
     [themeDark]="true"
     (continue)="onSave()"
+    textContinue="APPLY"
+    textOnBack="errorMsj.cancel"
 ></app-am-footer>
