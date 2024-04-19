@@ -24,8 +24,13 @@ export class PassengerService {
   ) { }
 
   updateSelectionsPassenger(lookUp: Reservation[]){
+    const reservationSelection = this._globalService.getReservation();
+    const reservarionUpdate = lookUp.find(reservation=>
+      reservation.flightSummary.arrivalAirport == reservationSelection.flightSummary.arrivalAirport &&
+      reservation.flightSummary.departureAirport == reservationSelection.flightSummary.departureAirport
+    );
     this._globalService.setPNRLookUp(lookUp);
-    this._globalService.setReservation(lookUp[0]);
+    this._globalService.setReservation(reservarionUpdate);
     this.setPassengerSelection(this.passengersSelections);
   }
 
@@ -63,6 +68,11 @@ export class PassengerService {
   getPassengerSelection(includeInfant = false): Array<Passenger> {
     const allPassengers = this._globalService.getPassengers()
     return includeInfant ?  allPassengers.filter(x=> x.checkinSelected): allPassengers.filter(x => x.checkinSelected && x.paxType != PAX_TYPE.INFANT);
+  }
+
+  getPassengerSelectionbycarryon(includeInfant = false): Array<Passenger> {
+    const allPassengers = this._globalService.getPassengers()
+    return includeInfant ?  allPassengers.filter(x=> x.checkinSelected): allPassengers.filter(x => x.checkinSelected && x.paxType != PAX_TYPE.INFANT && !x.bagCarryon.used);
   }
 
   get hasPassengerToCheckIn(){

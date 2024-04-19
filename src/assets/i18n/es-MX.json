@@ -289,6 +289,7 @@
   "LuggageWeighingCarryOn": {
     "overweight": "Tu equipaje de mano está <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> sobre el límite",
     "extraCost": "Es necesario cubrir el costo de un equipaje documentado: <span class='LuggageWeighingCarryOn-tagYellow'>{{symbol}}{{cost}}</span>",
+    "extraCost2": "Es necesario cubrir el costo de un equipaje documentado.",
     "oneSentence": "Tu maleta tiene <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> de sobre-peso, tiene un costo <span class='LuggageWeighing-tagYellow2'>{{symbol}}{{cost}}</span>",
     "carryon": " Equipaje de mano de",
     "measures": "Maletas de mano con o sin ruedas cuyas dimensiones no rebasen los 55 cm x 40 cm x 25 cm",
@@ -539,6 +540,22 @@
     "returnDate": "Fecha de regreso"
   },
   "modalSelect": {
+    "noMatchResult": "No coincide el país",
+    "issuing": {
+      "title": "País de emisión",
+      "subtitle": "Ingresa el país de emisión",
+      "notice": "Selecciona abajo el país de emisión"
+    },
+    "nacionality": {
+      "title": "Nacionalidad",
+      "subtitle": "Ingresa la nacionalidad",
+      "notice": "Selecciona abajo la nacionalidad"
+    },
+    "country": {
+      "title": "País de destino",
+      "subtitle": "Ingrese país de destino",
+      "notice": "Seleccione  país de destino"
+    },
     "residence": {
       "title": "País de residencia",
       "subtitle": "Ingresa el país de residencia",
@@ -686,7 +703,16 @@
       "destinationCountry": "País de destino",
       "emergency_info_mandatory" : "Obligatorio"
     },
-    "emergency-contact": {}
+    "emergency-contact": {
+      "emergency_info_mandatory" : "Obligatorio",
+      "alfanumerico": "Campo alfanumero entre 1 y 30 caracteres"
+    }
+    ,
+  "timatic": {
+    "countryResidence": "País de residencia",
+    "typeStay": "Tipo de estancia",
+    "returnDate": "Fecha de regreso"
+  }
   },
   "usPerson": {
     "pleaseCheckInfoComplete": "Por favor revisa y completa la información de tu pasaporte.",
@@ -864,7 +890,7 @@
   },
   "baggageDropOffCarryOn": {
     "title": "¡Ya estás listo!",
-    "subtitle": "Por favor entregue su equipaje al asesor<br> ubicado en el área de  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "subtitle": "Por favor entregue su equipaje al asesor en los mostradores",
     "documented": "MALETAS DOCUMENTADAS",
     "final": "DESTINO FINAL"
   },
@@ -971,5 +997,14 @@
     "urlgua": "https://farm2.sat.gob.gt/declaDelViajeroGt-web/pages/public/declaracionJuradaDelViajero.html\n",
     "point2": "2- Responde el formulario.\n",
     "point3": "3- Una vez completado el formulario, deberás presentarlo en mostrador."
+  },
+  "videoScanner": {
+    "wait": "Coloca tu pasaporte sobre el lector que se encuentra en la parte inferior",
+    "scannerPassport": "Escaneando pasaporte",
+    "verifiedPassport": "Pasaporte verificado",
+    "errorPassport": "Error al verficar tu pasaporte",
+    "manualPassport": "O también puedes llenar el formulario manualmente",
+    "enterManually": "INGRESA MANUALMENTE",
+    "enterError": "INTENTA DE NUEVO"
   }
 }

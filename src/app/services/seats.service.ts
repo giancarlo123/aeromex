@@ -101,6 +101,7 @@ export class SeatsService {
   }
 
   aircraftTypeMap(aircraftType) {
+    console.log('dentro deeeee ' , aircraftType)
     switch (aircraftType) {
       case "738":
         return "P166";

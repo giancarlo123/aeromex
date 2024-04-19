@@ -87,8 +87,8 @@ export class BagsCarryOnDropOffComponent implements OnInit {
   }
 
   successLookUpPnr(lookUp: Reservation[]) {
-    this.reservation = lookUp[0];
     this._passegersServ.updateSelectionsPassenger(lookUp);
+    this.reservation = this._global.getReservation();
   }
 
   toBoardingPasses() {

@@ -263,6 +263,36 @@
     "documented": "GEDOCUMENTEERDE ZAKKEN",
     "final": "EINDBESTEMMING"
   },
+  "frequent-flyer": {
+    "listPassenger": {
+      "title": "",
+      "subtitle": "",
+      "header.table.colum1": "",
+      "header.table.colum2": "",
+      "header.table.colum3": "",
+      "no.frequent.flyer.mumber": "",
+      "add": "Toevoegen"
+    },
+    "detail": {
+      "selectFFProgram": "Selecteer het Frequent Flyer Programma",
+      "invalidSelectFFProgram": "",
+      "enterFFNumber": "Voer het Programmanummer in",
+      "enterFFCorporateNumber": "",
+      "invalidNumber": "",
+      "invalidNumber.5_12_msg": "",
+      "invalidNumber.8_msg": "",
+      "invalidNumber.9_msg": "",
+      "invalidNumber.10_msg": "",
+      "invalidNumber.12_msg": "",
+      "invalidNumber.13_msg": "",
+      "invalidNumber.4_10_msg": "",
+      "invalidNumber.7_8_msg": "",
+      "invalidNumber.8_10_msg": "",
+      "invalidNumber.9_10_msg": "",
+      "invalidNumber.11_19_msg": "",
+      "invalidNumber.2d_9c_msg": ""
+    }
+  },
   "bagTagPrintingConfirm": {
     "checkingBags": "{{count}} Gepäckstücke werden eingecheckt",
     "bags20": "bagage <b>20 KG / 44 JB</b>",
@@ -295,6 +325,7 @@
   "luggageWeighing": {
     "overweight": "Uw ingecheckte bagage is <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> over het limiet",
     "extraCost": "Het is noodzakelijk om de kosten van ingecheckte bagage te dekken: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost2": "Het is noodzakelijk om de kosten van ingecheckte bagage te dekken",
     "documentw": "Gecontroleerde bagage",
     "surface": "Maximaal lineair oppervlak van elk stuk bagage: 158 cm/62 in",
     "kg": "KG",
@@ -550,6 +581,22 @@
     "returnDate": "Retourdatum"
   },
   "modalSelect": {
+    "noMatchResult": "Geen Vereenkomstig Land",
+    "issuing": {
+      "title": "Land van afgifte paspoort",
+      "subtitle": "Voer het land van afgifte paspoort in",
+      "notice": "Selecteer een van de onderstaande landen van afgifte"
+    },
+    "nacionality": {
+      "title": "Nationaliteit",
+      "subtitle": "Voer nationaliteit in",
+      "notice": "Selecteer een van de onderstaande nationaliteiten"
+    },
+    "country": {
+      "title": "Land Van Toepassing Voor VISA",
+      "subtitle": "Voer Het Land Voor De VISA In",
+      "notice": "Selecteer Hieronder Een Land"
+    },
     "residentie": {
       "title": "Land van verblijf",
       "subtitle": "Voer het land van verblijf in",
@@ -587,8 +634,12 @@
     "point4": "Kinderpaspoort voor internationale vluchten",
     "vlucht": "vlucht",
     "instappen": "instappen"
-
-
+  },
+  "validationsForms": {
+    "addressMatch": "Voer een correct adres in",
+    "cityMatch": "Voer een juiste stad in",
+    "dayMatch": "Voer een juiste dag in",
+    "dateRequired": "Gelieve een correcte datum in te voeren"
   },
   "paxForms": {
     "destinationAddress": {
@@ -608,6 +659,10 @@
     },
     "residence": {
       "residence_country": "Land van vestiging"
+    },
+    "contactInformation": {
+      "contactEmail": "Deze informatie is vereist, voer deze in.",
+      "contactPhone": "Deze informatie is vereist, voer deze in."
     },
     "passport": {
         "nationality": "Nationaliteit",
@@ -667,6 +722,15 @@
       "issuingCity": "Uitgifte stad",
       "destinationCountry": "Land van bestemming",
       "emergency_info_mandatory" : "Verplicht"
+    },
+    "emergency-contact": {
+      "emergency_info_mandatory" : "Verplicht",
+      "alfanumerico": "Alfanumeriek veld tussen 1 en 30 tekens"
+    },
+    "timatic": {
+      "countryResidence": "Land van verblijf",
+      "typeStay": "Verblijftype",
+      "returnDate": "Retourdatum"
     }
   },
   "admin": {
@@ -941,5 +1005,14 @@
     "urlgua": "https://farm2.sat.gob.gt/declaDelViajeroGt-web/pages/public/declaracionJuradaDelViajero.html\n",
     "point2": "2- Beantwoord het formulier.\n",
     "point3": "3- Zodra het formulier is ingevuld, moet u het aan de balie presenteren."
+  },
+  "videoScanner": {
+    "wait": "",
+    "scannerPassport": "paspoort scannen",
+    "verifiedPassport": "Success",
+    "errorPassport": "Error",
+    "manualPassport": "",
+    "enterManually": "",
+    "enterError": ""
   }
 }
