@@ -16,7 +16,8 @@
           <app-am-image
             class="srIrops-img"
             [name]="nameImg"
-            [size]="!segCancel ? 'am-full-brand' : 'am-full-brand--BN'"
+            shape="square"
+            [isBN]="!segCancel ? false : true"
           ></app-am-image>
           <!-- *ngIf="srIropsCtrl.cityErrorImage != null" -->
         </div>
