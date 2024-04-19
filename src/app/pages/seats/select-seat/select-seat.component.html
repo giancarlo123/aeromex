@@ -4,7 +4,7 @@
     <div class="header bg-white am-main-size">
       <div class="px-2 am-header-class">
         <div class="d-flex">
-          <div class="nav-counter"> 1 de {{reservation.segments.length}} </div>
+          <div class="nav-counter"> {{indexSegment}} de {{reservation.segments.length}} </div>
           <div class="nav-trip"> {{selectedTrip.departureAirport}} -> {{selectedTrip.arrivalAirport}}</div>
           <div class="px-2 header-picker border-am-left">
             <a class="button-picker" (click)="validateShowDiv('nav')" data-bs-toggle="collapse" role="button" href="#id"
@@ -47,7 +47,7 @@
     <!-- <div class="am-header-class"> -->
     <span class="my-1 text-am-blue-light fs-16px am-border">{{'seatReview.subtotal' | translate}}</span>
     <span class="am-border">
-      <b class="">{{50}}</b> <span class="fs-16px"> USD</span>
+      <b class="">{{totalSeatsPassengers | currency}}</b> <span class="fs-16px"> </span>
     </span>
     <!-- </div> -->
   </div>

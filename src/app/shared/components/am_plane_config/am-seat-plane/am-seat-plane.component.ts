@@ -11,6 +11,7 @@ import { MessagesService } from "@services/messages.service";
 import { TypesErrors } from "@enums/errors.enum";
 import { error } from 'console';
 import { Segment } from '@app/models/cart/segment.model';
+import {  SelectSeatComponent} from "@app/pages/seats/select-seat/select-seat.component";
 
 @Component({
   selector: 'app-am-seat-plane',
@@ -61,7 +62,8 @@ export class AmSeatPlaneComponent implements OnInit {
     private cartService: CartService,
     private apiService: ApiService,
     private router: Router,
-    private messages: MessagesService) {
+    private messages: MessagesService,
+    private selectSeat : SelectSeatComponent) {
     this.seatMap = this.global.getSeatMap();
     const pnrLookUp = this._globalService.getPNRLookup();
     this.seatMap = this.global.getSeatMap();
@@ -70,12 +72,8 @@ export class AmSeatPlaneComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    //console.log('[DIV3]: ',  this.seatDiv3);
-
     this.selectedTrip = this.global.getSelectedTrip();
-
     this.currentPassenger = this._passengerService.getCurrentPassenger();
-    console.log(' ************************** this.currentPassenger' , this.currentPassenger)
     this.seatMap.forEach(segment => {
       if (segment.segment.segmentCode == this.selectedTrip.segmentCode) {
         this.segmentSelected = segment
@@ -118,7 +116,8 @@ export class AmSeatPlaneComponent implements OnInit {
           this.router.navigate(['/seat'])
         } else {
           this._passengerService.setPositionCurrentPassenger(nextPosition)
-          this.ngOnInit()
+          this.selectSeat.validateCheck(true)
+          this.currentPassenger = this._passengerService.getCurrentPassenger();
         }
       },
       error: err => {
@@ -181,9 +180,6 @@ export class AmSeatPlaneComponent implements OnInit {
 }
 
 
-// todo: Sustituir asientos
-// todo: PopPover se pinte todo
 // todo: Refrescar pasajero despues de seleccionar asientos
 // todo: cambiar color del costo a blanco
 // todo: validar warning
-// todo: validar si es con costo o no asiento, servicio
