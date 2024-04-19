@@ -800,7 +800,14 @@
     "IropsonoElegibleModal.subTitle": "",
     "IropsBannerButton.title": "",
     "IropsBannerChngeYourFlight": "",
-    "errorIropsKiosk": ""
+    "errorIropsKiosk": "",
+    "reviewConfirm": {
+      "checkConfirm": "Revise e confirme",
+      "newFlight": "Novo voo",
+      "prevFlight": "Voo anterior",
+      "hideItinerary": "Ocultar itinerário",
+      "confirmChanges": "Confirmar alterações"
+    }
   },
   "errorMsj": {
     "world": "Erro",

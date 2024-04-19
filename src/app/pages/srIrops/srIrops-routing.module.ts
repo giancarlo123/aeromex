@@ -4,6 +4,7 @@ import { IropsComponent } from './Irops/Irops.component';
 import { WrapperIropsComponent } from './wrapperIrops/wrapperIrops.component';
 import { NewFlightComponent } from './NewFlight/NewFlight.component';
 import { SelectNewFlightComponent } from './select-new-flight/select-new-flight.component';
+import { ReviewConfirmComponent } from './reviewConfirm/reviewConfirm.component';
 const routes: Routes = [
   {
     path: 'iropsView',
@@ -20,6 +21,10 @@ const routes: Routes = [
   {
     path: 'selectNewFlight',
     component: SelectNewFlightComponent
+  },
+  {
+    path: 'reviewConfirm',
+    component: ReviewConfirmComponent
   },
 ];
 
