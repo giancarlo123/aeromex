@@ -7,6 +7,7 @@ import { GlobalsService } from './globals.service';
 import { SeatPassangerEstatus, StatusBag } from '@app/enums';
 import { PassengerService } from './passenger.service';
 import { Passenger, Reservation } from '@app/models';
+import { Segment } from '@app/models/cart/segment.model';
 @Injectable({
   providedIn: 'root'
 })
@@ -19,7 +20,7 @@ export class CartService {
   cart: any;
   cartTypeSelect: string;
   bagExtraWeight;
-
+  selectedTrip: Segment;
   constructor(
     private _globalService: GlobalsService,
     private _passengerService: PassengerService,
@@ -333,26 +334,31 @@ export class CartService {
 
   buildCartSeats(idPassenger): CartRequestPNRInt {
     const passengers = this._passengerService.getPassengerSelection();
+    this.selectedTrip = this._globalService.getSelectedTrip();
     let bookedsCartInts = [];
     for(let passenger of passengers){
       let segmentChoices: SegmentsChoicesCartInt = { _meta: { class: 'BookedSegmentChoiceCollection' }, _collection: [] };
       const seatsToPay = passenger.seats//filter(seat=> (seat.status == SeatPassangerEstatus.PENDING_PAYMENT ));
       for (let seat of seatsToPay) {
-        const segmentChoiceCartInt: SegmentChoiceCartInt = {
-          _meta: { class: 'SegmentChoice' },
-          segmentCode: seat.segmentCode,
-          seatSelectionFee: null,
-          seat: {
-            _meta : {class : 'SeatChoiceUpsell'},
-            code : seat.code,
-            type: seat.type,
-            currency: seat.currency
+        if(seat.segmentCode == this.selectedTrip.segmentCode){
+          const segmentChoiceCartInt: SegmentChoiceCartInt = {
+            _meta: { class: 'SegmentChoice' },
+            segmentCode: seat.segmentCode,
+            seatSelectionFee: null,
+            seat: {
+              _meta : {class : 'SeatChoiceUpsell'},
+              code : seat.code,
+              type: seat.type,
+              currency: seat.currency
+            }
+          };
+          if(seat.status == SeatPassangerEstatus.ASSIGNED || seat.status == SeatPassangerEstatus.NO_ASSIGNED){
+            segmentChoiceCartInt.seat._meta = {class : 'SeatChoice'}
+            segmentChoiceCartInt.seat.subjectToSeatSelectionFee = false
+            delete segmentChoiceCartInt.seat.currency
           }
-        };
-        if(seat.status == SeatPassangerEstatus.ASSIGNED){
-          segmentChoiceCartInt.seat._meta = {class : 'SeatChoice'}
+          segmentChoices._collection.push(segmentChoiceCartInt);
         }
-        segmentChoices._collection.push(segmentChoiceCartInt);
       }
 
       segmentChoices = passenger.id == idPassenger?segmentChoices: null

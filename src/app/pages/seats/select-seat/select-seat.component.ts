@@ -74,6 +74,8 @@ export class SelectSeatComponent implements OnInit {
     const cartId = this.global.getPNRLookup()[0].flightSummary.cartId;
     this.setSiteMap(cartId);
     this.passengers = this.passengerSelect.getPassengerSelection();
+    console.log(' ****************************************************  ', this.passengers )
+
     this.currentPassenger = this.passengerSelect.getCurrentPassengerIntl();
     this.nextPosition = this.passengerSelect.getPositionCurrentPassenger()
     this.passengers.map(x => {
