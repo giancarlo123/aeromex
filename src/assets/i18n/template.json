@@ -741,7 +741,10 @@
     "overweight_bag_checkin_error": "",
 
     "email-error": "",
-    "baggageOverweightLimit": ""
+    "baggageOverweightLimit": {
+      "title": "",
+      "description": ""
+    }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "",

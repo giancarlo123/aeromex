@@ -859,7 +859,10 @@
     "pinpad_manually_entered_error": "Não é possível inserir manualmente as informações do cartão de crédito.",
     "overweight_bag_checkin_error": "Sua bagagem excede o limite de peso.  Deseja tentar novamente? Se a resposta for 'Não', por favor dirija-se até o balcão de atendimento.",
     "email-error": "Erro ao enviar e-mail",
-    "baggageOverweightLimit": "O peso máximo permitido para bagagem despachada "
+    "baggageOverweightLimit": {
+      "title": "Limite de excesso de peso!",
+      "description": "O peso máximo permitido para bagagem despachada"
+    }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "Desculpe!",

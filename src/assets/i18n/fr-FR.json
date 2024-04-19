@@ -870,7 +870,10 @@
     "overweight_bag_checkin_error": "Votre bagage présente un excédent de poids.  Souhaitez-vous essayer de nouveau ? Sinon, veuillez vous rendre au comptoir d'enregistrement.",
 
     "email-error": "Échec de l'envoi de courriel",
-    "baggageOverweightLimit": "Le poids maximum toléré pouvant être enregistré"
+    "baggageOverweightLimit": {
+      "title": "¡Limite d'excédent de poids!!",
+      "description": "Le poids maximum toléré pouvant être enregistré"
+    }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "Désolé !",
