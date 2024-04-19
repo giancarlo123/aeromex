@@ -939,7 +939,10 @@
     "overweight_bag_checkin_error": "Uw koffer heeft overgewicht.  Wilt u het opnieuw proberen? Indien 'Nee', ga naar de balie.",
 
     "email-error": "E-mail is niet verzonden",
-    "baggageOverweightLimit": "Toegestaan maximumgewicht check-in bagage"
+    "baggageOverweightLimit": {
+      "title": "¡Overgewicht limiet!",
+      "description": "Toegestaan maximumgewicht check-in bagage"
+    }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "¡Het spijt ons!",

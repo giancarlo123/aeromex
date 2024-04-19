@@ -33,7 +33,7 @@
             <span class="fs-28px">
                 <div [innerHTML]="'luggageWeighing.overweight' | translate:{ value: currentBag.weightDifference }"></div>
             </span>
-            <span class="fs-28px">
+            <span class="fs-28px" *ngIf="currentBag?.currency?.total">
                 <div [innerHTML]="'luggageWeighing.extraCost' | translate:{ value: currentBag?.currency?.total, symbol: '$' }"></div>
             </span>
         </span>
