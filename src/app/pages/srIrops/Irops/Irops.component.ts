@@ -49,7 +49,7 @@ export class IropsComponent implements OnInit {
   ngOnInit() {
     this.reservation = this._globalService.getReservation();
     this.passegers = this._globalService.getPassengers();
-    this.nameImg = this.reservation?.flightSummary?.arrivalAirport + '_large';
+    this.nameImg = this.reservation?.flightSummary?.arrivalAirport; /* + '_large' */
 
     this.segments = this.reservation?.flightSummary?.segments;
 

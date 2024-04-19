@@ -1,1 +1,35 @@
-<img #imageRef [src]="url" [ngClass]="size">
+<img 
+  #imageRef
+  [src]="urlCMS"
+  [class]="size"
+  [ngClass]="{
+    'animate__animated animate__zoomIn animate__slower': animated,
+    'lg-brand': shape == 'square',
+    'lg-brand--BN': shape == 'square' && isBN
+  }"
+  *ngIf="hasCms"
+  (error)="onErrorCMS($event)"
+/>
+<img 
+  #imageRef
+  [src]="url"
+  [class]="size"
+  [ngClass]="{
+    'animate__animated animate__zoomIn animate__slower': animated,
+    'lg-brand': shape == 'square',
+    'lg-brand--BN': shape == 'square' && isBN
+  }"
+  *ngIf="hasLocal"
+  (error)="onErrorLocal($event)"
+/>
+<img
+  #imageRef 
+  [src]="urlDefault"
+  [class]="size"
+  [ngClass]="{
+    'animate__animated animate__zoomIn animate__slower': animated,
+    'lg-brand': shape == 'square',
+    'lg-brand--BN': shape == 'square' && isBN
+  }"
+  *ngIf="!hasCms && !hasLocal"
+/>

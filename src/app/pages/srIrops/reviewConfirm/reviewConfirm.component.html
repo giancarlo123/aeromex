@@ -1,0 +1,27 @@
+<app-navbar
+  [showStartOver]="true"
+  [showShortIcon]="true"
+></app-navbar>
+<div class="ReviewConfirm">
+  <div class="ReviewConfirm-title">
+    <span class="fs-42px lh-52px fw-medium-x">
+      {{ 'srIrops.reviewConfirm.checkConfirm' | translate }}
+    </span>
+  </div>
+  <div class="ReviewConfirm-body">
+    <irop-review-itinerary
+      [leg]="'leg'"
+      type="new"
+    ></irop-review-itinerary>
+    <irop-review-itinerary
+      [leg]="'leg'"
+      type="old"
+    ></irop-review-itinerary>
+  </div>
+</div>
+<app-am-footer
+  [showBack]="true"
+  [showContinue]="true"
+  textContinue="srIrops.reviewConfirm.confirmChanges"
+  textOnBack="goBack"
+></app-am-footer>

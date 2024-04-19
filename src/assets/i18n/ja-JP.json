@@ -808,7 +808,14 @@
     "IropsonoElegibleModal.subTitle": "新しいフライトを割り当てるには、カウンターに行くか、コールセンター +52 (55) 51334000 までご連絡ください。",
     "IropsBannerButton.title": "Cambiar vuelo",
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo",
-    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador."
+    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador.",
+    "reviewConfirm": {
+      "checkConfirm": "チェックして確認する  。",
+      "newFlight": "新しいフライト 。",
+      "prevFlight": "以前のフライト 。",
+      "hideItinerary": "旅程を非表示にする。",
+      "confirmChanges": "変更を確認する。"
+    }
   },
   "errorMsj": {
     "world": "エラー",

@@ -78,7 +78,7 @@ export class FlightInfoComponent implements OnInit {
 
     if (this.hasFlightStatus) {
       let foudDestination = Destinations?.getDestinations()?.find(x => x.cityCode == this.flightSummary.arrivalAirport);
-      this.nameImage = this.loadImageFromCms(foudDestination);
+      this.nameImage = this.flightSummary.arrivalAirport;
       this.enableTSA = false
     }
   }
@@ -98,7 +98,7 @@ export class FlightInfoComponent implements OnInit {
     let arrival = Airports.findAriportByCode(this.flightSummary.arrivalAirport);
     if (arrival) {
       this.titleDest = arrival.es_MX;
-      this.nameImage = arrival.code + '_large'
+      this.nameImage = arrival.code; /* + '_large' */
       let foudDestination = Destinations.findDestination(arrival.code);
       this.loadImage(foudDestination);
 
