@@ -45,9 +45,11 @@
   "goBack": "GO BACK",
   "iAgree": "I AGREE",
   "CONTINUE": "CONTINUE",
+  "APPLY": "apply",
   "continueCap": "Continue",
   "PAY": "PAY",
   "Total": "Total",
+  "OF": "of",
   "finderpnr":{
     "app": "app",
     "correo": "Confirmation mail",
@@ -834,7 +836,14 @@
     "IropsonoElegibleModal.subTitle": "Para asignarte un nuevo vuelo, por favor acude a mostrador o comunícate a nuestro Call Center al +52 (55) 51334000.",
     "IropsBannerButton.title": "Cambiar vuelo",
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo",
-    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador."
+    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador.",
+    "reviewConfirm": {
+      "checkConfirm": "Check and confirm",
+      "newFlight": "New flight",
+      "prevFlight": "Previous flight",
+      "hideItinerary": "Hide itinerary",
+      "confirmChanges": "Confirm changes"
+    }
   },
   "errorMsj": {
     "world": "Error",

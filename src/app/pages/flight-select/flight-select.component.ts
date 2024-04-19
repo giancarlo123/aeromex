@@ -14,6 +14,7 @@ import {CommonModule} from "@angular/common";
 import { TimerEnum } from '@app/enums/timer.enum';
 import { validateIropsFlow } from '@app/utils/functions/srIrops';
 import { AdminService } from '@app/services/admin.service';
+import { Airports } from '@app/models';
 
 @Component({
   standalone: true,
@@ -64,46 +65,25 @@ export class FlightSelectComponent implements OnInit {
     this.trip = this.global.getPNRLookup()
     this.departingFlight = this.trip[0]
     this.returningFlight = this.trip[1]
-    this.airportsService.loadAirports().subscribe(
-      (res: Array<AirportsInt>) => {
-        airportsResponse = res as Array<AirportsInt>;
-      },
-      (error: ErrorInt) => {
-        this.messages.errorMessage({title:`Code: ${ error.error.code }`, text: error.error.msg});
-      },
-      () => {
-        this.airportsList = airportsResponse as Array<AirportsInt>;
-        this.departingFlight.arrivalCity = { es_MX: '' }
-        this.departingFlight.departureCity = { es_MX: '' }
-        this.returningFlight.arrivalCity = { es_MX: '' }
-        this.returningFlight.departureCity = { es_MX: '' }
-        let arrival = this.airportsList.find((airport: AirportsInt) => {
-          return airport.code === this.selectedTrip.arrivalAirport;
-        });
-        if (arrival) {
-          this.titleDest = arrival.es_MX;
-          let foudDestination = Destinations.findDestination(arrival.code);
-          this.loadImage(foudDestination);
-        }
-        this.departingFlight.arrivalCity = this.airportsList.find((airport: AirportsInt) => {
-          return airport.code === this.departingFlight.flightSummary.arrivalAirport;
-        });
-        this.returningFlight.departureCity = this.airportsList.find((airport: AirportsInt) => {
-          return airport.code === this.returningFlight.flightSummary.departureAirport;
-        });
-        this.departingFlight.departureCity = this.airportsList.find((airport: AirportsInt) => {
-          return airport.code === this.departingFlight.flightSummary.departureAirport;
-        });
 
-        this.returningFlight.arrivalCity = this.airportsList.find((airport: AirportsInt) => {
-          return airport.code === this.returningFlight.flightSummary.arrivalAirport;
-        });
-        this.returningFlight.arrivalCity.nameImage = this.returningFlight.arrivalCity.code + '_large'
-        this.departingFlight.arrivalCity.nameImage = this.departingFlight.arrivalCity.code + '_large'
-        // console.log(this.returningFlight , 'this.departingFlight.')
-        // console.log(this.departingFlight , 'this.departingFlight.')
-      });
+    let arrival = Airports.findAriportByCode(this.selectedTrip.arrivalAirport)
+    
+    if (arrival) {
+      this.titleDest = arrival.es_MX;
+      let foudDestination = Destinations.findDestination(arrival.code);
+      this.loadImage(foudDestination);
+    }
 
+    this.departingFlight.arrivalCity = Airports.findAriportByCode(this.departingFlight.flightSummary.arrivalAirport);
+
+    this.returningFlight.departureCity = Airports.findAriportByCode(this.returningFlight.flightSummary.departureAirport);
+
+    this.departingFlight.departureCity = Airports.findAriportByCode(this.departingFlight.flightSummary.departureAirport);
+
+    this.returningFlight.arrivalCity = Airports.findAriportByCode(this.returningFlight.flightSummary.arrivalAirport);
+
+    this.returningFlight.arrivalCity.nameImage = this.returningFlight.arrivalCity.code; /* + '_large' */
+    this.departingFlight.arrivalCity.nameImage = this.departingFlight.arrivalCity.code; /* + '_large' */
 
     this.status = this.selectedTrip.flightStatus.replace('_', ' ')
     this.flight = `${this.selectedTrip.flightNumber}`

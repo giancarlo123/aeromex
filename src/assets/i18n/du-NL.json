@@ -42,11 +42,13 @@
   "important": "Belangrijk",
   "nextToCounter": "Om uw bagage verder te controleren, gaat u naar de balie.",
   "CONTINUE": "DOORGAAN",
+  "APPLY": "Toepassen",
   "continueCap": "Doorgaan",
   "Total": "Totaal",
   "goBack": "GA TERUG",
   "iAgree": "IK GA AKKOORD",
   "PAY": "BEZAHLEN",
+  "OF": "van",
   "finderpnr":{
     "app": "app",
     "correo": "Bevestigingsmail",
@@ -352,6 +354,7 @@
     "boarding": "Benadering"
   },
   "seatReview": {
+    "subtitleSeat":"Touch a seat to select it",
     "continue_save_time": "Druk op DOORGAAN om tijd te besparen. Wij selecteren de stoel voor u",
     "review_your_seats": "Controleer uw stoelen",
     "select_seats": "Selecteer stoelen",
@@ -877,7 +880,14 @@
 
     "notHaveAvailableFlights": "Op dit moment zijn er helaas geen vluchten beschikbaar om je een nieuwe route toe te wijzen.",
     "toChangeYourFlight": "Ga naar de balie om je vlucht te wijzigen of verder te gaan met inchecken.",
-    "toSelectNewFlight": "Ga naar de balie om een nieuwe vlucht te kiezen."
+    "toSelectNewFlight": "Ga naar de balie om een nieuwe vlucht te kiezen.",
+    "reviewConfirm": {
+      "checkConfirm": "Controleren en bevestigen",
+      "newFlight": "Nieuwe vlucht",
+      "prevFlight": "Vorige vlucht",
+      "hideItinerary": "Route verbergen",
+      "confirmChanges": "Wijzigingen bevestigen"
+    }
   },
   "errorMsj": {
     "world": "Error",

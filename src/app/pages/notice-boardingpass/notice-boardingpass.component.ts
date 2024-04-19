@@ -72,7 +72,7 @@ export class NoticeBoardingpassComponent implements OnInit{
         });
         if (arrival){
           this.titleDest = arrival.es_MX;
-          this.nameImage = arrival.code+'_large'
+          this.nameImage = arrival.code; /* + '_large' */
           let foudDestination = Destinations.findDestination(arrival.code);
           this.loadImage(foudDestination);
         }

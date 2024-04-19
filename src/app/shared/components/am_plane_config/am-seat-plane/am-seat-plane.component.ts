@@ -11,7 +11,7 @@ import { MessagesService } from "@services/messages.service";
 import { TypesErrors } from "@enums/errors.enum";
 import { error } from 'console';
 import { Segment } from '@app/models/cart/segment.model';
-import {  SelectSeatComponent} from "@app/pages/seats/select-seat/select-seat.component";
+import { SelectSeatComponent } from "@app/pages/seats/select-seat/select-seat.component";
 
 @Component({
   selector: 'app-am-seat-plane',
@@ -63,7 +63,7 @@ export class AmSeatPlaneComponent implements OnInit {
     private apiService: ApiService,
     private router: Router,
     private messages: MessagesService,
-    private selectSeat : SelectSeatComponent) {
+    private selectSeat: SelectSeatComponent) {
     this.seatMap = this.global.getSeatMap();
     const pnrLookUp = this._globalService.getPNRLookup();
     this.seatMap = this.global.getSeatMap();
@@ -97,14 +97,28 @@ export class AmSeatPlaneComponent implements OnInit {
 
   validateCost() {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
+    console.log(' ****************************************************  ', this.currentPassenger)
+    console.log(' **************************************************** this.segmentSelected. ', this.segmentSelected)
+
     let seatAsignated = this.generateSeatSelected();
     let indexSeat
-    this.currentPassenger.seats.forEach((seat, index) => {
-      if (seat.segmentCode == this.selectedTrip.segmentCode) {
-        indexSeat = index
+    console.log(' ****************************************************  this.currentPassenger.seats.length', this.currentPassenger.seats.length)
+    if (this.currentPassenger.seats.length > 0 ) {
+
+      this.currentPassenger.seats.forEach((seat, index) => {
+        if (seat.segmentCode == this.selectedTrip.segmentCode) {
+          indexSeat = index
+        }
+      });
+      if(indexSeat != undefined){
+        this.currentPassenger.seats[indexSeat] = seatAsignated
+      }else{
+        this.currentPassenger.seats.push(seatAsignated)
       }
-    });
-    this.currentPassenger.seats[indexSeat] = seatAsignated
+
+    } else {
+      this.currentPassenger.seats.push(seatAsignated)
+    }
     let dataPost = this.cartService.buildCartSeats(this.currentPassenger.id);
 
     this.apiService.updateCartInfoSeat(this.global.getReservation(), dataPost).subscribe({
@@ -153,7 +167,7 @@ export class AmSeatPlaneComponent implements OnInit {
   }
 
   generateSeatSelected() {
-    let seat = {
+    let seat :any = {
       "_meta": this.segmentSelected.seatMap[this.name].choice._meta,
       "code": this.segmentSelected.seatMap[this.name].code,
       "type": this.segmentSelected.seatMap[this.name].type,
@@ -169,11 +183,14 @@ export class AmSeatPlaneComponent implements OnInit {
       if (this.segmentSelected.seatMap[this.name].choice.currency.base) {
         seat.status = 3
         seat.cost = this.segmentSelected.seatMap[this.name].choice.currency.total
-        if (seat.cost == 0) {
+        if (seat.cost == 0 || seat.cost == null) {
           seat.status = 1
         }
       }
+    }else{
+      seat.subjectToSeatSelectionFee = null
     }
+    console.log(' **************************************************** seattt ', seat)
     return seat
   }
 

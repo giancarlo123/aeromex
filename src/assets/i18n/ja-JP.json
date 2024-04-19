@@ -43,8 +43,10 @@
   "accept": "受け入れる",
   "important": "重要",
   "CONTINUE": "続く",
+  "APPLY": "利用する",
   "continueCap": "続く",
   "PAY": "お支払い",
+  "OF": "の",
   "Total": "合計",
   "finderpnr":{
     "app": "アプリ",
@@ -288,6 +290,7 @@
     "not_eligible": "キオスクチェックインの対象外, カウンターへどうぞ"
   },
   "seatReview": {
+    "subtitleSeat":"Touch a seat to select it",
     "continue_save_time": "「続く」を押すと時間を節約できます。お座席は選択いたします ",
     "review_your_seats": "お座席の指定",
     "select_seats": "複数の座席選択",
@@ -808,7 +811,14 @@
     "IropsonoElegibleModal.subTitle": "新しいフライトを割り当てるには、カウンターに行くか、コールセンター +52 (55) 51334000 までご連絡ください。",
     "IropsBannerButton.title": "Cambiar vuelo",
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo",
-    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador."
+    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador.",
+    "reviewConfirm": {
+      "checkConfirm": "チェックして確認する  。",
+      "newFlight": "新しいフライト 。",
+      "prevFlight": "以前のフライト 。",
+      "hideItinerary": "旅程を非表示にする。",
+      "confirmChanges": "変更を確認する。"
+    }
   },
   "errorMsj": {
     "world": "エラー",

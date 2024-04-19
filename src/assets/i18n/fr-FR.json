@@ -38,8 +38,10 @@
   "space": "Espace",
   "startOver": "Recommencer",
   "CONTINUE": "CONTINUER",
+  "APPLY": "Appliquer",
   "continueCap": "Continuer",
   "PAY": "PAYER",
+  "OF": "de",
   "Total": "Totale",
   "close": "Fermer",
   "accept": "Accepter",
@@ -287,6 +289,7 @@
     "boarding": "Abordaje"
   },
   "seatReview": {
+    "subtitleSeat":"Touch a seat to select it",
     "continue_save_time": "Appuyez sur CONTINUER pour gagner du temps. Nous sélectionnerons le siège pour vous",
     "review_your_seats": "Vérifiez vos sièges",
     "select_seats": "Sélectionnez des sièges",
@@ -808,7 +811,14 @@
     "IropsonoElegibleModal.subTitle": "Pour se voir attribuer un nouveau vol, veuillez vous rendre au comptoir ou contacter notre centre d'appels au +52 (55) 51334000.",
     "IropsBannerButton.title": "Changer de vol",
     "IropsBannerChngeYourFlight": "<b>Important.</b> Si vous le souhaitez, vous pouvez modifier votre vol",
-    "errorIropsKiosk": "Pour gérer votre réservation ou poursuivre votre enregistrement, veuillez vous présenter au comptoir."
+    "errorIropsKiosk": "Pour gérer votre réservation ou poursuivre votre enregistrement, veuillez vous présenter au comptoir.",
+    "reviewConfirm": {
+      "checkConfirm": "Vérifier et confirmer",
+      "newFlight": "Nouveau vol",
+      "prevFlight": "Vol précédent",
+      "hideItinerary": "Cacher l'itinéraire",
+      "confirmChanges": "Confirmer les modifications"
+    }
   },
   "errorMsj": {
     "world": "Erreur",
