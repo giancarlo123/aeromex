@@ -548,7 +548,7 @@
   "recidivism": {
     "recidivism": "Thuis"
   },
-  "visaInfo": {
+  "visa": {
     "infoPass": "Informatie van",
     "revInfoVisa": "Controleer de vereiste gegevens en vul deze in.",
     "subTitle": "Visuminformatie",
@@ -783,12 +783,6 @@
       }
     }
   },
-
-
-"visa":{
-
-},
-
   "usPerson": {
     "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
     "havanaMng1":"Travel to Cuba for tourist activities remains prohibited by statute.",
@@ -1013,12 +1007,12 @@
     "point3": "3- Zodra het formulier is ingevuld, moet u het aan de balie presenteren."
   },
   "videoScanner": {
-    "wait": "",
-    "scannerPassport": "paspoort scannen",
-    "verifiedPassport": "Success",
-    "errorPassport": "Error",
-    "manualPassport": "",
-    "enterManually": "",
-    "enterError": ""
+    "wait": "Plaats uw paspoort op de scanner onderaan",
+    "scannerPassport": "Paspoort scannen",
+    "verifiedPassport": "Paspoort geverifieerd",
+    "errorPassport": "Fout bij het verifiëren van uw paspoort",
+    "manualPassport": "Of u kunt ook het formulier handmatig invullen",
+    "enterManually": "VOER HANDMATIG IN",
+    "enterError": "PROBEER OPNIEUW"
   }
 }

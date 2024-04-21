@@ -502,7 +502,7 @@
   "recidivism": {
     "recidivism": "Recidência"
   },
-  "visaInfo": {
+  "visa": {
     "infoPass": "Informações de",
     "revInfoVisa": "Por favor, revise e complete as informações necessárias.",
     "subTitle": "Informações de visto",
@@ -989,12 +989,12 @@
     "point3": "3- Uma vez preenchido o formulário deverá apresentá-lo no balcão."
   },
   "videoScanner": {
-    "wait": "",
-    "scannerPassport": "Escaneando pasaporte",
-    "verifiedPassport": "Success",
-    "errorPassport": "Error",
-    "manualPassport": "",
-    "enterManually": "",
-    "enterError": ""
+    "wait": "Coloque seu passaporte no scanner localizado na parte inferior",
+    "scannerPassport": "Escaneando passaporte",
+    "verifiedPassport": "Passaporte verificado",
+    "errorPassport": "Erro ao verificar seu passaporte",
+    "manualPassport": "Ou você também pode preencher o formulário manualmente",
+    "enterManually": "DIGITE MANUALMENTE",
+    "enterError": "TENTAR NOVAMENTE"
   }
 }
