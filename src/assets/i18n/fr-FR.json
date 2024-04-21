@@ -289,7 +289,25 @@
     "boarding": "Abordaje"
   },
   "seatReview": {
-    "subtitleSeat":"Touch a seat to select it",
+    "benefits": {
+      "premierOne.0": "siège de lit inclinable à 180°",
+      "premierOne.1": "Service personnalisé",
+      "premierOne.2": "Menu exclusif par des chefs renommés",
+      "premierOne.3": "Priorité tout au long de votre trajet",
+      "amPlusDesc.0": "Priorité à la descente",
+      "amPlusDesc.1": "Plus d'espace et de confort",
+      "amPlusDesc.2": "Siège situé devant la cabane touristique",
+      "preferredDesc.0": "Localisation prioritaire",
+      "preferredDesc.1": "Atterrissage prioritaire",
+      "exitRowDesc": "Plus d'espace entre les sièges"
+    },
+    "faresDesc": {
+      "firstClass": "Cabine Premiere",
+      "amPlus": "Sièges AM Plus",
+      "amPreferred": "Sièges préférentiels AM",
+      "coach": "Cabine Principale",
+      "exitRow": "Rangée adjacente aux issues"
+    },
     "continue_save_time": "Appuyez sur CONTINUER pour gagner du temps. Nous sélectionnerons le siège pour vous",
     "review_your_seats": "Vérifiez vos sièges",
     "select_seats": "Sélectionnez des sièges",
@@ -333,7 +351,12 @@
     "SV": "Saudi Airlines",
     "VN": "Vietnam Airlines",
     "WS": "West Jet Airlines",
-    "MF": "Xiamen Airlines"
+    "MF": "Xiamen Airlines",
+    "of" : "de",
+    "subtitleSeat":"Appuyez sur un siège pour le sélectionner",
+    "subtotal":"Total", 
+    "save&exist":"SAUVEGARDER ET QUITTER",
+    "type": "Type"
   },
   "bagsSelection": {
     "title": "Vérifiez vos bagages enregistrés",
@@ -657,7 +680,9 @@
         "contactPhone": "Cette information est obligatoire, veuillez la saisir."
     },
     "residence": {
-      "residence_country": "Pays de residence"
+      "residence_country": "Pays de residence",
+      "review": "Vérification",
+      "revInfoVisa": "Veuillez vérifier les informations et compléter tous les éléments mentionnés ci-dessous."
     },
     "passport": {
       "indications": "Saisissez les données de votre passeport plus rapidement, plus facilement et de manière plus sûre, simplement en les scannant.",

@@ -309,11 +309,31 @@
     "boarding": "Abordaje"
   },
   "seatReview": {
+    "benefits" : {
+      "premierOne.0": "Asiento cama reclinable a 180°",
+      "premierOne.1": "Servicio personalizado",
+      "premierOne.2": "Menú exclusivo por reconocidos chefs",
+      "premierOne.3": "Prioridad durante todo tu viaje",
+      "amPlusDesc.0": "Prioridad al abordar un descenso",
+      "amPlusDesc.1": "Mayor espacio y confort",
+      "amPlusDesc.2": "Asiento ubicado frente a la cabina turística",
+      "preferredDesc.0": "Ubicación prioritaria",
+     "preferredDesc.1": "Aterrizaje prioritario",
+     "exitRowDesc": "Más espacio entre asientos"
+    },
+    "faresDesc" : {
+      "firstClass": "Cabina Premier",
+      "amPlus": "Asientos AM Plus",
+      "amPreferred": "Asientos Preferente",
+      "coach": "Cabina Turista",
+      "exitRow": "Salida de emergencia"
+    },
     "continue_save_time": "Presiona CONTINUAR para ahorrar tiempo. Nosotros seleccionaremos el asiento por ti",
     "review_your_seats": "Revisa tus asientos",
     "select_seats": "Seleccionar asientos",
     "titlePassengers": "Pasajeros",
     "titlePrice": "Precio",
+    "type": "Tipo",
     "withoutSeat": "Sin asiento",
     "optionBtnSelection": "Seleccionar",
     "yourSeatSelection": "Tu elección asientos",
@@ -334,7 +354,8 @@
     "window": "Ventana",
     "subtitleSeat":"Toca un asiento para seleccionarlo",
     "save&exist":"GUARDAR Y SALIR",
-    "subtotal":"Sub Total"
+    "subtotal":"Sub Total",
+    "of" : "de"
   },
   "bagsSelection": {
     "title": "Revisa tu equipaje documentado",
@@ -659,7 +680,9 @@
       "contactPhone": "Esta información es requerida, Por favor ingrésala."
     },
     "residence": {
-      "residence_country": "País de residencia"
+      "residence_country": "País de residencia",
+      "review": "Información de",
+      "revInfoVisa": "Por favor revisa y completa la información requerida."
     },
     "passport": {
       "indications": "Ingresa los datos de tu pasaporte más rápido, fácil y seguro, sólo escaneándolo.",

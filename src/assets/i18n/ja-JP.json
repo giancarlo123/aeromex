@@ -290,7 +290,25 @@
     "not_eligible": "キオスクチェックインの対象外, カウンターへどうぞ"
   },
   "seatReview": {
-    "subtitleSeat":"Touch a seat to select it",
+    "benefits" : {
+      "premierOne.0":  "180°リクライニングベッドシート",
+      "premierOne.1":  "カスタムサービス",
+      "premierOne.2":  "有名シェフによる限定メニュー",
+      "premierOne.3":  "旅全体の優先順位",
+      "amPlusDesc.0": "降車時の優先",
+      "amPlusDesc.1": "より広いスペースと快適性",
+      "amPlusDesc.2": "観光小屋の前の座席",
+      "preferredDesc.0": "優先着陸",
+     "preferredDesc.1": "優先着陸",
+     "exitRowDesc": "席間のスペースを広くする"
+    },
+    "faresDesc": {
+      "firstClass": "プレミアキャビン",
+      "amPlus": "AM Plus座席",
+      "amPreferred": "AM　お好み座席",
+      "coach": "コーチキャビン",
+      "exitRow": "出口の列"
+    },
     "continue_save_time": "「続く」を押すと時間を節約できます。お座席は選択いたします ",
     "review_your_seats": "お座席の指定",
     "select_seats": "複数の座席選択",
@@ -334,7 +352,12 @@
     "SV": "Saudi Airlines",
     "VN": "Vietnam Airlines",
     "WS": "West Jet Airlines",
-    "MF": "Xiamen Airlines"
+    "MF": "Xiamen Airlines",
+    "of" : "の",
+    "subtitleSeat":"座席をタップして選択します",
+    "subtotal":"小計", 
+    "save&exist":"保存して終了",
+    "type": "タイプ"
   },
   "bagsSelection": {
     "title": "ご受託荷物の確認",
@@ -658,7 +681,9 @@
       "contactPhone": "この情報は必須です。"
     },
     "residence": {
-      "residence_country": "居住国"
+      "residence_country": "居住国",
+      "review": "の情報",
+      "revInfoVisa": "必要な情報を確認して記入してください。"
     },
     "passport": {
       "indications": "パスポートをスキャンするだけで、より速く、より簡単に、より安全にパスポート情報を入力することができます",
