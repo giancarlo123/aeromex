@@ -862,7 +862,10 @@
     "overweight_bag_checkin_error": "您的行李超重。要重试吗？如果选择“否”，请前往柜台。",
 
     "email-error": "无法发送电子邮件",
-    "baggageOverweightLimit": "托运超重行李不可超过"
+    "baggageOverweightLimit": {
+      "title": "超重极限!",
+      "description": "托运超重行李不可超过"
+    }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "对不起！",
