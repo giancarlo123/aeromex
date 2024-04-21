@@ -8,7 +8,7 @@
   "textBaggege": "Uma mala adicional em todas as suas viagens",
   "textBaggege2": "Com seu cartão Sántander Aeroméxico você recebe este e mais benefícios.",
   "textBaggege3": "Aplicar em aeromexico.com/santander",
-  "textBaggegeO4":"Realiza tu check-in",
+  "textBaggegeO4": "Realiza tu check-in",
   "textBaggegeM": "",
   "textBaggegeM2": "",
   "textBaggegeM3": "",
@@ -46,7 +46,7 @@
   "CONTINUE": "CONTINUAR",
   "continueCap": "Continuar",
   "PAY": "PAGAR",
-  "finderpnr":{
+  "finderpnr": {
     "app": "aplicativo",
     "correo": "E-mail de confirmação",
     "reservation": "Sua reserva"
@@ -305,6 +305,25 @@
     "boarding": "Embarque"
   },
   "seatReview": {
+    "benefits": {
+      "premierOne.0": "assento-cama reclinável 180°",
+      "premierOne.1": "Serviço Personalizado",
+      "premierOne.2": "Menu exclusivo de chefs renomados",
+      "premierOne.3": "Prioridade em toda a sua viagem",
+      "amPlusDesc.0": "Prioridade ao embarcar em um desembarque",
+      "amPlusDesc.1": "Maior espaço e conforto",
+      "amPlusDesc.2": "Assento localizado em frente à cabine turística",
+      "preferredDesc.0": "Localização prioritária",
+      "preferredDesc.1": "Pouso prioritário",
+      "exitRowDesc": "Mais espaço entre os assentos"
+    },
+    "faresDesc": {
+      "firstClass": "Clase Premier",
+      "amPlus": "Assentos AM Plus",
+      "amPreferred": "Assentos Preferenciais da AM",
+      "coach": "Cabine da Classe Econômica",
+      "exitRow": "Fileiras na saída de emergência"
+    },
     "continue_save_time": "Pressione CONTINUAR para economizar tempo. Nós vamos selecionar o assento para você",
     "review_your_seats": "Reveja seus assentos",
     "select_seats": "Selecionar assentos",
@@ -319,7 +338,7 @@
     "unavailable": "Indisponível",
     "payment_is_due_on_seats_review": "Alguns assentos exigem pagamento. Por favor, revise.",
     "NEXT_PASSENGER": "PRÓXIMO PASSAGEIRO",
-    "SeatDescription":"Seat",
+    "SeatDescription": "Seat",
     "seat_AmPlus": "AM Plus",
     "seat_FirstClass": "AM Premier",
     "seat_AmPreferred": "Assentos preferenciais",
@@ -327,7 +346,12 @@
     "seat_exitRow": "Saída de emergência",
     "aisle": "do Corredor na",
     "middle": "Meio",
-    "window": "da Janela na"
+    "window": "da Janela na",
+    "of": "de",
+    "subtitleSeat": "Toque em um assento para selecioná-lo",
+    "subtotal": "Subtotal",
+    "save&exist": "SALVAR E SAIR",
+      "type": "Tipo"
   },
   "bagsSelection": {
     "title": "Reveja sua bagagem despachada",
@@ -397,7 +421,7 @@
         "detail": "Bagagem de mão",
         "price": "Preço",
         "bagsAddExtra": "ADICIONAR PESO ADICIONAL",
-        "news":"NEW!"
+        "news": "NEW!"
       },
       "footer": {
         "passenger": "Total de bagagem de mão",
@@ -451,7 +475,7 @@
       "check_in_complete": "Check-in Concluído",
       "minor": "Menor",
       "bag_document": "Bagagem despachada",
-      "bag_document2":  "bagagem já despachada",
+      "bag_document2": "bagagem já despachada",
       "no_bag_document": "Sem bagagem despachada",
       "not_eligible": "Não elegível para check-in automático\nPor favor, dirija-se a um agente no balcão",
       "premiere": "Premiere",
@@ -635,7 +659,9 @@
       "contactPhone": "Esta informação é obrigatória, por favor insira."
     },
     "residence": {
-      "residence_country": "País de residência"
+      "residence_country": "País de residência",
+      "review": "Revisar os dados de",
+      "revInfoVisa": "Revise e preencha as informações necessárias."
     },
     "passport": {
       "indications": "Insira os dados do seu passaporte de forma mais rápida, fácil e segura, apenas digitalizando-o.",
@@ -679,7 +705,7 @@
       "subTitle": "Informações Sobre o Visto",
       "checkNotVisa": "Eu não tenho um Travel VISA para fornecer",
       "checkVisa": "Eu tenho um visto eletrônico eTA",
-      "emergency_info_mandatory" : "Obrigatório"
+      "emergency_info_mandatory": "Obrigatório"
     },
     "timatic": {
       "countryResidence": "País de residência",
@@ -687,7 +713,7 @@
       "returnDate": "Data de retorno"
     },
     "emergency-contact": {
-      "emergency_info_mandatory" : "Obrigatório",
+      "emergency_info_mandatory": "Obrigatório",
       "alfanumerico": "Campo alfanumérico entre 1 e 30 caracteres"
     }
   },
@@ -851,10 +877,10 @@
     "printingBoardingPasses": "Imprimindo Cartões de Embarque",
     "count": "de {{total}}",
     "message": "",
-    "drop" : "DESPACHO DE BAGAGEM",
-    "seat" : "ALTERAR ASSENTO",
-    "print" : "Imprimir Cartão de Embarque",
-    "FINALIZE":"FINALIZAR"
+    "drop": "DESPACHO DE BAGAGEM",
+    "seat": "ALTERAR ASSENTO",
+    "print": "Imprimir Cartão de Embarque",
+    "FINALIZE": "FINALIZAR"
   },
   "baggageDropOff": {
     "title": "Você está pronto!",
@@ -907,8 +933,8 @@
     "overweightSuccess": "Excesso de peso pago com sucesso",
     "overweightregistered": "PESO REGISTRADO",
     "overweightPaid": "EXCESSO DE PESO PAGO",
-    "bagsTitle":"Mala extra",
-    "bagsWeight":"Extra weight",
+    "bagsTitle": "Mala extra",
+    "bagsWeight": "Extra weight",
     "seat": "Assento"
   },
   "cartEdit": {

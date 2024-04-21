@@ -58,7 +58,15 @@
     "last_name": "Achternaam"
   },
   "footer": {
-    "Check-in": "Check-in"
+    "Check-in": "Check-in",
+    "back": "GA TERUG",
+    "continue": "GA VERDER",
+    "finish": "AFRONDEN",
+    "changeSeats": "STOEL VERANDEREN",
+    "printingBoardingPasses": "INSCHAKELINGSKAART AFDRUKKEN",
+    "keep": "HOUDEN",
+    "print": "BONUS AFDRUKKEN",
+    "finish2": "EINDE"
   },
   "flightInfo": {
     "cancelled": "Deze vlucht is geannuleerd. Vraag om hulp bij een balie van Aeroméxico.",
@@ -275,7 +283,7 @@
     },
     "detail": {
       "selectFFProgram": "Selecteer het Frequent Flyer Programma",
-      "invalidSelectFFProgram": "",
+      "invalidSelectFFProgram": "Deze informatie is vereist, voer deze in.",
       "enterFFNumber": "Voer het Programmanummer in",
       "enterFFCorporateNumber": "",
       "invalidNumber": "",
@@ -351,11 +359,32 @@
     "boarding": "Benadering"
   },
   "seatReview": {
+    "benefits" : {
+     "premierOne.0": "180° verstelbare bedstoel",
+     "premierOne.1": "Aangepaste service",
+     "premierOne.2": "Exclusief menu van gerenommeerde chef-koks",
+     "premierOne.3": "Prioriteit tijdens uw reis",
+     "amPlusDesc.0": "Voorrang bij het aan boord gaan van een uitstapplaats",
+      "amPlusDesc.1": "Meer ruimte en comfort",
+      "amPlusDesc.2": "Zitplaats voor de toeristencabine",
+      "preferredDesc.0": "Prioritaire locatie",
+      "preferredDesc.1": "Prioritaire landing",
+      "exitRowDesc": "Meer ruimte tussen de stoelen"
+    },
+    "faresDesc": {
+      "firstClass": "Premiere Cabin",
+      "amPlus": "AM Plus Stoelen",
+      "amPreferred": "AM Stoelen van Voorkeur",
+      "coach": "Coach Cabin",
+      "exitRow": "Nooduitgang"
+    },
     "continue_save_time": "Druk op DOORGAAN om tijd te besparen. Wij selecteren de stoel voor u",
     "review_your_seats": "Controleer uw stoelen",
     "select_seats": "Selecteer stoelen",
     "titlePassengers": "Passagiers",
     "titlePrice": "Prijs",
+    "SeatDescription": "Stoel",
+    "type": "Type",
     "withoutSeat": "Zonder stoel",
     "optionBtnSelection": "Selecteer",
     "yourSeatSelection": "Uw keuze van zitplaatsen",
@@ -372,7 +401,11 @@
     "seat_FirstClass": "AM Premier",
     "seat_AmPreferred": "Preferential seating",
     "seat_coach": "Regular seating",
-    "seat_exitRow": "Emergency exit"
+    "seat_exitRow": "Emergency exit",
+    "of" : "van",
+    "subtitleSeat":"Tik op een stoel om deze te selecteren",
+    "subtotal":"Subtotaal", 
+    "save&exist":"OPSLAAN EN VERLATEN"
   },
   "bagsSelection": {
     "title": "Controleer uw ingecheckte bagage",
@@ -489,7 +522,7 @@
   },
   "passengerSelection": {
     "select_pax_checking_in": "Tik op passagiers om ze te selecteren",
-    "add_FF_number": "Agrega número número de viajero frecuente",
+    "add_FF_number": "Frequent flyer-nummer toevoegen",
     "ADD": "Toevoegen",
     "fee": "Tarief",
     "not_eligible": "U kunt niet bij de kiosk inchecken. Ga naar de balie.",
@@ -580,7 +613,7 @@
     "returnDate": "Retourdatum"
   },
   "modalSelect": {
-    "residentie": {
+    "residence": {
       "title": "Land van verblijf",
       "subtitle": "Voer het land van verblijf in",
       "notice": "Selecteer hieronder uw land van verblijf"
@@ -641,7 +674,9 @@
       "review": "Controleer"
     },
     "residence": {
-      "residence_country": "Land van vestiging"
+      "residence_country": "Land van vestiging",
+      "review": "Controleer",
+      "revInfoVisa": "Controleer de vereiste gegevens en vul deze in."
     },
     "contactInformation": {
       "contactEmail": "Deze informatie is vereist, voer deze in.",
@@ -950,6 +985,11 @@
     "bagsTitle":"Extra koffer",
     "bagsWeight":"Extra weight",
     "seat": "Stoel"
+  },
+  "waitmodal": {
+    "needTime": "Heeft u meer tijd nodig?",
+    "sessionExpired": "Uw sessie verloopt over",
+    "sessionExpired2": "seconden"
   },
   "flightStatus": {
     "on_time": "Op tijd",

@@ -31,6 +31,7 @@ export class AmSeatPlaneComponent implements OnInit {
   row = ''
   reservation: Reservation;
   currentPassenger: Passenger
+  seatDesc = '';
   @ViewChild('popover-body', { static: true, read: ElementRef }) popover: ElementRef<HTMLElement>;
 
   benefits = [
@@ -142,18 +143,23 @@ export class AmSeatPlaneComponent implements OnInit {
     switch (this.classType) {
       case 'FIRST_CLASS':
         nameClass = 'premiermodal';
+        this.seatDesc = 'seatReview.faresDesc.firstClass';
         break;
       case 'AM_PLUS':
         nameClass = 'amplusmodal';
+        this.seatDesc = 'seatReview.faresDesc.amPlus';
         break;
       case 'PREFERRED':
         nameClass = 'preferredmodal';
+        this.seatDesc = 'seatReview.faresDesc.amPreferred';
         break;
       case 'COACH':
         nameClass = 'coachgenmodal';
+        this.seatDesc = 'seatReview.faresDesc.coach';
         break;
       case 'EXIT_ROW':
         nameClass = 'exitmodal';
+        this.seatDesc = 'seatReview.faresDesc.exitRow';
     }
     //console.log(nameClass)
     return nameClass;

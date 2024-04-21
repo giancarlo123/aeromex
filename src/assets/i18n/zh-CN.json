@@ -306,6 +306,26 @@
     "boarding": "登机"
   },
   "seatReview": {
+    "benefits" : {
+      "premierOne.0": "180° 躺椅",
+      "premierOne.1": "定制服务",
+      "premierOne.2": "名厨独家菜单",
+      "premierOne.3": "整个旅程的优先级",
+      "amPlusDesc.0": "下車時優先",
+      "amPlusDesc.1": "更大的空間和舒適度",
+      "amPlusDesc.2": "座位位於旅遊艙前面",
+      "preferredDesc.0": "優先位置",
+     "preferredDesc.1": "優先降落",
+     "exitRowDesc": "座位之间有更多空间",
+     "type": "类型"
+    },
+    "faresDesc": {
+      "firstClass": "头等舱",
+      "amPlus": "AM Plus 座位",
+      "amPreferred": "AM 优先座位",
+      "coach": "二等舱",
+      "exitRow": "出口排"
+    },
     "continue_save_time": "点击“继续”以节省时间，我们将为您选择座位 ",
     "review_your_seats": "核对您的座位",
     "select_seats": "选择座位",
@@ -328,7 +348,11 @@
     "seat_exitRow": "紧急出口",
     "aisle": "靠通道",
     "middle": "中间",
-    "window": "靠窗"
+    "window": "靠窗",
+    "of" : "的",
+    "subtitleSeat":"點擊一個座位即可選擇它",
+    "subtotal":"小計", 
+    "save&exist":"儲存並退出"
   },
   "bagsSelection": {
     "title": "核对您的托运行李",
@@ -636,7 +660,9 @@
       "contactPhone": "这一信息为必填内容，请完整填写。"
     },
     "residence": {
-      "residence_country": "居住国/地区"
+      "residence_country": "居住国/地区",
+      "review": "核对",
+      "revInfoVisa": "請檢查並填寫所需資訊。"
     },
     "passport": {
       "indications": "只需扫描就能自动输入您的护照信息，既方便又快捷更安全。",

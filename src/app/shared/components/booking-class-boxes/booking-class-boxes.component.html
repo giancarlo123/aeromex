@@ -7,7 +7,7 @@
     <div class="px-2 header-title" [ngClass]="{'header-title-one': content === '', 'header-title': content != ''}">
       <p class="fs-22px" *ngIf="title!=''">{{title}}</p>
       <p class="fs-18px opacity-60" *ngIf="content!=''">
-        <span>{{content}}</span>
+        <span>{{content | translate}}</span>
       </p>
     </div>
     <div class="header-images" *ngIf="check==true">
@@ -39,10 +39,10 @@
               </div>
               <div class="d-flex ">
                 <div class="d-flex flex-column am-text-premier">
-                  <div class="am-title"><img class="am-image-premier" src="../../../assets/images/premier/am_flat_bed.svg" srcset="../../../assets/images/premier/am_flat_bed.svg"> <span>Asiento cama reclinable a 180º</span></div>
-                  <div class="am-title"><img class="am-image-premier" src="../../../assets/images/premier/am-extra_benefits.svg" srcset="../../../assets/images/premier/am-extra_benefits.svg"> <span>Servicio personalizado</span> </div>
-                  <div class="am-title"><img class="am-image-premier" src="../../../assets/images/premier/am-extra_benefits_1.svg" srcset="../../../assets/images/premier/am-extra_benefits_1.svg"> <span>Menú exclusivo por reconocidos chefs</span> </div>
-                  <div class="am-title"><img class="am-image-premier" src="../../../assets/images/premier/am-extra_benefits_2.svg" srcset="../../../assets/images/premier/am-extra_benefits_2.svg"> <span>Prioridad durante todo tu viaje</span> </div>
+                  <div class="am-title"><img class="am-image-premier" src="../../../assets/images/premier/am_flat_bed.svg" srcset="../../../assets/images/premier/am_flat_bed.svg"> <span>{{'seatReview.benefits.premierOne.0' | translate}}</span></div>
+                  <div class="am-title"><img class="am-image-premier" src="../../../assets/images/premier/am-extra_benefits.svg" srcset="../../../assets/images/premier/am-extra_benefits.svg"> <span>S{{'seatReview.benefits.premierOne.1' | translate}}</span> </div>
+                  <div class="am-title"><img class="am-image-premier" src="../../../assets/images/premier/am-extra_benefits_1.svg" srcset="../../../assets/images/premier/am-extra_benefits_1.svg"> <span>{{'seatReview.benefits.premierOne.2' | translate}}</span> </div>
+                  <div class="am-title"><img class="am-image-premier" src="../../../assets/images/premier/am-extra_benefits_2.svg" srcset="../../../assets/images/premier/am-extra_benefits_2.svg"> <span>{{'seatReview.benefits.premierOne.3' | translate}}</span> </div>
                 </div>
               </div>
             </div>
@@ -50,17 +50,17 @@
 
         </div>
         <div class="text-am-dark-gray am-backgt " *ngIf="amClass==='amplus'">
-          <p><i class="fas fa-check fa-2x ml-2 am-icon-plus"></i>Priority when bording an alighting</p>
-          <p><i class="fas fa-check fa-2x ml-2 am-icon-plus"></i>Greater space and confort</p>
-          <p><i class="fas fa-check fa-2x ml-2 am-icon-plus"></i>Seat located in front of the tourist cabin</p>
+          <p><i class="fas fa-check fa-2x ml-2 am-icon-plus"></i>{{'seatReview.benefits.amPlusDesc.0' | translate}}</p>
+          <p><i class="fas fa-check fa-2x ml-2 am-icon-plus"></i>{{'seatReview.benefits.amPlusDesc.1' | translate}}</p>
+          <p><i class="fas fa-check fa-2x ml-2 am-icon-plus"></i>{{'seatReview.benefits.amPlusDesc.2' | translate}}</p>
 
         </div>
         <div class="text-am-dark-gray " *ngIf="amClass==='preferred'">
-          <p><i class="fas fa-check fa-2x ml-2 am-icon"></i>Priority location</p>
-          <p><i class="fas fa-check fa-2x ml-2 am-icon"></i>Priority landing</p>
+          <p><i class="fas fa-check fa-2x ml-2 am-icon"></i>{{'seatReview.benefits.preferredDesc.0' | translate}}</p>
+          <p><i class="fas fa-check fa-2x ml-2 am-icon"></i>{{'seatReview.benefits.preferredDesc.1' | translate}}</p>
         </div>
         <div class="text-am-dark-gray " *ngIf="amClass==='exitrow'">
-          <p><i class="fas fa-check fa-2x ml-2 am-icon"></i>More space between seats</p>
+          <p><i class="fas fa-check fa-2x ml-2 am-icon"></i>{{'seatReview.benefits.exitRowDesc' | translate}}</p>
         </div>
       </div>
     </div>

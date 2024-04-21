@@ -16,6 +16,7 @@ import { BookedTravelerInt } from '@interfaces/*';
 import { Passenger } from '@app/models/passenger.model';
 import { Segment } from '@app/models/cart/segment.model';
 import { Reservation } from '@app/models';
+import { SeatPassangerEstatus } from '@app/enums';
 
 @Component({
   selector: 'app-select-seat',
@@ -42,6 +43,7 @@ export class SelectSeatComponent implements OnInit {
   currentPassenger: Passenger;
   nextPosition = 0
   reservation: Reservation;
+  SeatPassangerEstatus = SeatPassangerEstatus;
   //newarray
   sitcoachtoamplusrow: SeatmapRowInt;
   sitcoachtoprefer1: SeatmapRowInt;
@@ -49,6 +51,7 @@ export class SelectSeatComponent implements OnInit {
   sitcoachtoprefer3: SeatmapRowInt;
   sitcoachtoprefer4: SeatmapRowInt;
   sitcoachtocoach: SeatmapRowInt;
+  totalSeatsPassengers: number;
   constructor(
     private router: Router,
     private seatsServ: SeatsService,
@@ -71,6 +74,15 @@ export class SelectSeatComponent implements OnInit {
     // console.log(this.passengers, ' dljkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjk')
     this.currentPassenger = this.passengerSelect.getCurrentPassengerIntl();
     this.nextPosition = this.passengerSelect.getPositionCurrentPassenger()
+    this.totalSeatsPassengers = 0;
+    
+      this.passengers.map(x => {
+        const seats = x.seats.filter(seat => seat.status == SeatPassangerEstatus.PENDING_PAYMENT);
+        seats?.map(x => {
+          this.totalSeatsPassengers += +x.cost;
+        })
+      });
+    
   }
 
   onExit() {
