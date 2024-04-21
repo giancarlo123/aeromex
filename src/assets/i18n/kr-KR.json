@@ -47,8 +47,10 @@
   "continueOrAddBags": "계속하거나 수하물을 추가하십시오",
   "continueToBagsPrePaid": "추가 수하물을 계속하십시오",
   "CONTINUE": "계속하다",
+  "APPLY": "적용하기",
   "continueCap": "계속하다",
   "PAY": "지불하십시오",
+  "OF": "/",
   "Total": "총계",
   "finderpnr":{
     "app": "앱",
@@ -262,6 +264,7 @@
   "luggageWeighing": {
     "overweight": "귀하의 위탁 수하물은 <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> 한계를 넘어서",
     "extraCost": "부치는 수하물 비용을 내셔야 합니다: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost2": "부치는 수하물 비용을 내셔야 합니다",
     "documentw": "체크한 수하물",
     "surface": "각 수하물의 최대 직선 면적: 158cm/62인치",
     "kg": "KG",
@@ -649,7 +652,7 @@
   "recidivism": {
     "recidivism": "집"
   },
-  "visaInfo": {
+  "visa": {
     "infoPass": "검토",
     "revInfoVisa": "필수 정보를 검토하고 작성해 주세요.",
     "subTitle": "비자 정보",
@@ -685,6 +688,22 @@
     "returnDate": "돌아가는 날짜"
   },
   "modalSelect": {
+    "noMatchResult": "일치하는 국가 없음",
+    "issuing": {
+      "title": "여권 발행 국가",
+      "subtitle": "발행 국가를 입력해 주십시오",
+      "notice": "아래에서 발행 국가를 선택해 주십시오"
+    },
+    "nacionality": {
+      "title": "국적",
+      "subtitle": "국적을 입력해 주십시오",
+      "notice": "아래에서 국적을 선택해 주십시오"
+    },
+    "country": {
+      "title": "비자 적용 국가 ",
+      "subtitle": "비자 적용 국가 입력",
+      "notice": "하기 국가 선택"
+    },
     "residence": {
       "title": "거주 국가",
       "subtitle": "거주 국가를 입력해 주십시오",
@@ -816,7 +835,14 @@
 
     "notHaveAvailableFlights": "현재 귀하의 행선지로 가는 항공편이 없어 유감입니다",
     "toChangeYourFlight": "카운터로 가셔서 귀하의 항공편을 변경하거나 체크인 확인하십시오",
-    "toSelectNewFlight": "새 항공편을 선택하시려면 카운터로 가십시오"
+    "toSelectNewFlight": "새 항공편을 선택하시려면 카운터로 가십시오",
+    "reviewConfirm": {
+      "checkConfirm": "검토하고 확인하기",
+      "newFlight": "새로운 항공편",
+      "prevFlight": "전 항공편",
+      "hideItinerary": "일정표 감추기",
+      "confirmChanges": "변경된 항공편 확인하기"
+    }
   },
   "errorMsj": {
     "world": "오류 발생",
@@ -868,7 +894,10 @@
   "overweight_bag_checkin_error": "백이 중량을 초과했습니다.  다시 시도해 주시겠습니까? '아니요'를 선택한 경우, 카운터에 문의하십시오.",
 
   "email-error": "이메일 전송 실패",
-  "baggageOverweightLimit": "체크인할 수 있는 최대 중량은"
+  "baggageOverweightLimit": {
+    "title": "위탁 가능한 최대 무게 초과!",
+    "description": "체크인할 수 있는 최대 중량은"
+  }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "미안합니다",
@@ -994,12 +1023,12 @@
     "point3": "3- 양식을 작성한 후 카운터에 제시해야 합니다."
   },
   "videoScanner": {
-    "wait": "",
-    "scannerPassport": "여권 스캐닝",
-    "verifiedPassport": "Success",
-    "errorPassport": "Error",
-    "manualPassport": "",
-    "enterManually": "",
-    "enterError": ""
+    "wait": "패스포트를 아래에있는 스캐너에 놓으십시오",
+    "scannerPassport": "여권 스캔 중",
+    "verifiedPassport": "여권 확인됨",
+    "errorPassport": "여권 확인 중 오류가 발생했습니다",
+    "manualPassport": "또는 수동으로 양식을 작성할 수도 있습니다",
+    "enterManually": "수동 입력",
+    "enterError": "다시 시도"
   }
 }

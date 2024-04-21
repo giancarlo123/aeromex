@@ -42,11 +42,13 @@
   "important": "Belangrijk",
   "nextToCounter": "Om uw bagage verder te controleren, gaat u naar de balie.",
   "CONTINUE": "DOORGAAN",
+  "APPLY": "Toepassen",
   "continueCap": "Doorgaan",
   "Total": "Totaal",
   "goBack": "GA TERUG",
   "iAgree": "IK GA AKKOORD",
   "PAY": "BEZAHLEN",
+  "OF": "van",
   "finderpnr":{
     "app": "app",
     "correo": "Bevestigingsmail",
@@ -333,6 +335,7 @@
   "luggageWeighing": {
     "overweight": "Uw ingecheckte bagage is <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> over het limiet",
     "extraCost": "Het is noodzakelijk om de kosten van ingecheckte bagage te dekken: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost2": "Het is noodzakelijk om de kosten van ingecheckte bagage te dekken",
     "documentw": "Gecontroleerde bagage",
     "surface": "Maximaal lineair oppervlak van elk stuk bagage: 158 cm/62 in",
     "kg": "KG",
@@ -577,7 +580,7 @@
   "recidivism": {
     "recidivism": "Thuis"
   },
-  "visaInfo": {
+  "visa": {
     "infoPass": "Informatie van",
     "revInfoVisa": "Controleer de vereiste gegevens en vul deze in.",
     "subTitle": "Visuminformatie",
@@ -613,6 +616,22 @@
     "returnDate": "Retourdatum"
   },
   "modalSelect": {
+    "noMatchResult": "Geen Vereenkomstig Land",
+    "issuing": {
+      "title": "Land van afgifte paspoort",
+      "subtitle": "Voer het land van afgifte paspoort in",
+      "notice": "Selecteer een van de onderstaande landen van afgifte"
+    },
+    "nacionality": {
+      "title": "Nationaliteit",
+      "subtitle": "Voer nationaliteit in",
+      "notice": "Selecteer een van de onderstaande nationaliteiten"
+    },
+    "country": {
+      "title": "Land Van Toepassing Voor VISA",
+      "subtitle": "Voer Het Land Voor De VISA In",
+      "notice": "Selecteer Hieronder Een Land"
+    },
     "residence": {
       "title": "Land van verblijf",
       "subtitle": "Voer het land van verblijf in",
@@ -798,12 +817,6 @@
       }
     }
   },
-
-
-"visa":{
-
-},
-
   "usPerson": {
     "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
     "havanaMng1":"Travel to Cuba for tourist activities remains prohibited by statute.",
@@ -895,7 +908,14 @@
 
     "notHaveAvailableFlights": "Op dit moment zijn er helaas geen vluchten beschikbaar om je een nieuwe route toe te wijzen.",
     "toChangeYourFlight": "Ga naar de balie om je vlucht te wijzigen of verder te gaan met inchecken.",
-    "toSelectNewFlight": "Ga naar de balie om een nieuwe vlucht te kiezen."
+    "toSelectNewFlight": "Ga naar de balie om een nieuwe vlucht te kiezen.",
+    "reviewConfirm": {
+      "checkConfirm": "Controleren en bevestigen",
+      "newFlight": "Nieuwe vlucht",
+      "prevFlight": "Vorige vlucht",
+      "hideItinerary": "Route verbergen",
+      "confirmChanges": "Wijzigingen bevestigen"
+    }
   },
   "errorMsj": {
     "world": "Error",
@@ -947,7 +967,10 @@
     "overweight_bag_checkin_error": "Uw koffer heeft overgewicht.  Wilt u het opnieuw proberen? Indien 'Nee', ga naar de balie.",
 
     "email-error": "E-mail is niet verzonden",
-    "baggageOverweightLimit": "Toegestaan maximumgewicht check-in bagage"
+    "baggageOverweightLimit": {
+      "title": "¡Overgewicht limiet!",
+      "description": "Toegestaan maximumgewicht check-in bagage"
+    }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "¡Het spijt ons!",
@@ -1023,12 +1046,12 @@
     "point3": "3- Zodra het formulier is ingevuld, moet u het aan de balie presenteren."
   },
   "videoScanner": {
-    "wait": "",
-    "scannerPassport": "paspoort scannen",
-    "verifiedPassport": "Success",
-    "errorPassport": "Error",
-    "manualPassport": "",
-    "enterManually": "",
-    "enterError": ""
+    "wait": "Plaats uw paspoort op de scanner onderaan",
+    "scannerPassport": "Paspoort scannen",
+    "verifiedPassport": "Paspoort geverifieerd",
+    "errorPassport": "Fout bij het verifiëren van uw paspoort",
+    "manualPassport": "Of u kunt ook het formulier handmatig invullen",
+    "enterManually": "VOER HANDMATIG IN",
+    "enterError": "PROBEER OPNIEUW"
   }
 }

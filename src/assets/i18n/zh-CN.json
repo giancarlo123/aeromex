@@ -44,8 +44,10 @@
   "goBack": "返回",
   "iAgree": "我同意",
   "CONTINUE": "繼續",
+  "APPLY": "应用",
   "continueCap": "繼續",
   "PAY": "付款",
+  "OF": "的",
   "Total": "总计",
   "finderpnr":{
     "app": "應用程式",
@@ -280,6 +282,7 @@
   "luggageWeighing": {
     "overweight": "您的托运行李超过了限额 <span class='LuggageWeighing-tagYellow'>{{value}} 公斤</span>",
     "extraCost": "您需要支付额外的托运行李费用：<span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost2": "您需要支付额外的托运行李费用",
     "documentw": "托运行李重量为",
     "surface": "每件托运行李的最大线性尺寸为：158 厘米/62 英寸",
     "kg": "公斤",
@@ -523,7 +526,7 @@
   "recidivism": {
     "recidivism": "重复犯罪"
   },
-  "visaInfo": {
+  "visa": {
     "infoPass": "核对",
     "revInfoVisa": "请检查下方信息并完成必填的详细内容。",
     "subTitle": "簽證信息",
@@ -559,6 +562,22 @@
     "returnDate": "歸期"
   },
   "modalSelect": {
+    "noMatchResult": "沒有匹配的國家",
+    "issuing": {
+      "title": "护照发放国家",
+      "subtitle": "输入发放国家",
+      "notice": "从以下发放国家中选择"
+    },
+    "nacionality": {
+      "title": "国籍",
+      "subtitle": "输入国籍",
+      "notice": "从以下国籍中选择"
+    },
+    "country": {
+      "title": "簽證適用國家",
+      "subtitle": "輸入VISA適用的國家/地區",
+      "notice": "從下面選擇國家"
+    },
     "residence": {
       "title": "居住国/地区",
       "subtitle": "输入居住国家/地区",
@@ -806,7 +825,14 @@
     "IropsonoElegibleModal.subTitle": "",
     "IropsBannerButton.title": "",
     "IropsBannerChngeYourFlight": "",
-    "errorIropsKiosk": ""
+    "errorIropsKiosk": "",
+    "reviewConfirm": {
+      "checkConfirm": "检查并确认。",
+      "newFlight": "新航班。",
+      "prevFlight": "上一次航班。",
+      "hideItinerary": "隐藏行程。",
+      "confirmChanges": "确认更改。"
+    }
   },
   "errorMsj": {
     "world": "错误",
@@ -861,7 +887,10 @@
     "overweight_bag_checkin_error": "您的行李超重。要重试吗？如果选择“否”，请前往柜台。",
 
     "email-error": "无法发送电子邮件",
-    "baggageOverweightLimit": "托运超重行李不可超过"
+    "baggageOverweightLimit": {
+      "title": "超重极限!",
+      "description": "托运超重行李不可超过"
+    }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "对不起！",
@@ -987,12 +1016,12 @@
     "point3": "3- 表格填寫完畢後，您必須在櫃檯出示。"
   },
   "videoScanner": {
-    "wait": "",
-    "scannerPassport": "护照扫描",
-    "verifiedPassport": "Success",
-    "errorPassport": "Error",
-    "manualPassport": "",
-    "enterManually": "",
-    "enterError": ""
+    "wait": "请将您的护照放在底部的扫描仪上",
+    "scannerPassport": "正在扫描护照",
+    "verifiedPassport": "护照已验证",
+    "errorPassport": "验证您的护照时出错",
+    "manualPassport": "或者您也可以手动填写表格",
+    "enterManually": "手动输入",
+    "enterError": "重试"
   }
 }

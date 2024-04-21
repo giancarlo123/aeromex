@@ -12,8 +12,12 @@ import { Segment } from '@app/models/cart/segment.model';
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import { TimerEnum } from '@app/enums/timer.enum';
-import { validateIropsFlow } from '@app/utils/functions/srIrops';
+import { showIropCancel, showIropDeleyed, validateIropsFlow } from '@app/utils/functions/srIrops';
 import { AdminService } from '@app/services/admin.service';
+import { Airports } from '@app/models';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { IropsonoElegibleModalComponent } from '@app/shared/modals/irops/IropsonoElegibleModal.component';
+import { IropsAfectedNoKioskComponent } from '@app/shared/modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
 
 @Component({
   standalone: true,
@@ -54,6 +58,7 @@ export class FlightSelectComponent implements OnInit {
     private global: GlobalsService,
     private messages: MessagesService,
     private _adminService: AdminService,
+    private modalService: NgbModal
   ) {
     // obtenemos el trip seleccionado
     this.selectedTrip = global.getSelectedTrip();
@@ -64,46 +69,25 @@ export class FlightSelectComponent implements OnInit {
     this.trip = this.global.getPNRLookup()
     this.departingFlight = this.trip[0]
     this.returningFlight = this.trip[1]
-    this.airportsService.loadAirports().subscribe(
-      (res: Array<AirportsInt>) => {
-        airportsResponse = res as Array<AirportsInt>;
-      },
-      (error: ErrorInt) => {
-        this.messages.errorMessage({title:`Code: ${ error.error.code }`, text: error.error.msg});
-      },
-      () => {
-        this.airportsList = airportsResponse as Array<AirportsInt>;
-        this.departingFlight.arrivalCity = { es_MX: '' }
-        this.departingFlight.departureCity = { es_MX: '' }
-        this.returningFlight.arrivalCity = { es_MX: '' }
-        this.returningFlight.departureCity = { es_MX: '' }
-        let arrival = this.airportsList.find((airport: AirportsInt) => {
-          return airport.code === this.selectedTrip.arrivalAirport;
-        });
-        if (arrival) {
-          this.titleDest = arrival.es_MX;
-          let foudDestination = Destinations.findDestination(arrival.code);
-          this.loadImage(foudDestination);
-        }
-        this.departingFlight.arrivalCity = this.airportsList.find((airport: AirportsInt) => {
-          return airport.code === this.departingFlight.flightSummary.arrivalAirport;
-        });
-        this.returningFlight.departureCity = this.airportsList.find((airport: AirportsInt) => {
-          return airport.code === this.returningFlight.flightSummary.departureAirport;
-        });
-        this.departingFlight.departureCity = this.airportsList.find((airport: AirportsInt) => {
-          return airport.code === this.departingFlight.flightSummary.departureAirport;
-        });
 
-        this.returningFlight.arrivalCity = this.airportsList.find((airport: AirportsInt) => {
-          return airport.code === this.returningFlight.flightSummary.arrivalAirport;
-        });
-        this.returningFlight.arrivalCity.nameImage = this.returningFlight.arrivalCity.code + '_large'
-        this.departingFlight.arrivalCity.nameImage = this.departingFlight.arrivalCity.code + '_large'
-        // console.log(this.returningFlight , 'this.departingFlight.')
-        // console.log(this.departingFlight , 'this.departingFlight.')
-      });
+    let arrival = Airports.findAriportByCode(this.selectedTrip.arrivalAirport)
+    
+    if (arrival) {
+      this.titleDest = arrival.es_MX;
+      let foudDestination = Destinations.findDestination(arrival.code);
+      this.loadImage(foudDestination);
+    }
 
+    this.departingFlight.arrivalCity = Airports.findAriportByCode(this.departingFlight.flightSummary.arrivalAirport);
+
+    this.returningFlight.departureCity = Airports.findAriportByCode(this.returningFlight.flightSummary.departureAirport);
+
+    this.departingFlight.departureCity = Airports.findAriportByCode(this.departingFlight.flightSummary.departureAirport);
+
+    this.returningFlight.arrivalCity = Airports.findAriportByCode(this.returningFlight.flightSummary.arrivalAirport);
+
+    this.returningFlight.arrivalCity.nameImage = this.returningFlight.arrivalCity.code; /* + '_large' */
+    this.departingFlight.arrivalCity.nameImage = this.departingFlight.arrivalCity.code; /* + '_large' */
 
     this.status = this.selectedTrip.flightStatus.replace('_', ' ')
     this.flight = `${this.selectedTrip.flightNumber}`
@@ -119,7 +103,26 @@ export class FlightSelectComponent implements OnInit {
   }
 
   onContinue(): void {
-    if (validateIropsFlow(this.selectedFlight === 'returning' ? this.returningFlight : this.departingFlight) && this._adminService.admin.showIrops) {
+    if (showIropCancel(this.selectedFlight === 'returning' ? this.returningFlight : this.departingFlight) && this._adminService.admin.showIrops) {
+      const modalRef = this.modalService.open(IropsonoElegibleModalComponent,
+        {
+          centered: true,
+          size: 'lg',
+          backdrop : 'static',
+          keyboard : false,
+        });
+
+      // modalRef.result.then(this.goHome.bind(this))
+    } else if (showIropDeleyed(this.selectedFlight === 'returning' ? this.returningFlight : this.departingFlight) && this._adminService.admin.showIrops) {
+      const modalRef = this.modalService.open(IropsAfectedNoKioskComponent,
+        {
+          centered: true,
+          size: 'lg',
+          backdrop : 'static',
+          keyboard : false,
+        });
+    }
+    else if (validateIropsFlow(this.selectedFlight === 'returning' ? this.returningFlight : this.departingFlight) && this._adminService.admin.showIrops) {
       this.router.navigate(['/srIrops/iropsView']);
     } else {
       this.router.navigate(['/flight-info']);

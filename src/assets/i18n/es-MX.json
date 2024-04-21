@@ -44,8 +44,10 @@
   "goBack": "REGRESAR",
   "iAgree": "SÍ, ESTOY DE ACUERDO",
   "CONTINUE": "CONTINUAR",
+  "APPLY": "Aplicar",
   "PAY": "PAGAR",
   "Total": "Total",
+  "OF": "de",
   "finderpnr": {
     "app": "app",
     "correo": "Correo de confirmación",
@@ -289,6 +291,7 @@
   "LuggageWeighingCarryOn": {
     "overweight": "Tu equipaje de mano está <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> sobre el límite",
     "extraCost": "Es necesario cubrir el costo de un equipaje documentado: <span class='LuggageWeighingCarryOn-tagYellow'>{{symbol}}{{cost}}</span>",
+    "extraCost2": "Es necesario cubrir el costo de un equipaje documentado.",
     "oneSentence": "Tu maleta tiene <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> de sobre-peso, tiene un costo <span class='LuggageWeighing-tagYellow2'>{{symbol}}{{cost}}</span>",
     "carryon": " Equipaje de mano de",
     "measures": "Maletas de mano con o sin ruedas cuyas dimensiones no rebasen los 55 cm x 40 cm x 25 cm",
@@ -560,6 +563,22 @@
     "returnDate": "Fecha de regreso"
   },
   "modalSelect": {
+    "noMatchResult": "No coincide el país",
+    "issuing": {
+      "title": "País de emisión",
+      "subtitle": "Ingresa el país de emisión",
+      "notice": "Selecciona abajo el país de emisión"
+    },
+    "nacionality": {
+      "title": "Nacionalidad",
+      "subtitle": "Ingresa la nacionalidad",
+      "notice": "Selecciona abajo la nacionalidad"
+    },
+    "country": {
+      "title": "País de destino",
+      "subtitle": "Ingrese país de destino",
+      "notice": "Seleccione  país de destino"
+    },
     "residence": {
       "title": "País de residencia",
       "subtitle": "Ingresa el país de residencia",
@@ -806,7 +825,14 @@
     "IropsonoElegibleModal.subTitle": "Para asignarte un nuevo vuelo, por favor acude a mostrador o comunícate a nuestro Call Center al +52 (55) 51334000.",
     "IropsBannerButton.title": "Cambiar vuelo",
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo",
-    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador."
+    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador.",
+    "reviewConfirm": {
+      "checkConfirm": "Revisar y confirmar",
+      "newFlight": "Vuelo nuevo",
+      "prevFlight": "Vuelo anterior",
+      "hideItinerary": "Ocultar itinerario",
+      "confirmChanges": "Confirmar cambios"
+    }
   },
   "errorMsj": {
     "world": "Error",
@@ -857,7 +883,10 @@
     "pinpad_manually_entered_error": "La información de la tarjeta de crédito no puede ingresarse manualmente.",
     "overweight_bag_checkin_error": "Lo sentimos. Tu maleta tiene sobrepeso. Por favor quítale peso y vuelve a intentarlo.",
     "email-error": "No se pudo mandar el correo.",
-    "baggageOverweightLimit": "Por favor acude a un mostrador para documentar tu equipaje."
+    "baggageOverweightLimit": {
+      "title": "¡Límite de peso!",
+      "description": "Por favor acude a un mostrador para documentar tu equipaje."
+    }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "¡Lo sentimos!",
@@ -889,7 +918,7 @@
   },
   "baggageDropOffCarryOn": {
     "title": "¡Ya estás listo!",
-    "subtitle": "Por favor entregue su equipaje al asesor<br> ubicado en el área de  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "subtitle": "Por favor entregue su equipaje al asesor en los mostradores",
     "documented": "MALETAS DOCUMENTADAS",
     "final": "DESTINO FINAL"
   },

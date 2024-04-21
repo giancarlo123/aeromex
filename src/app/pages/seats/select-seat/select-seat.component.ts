@@ -16,8 +16,7 @@ import { BookedTravelerInt } from '@interfaces/*';
 import { Passenger } from '@app/models/passenger.model';
 import { Segment } from '@app/models/cart/segment.model';
 import { Reservation } from '@app/models';
-import { SeatPassangerEstatus } from '@app/enums';
-
+import { Subject, BehaviorSubject } from "rxjs";
 @Component({
   selector: 'app-select-seat',
   templateUrl: './select-seat.component.html',
@@ -32,7 +31,7 @@ export class SelectSeatComponent implements OnInit {
   seatMapSections: Array<SeatmapSectionInt> = [];
   finalAMapSec: Array<SeatmapSectionInt> = [];
   finalRowMapSec: SeatmapSectionInt
-  rowsMapInt:  Array<SeatmapRowInt> = [];
+  rowsMapInt: Array<SeatmapRowInt> = [];
   rowmapInt: SeatmapRowInt;
   mapDiv: null | HTMLElement;
   showDiv: boolean;
@@ -43,7 +42,6 @@ export class SelectSeatComponent implements OnInit {
   currentPassenger: Passenger;
   nextPosition = 0
   reservation: Reservation;
-  SeatPassangerEstatus = SeatPassangerEstatus;
   //newarray
   sitcoachtoamplusrow: SeatmapRowInt;
   sitcoachtoprefer1: SeatmapRowInt;
@@ -51,7 +49,12 @@ export class SelectSeatComponent implements OnInit {
   sitcoachtoprefer3: SeatmapRowInt;
   sitcoachtoprefer4: SeatmapRowInt;
   sitcoachtocoach: SeatmapRowInt;
-  totalSeatsPassengers: number;
+  totalSeatsPassengers: number = 0;
+  refreshCheck: boolean = false;
+  indexSegment : number
+  private refreshdata: Subject<any> = new Subject()
+  private refreshdatab: BehaviorSubject<any> = new BehaviorSubject(this.refreshCheck)
+
   constructor(
     private router: Router,
     private seatsServ: SeatsService,
@@ -71,18 +74,16 @@ export class SelectSeatComponent implements OnInit {
     const cartId = this.global.getPNRLookup()[0].flightSummary.cartId;
     this.setSiteMap(cartId);
     this.passengers = this.passengerSelect.getPassengerSelection();
-    // console.log(this.passengers, ' dljkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjkjk')
+    console.log(' ****************************************************  ', this.passengers )
+
     this.currentPassenger = this.passengerSelect.getCurrentPassengerIntl();
     this.nextPosition = this.passengerSelect.getPositionCurrentPassenger()
-    this.totalSeatsPassengers = 0;
-    
-      this.passengers.map(x => {
-        const seats = x.seats.filter(seat => seat.status == SeatPassangerEstatus.PENDING_PAYMENT);
-        seats?.map(x => {
-          this.totalSeatsPassengers += +x.cost;
-        })
-      });
-    
+    this.passengers.map(x => {
+      const seats = x.seats.filter(seat => seat.status == 3 && seat.segmentCode == this.selectedTrip.segmentCode);
+      seats?.map(x => {
+        this.totalSeatsPassengers += +x.cost;
+      })
+    });
   }
 
   onExit() {
@@ -92,16 +93,16 @@ export class SelectSeatComponent implements OnInit {
 
   sectionRow() {
     this.finalAMapSec = this.global.getSeatMapInfo()[0].getseatInfo();
-      if (this.airplane == "P7878") {
-        this.conf7878()
-      }else if(this.airplane == "P166"){
-        this.confP166()
-      }
+    if (this.airplane == "P7878") {
+      this.conf7878()
+    } else if (this.airplane == "P166") {
+      this.confP166()
+    }
     console.log("ARRAY FINAL: ", this.finalAMapSec);
     return this.finalAMapSec;
   }
 
-  confP166(){
+  confP166() {
     for (let i = 0; i < this.finalAMapSec.length; i++) {
       if (this.finalAMapSec[i].code.trim() === "COACH") {
         for (let r = 0; r < this.finalAMapSec[i].rows._collection.length; r++) {
@@ -115,7 +116,7 @@ export class SelectSeatComponent implements OnInit {
       }
     }
     for (let i = 0; i < this.finalAMapSec.length; i++) {
-      if(this.finalAMapSec[i].code.trim() === "PREFERRED") {
+      if (this.finalAMapSec[i].code.trim() === "PREFERRED") {
         for (let r = 0; r < this.finalAMapSec[i].rows._collection.length; r++) {
           if (this.finalAMapSec[i]?.rows?._collection[r].code === "12") {
             this.sitcoachtoprefer3 = this.finalAMapSec[i]?.rows?._collection[r];
@@ -127,7 +128,7 @@ export class SelectSeatComponent implements OnInit {
 
     //LLENAR ARRAY
     for (let i = 0; i < this.finalAMapSec.length; i++) {
-      if(this.finalAMapSec[i].code.trim() === "PREFERRED" && this.finalAMapSec[i].rows._collection.length == 1){
+      if (this.finalAMapSec[i].code.trim() === "PREFERRED" && this.finalAMapSec[i].rows._collection.length == 1) {
         let sitpref = this.finalAMapSec[i]?.rows?._collection;
         sitpref?.push(this.sitcoachtoprefer1, this.sitcoachtoprefer2, this.sitcoachtoprefer3);
       }
@@ -135,7 +136,7 @@ export class SelectSeatComponent implements OnInit {
 
   }
 
-  conf7878(){
+  conf7878() {
     //llenar amplus
     for (let i = 0; i < this.finalAMapSec.length; i++) {
       if (this.finalAMapSec[i].code.trim() === "COACH" && this.finalAMapSec[i].rows._collection.length == 1) {
@@ -163,7 +164,7 @@ export class SelectSeatComponent implements OnInit {
     }
     //llenar b prefer
     for (let i = 0; i < this.finalAMapSec.length; i++) {
-      if(this.finalAMapSec[i].code.trim() === "PREFERRED" && this.finalAMapSec[i].rows._collection.length == 2) {
+      if (this.finalAMapSec[i].code.trim() === "PREFERRED" && this.finalAMapSec[i].rows._collection.length == 2) {
         for (let r = 0; r < this.finalAMapSec[i]?.rows?._collection.length; r++) {
           if (this.finalAMapSec[i]?.rows?._collection[r].code === "11") {
             this.sitcoachtoprefer3 = this.finalAMapSec[i]?.rows?._collection[r];
@@ -178,26 +179,26 @@ export class SelectSeatComponent implements OnInit {
     for (let i = 0; i < this.finalAMapSec.length; i++) {
       if (this.finalAMapSec[i].code.trim() === "AM_PLUS") {
         let sitamplus = this.finalAMapSec[i]?.rows?._collection;
-        if(this.sitcoachtoamplusrow != undefined){
+        if (this.sitcoachtoamplusrow != undefined) {
           sitamplus?.push(this.sitcoachtoamplusrow);
         }
       } else if (this.finalAMapSec[i].code.trim() === "COACH" && this.finalAMapSec[i].rows._collection.length > 2) {
         let newrow = this.finalAMapSec[i]?.rows?._collection;
-        if(this.sitcoachtocoach != undefined){
+        if (this.sitcoachtocoach != undefined) {
           newrow?.unshift(this.sitcoachtocoach);
         }
-      }else if (this.finalAMapSec[i].code.trim() === "COACH" && this.finalAMapSec[i].rows._collection.length == 1) {
+      } else if (this.finalAMapSec[i].code.trim() === "COACH" && this.finalAMapSec[i].rows._collection.length == 1) {
         this.sitcoachtoprefer1 = this.finalAMapSec[i]?.rows?._collection[0];
         this.finalAMapSec.splice(i, 1);
       }
     }
     for (let i = 0; i < this.finalAMapSec.length; i++) {
-      if(this.finalAMapSec[i].code.trim() === "PREFERRED") {
+      if (this.finalAMapSec[i].code.trim() === "PREFERRED") {
         let sitpref = this.finalAMapSec[i]?.rows?._collection;
-        if(this.sitcoachtoprefer3 != undefined && this.sitcoachtoprefer4 != undefined && this.sitcoachtoprefer1 != undefined){
+        if (this.sitcoachtoprefer3 != undefined && this.sitcoachtoprefer4 != undefined && this.sitcoachtoprefer1 != undefined) {
           sitpref?.unshift(this.sitcoachtoprefer3, this.sitcoachtoprefer4, this.sitcoachtoprefer1);
         }
-        if(this.sitcoachtoprefer2 != undefined){
+        if (this.sitcoachtoprefer2 != undefined) {
           sitpref?.push(this.sitcoachtoprefer2);
         }
       }
@@ -205,45 +206,31 @@ export class SelectSeatComponent implements OnInit {
   }
 
   setSiteMap(cartId: string) {
-    let resp: SeatMapsInt[] ;
+    let resp: SeatMapsInt[];
     return this.seatsServ.getSeatMap(cartId).subscribe(
-      (rest) => { resp = rest},
-      (error: ErrorInt) => this.messages.errorMessage({title:`Code: ${error.error.code}`,text:error.error.msg}),
+      (rest) => { resp = rest },
+      (error: ErrorInt) => this.messages.errorMessage({ title: `Code: ${error.error.code}`, text: error.error.msg }),
       () => {
         this.global.setSeatMap(resp);
-        this.airplane = resp[0].segment.aircraftType;
-        this.airplane  = this.airplaneMap = this.seatsServ.aircraftTypeMap(this.airplane)
+        let segmentSelected
+        resp.forEach((segment,index) => {
+          if (segment.segment.segmentCode == this.selectedTrip.segmentCode) {
+            segmentSelected = segment
+            this.indexSegment = index +1
+          }
+        });
+        this.airplane = segmentSelected.segment.aircraftType;
+        // this.airplane = resp[0].segment.aircraftType;
+        this.airplane = this.airplaneMap = this.seatsServ.aircraftTypeMap(this.airplane)
         //this.setAirplane(this.airplane );
-        console.log("[plane]",this.airplane)
+        console.log("[plane]", this.airplane)
         // ._collection[0].segment.aircraftType
         this.seatMapSections = this.sectionRow();
-          //this.global.getSeatMapInfo()[0].getseatInfo();
+        //this.global.getSeatMapInfo()[0].getseatInfo();
       }
     );
   }
 
-  /*setAirplane(numberAirplane: string) {
-    let resp: SeatAirplanes;
-    if (numberAirplane) {
-      this.seatsServ.getSeatByAirplane(numberAirplane).subscribe(
-        (res) => {
-          resp = (res as SeatAirplanes)
-        },
-        (err: ErrorInt) => {
-          console.warn(err)
-        },
-        () => {
-          this.seatMap = resp;
-          this.loadMapAirplane(resp.style);
-        }
-      );
-    }
-    else {
-      this.messages.warnMessage('Error', 'No se pudo cargar el mapa').then(() => {
-        this.router.navigate(['/review-seats']);
-      });
-    }
-  }*/
 
   loadMapAirplane(styleMap: AirplaneStyle) {
     this.mapDiv = document.querySelector('#airplane');
@@ -280,16 +267,31 @@ export class SelectSeatComponent implements OnInit {
     }
   }
 
-  nextPassenger(){
+  nextPassenger() {
     const positionCurrentPassenger = this.passengerSelect.getPositionCurrentPassenger();
     this.nextPosition = positionCurrentPassenger + 1;
-    if(this.passengers.length == this.nextPosition){
+    if (this.passengers.length == this.nextPosition) {
       this.passengerSelect.setPositionCurrentPassenger(0)
       this.router.navigate(['/seat'])
-    }else{
+    } else {
       this.passengerSelect.setPositionCurrentPassenger(this.nextPosition)
       this.currentPassenger = this.passengerSelect.getCurrentPassenger();
     }
+  }
+
+  validateCheck(checkstatus) {
+    // console.log('**************************  denytro dee aquiiiii' , checkstatus)
+    const positionCurrentPassenger = this.passengerSelect.getPositionCurrentPassenger();
+    this.nextPosition = positionCurrentPassenger //+ 1;
+    this.currentPassenger = this.passengerSelect.getCurrentPassenger();
+    // console.log('**************************  denytro dee currentPassenger' , this.currentPassenger.displayName)
+    this.passengers.map(x => {
+      const seats = x.seats.filter(seat => seat.status == 3 && seat.segmentCode == this.selectedTrip.segmentCode);
+      seats?.map(x => {
+        this.totalSeatsPassengers += +x.cost;
+      })
+    });
+    return false
   }
 }
 

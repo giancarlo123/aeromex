@@ -147,7 +147,7 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
   get nameImage() {
     const arrival = Airports.findAriportByCode(this.flightSummary.arrivalAirport);
     if (arrival){
-      return arrival.code + '_large'
+      return arrival.code; /* + '_large' */
     }
     return '';
   }

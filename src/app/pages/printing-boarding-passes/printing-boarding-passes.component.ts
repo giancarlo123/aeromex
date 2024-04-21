@@ -131,8 +131,8 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   }
 
   successLookUpPnr(lookUp: Reservation[]) {
-    this.reservation = lookUp[0];
     this._passengerService.updateSelectionsPassenger(lookUp);
+    this.reservation = this._globalService.getReservation();
   }
 
   //#endregion Functions internals
@@ -214,7 +214,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   get nameImage() {
     const arrival = Airports.findAriportByCode(this.flightSummary.arrivalAirport);
     if (arrival){
-      return arrival.code + '_large'
+      return arrival.code; /* + '_large' */
     }
     return '';
   }

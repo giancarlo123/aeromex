@@ -44,7 +44,7 @@ export class ReviewSeatsComponent implements OnInit {
   dataBoardingPass: BoardingPassResponseInt;
   language: string = '';
   missingSomeSeats: any;
-  TimerEnum = TimerEnum;
+  // TimerEnum = TimerEnum;
   seatMap: any;
   //#endregion Vars
 
@@ -77,11 +77,13 @@ export class ReviewSeatsComponent implements OnInit {
   preparePassengers() {
     const segments = this.reservation.segments;
     this.passengers = this._passengerService.getPassengerSelection();//?.filter(x=> x.checkinSelected && x.isEligibleToCheckin);
-    //vm.missingSomeSeats = false;
+    console.log(' ****************************************************  ', this.passengers )
     for (let passenger of this.passengers) {
       passenger.displayName = abbreviateString(passenger.displayName, 26);
       passenger.frequentFlyerProgramDisplayName = shortenFfName(passenger);
-      passenger.seats[0].type = this.seatDescriptions(passenger.seats)
+      // passenger.seats[0].type = this.seatDescriptions(passenger.seats)
+      passenger.seats = this.seatDescriptions(passenger.seats)
+      passenger.totalseatscurrency = this.checkCostSeats(passenger.seats)
       /*if (passenger.seats == null)
                 passenger.seats = [];
             var seatsMissing = segments.length - passenger.seats.length;
@@ -141,36 +143,40 @@ export class ReviewSeatsComponent implements OnInit {
     }
   }
 
-  seatDescriptions(seat) {
-    let type = undefined
-    if (seat != null) {
-      this.seatMap[0].seatMap
-      if (this.seatMap[0].seatMap[seat[0].code] && this.seatMap[0].seatMap[seat[0].code].section) {
-        switch (this.seatMap[0].seatMap[seat[0].code].section) {
-          case 1:
-            type = 'seatReview.seat_FirstClass'
-            break;
-          case 2:
-            type = 'seatReview.seat_AmPlus'
-            break;
-          case 3:
-            type = 'seatReview.seat_AmPreferred'
-            break;
-          case 4:
-            type = 'seatReview.seat_coach'
-            break;
-          case 5:
-            type = 'seatReview.seat_exitRow'
-            break;
-          case 6:
-            type = 'seatReview.seat_FirstClass'
-            break;
+  seatDescriptions(seats) {
+    if (seats != null) {
+      seats.forEach(seat => {
+        this.seatMap.forEach(seatMapp => {
+          if (seatMapp.seatDistributionCollection.segmentCode == seat.segmentCode) {
+            if (seatMapp.seatMap[seat.code] && seatMapp.seatMap[seat.code].section) {
+              switch (seatMapp.seatMap[seat.code].section) {
+                case 1:
+                  seat.type = 'seatReview.seat_FirstClass'
+                  break;
+                case 2:
+                  seat.type = 'seatReview.seat_AmPlus'
+                  break;
+                case 3:
+                  seat.type = 'seatReview.seat_AmPreferred'
+                  break;
+                case 4:
+                  seat.type = 'seatReview.seat_coach'
+                  break;
+                case 5:
+                  seat.type = 'seatReview.seat_exitRow'
+                  break;
+                case 6:
+                  seat.type = 'seatReview.seat_FirstClass'
+                  break;
+              }
+            }
+          }
+        });
+      });
 
-        }
-      }
     }
 
-    return type;
+    return seats;
   }
 
   // validateTypeSeat(seat) {
@@ -188,12 +194,18 @@ export class ReviewSeatsComponent implements OnInit {
   //   });
   // }
 
-  validateTypeSeat(seat) {
-    let seatDistributionCollection = this.seatMap[0].seatDistributionCollection.seatDistributions
+  validateTypeSeat(seat, segment) {
+    let seatMaps
+    this.seatMap.forEach(seatMapp => {
+      if (seatMapp.segment.segmentCode == segment.segmentCode) {
+        seatMaps = seatMapp
+      }
+    });
+    let seatDistributionCollection = seatMaps.seatDistributionCollection.seatDistributions
     let response: any
     seatDistributionCollection.map(x => {
       x.columns.map(y => {
-        if (y.code == this.seatMap[0]?.seatMap[seat.code]?.column) {
+        if (y.code == seatMaps?.seatMap[seat.code]?.column) {
           response = { code: y.code, type: y.seatCharacteristics }
         }
       })
@@ -221,6 +233,18 @@ export class ReviewSeatsComponent implements OnInit {
     return text
   }
 
+  checkCostSeats(seats) {
+    let total = 0
+    if (seats != null) {
+      seats.forEach(seat => {
+        if(seat.currency){
+          total += seat.currency.total
+        }
+      });
+    }
+    return total
+  }
+
   get hasPassengerToCheckIn() {
     let passengersSelect = this.passengers.find((selected) => selected.checkinSelected == true && !selected.checkinStatus);
     return passengersSelect ? true : false;
@@ -246,7 +270,8 @@ export class ReviewSeatsComponent implements OnInit {
     }
   }
 
-  onSelect() {
+  onSelect(segment) {
+    this._globalService.setSelectedTrip(segment);
     this._router.navigate(['/seat/seatMap']);
   }
 

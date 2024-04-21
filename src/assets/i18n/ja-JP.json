@@ -43,8 +43,10 @@
   "accept": "受け入れる",
   "important": "重要",
   "CONTINUE": "続く",
+  "APPLY": "利用する",
   "continueCap": "続く",
   "PAY": "お支払い",
+  "OF": "の",
   "Total": "合計",
   "finderpnr":{
     "app": "アプリ",
@@ -260,6 +262,7 @@
   "luggageWeighing": {
     "overweight": "受託手荷物は制限を <span class='Luggage Weighing-tagYellow'>{{value}} KG</span> 超過しています",
     "extraCost": "受託手荷物の費用を負担する必要があります: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost2": "受託手荷物の費用を負担する必要があります",
     "documentw": "の受託手荷物",
     "surface": "スーツケースあたりの最大直線センチメートル：158センチメートル/62インチ",
     "kg": "KG",
@@ -525,7 +528,7 @@
   "recidivism": {
     "recidivism": "居住国"
   },
-  "visaInfo": {
+  "visa": {
     "infoPass": "の情報",
     "revInfoVisa": "ご確認の上，下記の項目を完成させてください。",
     "subTitle": "VISA情報",
@@ -561,6 +564,22 @@
     "returnDate": "返却日"
   },
   "modalSelect": {
+    "noMatchResult": "一致する国がありません",
+    "issuing": {
+      "title": "旅券発行国",
+      "subtitle": "発行国を入力",
+      "notice": "発行国を選択"
+    },
+    "nacionality": {
+      "title": "国籍",
+      "subtitle": "国籍を入力",
+      "notice": "国籍を選択"
+    },
+    "country": {
+      "title": "VISA対象国",
+      "subtitle": "VISA適用国を入力してください",
+      "notice": "下から国を選択"
+    },
     "residence": {
       "title": "居住国",
       "subtitle": "居住国を入力",
@@ -817,7 +836,14 @@
     "IropsonoElegibleModal.subTitle": "新しいフライトを割り当てるには、カウンターに行くか、コールセンター +52 (55) 51334000 までご連絡ください。",
     "IropsBannerButton.title": "Cambiar vuelo",
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo",
-    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador."
+    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador.",
+    "reviewConfirm": {
+      "checkConfirm": "チェックして確認する  。",
+      "newFlight": "新しいフライト 。",
+      "prevFlight": "以前のフライト 。",
+      "hideItinerary": "旅程を非表示にする。",
+      "confirmChanges": "変更を確認する。"
+    }
   },
   "errorMsj": {
     "world": "エラー",
@@ -871,7 +897,10 @@
   "overweight_bag_checkin_error": "お荷物が重量オーバーです。再試行してみますか。いいえの場合は、カウンターへお越しください。",
 
   "email-error": "メールの送信ができませんでした",
-  "baggageOverweightLimit": "最大重量は まで."
+  "baggageOverweightLimit": {
+    "title": "制限重量",
+    "description": "最大重量は まで."
+  }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "申し訳ございません。",
@@ -997,12 +1026,12 @@
     "point3": "3- フォームに記入したら、カウンターで提出する必要があります。"
   },
   "videoScanner": {
-    "wait": "",
-    "scannerPassport": "パスポートのスキャン",
-    "verifiedPassport": "Success",
-    "errorPassport": "Error",
-    "manualPassport": "",
-    "enterManually": "",
-    "enterError": ""
+    "wait": "パスポートを下部にあるスキャナーに置いてください",
+    "scannerPassport": "パスポートをスキャンしています",
+    "verifiedPassport": "パスポートが確認されました",
+    "errorPassport": "パスポートの確認中にエラーが発生しました",
+    "manualPassport": "または、手動でフォームに入力することもできます",
+    "enterManually": "手動で入力",
+    "enterError": "再試行"
   }
 }

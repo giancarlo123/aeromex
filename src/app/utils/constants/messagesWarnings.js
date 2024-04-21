@@ -25,7 +25,7 @@ export const messages = [
       "title": "voorzichtig",
       "message": "U moet een passagier selecteren"
     },
-    "pt_BR": {
+    "pt_PT": {
       "title": "cuidadoso",
       "message": "Você deve selecionar um passageiro"
     },

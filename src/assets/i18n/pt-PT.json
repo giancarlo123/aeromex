@@ -44,9 +44,11 @@
   "goBack": "VOLTAR",
   "iAgree": "CONCORDO",
   "CONTINUE": "CONTINUAR",
+  "APPLY": "Aplicar",
   "continueCap": "Continuar",
   "PAY": "PAGAR",
-  "finderpnr": {
+  "OF": "de",
+  "finderpnr":{
     "app": "aplicativo",
     "correo": "E-mail de confirmação",
     "reservation": "Sua reserva"
@@ -279,6 +281,7 @@
   "luggageWeighing": {
     "overweight": "Sua bagagem despachada <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> ultrapassou o limite",
     "extraCost": "É necessário cobrir o custo da bagagem despachada: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost2": "É necessário cobrir o custo da bagagem despachada",
     "documentw": "Bagagem despachada",
     "surface": "Superfície linear máxima de cada peça de bagagem: 158 cm/62 in",
     "kg": "KG",
@@ -522,7 +525,7 @@
   "recidivism": {
     "recidivism": "Recidência"
   },
-  "visaInfo": {
+  "visa": {
     "infoPass": "Informações de",
     "revInfoVisa": "Por favor, revise e complete as informações necessárias.",
     "subTitle": "Informações de visto",
@@ -558,6 +561,22 @@
     "returnDate": "Data de retorno"
   },
   "modalSelect": {
+    "noMatchResult": "Nenhum País Correspondente",
+    "issuing": {
+      "title": "País Emissor do Passaporte",
+      "subtitle": "Insira o país emissor",
+      "notice": "Selecione o país emissor na lista abaixo"
+    },
+    "nacionality": {
+      "title": "Nacionalidade",
+      "subtitle": "Insira nacionalidade",
+      "notice": "Selecione a nacionalidade na lista abaixo"
+    },
+    "country": {
+      "title": "País Com Exigência de Visto",
+      "subtitle": "Digite País Com Exigência de Visto",
+      "notice": "Selecione Abaixo o País"
+    },
     "residence": {
       "title": "País de residência",
       "subtitle": "Digite o país de residência",
@@ -806,7 +825,14 @@
     "IropsonoElegibleModal.subTitle": "",
     "IropsBannerButton.title": "",
     "IropsBannerChngeYourFlight": "",
-    "errorIropsKiosk": ""
+    "errorIropsKiosk": "",
+    "reviewConfirm": {
+      "checkConfirm": "Revise e confirme",
+      "newFlight": "Novo voo",
+      "prevFlight": "Voo anterior",
+      "hideItinerary": "Ocultar itinerário",
+      "confirmChanges": "Confirmar alterações"
+    }
   },
   "errorMsj": {
     "world": "Erro",
@@ -858,7 +884,10 @@
     "pinpad_manually_entered_error": "Não é possível inserir manualmente as informações do cartão de crédito.",
     "overweight_bag_checkin_error": "Sua bagagem excede o limite de peso.  Deseja tentar novamente? Se a resposta for 'Não', por favor dirija-se até o balcão de atendimento.",
     "email-error": "Erro ao enviar e-mail",
-    "baggageOverweightLimit": "O peso máximo permitido para bagagem despachada "
+    "baggageOverweightLimit": {
+      "title": "Limite de excesso de peso!",
+      "description": "O peso máximo permitido para bagagem despachada"
+    }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "Desculpe!",
@@ -985,12 +1014,12 @@
     "point3": "3- Uma vez preenchido o formulário deverá apresentá-lo no balcão."
   },
   "videoScanner": {
-    "wait": "",
-    "scannerPassport": "Escaneando pasaporte",
-    "verifiedPassport": "Success",
-    "errorPassport": "Error",
-    "manualPassport": "",
-    "enterManually": "",
-    "enterError": ""
+    "wait": "Coloque seu passaporte no scanner localizado na parte inferior",
+    "scannerPassport": "Escaneando passaporte",
+    "verifiedPassport": "Passaporte verificado",
+    "errorPassport": "Erro ao verificar seu passaporte",
+    "manualPassport": "Ou você também pode preencher o formulário manualmente",
+    "enterManually": "DIGITE MANUALMENTE",
+    "enterError": "TENTAR NOVAMENTE"
   }
 }

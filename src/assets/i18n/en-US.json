@@ -45,10 +45,12 @@
   "goBack": "GO BACK",
   "iAgree": "I AGREE",
   "CONTINUE": "CONTINUE",
+  "APPLY": "apply",
   "continueCap": "Continue",
   "PAY": "PAY",
   "Total": "Total",
-  "finderpnr": {
+  "OF": "of",
+  "finderpnr":{
     "app": "app",
     "correo": "Confirmation mail",
     "reservation": "Your reservation"
@@ -279,6 +281,7 @@
   "luggageWeighing": {
     "overweight": "Your checked baggage is <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> over the limit",
     "extraCost": "It is necessary to cover the cost of checked luggage: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost2": "It is necessary to cover the cost of checked luggage.",
     "documentw": "Checked baggage of",
     "surface": "Maximum linear surface area of each piece of luggage: 158 cm/62 in",
     "kg": "KG",
@@ -502,12 +505,8 @@
     "dataPass": "Enter data manually"
   },
   "recidivism": {
-    "recidivism": "Recidivism"
+    "recidivism": "Residence"
   },
-
-
-
-
   "visa": {
     "infoPass": "Information about",
     "revInfoVisa": "Please review and complete the required information.",
@@ -544,6 +543,22 @@
     "returnDate": "Return date"
   },
   "modalSelect": {
+    "noMatchResult": "No matching country",
+    "issuing": {
+      "title": "Passport Issuing Country",
+      "subtitle": "Enter issuing country",
+      "notice": "Select issuing country from below"
+    },
+    "nacionality": {
+      "title": "Nationality",
+      "subtitle": "Enter nationality",
+      "notice": "Select nationality from below"
+    },
+    "country": {
+      "title": "Visa Applicable Country",
+      "subtitle": "Enter visa applicable country",
+      "notice": "Select country from below"
+    },
     "residence": {
       "title": "Country of residence",
       "subtitle": "Enter country of residence",
@@ -840,7 +855,14 @@
     "IropsonoElegibleModal.subTitle": "Para asignarte un nuevo vuelo, por favor acude a mostrador o comunícate a nuestro Call Center al +52 (55) 51334000.",
     "IropsBannerButton.title": "Cambiar vuelo",
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo",
-    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador."
+    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador.",
+    "reviewConfirm": {
+      "checkConfirm": "Check and confirm",
+      "newFlight": "New flight",
+      "prevFlight": "Previous flight",
+      "hideItinerary": "Hide itinerary",
+      "confirmChanges": "Confirm changes"
+    }
   },
   "errorMsj": {
     "world": "Error",
@@ -890,7 +912,10 @@
     "pinpad_manually_entered_error": "Credit card information cannot be entered manually.",
     "overweight_bag_checkin_error": "Your bag is overweight.  Would you like to try again? If 'No', please proceed to the counter.",
     "email-error": "Failed to send email",
-    "baggageOverweightLimit": "Please proceed to the airport counter to check your baggage."
+    "baggageOverweightLimit": {
+      "title": "¡Overweight limit!",
+      "description": "Please proceed to the airport counter to check your baggage."
+    }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "We are sorry!",
@@ -1015,14 +1040,14 @@
     "urlgua": "https://farm2.sat.gob.gt/declaDelViajeroGt-web/pages/public/declaracionJuradaDelViajero.html\n",
     "point2": "2- Answer the form.\n",
     "point3": "3- Once the form is completed, you must present it at the counter."
-  },
-  "videoScanner": {
-    "wait": "",
-    "scannerPassport": "Scanning passport",
-    "verifiedPassport": "Success",
-    "errorPassport": "Error",
-    "manualPassport": "",
-    "enterManually": "",
-    "enterError": ""
-  }
+},
+"videoScanner": {
+  "wait": "Place your passport on the scanner located at the bottom",
+  "scannerPassport": "Scanning passport",
+  "verifiedPassport": "Passport verified",
+  "errorPassport": "Error verifying your passport",
+  "manualPassport": "Or you can also fill out the form manually",
+  "enterManually": "ENTER MANUALLY",
+  "enterError": "TRY AGAIN"
+}
 }
