@@ -505,15 +505,15 @@
   "recidivism": {
     "recidivism": "Maison"
   },
-  "visaInfo": {
-    "infoPass": "Información de",
-    "revInfoVisa": "Por favor revisa y completa la información requerida.",
-    "subTitle": "Informations sur les visas",
+  "visa": {
+    "infoPass": "Informations sur",
+    "revInfoVisa": "Veuillez vérifier et compléter les informations requises.",
+    "subTitle": "Informations sur le visa",
     "checkNotVisa": "Je n'ai pas de VISA de voyage",
-    "checkVisa": "J'ai un VISA électronique eTA",
+    "checkVisa": "J'ai une VISA électronique eTA",
     "type": "Type",
     "numberVisa": "Numéro de visa",
-    "broadcastDate": "Date de diffusion",
+    "broadcastDate": "Date d'émission",
     "expirationDate": "Date d'expiration",
     "issuingCity": "Ville d'émission",
     "destinationCountry": "Pays de destination"
@@ -997,12 +997,12 @@
     "point3": "3- Une fois le formulaire complété, vous devez le présenter au comptoir."
   },
   "videoScanner": {
-    "wait": "",
-    "scannerPassport": "Balayage du passeport",
-    "verifiedPassport": "Success",
-    "errorPassport": "Error",
-    "manualPassport": "",
-    "enterManually": "",
-    "enterError": ""
+    "wait": "Placez votre passeport sur le scanner situé en bas",
+    "scannerPassport": "Scanne du passeport en cours",
+    "verifiedPassport": "Passeport vérifié",
+    "errorPassport": "Erreur lors de la vérification de votre passeport",
+    "manualPassport": "Ou vous pouvez également remplir le formulaire manuellement",
+    "enterManually": "ENTRER MANUELLEMENT",
+    "enterError": "RÉESSAYER"
   }
 }

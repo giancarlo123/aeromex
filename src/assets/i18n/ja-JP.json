@@ -505,7 +505,7 @@
   "recidivism": {
     "recidivism": "居住国"
   },
-  "visaInfo": {
+  "visa": {
     "infoPass": "の情報",
     "revInfoVisa": "ご確認の上，下記の項目を完成させてください。",
     "subTitle": "VISA情報",
@@ -998,12 +998,12 @@
     "point3": "3- フォームに記入したら、カウンターで提出する必要があります。"
   },
   "videoScanner": {
-    "wait": "",
-    "scannerPassport": "パスポートのスキャン",
-    "verifiedPassport": "Success",
-    "errorPassport": "Error",
-    "manualPassport": "",
-    "enterManually": "",
-    "enterError": ""
+    "wait": "パスポートを下部にあるスキャナーに置いてください",
+    "scannerPassport": "パスポートをスキャンしています",
+    "verifiedPassport": "パスポートが確認されました",
+    "errorPassport": "パスポートの確認中にエラーが発生しました",
+    "manualPassport": "または、手動でフォームに入力することもできます",
+    "enterManually": "手動で入力",
+    "enterError": "再試行"
   }
 }

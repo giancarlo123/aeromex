@@ -87,14 +87,18 @@ export class LookUpPnrService {
     }
   }
 
-  private redirectCases(reservation) {
-    if (reservation.passengers[0].paxType === PAX_TYPE.CHILD || reservation.passengers[0].classificationPaxType === PAX_TYPE.CHILD) {
+  private redirectCases(reservation: Reservation) {
+    if (this.validationChildAlone(reservation)) {
       return '/notice-child';
     } if (reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
       return '/notice-boardingpass';
     } else {
       return  '/flight-info';
     }
+  }
+
+  validationChildAlone(reservation: Reservation) {
+    return reservation?.passengers?.length == 1 && (reservation.passengers[0].paxType === PAX_TYPE.CHILD || reservation.passengers[0].classificationPaxType === PAX_TYPE.CHILD);
   }
 
   showBoaringpass(){

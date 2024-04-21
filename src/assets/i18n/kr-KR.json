@@ -626,7 +626,7 @@
   "recidivism": {
     "recidivism": "집"
   },
-  "visaInfo": {
+  "visa": {
     "infoPass": "검토",
     "revInfoVisa": "필수 정보를 검토하고 작성해 주세요.",
     "subTitle": "비자 정보",
@@ -994,12 +994,12 @@
     "point3": "3- 양식을 작성한 후 카운터에 제시해야 합니다."
   },
   "videoScanner": {
-    "wait": "",
-    "scannerPassport": "여권 스캐닝",
-    "verifiedPassport": "Success",
-    "errorPassport": "Error",
-    "manualPassport": "",
-    "enterManually": "",
-    "enterError": ""
+    "wait": "패스포트를 아래에있는 스캐너에 놓으십시오",
+    "scannerPassport": "여권 스캔 중",
+    "verifiedPassport": "여권 확인됨",
+    "errorPassport": "여권 확인 중 오류가 발생했습니다",
+    "manualPassport": "또는 수동으로 양식을 작성할 수도 있습니다",
+    "enterManually": "수동 입력",
+    "enterError": "다시 시도"
   }
 }

@@ -503,7 +503,7 @@
   "recidivism": {
     "recidivism": "重复犯罪"
   },
-  "visaInfo": {
+  "visa": {
     "infoPass": "核对",
     "revInfoVisa": "请检查下方信息并完成必填的详细内容。",
     "subTitle": "簽證信息",
@@ -988,12 +988,12 @@
     "point3": "3- 表格填寫完畢後，您必須在櫃檯出示。"
   },
   "videoScanner": {
-    "wait": "",
-    "scannerPassport": "护照扫描",
-    "verifiedPassport": "Success",
-    "errorPassport": "Error",
-    "manualPassport": "",
-    "enterManually": "",
-    "enterError": ""
+    "wait": "请将您的护照放在底部的扫描仪上",
+    "scannerPassport": "正在扫描护照",
+    "verifiedPassport": "护照已验证",
+    "errorPassport": "验证您的护照时出错",
+    "manualPassport": "或者您也可以手动填写表格",
+    "enterManually": "手动输入",
+    "enterError": "重试"
   }
 }

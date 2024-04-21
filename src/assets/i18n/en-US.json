@@ -484,12 +484,8 @@
     "dataPass": "Enter data manually"
   },
   "recidivism": {
-    "recidivism": "Recidivism"
+    "recidivism": "Residence"
   },
-
-
-
-
   "visa": {
     "infoPass": "Information about",
     "revInfoVisa": "Please review and complete the required information.",
@@ -1020,12 +1016,12 @@
     "point3": "3- Once the form is completed, you must present it at the counter."
 },
 "videoScanner": {
-  "wait": "",
+  "wait": "Place your passport on the scanner located at the bottom",
   "scannerPassport": "Scanning passport",
-  "verifiedPassport": "Success",
-  "errorPassport": "Error",
-  "manualPassport": "",
-  "enterManually": "",
-  "enterError": ""
+  "verifiedPassport": "Passport verified",
+  "errorPassport": "Error verifying your passport",
+  "manualPassport": "Or you can also fill out the form manually",
+  "enterManually": "ENTER MANUALLY",
+  "enterError": "TRY AGAIN"
 }
 }
