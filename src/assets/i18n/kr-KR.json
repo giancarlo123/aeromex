@@ -357,7 +357,7 @@
     "MF": "샤먼 항공" ,
     "of" : "~의",
     "subtitleSeat":"좌석을 탭하여 선택하세요.",
-    "subtotal":"소계", 
+    "subtotal":"소계",
     "save&exist":"저장 및 종료",
     "type": "유형"
   },
@@ -941,12 +941,28 @@
       "header.table.colum2": "상용 고객 우대 프로그램 선택",
       "header.table.colum3": "수정하다",
       "no.frequent.flyer.mumber": "상용 고객 번호가 없습니다.",
-      "add": "추가하다"
+      "add": "추가하다",
+      "edit": "편집"
     },
     "detail":{
       "selectFFProgram": "상용 고객 우대 프로그램 선택",
       "invalidSelectFFProgram": "",
-      "enterFFNumber": "프로그램 번호 입력"
+      "enterFFNumber": "프로그램 번호 입력",
+      "enterFFNumberComplete": "5-12 자릿수 초과",
+      "enterFFCorporateNumber": "회사 전화번호 추가(선택사항)",
+      "invalidNumber": "유효하지 않은 상용 고객 우대 번호",
+      "invalidNumber.5_12_msg": "5-12 자릿수 초과",
+      "invalidNumber.8_msg": "8 자릿수 초과",
+      "invalidNumber.9_msg": "9 자릿수 초과",
+      "invalidNumber.10_msg": "10 자릿수 초과",
+      "invalidNumber.12_msg": "12 자릿수 초과",
+      "invalidNumber.13_msg": "13 자릿수 초과",
+      "invalidNumber.4_10_msg": "4-10 자릿수 초과",
+      "invalidNumber.7_8_msg": "7-8 자릿수 초과",
+      "invalidNumber.8_10_msg": "8-10 자릿수 초과",
+      "invalidNumber.9_10_msg": "9-10 자릿수 초과",
+      "invalidNumber.11_19_msg": "11-19 자릿수 초과",
+      "invalidNumber.2d_9c_msg": "2자 및 7 자릿수 초과"
     }
   },
   "footer":{

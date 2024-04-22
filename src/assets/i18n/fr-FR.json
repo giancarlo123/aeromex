@@ -354,7 +354,7 @@
     "MF": "Xiamen Airlines",
     "of" : "de",
     "subtitleSeat":"Appuyez sur un siège pour le sélectionner",
-    "subtotal":"Total", 
+    "subtotal":"Total",
     "save&exist":"SAUVEGARDER ET QUITTER",
     "type": "Type"
   },
@@ -942,12 +942,28 @@
       "header.table.colum2": "Programme de fidélisation",
       "header.table.colum3": "Modifier",
       "no.frequent.flyer.mumber": "Il n'y a pas de numéro de voyageur fréquent",
-      "add": "Ajouter"
+      "add": "Ajouter",
+      "edit": "MODIFIER"
     },
     "detail":{
       "selectFFProgram": "Sélectionnez le Programme FF de passager régulier",
       "invalidSelectFFProgram": "",
-      "enterFFNumber": "Saisissez le Numéro du Programme"
+      "enterFFNumber": "Saisissez le Numéro du Programme",
+      "enterFFNumberComplete": "Saisissez le Numéro du Programme (5 à 12 chiffres)",
+      "enterFFCorporateNumber": "Ajoutez votre numéro d'entreprise (facultatif)",
+      "invalidNumber": "Numéro FF de passager régulier incorrect",
+      "invalidNumber.5_12_msg": "Le numéro doit comporter de 5 à 12 chiffres",
+      "invalidNumber.8_msg": "Le numéro doit comporter 8 chiffres",
+      "invalidNumber.9_msg": "Le numéro doit comporter 9 chiffres",
+      "invalidNumber.10_msg": "Le numéro doit comporter 10 chiffres",
+      "invalidNumber.12_msg": "Le numéro doit comporter 12 chiffres",
+      "invalidNumber.13_msg": "Le numéro doit comporter 13 chiffres",
+      "invalidNumber.4_10_msg": "Le numéro doit comporter 4 à 10 chiffres",
+      "invalidNumber.7_8_msg": "Le numéro doit comporter 7 à 8 chiffres",
+      "invalidNumber.8_10_msg": "Le numéro doit comporter 8 à 10 chiffres",
+      "invalidNumber.9_10_msg": "Le numéro doit comporter 9 à 10 chiffres",
+      "invalidNumber.11_19_msg": "Le numéro doit comporter 11 à 19 chiffres",
+      "invalidNumber.2d_9c_msg": "Le numéro doit comporter 2 caractères et 7 chiffres"
     }
   },
   "footer":{

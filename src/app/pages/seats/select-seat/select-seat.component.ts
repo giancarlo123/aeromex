@@ -284,11 +284,11 @@ export class SelectSeatComponent implements OnInit {
     const positionCurrentPassenger = this.passengerSelect.getPositionCurrentPassenger();
     this.nextPosition = positionCurrentPassenger //+ 1;
     this.currentPassenger = this.passengerSelect.getCurrentPassenger();
-    // console.log('**************************  denytro dee currentPassenger' , this.currentPassenger.displayName)
+    //  console.log('**************************  denytro dee currentPassenger' , this.passengers)
     this.passengers.map(x => {
       const seats = x.seats.filter(seat => seat.status == 3 && seat.segmentCode == this.selectedTrip.segmentCode);
       seats?.map(x => {
-        this.totalSeatsPassengers += +x.cost;
+        this.totalSeatsPassengers = +x.cost;
       })
     });
     return false

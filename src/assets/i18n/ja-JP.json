@@ -355,7 +355,7 @@
     "MF": "Xiamen Airlines",
     "of" : "の",
     "subtitleSeat":"座席をタップして選択します",
-    "subtotal":"小計", 
+    "subtotal":"小計",
     "save&exist":"保存して終了",
     "type": "タイプ"
   },
@@ -944,12 +944,28 @@
       "header.table.colum2": "マイレージプログラム",
       "header.table.colum3": "変更",
       "no.frequent.flyer.mumber": "フリークエントフライヤー番号がありません",
-      "add": "追加"
+      "add": "追加",
+      "edit": "編集"
     },
     "detail":{
       "selectFFProgram": "常連客プログラムを選択",
       "invalidSelectFFProgram": "",
-      "enterFFNumber": "プログラム番号を入力"
+      "enterFFNumber": "プログラム番号を入力",
+      "enterFFNumberComplete": "プログラム番号を入力 予想の5-12桁",
+      "enterFFCorporateNumber": "法人番号を追加します (オプション)",
+      "invalidNumber": "無効な常連客番号",
+      "invalidNumber.5_12_msg": "予想の5-12桁",
+      "invalidNumber.8_msg": "予想された8桁",
+      "invalidNumber.9_msg": "予想された9桁",
+      "invalidNumber.10_msg": "予想された10桁",
+      "invalidNumber.12_msg": "予想された12桁",
+      "invalidNumber.13_msg": "予想された13桁",
+      "invalidNumber.4_10_msg": "予想された4-10桁",
+      "invalidNumber.7_8_msg": "予想された7-8桁",
+      "invalidNumber.8_10_msg": "予想された8-10桁",
+      "invalidNumber.9_10_msg": "予想された9-10桁",
+      "invalidNumber.11_19_msg": "予想された11-19桁",
+      "invalidNumber.2d_9c_msg": "予想された2文字と7桁"
     }
   },
   "footer":{
