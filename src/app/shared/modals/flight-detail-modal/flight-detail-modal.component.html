@@ -1,0 +1,73 @@
+<div class="AMFlightDetailModalContainer w-100 d-flex flex-column bg-am-medium-blue text-am-white">
+  <div  class="d-flex align-items-baseline justify-content-between">
+    <p class="fs-42px fw-medium">
+      Información de Vuelo
+    </p>
+    <img src="assets/images/close.svg" alt="close" (click)="modal.dismiss()">
+  </div>
+  <div class="AMFlightDetailModalHeader d-flex justify-content-start align-items-center">
+    <div class="AMFlightDetailModalFare">
+      <p class="fs-24px">{{ "passengerSelection.fee" | translate }}</p>
+      <p class="d-lg-inline-block fs-42px fw-medium">
+        <img *ngIf="urlImage" [src]="urlImage" alt="fare"> {{ 'fares.'+ ( fareFamily === FARES_FAMILY.AMPLUS? "AMPlus": (fareFamily| titlecase) ) +'.fareFamily' | translate}}</p>
+    </div>
+    <div class="AMFlightDetailModalBagResume fs-24px fw-regular ">
+      <p><img src="assets/images/bags/baggagePolicy.svg" alt="Carryon">
+        {{ 'fares.Basic.fareBasicBenefit'  | translate }} {{ fareWeight }} kg
+      </p>
+      <p class="d-lg-inline-block "> <img *ngIf="urlImage" [src]="urlImage" alt="Fare">
+        {{ 'fares.'+ ( fareFamily === FARES_FAMILY.AMPLUS? "AMPlus": (fareFamily| titlecase) ) +'.fare'+( fareFamily === FARES_FAMILY.AMPLUS? "AMPlus": (fareFamily| titlecase) )+'Seat' | translate}}
+      </p>
+    </div>
+  </div>
+  <div>
+    <div class="am-table">
+      <div class="am-thead">
+        <div class="am-table-row-header d-flex justify-content-between">
+          <div
+            class="fs-15px am-height-table-column-header am-table-columns-description d-flex justify-content-start align-items-center pl-4"
+            style="color: rgba(255, 255, 255, 0.6); text-transform: uppercase;">
+            {{ 'seatReview.titlePassengers' | translate }}
+          </div>
+          <div class="d-flex">
+            <div class="am-table-column am-border-radius-header mx-3 bags-column-width">
+              {{ 'Equipaje documentado' | uppercase}}
+            </div>
+            <div class="fs-15px am-table-column pl-4 seats-column-width"
+                 style="color: rgba(255, 255, 255, 0.6); text-transform: uppercase;"
+            >
+              {{  "Assientos" | uppercase}}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="am-tbody am-scroll">
+        <div class="am-table-row" *ngFor="let passenger of passengers; let iPassenger = index"
+             style="margin-bottom: 12px;">
+          <div class="am-table-columns-description">
+            <p class="name fs-24px">{{ passenger.displayName | titlecase }}
+              <!-- <span *ngIf="passenger.classificationPaxType == 'CHILD'" class="am-child" > {{ "passengerSelection.passengerButton.minor" | translate}}</span> -->
+            </p>
+            <p class="fs-16px mb-0" *ngIf="passenger.frequentFlyerNumber">
+              {{ 'Frecuent Flyer' }}: {{passenger.frequentFlyerProgramDisplayName}} : {{passenger.frequentFlyerNumber}}
+            </p>
+          </div>
+          <!--<div class="am-columns-seats d-flex bags-column-width">
+
+
+          </div>-->
+          <div class="am-table-column-seat mx-3 fs-22px bags-column-width"
+
+          >
+            Sin equipaje
+          </div>
+          <div class="am-table-column-price seats-column-width d-flex justify-content-start align-items-center fs-24px pl-4"
+          >
+            24 en medio
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
