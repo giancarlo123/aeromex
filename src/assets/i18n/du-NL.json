@@ -959,7 +959,7 @@
     "no" : "Nee",
     "endsession" : "Einde sessie",
     "continue" : "Ga verder",
-
+    "cancel": "Annuleer",
     "static_profile_update": "Statische profielen kunnen niet bewerkt worden",
     "profile_update": "Update profiel mslukt",
     "pinpad-init-fail": "Pinpad kan niet geïnitialiseerd worden.",

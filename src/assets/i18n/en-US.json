@@ -905,6 +905,7 @@
     "no": "No",
     "endsession": "End Session",
     "continue": "Continue",
+    "cancel": "Cancel",
     "static_profile_update": "Static profiles can not be edited",
     "profile_update": "Failed to update profile",
     "pinpad-init-fail": "Failed to initialize the terminal, please try again.",

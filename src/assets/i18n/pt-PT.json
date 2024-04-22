@@ -876,7 +876,7 @@
     "endsession": "Encerrar Sessão",
     "continue": "Continuar",
     "Total": "Total",
-    "cancel": "",
+    "cancel": "Cancelar",
     "static_profile_update": "Não é possível editar perfis estáticos",
     "profile_update": "Erro ao atualizar o perfil",
     "pinpad-init-fail": "Erro ao iniciar o terminal. Por favor, tente novamente.",

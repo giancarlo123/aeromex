@@ -886,7 +886,7 @@
     "no" : "Non",
     "endsession" : "Terminer la session",
     "continue" : "Continuer",
-
+    "cancel": "Annuler",
     "static_profile_update": "Les profils statiques des utilisateurs ne peuvent être modifiés",
     "profile_update": "La miise à jour du profil a échoué",
     "pinpad-init-fail": "Echec d'initialisation du clavier",

@@ -877,7 +877,7 @@
     "no": "否",
     "endsession": "结束会话",
     "continue": "继续",
-    "cancel": "",
+    "cancel": "取消",
 
     "static_profile_update": "无法编辑静态配置文件",
     "profile_update": "未能更新配置文件",
