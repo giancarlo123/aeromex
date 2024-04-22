@@ -289,7 +289,25 @@
     "boarding": "Abordaje"
   },
   "seatReview": {
-    "subtitleSeat":"Touch a seat to select it",
+    "benefits": {
+      "premierOne.0": "siège de lit inclinable à 180°",
+      "premierOne.1": "Service personnalisé",
+      "premierOne.2": "Menu exclusif par des chefs renommés",
+      "premierOne.3": "Priorité tout au long de votre trajet",
+      "amPlusDesc.0": "Priorité à la descente",
+      "amPlusDesc.1": "Plus d'espace et de confort",
+      "amPlusDesc.2": "Siège situé devant la cabane touristique",
+      "preferredDesc.0": "Localisation prioritaire",
+      "preferredDesc.1": "Atterrissage prioritaire",
+      "exitRowDesc": "Plus d'espace entre les sièges"
+    },
+    "faresDesc": {
+      "firstClass": "Cabine Premiere",
+      "amPlus": "Sièges AM Plus",
+      "amPreferred": "Sièges préférentiels AM",
+      "coach": "Cabine Principale",
+      "exitRow": "Rangée adjacente aux issues"
+    },
     "continue_save_time": "Appuyez sur CONTINUER pour gagner du temps. Nous sélectionnerons le siège pour vous",
     "review_your_seats": "Vérifiez vos sièges",
     "select_seats": "Sélectionnez des sièges",
@@ -333,7 +351,12 @@
     "SV": "Saudi Airlines",
     "VN": "Vietnam Airlines",
     "WS": "West Jet Airlines",
-    "MF": "Xiamen Airlines"
+    "MF": "Xiamen Airlines",
+    "of" : "de",
+    "subtitleSeat":"Appuyez sur un siège pour le sélectionner",
+    "subtotal":"Total", 
+    "save&exist":"SAUVEGARDER ET QUITTER",
+    "type": "Type"
   },
   "bagsSelection": {
     "title": "Vérifiez vos bagages enregistrés",
@@ -505,15 +528,15 @@
   "recidivism": {
     "recidivism": "Maison"
   },
-  "visaInfo": {
-    "infoPass": "Información de",
-    "revInfoVisa": "Por favor revisa y completa la información requerida.",
-    "subTitle": "Informations sur les visas",
+  "visa": {
+    "infoPass": "Informations sur",
+    "revInfoVisa": "Veuillez vérifier et compléter les informations requises.",
+    "subTitle": "Informations sur le visa",
     "checkNotVisa": "Je n'ai pas de VISA de voyage",
-    "checkVisa": "J'ai un VISA électronique eTA",
+    "checkVisa": "J'ai une VISA électronique eTA",
     "type": "Type",
     "numberVisa": "Numéro de visa",
-    "broadcastDate": "Date de diffusion",
+    "broadcastDate": "Date d'émission",
     "expirationDate": "Date d'expiration",
     "issuingCity": "Ville d'émission",
     "destinationCountry": "Pays de destination"
@@ -657,7 +680,9 @@
         "contactPhone": "Cette information est obligatoire, veuillez la saisir."
     },
     "residence": {
-      "residence_country": "Pays de residence"
+      "residence_country": "Pays de residence",
+      "review": "Vérification",
+      "revInfoVisa": "Veuillez vérifier les informations et compléter tous les éléments mentionnés ci-dessous."
     },
     "passport": {
       "indications": "Saisissez les données de votre passeport plus rapidement, plus facilement et de manière plus sûre, simplement en les scannant.",
@@ -870,7 +895,10 @@
     "overweight_bag_checkin_error": "Votre bagage présente un excédent de poids.  Souhaitez-vous essayer de nouveau ? Sinon, veuillez vous rendre au comptoir d'enregistrement.",
 
     "email-error": "Échec de l'envoi de courriel",
-    "baggageOverweightLimit": "Le poids maximum toléré pouvant être enregistré"
+    "baggageOverweightLimit": {
+      "title": "¡Limite d'excédent de poids!!",
+      "description": "Le poids maximum toléré pouvant être enregistré"
+    }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "Désolé !",
@@ -997,12 +1025,12 @@
     "point3": "3- Une fois le formulaire complété, vous devez le présenter au comptoir."
   },
   "videoScanner": {
-    "wait": "",
-    "scannerPassport": "Balayage du passeport",
-    "verifiedPassport": "Success",
-    "errorPassport": "Error",
-    "manualPassport": "",
-    "enterManually": "",
-    "enterError": ""
+    "wait": "Placez votre passeport sur le scanner situé en bas",
+    "scannerPassport": "Scanne du passeport en cours",
+    "verifiedPassport": "Passeport vérifié",
+    "errorPassport": "Erreur lors de la vérification de votre passeport",
+    "manualPassport": "Ou vous pouvez également remplir le formulaire manuellement",
+    "enterManually": "ENTRER MANUELLEMENT",
+    "enterError": "RÉESSAYER"
   }
 }

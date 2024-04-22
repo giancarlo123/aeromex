@@ -12,9 +12,12 @@ import { Segment } from '@app/models/cart/segment.model';
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import { TimerEnum } from '@app/enums/timer.enum';
-import { validateIropsFlow } from '@app/utils/functions/srIrops';
+import { showIropCancel, showIropDeleyed, validateIropsFlow } from '@app/utils/functions/srIrops';
 import { AdminService } from '@app/services/admin.service';
 import { Airports } from '@app/models';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { IropsonoElegibleModalComponent } from '@app/shared/modals/irops/IropsonoElegibleModal.component';
+import { IropsAfectedNoKioskComponent } from '@app/shared/modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
 
 @Component({
   standalone: true,
@@ -55,6 +58,7 @@ export class FlightSelectComponent implements OnInit {
     private global: GlobalsService,
     private messages: MessagesService,
     private _adminService: AdminService,
+    private modalService: NgbModal
   ) {
     // obtenemos el trip seleccionado
     this.selectedTrip = global.getSelectedTrip();
@@ -99,7 +103,26 @@ export class FlightSelectComponent implements OnInit {
   }
 
   onContinue(): void {
-    if (validateIropsFlow(this.selectedFlight === 'returning' ? this.returningFlight : this.departingFlight) && this._adminService.admin.showIrops) {
+    if (showIropCancel(this.selectedFlight === 'returning' ? this.returningFlight : this.departingFlight) && this._adminService.admin.showIrops) {
+      const modalRef = this.modalService.open(IropsonoElegibleModalComponent,
+        {
+          centered: true,
+          size: 'lg',
+          backdrop : 'static',
+          keyboard : false,
+        });
+
+      // modalRef.result.then(this.goHome.bind(this))
+    } else if (showIropDeleyed(this.selectedFlight === 'returning' ? this.returningFlight : this.departingFlight) && this._adminService.admin.showIrops) {
+      const modalRef = this.modalService.open(IropsAfectedNoKioskComponent,
+        {
+          centered: true,
+          size: 'lg',
+          backdrop : 'static',
+          keyboard : false,
+        });
+    }
+    else if (validateIropsFlow(this.selectedFlight === 'returning' ? this.returningFlight : this.departingFlight) && this._adminService.admin.showIrops) {
       this.router.navigate(['/srIrops/iropsView']);
     } else {
       this.router.navigate(['/flight-info']);

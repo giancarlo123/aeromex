@@ -17,7 +17,7 @@
   "textBaggegeO": "Get 9,600 Aeroméxico Rewards Points",
   "textBaggegeO2": "With your American Express® Aeroméxico Cards card receive this and more benefits.",
   "textBaggegeO3": "Apply at aeromexico.com/american-express-aeromexico",
-  "textBaggegeO4":"Realiza tu check-in",
+  "textBaggegeO4": "Realiza tu check-in",
   "getBordeginPass": "Get you boarding pass",
   "chooseLanguage": "Select your language",
   "findReservation": "Let's find your reservation",
@@ -308,6 +308,25 @@
     "boarding": "Boarding"
   },
   "seatReview": {
+    "benefits": {
+      "premierOne.0": "180° reclining bed seat",
+      "premierOne.1": "Custom Service",
+      "premierOne.2": "Exclusive menu by renowned chefs",
+      "premierOne.3": "Priority throughout your journey",
+      "amPlusDesc.0": "Priority when bording an alighting",
+      "amPlusDesc.1": "Greater space and confort",
+      "amPlusDesc.2": "Seat located in front of the tourist cabin",
+      "preferredDesc.0": "Priority location",
+      "preferredDesc.1": "Priority landing",
+      "exitRowDesc": "More space between seats"
+    },
+    "faresDesc": {
+      "firstClass": "Premiere Cabin",
+      "amPlus": "AM Plus Seats",
+      "amPreferred": "AM Preferred Seats",
+      "coach": "Coach Cabin",
+      "exitRow": "Exit Row"
+    },
     "continue_save_time": "Press CONTINUE to save time. We will select the seat for you",
     "review_your_seats": "Review your seats",
     "select_seats": "Select seats",
@@ -322,7 +341,7 @@
     "unavailable": "Not available",
     "payment_is_due_on_seats_review": "Payment is due for some seats. Please review.",
     "NEXT_PASSENGER": "NEXT PASSENGER",
-    "SeatDescription":"Seat",
+    "SeatDescription": "Seat",
     "seat_AmPlus": "AM Plus",
     "seat_FirstClass": "AM Premier",
     "seat_AmPreferred": "Preferential seating",
@@ -331,9 +350,11 @@
     "aisle": "Aisle",
     "middle": "Middle",
     "window": "Window",
-    "subtitleSeat":"Touch a seat to select it",
-    "save&exist":"SAVE AND EXIT",
-    "subtotal":"Sub Total"
+    "subtitleSeat": "Touch a seat to select it",
+    "save&exist": "SAVE AND EXIT",
+    "subtotal": "Sub Total",
+    "of": "of",
+    "type": "Type"
   },
   "bagsSelection": {
     "title": "Check your checked luggage",
@@ -403,7 +424,7 @@
         "detail": "Hand luggage",
         "price": "Price",
         "bagsAddExtra": "ADD EXTRA WEIGHT",
-        "news":"NEW!"
+        "news": "NEW!"
       },
       "footer": {
         "passenger": "Total hand luggage",
@@ -484,12 +505,8 @@
     "dataPass": "Enter data manually"
   },
   "recidivism": {
-    "recidivism": "Recidivism"
+    "recidivism": "Residence"
   },
-
-
-
-
   "visa": {
     "infoPass": "Information about",
     "revInfoVisa": "Please review and complete the required information.",
@@ -603,47 +620,49 @@
       "review": "Review"
     },
     "residence": {
-      "residence_country": "Country of Residence"
+      "residence_country": "Country of Residence",
+      "review": "Review",
+      "revInfoVisa": "Please review and complete the required information."
     },
     "passport": {
-        "Residence": "Residence",
-        "Country": "Country",
-        "Nationality": "Nationality",
-        "enter_residence_country": "Enter country of residence",
-        "select_residence_country": "Select country from below",
-        "no_match_residence_country": "No matching country",
-        "emergency_contact_area_code": "Emergency contact country code",
-        "contact_info_area_code": "Country code for passenger contact",
-        "enter_area_code": "Enter country code",
-        "select_area_code": "Select country code from below",
-        "no_match_area_code": "No matching country code",
-        "passport_issuing_country_title": "Passport Issuing Country",
-        "enter_issuing_country": "Enter issuing country",
-        "select_issuing_country": "Select issuing country from below",
-        "enter_nationality": "Enter nationality",
-        "select_nationality": "Select nationality from below",
-        "no_match_nationality": "No matching nationality",
-        "emergency_applies_to_all": "This contact applies to all passengers",
-        "emergence_contact": "Emergency Contact",
-        "emergence_contact.skip_prompt": "Would you like to add an emergency contact information?",
-        "enter_info_manually": "Enter information manually",
-        "ktn": "KTN Number",
-        "indications": "Enter your passport data faster, easier and with more safety by simply scanning it",
-        "scan_passport": "Scan passport",
-        "capture_passport": "Enter data manually",
-        "step-scan-passport": "Scanning passport",
-        "step-success-scan-passport": "Success",
-        "step-error-scan-passport": "Error",
-        "info-success-title": "Verified passport",
-        "info-no-verified-title": "Passport not verified",
-        "info-success-content-text": "Your passport has been scanned successfully and now it is a verified passport, ",
-        "info-success-content-text-strong": "expediting your boarding.",
-        "info-success-content-text2": "If any data is incorrect, you can scan your passport again.",
-        "info-capture-content-text": "You must scan your passport so that it is a verified document.",
-        "info-capture-content-text2": "If you enter your information manually, it must be validated in a counter.",
-        "info-footer-retry": "TRY AGAIN",
-        "info-footer-retry-capture": "ENTER MANUALLY",
-        "expirationDate": "Expiration date",
+      "Residence": "Residence",
+      "Country": "Country",
+      "Nationality": "Nationality",
+      "enter_residence_country": "Enter country of residence",
+      "select_residence_country": "Select country from below",
+      "no_match_residence_country": "No matching country",
+      "emergency_contact_area_code": "Emergency contact country code",
+      "contact_info_area_code": "Country code for passenger contact",
+      "enter_area_code": "Enter country code",
+      "select_area_code": "Select country code from below",
+      "no_match_area_code": "No matching country code",
+      "passport_issuing_country_title": "Passport Issuing Country",
+      "enter_issuing_country": "Enter issuing country",
+      "select_issuing_country": "Select issuing country from below",
+      "enter_nationality": "Enter nationality",
+      "select_nationality": "Select nationality from below",
+      "no_match_nationality": "No matching nationality",
+      "emergency_applies_to_all": "This contact applies to all passengers",
+      "emergence_contact": "Emergency Contact",
+      "emergence_contact.skip_prompt": "Would you like to add an emergency contact information?",
+      "enter_info_manually": "Enter information manually",
+      "ktn": "KTN Number",
+      "indications": "Enter your passport data faster, easier and with more safety by simply scanning it",
+      "scan_passport": "Scan passport",
+      "capture_passport": "Enter data manually",
+      "step-scan-passport": "Scanning passport",
+      "step-success-scan-passport": "Success",
+      "step-error-scan-passport": "Error",
+      "info-success-title": "Verified passport",
+      "info-no-verified-title": "Passport not verified",
+      "info-success-content-text": "Your passport has been scanned successfully and now it is a verified passport, ",
+      "info-success-content-text-strong": "expediting your boarding.",
+      "info-success-content-text2": "If any data is incorrect, you can scan your passport again.",
+      "info-capture-content-text": "You must scan your passport so that it is a verified document.",
+      "info-capture-content-text2": "If you enter your information manually, it must be validated in a counter.",
+      "info-footer-retry": "TRY AGAIN",
+      "info-footer-retry-capture": "ENTER MANUALLY",
+      "expirationDate": "Expiration date",
       "review": "Review",
       "gender": "Gender",
       "male": "Male",
@@ -670,10 +689,10 @@
       "expirationDate": "Expiration date",
       "issuingCity": "Issuing City",
       "destinationCountry": "Destination Country",
-      "emergency_info_mandatory" : "Mandatory"
+      "emergency_info_mandatory": "Mandatory"
     },
     "emergency-contact": {
-      "emergency_info_mandatory" : "Mandatory",
+      "emergency_info_mandatory": "Mandatory",
       "alfanumerico": "Alphanumeric field between 1 and 30 characters"
     },
     "timatic": {
@@ -738,7 +757,7 @@
       "check_in_complete": "Check-in Complete",
       "minor": "Minor",
       "bag_document": "Checked baggage",
-      "bag_document2":  "pieces already dropped",
+      "bag_document2": "pieces already dropped",
       "no_bag_document": "No checked baggage",
       "not_eligible": "Not eligible to check-in at the kiosk\nPlease see an agent at the counter",
       "premiere": "Premiere",
@@ -893,7 +912,10 @@
     "pinpad_manually_entered_error": "Credit card information cannot be entered manually.",
     "overweight_bag_checkin_error": "Your bag is overweight.  Would you like to try again? If 'No', please proceed to the counter.",
     "email-error": "Failed to send email",
-    "baggageOverweightLimit": "Please proceed to the airport counter to check your baggage."
+    "baggageOverweightLimit": {
+      "title": "¡Overweight limit!",
+      "description": "Please proceed to the airport counter to check your baggage."
+    }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "We are sorry!",
@@ -912,10 +934,10 @@
     "printingBoardingPasses": "Printing Boarding Passes",
     "count": "of {{total}}",
     "message": "Due to the characteristics of your reservation, we ask you to present yourself at the counter.",
-    "drop" : "BAGGAGE DROP OFF",
-    "seat" : "CHANGE SEAT",
-    "print" : "PRINT BOARDING PASS",
-    "FINALIZE":"FINALIZE"
+    "drop": "BAGGAGE DROP OFF",
+    "seat": "CHANGE SEAT",
+    "print": "PRINT BOARDING PASS",
+    "FINALIZE": "FINALIZE"
   },
   "baggageDropOff": {
     "title": "You're ready!",
@@ -968,8 +990,8 @@
     "overweightSuccess": "Overweight successfully paid",
     "overweightregistered": "REGISTERED WEIGHT",
     "overweightPaid": "OVERWEIGHT PAID",
-    "bagsTitle":"Bags extra",
-    "bagsWeight":"Extra weight",
+    "bagsTitle": "Bags extra",
+    "bagsWeight": "Extra weight",
     "seat": "Seat"
   },
   "cartEdit": {
@@ -1020,12 +1042,12 @@
     "point3": "3- Once the form is completed, you must present it at the counter."
 },
 "videoScanner": {
-  "wait": "",
+  "wait": "Place your passport on the scanner located at the bottom",
   "scannerPassport": "Scanning passport",
-  "verifiedPassport": "Success",
-  "errorPassport": "Error",
-  "manualPassport": "",
-  "enterManually": "",
-  "enterError": ""
+  "verifiedPassport": "Passport verified",
+  "errorPassport": "Error verifying your passport",
+  "manualPassport": "Or you can also fill out the form manually",
+  "enterManually": "ENTER MANUALLY",
+  "enterError": "TRY AGAIN"
 }
 }
