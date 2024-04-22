@@ -48,7 +48,7 @@
             {{ flight.msg }}
           </span>
         </div>
-        <button class="am-close" (click)="activecontinue(flight)">
+        <button class="am-close" (click)="activecontinue(flight)" [ngClass]="{'am-close':flight.check == false , 'am-close-check':flight.check == true}">
           <!-- <span class="mx-2"> -->
             {{ flight.text }}
           <!-- </span> -->

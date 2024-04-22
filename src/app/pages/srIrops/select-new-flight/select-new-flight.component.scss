@@ -107,9 +107,14 @@
   align-items: center;
 }
 
-.am-close:hover {
+.am-close-check{
   background-color: #fff;
   border-color: #fff;
   color: #020C41;
+  border-radius: 10px;
+  font-size: 18px;
+  height: 60px;
+  padding: 18px 45px;
+  width: 183px;
   align-items: center;
 }
