@@ -69,15 +69,15 @@ export class SelectSeatComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.passengerSelect.setPositionCurrentPassenger(0)
     this.reservation = this.global.reservation;
     this.selectedTrip = this.global.getSelectedTrip();
     const cartId = this.global.getPNRLookup()[0].flightSummary.cartId;
     this.setSiteMap(cartId);
     this.passengers = this.passengerSelect.getPassengerSelection();
-    console.log(' ****************************************************  ', this.passengers )
-
     this.currentPassenger = this.passengerSelect.getCurrentPassenger();
     this.nextPosition = this.passengerSelect.getPositionCurrentPassenger()
+    console.log( ' *************************** ' , this.currentPassenger , this.nextPosition )
     this.passengers.map(x => {
       const seats = x.seats.filter(seat => seat.status == 3 && seat.segmentCode == this.selectedTrip.segmentCode);
       seats?.map(x => {
