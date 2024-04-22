@@ -22,6 +22,7 @@ import { IropsService } from '@app/services/irops.service';
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {ModalDisclaimerUSPersonComponent} from "@modals/modal-disclaimer-usperson/modal-disclaimer-usperson.component";
 import {AdminService} from "@services/admin.service";
+import {FlightDetailModalComponent} from "@modals/flight-detail-modal/flight-detail-modal.component";
 
 @Component({
   standalone: true,
@@ -60,6 +61,7 @@ export class InitialComponent implements OnInit, OnDestroy {
     private _advertising: AdvertisingService,
     private _iropsServ: IropsService,
     private _admin:  AdminService,
+    //private modalService: NgbModal
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
