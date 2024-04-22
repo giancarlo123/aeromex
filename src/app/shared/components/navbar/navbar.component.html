@@ -10,6 +10,11 @@
       </div>
     </div>
     <div class="d-flex align-items-center">
+      <div *ngIf="showResumeFlight" class="mx-2">
+        <button class="AMNavbar_button-resume d-flex flex-row fs-20px text-center fw-medium align-items-center ml-3" (click)="onOpenResume()" *ngIf="showStartOver">
+          {{ ('fightResume' | translate) |  uppercase}}
+        </button>
+      </div>
       <div *ngIf="showStartOver" class="mx-2">
         <button class="AMNavbar_button-startover d-flex flex-row fs-20px text-center fw-regular align-items-center ml-3" (click)="onStarOver()" *ngIf="showStartOver">
           <span class="mx-2"> <i class="fas fa-undo fa-rotate-90"></i></span><span>{{ 'startOver' | translate}}</span>

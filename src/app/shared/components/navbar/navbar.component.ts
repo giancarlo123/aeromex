@@ -2,6 +2,8 @@ import {Component, Input, OnChanges, OnInit, SimpleChanges} from '@angular/core'
 import { Router } from '@angular/router';
 import { GlobalsService } from '@services/globals.service';
 import {MessagesService} from "@services/messages.service";
+import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
+import {FlightDetailModalComponent} from "@modals/flight-detail-modal/flight-detail-modal.component";
 
 @Component({
   selector: 'app-navbar',
@@ -12,6 +14,7 @@ export class NavbarComponent implements OnInit, OnChanges {
   @Input() showLanguagesButton: boolean = false;
   @Input() showShortIcon: boolean = false;
   @Input() showStartOver: boolean = false;
+  @Input() showResumeFlight: boolean = false;
   @Input() showSkyPriority: boolean = false;
   @Input() status: number = 50;
   logoURL;
@@ -20,6 +23,7 @@ export class NavbarComponent implements OnInit, OnChanges {
     private router: Router,
     private global: GlobalsService,
     private _messages: MessagesService,
+    private _modal: NgbModal
   ) {
   }
 
@@ -39,5 +43,14 @@ export class NavbarComponent implements OnInit, OnChanges {
       this.logoURL = `assets/images/${currentValue ? 'shortIcon' : 'Logo_AMlogo'}.svg`
     }
 
+  }
+
+  onOpenResume() {
+    this._modal.open(FlightDetailModalComponent,{
+      size: "xl",
+      backdrop: true,
+      fullscreen:  "xl",
+      keyboard: false,
+    })
   }
 }
