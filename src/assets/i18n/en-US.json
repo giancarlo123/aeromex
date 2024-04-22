@@ -964,7 +964,21 @@
     "detail": {
       "selectFFProgram": "Select Frequent Flyer Program",
       "invalidSelectFFProgram": "",
-      "enterFFNumber": "Frequent Flyer Number"
+      "enterFFNumber": "Frequent Flyer Number",
+      "enterFFCorporateNumber": "Add your corporate number (optional)",
+      "invalidNumber": "Invalid Frequent Flyer Number",
+      "invalidNumber.5_12_msg": "expecting 5-12 digits",
+      "invalidNumber.8_msg": "expecting 8 digits",
+      "invalidNumber.9_msg": "expecting 9 digits",
+      "invalidNumber.10_msg": "expecting 10 digits",
+      "invalidNumber.12_msg": "expecting 12 digits",
+      "invalidNumber.13_msg": "expecting 13 digits",
+      "invalidNumber.4_10_msg": "expecting 4-10 digits",
+      "invalidNumber.7_8_msg": "expecting 7-8 digits",
+      "invalidNumber.8_10_msg": "expecting 8-10 digits",
+      "invalidNumber.9_10_msg": "expecting 9-10 digits",
+      "invalidNumber.11_19_msg": "expecting 11-19 digits",
+      "invalidNumber.2d_9c_msg": "expecting 2 characters and 7 digits"
     }
   },
   "footer": {
