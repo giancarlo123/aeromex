@@ -354,7 +354,7 @@
     "MF": "Xiamen Airlines",
     "of" : "de",
     "subtitleSeat":"Appuyez sur un siège pour le sélectionner",
-    "subtotal":"Total", 
+    "subtotal":"Total",
     "save&exist":"SAUVEGARDER ET QUITTER",
     "type": "Type"
   },
@@ -942,12 +942,14 @@
       "header.table.colum2": "Programme de fidélisation",
       "header.table.colum3": "Modifier",
       "no.frequent.flyer.mumber": "Il n'y a pas de numéro de voyageur fréquent",
-      "add": "Ajouter"
+      "add": "Ajouter",
+      "edit": "MODIFIER"
     },
     "detail":{
       "selectFFProgram": "Sélectionnez le Programme FF de passager régulier",
       "invalidSelectFFProgram": "",
-      "enterFFNumber": "Saisissez le Numéro du Programme"
+      "enterFFNumber": "Saisissez le Numéro du Programme",
+      "enterFFNumberComplete": "Saisissez le Numéro du Programme (5 à 12 chiffres)"
     }
   },
   "footer":{

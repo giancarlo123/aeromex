@@ -100,4 +100,8 @@ export class FrequentFlyerComponent implements OnInit, OnDestroy {
       this.goToChoosePassengers();
     }
   }
+
+  onBack(){
+    this.goToChoosePassengers();
+  }
 }

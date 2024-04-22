@@ -45,7 +45,7 @@
   "goBack": "GO BACK",
   "iAgree": "I AGREE",
   "CONTINUE": "CONTINUE",
-  "APPLY": "apply",
+  "APPLY": "Apply",
   "continueCap": "Continue",
   "PAY": "PAY",
   "Total": "Total",
@@ -959,12 +959,14 @@
       "header.table.colum2": "Frequent flyer program",
       "header.table.colum3": "Modify",
       "no.frequent.flyer.mumber": "There is no frequent flyer number",
-      "add": "Add"
+      "add": "Add",
+      "edit": "EDIT"
     },
     "detail": {
       "selectFFProgram": "Select Frequent Flyer Program",
       "invalidSelectFFProgram": "",
-      "enterFFNumber": "Frequent Flyer Number"
+      "enterFFNumber": "Frequent Flyer Number",
+      "enterFFNumberComplete": "Frequent Flyer Number (5 to 12 digits)"
     }
   },
   "footer": {

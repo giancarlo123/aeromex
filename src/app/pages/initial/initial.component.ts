@@ -67,6 +67,8 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this._globalService.clearSesionStorage();
+
     this._iropsServ.getExchanges().subscribe({
       next: (res) => {
         console.log('resp Irops Service ', res);

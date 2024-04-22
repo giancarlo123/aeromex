@@ -281,12 +281,14 @@
       "header.table.colum2": "",
       "header.table.colum3": "",
       "no.frequent.flyer.mumber": "",
-      "add": "Toevoegen"
+      "add": "Toevoegen",
+      "edit": "BEWERK"
     },
     "detail": {
       "selectFFProgram": "Selecteer het Frequent Flyer Programma",
       "invalidSelectFFProgram": "Deze informatie is vereist, voer deze in.",
       "enterFFNumber": "Voer het Programmanummer in",
+      "enterFFNumberComplete": "Voer het Programmanummer in (5 - 12 cijfers)",
       "enterFFCorporateNumber": "",
       "invalidNumber": "",
       "invalidNumber.5_12_msg": "",
@@ -407,7 +409,7 @@
     "seat_exitRow": "Emergency exit",
     "of" : "van",
     "subtitleSeat":"Tik op een stoel om deze te selecteren",
-    "subtotal":"Subtotaal", 
+    "subtotal":"Subtotaal",
     "save&exist":"OPSLAAN EN VERLATEN"
   },
   "bagsSelection": {

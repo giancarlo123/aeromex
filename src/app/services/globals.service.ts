@@ -337,10 +337,9 @@ export class GlobalsService {
   }
 
   getSeatMapInfo() {
-    if (this.seapMapInfoArray.length > 0) {
-      return this.seapMapInfoArray;
-    }
-
+    // if (this.seapMapInfoArray.length > 0) {
+    //   return this.seapMapInfoArray;
+    // }
     let SeatMapSession = sessionStorage.getItem('SeatMapInfo');
     SeatMapSession = SeatMapSession ? JSON.parse(SeatMapSession) : []
     this.seapMapInfoArray = []
@@ -359,6 +358,10 @@ export class GlobalsService {
   getSeatMap() {
     const SeatMap = sessionStorage.getItem('SeatMap');
     return SeatMap ? JSON.parse(SeatMap) : {};
+  }
+
+  clearSesionStorage(){
+    sessionStorage.clear();
   }
 
   set isMultiFlights (isMultiple: boolean) {

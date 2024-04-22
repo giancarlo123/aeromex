@@ -931,12 +931,14 @@
       "header.table.colum2": "Programa de passageiro frequente",
       "header.table.colum3": "Modificar",
       "no.frequent.flyer.mumber": "Sem número de passageiro frequente",
-      "add": "Adicionar"
+      "add": "Adicionar",
+      "edit": "EDITAR"
     },
     "detail": {
       "selectFFProgram": "Selecione Programa de Fidelidade",
       "invalidSelectFFProgram": "",
-      "enterFFNumber": "Insira Número do Programa"
+      "enterFFNumber": "Insira Número do Programa",
+      "enterFFNumberComplete": "Insira Número do Programa (5 a 12 dígitos)"
     }
   },
   "footer": {
