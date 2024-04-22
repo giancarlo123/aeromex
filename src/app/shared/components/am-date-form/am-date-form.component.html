@@ -18,7 +18,8 @@
           [ngClass]="{
               'input--error': (textControlDay.touched && textControlDay.invalid)
           }"
-          type="number"
+          [type]="'number'"
+          [showNav]="true"
           (ngModelChange)="onChangeDate(inputDay,inputMonth,2)"
           [readOnly]= "readOnly"
           #inputDay
@@ -38,7 +39,8 @@
           [ngClass]="{
               'input--error': (textControlMonth.touched && textControlMonth.invalid)
           }"
-          type="number"
+          [type]="'number'"
+          [showNav]="true"
           (ngModelChange)="onChangeDate(inputMonth,inputYear,2)"
           [readOnly]= "readOnly"
           #inputMonth
@@ -58,7 +60,8 @@
           [ngClass]="{
               'input--error': (textControlYear.touched && textControlYear.invalid)
           }"
-          type="number"
+          [type]="'number'"
+          [showNav]="true"
           (ngModelChange)="onChangeDate()"
           [readOnly]= "readOnly"
           #inputYear
