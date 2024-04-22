@@ -65,7 +65,6 @@ export class AmSeatPlaneComponent implements OnInit {
     private router: Router,
     private messages: MessagesService,
     private selectSeat: SelectSeatComponent) {
-    this.seatMap = this.global.getSeatMap();
     const pnrLookUp = this._globalService.getPNRLookup();
     this.seatMap = this.global.getSeatMap();
     this.passengers = this._passengerService.getPassengerSelection();
