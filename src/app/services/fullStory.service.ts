@@ -3,58 +3,72 @@ import {environment} from "@env/environment";
 import { init as initFullStory } from '@fullstory/browser';
 import { FullStory } from '@fullstory/browser'
 import { CussService } from './cuss.service';
+import { Observable, Subject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class FullStoryService {
 
-  private url = `${environment.urlApi}/kiosk-profile`
-
-
+  listen$: Subject<any> = new Subject<any>();
+  
   constructor(
     private _cussService: CussService
   ){}
 
   initStory(){
+
+    debugger
+    window['_fs_capture_on_startup'] = false;
     initFullStory({
-      orgId: 'o-1D1C6T-na1',
-      devMode: !environment.production,
-      debug: true
-    },(data)=>{
-      console.log('initStory',data);
+      orgId: 'o-1XSET3-na1',//'o-1D1C6T-na1',
+      devMode: false,//!environment.production,
+      debug: false
+    },response=>{
+      this.listen$.next({code:'initFullStory',data:response});
     });
   }
 
-  setSession(){
+  setSession(user){
+    const {name,displayName,email} = user;
     FullStory('setIdentity', {
-      uid: '123456789',
+      uid: user.uid,
       properties: {
-        displayName: 'Test Kiosk',
-        email: 'testKiosk@mail.com'
+        name,
+        displayName,
+        email,
       }
     });
   }
+  
 
-  getSession(){
-    const startOfPlayback = FullStory('getSession');
-    const playbackAtThisMomentInTime = FullStory('getSession', { format: 'url.now' });
-    console.log('startOfPlayback',startOfPlayback)
-    console.log('playbackAtThisMomentInTime',playbackAtThisMomentInTime)
+  async getSession(){
+    const sessionUrlAtTime = await FullStory('getSessionAsync', { format: 'id' });
+    this.listen$.next({code:'getSession',data:sessionUrlAtTime});
+    return sessionUrlAtTime;
   }
 
-  getConsent(){
-    FullStory('setIdentity', { consent: true });
+  listen(): Observable<any> {
+    return this.listen$.asObservable();
   }
 
-  async getFullStory(){
-    const observer = await FullStory('observeAsync', {
-      type: 'start',
-      callback: () => {
-        console.log('started');
-      }
+
+  async startCapture(){
+    FullStory('startAsync').then(response=>{
+      this.listen$.next({code:'startCapture',data:'transmission start'})
     });
-    return observer;
+  }
+
+  async stopCapture(){
+    FullStory('shutdownAsync').then(response=>{
+      this.listen$.next({code:'stopCapture',data:'transmission shutdown'})
+    });
+  }
+
+  restartCapture(){
+    FullStory('restartAsync').then(response=>{
+      this.listen$.next({code:'restartCapture',data: response})
+    });
   }
 
   sendPage(){

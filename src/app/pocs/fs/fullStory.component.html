@@ -1,0 +1,55 @@
+<div id="poc-fullStory">
+    <div class="container">
+
+        <div class="row">
+            <div class="col-md-4 text-am-white">
+                <h3 style="color: #000;">TEST-FullStory</h3>
+            </div>
+        </div>
+        <div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-md-8">
+                <div class="card-amount">
+                    <h4>FullStory</h4>
+                    <form class="row g-3" [formGroup]="frm">
+                        <div class="col-md-6">
+                            <label for="inputUID" class="form-label">UID</label>
+                            <input type="text" class="form-control" formControlName="uid">
+                        </div>
+                        <div class="col-6">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control" formControlName="name" placeholder="Kiosko ATOMEXK11">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="displayName" class="form-label">displayName</label>
+                            <input type="text" class="form-control" formControlName="displayName" placeholder="ATOMEXK11">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" formControlName="email">
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary" (click)="onSesion()" [disabled]="frm.invalid">
+                                Iniciar sesion
+                            </button>
+                        </div>
+                    </form>
+                    <div class="terminal">
+                        <p *ngFor="let item of console">{{item}}</p>
+                    </div>
+                    <div class="actions mt-4">
+                        <button class="btn mx-1 btn-sm btn-primary" (click)="onStart()">Iniciar grabación
+                        </button>
+                        <button class="btn mx-1 btn-sm btn-danger" (click)="onStop()"> Detener grabación
+                        </button>
+                        <button class="btn mx-1 btn-sm btn-info" (click)="onRestart()"> Continuar grabación
+                        </button>
+                        <!-- <button class="btn mx-1 btn-sm btn-warning">Cerrar sesión</button> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr>
+    </div>
+</div>

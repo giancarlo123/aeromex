@@ -103,9 +103,7 @@ export class InitialComponent implements OnInit, OnDestroy {
     this.getApiVersion()
     //this.changeLangServ.start();
     this.initDevice();
-    this._fullStoryService.initStory();
-    this._fullStoryService.setSession();
-    //this._fullStoryService.getFullStory();
+    //this._fullStoryService.sendPage();
   }
 
   ngOnDestroy() {
