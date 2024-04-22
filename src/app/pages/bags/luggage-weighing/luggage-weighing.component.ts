@@ -222,7 +222,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   }
 
   showMaxAllowableWeightError(){
-    this._message.error({},'',TypesErrors.MAX_BAGGAGE_OVERWEIGHT_LIMIT,{buttonCopy: 'close'});
+    this._message.error({},'',TypesErrors.MAX_BAGGAGE_OVERWEIGHT_LIMIT,{buttonCopy: 'close',colorFontButton:'white-font'});
   }
   //#endregion Functions internals
 

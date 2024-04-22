@@ -938,7 +938,21 @@
       "selectFFProgram": "Selecione Programa de Fidelidade",
       "invalidSelectFFProgram": "",
       "enterFFNumber": "Insira Número do Programa",
-      "enterFFNumberComplete": "Insira Número do Programa (5 a 12 dígitos)"
+      "enterFFNumberComplete": "Insira Número do Programa (5 a 12 dígitos)",
+      "enterFFCorporateNumber": "Adicione seu número corporativo (opcional)",
+      "invalidNumber": "Número do Programa de Fidelidade Inválido",
+      "invalidNumber.5_12_msg": "utilize de 5 a 12 dígitos",
+      "invalidNumber.8_msg": "utilize 8 dígitos",
+      "invalidNumber.9_msg": "utilize 9 dígitos",
+      "invalidNumber.10_msg": "utilize 10 dígitos",
+      "invalidNumber.12_msg": "utilize 12 dígitos",
+      "invalidNumber.13_msg": "utilize 13 dígitos",
+      "invalidNumber.4_10_msg": "utilize de 4 a 10 dígitos",
+      "invalidNumber.7_8_msg": "utilize de 7 a 8 dígitos",
+      "invalidNumber.8_10_msg": "utilize de 8 a 10 dígitos",
+      "invalidNumber.9_10_msg": "utilize de 9 a 10 dígitos",
+      "invalidNumber.11_19_msg": "utilize de 11 a 19 dígitos",
+      "invalidNumber.2d_9c_msg": "utilize 2 caracteres e 7 dígitos"
     }
   },
   "footer": {

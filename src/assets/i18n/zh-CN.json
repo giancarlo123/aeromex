@@ -941,7 +941,21 @@
       "selectFFProgram": "选择飞行常客计划",
       "invalidSelectFFProgram": "",
       "enterFFNumber": "输入计划编号",
-      "enterFFNumberComplete": "输入计划编号 预计 5 - 12 个数字"
+      "enterFFNumberComplete": "输入计划编号 预计 5 - 12 个数字",
+       "enterFFCorporateNumber": "新增您的公司號碼（可選）",
+      "invalidNumber": "无效的飞行常客人数",
+      "invalidNumber.5_12_msg": "预计 5 - 12 个数字",
+      "invalidNumber.8_msg": "预计 8 个数字",
+      "invalidNumber.9_msg": "预计 9 个数字",
+      "invalidNumber.10_msg": "预计 10 个数字",
+      "invalidNumber.12_msg": "预计 12 个数字",
+      "invalidNumber.13_msg": "预计 13 个数字",
+      "invalidNumber.4_10_msg": "预计 4-10 个数字",
+      "invalidNumber.7_8_msg": "预计 7-8 个数字",
+      "invalidNumber.8_10_msg": "预计 8-10 个数字",
+      "invalidNumber.9_10_msg": "预计 9-10 个数字",
+      "invalidNumber.11_19_msg": "预计 11-19 个数字",
+      "invalidNumber.2d_9c_msg": "预计 2 个字符和 7 个数字"
     }
   },
   "footer":{
