@@ -275,12 +275,12 @@
   },
   "frequent-flyer": {
     "listPassenger": {
-      "title": "",
-      "subtitle": "",
-      "header.table.colum1": "",
-      "header.table.colum2": "",
-      "header.table.colum3": "",
-      "no.frequent.flyer.mumber": "",
+      "title": "Selecteer het Frequent Flyer Programma",
+      "subtitle": "Kies de passagiers die u wilt laten deelnemen aan het frequent flyer-programma",
+      "header.table.colum1": "Passagiers",
+      "header.table.colum2": "Selecteer het Frequent Flyer Programma",
+      "header.table.colum3": "Bewerken",
+      "no.frequent.flyer.mumber": "Er is geen frequent flyer-nummer",
       "add": "Toevoegen"
     },
     "detail": {
