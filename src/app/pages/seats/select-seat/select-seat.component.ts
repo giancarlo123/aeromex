@@ -76,7 +76,7 @@ export class SelectSeatComponent implements OnInit {
     this.passengers = this.passengerSelect.getPassengerSelection();
     console.log(' ****************************************************  ', this.passengers )
 
-    this.currentPassenger = this.passengerSelect.getCurrentPassengerIntl();
+    this.currentPassenger = this.passengerSelect.getCurrentPassenger();
     this.nextPosition = this.passengerSelect.getPositionCurrentPassenger()
     this.passengers.map(x => {
       const seats = x.seats.filter(seat => seat.status == 3 && seat.segmentCode == this.selectedTrip.segmentCode);
