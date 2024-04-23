@@ -48,7 +48,8 @@
 'calinbnt': classType === 'COACH'  && (column === 'D' || column === 'G'),
 'calinbntDG': classType === 'COACH' && (column === 'D' || column === 'G') && row === '39',
 'calinbntD': classType === 'COACH' && column === 'D' && row === '40',
-'ealinbnt': classType === 'EXIT_ROW'  && (column === 'D' || column === 'G')
+'ealinbnt': classType === 'EXIT_ROW'  && (column === 'D' || column === 'G'),
+'calinbnt34': classType === 'COACH' && column === 'D' && row === '34'
 }">
   <button type="button" class="am-seat Center"  [popoverClass]="asignateClass()" [ngbPopover]="popContent" [disabled]="status == 2"   [ngClass]="{
 'pseatL': classType === 'FIRST_CLASS' && (column === 'A' || column === 'C' || column === 'E'),

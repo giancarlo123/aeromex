@@ -61,6 +61,7 @@
 
 <section class="am-seat-view">
   <!--<div id="airplane" #airplane> -->
+  <app-am-scroll [scrollSpeed]="1.5">
   <div [ngClass]="{
           'Plane-B737-180': airplane === 'P180',
           'Plane-B737-166': airplane === 'P166',
@@ -69,11 +70,12 @@
           'Plane-B787-8': airplane === 'P7878',
           'Plane-B787-9': airplane === 'P7879'
           }">
-    <div class="am-seats d-flex flex-column" *ngIf="seatMapSections && seatMapSections">
+    <div class="am-seats d-flex flex-column plane" *ngIf="seatMapSections && seatMapSections">
       <app-am-map-plane [airplane]='airplane' [seatDiv]='row' [index]="i"
         *ngFor="let row of seatMapSections ; index as i"></app-am-map-plane>
     </div>
   </div>
+  </app-am-scroll>
   <div class="am-class-boxes" id="rateBox">
     <!-- <app-am-seat-circle classType="EXIT"></app-am-seat-circle>
       <app-am-seat-circle name="A2" classType="PREMIER"></app-am-seat-circle>
