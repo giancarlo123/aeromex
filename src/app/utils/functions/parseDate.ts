@@ -185,17 +185,21 @@ function scheduleChange(flightSummaryParam: FlightSummary, location: string) {
   const {departureDateTime, isDomestic} = flightSummaryParam;
   const now = moment().local(true);
   const departureDateTimeMoment = moment(departureDateTime);
-  const hour: number = isDomestic ? 3: 4;
-  const dateInitValue = moment(departureDateTimeMoment).add(-hour, "hours");
-  const dateEndValue = moment(departureDateTimeMoment).add(isDomestic ? -45 : -1, isDomestic ? "hours" : "minutes");
+  const hour: number = -(isDomestic ? 3: 4);
+  const endhour: number = -(isDomestic ? 45 : 1)
+  const endUnit = isDomestic ? "minutes" : "hour";
+  const dateInitValue = moment(departureDateTimeMoment).add(hour, "hours");
+  const dateEndValue = moment(departureDateTimeMoment).add(endhour, endUnit);
   const hostKiosk =  window.location.host;
   let validHostKiosk = true; //LOCAL
   if(!environment.isCert) {
     validHostKiosk = hostKiosk == 'localhost:4200' || hostKiosk.includes('kiosk-am-ui-v2.aero-phoenix');
   }
   let disable  = false;
-  if (location === 'MEX' && !environment.isCert) {
-    if (!now.isBetween(dateInitValue, dateEndValue)) {
+  if (location === 'MEX' && environment.production) {
+    const isBetween = now.isBetween(dateInitValue, dateEndValue);
+    console.log("[isBetween]", isBetween);
+    if (isBetween === false) {
       disable = true;
     }
   }
