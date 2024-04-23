@@ -23,6 +23,7 @@ export class AdvertisingMapper {
     for (let item of isArrayJson) {
       if(item.itemsSlider) {
       for (let subItem of item.itemsSlider) {
+        if(subItem.language){
         if (!result[subItem.language.slice(0, 2)]) {
           result[subItem.language.slice(0, 2)] = [];
         }
@@ -31,6 +32,7 @@ export class AdvertisingMapper {
           result[subItem.language.slice(0, 2)].push(subItem)
         }
       }
+    }
     }
     }
     return result
