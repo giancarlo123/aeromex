@@ -283,8 +283,11 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
                   }
                 }
                 else {
-                  if(this.hasChekin && this._adminService.admin.Payment_And_Weighing_Test)
-                  this._router.navigate(['/printingBoardinPasses']);
+                  if(this.hasChekin && this._adminService.admin.Payment_And_Weighing_Test){
+                    this._router.navigate(['/printingBoardinPasses']);
+                  }else{
+                    this._router.navigate(['/printingBoardinPasses']);
+                  }
                 }
               }, 500)
 

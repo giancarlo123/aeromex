@@ -22,7 +22,8 @@ export class AmSeatPlaneComponent implements OnInit {
   @Input() seatDiv3: SeatmapRowInt
   rowsOfBlock: Array<any> = [];
   @Input() index
-  @Input() classType;
+  @Input() classType
+  @Input() airplane: string;
   selectedTrip: Segment;
   seatMap: any
   passengers: Array<Passenger> = [];
