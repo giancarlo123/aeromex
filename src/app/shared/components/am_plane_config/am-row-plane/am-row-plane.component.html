@@ -13,7 +13,9 @@
 'erow': classrow === 'EXIT_ROW',
 'erow2': classrow === 'EXIT_ROW' && (seatDiv2.code === '15')
 }">
-  <div class="d-flex" *ngIf="seatDiv2 && seatDiv2.seats._collection">
-    <app-am-seat-plane  [classType]='classrow' [seatDiv3]='row' [index]="i"  *ngFor="let row of seatDiv2.seats._collection ; index as i"></app-am-seat-plane>
+  <div class="d-flex flex-row" *ngIf="seatDiv2 && seatDiv2.seats._collection">
+    <p class="rownumber">{{seatDiv2.code}}</p>
+    <p *ngIf="airplane === 'P7879'" class="rownumber2">{{seatDiv2.code}}</p>
+    <app-am-seat-plane  [airplane]='airplane' [classType]='classrow' [seatDiv3]='row' [index]="i"  *ngFor="let row of seatDiv2.seats._collection ; index as i"></app-am-seat-plane>
   </div>
 </div>
