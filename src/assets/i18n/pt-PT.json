@@ -876,7 +876,7 @@
     "endsession": "Encerrar Sessão",
     "continue": "Continuar",
     "Total": "Total",
-    "cancel": "",
+    "cancel": "Cancelar",
     "static_profile_update": "Não é possível editar perfis estáticos",
     "profile_update": "Erro ao atualizar o perfil",
     "pinpad-init-fail": "Erro ao iniciar o terminal. Por favor, tente novamente.",
@@ -931,12 +931,14 @@
       "header.table.colum2": "Programa de passageiro frequente",
       "header.table.colum3": "Modificar",
       "no.frequent.flyer.mumber": "Sem número de passageiro frequente",
-      "add": "Adicionar"
+      "add": "Adicionar",
+      "edit": "EDITAR"
     },
     "detail": {
       "selectFFProgram": "Selecione Programa de Fidelidade",
       "invalidSelectFFProgram": "",
       "enterFFNumber": "Insira Número do Programa",
+      "enterFFNumberComplete": "Insira Número do Programa (5 a 12 dígitos)",
       "enterFFCorporateNumber": "Adicione seu número corporativo (opcional)",
       "invalidNumber": "Número do Programa de Fidelidade Inválido",
       "invalidNumber.5_12_msg": "utilize de 5 a 12 dígitos",

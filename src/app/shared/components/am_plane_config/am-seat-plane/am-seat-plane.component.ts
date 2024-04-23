@@ -65,7 +65,6 @@ export class AmSeatPlaneComponent implements OnInit {
     private router: Router,
     private messages: MessagesService,
     private selectSeat: SelectSeatComponent) {
-    this.seatMap = this.global.getSeatMap();
     const pnrLookUp = this._globalService.getPNRLookup();
     this.seatMap = this.global.getSeatMap();
     this.passengers = this._passengerService.getPassengerSelection();
@@ -98,12 +97,8 @@ export class AmSeatPlaneComponent implements OnInit {
 
   validateCost() {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
-    console.log(' ****************************************************  ', this.currentPassenger)
-    console.log(' **************************************************** this.segmentSelected. ', this.segmentSelected)
-
     let seatAsignated = this.generateSeatSelected();
     let indexSeat
-    console.log(' ****************************************************  this.currentPassenger.seats.length', this.currentPassenger.seats.length)
     if (this.currentPassenger.seats.length > 0 ) {
 
       this.currentPassenger.seats.forEach((seat, index) => {

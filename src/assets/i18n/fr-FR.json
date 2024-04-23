@@ -354,7 +354,7 @@
     "MF": "Xiamen Airlines",
     "of" : "de",
     "subtitleSeat":"Appuyez sur un siège pour le sélectionner",
-    "subtotal":"Total", 
+    "subtotal":"Total",
     "save&exist":"SAUVEGARDER ET QUITTER",
     "type": "Type"
   },
@@ -886,7 +886,7 @@
     "no" : "Non",
     "endsession" : "Terminer la session",
     "continue" : "Continuer",
-
+    "cancel": "Annuler",
     "static_profile_update": "Les profils statiques des utilisateurs ne peuvent être modifiés",
     "profile_update": "La miise à jour du profil a échoué",
     "pinpad-init-fail": "Echec d'initialisation du clavier",
@@ -942,12 +942,14 @@
       "header.table.colum2": "Programme de fidélisation",
       "header.table.colum3": "Modifier",
       "no.frequent.flyer.mumber": "Il n'y a pas de numéro de voyageur fréquent",
-      "add": "Ajouter"
+      "add": "Ajouter",
+      "edit": "MODIFIER"
     },
     "detail":{
       "selectFFProgram": "Sélectionnez le Programme FF de passager régulier",
       "invalidSelectFFProgram": "",
       "enterFFNumber": "Saisissez le Numéro du Programme",
+      "enterFFNumberComplete": "Saisissez le Numéro du Programme (5 à 12 chiffres)",
       "enterFFCorporateNumber": "Ajoutez votre numéro d'entreprise (facultatif)",
       "invalidNumber": "Numéro FF de passager régulier incorrect",
       "invalidNumber.5_12_msg": "Le numéro doit comporter de 5 à 12 chiffres",

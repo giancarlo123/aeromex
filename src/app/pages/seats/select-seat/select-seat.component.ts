@@ -69,15 +69,15 @@ export class SelectSeatComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.passengerSelect.setPositionCurrentPassenger(0)
     this.reservation = this.global.reservation;
     this.selectedTrip = this.global.getSelectedTrip();
     const cartId = this.global.getPNRLookup()[0].flightSummary.cartId;
     this.setSiteMap(cartId);
     this.passengers = this.passengerSelect.getPassengerSelection();
-    console.log(' ****************************************************  ', this.passengers )
-
-    this.currentPassenger = this.passengerSelect.getCurrentPassengerIntl();
+    this.currentPassenger = this.passengerSelect.getCurrentPassenger();
     this.nextPosition = this.passengerSelect.getPositionCurrentPassenger()
+    console.log( ' *************************** ' , this.currentPassenger , this.nextPosition )
     this.passengers.map(x => {
       const seats = x.seats.filter(seat => seat.status == 3 && seat.segmentCode == this.selectedTrip.segmentCode);
       seats?.map(x => {
@@ -284,11 +284,11 @@ export class SelectSeatComponent implements OnInit {
     const positionCurrentPassenger = this.passengerSelect.getPositionCurrentPassenger();
     this.nextPosition = positionCurrentPassenger //+ 1;
     this.currentPassenger = this.passengerSelect.getCurrentPassenger();
-    // console.log('**************************  denytro dee currentPassenger' , this.currentPassenger.displayName)
+    //  console.log('**************************  denytro dee currentPassenger' , this.passengers)
     this.passengers.map(x => {
       const seats = x.seats.filter(seat => seat.status == 3 && seat.segmentCode == this.selectedTrip.segmentCode);
       seats?.map(x => {
-        this.totalSeatsPassengers += +x.cost;
+        this.totalSeatsPassengers = +x.cost;
       })
     });
     return false

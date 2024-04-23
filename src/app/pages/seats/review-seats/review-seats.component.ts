@@ -77,42 +77,11 @@ export class ReviewSeatsComponent implements OnInit {
   preparePassengers() {
     const segments = this.reservation.segments;
     this.passengers = this._passengerService.getPassengerSelection();//?.filter(x=> x.checkinSelected && x.isEligibleToCheckin);
-    console.log(' ****************************************************  ', this.passengers )
     for (let passenger of this.passengers) {
       passenger.displayName = abbreviateString(passenger.displayName, 26);
       passenger.frequentFlyerProgramDisplayName = shortenFfName(passenger);
-      // passenger.seats[0].type = this.seatDescriptions(passenger.seats)
       passenger.seats = this.seatDescriptions(passenger.seats)
       passenger.totalseatscurrency = this.checkCostSeats(passenger.seats)
-      /*if (passenger.seats == null)
-                passenger.seats = [];
-            var seatsMissing = segments.length - passenger.seats.length;
-            for (var missingSeat = 0; missingSeat < seatsMissing; missingSeat++) {
-                passenger.seats.push({seat: null});
-            }
-            for (var seatIndex = 0; seatIndex < passenger.seats.length; seatIndex++) {
-                var seat = passenger.seats[seatIndex];
-                if (seat == null || seat.seat == null || seat.seat.length == 0) {
-                    vm.missingSomeSeats = true;
-                }
-            }*/
-
-      //update passenger.apiSeatsPaids whit selections seats
-      /*for(var indexPaid = 0 ; indexPaid < passenger.apiSeatsPaids; indexPaid++){
-          var seatPaid = passenger.apiSeatsPaids[indexPaid];
-          var exists = false;
-          for (var seatIndex = 0; seatIndex < passenger.seats.length; seatIndex++) {
-              var seat = passenger.seats[seatIndex];
-              if(seatPaid.seat == seat.seat){
-                  exists = true;
-                  break;
-              }
-          }
-          if(exists == false){
-              delete passenger.apiSeatsPaids[indexPaid]
-          }
-      }*/
-      //#endregion update passenger.apiSeatsPaids whit selections seats
     }
   }
 
@@ -178,21 +147,6 @@ export class ReviewSeatsComponent implements OnInit {
 
     return seats;
   }
-
-  // validateTypeSeat(seat) {
-  //   let colum = seat.colum
-  //   switch (this.seatMap[0].seatMap[seat[0].code].section) {
-  //   }
-  // }
-
-
-  //   this.passengers.map(x => {
-  //     const seats = x.seats.filter(seat => seat.status == SeatPassangerEstatus.PENDING_PAYMENT);
-  //     seats?.map(x => {
-  //       this.totalSeatsPassengers += +x.cost;
-  //     })
-  //   });
-  // }
 
   validateTypeSeat(seat, segment) {
     let seatMaps
@@ -313,4 +267,4 @@ export class ReviewSeatsComponent implements OnInit {
   }
 
 }
-// todo: Poner costos  de asientos
+

@@ -275,13 +275,14 @@
   },
   "frequent-flyer": {
     "listPassenger": {
-      "title": "",
-      "subtitle": "",
-      "header.table.colum1": "",
-      "header.table.colum2": "",
-      "header.table.colum3": "",
-      "no.frequent.flyer.mumber": "",
-      "add": "Toevoegen"
+      "title": "Selecteer het Frequent Flyer Programma",
+      "subtitle": "Kies de passagiers die u wilt laten deelnemen aan het frequent flyer-programma",
+      "header.table.colum1": "Passagiers",
+      "header.table.colum2": "Selecteer het Frequent Flyer Programma",
+      "header.table.colum3": "Bewerken",
+      "no.frequent.flyer.mumber": "Er is geen frequent flyer-nummer",
+      "add": "Toevoegen",
+      "edit": "BEWERK"
     },
     "detail": {
       "selectFFProgram": "Selecteer het Frequent Flyer Programma",
@@ -407,7 +408,7 @@
     "seat_exitRow": "Emergency exit",
     "of" : "van",
     "subtitleSeat":"Tik op een stoel om deze te selecteren",
-    "subtotal":"Subtotaal", 
+    "subtotal":"Subtotaal",
     "save&exist":"OPSLAAN EN VERLATEN"
   },
   "bagsSelection": {
@@ -958,7 +959,7 @@
     "no" : "Nee",
     "endsession" : "Einde sessie",
     "continue" : "Ga verder",
-
+    "cancel": "Annuleer",
     "static_profile_update": "Statische profielen kunnen niet bewerkt worden",
     "profile_update": "Update profiel mslukt",
     "pinpad-init-fail": "Pinpad kan niet geïnitialiseerd worden.",

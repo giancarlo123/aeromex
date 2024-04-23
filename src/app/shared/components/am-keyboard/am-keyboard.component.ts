@@ -29,10 +29,11 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
     [ '', 'space', '@', '.','aux2', 'aux2', 'aux2', 'aux2']
   ];
   private numberKeyboard = [
-      [ '1', '2', '3'],
+    [ '1', '2', '3'],
     [ '4', '5', '6'],
     [ '7', '8', '9'],
-    [ 'ABC', '0', '\tr']
+    [ 'hide', '0', '\tr'],
+    ['aux2', 'aux2', 'aux2', 'aux2']
   ];
   keyBoard: Array<Array<KeyModel>> = [];
 

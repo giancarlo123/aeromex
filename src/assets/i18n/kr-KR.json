@@ -357,7 +357,7 @@
     "MF": "샤먼 항공" ,
     "of" : "~의",
     "subtitleSeat":"좌석을 탭하여 선택하세요.",
-    "subtotal":"소계", 
+    "subtotal":"소계",
     "save&exist":"저장 및 종료",
     "type": "유형"
   },
@@ -885,7 +885,7 @@
   "no" : "아니요",
   "endsession" : "세션 종료",
   "continue" : "계속",
-
+  "cancel": "취소",
   "static_profile_update": "고정 프로필을 편집할 수 없습니다.",
   "profile_update": "프로필 업데이트에 실패했습니다.",
   "pinpad-init-fail": "단말기 초기화에 실패했습니다. 다시 시도하십시오.",
@@ -941,12 +941,14 @@
       "header.table.colum2": "상용 고객 우대 프로그램 선택",
       "header.table.colum3": "수정하다",
       "no.frequent.flyer.mumber": "상용 고객 번호가 없습니다.",
-      "add": "추가하다"
+      "add": "추가하다",
+      "edit": "편집"
     },
     "detail":{
       "selectFFProgram": "상용 고객 우대 프로그램 선택",
       "invalidSelectFFProgram": "",
       "enterFFNumber": "프로그램 번호 입력",
+      "enterFFNumberComplete": "5-12 자릿수 초과",
       "enterFFCorporateNumber": "회사 전화번호 추가(선택사항)",
       "invalidNumber": "유효하지 않은 상용 고객 우대 번호",
       "invalidNumber.5_12_msg": "5-12 자릿수 초과",

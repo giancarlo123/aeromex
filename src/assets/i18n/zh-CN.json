@@ -354,7 +354,7 @@
     "window": "靠窗",
     "of" : "的",
     "subtitleSeat":"點擊一個座位即可選擇它",
-    "subtotal":"小計", 
+    "subtotal":"小計",
     "save&exist":"儲存並退出"
   },
   "bagsSelection": {
@@ -877,7 +877,7 @@
     "no": "否",
     "endsession": "结束会话",
     "continue": "继续",
-    "cancel": "",
+    "cancel": "取消",
 
     "static_profile_update": "无法编辑静态配置文件",
     "profile_update": "未能更新配置文件",
@@ -934,12 +934,14 @@
       "header.table.colum2": "常旅客計畫",
       "header.table.colum3": "調整",
       "no.frequent.flyer.mumber": "沒有常旅客號碼",
-      "add": "追加"
+      "add": "追加",
+      "edit": "编辑"
     },
     "detail":{
       "selectFFProgram": "选择飞行常客计划",
       "invalidSelectFFProgram": "",
       "enterFFNumber": "输入计划编号",
+      "enterFFNumberComplete": "输入计划编号 预计 5 - 12 个数字",
        "enterFFCorporateNumber": "新增您的公司號碼（可選）",
       "invalidNumber": "无效的飞行常客人数",
       "invalidNumber.5_12_msg": "预计 5 - 12 个数字",
