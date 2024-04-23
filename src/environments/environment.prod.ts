@@ -1,12 +1,11 @@
-
 export const environment = {
   production: true,
   isCert: false,
   cmsUrl: 'https://live-content-stage.pantheonsite.io',
-  urlApi: 'https://cert-am-kiosk.amlab7.com/checkIn',
-  urlWeb: 'https://mad.amlab7.com',
-  urlApiWeb: 'https://mad.amlab7.com/api/v1',
-  cmsV2:  'https://mad.amlab7.com',
+  urlApi: 'https://am-kiosk.amlab7.com/checkIn',
+  urlWeb: 'https://www.aeromexico.com',
+  urlApiWeb: 'https://www.aeromexico.com/api/v1',
+  cmsV2:  'https://www.aeromexico.com',
   languages: {
     'es-MX': 'Español',
     'en-US': 'English',
