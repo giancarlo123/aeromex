@@ -68,3 +68,31 @@ export class HourTo24FromAMPMDatePipe implements PipeTransform {
     return dateFormat;
   }
 }
+
+@Pipe({
+  name: 'seatubication',
+  pure: false,
+})
+export class SeatUbicationPipe implements PipeTransform {
+  constructor(private  translateService: TranslateService) {}
+
+  transform(value: SeatTypes ): string {
+    let text = "";
+    switch (value) {
+      case "A":
+        text = `seatReview.aisle`;
+        break;
+      case "M":
+        text = `seatReview.middle`;
+        break;
+      case "W":
+        text = `seatReview.window`;
+        break
+      default:
+        break
+    }
+    return text? this.translateService.instant(text): '';
+  }
+}
+
+type SeatTypes = "A" | "W" | "M" | null | ''
