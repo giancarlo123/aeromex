@@ -19,7 +19,7 @@ export class FullStoryService {
   initStory(){
     window['_fs_capture_on_startup'] = false;
     initFullStory({
-      orgId: 'o-1XSET3-na1',//'o-1D1C6T-na1',
+      orgId: 'o-1D1C6T-na1',//'o-1XSET3-na1',//'o-1D1C6T-na1',
       devMode: false,//!environment.production,
       debug: false
     },response=>{
