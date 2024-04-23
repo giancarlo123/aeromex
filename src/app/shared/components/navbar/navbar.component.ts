@@ -48,7 +48,7 @@ export class NavbarComponent implements OnInit, OnChanges {
   onOpenResume() {
     this._modal.open(FlightDetailModalComponent,{
       size: "xl",
-      backdrop: true,
+      backdrop: "static",
       fullscreen:  "xl",
       keyboard: false,
     })
