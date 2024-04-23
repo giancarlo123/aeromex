@@ -88,9 +88,13 @@ export class LookUpPnrService {
   }
 
   private redirectCases(reservation: Reservation) {
-    if (this.validationChildAlone(reservation)) {
+    if (validateIropsFlow(reservation) && this._adminService.admin.showIrops) {
+      this._globalService.setReservation(reservation);
+
+      return '/srIrops/iropsView';
+    } else if (this.validationChildAlone(reservation)) {
       return '/notice-child';
-    } if (reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
+    } else if (reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
       return '/notice-boardingpass';
     } else {
       return  '/flight-info';
