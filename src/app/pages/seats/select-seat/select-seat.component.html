@@ -59,47 +59,50 @@
 </nav>
 
 
-<section class="am-seat-view">
+<section>
   <!--<div id="airplane" #airplane> -->
-  <app-am-scroll [scrollSpeed]="1.5">
-  <div [ngClass]="{
-          'Plane-B737-180': airplane === 'P180',
-          'Plane-B737-166': airplane === 'P166',
-          'Plane-B737-9': airplane === 'P7379',
-          'Plane-EMB190': airplane === 'PE190',
-          'Plane-B787-8': airplane === 'P7878',
-          'Plane-B787-9': airplane === 'P7879'
-          }">
-    <div class="am-seats d-flex flex-column plane" *ngIf="seatMapSections && seatMapSections">
-      <app-am-map-plane [airplane]='airplane' [seatDiv]='row' [index]="i"
-        *ngFor="let row of seatMapSections ; index as i"></app-am-map-plane>
+    <div class="am-seat-view">
+      <app-am-scroll [scrollSpeed]="1.5">
+        <div [ngClass]="{
+                'Plane-B737-180': airplane === 'P180',
+                'Plane-B737-166': airplane === 'P166',
+                'Plane-B737-9': airplane === 'P7379',
+                'Plane-EMB190': airplane === 'PE190',
+                'Plane-B787-8': airplane === 'P7878',
+                'Plane-B787-9': airplane === 'P7879'
+                }">
+          <div class="am-seats d-flex flex-column plane" *ngIf="seatMapSections && seatMapSections">
+            <app-am-map-plane [airplane]='airplane' [seatDiv]='row' [index]="i"
+              *ngFor="let row of seatMapSections ; index as i"></app-am-map-plane>
+          </div>
+        </div>
+        </app-am-scroll>
+        <div class="am-class-boxes" id="rateBox">
+          <!-- <app-am-seat-circle classType="EXIT"></app-am-seat-circle>
+            <app-am-seat-circle name="A2" classType="PREMIER"></app-am-seat-circle>
+            <app-am-seat-circle name="A3" classType="PLUS"></app-am-seat-circle> -->
+          <div *ngIf="seatMap" class="text-am-dark-gray fs-18px am-name-airplane">
+            {{ seatMap.name }}
+          </div>
+      
+          <app-booking-class-boxes [id]="'premier'" [amClass]="'premier'">
+      
+          </app-booking-class-boxes>
+          <app-booking-class-boxes [id]="'amplus'" [amClass]="'amplus'">
+      
+          </app-booking-class-boxes>
+          <app-booking-class-boxes [id]="'preferred'" [amClass]="'preferred'">
+      
+          </app-booking-class-boxes>
+          <app-booking-class-boxes [id]="'exitrow'" [amClass]="'exitrow'">
+      
+          </app-booking-class-boxes>
+          <app-booking-class-boxes [id]="'default'" [amClass]="'default'">
+      
+          </app-booking-class-boxes>
+        </div>
     </div>
-  </div>
-  </app-am-scroll>
-  <div class="am-class-boxes" id="rateBox">
-    <!-- <app-am-seat-circle classType="EXIT"></app-am-seat-circle>
-      <app-am-seat-circle name="A2" classType="PREMIER"></app-am-seat-circle>
-      <app-am-seat-circle name="A3" classType="PLUS"></app-am-seat-circle> -->
-    <div *ngIf="seatMap" class="text-am-dark-gray fs-18px am-name-airplane">
-      {{ seatMap.name }}
-    </div>
 
-    <app-booking-class-boxes [id]="'premier'" [amClass]="'premier'">
-
-    </app-booking-class-boxes>
-    <app-booking-class-boxes [id]="'amplus'" [amClass]="'amplus'">
-
-    </app-booking-class-boxes>
-    <app-booking-class-boxes [id]="'preferred'" [amClass]="'preferred'">
-
-    </app-booking-class-boxes>
-    <app-booking-class-boxes [id]="'exitrow'" [amClass]="'exitrow'">
-
-    </app-booking-class-boxes>
-    <app-booking-class-boxes [id]="'default'" [amClass]="'default'">
-
-    </app-booking-class-boxes>
-  </div>
 </section>
 
 <div id="Bloquear" *ngIf="showDiv==true"></div>
