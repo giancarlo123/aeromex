@@ -1,10 +1,14 @@
 import {
   SeatMapsInt, SeatSummaryInt, SeatmapCollectionInt, SeatmapSectionInt, SegmentInt, SeatmapRowInt,
 } from "@interfaces/*";
+import {Segment} from "@models/cart/segment.model";
 
 export class SeatMap {
     public sectionInfo?: Array<SeatmapSectionInt> = []
     public seatmapRowInt?: Array<SeatmapRowInt> = []
+    public segment?: Segment;
+    public seatMap?:any;
+
   constructor(seatMapInfo?: SeatMapsInt) {
   }
 
