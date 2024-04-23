@@ -172,16 +172,14 @@ export class BagSelectionCarryonComponent implements OnInit {
   }
 
   onContinue(){
-     //debugger
-    if(this._passengerService.hasPassengerToCheckIn || !this.bagsToPay){
+     debugger
+    if(this._passengerService.hasPassengerToCheckIn && !this.bagsToPay){
       this.checkIn();
     }else if(this.bagsToPay){
       this._router.navigate(['/payment/paymentSelect']);
-    }
-    else if((this.hasPassengerToCheckIn) || ((!this.hasPassengerToCheckIn && '') && (!this.hasBagsSelected && !this.bagsToPay))) {
+    }else if((this.hasPassengerToCheckIn) || ((!this.hasPassengerToCheckIn && '') && (!this.hasBagsSelected && !this.bagsToPay))) {
       this.checkIn();
-    }
-    else if(this.hasBagsSelected) {
+    }else if(this.hasBagsSelected) {
       this._router.navigate(['/review-bags/luggageWeighingCarryOn']);
     }
   }

@@ -1,13 +1,15 @@
 .Plane-B737-9 {
-  background: url("/assets/images/planes/B737-9.svg");
-  background-size: 4600px;
-  background-repeat: no-repeat;
   width: 100%;
   height: 800px;
-  background-position: -1900px 50px;
-  padding-top: 190px;
 
   .plane {
+    background: url("/assets/images/planes/B737-9.svg");
+    background-size: 4600px;
+    background-repeat: no-repeat;
+    width: 100%;
+    background-position: -1900px 50px;
+    padding-top: 745px;
+    padding-left: 230px;
 
     .premier {
       position: relative;
@@ -17,7 +19,7 @@
 
       .prow {
         width: 300px;
-        height: 100px;
+        height: 95px;
       }
 
       .pseatL {
@@ -51,7 +53,7 @@
       .arow {
         width: 300px;
         height: 100px;
-        padding-top: 30px;
+        padding-top: 50px;
       }
 
       .aseatL {
@@ -133,7 +135,7 @@
 
       .crow {
         width: 330px;
-        height: 92px;
+        height: 91px;
       }
 
       .cseatL {
@@ -167,7 +169,7 @@
 
       .calinbnt34 {
         justify-content: center;
-        padding-left: 170px;
+        padding-left: 180px;
       }
 
     }
@@ -180,7 +182,8 @@
 
       .erow {
         width: 330px;
-        height: 100px;
+        height: 110px;
+        padding-top: 10px;
       }
 
       .erow2 {
