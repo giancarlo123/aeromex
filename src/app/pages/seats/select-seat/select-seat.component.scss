@@ -243,7 +243,8 @@ footer {
 }
 
 .am-seat-view{
-background-color: #EBF5F4;
+  width: calc(100% - 40px);
+  background-color: #EBF5F4;
 }
 
 .am-background-color{
