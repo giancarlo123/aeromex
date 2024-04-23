@@ -8,15 +8,15 @@ export const environment = {
   /* KIOSK */
   cmsUrl: 'https://live-content-stage.pantheonsite.io',
   //urlApi: 'https://am-kiosk.amlab7.com/checkIn',
-  urlApi: 'https://cert-am-kiosk.amlab7.com/checkIn',
+  urlApi: 'https://am-kiosk.amlab7.com/checkIn',
   //urlApi: 'https://cert-dev-kiosk.amlab7.com/checkIn',
   /* WEB */
-  urlWeb: 'https://mad.amlab7.com/',
+  urlWeb: 'https://aeromexico.com/',
   //urlWeb: 'https://aeromexico.com/',
   /* API WEB */
-  urlApiWeb: 'https://mad.amlab7.com/api/v1',
+  urlApiWeb: 'https://aeromexico.com/api/v1',
   //urlApiWeb: 'https://aeromexico.com/api/v1',
-  cmsV2:  'https://mad.amlab7.com/',
+  cmsV2:  'https://aeromexico.com/',
   languages: {
     'es-MX': 'Español',
     'en-US': 'English',

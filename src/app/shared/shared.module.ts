@@ -24,7 +24,13 @@ import { AmRowSeatComponent } from '@components/am-row-seat/am-row-seat.componen
 import { AmColumnSeatComponent } from '@components/am-column-seat/am-column-seat.component';
 import { WaitModalComponent } from '@modals/wait-modal/wait-modal.component';
 import { AmSelectPassengerComponent } from '@components/am-select-passenger/am-select-passenger.component'
-import {AMPMPipe, HourTo24FromAMPMDatePipe, LocalizedDatePipe, LoyaltyProgramsPipe} from '@pipes/loyalty-programs.pipe';
+import {
+  AMPMPipe,
+  HourTo24FromAMPMDatePipe,
+  LocalizedDatePipe,
+  LoyaltyProgramsPipe,
+  SeatUbicationPipe
+} from '@pipes/loyalty-programs.pipe';
 import { ShortUUIDPipe } from '@pipes/short-uuid.pipe';
 import { AmShowVideoComponent } from './components/am-show-video/am-show-video.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -183,6 +189,7 @@ import { IropReviewItineraryComponent } from './components/srIrops/irop-review-i
     ModalDisclaimerUSPersonComponent,
     IropReviewItineraryComponent,
     FlightDetailModalComponent,
+    SeatUbicationPipe,
   ],
     exports: [
         NavbarComponent,
@@ -271,7 +278,8 @@ import { IropReviewItineraryComponent } from './components/srIrops/irop-review-i
         AmButtonCalendarComponent,
       ModalDisclaimerUSPersonComponent,
       FlightDetailModalComponent,
-      IropReviewItineraryComponent
+      IropReviewItineraryComponent,
+      SeatUbicationPipe,
     ],
   imports: [
     TranslateModule,
