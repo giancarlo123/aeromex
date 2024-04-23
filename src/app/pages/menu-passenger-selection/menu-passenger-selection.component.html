@@ -87,23 +87,9 @@
   </div>
   </div>
 
-  <div class="AMMenuPassengerSelecction_flyInfo_container" *ngIf="reservation?.segments?.length == 1">
-    <div class="AMMenuPassengerSelecction_flyInfo_leg flex-grow-1">
-      <div class="d-flex">
-        <div class="fs-32px">
-          {{reservation?.segments[0]?.departureTime | AMPM}}
-        </div>
-        <div class="d-flex mx-2">
-          <img src="assets/images/lineOneSegment.svg" width="100%">
-        </div>
-        <div class="fs-32px">{{reservation?.segments[0]?.arrivalTime | AMPM}}</div>
-      </div>
-      <div class="d-flex fs-32px fw-light">
-        <div>{{reservation?.segments[0]?.departureAirport}}</div>
-        <div style="width: 438px"></div>
-        <div>{{reservation?.segments[0]?.arrivalAirport}}</div>
-      </div>
-    </div>
+  <div class="AMMenuPassengerSelecction_flyInfo_container">
+    <app-am-flight-itinerary [segments]="flightSummary.segments"
+    ></app-am-flight-itinerary>
     <div class="AMMenuPassengerSelecction_flyInfo_numberfly mx-5">
       <div class="fs-20px text-center text-am-white opacity-60">
         {{ 'menuPassengerSelection.flyTitle' | translate }}
@@ -122,6 +108,10 @@
       </div>
     </div>
   </div>
+  <!--SEGMENTO 2-->
+
+
+
 </div>
 <app-am-footer
   [showContinue]="true"

@@ -85,6 +85,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   }
   getOperationPay() {
     const typeCartPurcharse = this._cartService.getTypeCartPurchase();
+    debugger
     if (typeCartPurcharse == TYPE_CART_PURCHARSE.ONLY_BAGS) {
       return OPERATION_PAY.CHECKIN
     } else if (typeCartPurcharse == TYPE_CART_PURCHARSE.EXTRA_WEIGHT) {
@@ -109,6 +110,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   }
 
   goToContinue() {
+    debugger
     switch (this.typeCartPurcharse) {
       case TYPE_CART_PURCHARSE.ONLY_BAGS:
         this.doBagDropOff();

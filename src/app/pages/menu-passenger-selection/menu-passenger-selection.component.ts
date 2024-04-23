@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
 import {OPTIONS_MENU} from '@app/enums';
 import {CartRequestPNRInt} from '@app/interfaces/cart.interface';
-import {Passenger} from '@app/models';
+import {FlightSummary, Passenger} from '@app/models';
 import {Reservation} from '@app/models/reservation.model';
 import {ApiService} from '@app/services/api.service';
 import {GlobalsService} from '@app/services/globals.service';
@@ -45,6 +45,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
   TimerEnum = TimerEnum;
   valueDisabledBagTag: boolean = false;
   show24Format: boolean =  environment.show24Format;
+  flightSummary: FlightSummary;
   //#endregion Vars
 
   constructor(
@@ -72,6 +73,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     this.getValueAvailabilityBagTag();
+    this.flightSummary = this.reservation.flightSummary;
     //console.log('[pnrLookUp]', pnrLookUp)
     console.log('[reservation]', this.reservation)
     this.ATBDevice.enable();
