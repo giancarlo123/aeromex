@@ -172,6 +172,7 @@ export class BagSelectionCarryonComponent implements OnInit {
   }
 
   onContinue(){
+     //debugger
     if(this._passengerService.hasPassengerToCheckIn || !this.bagsToPay){
       this.checkIn();
     }else if(this.bagsToPay){

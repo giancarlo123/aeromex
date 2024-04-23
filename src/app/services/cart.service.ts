@@ -75,7 +75,6 @@ export class CartService {
   }
 
   getTypeCartPurchase(): TYPE_CART_PURCHARSE {
-    debugger
     let typeCartPurcharse = TYPE_CART_PURCHARSE.ONLY_BAGS;
     const hasBagsToPay = this.getStackBagsToPay()?.length > 0;
     const hasBagsToPayCarryOn = this.getStackBagsToPayCarryOn()?.length > 0;
