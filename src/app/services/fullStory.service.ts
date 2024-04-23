@@ -17,8 +17,6 @@ export class FullStoryService {
   ){}
 
   initStory(){
-
-    debugger
     window['_fs_capture_on_startup'] = false;
     initFullStory({
       orgId: 'o-1XSET3-na1',//'o-1D1C6T-na1',
