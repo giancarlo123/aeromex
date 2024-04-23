@@ -6,14 +6,9 @@
   height: 4450px;
   color: black;
   background-position: -1840px 50px;
+  padding-top: 190px;
 
   .plane {
-    top: 150px;
-    width: 430px;
-    height: 1250px;
-    border-width: 1px;
-    border-style: solid;
-    border-color: darkred;
 
     .premier {
       position: relative;
@@ -257,6 +252,14 @@
     //SEAT DISABLE
     .seatop{
       opacity: 0.2;
+    }
+
+    .rownumber{
+      padding-left: 150px;
+      color: black;
+      z-index: 999;
+      position: absolute;
+      padding-top: 15px;
     }
   }
 }
