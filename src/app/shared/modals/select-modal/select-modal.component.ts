@@ -65,7 +65,9 @@ export class SelectModalComponent implements OnInit {
   getListButtons (search: string = "A"){
     console.log("[SEARCH]: ", search)
     const value = search && search.length > 1
-    search = search?.toLocaleUpperCase();
+    if(value) {
+      search = removeAccents(search?.toLocaleUpperCase());
+    }
     const important = this.list.filter(opt =>
       (opt.country === 'US' || opt.country === 'MX') );
 
