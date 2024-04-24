@@ -115,7 +115,7 @@ export class SelectSeatComponent implements OnInit {
         // this.airplane = resp[0].segment.aircraftType;
         this.airplane = this.airplaneMap = this.seatsServ.aircraftTypeMap(this.airplane)
         //this.setAirplane(this.airplane );
-        console.log("[plane]", this.airplane)
+        //console.log("[plane]", this.airplane)
         // ._collection[0].segment.aircraftType
         this.seatMapSections = this.sectionRow();
         //this.global.getSeatMapInfo()[0].getseatInfo();
