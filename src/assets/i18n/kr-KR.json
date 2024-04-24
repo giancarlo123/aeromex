@@ -311,6 +311,10 @@
       "coach": "일반",
       "exitRow": "출구 좌석줄"
     },
+    "errorMsj":{
+      "seat_number_no_longer_available_1":"좌석",
+      "seat_number_no_longer_available_2":" 을(를) 더 이상 사용할 수 없습니다. 다른 좌석을 선택해 주십시오."
+    },
     "continue_save_time": "시간을 절약하기 위해 “계속\" 버튼을 누르십시오. 저희가 귀하의 좌석을 정하겠습니다",
     "review_your_seats": "좌석을 확인하십시오",
     "select_seats": "좌석 선택",

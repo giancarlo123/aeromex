@@ -243,6 +243,7 @@ footer {
 }
 
 .am-seat-view{
+  height: calc(100% - 190px);
   width: calc(100% - 40px);
   background-color: #EBF5F4;
 }

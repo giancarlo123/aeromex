@@ -329,6 +329,10 @@
       "coach": "Cabina Turista",
       "exitRow": "Salida de emergencia"
     },
+    "errorMsj":{
+      "seat_number_no_longer_available_1": "El asiento ",
+      "seat_number_no_longer_available_2": " ya no está disponible. Favor de seleccionar otro asiento."
+    },
     "continue_save_time": "Presiona CONTINUAR para ahorrar tiempo. Nosotros seleccionaremos el asiento por ti",
     "review_your_seats": "Revisa tus asientos",
     "select_seats": "Seleccionar asientos",
