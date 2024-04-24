@@ -101,7 +101,6 @@ export class AmSeatPlaneComponent implements OnInit {
     let seatAsignated = this.generateSeatSelected();
     let indexSeat
     if (this.currentPassenger.seats.length > 0 ) {
-
       this.currentPassenger.seats.forEach((seat, index) => {
         if (seat.segmentCode == this.selectedTrip.segmentCode) {
           indexSeat = index
@@ -126,22 +125,26 @@ export class AmSeatPlaneComponent implements OnInit {
           this._passengerService.setPositionCurrentPassenger(0)
           this.router.navigate(['/seat'])
         } else {
+          this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
+          this.status = 2
           this._passengerService.setPositionCurrentPassenger(nextPosition)
           this.selectSeat.validateCheck(true)
           this.currentPassenger = this._passengerService.getCurrentPassenger();
         }
       },
       error: err => {
-        this.messages.error({ error: err }, err.code, TypesErrors.GENERIC_ERROR, {})
+        this.messages.error({ error: err }, err.code, TypesErrors.SEAT_CHANGE_WARN, {})
       },
       complete: () => {
+        this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
+        this.status = 2
       }
     });
 
   }
 
   asignateClass() {
-    // console.log('this.classTypethis.classType ' , this.classType)
+    // console.log
     let nameClass = ''
     switch (this.classType) {
       case 'FIRST_CLASS':
@@ -192,7 +195,6 @@ export class AmSeatPlaneComponent implements OnInit {
     }else{
       seat.subjectToSeatSelectionFee = null
     }
-    console.log(' **************************************************** seattt ', seat)
     return seat
   }
 

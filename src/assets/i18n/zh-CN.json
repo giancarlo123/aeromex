@@ -308,6 +308,13 @@
     "flyTitle": "航班",
     "boarding": "登机"
   },
+  "flightSummary": {
+    "flightResume": "我的航班包括什么？",
+    "flightInfo": "航班信息",
+    "infant": "带婴儿",
+    "whitoutSelection": "没有选择",
+    "seats": "座位"
+  },
   "seatReview": {
     "benefits" : {
       "premierOne.0": "180° 躺椅",
@@ -328,6 +335,10 @@
       "amPreferred": "AM 优先座位",
       "coach": "二等舱",
       "exitRow": "出口排"
+    },
+    "errorMsj":{
+      "seat_number_no_longer_available_1":"座位",
+      "seat_number_no_longer_available_2":" 已不再可选。请另选座位。"
     },
     "continue_save_time": "点击“继续”以节省时间，我们将为您选择座位 ",
     "review_your_seats": "核对您的座位",

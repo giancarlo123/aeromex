@@ -289,6 +289,13 @@
     "boarding": "搭乗",
     "not_eligible": "キオスクチェックインの対象外, カウンターへどうぞ"
   },
+  "flightSummary": {
+    "flightResume": "私のフライトには何が含まれていますか？",
+    "flightInfo": "フライト情報",
+    "infant": "幼児と",
+    "whitoutSelection": "選択なし",
+    "seats": "座席"
+  },
   "seatReview": {
     "benefits" : {
       "premierOne.0":  "180°リクライニングベッドシート",
@@ -308,6 +315,10 @@
       "amPreferred": "AM　お好み座席",
       "coach": "コーチキャビン",
       "exitRow": "出口の列"
+    },
+    "errorMsj":{
+      "seat_number_no_longer_available_1":"座席",
+      "seat_number_no_longer_available_2": " ご利用できなくなりました。他の座席をお選びください。"
     },
     "continue_save_time": "「続く」を押すと時間を節約できます。お座席は選択いたします ",
     "review_your_seats": "お座席の指定",

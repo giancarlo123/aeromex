@@ -6,10 +6,10 @@
     </div>
     <div class="px-2 header-title" [ngClass]="{'header-title-one': content === '', 'header-title': content != ''}">
       <p class="fs-22px" *ngIf="title!=''">{{title}}</p>
-      <p class="fs-18px opacity-60" *ngIf="content!=''">
+      <p class="fs-18px opacity-60" *ngIf=" title!='premier' && content > 0">
         <span>{{content | currency}}</span>
       </p>
-      <p class="fs-18px opacity-60" *ngIf="title=='premier' && content!= 0">
+      <p class="fs-18px opacity-60" *ngIf="title=='premier' && content== 'seatReview.unavailable'">
         <span>{{content | translate}}</span>
       </p>
     </div>

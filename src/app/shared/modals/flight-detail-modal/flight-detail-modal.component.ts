@@ -4,7 +4,6 @@ import {GlobalsService} from "@services/globals.service";
 import {PassengerService} from "@services/passenger.service";
 import {FlightSummary, Passenger} from "@app/models";
 import {CHECKIN_STATUS, FARES_FAMILY, TypeBagsWeight} from "@app/enums";
-import {SeatsService} from "@services/seats.service";
 import {SeatMap} from "@models/seatMap.model";
 
 @Component({
@@ -41,13 +40,10 @@ export class FlightDetailModalComponent implements OnInit {
     this.seatMap = this._global.getSeatMapInfo().find(map=> map.segment.segmentCode === this.segmentCode);
 
     this.prepareInfo();
-
-    //console.log("[COUNTBAGS]: ", this.countBags);
   }
 
   prepareInfo(): Array<{bags20: number, bags25:  number}> {
     return this.countBags = this.passengers.map(p=>{
-      // console.log("[SEATMAPS]: ", this.seatMap)
       const {seat, type} = this.getSeat(p,this.seatMap, this.segmentCode)
       return {
         bags20: this.getBagsCount(p, "20"),

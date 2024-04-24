@@ -1,35 +1,37 @@
 .Plane-B737-166 {
+  width: 100%;
+  height: 840px;
+
+  .plane{
   background: url("/assets/images/planes/B737-8 166.svg");
   background-size: 3500px;
   background-repeat: no-repeat;
   width: 100%;
   height: 4000px;
-  color: black;
   background-position: -1340px 120px;
+    padding-top: 750px;
+    padding-left: 260px;
 
-  .premier {
+    .premier {
     position: relative;
-    top: 160px;
     width: 350px;
-    height: 370px;
-    padding: 20px;
     gap: 8px;
     .prow{
       width: 300px;
-      height: 80px;
+      height: 100px;
     }
     .pseatL{
       background: url("/assets/images/seat/B-737-9-L-premier.svg");
       background-size: 65px;
       background-repeat: no-repeat;
-      font-size: 50px;
+      height: 60px;
       width: 60px;
     }
     .pseatR{
       background: url("/assets/images/seat/B-737-9-R-premier.svg");
       background-size: 65px;
       background-repeat: no-repeat;
-      font-size: 50px;
+      height: 60px;
       width: 60px;
     }
     .palinbnt{
@@ -40,10 +42,8 @@
 
   .amplus {
     position: relative;
-    top: 200px;
     width: 350px;
-    height: 290px;
-    padding: 20px;
+    padding-top: 20px;
     gap: 8px;
     .arow{
       width: 300px;
@@ -51,121 +51,115 @@
     }
     .aseatL{
       background: url("/assets/images/seat/B-737-L-amplus.svg");
-      background-size: 45px;
+      background-size: 40px;
       background-repeat: no-repeat;
-      font-size: 35px;
+      height: 60px;
       width: 40px;
     }
     .aseatC{
       background: url("/assets/images/seat/B-737-C-amplus.svg");
-      background-size: 40px;
+      background-size: 35px;
       background-repeat: no-repeat;
-      font-size: 35px;
+      height: 60px;
       width: 40px;
     }
     .aseatR{
       background: url("/assets/images/seat/B-737-R-amplus.svg");
-      background-size: 45px;
+      background-size: 40px;
       background-repeat: no-repeat;
-      font-size: 35px;
+      height: 60px;
       width: 40px;
     }
     .aalinbnt{
       justify-content: center;
-      padding-left: 50px;
+      padding-left: 60px;
     }
   }
 
   .preferred {
     position: relative;
-    top: 230px;
     width: 350px;
-    height: 300px;
-    padding: 0px 4px 0px 4px;
     gap: 8px;
     padding-top: 30px;
     .prrow{
       width: 330px;
-      height: 60px;
+      height: 82px;
+      padding-top: 30px;
     }
 
     .prseatL{
       background: url("/assets/images/seat/B-737-L-prefer.svg");
-      background-size: 45px;
+      background-size: 40px;
       background-repeat: no-repeat;
-      font-size: 35px;
+      height: 60px;
       width: 40px;
     }
     .prseatC{
       background: url("/assets/images/seat/B-737-C-prefer.svg");
-      background-size: 40px;
+      background-size: 35px;
       background-repeat: no-repeat;
-      font-size: 35px;
+      height: 60px;
       width: 40px;
     }
     .prseatR{
       background: url("/assets/images/seat/B-737-R-prefer.svg");
-      background-size: 45px;
+      background-size: 40px;
       background-repeat: no-repeat;
-      font-size: 35px;
+      height: 60px;
       width: 40px;
     }
     .pralinbnt{
       justify-content: center;
-      padding-left: 80px;
+      padding-left: 60px;
     }
   }
 
   .coachgen {
     position: relative;
-    top: 110px;
     width: 350px;
-    height: 1100px;
-    padding: 0px 4px 0px 4px;
     gap: 8px;
     .crow{
       width: 330px;
-      height: 80px;;
+      height: 82px;
+      padding-top: 20px;
     }
 
     .cseatL{
       background: url("/assets/images/seat/B-737-L-standar.svg");
-      background-size: 45px;
+      background-size: 40px;
       background-repeat: no-repeat;
-      font-size: 35px;
+      height: 60px;
       width: 40px;
     }
     .cseatC{
       background: url("/assets/images/seat/B-737-C-standar.svg");
-      background-size: 40px;
+      background-size: 35px;
       background-repeat: no-repeat;
-      font-size: 35px;
+      height: 60px;
       width: 40px;
     }
     .cseatR{
       background: url("/assets/images/seat/B-737-R-standar.svg");
-      background-size: 45px;
+      background-size: 40px;
       background-repeat: no-repeat;
-      font-size: 35px;
+      height: 60px;
       width: 40px;
     }
     .calinbnt{
       justify-content: center;
-      padding-left: 80px;
+      padding-left: 60px;
     }
   }
 
   .exit {
     position: relative;
-    top: 250px;
     width: 350px;
-    height: 210px;
-    padding: 0px 4px 0px 4px;
     gap: 8px;
 
     .erow{
       width: 330px;
-      height: 60px;
+      height: 130px;
+      padding-top: 70px;
     }
 
     .erow2{
@@ -175,28 +169,28 @@
     }
     .eseatL{
       background: url("/assets/images/seat/B-737-L-amplus.svg");
-      background-size: 45px;
+      background-size: 40px;
       background-repeat: no-repeat;
-      font-size: 35px;
+      height: 60px;
       width: 40px;
     }
     .eseatC{
       background: url("/assets/images/seat/B-737-C-amplus.svg");
-      background-size: 40px;
+      background-size: 35px;
       background-repeat: no-repeat;
-      font-size: 35px;
+      height: 60px;
       width: 40px;
     }
     .eseatR{
       background: url("/assets/images/seat/B-737-R-amplus.svg");
-      background-size: 45px;
+      background-size: 40px;
       background-repeat: no-repeat;
-      font-size: 35px;
+      height: 60px;
       width: 40px;
     }
     .ealinbnt{
       justify-content: center;
-      padding-left: 80px;
+      padding-left: 60px;
     }
   }
   //modal asientos
@@ -219,4 +213,12 @@
   .seatop{
     opacity: 0.2;
   }
+
+    .rownumber{
+      left: 140px;
+      color: black;
+      z-index: 999;
+      position: absolute;
+    }
+}
 }

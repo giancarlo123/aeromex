@@ -29,6 +29,7 @@
   "userBoardingPass": "Usar tu pase de abordar",
   "searchNow": "Buscar ahora",
   "scanNow": "Escanear ahora",
+  "startOver": "Volver a empezar ",
   "findYouPNR": "Encuentra tu código de reservación",
   "codeConfirmartion": "Código de confirmación",
   "pnrCompose": "Se compone de seis (6) caracteres.",
@@ -38,8 +39,6 @@
   "space": "Espacio",
   "close": "Cerrar",
   "accept": "Aceptar",
-  "startOver": "Volver a empezar",
-  "fightResume": "¿qué incluye mi vuelo?",
   "important": "Importante",
   "nextToCounter": "Para continuar con la documentación de tu equipaje acude a mostrador.",
   "goBack": "REGRESAR",
@@ -309,6 +308,13 @@
     "flyTitle": "Vuelo",
     "boarding": "Abordaje"
   },
+  "flightSummary":  {
+    "fightResume": "¿qué incluye mi vuelo?",
+    "fightInfo": "Información de Vuelo",
+    "infant": "con Infante",
+    "whitoutSelection":  "Sin selección",
+    "seats": "Asientos"
+  },
   "seatReview": {
     "benefits" : {
       "premierOne.0": "Asiento cama reclinable a 180°",
@@ -328,6 +334,10 @@
       "amPreferred": "Asientos Preferente",
       "coach": "Cabina Turista",
       "exitRow": "Salida de emergencia"
+    },
+    "errorMsj":{
+      "seat_number_no_longer_available_1": "El asiento ",
+      "seat_number_no_longer_available_2": " ya no está disponible. Favor de seleccionar otro asiento."
     },
     "continue_save_time": "Presiona CONTINUAR para ahorrar tiempo. Nosotros seleccionaremos el asiento por ti",
     "review_your_seats": "Revisa tus asientos",

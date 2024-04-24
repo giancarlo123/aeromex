@@ -307,6 +307,13 @@
     "flyTitle": "Voo",
     "boarding": "Embarque"
   },
+  "flightSummary": {
+    "flightResume": "O que inclui o meu voo?",
+    "flightInfo": "Informações do voo",
+    "infant": "com bebê",
+    "whitoutSelection": "Sem seleção",
+    "seats": "Assentos"
+  },
   "seatReview": {
     "benefits": {
       "premierOne.0": "assento-cama reclinável 180°",
@@ -326,6 +333,10 @@
       "amPreferred": "Assentos Preferenciais da AM",
       "coach": "Cabine da Classe Econômica",
       "exitRow": "Fileiras na saída de emergência"
+    },
+    "errorMsj":{
+      "seat_number_no_longer_available_1":"Assento",
+      "seat_number_no_longer_available_2":" não está mais disponível. Por favor, selecione outro assento."
     },
     "continue_save_time": "Pressione CONTINUAR para economizar tempo. Nós vamos selecionar o assento para você",
     "review_your_seats": "Reveja seus assentos",

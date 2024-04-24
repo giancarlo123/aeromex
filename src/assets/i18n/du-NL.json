@@ -363,6 +363,13 @@
     "flyTitle": "Vlucht",
     "boarding": "Benadering"
   },
+  "flightSummary":{
+    "flightResume": "Wat omvat mijn vlucht?",
+    "flightInfo": "Vluchtinformatie",
+    "infant": "met baby",
+    "whitoutSelection": "Geen selectie",
+    "seats": "Zitplaatsen"
+  },
   "seatReview": {
     "benefits" : {
      "premierOne.0": "180° verstelbare bedstoel",
@@ -382,6 +389,10 @@
       "amPreferred": "AM Stoelen van Voorkeur",
       "coach": "Coach Cabin",
       "exitRow": "Nooduitgang"
+    },
+    "errorMsj":{
+      "seat_number_no_longer_available_1": "Stoel",
+      "seat_number_no_longer_available_2": " is niet meer beschikbaar. Selecteer een andere stoel."
     },
     "continue_save_time": "Druk op DOORGAAN om tijd te besparen. Wij selecteren de stoel voor u",
     "review_your_seats": "Controleer uw stoelen",

@@ -1,259 +1,294 @@
 .Plane-B787-8 {
-  background: url("/assets/images/planes/B787-8.svg");
-  background-size: 4600px;
-  background-repeat: no-repeat;
   width: 100%;
-  height: 4450px;
-  color: black;
-  background-position: -1840px 50px;
+  height: 840px;
 
-  .premier{
-    position: relative;
-    top: 150px;
-    width: 430px;
-    height: 900px;
-    padding: 0px 4px 0px 4px;
-    gap: 8px;
+  .plane {
+    background: url("/assets/images/planes/B787-8.svg");
+    background-size: 4600px;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 4450px;
+    background-position: -1840px 50px;
+    padding-top: 750px;
+    padding-left: 250px;
 
-    .prow{
-      width: 430px;
-      height: 110px;
-      /*border-style: solid;
-      border-width: 5px;
-      border-color: red;*/
-    }
-    .prowtop{
-      padding-top: 190px;
-    }
-
-    .prowtop1{
-      padding-top: 115px;
-    }
-    .pseatL{
-      background: url("/assets/images/seat/B-787-8-L-premier.svg");
-      background-size: 50px;
-      background-repeat: no-repeat;
-      font-size: 70px;
-      width: 50px;
-    }
-    .pseatR{
-      background: url("/assets/images/seat/B-787-8-R-premier.svg");
-      background-size: 50px;
-      background-repeat: no-repeat;
-      font-size: 70px;
-      width: 50px;
-    }
-    .palinbnt{
-      justify-content: center;
-      padding-left: 55px;
-    }
-    .palinbntrow5{
-      justify-content: center;
-      padding-left: 154px;
-    }
-  }
-
-  .amplus{
-    position: relative;
-    top: 220px;
-    width: 430px;
-    height: 140px;
-    padding: 0px 4px 0px 4px;
-    gap: 8px;
-
-    .arow{
-      width: 430px;
-      height: 60px;
-    }
-    .aseatL{
-      background: url("/assets/images/seat/B-737-L-amplus.svg");
-      background-size: 30px;
-      background-repeat: no-repeat;
-      font-size: 35px;
-      width: 30px;
-    }
-    .aseatC{
-      background: url("/assets/images/seat/B-737-C-amplus.svg");
-      background-size: 27px;
-      background-repeat: no-repeat;
-      font-size: 35px;
-      width: 30px;
-    }
-    .aseatR{
-      background: url("/assets/images/seat/B-737-R-amplus.svg");
-      background-size: 30px;
-      background-repeat: no-repeat;
-      font-size: 35px;
-      width: 30px;
-    }
-    .aalinbnt{
-      justify-content: center;
-      padding-left: 70px;
-    }
-
-  }
-    .preferred{
+    .premier {
       position: relative;
-      top: 300px;
       width: 430px;
-      height: 630px;
-      padding: 0px 4px 0px 4px;
       gap: 8px;
 
-      .prrow{
+      .prow {
         width: 430px;
-        height: 60px;
+        height: 110px;
+        /*border-style: solid;
+        border-width: 5px;
+        border-color: red;*/
       }
 
-      .prseatL{
+      .prowtop {
+        padding-top: 190px;
+        height: 180px;
+      }
+
+      .prowtop1 {
+        padding-top: 115px;
+        height: 350px;
+      }
+
+      .pseatL {
+        background: url("/assets/images/seat/B-787-8-L-premier.svg");
+        background-size: 50px;
+        background-repeat: no-repeat;
+        height: 90px;
+        width: 50px;
+      }
+
+      .pseatR {
+        background: url("/assets/images/seat/B-787-8-R-premier.svg");
+        background-size: 50px;
+        background-repeat: no-repeat;
+        height: 90px;
+        width: 50px;
+      }
+
+      .palinbnt {
+        justify-content: center;
+        padding-left: 55px;
+      }
+
+      .palinbntrow5 {
+        justify-content: center;
+        padding-left: 154px;
+      }
+    }
+
+    .amplus {
+      position: relative;
+      width: 430px;
+      gap: 8px;
+
+      .arow {
+        width: 430px;
+        height: 65px;
+      }
+
+      .aseatL {
+        background: url("/assets/images/seat/B-737-L-amplus.svg");
+        background-size: 30px;
+        background-repeat: no-repeat;
+        height: 35px;
+        width: 30px;
+      }
+
+      .aseatC {
+        background: url("/assets/images/seat/B-737-C-amplus.svg");
+        background-size: 27px;
+        background-repeat: no-repeat;
+        height: 35px;
+        width: 30px;
+      }
+
+      .aseatR {
+        background: url("/assets/images/seat/B-737-R-amplus.svg");
+        background-size: 30px;
+        background-repeat: no-repeat;
+        height: 35px;
+        width: 30px;
+      }
+
+      .aalinbnt {
+        justify-content: center;
+        padding-left: 70px;
+      }
+
+    }
+
+    .preferred {
+      position: relative;
+      width: 430px;
+      gap: 8px;
+
+      .prrow {
+        width: 430px;
+        height: 65px;
+      }
+
+      .prseatL {
         background: url("/assets/images/seat/B-737-L-prefer.svg");
         background-size: 30px;
         background-repeat: no-repeat;
-        font-size: 35px;
+        height: 35px;
         width: 30px;
       }
-      .prseatC{
+
+      .prseatC {
         background: url("/assets/images/seat/B-737-C-prefer.svg");
         background-size: 27px;
         background-repeat: no-repeat;
-        font-size: 35px;
+        height: 35px;
         width: 30px;
       }
-      .prseatR{
+
+      .prseatR {
         background: url("/assets/images/seat/B-737-R-prefer.svg");
         background-size: 30px;
         background-repeat: no-repeat;
-        font-size: 35px;
+        height: 35px;
         width: 30px;
       }
-      .pralinbnt{
+
+      .pralinbnt {
         justify-content: center;
         padding-left: 70px;
       }
     }
 
-  .coachgen{
-    position: relative;
-    top: 360px;
-    width: 430px;
-    height: 800px;
-    padding: 0px 4px 0px 4px;
-    gap: 8px;
-
-    .crow{
+    .coachgen {
+      position: relative;
       width: 430px;
-      height: 60px;
+      gap: 8px;
+
+      .crow {
+        width: 430px;
+        height: 65px;
+      }
+
+      .crowA {
+        width: 430px;
+        height: 65px;
+        padding-bottom: 50px;
+        padding-top: 240px;
+        padding-left: 90px;
+      }
+
+      .crowB {
+        width: 430px;
+        height: 65px;
+        padding-left: 30px;
+      }
+
+      .crowC {
+        width: 430px;
+        height: 65px;
+        padding-left: 90px;
+      }
+
+      .calinbntrowsep {
+        justify-content: center;
+        padding-left: 154px;
+      }
+
+      .cseatL {
+        background: url("/assets/images/seat/B-737-L-standar.svg");
+        background-size: 30px;
+        background-repeat: no-repeat;
+        height: 35px;
+        width: 30px;
+      }
+
+      .cseatC {
+        background: url("/assets/images/seat/B-737-C-standar.svg");
+        background-size: 27px;
+        background-repeat: no-repeat;
+        height: 35px;
+        width: 30px;
+      }
+
+      .cseatR {
+        background: url("/assets/images/seat/B-737-R-standar.svg");
+        background-size: 30px;
+        background-repeat: no-repeat;
+        height: 35px;
+        width: 30px;
+      }
+
+      .calinbnt {
+        justify-content: center;
+        padding-left: 70px;
+      }
     }
 
-    .crowA{
+    .exit {
+      position: relative;
       width: 430px;
-      height: 60px;
-      padding-bottom: 200px;
-      padding-left: 90px;
-    }
-    .crowB{
-      width: 430px;
-      height: 60px;
-      padding-left: 30px;
-    }
-    .crowC{
-      width: 430px;
-      height: 60px;
-      padding-left: 90px;
+      gap: 8px;
+
+      .erow {
+        width: 430px;
+        height: 65px;
+      }
+
+      .erow2 {
+        width: 430px;
+        height: 65px;
+      }
+
+      .eseatL {
+        background: url("/assets/images/seat/B-737-L-amplus.svg");
+        background-size: 30px;
+        background-repeat: no-repeat;
+        height: 35px;
+        width: 30px;
+      }
+
+      .eseatC {
+        background: url("/assets/images/seat/B-737-C-amplus.svg");
+        background-size: 27px;
+        background-repeat: no-repeat;
+        height: 35px;
+        width: 30px;
+      }
+
+      .eseatR {
+        background: url("/assets/images/seat/B-737-R-amplus.svg");
+        background-size: 30px;
+        background-repeat: no-repeat;
+        height: 35px;
+        width: 30px;
+      }
+
+      .ealinbnt {
+        justify-content: center;
+        padding-left: 70px;
+      }
     }
 
-    .calinbntrowsep{
-      justify-content: center;
-      padding-left: 154px;
+    //modal asientos
+    .premiermodal {
+      background: rgba(82, 21, 252, 1);
     }
 
-    .cseatL{
-      background: url("/assets/images/seat/B-737-L-standar.svg");
-      background-size: 30px;
-      background-repeat: no-repeat;
-      font-size: 35px;
-      width: 30px;
+    .amplusmodal {
+      background: rgba(3, 92, 247, 1);
     }
-    .cseatC{
-      background: url("/assets/images/seat/B-737-C-standar.svg");
-      background-size: 27px;
-      background-repeat: no-repeat;
-      font-size: 35px;
-      width: 30px;
-    }
-    .cseatR{
-      background: url("/assets/images/seat/B-737-R-standar.svg");
-      background-size: 30px;
-      background-repeat: no-repeat;
-      font-size: 35px;
-      width: 30px;
-    }
-    .calinbnt{
-      justify-content: center;
-      padding-left: 70px;
-    }
-  }
 
-  .exit{
-    position: relative;
-    top: 540px;
-    width: 430px;
-    height: 60px;
-    padding: 0px 4px 0px 4px;
-    gap: 8px;
-    .erow{
-      width: 430px;
-      height: 60px;
+    .preferredmodal {
+      background: rgba(1, 113, 151, 1);
     }
-    .erow2{
-      width: 430px;
-      height: 60px;
-    }
-    .eseatL{
-      background: url("/assets/images/seat/B-737-L-amplus.svg");
-      background-size: 30px;
-      background-repeat: no-repeat;
-      font-size: 35px;
-      width: 30px;
-    }
-    .eseatC{
-      background: url("/assets/images/seat/B-737-C-amplus.svg");
-      background-size: 27px;
-      background-repeat: no-repeat;
-      font-size: 35px;
-      width: 30px;
-    }
-    .eseatR{
-      background: url("/assets/images/seat/B-737-R-amplus.svg");
-      background-size: 30px;
-      background-repeat: no-repeat;
-      font-size: 35px;
-      width: 30px;
-    }
-    .ealinbnt{
-      justify-content: center;
-      padding-left: 70px;
-    }
-  }
 
-  //modal asientos
-  .premiermodal{
-    background: rgba(82, 21, 252, 1);
+    .coachgenmodal {
+      background: rgba(73, 61, 58, 1);
+    }
+
+    .exitmodal {
+      background: rgba(3, 92, 247, 1);
+    }
+
+    //SEAT DISABLE
+    .seatop {
+      opacity: 0.2;
+    }
   }
-  .amplusmodal{
-    background: rgba(3, 92, 247, 1);
+  .rownumber{
+    left: 120px;
+    color: black;
+    z-index: 999;
+    position: absolute;
   }
-  .preferredmodal{
-    background: rgba(1, 113, 151, 1);
-  }
-  .coachgenmodal{
-    background: rgba(73, 61, 58, 1);
-  }
-  .exitmodal{
-    background: rgba(3, 92, 247, 1);
-  }
-  //SEAT DISABLE
-  .seatop{
-    opacity: 0.2;
+  .rownumber2{
+    left: 270px;
+    color: black;
+    z-index: 999;
+    position: absolute;
   }
 }

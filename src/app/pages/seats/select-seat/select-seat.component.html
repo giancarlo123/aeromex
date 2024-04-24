@@ -4,7 +4,8 @@
     <div class="header bg-white am-main-size">
       <div class="px-2 am-header-class">
         <div class="d-flex">
-          <div class="nav-counter"> {{indexSegment}} {{ 'seatReview.of' | translate}}  {{reservation.segments.length}} </div>
+          <div class="nav-counter"> {{indexSegment}} {{ 'seatReview.of' | translate}} {{reservation.segments.length}}
+          </div>
           <div class="nav-trip"> {{selectedTrip.departureAirport}} -> {{selectedTrip.arrivalAirport}}</div>
           <div class="px-2 header-picker border-am-left">
             <a class="button-picker" (click)="validateShowDiv('nav')" data-bs-toggle="collapse" role="button" href="#id"
@@ -20,7 +21,7 @@
     <div class="p-4 class-properties collapse am-collade am-background-color" id="id" aria-labelledby="id"
       data-parent="#rateBox">
       <div class="am-content-options" *ngFor="let reservatio of reservation.segments; let i = index">
-        <div class="d-flex am-nav-div" >
+        <div class="d-flex am-nav-div">
           <div class="nav-counter"> {{i+1}} {{ 'seatReview.of' | translate}} {{reservation.segments.length}} </div>
           <div class="nav-trip"> {{reservatio.departureAirport}} -> {{reservatio.arrivalAirport}}</div>
         </div>
@@ -59,11 +60,10 @@
 </nav>
 
 
-<section>
-  <!--<div id="airplane" #airplane> -->
-    <div class="am-seat-view">
-      <app-am-scroll [scrollSpeed]="1.5">
-        <div [ngClass]="{
+<!--<div id="airplane" #airplane> -->
+<div class="am-seat-view">
+  <app-am-scroll [scrollSpeed]="1.5" [forceScroll]="true">
+    <div [ngClass]="{
                 'Plane-B737-180': airplane === 'P180',
                 'Plane-B737-166': airplane === 'P166',
                 'Plane-B737-9': airplane === 'P7379',
@@ -71,44 +71,43 @@
                 'Plane-B787-8': airplane === 'P7878',
                 'Plane-B787-9': airplane === 'P7879'
                 }">
-          <div class="d-flex flex-column plane" *ngIf="seatMapSections && seatMapSections">
-            <app-am-map-plane [airplane]='airplane' [seatDiv]='row' [index]="i"
-              *ngFor="let row of seatMapSections ; index as i"></app-am-map-plane>
-          </div>
-        </div>
-        </app-am-scroll>
-        <div class="am-class-boxes" id="rateBox">
-          <!-- <app-am-seat-circle classType="EXIT"></app-am-seat-circle>
+      <div class="plane" *ngIf="seatMapSections">
+        <app-am-map-plane [airplane]='airplane' [seatDiv]='row' [index]="i"
+          *ngFor="let row of seatMapSections ; index as i"></app-am-map-plane>
+      </div>
+    </div>
+  </app-am-scroll>
+  <div class="am-class-boxes" id="rateBox">
+    <!-- <app-am-seat-circle classType="EXIT"></app-am-seat-circle>
             <app-am-seat-circle name="A2" classType="PREMIER"></app-am-seat-circle>
             <app-am-seat-circle name="A3" classType="PLUS"></app-am-seat-circle> -->
-          <div *ngIf="seatMap" class="text-am-dark-gray fs-18px am-name-airplane">
-            {{ seatMap.name }}
-          </div>
-
-          <app-booking-class-boxes [id]="'premier'" [amClass]="'premier'">
-
-          </app-booking-class-boxes>
-          <app-booking-class-boxes [id]="'amplus'" [amClass]="'amplus'">
-
-          </app-booking-class-boxes>
-          <app-booking-class-boxes [id]="'preferred'" [amClass]="'preferred'">
-
-          </app-booking-class-boxes>
-          <app-booking-class-boxes [id]="'exitrow'" [amClass]="'exitrow'">
-
-          </app-booking-class-boxes>
-          <app-booking-class-boxes [id]="'default'" [amClass]="'default'">
-
-          </app-booking-class-boxes>
-        </div>
+    <div *ngIf="seatMap" class="text-am-dark-gray fs-18px am-name-airplane">
+      {{ seatMap.name }}
     </div>
 
-</section>
+    <app-booking-class-boxes [id]="'premier'" [amClass]="'premier'">
+
+    </app-booking-class-boxes>
+    <app-booking-class-boxes [id]="'amplus'" [amClass]="'amplus'">
+
+    </app-booking-class-boxes>
+    <app-booking-class-boxes [id]="'preferred'" [amClass]="'preferred'">
+
+    </app-booking-class-boxes>
+    <app-booking-class-boxes [id]="'exitrow'" [amClass]="'exitrow'">
+
+    </app-booking-class-boxes>
+    <app-booking-class-boxes [id]="'default'" [amClass]="'default'">
+
+    </app-booking-class-boxes>
+  </div>
+</div>
 
 <div id="Bloquear" *ngIf="showDiv==true"></div>
 <footer class="fs-26px am-footer">
   <div class="footer-passengers am-footer-he  am-footer-class">
-    {{'bagsSelection.table.headers.passenger' | translate}} {{nextPosition + 1}} {{ 'seatReview.of' | translate}} {{passengers.length}}
+    {{'bagsSelection.table.headers.passenger' | translate}} {{nextPosition + 1}} {{ 'seatReview.of' | translate}}
+    {{passengers.length}}
   </div>
   <div class="main footer-current-passengers am-footer-he ">
     <div class="header bg-white am-footer-list">

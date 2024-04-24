@@ -26,11 +26,17 @@ export class AmImageComponent implements OnInit {
 
   ngOnInit(): void {
     if (this.name) {
-      const imgResp = Destinations.findDestination(this.name);
-  
-      const imageCMS = JSON.parse(imgResp?.media);
-  
-      this.urlCMS = 'https://cert-am-kiosk.amlab7.com' + imageCMS[0].image;
+    let image = this.validateCMSImage(this.name);
+    if(image) {
+      this.urlCMS = image;
+      this.hasCms = true;
+    }
+    else {
+        this.hasCms = false;
+        this.hasLocal = true
+
+      }
+
       this.url = 'assets/images/lugares/'+ this.name+'_large.png';
       this.urlDefault = 'assets/images/lugares/default.jpg';
       this.hasCms = true;
@@ -48,6 +54,24 @@ export class AmImageComponent implements OnInit {
   onErrorLocal(event) {
     this.hasLocal = false
     this.hasCms = false;
+  }
+
+  validateCMSImage(cityCode: string): string {
+    let ulrImage = null;
+    const imgResp = Destinations.findDestination(cityCode);
+    let imageCMS = null;
+    if(imgResp) {
+      imageCMS = JSON.parse(imgResp?.media);
+    }
+    let image = '';
+    if (imageCMS && imageCMS.length > 0) {
+      image = imageCMS[0]?.image
+      if(image) {
+        ulrImage = `https://cert-am-kiosk.amlab7.com${imageCMS[0].image}`;
+      }
+    }
+    return ulrImage
+
   }
 
 }

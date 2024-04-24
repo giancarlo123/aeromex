@@ -6,44 +6,10 @@ import {Component, Input, OnInit, EventEmitter, Output, ViewChild, ElementRef, A
   styleUrls: ['./am-scroll.component.scss']
 })
 export class AmScrollComponent implements AfterViewInit {
-  /*@Input() flow = "";
-  @Input() isDisbaleContinue = false;
-  @Input() showAddToCar = false;
-  @Input() showBack = false;
-  @Input() showContinue = false;
-  @Input() showTotal = false;
-  @Input() textContinue = 'CONTINUE';
-  @Input() textOnBack = 'GO BACK';
-  @Input() theme = 'am-theme-ligth';
-  @Input() weightBag = false;
 
-  @Output() private addToCar: EventEmitter<any>;
-  @Output() private back: EventEmitter<any>;
-  @Output() private continue: EventEmitter<any>;
-
-  constructor() {
-    this.addToCar = new EventEmitter();
-    this.back = new EventEmitter();
-    this.continue = new EventEmitter();
-  }
-
-  ngOnInit(): void {
-  }
-
-  onBack(): void {
-    this.back.emit();
-  }
-
-  onContinue(): void {
-    this.continue.emit();
-  }
-
-  onAddToCar(): void {
-    this.addToCar.emit();
-  }
-  */
-
+  
   @Input() scrollSpeed: number = 1;
+  @Input() forceScroll: boolean = false;
   @Output() scrolled = new EventEmitter<number>();
   @ViewChild('scrollContainer') scrollContainer!: ElementRef;
   showScroll:boolean = false
@@ -70,7 +36,7 @@ export class AmScrollComponent implements AfterViewInit {
 
   initShowScroll(){
     const {offsetHeight,scrollHeight} = this.scrollContainer.nativeElement
-    if(offsetHeight < scrollHeight){
+    if((offsetHeight < scrollHeight) || this.forceScroll){
       this.showScroll = true;
       this.offsetWidth = this.getLeftMargin(this.scrollContainer.nativeElement,0,false);
     }

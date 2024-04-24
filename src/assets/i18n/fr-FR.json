@@ -288,6 +288,13 @@
     "flyTitle": "Vol",
     "boarding": "Abordaje"
   },
+  "flightSummary":{
+    "flightResume": "Que comprend mon vol?",
+    "flightInfo": "Informations de vol",
+    "infant": "avec bébé",
+    "whitoutSelection": "Aucune sélection",
+    "seats": "Sièges"
+  },
   "seatReview": {
     "benefits": {
       "premierOne.0": "siège de lit inclinable à 180°",
@@ -307,6 +314,10 @@
       "amPreferred": "Sièges préférentiels AM",
       "coach": "Cabine Principale",
       "exitRow": "Rangée adjacente aux issues"
+    },
+    "errorMsj":{
+      "seat_number_no_longer_available_1":"Ce siège",
+      "seat_number_no_longer_available_2":" n'est plus disponible. Veuillez sélectionner un siège différent."
     },
     "continue_save_time": "Appuyez sur CONTINUER pour gagner du temps. Nous sélectionnerons le siège pour vous",
     "review_your_seats": "Vérifiez vos sièges",

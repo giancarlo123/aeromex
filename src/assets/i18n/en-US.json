@@ -307,6 +307,13 @@
     "flyTitle": "Flight",
     "boarding": "Boarding"
   },
+  "flightSummary": {
+    "flightResume": "What does my flight include?",
+    "flightInfo": "Flight Information",
+    "infant": "with Infant",
+    "whitoutSelection": "No selection",
+    "seats": "Seats"
+  },
   "seatReview": {
     "benefits": {
       "premierOne.0": "180° reclining bed seat",
@@ -326,6 +333,10 @@
       "amPreferred": "AM Preferred Seats",
       "coach": "Coach Cabin",
       "exitRow": "Exit Row"
+    },
+    "errorMsj":{
+      "seat_number_no_longer_available_1":  "Seat",
+      "seat_number_no_longer_available_2":  " is no longer available. Please select a different seat."
     },
     "continue_save_time": "Press CONTINUE to save time. We will select the seat for you",
     "review_your_seats": "Review your seats",
