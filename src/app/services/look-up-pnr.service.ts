@@ -88,15 +88,40 @@ export class LookUpPnrService {
   }
 
   private redirectCases(reservation: Reservation) {
-    if (validateIropsFlow(reservation) && this._adminService.admin.showIrops) {
+    if (showIropCancel(reservation) && this._adminService.admin.showIrops) {
+      const modalRef = this.modalService.open(IropsonoElegibleModalComponent,
+        {
+          centered: true,
+          size: 'lg',
+          backdrop : 'static',
+          keyboard : false,
+        });
+
+      return '/pnr-lookup';
+    }
+    else if (showIropDeleyed(reservation) && this._adminService.admin.showIrops) {
+      const modalRef = this.modalService.open(IropsAfectedNoKioskComponent,
+        {
+          centered: true,
+          size: 'lg',
+          backdrop : 'static',
+          keyboard : false,
+        });
+      
+      return '/pnr-lookup';
+    }
+    else if (validateIropsFlow(reservation) && this._adminService.admin.showIrops) {
       this._globalService.setReservation(reservation);
 
       return '/srIrops/iropsView';
-    } else if (this.validationChildAlone(reservation)) {
+    }
+    else if (this.validationChildAlone(reservation)) {
       return '/notice-child';
-    } else if (reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
+    }
+    else if (reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
       return '/notice-boardingpass';
-    } else {
+    }
+    else {
       return  '/flight-info';
     }
   }

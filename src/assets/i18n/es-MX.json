@@ -942,7 +942,7 @@
       "selectFFProgram": "Selecciona tu programa de viajero frecuente",
       "invalidSelectFFProgram": "Esta información es requerida,  favor de ingresarla.",
       "enterFFNumber": "Ingresa tu número de pasajero frecuente",
-      "enterFFNumberComplete": "Ingresa tu número de pasajero frecuente (De 5 a 12 dígitos)",
+      "enterFFNumberComplete": "Ingresa tu número de pasajero frecuente(5-12 dígitos)",
       "enterFFCorporateNumber": "Agrega tu número corporativo (opcional)",
       "invalidNumber": "Número de viajero frecuente inválido",
       "invalidNumber.5_12_msg": "De 5 a 12 dígitos",

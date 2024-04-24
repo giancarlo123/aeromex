@@ -288,6 +288,7 @@
       "selectFFProgram": "Selecteer het Frequent Flyer Programma",
       "invalidSelectFFProgram": "Deze informatie is vereist, voer deze in.",
       "enterFFNumber": "Voer het Programmanummer in",
+      "enterFFNumberComplete": "Voer uw frequent flyer-nummer in (5 tot 12 cijfers)",
       "enterFFCorporateNumber": "Voeg uw ondernemingsnummer toe (optioneel)",
       "invalidNumber": "Onjuist Frequent Flyer Nummer",
       "invalidNumber.5_12_msg": "5 - 12 cijfers vereist",
