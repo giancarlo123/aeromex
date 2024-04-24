@@ -6,8 +6,8 @@
 'prowtop10': classrow === 'FIRST_CLASS' && (seatDiv2.code === '10'),
 'arow': classrow === 'AM_PLUS',
 'prrow': classrow === 'PREFERRED',
-'crow': classrow === 'COACH' && seatDiv2.zone === undefined,
-'crowA': classrow === 'COACH' && seatDiv2.zone === 'A',
+'crow': classrow === 'COACH',
+'crowA': classrow === 'COACH' && (seatDiv2.code === '22'),
 'crowB': classrow === 'COACH' && (seatDiv2.code === '32'),
 'crowC': classrow === 'COACH' && (seatDiv2.code === '33'),
 'erow': classrow === 'EXIT_ROW',
@@ -16,6 +16,7 @@
   <div class="d-flex flex-row" *ngIf="seatDiv2 && seatDiv2.seats._collection">
     <p class="rownumber">{{seatDiv2.code}}</p>
     <p *ngIf="airplane === 'P7879'" class="rownumber2">{{seatDiv2.code}}</p>
+    <p *ngIf="airplane === 'P7878'" class="rownumber2">{{seatDiv2.code}}</p>
     <app-am-seat-plane  [airplane]='airplane' [classType]='classrow' [seatDiv3]='row' [index]="i"  *ngFor="let row of seatDiv2.seats._collection ; index as i"></app-am-seat-plane>
   </div>
 </div>
