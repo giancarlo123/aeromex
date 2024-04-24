@@ -363,6 +363,13 @@
     "flyTitle": "Vlucht",
     "boarding": "Benadering"
   },
+  "flightSummary":{
+    "flightResume": "Wat omvat mijn vlucht?",
+    "flightInfo": "Vluchtinformatie",
+    "infant": "met baby",
+    "whitoutSelection": "Geen selectie",
+    "seats": "Zitplaatsen"
+  },
   "seatReview": {
     "benefits" : {
      "premierOne.0": "180° verstelbare bedstoel",

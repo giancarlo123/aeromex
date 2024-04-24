@@ -307,6 +307,13 @@
     "flyTitle": "Voo",
     "boarding": "Embarque"
   },
+  "flightSummary": {
+    "flightResume": "O que inclui o meu voo?",
+    "flightInfo": "Informações do voo",
+    "infant": "com bebê",
+    "whitoutSelection": "Sem seleção",
+    "seats": "Assentos"
+  },
   "seatReview": {
     "benefits": {
       "premierOne.0": "assento-cama reclinável 180°",
