@@ -87,9 +87,9 @@ export class BagMapper {
 
   mapCarryOnBagRquest(resevation: Reservation): CartRequestPNRInt {
     const selected = resevation.passengers/*.filter(x => x.id)*/
-    .filter((p) => p.checkinSelected)
+    .filter((p) => p.checkinSelected && p.id && p.bagStackCarryon?.length > 0 )
     .map((p) => {
-      console.log("[BookedTraveler]: ", p.carryOnChecked, p.isCarryOnDroppedOff)
+      console.log("[BookedTraveler]: ", p)
       return {
         _meta: {
           class: 'BookedTraveler',
