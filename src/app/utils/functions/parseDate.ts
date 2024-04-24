@@ -185,9 +185,11 @@ function scheduleChange(flightSummaryParam: FlightSummary, location: string) {
   const {departureDateTime, isDomestic} = flightSummaryParam;
   const now = moment().local(true);
   const departureDateTimeMoment = moment(departureDateTime);
-  const hour: number = isDomestic ? 3: 4;
-  const dateInitValue = moment(departureDateTimeMoment).add(-hour, "hours");
-  const dateEndValue = moment(departureDateTimeMoment).add(isDomestic ? -45 : -1, isDomestic ? "hours" : "minutes");
+  const hour: number = -(isDomestic ? 3: 4);
+  const endhour: number = -(isDomestic ? 45 : 1)
+  const endUnit = isDomestic ? "minutes" : "hour";
+  const dateInitValue = moment(departureDateTimeMoment).add(hour, "hours");
+  const dateEndValue = moment(departureDateTimeMoment).add(endhour, endUnit);
   const hostKiosk =  window.location.host;
   let validHostKiosk = true; //LOCAL
   if(!environment.isCert) {
