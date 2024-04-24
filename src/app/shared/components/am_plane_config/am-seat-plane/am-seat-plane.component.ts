@@ -144,7 +144,7 @@ export class AmSeatPlaneComponent implements OnInit {
   }
 
   asignateClass() {
-    // console.log('this.classTypethis.classType ' , this.classType)
+    // console.log
     let nameClass = ''
     switch (this.classType) {
       case 'FIRST_CLASS':
