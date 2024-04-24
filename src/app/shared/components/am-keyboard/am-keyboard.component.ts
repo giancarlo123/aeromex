@@ -98,8 +98,20 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
       if (!nextKey) {
         nextKey = formKeys[0];
       }
+      let nextHtml = document.getElementById(nextKey);
+      if(!nextHtml){
+        for (let index = currentKey - 1; index > 0; index--) {
+          nextKey = formKeys[index];
+          nextHtml = document.getElementById(nextKey);
+          if(nextHtml){
+            break;
+          }else if(index == 1){
+            nextKey = formKeys[0];
+            nextHtml = document.getElementById(nextKey);
+          }
+        }
+      }
       const nextControl = this.currentFormCtr.parent.get(nextKey);
-      const nextHtml = document.getElementById(nextKey);
       console.log('con NextKey', nextControl, nextKey, nextHtml);
       const el = document.getElementById(nextKey)
       const typeEl = el.dataset?.type || el.getAttribute('type')
