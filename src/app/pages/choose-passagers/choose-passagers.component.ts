@@ -111,7 +111,7 @@ export class ChoosePassagersComponent implements OnInit {
     }
 
     this._urlService.previousUrl$.subscribe(url => {
-      url = url === '/menuPassengerSelection' ? '/flight-info' : url;
+      url = url === '/menuPassengerSelection' ? '/flight-info' : '/flight-info' ;
       this.previousUrl = url;
     });
   }
