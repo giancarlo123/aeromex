@@ -307,6 +307,13 @@
     "flyTitle": "Flight",
     "boarding": "Boarding"
   },
+  "flightSummary": {
+    "flightResume": "What does my flight include?",
+    "flightInfo": "Flight Information",
+    "infant": "with Infant",
+    "whitoutSelection": "No selection",
+    "seats": "Seats"
+  },
   "seatReview": {
     "benefits": {
       "premierOne.0": "180° reclining bed seat",

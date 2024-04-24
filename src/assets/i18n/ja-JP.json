@@ -289,6 +289,13 @@
     "boarding": "搭乗",
     "not_eligible": "キオスクチェックインの対象外, カウンターへどうぞ"
   },
+  "flightSummary": {
+    "flightResume": "私のフライトには何が含まれていますか？",
+    "flightInfo": "フライト情報",
+    "infant": "幼児と",
+    "whitoutSelection": "選択なし",
+    "seats": "座席"
+  },
   "seatReview": {
     "benefits" : {
       "premierOne.0":  "180°リクライニングベッドシート",
