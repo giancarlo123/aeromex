@@ -288,6 +288,13 @@
     "flyTitle": "Vol",
     "boarding": "Abordaje"
   },
+  "flightSummary":{
+    "flightResume": "Que comprend mon vol?",
+    "flightInfo": "Informations de vol",
+    "infant": "avec bébé",
+    "whitoutSelection": "Aucune sélection",
+    "seats": "Sièges"
+  },
   "seatReview": {
     "benefits": {
       "premierOne.0": "siège de lit inclinable à 180°",

@@ -38,8 +38,6 @@
   "space": "Espacio",
   "close": "Cerrar",
   "accept": "Aceptar",
-  "startOver": "Volver a empezar",
-  "fightResume": "¿qué incluye mi vuelo?",
   "important": "Importante",
   "nextToCounter": "Para continuar con la documentación de tu equipaje acude a mostrador.",
   "goBack": "REGRESAR",
@@ -308,6 +306,13 @@
     "bagSelect": "Documenta o pesa equipaje",
     "flyTitle": "Vuelo",
     "boarding": "Abordaje"
+  },
+  "flightSummary":  {
+    "fightResume": "¿qué incluye mi vuelo?",
+    "fightInfo": "Información de Vuelo",
+    "infant": "con Infante",
+    "whitoutSelection":  "Sin selección",
+    "seats": "Asientos"
   },
   "seatReview": {
     "benefits" : {

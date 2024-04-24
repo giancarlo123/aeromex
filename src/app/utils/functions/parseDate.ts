@@ -196,8 +196,9 @@ function scheduleChange(flightSummaryParam: FlightSummary, location: string) {
     validHostKiosk = hostKiosk == 'localhost:4200' || hostKiosk.includes('kiosk-am-ui-v2.aero-phoenix');
   }
   let disable  = false;
-  if (location === 'MEX' && !validHostKiosk){
-    if (!now.isBetween(dateInitValue, dateEndValue)){
+  if (location === 'MEX' && environment.production){
+    const isBetween = now.isBetween(dateInitValue, dateEndValue)
+    if (isBetween === false){
       disable = true;
     }
   }

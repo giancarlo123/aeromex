@@ -308,6 +308,13 @@
     "flyTitle": "航班",
     "boarding": "登机"
   },
+  "flightSummary": {
+    "flightResume": "我的航班包括什么？",
+    "flightInfo": "航班信息",
+    "infant": "带婴儿",
+    "whitoutSelection": "没有选择",
+    "seats": "座位"
+  },
   "seatReview": {
     "benefits" : {
       "premierOne.0": "180° 躺椅",
