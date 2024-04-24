@@ -4,6 +4,7 @@
   </div>
   <div class="AmInputForm-input" >
       <input
+          [id]="formControlName"
           [formControl]="textControl"
           autocomplete="off"
           class="form-control"
@@ -14,6 +15,7 @@
           type="text"
           (click)="openModalList()"
           [readOnly]="readOnly"
+          data-type="selectAm"
       >
   </div>
   <app-icon-form-correct

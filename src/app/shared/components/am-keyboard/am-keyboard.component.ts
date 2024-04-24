@@ -62,13 +62,28 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
       if(!nextKey) {
         nextKey = formKeys[0];
       }
+      let nextHtml = document.getElementById(nextKey);
+      if(!nextHtml){
+        for (let index = currentKey + 1; index < formKeys.length; index++) {
+          nextKey = formKeys[index];
+          nextHtml = document.getElementById(nextKey);
+          if(nextHtml){
+            break;
+          }else if(index == formKeys.length - 1){
+            nextKey = formKeys[0];
+            nextHtml = document.getElementById(nextKey);
+          }
+        }
+      }
       const nextControl = this.currentFormCtr.parent.get(nextKey);
-      const nextHtml = document.getElementById(nextKey);
       console.log('con NextKey', nextControl, nextKey, nextHtml);
       const el = document.getElementById(nextKey)
-      const typeEl = el.getAttribute('type')
-      if(typeEl === 'radio' || typeEl === 'checkbox') {
+      const typeEl = el.dataset?.type || el.getAttribute('type')
+      if(typeEl === 'radio' || typeEl === 'checkbox' || typeEl === 'selectAm') {
         this.keboardServ.destroy(true);
+        if(typeEl === 'selectAm'){
+          el.click();
+        }
       }
       el.focus()
     }
@@ -87,9 +102,12 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
       const nextHtml = document.getElementById(nextKey);
       console.log('con NextKey', nextControl, nextKey, nextHtml);
       const el = document.getElementById(nextKey)
-      const typeEl = el.getAttribute('type')
-      if(typeEl === 'radio' || typeEl === 'checkbox') {
+      const typeEl = el.dataset?.type || el.getAttribute('type')
+      if(typeEl === 'radio' || typeEl === 'checkbox'|| typeEl === 'selectAm') {
         this.keboardServ.destroy(true);
+        if(typeEl === 'selectAm'){
+          el.click();
+        }
       }
       el.focus()
     }

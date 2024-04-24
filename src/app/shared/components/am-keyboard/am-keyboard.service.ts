@@ -110,4 +110,8 @@ export class AmKeyboardService {
     this.divRoot.style.display = 'none';
     this.isShow = false;
   }
+
+  next(){
+    this.keyboardRef?.instance?.onNext();
+  }
 }
