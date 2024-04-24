@@ -56,8 +56,8 @@ export class FlightInfoComponent implements OnInit {
   @ViewChild('imageRef ', { static: false }) imageRef: ElementRef;
   TimerEnum = TimerEnum;
   boarding: string = null;
-  show24Format: boolean =  environment.show24Format;
-  departureDateTime:Date;
+  show24Format: boolean = environment.show24Format;
+  departureDateTime: Date;
   constructor(
     private router: Router,
     private traslateService: TranslateService,
@@ -104,7 +104,7 @@ export class FlightInfoComponent implements OnInit {
 
       this.flight = `${this.flightSummary.flightNumber}`
       this.showMessageGroudAndTSA()
-      this.boarding =  this.flightSummary.boardingTime;
+      this.boarding = this.flightSummary.boardingTime;
     }
     this.departureDateTime = this.flightSummary.departureDateTime;
     this.status = this.flightSummary.flightStatus.replace('_', ' ')
@@ -132,7 +132,18 @@ export class FlightInfoComponent implements OnInit {
       this.global.setReservation(this.reservation)
       this.router.navigate(['/pax/usPerson/questionUsPerson'])
     } else {
-      this.router.navigate(['/choose-passagers'])
+      if (this.reservation.flightSummary.isDomestic == false) {
+        this.passengersList.forEach(element => {
+          if (element.timaticInfo?.status != "OK TO BOARD") {
+            element.missingCheckinRequiredFields.push('VISA_REQUIRED')
+            element.internationFlow = new InternationFlow(element.missingCheckinRequiredFields);
+          }
+        });
+        this.global.setReservation(this.reservation)
+        this.router.navigate(['/choose-passagers'])
+      } else {
+        this.router.navigate(['/choose-passagers'])
+      }
     }
   }
 
