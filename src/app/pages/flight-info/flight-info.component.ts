@@ -132,18 +132,18 @@ export class FlightInfoComponent implements OnInit {
       this.global.setReservation(this.reservation)
       this.router.navigate(['/pax/usPerson/questionUsPerson'])
     } else {
-      if (this.reservation.flightSummary.isDomestic == false) {
-        this.passengersList.forEach(element => {
-          if (element.timaticInfo?.status != "OK TO BOARD") {
-            element.missingCheckinRequiredFields.push('VISA_REQUIRED')
-            element.internationFlow = new InternationFlow(element.missingCheckinRequiredFields);
-          }
-        });
-        this.global.setReservation(this.reservation)
+      // if (this.reservation.flightSummary.isDomestic == false) {
+      //   this.passengersList.forEach(element => {
+      //     if (element.timaticInfo?.status != "OK TO BOARD") {
+      //       element.missingCheckinRequiredFields.push('VISA_REQUIRED')
+      //       element.internationFlow = new InternationFlow(element.missingCheckinRequiredFields);
+      //     }
+      //   });
+      //   this.global.setReservation(this.reservation)
+      //   this.router.navigate(['/choose-passagers'])
+      // } else {
         this.router.navigate(['/choose-passagers'])
-      } else {
-        this.router.navigate(['/choose-passagers'])
-      }
+      // }
     }
   }
 
