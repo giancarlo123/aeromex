@@ -518,6 +518,11 @@ function getTextError(id){
           title:'errorMsj.baggageOverweightLimit.title',
           text:'errorMsj.baggageOverweightLimit.description'
         }
+        ,
+        [TypesErrors.SEAT_CHANGE_WARN]:{
+          title:'seatReview.errorMsj.seat_number_no_longer_available_1',
+          text:'seatReview.errorMsj.seat_number_no_longer_available_2'
+        }
     }
     return errors[id] || '';
 }

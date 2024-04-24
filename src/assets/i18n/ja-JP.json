@@ -309,6 +309,10 @@
       "coach": "コーチキャビン",
       "exitRow": "出口の列"
     },
+    "errorMsj":{
+      "seat_number_no_longer_available_1":"座席",
+      "seat_number_no_longer_available_2": " ご利用できなくなりました。他の座席をお選びください。"
+    },
     "continue_save_time": "「続く」を押すと時間を節約できます。お座席は選択いたします ",
     "review_your_seats": "お座席の指定",
     "select_seats": "複数の座席選択",

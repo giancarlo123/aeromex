@@ -288,6 +288,7 @@
       "selectFFProgram": "Selecteer het Frequent Flyer Programma",
       "invalidSelectFFProgram": "Deze informatie is vereist, voer deze in.",
       "enterFFNumber": "Voer het Programmanummer in",
+      "enterFFNumberComplete": "Voer uw frequent flyer-nummer in (5 tot 12 cijfers)",
       "enterFFCorporateNumber": "Voeg uw ondernemingsnummer toe (optioneel)",
       "invalidNumber": "Onjuist Frequent Flyer Nummer",
       "invalidNumber.5_12_msg": "5 - 12 cijfers vereist",
@@ -381,6 +382,10 @@
       "amPreferred": "AM Stoelen van Voorkeur",
       "coach": "Coach Cabin",
       "exitRow": "Nooduitgang"
+    },
+    "errorMsj":{
+      "seat_number_no_longer_available_1": "Stoel",
+      "seat_number_no_longer_available_2": " is niet meer beschikbaar. Selecteer een andere stoel."
     },
     "continue_save_time": "Druk op DOORGAAN om tijd te besparen. Wij selecteren de stoel voor u",
     "review_your_seats": "Controleer uw stoelen",

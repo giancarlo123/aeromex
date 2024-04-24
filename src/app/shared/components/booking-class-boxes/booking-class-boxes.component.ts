@@ -71,7 +71,7 @@ export class BookingClassBoxesComponent implements OnInit {
     switch (this.id) {
       case 'premier':
         this.title = 'Premier';
-        this.content = 'seatReview.unavailable';
+        this.content = 0//'seatReview.unavailable';
         this.image = '../../../assets/images/premier/am-premier-Icon.svg';
         this.images = [{ url: '../../../assets/images/Group.svg' }, { url: '../../../assets/images/premier/seat.svg' }, { url: '../../../assets/images/premier/am-premier-Icon.svg' }, { url: '../../../assets/images/premier/am-subtract.svg' }]
         this.check = true;

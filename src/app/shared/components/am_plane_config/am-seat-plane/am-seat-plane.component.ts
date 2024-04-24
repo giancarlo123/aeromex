@@ -132,7 +132,7 @@ export class AmSeatPlaneComponent implements OnInit {
         }
       },
       error: err => {
-        this.messages.error({ error: err }, err.code, TypesErrors.GENERIC_ERROR, {})
+        this.messages.error({ error: err }, err.code, TypesErrors.SEAT_CHANGE_WARN, {})
       },
       complete: () => {
       }
