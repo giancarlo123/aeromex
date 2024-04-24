@@ -322,7 +322,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   onContinue() {
     if (this.weight <= this.limitWeight)  {
       if(this.finalPassenger === this.currentPassenger) {
-        if (this.getLastPassengers() === undefined) {;
+        if (this.getLastPassengers() === undefined) {
           this.saveData();
         }else{
           this.saveBagCarryOn();
