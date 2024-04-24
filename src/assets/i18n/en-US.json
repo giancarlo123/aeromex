@@ -327,6 +327,10 @@
       "coach": "Coach Cabin",
       "exitRow": "Exit Row"
     },
+    "errorMsj":{
+      "seat_number_no_longer_available_1":  "Seat",
+      "seat_number_no_longer_available_2":  " is no longer available. Please select a different seat."
+    },
     "continue_save_time": "Press CONTINUE to save time. We will select the seat for you",
     "review_your_seats": "Review your seats",
     "select_seats": "Select seats",

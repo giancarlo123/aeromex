@@ -382,6 +382,10 @@
       "coach": "Coach Cabin",
       "exitRow": "Nooduitgang"
     },
+    "errorMsj":{
+      "seat_number_no_longer_available_1": "Stoel",
+      "seat_number_no_longer_available_2": " is niet meer beschikbaar. Selecteer een andere stoel."
+    },
     "continue_save_time": "Druk op DOORGAAN om tijd te besparen. Wij selecteren de stoel voor u",
     "review_your_seats": "Controleer uw stoelen",
     "select_seats": "Selecteer stoelen",
