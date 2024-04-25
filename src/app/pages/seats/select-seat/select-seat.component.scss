@@ -254,8 +254,11 @@ footer {
 }
 
 .am-panel-table{
+  position: absolute;
   background-color: #fff;
   width: 720px;
+  z-index: 1000;
+  bottom: 110px;
 }
 .am-border{
   margin-left: 15px;
