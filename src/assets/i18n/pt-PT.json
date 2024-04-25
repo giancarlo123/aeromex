@@ -538,14 +538,14 @@
   },
   "visa": {
     "infoPass": "Informações de",
-    "revInfoVisa": "Por favor, revise e complete as informações necessárias.",
+    "revInfoVisa": "Por favor, verifique e complete as informações necessárias",
     "subTitle": "Informações de visto",
     "checkNotVisa": "Não tenho um visto de viagem",
     "checkVisa": "Tenho um visto eletrônico eTA",
     "type": "Tipo",
     "numberVisa": "Número do visto",
     "broadcastDate": "Data de emissão",
-    "expirationDate": "Data de expiração",
+    "expirationDate": "Data de validade",
     "issuingCity": "Cidade de emissão",
     "destinationCountry": "País de destino"
   },
@@ -575,13 +575,13 @@
     "noMatchResult": "Nenhum País Correspondente",
     "issuing": {
       "title": "País Emissor do Passaporte",
-      "subtitle": "Insira o país emissor",
-      "notice": "Selecione o país emissor na lista abaixo"
+      "subtitle": "Digite o país de emissão",
+      "notice": "Selecione o país de emissão abaixo"
     },
     "nacionality": {
       "title": "Nacionalidade",
-      "subtitle": "Insira nacionalidade",
-      "notice": "Selecione a nacionalidade na lista abaixo"
+      "subtitle": "Digite a nacionalidade",
+      "notice": "Selecione a nacionalidade abaixo"
     },
     "country": {
       "title": "País Com Exigência de Visto",
@@ -590,8 +590,8 @@
     },
     "residence": {
       "title": "País de residência",
-      "subtitle": "Digite o país de residência",
-      "notice": "Selecione abaixo o país de residência"
+      "subtitle": "Digite seu país de residência",
+      "notice": "Selecione o país de residência abaixo"
     }
   },
   "modalSelectRelation": {
@@ -685,13 +685,13 @@
       "review": "Revisar os dados de"
     },
     "contactInformation": {
-      "contactEmail": "Esta informação é obrigatória, por favor insira.",
-      "contactPhone": "Esta informação é obrigatória, por favor insira."
+      "contactEmail": "Esta informação é obrigatória, por favor, digite-a",
+      "contactPhone": "Esta informação é obrigatória, por favor, digite-a"
     },
     "residence": {
       "residence_country": "País de residência",
       "review": "Revisar os dados de",
-      "revInfoVisa": "Revise e preencha as informações necessárias."
+      "revInfoVisa": "Por favor, verifique e complete as informações necessárias"
     },
     "passport": {
       "indications": "Insira os dados do seu passaporte de forma mais rápida, fácil e segura, apenas digitalizando-o.",
@@ -721,7 +721,7 @@
       "female": "Feminino",
       "ktn": "KTN Number",
       "date_of_birth": "Data de Nascimento",
-      "expirationDate": "Data de expiração"
+      "expirationDate": "Data de validade"
     },
     "visa": {
       "type": "Tipo",
@@ -731,7 +731,7 @@
       "issuingCity": "Cidade de Emissão do Visto",
       "destinationCountry": "País Com Exigência de Visto",
       "infoPass": "Revisar os dados de",
-      "revInfoVisa": "Revise e preencha as informações necessárias.",
+      "revInfoVisa": "Por favor, verifique e complete as informações necessárias",
       "subTitle": "Informações Sobre o Visto",
       "checkNotVisa": "Eu não tenho um Travel VISA para fornecer",
       "checkVisa": "Eu tenho um visto eletrônico eTA",
@@ -832,8 +832,8 @@
     "notHaveAvailableFlights": "Desculpa, não é possível realocar seu itinerário com os voos disponíveis no momento.",
     "toChangeYourFlight": "Para mudar seu voo, continue com seu Check-in. Por favor, compareça no balcão.",
     "toSelectNewFlight": "Para escolher um novo voo, compareça no balcão.",
-    "IropsonoElegibleModal.title": "",
-    "IropsonoElegibleModal.subTitle": "",
+    "IropsonoElegibleModal.title": "Seu itinerário foi cancelado",
+    "IropsonoElegibleModal.subTitle": "Para designar um novo voo, dirija-se ao balcão ou ligue para nosso Call Center no número +52 (55) 51334000",
     "IropsBannerButton.title": "",
     "IropsBannerChngeYourFlight": "",
     "errorIropsKiosk": "",
@@ -937,7 +937,7 @@
   "frequent-flyer": {
     "listPassenger": {
       "title": "Programa de passageiro frequente",
-      "subtitle": "Escolha os passageiros que deseja incluir no programa de passageiro frequente",
+      "subtitle": "Escolha os passageiros que você deseja adicionar ao programa de passageiro frequente",
       "header.table.colum1": "Passageiros",
       "header.table.colum2": "Programa de passageiro frequente",
       "header.table.colum3": "Modificar",
@@ -1041,12 +1041,12 @@
     "point3": "3- Uma vez preenchido o formulário deverá apresentá-lo no balcão."
   },
   "videoScanner": {
-    "wait": "Coloque seu passaporte no scanner localizado na parte inferior",
+    "wait": "Coloque seu passaporte no leitor na parte inferior",
     "scannerPassport": "Escaneando passaporte",
     "verifiedPassport": "Passaporte verificado",
     "errorPassport": "Erro ao verificar seu passaporte",
     "manualPassport": "Ou você também pode preencher o formulário manualmente",
-    "enterManually": "DIGITE MANUALMENTE",
-    "enterError": "TENTAR NOVAMENTE"
+    "enterManually": "DIGITE-O MANUALMENTE",
+    "enterError": "TENTE NOVAMENTE"
   }
 }

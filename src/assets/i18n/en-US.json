@@ -520,7 +520,7 @@
   },
   "visa": {
     "infoPass": "Information about",
-    "revInfoVisa": "Please review and complete the required information.",
+    "revInfoVisa": "Please check and complete the information required",
     "subTitle": "Visa Information",
     "checkNotVisa": "I do not have a travel VISA",
     "checkVisa": "I have an eTA electronic VISA",
@@ -557,13 +557,13 @@
     "noMatchResult": "No matching country",
     "issuing": {
       "title": "Passport Issuing Country",
-      "subtitle": "Enter issuing country",
-      "notice": "Select issuing country from below"
+      "subtitle": "Enter the issue country",
+      "notice": "Select below the issue country"
     },
     "nacionality": {
       "title": "Nationality",
       "subtitle": "Enter nationality",
-      "notice": "Select nationality from below"
+      "notice": "Select below the nationality"
     },
     "country": {
       "title": "Visa Applicable Country",
@@ -617,7 +617,7 @@
   "paxForms": {
     "destinationAddress": {
       "addressDestination": "This information is required, please enter it.",
-      "campoAlfanumerico": "Alphanumeric field between 1 and 30 characters",
+      "campoAlfanumerico": "Alphanumerical field between 1 and 30 characters",
       "campoAlfanumerico5": "5 character number field",
       "destinationoFAddress": "Destination address",
       "please_check_info_and_complete_contact": "Please provide your contact information.",
@@ -662,8 +662,8 @@
       "scan_passport": "Scan passport",
       "capture_passport": "Enter data manually",
       "step-scan-passport": "Scanning passport",
-      "step-success-scan-passport": "Success",
-      "step-error-scan-passport": "Error",
+      "step-success-scan-passport": "Verified passport",
+      "step-error-scan-passport": "Error in your passport verification",
       "info-success-title": "Verified passport",
       "info-no-verified-title": "Passport not verified",
       "info-success-content-text": "Your passport has been scanned successfully and now it is a verified passport, ",
@@ -685,7 +685,7 @@
       "nationality": "Nationality"
     },
     "contactInformation": {
-      "contactEmail": "This information is required, please enter it.",
+      "contactEmail": "This information is required. Please enter it",
       "contactPhone": "This information is required, please enter it."
     },
     "visa": {
@@ -704,7 +704,7 @@
     },
     "emergency-contact": {
       "emergency_info_mandatory": "Mandatory",
-      "alfanumerico": "Alphanumeric field between 1 and 30 characters"
+      "alfanumerico": "Alphanumerical field between 1 and 30 characters"
     },
     "timatic": {
       "countryResidence": "Country of residence",
@@ -862,8 +862,8 @@
     "notHaveAvailableFlights": "We are sorry! At this moment, we do not have available flights to reassign your itinerary.",
     "toChangeYourFlight": "To change your flight or continue with your check-in, please go to a counter.",
     "toSelectNewFlight": "To select a new flight, please go to a counter.",
-    "IropsonoElegibleModal.title": "Tu itinerario ha sido cancelado",
-    "IropsonoElegibleModal.subTitle": "Para asignarte un nuevo vuelo, por favor acude a mostrador o comunícate a nuestro Call Center al +52 (55) 51334000.",
+    "IropsonoElegibleModal.title": "Your itinerary has been cancelled",
+    "IropsonoElegibleModal.subTitle": "To assign you a new flight, please go to a counter or call our Call Center at +52 (55) 51334000",
     "IropsBannerButton.title": "Cambiar vuelo",
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo",
     "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador.",
@@ -965,10 +965,10 @@
   },
   "frequent-flyer": {
     "listPassenger": {
-      "title": "Frequent flyer program",
-      "subtitle": "Choose the passengers you want to enter the frequent flyer program",
+      "title": "Frequent flier program",
+      "subtitle": "Select the passengers you want to enter in the frequent flier program",
       "header.table.colum1": "Passengers",
-      "header.table.colum2": "Frequent flyer program",
+      "header.table.colum2": "Frequent flier program",
       "header.table.colum3": "Modify",
       "no.frequent.flyer.mumber": "There is no frequent flyer number",
       "add": "Add",
@@ -1070,10 +1070,10 @@
     "point3": "3- Once the form is completed, you must present it at the counter."
 },
 "videoScanner": {
-  "wait": "Place your passport on the scanner located at the bottom",
+  "wait": "Place your passport on the scanner found in the lower part",
   "scannerPassport": "Scanning passport",
-  "verifiedPassport": "Passport verified",
-  "errorPassport": "Error verifying your passport",
+  "verifiedPassport": "Verified passport",
+  "errorPassport": "Error in your passport verification",
   "manualPassport": "Or you can also fill out the form manually",
   "enterManually": "ENTER MANUALLY",
   "enterError": "TRY AGAIN"

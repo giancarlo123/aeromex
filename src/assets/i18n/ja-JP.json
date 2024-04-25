@@ -541,14 +541,14 @@
   },
   "visa": {
     "infoPass": "の情報",
-    "revInfoVisa": "ご確認の上，下記の項目を完成させてください。",
+    "revInfoVisa": "请检查并填写所需信息！",
     "subTitle": "VISA情報",
     "checkNotVisa": "私は旅行ビザを持っていない",
     "checkVisa": "私は電子旅行認可を持っています \"eTA\"",
     "type": "タイプ",
     "numberVisa": "VISA番号",
     "broadcastDate": "VISA発行日",
-    "expirationDate": "有効期限",
+    "expirationDate": "有效期截止日期",
     "issuingCity": "VISAが発行された市",
     "destinationCountry": "VISA対象国"
   },
@@ -578,13 +578,13 @@
     "noMatchResult": "一致する国がありません",
     "issuing": {
       "title": "旅券発行国",
-      "subtitle": "発行国を入力",
-      "notice": "発行国を選択"
+      "subtitle": "输入加入国家/地区",
+      "notice": "选择下面的加入国家/地区"
     },
     "nacionality": {
       "title": "国籍",
-      "subtitle": "国籍を入力",
-      "notice": "国籍を選択"
+      "subtitle": "输入国籍",
+      "notice": "选择下面的国籍"
     },
     "country": {
       "title": "VISA対象国",
@@ -593,8 +593,8 @@
     },
     "residence": {
       "title": "居住国",
-      "subtitle": "居住国を入力",
-      "notice": "国を選択"
+      "subtitle": "输入居住国家/地区",
+      "notice": "在下面选择您的居住国家/地区"
     }
   },
   "modalSelectRelation": {
@@ -674,7 +674,7 @@
     "destinationAddress": {
       "addressDestination": "この情報は必須です。",
       "cityDestination": "メキシコの都市を入力してください",
-      "campoAlfanumerico": "1 ～ 30 文字の英数字フィールド",
+      "campoAlfanumerico": "1-30 个字符之间的字母数字字段",
       "campoAlfanumerico5": "5文字の数字フィールド",
       "destinationoFAddress": "目的地 での住所",
       "please_check_info_and_complete_contact": "連絡先情報を入力してください",
@@ -688,23 +688,23 @@
     "review": "の情報"
     },
     "contactInformation": {
-      "contactEmail": "この情報は必須です。",
-      "contactPhone": "この情報は必須です。"
+      "contactEmail": "此信息为必填项，请输入！",
+      "contactPhone": "此信息为必填项，请输入！"
     },
     "residence": {
       "residence_country": "居住国",
       "review": "の情報",
-      "revInfoVisa": "必要な情報を確認して記入してください。"
+      "revInfoVisa": "请检查并填写所需信息！"
     },
     "passport": {
       "indications": "パスポートをスキャンするだけで、より速く、より簡単に、より安全にパスポート情報を入力することができます",
       "scan_passport": "パスポートをスキャンする ",
       "capture_passport": "データを手動で入力する ",
       "step-scan-passport": "パスポートのスキャン",
-      "step-success-scan-passport": "パスポート確認済み",
-      "step-error-scan-passport": "Error al verficar tu pasaporte",
+      "step-success-scan-passport": "已验证护照",
+      "step-error-scan-passport": "验证护照时出错",
       "info-success-title": "パスポート確認済み",
-      "info-no-verified-title": "パスポート未確認",
+      "info-no-verified-title": "已验证护照",
       "info-success-content-text": " パスポートはスキャンされ確認済みとなりましたので、",
       "info-success-content-text-strong": "搭乗手続きが迅速に行えます",
       "info-success-content-text2": "情報が不正確な場合は、パスポートを再度スキャンすることができます",
@@ -724,17 +724,17 @@
       "female": "女性",
       "ktn": "KTN Number",
       "date_of_birth": "生年月日",
-      "expirationDate": "有効期限"
+      "expirationDate": "有效期截止日期"
     },
     "visa":{
       "type": "タイプ",
       "numberVisa": "VISA番号",
       "broadcastDate": "VISA発行日",
-      "expirationDate": "有効期限",
+      "expirationDate": "有效期截止日期",
       "issuingCity": "VISAが発行された市",
       "destinationCountry": "VISA対象国",
       "infoPass": "の情報",
-      "revInfoVisa": "必要な情報を確認して記入してください。",
+      "revInfoVisa": "请检查并填写所需信息！",
       "subTitle": "VISA情報",
       "checkNotVisa": "私は旅行ビザを持っていない",
       "checkVisa": "私は電子旅行認可を持っています eTA",
@@ -747,7 +747,7 @@
     },
     "emergency-contact":{
       "emergency_info_mandatory" : "必須",
-      "alfanumerico": "1 ～ 30 文字の英数字フィールド"
+      "alfanumerico": "1-30 个字符之间的字母数字字段"
     }
   },
   "usPerson": {
@@ -843,8 +843,8 @@
     "notHaveAvailableFlights": "ご迷惑をおかけして申し訳ございません。現在、リルート可能なフライトがございません。",
     "toChangeYourFlight": "フライトのご変更、またはチェックインの続行をご希望の場合は、カウンターまでお越しください。",
     "toSelectNewFlight": "新しいフライトを選択するには、カウンターまでお越しください。",
-    "IropsonoElegibleModal.title": "旅程がキャンセルされました",
-    "IropsonoElegibleModal.subTitle": "新しいフライトを割り当てるには、カウンターに行くか、コールセンター +52 (55) 51334000 までご連絡ください。",
+    "IropsonoElegibleModal.title": "您的行程已取消。",
+    "IropsonoElegibleModal.subTitle": "请前往柜台或致电 +52 (55) 51334000 联系呼叫中心，我们将为您分配新航班。",
     "IropsBannerButton.title": "Cambiar vuelo",
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo",
     "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador.",
@@ -949,12 +949,12 @@
   },
   "frequent-flyer":{
     "listPassenger":{
-      "title": "常連客プログラムを選択",
-      "subtitle": "マイレージプログラムに登録する乗客を選択してください。",
+      "title": "飞行常客",
+      "subtitle": "选择您想要加入飞行常客计划的乘客",
       "header.table.colum1": "乗客",
-      "header.table.colum2": "マイレージプログラム",
-      "header.table.colum3": "変更",
-      "no.frequent.flyer.mumber": "フリークエントフライヤー番号がありません",
+      "header.table.colum2": "飞行常客",
+      "header.table.colum3": "修改",
+      "no.frequent.flyer.mumber": "没有飞行常客号码",
       "add": "追加",
       "edit": "編集"
     },
@@ -963,7 +963,7 @@
       "invalidSelectFFProgram": "",
       "enterFFNumber": "プログラム番号を入力",
       "enterFFNumberComplete": "プログラム番号を入力 予想の5-12桁",
-      "enterFFCorporateNumber": "法人番号を追加します (オプション)",
+      "enterFFCorporateNumber": "添加您的公司号码（非必填项）",
       "invalidNumber": "無効な常連客番号",
       "invalidNumber.5_12_msg": "予想の5-12桁",
       "invalidNumber.8_msg": "予想された8桁",
@@ -1053,12 +1053,12 @@
     "point3": "3- フォームに記入したら、カウンターで提出する必要があります。"
   },
   "videoScanner": {
-    "wait": "パスポートを下部にあるスキャナーに置いてください",
+    "wait": "请将您的护照放在底部的读卡器上！",
     "scannerPassport": "パスポートをスキャンしています",
-    "verifiedPassport": "パスポートが確認されました",
-    "errorPassport": "パスポートの確認中にエラーが発生しました",
-    "manualPassport": "または、手動でフォームに入力することもできます",
-    "enterManually": "手動で入力",
-    "enterError": "再試行"
+    "verifiedPassport": "已验证护照",
+    "errorPassport": "验证护照时出错",
+    "manualPassport": "或者您也可以手动填写表格",
+    "enterManually": "手动输入",
+    "enterError": "再试一次"
   }
 }
