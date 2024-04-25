@@ -30,7 +30,8 @@
       </div>
       <div class="am-popover-button-seat" (click)="validateCost()">
         <button class="am-button-seat text-am-white-seat rounded-pill fs-20px bg-red border-0" (click)="validateCost()" style="color: white;">
-          {{cost | currency}}
+          <span *ngIf="cost > 0">{{cost | currency}}</span>
+          <span *ngIf="cost == 0">{{'seatReview.optionBtnSelection' | translate}}</span>
         </button>
       </div>
     </div>

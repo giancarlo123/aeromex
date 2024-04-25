@@ -5,6 +5,7 @@ import { WrapperIropsComponent } from './wrapperIrops/wrapperIrops.component';
 import { NewFlightComponent } from './NewFlight/NewFlight.component';
 import { SelectNewFlightComponent } from './select-new-flight/select-new-flight.component';
 import { ReviewConfirmComponent } from './reviewConfirm/reviewConfirm.component';
+import { ConfirmationComponent } from './confirmation/confirmation.component';
 const routes: Routes = [
   {
     path: 'iropsView',
@@ -26,6 +27,10 @@ const routes: Routes = [
     path: 'reviewConfirm',
     component: ReviewConfirmComponent
   },
+  {
+    path: 'confirmation',
+    component: ConfirmationComponent
+  }
 ];
 
 @NgModule({
