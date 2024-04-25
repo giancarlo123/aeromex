@@ -71,7 +71,7 @@ export class AmSeatPlaneComponent implements OnInit {
     this.passengers = this._passengerService.getPassengerSelection();
     this.reservation = pnrLookUp[0];
   }
-
+  // subjectToSeatSelectionFee
   ngOnInit(): void {
     this.selectedTrip = this.global.getSelectedTrip();
     this.currentPassenger = this._passengerService.getCurrentPassenger();
@@ -80,6 +80,7 @@ export class AmSeatPlaneComponent implements OnInit {
         this.segmentSelected = segment
       }
     });
+    let seatSelectionFee
     this.name = this.seatDiv3.code;
     this.column = this.seatDiv3.column;
     this.row = this.seatDiv3.row;
@@ -87,7 +88,13 @@ export class AmSeatPlaneComponent implements OnInit {
       this.cost = this.segmentSelected.seatMap[this.name].choice.currency.total
       this.type = this.segmentSelected.seatMap[this.name].choice.type
     } else {
-      this.cost = 0
+      if (this.segmentSelected.seatMap[this.name] && this.segmentSelected.seatMap[this.name].choice && this.segmentSelected.seatMap[this.name].choice.subjectToSeatSelectionFee) {
+        seatSelectionFee = this.segmentSelected.seatSelectionFee
+        this.segmentSelected.seatMap[this.name].choice.currency = seatSelectionFee
+        this.cost = this.segmentSelected.seatMap[this.name].choice.currency.total
+      } else {
+        this.cost = 0
+      }
     }
     if (this.segmentSelected.seatMap[this.name].status == 'UNAVAILABLE') {
       this.status = 2
@@ -100,15 +107,15 @@ export class AmSeatPlaneComponent implements OnInit {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
     let seatAsignated = this.generateSeatSelected();
     let indexSeat
-    if (this.currentPassenger.seats.length > 0 ) {
+    if (this.currentPassenger.seats.length > 0) {
       this.currentPassenger.seats.forEach((seat, index) => {
         if (seat.segmentCode == this.selectedTrip.segmentCode) {
           indexSeat = index
         }
       });
-      if(indexSeat != undefined){
+      if (indexSeat != undefined) {
         this.currentPassenger.seats[indexSeat] = seatAsignated
-      }else{
+      } else {
         this.currentPassenger.seats.push(seatAsignated)
       }
 
@@ -172,7 +179,7 @@ export class AmSeatPlaneComponent implements OnInit {
   }
 
   generateSeatSelected() {
-    let seat :any = {
+    let seat: any = {
       "_meta": this.segmentSelected.seatMap[this.name].choice._meta,
       "code": this.segmentSelected.seatMap[this.name].code,
       "type": this.segmentSelected.seatMap[this.name].type,
@@ -192,7 +199,7 @@ export class AmSeatPlaneComponent implements OnInit {
           seat.status = 1
         }
       }
-    }else{
+    } else {
       seat.subjectToSeatSelectionFee = null
     }
     return seat
