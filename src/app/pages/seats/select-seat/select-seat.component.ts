@@ -17,6 +17,7 @@ import { Passenger } from '@app/models/passenger.model';
 import { Segment } from '@app/models/cart/segment.model';
 import { Reservation } from '@app/models';
 import { Subject, BehaviorSubject } from "rxjs";
+
 @Component({
   selector: 'app-select-seat',
   templateUrl: './select-seat.component.html',
@@ -26,7 +27,7 @@ export class SelectSeatComponent implements OnInit {
   // passengers: Array<BookedTravelerInt> = [];
   selectedTrip: Segment;
   airplaneMap: null | SeatmapCollectionInt = null;
-  seatMap: null | SeatAirplanes;
+  seatMap: any;
   seatMapsInt: null | SeatMapsInt;
   seatMapSections: Array<SeatmapSectionInt> = [];
   finalAMapSec: Array<SeatmapSectionInt> = [];
@@ -60,7 +61,7 @@ export class SelectSeatComponent implements OnInit {
     private seatsServ: SeatsService,
     private global: GlobalsService,
     private messages: MessagesService,
-    private passengerSelect: PassengerService
+    private passengerSelect: PassengerService,
   ) {
     this.showDiv = false;
     this.navTab = false;
@@ -72,6 +73,7 @@ export class SelectSeatComponent implements OnInit {
     this.passengerSelect.setPositionCurrentPassenger(0)
     this.reservation = this.global.reservation;
     this.selectedTrip = this.global.getSelectedTrip();
+    this.seatMap = this.global.getSeatMapInfo()
     const cartId = this.global.getPNRLookup()[0].flightSummary.cartId;
     this.setSiteMap(cartId);
     this.passengers = this.passengerSelect.getPassengerSelection();
@@ -180,6 +182,49 @@ export class SelectSeatComponent implements OnInit {
     });
     return false
   }
+
+  validateTypeSeat(seat, segment) {
+    if(seat.length = 0){
+      return ""
+    }
+    let seatMaps
+    this.seatMap.forEach(seatMapp => {
+      if (seatMapp.segment.segmentCode == segment.segmentCode) {
+        seatMaps = seatMapp
+      }
+    });
+    let seatDistributionCollection = seatMaps.seatDistributionCollection.seatDistributions
+    let response: any
+    seatDistributionCollection.map(x => {
+      x.columns.map(y => {
+        if (y.code == seatMaps?.seatMap[seat.code]?.column) {
+          response = { code: y.code, type: y.seatCharacteristics }
+        }
+      })
+    })
+    if (response.type != null)
+      response.type = response.type[0]
+    response = this.asignateTypeSeat(response)
+    return response
+  }
+
+  asignateTypeSeat(response) {
+    let text = null;
+    switch (response.type) {
+      case 'Aisle':
+        text = 'seatReview.aisle'
+        break;
+      case 'Window':
+        text = 'seatReview.window'
+        break;
+
+      default:
+        text = 'seatReview.middle'
+        break;
+    }
+    return text
+  }
+
 }
 
 // todo: Seleccionar diferentes segmetos
