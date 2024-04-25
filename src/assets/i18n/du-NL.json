@@ -275,11 +275,11 @@
   },
   "frequent-flyer": {
     "listPassenger": {
-      "title": "Selecteer het Frequent Flyer Programma",
-      "subtitle": "Kies de passagiers die u wilt laten deelnemen aan het frequent flyer-programma",
+      "title": "Frequent Flyer-programma",
+      "subtitle": "Kies de passagiers die je wilt invoeren in het Frequent Flyer-programma",
       "header.table.colum1": "Passagiers",
-      "header.table.colum2": "Selecteer het Frequent Flyer Programma",
-      "header.table.colum3": "Bewerken",
+      "header.table.colum2": "Frequent Flyer-programma",
+      "header.table.colum3": "Aanpassen",
       "no.frequent.flyer.mumber": "Er is geen frequent flyer-nummer",
       "add": "Toevoegen",
       "edit": "BEWERK"
@@ -289,7 +289,7 @@
       "invalidSelectFFProgram": "Deze informatie is vereist, voer deze in.",
       "enterFFNumber": "Voer het Programmanummer in",
       "enterFFNumberComplete": "Voer uw frequent flyer-nummer in (5 tot 12 cijfers)",
-      "enterFFCorporateNumber": "Voeg uw ondernemingsnummer toe (optioneel)",
+      "enterFFCorporateNumber": "Geef je bedrijfsnummer op (optioneel)",
       "invalidNumber": "Onjuist Frequent Flyer Nummer",
       "invalidNumber.5_12_msg": "5 - 12 cijfers vereist",
       "invalidNumber.8_msg": "8 cijfers vereist",
@@ -595,14 +595,14 @@
   },
   "visa": {
     "infoPass": "Informatie van",
-    "revInfoVisa": "Controleer de vereiste gegevens en vul deze in.",
+    "revInfoVisa": "Controleer de gegevens en vul de verplichte informatie in",
     "subTitle": "Visuminformatie",
     "checkNotVisa": "Ik heb geen reisvisum",
     "checkVisa": "Ik heb een elektronische eTA-VISUM",
     "type": "Jongen",
     "numberVisa": "Visa nummer",
     "broadcastDate": "Uitzenddatum",
-    "expirationDate": "Uiterste houdbaarheidsdatum",
+    "expirationDate": "Vervaldatum",
     "issuingCity": "Uitgifte stad",
     "destinationCountry": "Land van bestemming"
   },
@@ -632,13 +632,13 @@
     "noMatchResult": "Geen Vereenkomstig Land",
     "issuing": {
       "title": "Land van afgifte paspoort",
-      "subtitle": "Voer het land van afgifte paspoort in",
-      "notice": "Selecteer een van de onderstaande landen van afgifte"
+      "subtitle": "Voer het land van afgifte in",
+      "notice": "Selecteer hieronder het land van afgifte"
     },
     "nacionality": {
       "title": "Nationaliteit",
       "subtitle": "Voer nationaliteit in",
-      "notice": "Selecteer een van de onderstaande nationaliteiten"
+      "notice": "Selecteer hieronder de nationaliteit"
     },
     "country": {
       "title": "Land Van Toepassing Voor VISA",
@@ -648,7 +648,7 @@
     "residence": {
       "title": "Land van verblijf",
       "subtitle": "Voer het land van verblijf in",
-      "notice": "Selecteer hieronder uw land van verblijf"
+      "notice": "Selecteer hieronder het land van verblijf"
     }
   },
   "modalSelectRelation": {
@@ -692,7 +692,7 @@
   "paxForms": {
     "destinationAddress": {
       "addressDestination": "Deze informatie is vereist, voer deze in.",
-      "campoAlfanumerico": "Alfanumeriek veld tussen 1 en 30 tekens",
+      "campoAlfanumerico": "Alfanumeriek veld met 1-30 tekens",
       "campoAlfanumerico5": "Nummerveld van 5 tekens",
       "destinationoFAddress": "Adres van bestemming",
       "please_check_info_and_complete_contact": "Geef uw contactgegevens op",
@@ -708,11 +708,11 @@
     "residence": {
       "residence_country": "Land van vestiging",
       "review": "Controleer",
-      "revInfoVisa": "Controleer de vereiste gegevens en vul deze in."
+      "revInfoVisa": "Controleer de gegevens en vul de verplichte informatie in"
     },
     "contactInformation": {
-      "contactEmail": "Deze informatie is vereist, voer deze in.",
-      "contactPhone": "Deze informatie is vereist, voer deze in."
+      "contactEmail": "Deze informatie is verplicht en moet worden ingevuld",
+      "contactPhone": "Deze informatie is verplicht en moet worden ingevuld"
     },
     "passport": {
         "nationality": "Nationaliteit",
@@ -738,8 +738,8 @@
         "scan_passport": "Paspoort scannen",
         "capture_passport": "Gegevens handmatig invoeren",
         "step-scan-passport": "paspoort scannen",
-        "step-success-scan-passport": "Success",
-        "step-error-scan-passport": "Error",
+        "step-success-scan-passport": "Paspoort geverifieerd",
+        "step-error-scan-passport": "Fout bij het verifiëren van je paspoort",
         "info-success-title": "Paspoort geverifieerd",
         "info-no-verified-title": "Paspoort niet geverifieerd",
         "info-success-content-text": "Je paspoort is gescand en is nu een geverifieerd document ",
@@ -750,7 +750,7 @@
         "info-footer-retry": "OPNIEUW PROBEREN",
         "info-footer-retry-capture": "HANDMATIG INVOEREN",
       "review": "Controleer",
-      "expirationDate": "Uiterste houdbaarheidsdatum",
+      "expirationDate": "Vervaldatum",
       "gender": "Geslacht",
       "male": "Mannelijk",
       "female": "Vrouwelijk",
@@ -761,14 +761,14 @@
     },
     "visa": {
       "infoPass": "Informatie van",
-      "revInfoVisa": "Controleer de vereiste gegevens en vul deze in.",
+      "revInfoVisa": "Controleer de gegevens en vul de verplichte informatie in",
       "subTitle": "Visuminformatie",
       "checkNotVisa": "Ik heb geen reisvisum",
       "checkVisa": "Ik heb een elektronische eTA-VISUM",
       "type": "Jongen",
       "numberVisa": "Visa nummer",
       "broadcastDate": "Uitzenddatum",
-      "expirationDate": "Uiterste houdbaarheidsdatum",
+      "expirationDate": "Vervaldatum",
       "issuingCity": "Uitgifte stad",
       "destinationCountry": "Land van bestemming",
       "emergency_info_mandatory" : "Verplicht"
@@ -897,8 +897,8 @@
     "english": "Engels",
     "french": "Frans",
     "ifPreferGoServiceDesk": "Je kunt ook naar de balie gaan als je dat liever doet",
-    "IropsonoElegibleModal.title": "Uw reisschema is geannuleerd",
-    "IropsonoElegibleModal.subTitle": "Om u een nieuwe vlucht toe te wijzen, gaat u naar de balie of neemt u contact op met ons Callcenter op +52 (55) 51334000.",
+    "IropsonoElegibleModal.title": "Je reisroute is geannuleerd",
+    "IropsonoElegibleModal.subTitle": "Om je een nieuwe vlucht te kunnen toewijzen, moet je naar de balie gaan of bellen naar ons Call Center op +52 (55) 51334000",
     "yourFlight": "Je vlucht",
     "hasBeenModified": "is gewijzigd",
     "notHasBeenChanges": "is niet gewijzigd",
@@ -928,7 +928,17 @@
       "newFlight": "Nieuwe vlucht",
       "prevFlight": "Vorige vlucht",
       "hideItinerary": "Route verbergen",
-      "confirmChanges": "Wijzigingen bevestigen"
+      "confirmChanges": "Wijzigingen bevestigen",
+      "showItinerary": "Route tonen",
+      "departing": "Vertrekkend",
+      "withOutScales": "Zonder overstappen"
+    },
+    "confirmation": {
+      "itineraryAccepted": "Route geaccepteerd.",
+      "rememberToCheckIn": "Vergeet niet om in te checken op de vluchten van je route.",
+      "flight": "Vlucht",
+      "date": "Datum",
+      "boarding": "Boarding"
     }
   },
   "errorMsj": {
@@ -1064,12 +1074,12 @@
     "point3": "3- Zodra het formulier is ingevuld, moet u het aan de balie presenteren."
   },
   "videoScanner": {
-    "wait": "Plaats uw paspoort op de scanner onderaan",
+    "wait": "Plaats je paspoort boven de lezer in het onderste gedeelte",
     "scannerPassport": "Paspoort scannen",
     "verifiedPassport": "Paspoort geverifieerd",
     "errorPassport": "Fout bij het verifiëren van uw paspoort",
-    "manualPassport": "Of u kunt ook het formulier handmatig invullen",
-    "enterManually": "VOER HANDMATIG IN",
-    "enterError": "PROBEER OPNIEUW"
+    "manualPassport": "Je kunt het formulier ook met de hand invullen",
+    "enterManually": "HANDMATIG INVOEREN",
+    "enterError": "OPNIEUW PROBEREN"
   }
 }

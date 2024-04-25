@@ -687,8 +687,8 @@
       "review": "Información de"
     },
     "contactInformation": {
-      "contactEmail": "Esta información es requerida, Por favor ingrésala.",
-      "contactPhone": "Esta información es requerida, Por favor ingrésala."
+      "contactEmail": "Esta información es requerida,  favor de ingresarla",
+      "contactPhone": "Esta información es requerida,  favor de ingresarla"
     },
     "residence": {
       "residence_country": "País de residencia",
@@ -842,7 +842,17 @@
       "newFlight": "Vuelo nuevo",
       "prevFlight": "Vuelo anterior",
       "hideItinerary": "Ocultar itinerario",
-      "confirmChanges": "Confirmar cambios"
+      "confirmChanges": "Confirmar cambios",
+      "showItinerary": "Mostrar itinerario",
+      "departing": "Saliendo",
+      "withOutScales": "Sin escalas"
+    },
+    "confirmation": {
+      "itineraryAccepted": "Itinerario aceptado.",
+      "rememberToCheckIn": "Recuerda hacer Check-in en los vuelos de tu itinerario.",
+      "flight": "Vuelo",
+      "date": "Fecha",
+      "boarding": "Abordaje"
     }
   },
   "errorMsj": {
