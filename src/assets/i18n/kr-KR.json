@@ -853,7 +853,17 @@
       "newFlight": "새로운 항공편",
       "prevFlight": "전 항공편",
       "hideItinerary": "일정표 감추기",
-      "confirmChanges": "변경된 항공편 확인하기"
+      "confirmChanges": "변경된 항공편 확인하기",
+      "showItinerary": "显示行程",
+      "departing": "出发",
+      "withOutScales": " 直达"
+    },
+    "confirmation": {
+      "itineraryAccepted": "已接受行程。",
+      "rememberToCheckIn": "请记得为行程中的航班办理登机手续。",
+      "flight": "航班",
+      "date": "日期",
+      "boarding": " 登机"
     }
   },
   "errorMsj": {

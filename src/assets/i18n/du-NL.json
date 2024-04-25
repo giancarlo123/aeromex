@@ -928,7 +928,17 @@
       "newFlight": "Nieuwe vlucht",
       "prevFlight": "Vorige vlucht",
       "hideItinerary": "Route verbergen",
-      "confirmChanges": "Wijzigingen bevestigen"
+      "confirmChanges": "Wijzigingen bevestigen",
+      "showItinerary": "Route tonen",
+      "departing": "Vertrekkend",
+      "withOutScales": "Zonder overstappen"
+    },
+    "confirmation": {
+      "itineraryAccepted": "Route geaccepteerd.",
+      "rememberToCheckIn": "Vergeet niet om in te checken op de vluchten van je route.",
+      "flight": "Vlucht",
+      "date": "Datum",
+      "boarding": "Boarding"
     }
   },
   "errorMsj": {

@@ -854,7 +854,17 @@
       "newFlight": "新しいフライト 。",
       "prevFlight": "以前のフライト 。",
       "hideItinerary": "旅程を非表示にする。",
-      "confirmChanges": "変更を確認する。"
+      "confirmChanges": "変更を確認する。",
+      "showItinerary": "旅程を表示する",
+      "departing": "離陸",
+      "withOutScales": "直行便"
+    },
+    "confirmation": {
+      "itineraryAccepted": "旅程は確認されました。",
+      "rememberToCheckIn": "旅程にあるフライトのチェックインをお忘れなく。",
+      "flight": "フライト",
+      "date": "日付",
+      "boarding": "搭乗"
     }
   },
   "errorMsj": {
