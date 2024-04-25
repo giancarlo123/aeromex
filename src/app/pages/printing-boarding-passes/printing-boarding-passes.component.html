@@ -40,12 +40,15 @@
       <p>
         {{ 'boardingPasses.weatherIn' | translate }}
       </p>
-      <p>
+      <p *ngIf="weatherInformation as info else NATemplate" class="d-inline-block">
 
-        <img src="./assets/images/weather/Sun.svg" alt="Soleado">
-        <span *ngIf="dataBoardingPass?.weatherInfo">{{ weatherInfo.text }}</span>
+        <img class="weather-icon" *ngIf="info.weather as image" [src]="image" alt="Clima">
+        <span *ngIf="info?.text as text">{{ text }}</span>
         <!--8 C° - 23 °C-->
       </p>
+      <ng-template #NATemplate>
+        <p>N/A</p>
+      </ng-template>
     </div>
   </div>
 </div>

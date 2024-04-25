@@ -30,13 +30,15 @@
       </div>
       <div class="am-popover-button-seat" (click)="validateCost()">
         <button class="am-button-seat text-am-white-seat rounded-pill fs-20px bg-red border-0" (click)="validateCost()" style="color: white;">
-          {{cost | currency}}
+          <span *ngIf="cost > 0">{{cost | currency}}</span>
+          <span *ngIf="cost == 0">{{'seatReview.optionBtnSelection' | translate}}</span>
         </button>
       </div>
     </div>
   </div>
 </ng-template>
-<div [ngClass]="{
+
+<div [ngbPopover]="popContent" [popoverClass]="asignateClass()" [ngClass]="{
 'palinbnt': classType === 'FIRST_CLASS'  && (column === 'D' || column === 'G' || column === 'E'),
 'palinbntC': classType === 'FIRST_CLASS'  && (column === 'C'),
 'palinbntC1': classType === 'FIRST_CLASS'  && column === 'C' && row === '1',
@@ -57,7 +59,7 @@
 'ealinbntC': classType === 'EXIT_ROW'  && column === 'C',
 'calinbnt34': classType === 'COACH' && column === 'D' && row === '34'
 }">
-  <button type="button" class="am-seat Center"  [popoverClass]="asignateClass()" [ngbPopover]="popContent" [disabled]="status == 2"   [ngClass]="{
+  <button type="button" class="am-seat Center" [disabled]="status == 2"   [ngClass]="{
 'pseatL': classType === 'FIRST_CLASS' && (column === 'A' || column === 'C' || column === 'E'),
 'pseatLF': classType === 'FIRST_CLASS' && (column === 'F'),
 'pseatRR': classType === 'FIRST_CLASS' && (column === 'D' ||column === 'J'),

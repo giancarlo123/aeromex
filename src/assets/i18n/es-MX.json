@@ -29,6 +29,7 @@
   "userBoardingPass": "Usar tu pase de abordar",
   "searchNow": "Buscar ahora",
   "scanNow": "Escanear ahora",
+  "startOver": "Volver a empezar ",
   "findYouPNR": "Encuentra tu código de reservación",
   "codeConfirmartion": "Código de confirmación",
   "pnrCompose": "Se compone de seis (6) caracteres.",
@@ -841,7 +842,17 @@
       "newFlight": "Vuelo nuevo",
       "prevFlight": "Vuelo anterior",
       "hideItinerary": "Ocultar itinerario",
-      "confirmChanges": "Confirmar cambios"
+      "confirmChanges": "Confirmar cambios",
+      "showItinerary": "Mostrar itinerario",
+      "departing": "Saliendo",
+      "withOutScales": "Sin escalas"
+    },
+    "confirmation": {
+      "itineraryAccepted": "Itinerario aceptado.",
+      "rememberToCheckIn": "Recuerda hacer Check-in en los vuelos de tu itinerario.",
+      "flight": "Vuelo",
+      "date": "Fecha",
+      "boarding": "Abordaje"
     }
   },
   "errorMsj": {

@@ -148,6 +148,8 @@
 
     .coachgen {
       position: relative;
+      justify-content: space-between;
+      justify-items: center;
       //top: 530px;
       width: 430px;
       gap: 8px;
@@ -184,11 +186,11 @@
       }
       .calinbntDG{
         justify-content: center;
-        padding-left: 75px;
+        padding-left: 90px;
       }
       .calinbntD{
         justify-content: center;
-        padding-left: 148px;
+        padding-left: 160px;
       }
     }
 
@@ -253,18 +255,16 @@
     }
 
     .rownumber{
-      padding-left: 110px;
+      left: 120px;
       color: black;
       z-index: 999;
       position: absolute;
-      padding-top: 15px;
     }
     .rownumber2{
-      padding-left: 270px;
+      left: 270px;
       color: black;
       z-index: 999;
       position: absolute;
-      padding-top: 15px;
     }
   }
 }

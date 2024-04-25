@@ -783,6 +783,7 @@
   "srIrops": {
     "changeFlight": "Changement de vol",
     "yourItineraryModify": "Votre itinéraire a été modifié",
+    "thanksFor": "Nous apprécions votre compréhension.",
     "sorryForInconveniences": "Nous sommes désolés de ce désagrément et vous remercions de votre compréhension.",
     "protectionItinerary": "Nous vous proposons un itinéraire de protection.",
     "dateFlight": "Date de départ",
@@ -853,7 +854,17 @@
       "newFlight": "Nouveau vol",
       "prevFlight": "Vol précédent",
       "hideItinerary": "Cacher l'itinéraire",
-      "confirmChanges": "Confirmer les modifications"
+      "confirmChanges": "Confirmer les modifications",
+      "showItinerary": "Afficher l'itinéraire",
+      "departing": "Départ",
+      "withOutScales": "Sans escale"
+    },
+    "confirmation": {
+      "itineraryAccepted": "Itinéraire accepté.",
+      "rememberToCheckIn": "N'oubliez pas de vous enregistrer pour les vols de votre itinéraire.",
+      "flight": "Vol",
+      "date": "Date",
+      "boarding": "Embarquement"
     }
   },
   "errorMsj": {

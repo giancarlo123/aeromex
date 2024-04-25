@@ -43,7 +43,7 @@ export class UsPersonQuestionComponent implements OnInit {
   }
 
   onBack() {
-    this.router.navigate(['/pax/destinationAddress']);
+    this.router.navigate(['/flight-info']);
   }
 
   onSubmit() {

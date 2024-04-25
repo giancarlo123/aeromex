@@ -111,7 +111,7 @@ export class ChoosePassagersComponent implements OnInit {
     }
 
     this._urlService.previousUrl$.subscribe(url => {
-      url = url === '/menuPassengerSelection' ? '/flight-info' : url;
+      url = url === '/menuPassengerSelection' ? '/flight-info' : '/flight-info' ;
       this.previousUrl = url;
     });
   }
@@ -218,8 +218,8 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   openFrecuentFlyerModal() {
-    // this._passengerService.setPassengerSelection(this.passengers);
-    let selected = this.passengers.find((selected) => selected.checkinSelected === true);
+    let selected = this.passengers.filter((selected) => selected.checkinSelected === true);
+    this._passengerService.setPassengerSelection(selected);
     let titleError = '';
     let messageError = '';
     const warning =  messages.find(x => x._warningDescription == 'warning selection passengers')
@@ -227,7 +227,7 @@ export class ChoosePassagersComponent implements OnInit {
     titleError = warning && warning[currentLanguage].title;
     messageError = warning && warning[currentLanguage].message;
 
-    if (selected) {
+    if (selected?.length > 0) {
       this.router.navigate(['/frequent-flyer']);
     }
     else {

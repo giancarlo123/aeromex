@@ -61,10 +61,12 @@ export class BookingClassBoxesComponent implements OnInit {
           }
         }
       });
-
       this.paintInfo();
-
   }
+
+  // ngAfterViewInit(){
+  //   this.paintInfo();
+  // }
 
   paintInfo() {
     this.reference = `#${this.id}`;

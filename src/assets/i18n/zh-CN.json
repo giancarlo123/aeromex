@@ -778,7 +778,7 @@
   "srIrops": {
     "changeFlight": "航班变更",
     "yourItineraryModify": "您的行程有变更",
-    "thanksFor": "",
+    "thanksFor": "我们感谢您的理解。",
     "protectionItinerary": "我们已经为您选择了一个保护性的行程",
     "dateFlight": "日期",
     "vuelo": "航班",
@@ -842,7 +842,17 @@
       "newFlight": "新航班。",
       "prevFlight": "上一次航班。",
       "hideItinerary": "隐藏行程。",
-      "confirmChanges": "确认更改。"
+      "confirmChanges": "确认更改。",
+      "showItinerary": "显示行程",
+      "departing": "出发",
+      "withOutScales": "直达"
+    },
+    "confirmation": {
+      "itineraryAccepted": "已接受行程。",
+      "rememberToCheckIn": "请记得为行程中的航班办理登机手续。",
+      "flight": "航班",
+      "date": "日期",
+      "boarding": "登机"
     }
   },
   "errorMsj": {
