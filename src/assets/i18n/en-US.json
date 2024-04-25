@@ -873,7 +873,17 @@
       "newFlight": "New flight",
       "prevFlight": "Previous flight",
       "hideItinerary": "Hide itinerary",
-      "confirmChanges": "Confirm changes"
+      "confirmChanges": "Confirm changes",
+      "showItinerary": "Show itinerary",
+      "departing": "Departing",
+      "withOutScales": "Without scales"
+    },
+    "confirmation": {
+      "itineraryAccepted": "Itinerary accepted.",
+      "rememberToCheckIn": "Remember to check in for the flights in your itinerary.",
+      "flight": "Flight",
+      "date": "Date",
+      "boarding": "Boarding"
     }
   },
   "errorMsj": {
