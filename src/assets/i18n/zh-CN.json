@@ -539,14 +539,14 @@
   },
   "visa": {
     "infoPass": "核对",
-    "revInfoVisa": "请检查下方信息并完成必填的详细内容。",
+    "revInfoVisa": "请检查并填写所需信息！",
     "subTitle": "簽證信息",
     "checkNotVisa": "我没有提供旅行签证",
     "checkVisa": "我有電子簽證 eTA",
     "type": "类型",
     "numberVisa": "簽證號碼",
     "broadcastDate": "簽證簽發日期",
-    "expirationDate": "到期日期",
+    "expirationDate": "有效期截止日期",
     "issuingCity": "簽發簽證的城市",
     "destinationCountry": "簽證適用國家"
   },
@@ -576,13 +576,13 @@
     "noMatchResult": "沒有匹配的國家",
     "issuing": {
       "title": "护照发放国家",
-      "subtitle": "输入发放国家",
-      "notice": "从以下发放国家中选择"
+      "subtitle": "输入加入国家/地区",
+      "notice": "选择下面的加入国家/地区"
     },
     "nacionality": {
       "title": "国籍",
       "subtitle": "输入国籍",
-      "notice": "从以下国籍中选择"
+      "notice": "选择下面的国籍"
     },
     "country": {
       "title": "簽證適用國家",
@@ -592,7 +592,7 @@
     "residence": {
       "title": "居住国/地区",
       "subtitle": "输入居住国家/地区",
-      "notice": "从以下国家/地区中选择"
+      "notice": "在下面选择您的居住国家/地区"
     }
   },
   "modalSelectRelation": {
@@ -672,7 +672,7 @@
     "destinationAddress": {
       "addressDestination": "这一信息为必填内容，请完整填写。",
       "cityDestination": "輸入城市",
-      "campoAlfanumerico": "1 到 30 個字元之間的字母數字字段",
+      "campoAlfanumerico": "1-30 个字符之间的字母数字字段",
       "campoAlfanumerico5": "5 個字元的數字字段",
       "destinationoFAddress": "目的地地址",
       "please_check_info_and_complete_contact": "請提供您的聯繫方式",
@@ -686,22 +686,22 @@
       "review": "核对"
     },
     "contactInformation": {
-      "contactEmail": "这一信息为必填内容，请完整填写。",
-      "contactPhone": "这一信息为必填内容，请完整填写。"
+      "contactEmail": "此信息为必填项，请输入",
+      "contactPhone": "此信息为必填项，请输入"
     },
     "residence": {
       "residence_country": "居住国/地区",
       "review": "核对",
-      "revInfoVisa": "請檢查並填寫所需資訊。"
+      "revInfoVisa": "请检查并填写所需信息！"
     },
     "passport": {
       "indications": "只需扫描就能自动输入您的护照信息，既方便又快捷更安全。",
       "scan_passport": "扫描护照！",
       "capture_passport": "手动输入数据。",
       "step-scan-passport": "护照扫描",
-      "step-success-scan-passport": "Success",
-      "step-error-scan-passport": "Error",
-      "info-success-title": "Success",
+      "step-success-scan-passport": "已验证护照",
+      "step-error-scan-passport": "验证护照时出错",
+      "info-success-title": "已验证护照",
       "info-no-verified-title": "护照未经核实",
       "info-success-content-text": "您的护照已成功扫描，",
       "info-success-content-text-strong": "通过验证，便于登机。",
@@ -722,17 +722,17 @@
       "female": "女性",
       "ktn": "KTN Number",
       "date_of_birth": "出生日期",
-      "expirationDate": "到期日期"
+      "expirationDate": "有效期截止日期"
     },
     "visa":{
       "type": "类型",
       "numberVisa": "簽證號碼",
       "broadcastDate": "簽證簽發日期",
-      "expirationDate": "截止日期",
+      "expirationDate": "有效期截止日期",
       "issuingCity": "簽發簽證的城市",
       "destinationCountry": "簽證適用國家",
       "infoPass": "核对",
-      "revInfoVisa": "請檢查並填寫所需資訊。",
+      "revInfoVisa": "请检查并填写所需信息！",
       "subTitle": "簽證信息",
       "checkNotVisa": "我没有提供旅行签证",
       "checkVisa": "我有電子簽證 eTA",
@@ -745,7 +745,7 @@
     },
     "emergency-contact":{
       "emergency_info_mandatory" : "必填项",
-      "alfanumerico": "1 到 30 個字元之間的字母數字字段"
+      "alfanumerico": "1-30 个字符之间的字母数字字段"
     }
   },
   "usPerson": {
@@ -832,8 +832,8 @@
     "notHaveAvailableFlights": "很抱歉，目前没有航班可以更改您的行程。",
     "toChangeYourFlight": "如需更改航班或继续办理登机手续，请前往柜台。",
     "toSelectNewFlight": "如需选择新航班，请前往柜台。",
-    "IropsonoElegibleModal.title": "",
-    "IropsonoElegibleModal.subTitle": "",
+    "IropsonoElegibleModal.title": "귀하의 일정이 취소되었습니다",
+    "IropsonoElegibleModal.subTitle": "请前往柜台或致电 +52 (55) 51334000 联系呼叫中心，我们将为您分配新航班。",
     "IropsBannerButton.title": "",
     "IropsBannerChngeYourFlight": "",
     "errorIropsKiosk": "",
@@ -949,12 +949,12 @@
   },
   "frequent-flyer":{
     "listPassenger":{
-      "title": "常旅客計畫",
-      "subtitle": "選擇您想要加入常旅客計畫的乘客",
+      "title": "飞行常客",
+      "subtitle": "选择您想要加入飞行常客计划的乘客",
       "header.table.colum1": "乘客",
-      "header.table.colum2": "常旅客計畫",
-      "header.table.colum3": "調整",
-      "no.frequent.flyer.mumber": "沒有常旅客號碼",
+      "header.table.colum2": "飞行常客",
+      "header.table.colum3": "修改",
+      "no.frequent.flyer.mumber": "没有飞行常客号码",
       "add": "追加",
       "edit": "编辑"
     },
@@ -963,7 +963,7 @@
       "invalidSelectFFProgram": "",
       "enterFFNumber": "输入计划编号",
       "enterFFNumberComplete": "输入计划编号 预计 5 - 12 个数字",
-       "enterFFCorporateNumber": "新增您的公司號碼（可選）",
+       "enterFFCorporateNumber": "添加您的公司号码（非必填项）",
       "invalidNumber": "无效的飞行常客人数",
       "invalidNumber.5_12_msg": "预计 5 - 12 个数字",
       "invalidNumber.8_msg": "预计 8 个数字",
@@ -1053,12 +1053,12 @@
     "point3": "3- 表格填寫完畢後，您必須在櫃檯出示。"
   },
   "videoScanner": {
-    "wait": "请将您的护照放在底部的扫描仪上",
+    "wait": "请将您的护照放在底部的读卡器上！",
     "scannerPassport": "正在扫描护照",
-    "verifiedPassport": "护照已验证",
-    "errorPassport": "验证您的护照时出错",
+    "verifiedPassport": "已验证护照",
+    "errorPassport": "验证护照时出错",
     "manualPassport": "或者您也可以手动填写表格",
     "enterManually": "手动输入",
-    "enterError": "重试"
+    "enterError": "再试一次"
   }
 }
