@@ -1,0 +1,73 @@
+@import 'variables';
+
+.Confirmation {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 80px 0 80px;
+}
+
+.Confirmation-header {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.Confirmation-title {
+    height: 100px;
+    position: relative;
+    width: 1120px;
+}
+
+.Confirmation-title span {
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    right: 50%;
+    top: -32px;
+    transform: translateX(50%);
+    width: 100%;
+}
+
+.Confirmation-aceptMessage {
+    align-items: center;
+    background: $white-3sfade15;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 6px 20px;
+    width: 985px;
+}
+
+.Confirmation-acept {
+    color: $green-status;
+    display: flex;
+    gap: 10px;
+}
+
+.Confirmation-flightInfo {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    height: 100px;
+    margin-top: 30px;
+    width: 890px;
+}
+
+.Confirmation-separator {
+    background: $white-fade;
+    height: 95px;
+    width: 1px;
+}
+
+.Confirmation-flight, .Confirmation-date, .Confirmation-boarding {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.Confirmation-itinerary {
+    margin-top: 20px;
+}

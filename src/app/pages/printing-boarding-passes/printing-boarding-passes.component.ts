@@ -1,6 +1,6 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
-import { BoardingPassResponseInt, ErrorInt } from '@app/interfaces';
+import {BoardingPassResponseInt, ErrorInt, InfoWeatherInt} from '@app/interfaces';
 import { Airports, FlightSummary, Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
 import { GlobalsService } from '@app/services/globals.service';
@@ -12,11 +12,11 @@ import { ATBPrinterDeviceService } from "@services/devices";
 import { CodesError, TypesErrors } from '@app/enums/errors.enum';
 import { Subscription} from 'rxjs';
 import { MessagesService } from '@app/services/messages.service';
-import {scheduleChange, unsubscribe} from '@app/utils';
+import {scheduleChange, unsubscribe, isNight} from '@app/utils';
 import { FARES_FAMILY } from '@app/enums';
 import {environment} from "@env/environment";
 import {AdminService} from "@services/admin.service";
-
+import {PnrLookUpMapper} from "@app/mappers";
 @Component({
   standalone: true,
   selector: 'app-printing-boarding-passes',
@@ -47,6 +47,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   valueDisabledBagTag: boolean = false;
   show24Format: boolean =  environment.show24Format;
   interval;
+  weatherInformation:InfoWeatherInt = null;
   //#endregion Vars
 
 
@@ -89,6 +90,9 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       this.ATBDevice.print(this.dataBoardingPass.value);
       this.printBoardinPasses();
       console.log("[isOK]", this.ATBDevice.isOK())
+      if(this.dataBoardingPass.weatherInfo) {
+        this.weatherInformation = PnrLookUpMapper.mapWeatherInfo(this.dataBoardingPass, this._globalService.getSelectedTrip())
+      }
       if(!this.ATBDevice.isOK()) {
         this.apiLookupPNR(this.reservation.pnr);
         /*this.interval = setInterval(() => {
@@ -111,19 +115,22 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
     }
   }
 
-  get weatherInfo() {
+  /*get weatherInfo(): InfoWeatherInt {
     const data = this.dataBoardingPass;
+    const arrivalTime = this._globalService?.selectedTrip?.arrivalTime
     let min;
     let max;
     let unit
+    const weather = this.getIconWeather(data, "arrivalTime");
+    console.log("[weather]", weather)
     unit = data.weatherInfo.unit
     min = `${data.weatherInfo.minTemp} °${unit}`;
     max = `${data.weatherInfo.maxTemp} °${unit}`;
     return {
-      weather: data.weatherInfo.dayIcon,
+      weather,
       text: `${min} - ${max}`
     }
-  }
+  }*/
 
   get hasBagsCarryon(){
     const existsBags = this.passengerSelected.find(x=> x.bagStackCarryon.find(bag=> bag.selected));
