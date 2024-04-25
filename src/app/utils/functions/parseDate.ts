@@ -205,6 +205,14 @@ function scheduleChange(flightSummaryParam: FlightSummary, location: string) {
   return disable
 }
 
+function isNight(compareDate: string): boolean {
+  const date = moment(compareDate);
+  const initDate = moment("19:00", "HH:mm");
+  const finalDate = moment("06:00", "HH:mm").add(1, "day")
+
+  return date.isBetween(initDate, finalDate);
+}
+
 export {
   parseDate,
   abbreviateString,
@@ -216,4 +224,5 @@ export {
   validateLimitBag,
   removeAccents,
   scheduleChange,
+  isNight,
 }

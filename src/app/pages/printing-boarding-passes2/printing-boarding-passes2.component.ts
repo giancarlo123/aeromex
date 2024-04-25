@@ -7,7 +7,7 @@ import {PassengerService} from "@services/passenger.service";
 import {SharedModule} from "@shared/shared.module";
 import {CommonModule} from "@angular/common";
 import {Airports, FlightSummary, Passenger, Reservation} from "@app/models";
-import {BoardingPassResponseInt, ErrorInt} from "@interfaces/*";
+import {BoardingPassResponseInt, ErrorInt, InfoWeatherInt} from "@interfaces/*";
 import {Subscription} from "rxjs";
 import {FARES_FAMILY} from "@app/enums";
 import {MessagesService} from "@services/messages.service";
@@ -15,6 +15,7 @@ import {scheduleChange, unsubscribe} from "@app/utils";
 import {CodesError, TypesErrors} from "@enums/errors.enum";
 import {environment} from "@env/environment";
 import {AdminService} from "@services/admin.service";
+import {PnrLookUpMapper} from "@app/mappers";
 
 @Component({
   standalone: true,
@@ -42,6 +43,7 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
   interval;
   valueDisabledBagTag: boolean = false;
   show24Format: boolean =  environment.show24Format;
+  weatherInformation:InfoWeatherInt = null;
   //#endregion Vars
 
 
@@ -71,21 +73,10 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
     this.dataBoardingPass = this._globalService.getBoardingPassPrinter() as BoardingPassResponseInt;
     this.getValueAvailabilityBagTag()
     this.apiLookupPNR(this.reservation.pnr);
-
-  }
-
-  get weatherInfo() {
-    const data = this.dataBoardingPass;
-    let min;
-    let max;
-    let unit
-    unit = data.weatherInfo.unit
-    min = `${data.weatherInfo.minTemp} °${unit}`;
-    max = `${data.weatherInfo.maxTemp} °${unit}`;
-    return {
-      weather: data.weatherInfo.dayIcon,
-      text: `${min} - ${max}`
+    if(this.dataBoardingPass.weatherInfo) {
+      this.weatherInformation = PnrLookUpMapper.mapWeatherInfo(this.dataBoardingPass, this._globalService.getSelectedTrip())
     }
+
   }
 
   get hasBagsCarryon(){
