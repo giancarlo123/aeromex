@@ -207,7 +207,6 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
 
   }
   onErrorImage(event, element: HTMLImageElement) {
-    console.log("[Event]: ", event, element )
     element.style.display = 'none'
   }
 
