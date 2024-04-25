@@ -13,12 +13,14 @@ export class ConfirmationComponent implements OnInit {
   flightSummary: any;
   titleDest: string;
   nameImage: string;
+  segments: any;
 
   constructor(private _globalServ: GlobalsService) { }
 
   ngOnInit() {
     this.reservation = this._globalServ.getReservation();
     this.flightSummary = this.reservation?.flightSummary;
+    this.segments = this.reservation?.flightSummary?.segments;
 
     let arrival = Airports.findAriportByCode(this.flightSummary?.arrivalAirport);
 

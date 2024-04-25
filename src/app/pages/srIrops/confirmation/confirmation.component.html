@@ -18,8 +18,38 @@
       </span>
     </div>
   </div>
-  <div class="Confirmation-flightInfoo">
-
+  <div class="Confirmation-aceptMessage fs-24px">
+    <div class="Confirmation-acept">
+      <img alt="" src="../../../../assets/images/checkedGreen.svg" />
+      <span class="lh-32px fw-medium-x">{{ 'Itinerario aceptado.' }}</span>
+    </div>
+    <div class="Confirmation-message">
+      <span class="lh-32px fw-regular">
+        {{ 'Recuerda hacer Check-in en los vuelos de tu itinerario.' }}
+      </span>
+    </div>
+  </div>
+  <div class="Confirmation-flightInfo">
+    <div class="Confirmation-flight">
+      <span class="fs-24px lh-34px fw-regular">{{ 'Vuelo' }}</span>
+      <span>{{ 'AM 918' }}</span>
+    </div>
+    <div class="Confirmation-separator"></div>
+    <div class="Confirmation-date">
+      <span class="fs-24px lh-34px fw-regular">{{ 'Fecha' }}</span>
+      <span>{{ 'Diciembre 7, 2024' }}</span>
+    </div>
+    <div class="Confirmation-separator"></div>
+    <div class="Confirmation-boarding">
+      <span class="fs-24px lh-34px fw-regular">{{ 'Abordaje' }}</span>
+      <span>{{ '11:00' }}</span>
+    </div>
+  </div>
+  <div class="Confirmation-itinerary">
+    <app-am-flight-itinerary
+        [segments]="segments"
+        [showDuration]="true"
+      ></app-am-flight-itinerary>
   </div>
 </div>
 <app-am-footer
