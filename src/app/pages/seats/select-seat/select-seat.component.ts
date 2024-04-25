@@ -73,6 +73,7 @@ export class SelectSeatComponent implements OnInit {
     this.passengerSelect.setPositionCurrentPassenger(0)
     this.reservation = this.global.reservation;
     this.selectedTrip = this.global.getSelectedTrip();
+    this.seatMap = this.global.getSeatMapInfo()
     const cartId = this.global.getPNRLookup()[0].flightSummary.cartId;
     this.setSiteMap(cartId);
     this.passengers = this.passengerSelect.getPassengerSelection();
@@ -183,7 +184,9 @@ export class SelectSeatComponent implements OnInit {
   }
 
   validateTypeSeat(seat, segment) {
-    this.seatMap = this.global.getSeatMap()
+    if(seat.length = 0){
+      return ""
+    }
     let seatMaps
     this.seatMap.forEach(seatMapp => {
       if (seatMapp.segment.segmentCode == segment.segmentCode) {
