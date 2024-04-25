@@ -140,6 +140,8 @@ export class AmSeatPlaneComponent implements OnInit {
         }
       },
       error: err => {
+        this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
+        this.status = 2
         this.messages.error({ error: err }, err.code, TypesErrors.SEAT_CHANGE_WARN, {})
       },
       complete: () => {
