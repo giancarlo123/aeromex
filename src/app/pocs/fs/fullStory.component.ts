@@ -21,6 +21,7 @@ export class FullStoryComponent implements OnInit, OnDestroy {
   console: string[] = [];
   listenStorySubs;
   islogin: boolean;
+  onlineFullStory:boolean = false;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -29,6 +30,7 @@ export class FullStoryComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.initForm()
+    this.initStory();
   }
 
   ngOnDestroy(): void {
@@ -59,8 +61,7 @@ export class FullStoryComponent implements OnInit, OnDestroy {
     switch (code) {
       case 'initFullStory':
         if (data.sessionUrl) {
-          this._fullStoryService.setSession(this.frm.value);
-          this._fullStoryService.getSession();
+          this.onlineFullStory = true
         }
         this.console.push(JSON.stringify(data.sessionUrl));
         break
@@ -84,8 +85,16 @@ export class FullStoryComponent implements OnInit, OnDestroy {
   //#region Eventos
 
   onSesion() {
-    if (this.frm.valid) {
-      this.initStory();
+    if (this.frm.valid && this.onlineFullStory) {
+      this._fullStoryService.setSession(this.frm.value);
+      this._fullStoryService.getSession();
+    }
+  }
+
+  onSesionAnonymous() {
+    if (this.onlineFullStory) {
+      this._fullStoryService.setSessionAnonymous();
+      this._fullStoryService.getSession();
     }
   }
 

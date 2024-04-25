@@ -32,9 +32,14 @@
                             <label for="email" class="form-label">Email</label>
                             <input type="email" class="form-control" formControlName="email">
                         </div>
-                        <div class="col-12">
-                            <button type="submit" class="btn btn-primary" (click)="onSesion()" [disabled]="frm.invalid">
-                                Iniciar sesion
+                        <div class="col-6">
+                            <button type="button" class="btn btn-primary" (click)="onSesion()" [disabled]="frm.invalid">
+                                Iniciar sesión
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button type="button" class="btn btn-primary" (click)="onSesionAnonymous()" [disabled]="!onlineFullStory">
+                                Iniciar sesión anonima
                             </button>
                         </div>
                     </form>

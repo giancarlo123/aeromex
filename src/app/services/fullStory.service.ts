@@ -40,6 +40,14 @@ export class FullStoryService {
   }
   
 
+  setSessionAnonymous(){
+    FullStory('setIdentity', {
+      anonymous: true
+      }
+    );
+  }
+  
+
   async getSession(){
     const sessionUrlAtTime = await FullStory('getSessionAsync', { format: 'id' });
     this.listen$.next({code:'getSession',data:sessionUrlAtTime});
