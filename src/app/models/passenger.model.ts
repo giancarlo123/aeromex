@@ -312,7 +312,9 @@ export class Passenger {
           typeBagWeight: bagWeight,
           paid: true,
           statusBag: StatusBag.PAID,
+          used: this.carryOnChecked == 1 ? true : false
         }
+        //this.bagStackCarryon[0].used = this.carryOnChecked == 1 ? true : false;
     }
 
     //region maletas pagadas carryon
@@ -615,9 +617,10 @@ export class Passenger {
 
   public get getStatusBagColumnCarryon(){
     const bagsToPay = this.bagStackCarryon.find(x => x.statusBag == StatusBag.TO_PAY);
-    const bagsInclude = this.bagStackCarryon.find(x => x.statusBag == StatusBag.INCLUDE);
-    const bagsPaid = this.bagStackCarryon.find(x => x.statusBag == StatusBag.PAID && x.typeBagWeight == TypeBagsWeight._15KG);
-    const bagsDocument = this.bagStackCarryon.find(x => x.statusBag == StatusBag.DOCUMENT);
+    const bagsInclude = this.bagStackCarryon.find(x => x.statusBag == StatusBag.INCLUDE && !x.used);
+    //const bagsPaid = this.bagStackCarryon.find(x => x.statusBag == StatusBag.PAID && x.typeBagWeight == TypeBagsWeight._15KG);
+    const bagsPaid = this.bagStackCarryon.find(x => x.statusBag == StatusBag.PAID && !x.used);
+    const bagsDocument = this.bagStackCarryon.find(x => x.used);
 
     if(bagsToPay) {
       return StatusBag.TO_PAY;
