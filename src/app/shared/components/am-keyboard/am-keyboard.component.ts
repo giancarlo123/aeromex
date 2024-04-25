@@ -106,7 +106,7 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
           if(nextHtml){
             break;
           }else if(index == 1){
-            nextKey = formKeys[0];
+            nextKey = formKeys[formKeys.length -1];
             nextHtml = document.getElementById(nextKey);
           }
         }
