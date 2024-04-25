@@ -541,7 +541,7 @@
   },
   "visa": {
     "infoPass": "Informations sur",
-    "revInfoVisa": "Veuillez vérifier et compléter les informations requises.",
+    "revInfoVisa": "Veuillez vérifier et compléter les informations demandées",
     "subTitle": "Informations sur le visa",
     "checkNotVisa": "Je n'ai pas de VISA de voyage",
     "checkVisa": "J'ai une VISA électronique eTA",
@@ -579,12 +579,12 @@
     "issuing": {
       "title": "Pays de délivrance du passeport",
       "subtitle": "Saisissez le pays de délivrance",
-      "notice": "Sélectionnez le pays de délivrance dans la liste ci-dessous"
+      "notice": "Sélectionnez le pays de délivrance ci-dessous"
     },
     "nacionality": {
       "title": "Nationalité",
       "subtitle": "Saisissez la nationalité",
-      "notice": "Sélectionner la nationalité dans la liste ci-dessous"
+      "notice": "Sélectionnez la nationalité ci-dessous"
     },
     "country": {
       "title": "VISA Pays Applicable",
@@ -593,7 +593,7 @@
     },
     "residence": {
       "title": "Pays de residence",
-      "subtitle": "Entrez le pays de résidence",
+      "subtitle": "Saisissez votre pays de résidence",
       "notice": "Sélectionnez votre pays de résidence ci-dessous"
     }
   },
@@ -687,13 +687,13 @@
       "review": "Vérification"
   },
     "contactInformation": {
-        "contactEmail": "Cette information est obligatoire, merci de la saisir.",
-        "contactPhone": "Cette information est obligatoire, veuillez la saisir."
+        "contactEmail": "Ces informations sont obligatoires, veuillez les saisir",
+        "contactPhone": "Ces informations sont obligatoires, veuillez les saisir"
     },
     "residence": {
       "residence_country": "Pays de residence",
       "review": "Vérification",
-      "revInfoVisa": "Veuillez vérifier les informations et compléter tous les éléments mentionnés ci-dessous."
+      "revInfoVisa": "Veuillez vérifier et compléter les informations demandées"
     },
     "passport": {
       "indications": "Saisissez les données de votre passeport plus rapidement, plus facilement et de manière plus sûre, simplement en les scannant.",
@@ -733,7 +733,7 @@
       "issueingCity": "Ville de délivrance du VISA",
       "destinationCountry": "VISA Pays Applicable",
       "infoPass": "Vérification",
-      "revInfoVisa": "Veuillez vérifier les informations et compléter tous les éléments mentionnés ci-dessous.",
+      "revInfoVisa": "Veuillez vérifier et compléter les informations demandées",
       "subTitle": "Informations sur les visas",
       "checkNotVisa": "Je n'ai pas de VISA de voyage",
       "checkVisa": "J'ai un VISA électronique eTA",
@@ -742,7 +742,7 @@
     },
     "emergency-contact":{
       "emergency_info_mandatory" : "Obligatoire",
-      "alfanumerico": "Champ alphanumérique entre 1 et 30 caractères"
+      "alfanumerico": "hamp alphanumérique entre 1 et 30 caractères"
     },
     "timatic": {
       "countryResidence": "Pays de residence",
@@ -845,7 +845,7 @@
     "toChangeYourFlight": "Si vous souhaitez changer de vol ou poursuivre votre enregistrement, veuillez vous rendre au guichet.",
     "toSelectNewFlight": "Pour choisir un nouveau vol, veuillez vous rendre au guichet.",
     "IropsonoElegibleModal.title": "Votre itinéraire a été annulé",
-    "IropsonoElegibleModal.subTitle": "Pour se voir attribuer un nouveau vol, veuillez vous rendre au comptoir ou contacter notre centre d'appels au +52 (55) 51334000.",
+    "IropsonoElegibleModal.subTitle": "Pour vous attribuer un nouveau vol, rendez-vous au guichet ou appelez notre centre d'appel au +52 (55) 51334000.",
     "IropsBannerButton.title": "Changer de vol",
     "IropsBannerChngeYourFlight": "<b>Important.</b> Si vous le souhaitez, vous pouvez modifier votre vol",
     "errorIropsKiosk": "Pour gérer votre réservation ou poursuivre votre enregistrement, veuillez vous présenter au comptoir.",
@@ -958,12 +958,12 @@
   },
   "frequent-flyer":{
     "listPassenger":{
-      "title": "Programme de fidélisation",
-      "subtitle": "Choisissez les passagers que vous souhaitez intégrer au programme de fidélisation",
+      "title": "Programme de fidélisation voyageur fréquent",
+      "subtitle": "Choisissez les passagers que vous souhaitez ajouter au programme de fidélisation",
       "header.table.colum1": "Passagers",
-      "header.table.colum2": "Programme de fidélisation",
+      "header.table.colum2": "Programme de fidélisation voyageur fréquent",
       "header.table.colum3": "Modifier",
-      "no.frequent.flyer.mumber": "Il n'y a pas de numéro de voyageur fréquent",
+      "no.frequent.flyer.mumber": "Pas de numéro de grand voyageur",
       "add": "Ajouter",
       "edit": "MODIFIER"
     },
@@ -1067,8 +1067,8 @@
     "scannerPassport": "Scanne du passeport en cours",
     "verifiedPassport": "Passeport vérifié",
     "errorPassport": "Erreur lors de la vérification de votre passeport",
-    "manualPassport": "Ou vous pouvez également remplir le formulaire manuellement",
-    "enterManually": "ENTRER MANUELLEMENT",
-    "enterError": "RÉESSAYER"
+    "manualPassport": "Vous pouvez également remplir le formulaire manuellement",
+    "enterManually": "SAISIR MANUELLEMENT",
+    "enterError": "RÉESSAYEZ"
   }
 }
