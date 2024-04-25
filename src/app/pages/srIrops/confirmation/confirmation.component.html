@@ -1,0 +1,31 @@
+<app-navbar
+  [showStartOver]="true"
+  [showShortIcon]="true"
+></app-navbar>
+<div class="Confirmation">
+  <div class="Confirmation-header">
+    <div class="Confirmation-image">
+      <app-am-image
+        [name]="nameImage"
+        size="lg"
+        shape="square"
+        [animated]="true"
+      ></app-am-image>
+    </div>
+    <div class="Confirmation-title text-am-white">
+      <span class="fs-100px lh-110px fw-medium-x">
+        {{ titleDest }}
+      </span>
+    </div>
+  </div>
+  <div class="Confirmation-flightInfoo">
+
+  </div>
+</div>
+<app-am-footer
+  (continue)="onContinue()"
+  [showContinue]="true"
+  textContinue="continue"
+  [continueFullSize]="true"
+>
+</app-am-footer>
