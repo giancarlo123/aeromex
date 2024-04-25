@@ -107,6 +107,8 @@ export class SeatsService {
         return "P166";
       case "788":
         return "P7878";
+      case "JC2":
+        return "P180";
       case "789":
         return "P7879";
       case "7M8":
