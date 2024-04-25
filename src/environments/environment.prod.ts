@@ -3,17 +3,17 @@ export const environment = {
   isCert: false,
   /* KIOSK */
   cmsUrl: 'https://live-content-stage.pantheonsite.io',
-  urlApi: 'https://am-kiosk.amlab7.com/checkIn',
-  //urlApi: 'https://cert-am-kiosk.amlab7.com/checkIn',
+  //urlApi: 'https://am-kiosk.amlab7.com/checkIn',
+  urlApi: 'https://cert-am-kiosk.amlab7.com/checkIn',
   //urlApi: 'https://cert-dev-kiosk.amlab7.com/checkIn',
   /* WEB */
-  urlWeb: 'https://aeromexico.com/',
-  //urlWeb: 'https://mad.amlab7.com/',
+  //urlWeb: 'https://aeromexico.com/',
+  urlWeb: 'https://mad.amlab7.com/',
   /* API WEB */
-  urlApiWeb: 'https://aeromexico.com/api/v1',
-  //urlApiWeb: 'https://mad.amlab7.com/api/v1',
-  cmsV2:  'https://aeromexico.com/',
-  //cmsV2:  'https://mad.amlab7.com/',
+  //urlApiWeb: 'https://aeromexico.com/api/v1',
+  urlApiWeb: 'https://mad.amlab7.com/api/v1',
+  //cmsV2:  'https://aeromexico.com/',
+  cmsV2:  'https://mad.amlab7.com/',
   languages: {
     'es-MX': 'Español',
     'en-US': 'English',
