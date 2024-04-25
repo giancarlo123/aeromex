@@ -45,7 +45,7 @@
 
 .am-table-columns-description {
   color: #fff;
-  height: 60px;
+  height: 100%;
   padding-left: 35px;
   // min-width: 300px;
   max-width: 400px;
@@ -152,7 +152,7 @@
   text-wrap: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
-  margin-bottom: -25px;
+  margin-bottom: 0px;
 }
 
 .am-child{
