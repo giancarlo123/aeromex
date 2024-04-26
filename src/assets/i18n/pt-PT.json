@@ -1,6 +1,6 @@
 {
   "CLOSED": "Fechado",
-  "On Time": "Previsto",
+  "On Time": "No horário",
   "Delayed": "Atrasado",
   "Cancelled": "Cancelado",
   "Boarding": "Embarque às",
@@ -8,7 +8,7 @@
   "textBaggege": "Uma mala adicional em todas as suas viagens",
   "textBaggege2": "Com seu cartão Sántander Aeroméxico você recebe este e mais benefícios.",
   "textBaggege3": "Aplicar em aeromexico.com/santander",
-  "textBaggegeO4": "Realiza tu check-in",
+  "textBaggegeO4": "Fazer o check-in",
   "textBaggegeM": "",
   "textBaggegeM2": "",
   "textBaggegeM3": "",
@@ -27,12 +27,12 @@
   "searchByDestination": "Pesquise por destino",
   "searchByPassport": "Pesquisa por passaporte",
   "userBoardingPass": "Use seu cartão de embarque",
-  "searchNow": "Procure agora",
-  "scanNow": "Escaneie nu",
-  "findYouPNR": "Encontre o seu código de reserva",
+  "searchNow": "Pesquisar agora",
+  "scanNow": "Escanear agora",
+  "findYouPNR": "Encontre seu código de reserva",
   "codeConfirmartion": "Código de confirmação",
-  "pnrCompose": "It is made up of six (6) characters.",
-  "ticketCompose": "São os treze (13) dígitos da sua reserva.",
+  "pnrCompose": "Consiste em seis (6) caracteres",
+  "ticketCompose": "São os treze (13) dígitos de sua reserva.",
   "example": "Exemplo",
   "ticketNumber": "Número do bilhete",
   "space": "Espaço",
@@ -251,7 +251,7 @@
   },
   "bagTagPrintingConfirm": {
     "checkingBags": "Documentando {{count}} mala(s)",
-    "bags20": "Equipaje de <b>20 KG / 44 JB</b>",
+    "bags20": "Mala de <b>20 KG / 44 JB</b>",
     "bags25": "Equipajes de <b>25 KG / 55 LB</b>",
     "policybag": "Conheça as regras para a bagagem"
   },
@@ -280,9 +280,9 @@
   },
   "luggageWeighing": {
     "overweight": "Sua bagagem despachada <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> ultrapassou o limite",
-    "extraCost": "É necessário cobrir o custo da bagagem despachada: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost": "Você precisa cobrir o custo de uma mala despachada: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}}</span>",
     "extraCost2": "É necessário cobrir o custo da bagagem despachada",
-    "documentw": "Bagagem despachada",
+    "documentw": "Mala despachada de",
     "surface": "Superfície linear máxima de cada peça de bagagem: 158 cm/62 in",
     "kg": "KG",
     "weighing": "Peso máximo",
@@ -294,7 +294,7 @@
     "oneSentence": "Sua mala tem <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> sobre-peso, tem um custo <span class='LuggageWeighing-tagYellow2'>{{symbol}}{{cost}}</span>",
     "carryon": " Bagagem de mão",
     "measures": "Malas de mão com ou sem rodas cujas dimensões não excedam o 55 cm x 40 cm x 25 cm",
-    "needocument": "Você precisará despachar sua bagagem"
+    "needocument": "Você precisará despachar sua mala"
   },
   "home": {
     "getBordeginPass": "Obtenha seu cartão de embarque"
@@ -303,7 +303,7 @@
     "title": "O que você deseja fazer?",
     "printBoardingPass": "Imprimir cartões de embarque",
     "seatSelect": "Selecionar assentos",
-    "bagSelect": "Documentar ou pesar bagagem",
+    "bagSelect": "Verificar ou pesar a bagagem",
     "flyTitle": "Voo",
     "boarding": "Embarque"
   },
@@ -376,7 +376,7 @@
     "carryOnaddLabel": "Adicionar +5kg",
     "banner": {
       "classic": {
-        "normal": "Adquira aqui sua <b>bagagem de 25 kg</b>. Lembre-se que a bagagem de mão não pode ser despachada.",
+        "normal": "Compre sua <b>mala de 25 kg</b> aqui. Lembre-se de que a bagagem de mão não pode ser despachada.",
         "with20kg": "Adquira aqui <b>sua bagagem de 25 kg</b>. Lembre-se que a bagagem de mão não pode ser despachada.<br>Malas de 20 kg só podem ser adquiridas em nossos canais digitais"
       },
       "amplus": {
@@ -401,11 +401,11 @@
         "bags20Kg": "de 20 KG",
         "bags25Kg": "de 25 kg",
         "bags32Kg": "de 32 kg",
-        "bagsPayment": "Pagas",
+        "bagsPayment": "Pago",
         "price": "Preço"
       },
       "footer-extas": {
-        "redeem": "Alguns passageiros têm uma mala de 25 kg sem custo. Resgate-as agora."
+        "redeem": "Alguns passageiros têm uma franquia gratuita de mala de 25 kg. Resgate-as agora."
       }
     },
     "bags-payment": {
@@ -419,7 +419,7 @@
     },
     "bag-status": {
       "none": "---",
-      "include": "Incluída",
+      "include": "Incluindo",
       "paid": "Pago",
       "redeemedAplied": "Resgatado"
     },
@@ -443,7 +443,7 @@
         "withoutBaggage": "CONTINUE SEM BAGAGENS"
       },
       "footer-extas": {
-        "redeem": "Alguns passageiros têm uma mala de 25 kg sem custo. Resgate-as agora."
+        "redeem": "Alguns passageiros têm uma franquia gratuita de mala de 25 kg. Resgate-as agora."
       }
     },
     "detail-bags-weight": {
@@ -452,7 +452,7 @@
     },
     "bag-status": {
       "none": "---",
-      "include": "Incluída",
+      "include": "Incluindo",
       "document": "Documentada",
       "paid": "Pago",
       "redeemedAplied": "Resgatado"
@@ -461,12 +461,12 @@
   "fares": {
     "Basic": {
       "fareBasicBenefit": "Item pessoal e bagagem de mão de",
-      "fareFamily": "Básico",
+      "fareFamily": "Basic",
       "fareBasicSeat": "Seleção de assento regular com custo"
     },
     "Classic": {
       "fareClassicBenefit": "Item pessoal e bagagem de mão de",
-      "fareFamily": "Clássico",
+      "fareFamily": "Classic",
       "fareClassicSeat": "Seleção de assento regular incluída"
     },
     "AMPlus": {
@@ -490,7 +490,7 @@
       "minor": "Menor",
       "bag_document": "Bagagem despachada",
       "bag_document2": "bagagem já despachada",
-      "no_bag_document": "Sem bagagem despachada",
+      "no_bag_document": "Nenhuma mala despachada",
       "not_eligible": "Não elegível para check-in automático\nPor favor, dirija-se a um agente no balcão",
       "premiere": "Premiere",
       "am_plus": "AM Plus",
@@ -523,7 +523,7 @@
     "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> DE 32KG</span>"
   },
   "modal20KgOnlyWeb": {
-    "message": "Bagagem de 20 kg disponível apenas no site da Aeroméxico e no aplicativo."
+    "message": "A mala de 20 kg está disponível apenas no site e no aplicativo da Aeromexico."
   },
   "applyForAllPassengers": "Aplicar a todos os passageiros?",
   "scanPassportInfo": {
@@ -596,9 +596,9 @@
   },
   "modalSelectRelation": {
     "relation": {
-      "title": "Tipo de relação",
-      "subtitle": "Digite o tipo de relação",
-      "notice": "Selecione abaixo o tipo de relação"
+      "title": "Tipo de relacionamento",
+      "subtitle": "Digite o tipo de relacionamento",
+      "notice": "Selecione o tipo de relacionamento abaixo"
     }
   },
   "errors": {
@@ -662,7 +662,7 @@
     "showSeatMap": "Mostrar Mapa de Assentos"
   },
   "validationsForms": {
-    "addressMatch": "Insira um endereço válido",
+    "addressMatch": "Digite um endereço correto",
     "cityMatch": "Insira uma cidade válida",
     "dayMatch": "Insira um dia válido",
     "dateRequired": "Por favor, insira uma data válida"
@@ -670,7 +670,7 @@
   "paxForms": {
     "destinationAddress": {
       "addressDestination": "Esta informação é obrigatória, por favor insira.",
-      "cityDestination": "Insira uma cidade do México",
+      "cityDestination": "Insira uma cidade",
       "campoAlfanumerico": "Campo alfanumérico entre 1 e 30 caracteres",
       "campoAlfanumerico5": "Campo numérico de 5 caracteres",
       "destinationoFAddress": "Endereço de destino",
@@ -835,9 +835,9 @@
     "toSelectNewFlight": "Para escolher um novo voo, compareça no balcão.",
     "IropsonoElegibleModal.title": "Seu itinerário foi cancelado",
     "IropsonoElegibleModal.subTitle": "Para designar um novo voo, dirija-se ao balcão ou ligue para nosso Call Center no número +52 (55) 51334000",
-    "IropsBannerButton.title": "",
-    "IropsBannerChngeYourFlight": "",
-    "errorIropsKiosk": "",
+    "IropsBannerButton.title": "Alterar voo",
+    "IropsBannerChngeYourFlight": "<b>Importante.</b> Se desejar, você pode alterar seu voo",
+    "errorIropsKiosk": "Para gerenciar sua reserva ou continuar com seu check-in, dirija-se ao balcão.",
     "reviewConfirm": {
       "checkConfirm": "Revise e confirme",
       "newFlight": "Novo voo",
@@ -927,22 +927,22 @@
     "en": "Partida em",
     "printingBoardingPasses": "Imprimindo Cartões de Embarque",
     "count": "de {{total}}",
-    "message": "",
+    "message": "Devido às características de sua reserva, solicitamos que você se apresente no balcão.",
     "drop": "DESPACHO DE BAGAGEM",
     "seat": "ALTERAR ASSENTO",
-    "print": "Imprimir Cartão de Embarque",
+    "print": "IMPRIMIR CARTÃO DE EMBARQUE",
     "FINALIZE": "FINALIZAR"
   },
   "baggageDropOff": {
     "title": "Você está pronto!",
     "subtitle": "Por favor, entregue sua bagagem ao agente<br> localizado na área de <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
-    "documented": "MALAS DOCUMENTADAS",
+    "documented": "MALA DESPACHADA",
     "final": "DESTINO FINAL"
   },
   "baggageDropOffCarryOn": {
     "title": "Você está pronto!",
     "subtitle": "Por favor, entregue sua bagagem ao agente<br> localizado na área de <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
-    "documented": "MALAS DOCUMENTADAS",
+    "documented": "MALA DESPACHADA",
     "final": "DESTINO FINAL"
   },
   "frequent-flyer": {
@@ -952,7 +952,7 @@
       "header.table.colum1": "Passageiros",
       "header.table.colum2": "Programa de passageiro frequente",
       "header.table.colum3": "Modificar",
-      "no.frequent.flyer.mumber": "Sem número de passageiro frequente",
+      "no.frequent.flyer.mumber": "Nenhum número de passageiro frequente",
       "add": "Adicionar",
       "edit": "EDITAR"
     },
@@ -1041,7 +1041,7 @@
   "bannerIropsFlight": {
     "yourFlightWasAffected": "Seu voo teve afetações externas à nossa operação, pelo qual você será colocado no <b>seguinte voo disponível.</b>",
     "continueWithCheckIn": "Continue com o seu check-in para o seu novo itinerário ou, se quiser, pode escolher outro voo sem custo.",
-    "changeFlight": "Mudar voo"
+    "changeFlight": "Alterar voo"
   },
   "importantGua": {
     "titleGua": "Requisitos para embarcar em voos para a Guatemala",
