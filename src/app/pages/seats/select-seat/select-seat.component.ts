@@ -169,6 +169,7 @@ export class SelectSeatComponent implements OnInit {
   }
 
   validateCheck(checkstatus) {
+    this.totalSeatsPassengers=0;
     // console.log('**************************  denytro dee aquiiiii' , checkstatus)
     const positionCurrentPassenger = this.passengerSelect.getPositionCurrentPassenger();
     this.nextPosition = positionCurrentPassenger //+ 1;
@@ -177,7 +178,7 @@ export class SelectSeatComponent implements OnInit {
     this.passengers.map(x => {
       const seats = x.seats.filter(seat => seat.status == 3 && seat.segmentCode == this.selectedTrip.segmentCode);
       seats?.map(x => {
-        this.totalSeatsPassengers = +x.cost;
+        this.totalSeatsPassengers += +x.cost;
       })
     });
     return false
