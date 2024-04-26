@@ -458,7 +458,7 @@
       "include": "行李已添加",
       "document": "チェックイン済み",
       "paid": "支払い済み",
-      "redeemedAplied": ""
+      "redeemedAplied": "特典利用済み"
     }
   },
   "fares": {
@@ -971,7 +971,7 @@
     },
     "detail":{
       "selectFFProgram": "常連客プログラムを選択",
-      "invalidSelectFFProgram": "",
+      "invalidSelectFFProgram": "この情報は必須です。",
       "enterFFNumber": "プログラム番号を入力",
       "enterFFNumberComplete": "プログラム番号を入力 予想の5-12桁",
       "enterFFCorporateNumber": "添加您的公司号码（非必填项）",
