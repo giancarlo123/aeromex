@@ -972,7 +972,7 @@
     },
     "detail":{
       "selectFFProgram": "상용 고객 우대 프로그램 선택",
-      "invalidSelectFFProgram": "",
+      "invalidSelectFFProgram": "이 정보는 필수 항목이므로 반드시 기재해 주시기 바랍니다.",
       "enterFFNumber": "프로그램 번호 입력",
       "enterFFNumberComplete": "5-12 자릿수 초과",
       "enterFFCorporateNumber": "귀하의 회사전화 추가 (옵션)",
