@@ -1,6 +1,6 @@
 {
   "CLOSED": "탑승마감",
-  "On Time": "정시 도착",
+  "On Time": "정시에",
   "Delayed": "지연",
   "Cancelled": "취소",
   "Boarding": "탑승 중",
@@ -8,7 +8,7 @@
   "textBaggege": "모든 여행에 추가 여행가방",
   "textBaggege2": "카드로 이 카드와 더 많은 혜택을 받으세요.",
   "textBaggege3": "aeromexico.com/santander에서 신청하세요",
-  "textBaggegeO4":"Realiza tu check-in",
+  "textBaggegeO4":"체크인 하십시오",
   "textBaggegeM": "더 많은 여행, 더 많은 포인트 보너스",
   "textBaggegeM2": "향후 4개월 동안 여행 시 Aeroméxico 리워드 포인트를 최대 50% 더 받으세요.",
   "textBaggegeM3": "자세한 내용은 aeromexico-rewards/bonus-points-rewards에서 확인하세요.",
@@ -18,7 +18,7 @@
   "textBaggegeO": "9,600 Aeroméxico 보상 포인트를 받으세요",
   "textBaggegeO2": "American Express® Aeroméxico 카드 카드로 이 혜택과 더 많은 혜택을 받으세요.",
   "textBaggegeO3": "aeromexico.com/american-express-aeromexico에서 신청하세요",
-  "getBordeginPass": "탑승권 받기",
+  "getBordeginPass": "탑승권을 받으십시오",
   "chooseLanguage": "언어를 선택하세요",
   "findReservation": "예약을 찾아보세요",
   "whereFindReservationCode": "내 코드는 어디서 찾을 수 있나요?",
@@ -29,16 +29,16 @@
   "enterCode": "예약 코드 또는 항공권 번호를 입력하세요.",
   "otherWays": "다른 체크인 방법",
   "searchByDestination": "목적지로 검색",
-  "searchByPassport": "여권으로 검색",
+  "searchByPassport": "여권으로 찾기",
   "userBoardingPass": "탑승권을 사용하세요",
-  "searchNow": "지금 검색",
-  "scanNow": "지금 검색",
-  "findYouPNR": "예약 코드 찾기",
+  "searchNow": "지금 찾으세요",
+  "scanNow": "지금 스캐닝하세요",
+  "findYouPNR": "예약번호를 찾으세요",
   "codeConfirmartion": "확인 코드",
-  "pnrCompose": "6개의 문자로 구성됩니다.",
-  "ticketCompose": "이는 귀하의 예약 번호 13자리입니다.",
+  "pnrCompose": "6개의 글자로 구성되어 있습니다",
+  "ticketCompose": "귀하의 예약번호는 13개의 숫자로 되어 있습니다",
   "example": "예",
-  "ticketNumber": "티켓 번호",
+  "ticketNumber": "티켓번호",
   "space": "스페이스",
   "accept": "수용하다",
   "important": "注意",
@@ -232,7 +232,7 @@
 
   "bagTagPrintingConfirm": {
     "checkingBags": "{{count}} 의 가방을 체크인하다",
-    "bags20": "수하물 <b>20 KG / 44 LB</b>",
+    "bags20": "의 위탁수하물은 20kg/44파운드",
     "bags25": "수하물 <b>25 KG / 55 LB</b>",
     "policybag": "수하물 정책"
   },
@@ -265,7 +265,7 @@
     "overweight": "귀하의 위탁 수하물은 <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> 한계를 넘어서",
     "extraCost": "부치는 수하물 비용을 내셔야 합니다: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
     "extraCost2": "부치는 수하물 비용을 내셔야 합니다",
-    "documentw": "체크한 수하물",
+    "documentw": "위탁수하물",
     "surface": "각 수하물의 최대 직선 면적: 158cm/62인치",
     "kg": "KG",
     "weighing": "표준 백",
@@ -277,16 +277,16 @@
     "oneSentence": "당신의 여행가방에는 <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> 초과 중량, 비용이 들죠 <span class='LuggageWeighing-tagYellow2'>{{symbol}}{{cost}}</span>",
     "carryon": "기내반입물품의 승객 이름",
     "measures": "바퀴가 달렷거나 바퀴가 없는 기내반입이 허용되는 손가방은 55 cm x 40 cm x 25 cm",
-    "needocument": "귀하의 수하물을 등록해야 합니다"
+    "needocument": "수하물을 등록해야 합니다"
   },
   "home": {
-    "getBordeginPass": "탑승권 받기"
+    "getBordeginPass": "탑승권을 받으십시오"
   },
   "menuPassengerSelection": {
     "title": "무엇을 하고자 하십니까?",
     "printBoardingPass": "탑승권 프린트하기",
-    "seatSelect": "좌석 선택",
-    "bagSelect": "수하물을 등록하거나 수하물비용을 납부하십시오",
+    "seatSelect": "좌석을 선택하세요",
+    "bagSelect": "수하물을 등록하시든가 무게를 측정하세요",
     "flyTitle": "비행",
     "boarding": "탑승 중"
   },
@@ -324,7 +324,7 @@
     },
     "continue_save_time": "시간을 절약하기 위해 “계속\" 버튼을 누르십시오. 저희가 귀하의 좌석을 정하겠습니다",
     "review_your_seats": "좌석을 확인하십시오",
-    "select_seats": "좌석 선택",
+    "select_seats": "좌석을 선택하세요",
     "titlePassengers": "승객",
     "titlePrice": "가격",
     "withoutSeat": "좌석없음",
@@ -381,7 +381,7 @@
     "carryOnaddLabel": "5kg 중량 추가",
     "banner": {
       "classic": {
-        "normal": "이곳에서 <b>수하물 25kg</b>. 등록하십시오. 기내 휴대 손가방은 부칠 수 없는 점을 명심하십시오.",
+        "normal": "25kg까지 무료로 부칠 수 있는 권리를 구입하세요. 손가방은 부칠 수 없습니다",
         "with20kg": "이곳에서 <b>25kg 수하물</b>. 기내 수하물은 위탁할 수 없다는 점을 기억하세요.<br>20kg 여행가방은 당사 디지털 채널에서만 구매하실 수 있습니다."
       },
       "amplus": {
@@ -406,11 +406,11 @@
         "bags20Kg": "20KG 중",
         "bags25Kg": "25kg 중",
         "bags32Kg": "32KG 중",
-        "bagsPayment": "유급의",
+        "bagsPayment": "대금납부",
         "price": "가격"
       },
       "footer-extas": {
-        "redeem": "일부 승객에게는 25kg의 여행가방이 무료로 제공됩니다. 지금 사용하세요."
+        "redeem": "탑승객중에는 25kg까지 수하물을 부칠 수 있으니, 권한이 있으신 분은 이용하세요"
       }
     },
     "bags-payment": {
@@ -424,7 +424,7 @@
     },
     "bag-status": {
       "none": "---",
-      "include": "포함됨",
+      "include": "수하물이 이미 포함되어 있음",
       "paid": "지불되었음",
       "redeemedAplied": "상환"
     },
@@ -448,7 +448,7 @@
         "withoutBaggage": "백 없이 계속 진행"
       },
       "footer-extas": {
-        "redeem": "일부 승객에게는 25kg의 여행가방이 무료로 제공됩니다. 지금 사용하세요."
+        "redeem": "탑승객중에는 25kg까지 수하물을 부칠 수 있으니, 권한이 있으신 분은 이용하세요"
       }
     },
     "detail-bags-weight": {
@@ -466,12 +466,12 @@
   "fares": {
     "Basic": {
       "fareBasicBenefit": "개인 물품 및 수하물",
-      "fareFamily": "기초적인",
+      "fareFamily": "기본",
       "fareBasicSeat": "유료 좌석 선택"
     },
     "Classic": {
       "fareClassicBenefit": "개인 물품 및 수하물",
-      "fareFamily": "권위 있는",
+      "fareFamily": "클래식",
       "fareClassicSeat": "일반 좌석 선택 포함"
     },
     "AMPlus": {
@@ -521,7 +521,7 @@
     "showSeatMap": "Show Seat Map"
   },
   "validationsForms": {
-    "addressMatch": "정확한 주소를 입력해주세요",
+    "addressMatch": "정확한 주소를 적으세요",
     "cityMatch": "올바른 도시를 입력하세요.",
     "dayMatch": "정확한 날짜를 입력하세요.",
     "dateRequired": "유효한 날짜를 입력해 주십시오."
@@ -529,7 +529,7 @@
   "paxForms": {
     "destinationAddress": {
       "addressDestination": "이 정보는 필수 항목이므로 반드시 기재해 주시기 바랍니다.",
-      "cityDestination": "멕시코의 도시를 입력하세요",
+      "cityDestination": "도시 이름을 적으세요",
       "campoAlfanumerico": "1-30자 사이의 영숫자",
       "campoAlfanumerico5": "5자리 숫자 필드",
       "destinationoFAddress": "목적지 주소",
@@ -617,7 +617,7 @@
       "minor": "체크인됨",
       "bag_document":  "체크한 수하물",
       "bag_document2":  "개 피스가 이미 드롭되었습니다",
-      "no_bag_document": "위탁수하물 없음",
+      "no_bag_document": "위탁수하물이 없음",
       "not_eligible": "발권기에서 체크인할 수 없습니다. 카운터로 이동하십시오.",
       "premiere":  "Premiere",
       "am_plus":  "AM Plus",
@@ -646,11 +646,11 @@
     "subTitle": "프리미어 요금에는 승객 1인당 32kg 수하물 2개가 포함되어 있습니다.\n 세 번째부터는 25kg 캐리어만 구매 가능합니다.",
     "no": "괜찮습니다. 계속 진행하겠습니다",
     "yes": "예, 수하물을 더 구매합니다",
-    "total": "위탁 수하물 총계",
+    "total": "부칠 수하물 총 갯수",
     "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> DE 32KG</span>"
   },
   "modal20KgOnlyWeb": {
-    "message": "20kg 수하물은 아에로멕시코 웹사이트와 앱에서만 구매 가능합니다."
+    "message": "20kg수하물을 부치시려면 아에로멕시코의 웹사이트나 앱에서 권한을 구입하세요"
   },
   "applyForAllPassengers": "모든 승객에게 적용되나요?",
   "scanPassportInfo": {
@@ -723,9 +723,9 @@
   },
   "modalSelectRelation": {
     "relation": {
-      "title": "관계 유형",
-      "subtitle": "관계 유형을 입력하세요.",
-      "notice": "아래에서 관계 유형을 선택하세요."
+      "title": "가족관계를 입력하십시오",
+      "subtitle": "가족관계를 입력하십시오",
+      "notice": "아래에서 가족관계를 선택하십시오"
     }
   },
   "errors":{
@@ -823,6 +823,10 @@
     "french": "불어",
     "ifPreferGoServiceDesk": "원하시면 카운터로 가십시오",
     "IropsonoElegibleModal.title": "귀하의 일정이 취소되었습니다",
+     "IropsBannerButton.title": "항공편 변경",
+     "IropsBannerChngeYourFlight": "<b>중요사항.</b> 원하신다면, 귀하의 항공편을 변경할 수 있습니다",
+     "errorIropsKiosk": "예약이나 체크인을 확인하시려면 카우터로 가십시오",
+
     "IropsonoElegibleModal.subTitle": "새로운 항공편을 찾으시려면 카운터로 가시거나 저희 콜센터 전화 +52 (55)51334000으로 연락하세요",
     "yourFlight": "귀하의 항공편",
     "hasBeenModified": "변경되었습니다",
@@ -937,22 +941,22 @@
     "en": "",
     "printingBoardingPasses": "탑승권 인쇄",
     "count": "/ {{total}}",
-    "message": "예약 특성상 카운터로 직접 오시기 바랍니다.",
+    "message": "귀하의 예약관련, 카운터로 가세요",
     "drop" : "수하물 부치기",
     "seat" :  "좌석 변경",
-    "print" : "탑승권 인쇄",
+    "print" : "탑승건을 프린트하세요",
     "FINALIZE":"마무리"
   },
   "baggageDropOff": {
-    "title": "모두 완료되었습니다!",
+    "title": "다 잘 되었습니다!",
     "subtitle": "어드바이저에게 짐을 맡겨주세요<br> 지역에 위치<br> <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
-    "documented": "위탁수하물 개수",
+    "documented": "위탁 수하물",
     "final": "최종 목적지"
   },
   "baggageDropOffCarryOn": {
-    "title": "모두 완료되었습니다!",
+    "title": "다 잘 되었습니다!",
     "subtitle": "어드바이저에게 짐을 맡겨주세요.<br> 지역에 위치  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
-    "documented": "위탁수하물 개수",
+    "documented": "위탁 수하물",
     "final": "최종 목적지"
   },
   "frequent-flyer":{
@@ -962,7 +966,7 @@
       "header.table.colum1": "승객",
       "header.table.colum2": "상용고객 우대프로그램",
       "header.table.colum3": "변경하기",
-      "no.frequent.flyer.mumber": "상용고객 번호가 없습니다",
+      "no.frequent.flyer.mumber": "상용구객 우대프로그램의 번호가 없습니다",
       "add": "추가하다",
       "edit": "편집"
     },
@@ -993,7 +997,7 @@
     "continue": "계속",
     "finish": "마무리",
     "changeSeats": "좌석 바꾸기",
-    "printingBoardingPasses": "탑승권 인쇄",
+    "printingBoardingPasses": "탑승건을 프린트하세요",
     "keep": "유지하다",
     "print": "인쇄 영수증",
     "finish2": "완료"
@@ -1050,7 +1054,7 @@
   "bannerIropsFlight": {
     "yourFlightWasAffected": "귀하의 항공편이 저희 사정과는 무관한 외부사정으로 인해서 문제가 생겼습니다. 귀하를 위해 <b>다음 항공편을</b> 준비하겠습니다.",
     "continueWithCheckIn": "새로운 일정으로 체크인을 계속 하시든가, 혹은 다른 항공편을 추가비용없이 이용하실 수 있습니다.",
-    "changeFlight": "항공편 바꾸기"
+    "changeFlight": "항공편 변경"
   },
   "importantGua": {
     "titleGua": "과테말라행 항공편 탑승 요건",
