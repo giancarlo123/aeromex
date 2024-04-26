@@ -126,40 +126,46 @@
       </div>
     </div>
 
+
     <div class="p-4 class-properties collapse am-collade am-panel-table" id="passengersList"
       aria-labelledby="paspassengersListsengers" data-parent="#rateBox">
-      <table class="am-table">
-        <thead class="am-thead">
-          <tr class="am-table-row">
-            <th class="fs-14px" style="background-color: unset">{{'frequent-flyer.listPassenger.header.table.colum1' |
-              translate}}</th>
-            <th class="am-table-column fs-14px" style="width:  20%;">{{'seatReview.SeatDescription'| translate}}</th>
-            <th class="am-table-column fs-14px" style="width:  20%;"> {{'seatReview.type'| translate}}</th>
-            <th class="am-table-column fs-14px" style="width:  20%;"> {{'seatReview.titlePrice'| translate}}</th>
-          </tr>
-        </thead>
-        <tbody class="am-table-body am-scroll">
-          <tr class="am-table-row" *ngFor="let passanger of passengers">
-            <td class="am-table-column fs-18px"><span>{{passanger.displayName}}</span></td>
+      <app-am-scroll [scrollSpeed]="1.5">
+        <div class = "am-size-table">
+          <table class="am-table">
+            <thead class="am-thead">
+            <tr class="am-table-row">
+              <th class="fs-14px" style="background-color: unset">{{'frequent-flyer.listPassenger.header.table.colum1' |
+                translate}}</th>
+              <th class="am-table-column fs-14px" style="width:  20%;">{{'seatReview.SeatDescription'| translate}}</th>
+              <th class="am-table-column fs-14px" style="width:  20%;"> {{'seatReview.type'| translate}}</th>
+              <th class="am-table-column fs-14px" style="width:  20%;"> {{'seatReview.titlePrice'| translate}}</th>
+            </tr>
+            </thead>
+            <tbody class="am-table-body">
+            <tr class="am-table-row" *ngFor="let passanger of passengers">
+              <td class="am-table-column fs-18px"><span>{{passanger.displayName}}</span></td>
 
-            <td class="am-table-column fs-18px opacity-50" *ngIf="!passanger.seats?.[0]?.code"> {{ 'seatReview.withoutSeat' | translate }} </td>
-            <td class="am-table-column fs-18px opacity-50" *ngIf="passanger.seats?.[0]?.code"> <b>{{ passanger.seats?.[0]?.code}}</b> {{ validateTypeSeat(passanger.seats?.[0], selectedTrip) | translate }} </td>
+              <td class="am-table-column fs-18px opacity-50" *ngIf="!passanger.seats?.[0]?.code"> {{ 'seatReview.withoutSeat' | translate }} </td>
+              <td class="am-table-column fs-18px opacity-50" *ngIf="passanger.seats?.[0]?.code"> <b>{{ passanger.seats?.[0]?.code}}</b> {{ validateTypeSeat(passanger.seats?.[0], selectedTrip) | translate }} </td>
 
-            <td class="am-table-column fs-18px opacity-50" *ngIf="!passanger.seats?.[0]?.type"> {{ 'seatReview.withoutSeat' | translate }} </td>
-            <td class="am-table-column fs-18px opacity-50" *ngIf="passanger.seats?.[0]?.type">{{passanger.seats?.[0]?.type | translate}}</td>
-            <td class="am-table-column fs-18px opacity-50">
-              <div class="d-flex">
-                <div class="fs-18px" *ngIf="!passanger.seats?.[0]?.code"> {{ 'seatReview.withoutSeat' | translate }} </div>
-                <div class="fs-18px" *ngIf="passanger.seats?.[0]?.currency?.total"> {{ passanger.seats?.[0]?.currency?.total | currency }} </div>
-                <div class="am-icon-circle" *ngIf="passanger.seats?.[0]?.currency?.total">
-                  <i class="fas fa-check-circle  fa-2x ml-2 am-icon-circle"></i>
+              <td class="am-table-column fs-18px opacity-50" *ngIf="!passanger.seats?.[0]?.type"> {{ 'seatReview.withoutSeat' | translate }} </td>
+              <td class="am-table-column fs-18px opacity-50" *ngIf="passanger.seats?.[0]?.type">{{passanger.seats?.[0]?.type | translate}}</td>
+              <td class="am-table-column fs-18px opacity-50">
+                <div class="d-flex">
+                  <div class="fs-18px" *ngIf="!passanger.seats?.[0]?.code"> {{ 'seatReview.withoutSeat' | translate }} </div>
+                  <div class="fs-18px" *ngIf="passanger.seats?.[0]?.currency?.total"> {{ passanger.seats?.[0]?.currency?.total | currency }} </div>
+                  <div class="am-icon-circle" *ngIf="passanger.seats?.[0]?.currency?.total">
+                    <i class="fas fa-check-circle  fa-2x ml-2 am-icon-circle"></i>
+                  </div>
                 </div>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </app-am-scroll>
     </div>
+
   </div>
 
   <div class="footer-button ">
