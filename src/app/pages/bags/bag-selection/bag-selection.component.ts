@@ -307,7 +307,7 @@ export class BagSelectionComponent implements OnInit {
   }
 
   updateCartInfo() {
-    this._apiService.updateCartInfo(this.reservation).subscribe({
+    this._apiService.updateCartInfo(this.reservation, this.passengerSelected).subscribe({
       next: value => { },
       error: (error) => {
         this._messages.error({ error: (error as ErrorInt) }, error.code, error.msg, { showButton: true, }).finally(() => {

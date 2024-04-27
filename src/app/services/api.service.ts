@@ -192,8 +192,9 @@ export class ApiService {
       );
   }
 
-  updateCartInfo(resevation: Reservation) {
-    const cartId = resevation.flightSummary.cartId; const timeOfRequest = new Date().getTime().toString();
+  updateCartInfo(reservation: Reservation, passengers: Passenger[]) {
+    const cartId = reservation.flightSummary.cartId;
+    const timeOfRequest = new Date().getTime().toString();
     const p = {
       timeOfRequest,
       pos: 'kiosk',
@@ -210,7 +211,7 @@ export class ApiService {
       cartId,
     };
     this._cloudsService.showClouds();
-    return this.http.put(`${this.url}/carts/${cartId}`, CartMapper.mapPasengerToRequest(resevation), { params: p })
+    return this.http.put(`${this.url}/carts/${cartId}`, CartMapper.mapPasengerToRequest(reservation,passengers), { params: p })
       .pipe(
         map(res => {
           this._cloudsService.hideClouds();

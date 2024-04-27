@@ -20,22 +20,22 @@ export class CartMapper {
     return request as CartRequestPNRInt;
   }
 
-  static mapPasengerToRequest(resevation: Reservation) {
-    const data = {};
-    const selected = resevation.passengers.filter(x => x.id)
-      .filter((p) => p.checkinSelected)
-      .map((p) => {
-        return {
-          id: p.id,
-          isSelectedToCheckin: p.isSelectedToCheckin,
-          _meta: {
-            class: 'BookedTraveler'
-          }
+  static mapPasengerToRequest(reservation: Reservation, passengers: Passenger[]) {
+    const cartId = reservation.flightSummary.cartId;
+    const selected = reservation.passengers.map(passenger => {
+      const isSelectedToCheckin = passengers.find(p =>
+      p.id == passenger.id).isSelectedToCheckin
+      return {
+        id: passenger.id,
+        isSelectedToCheckin,
+        _meta: {
+          class: 'BookedTraveler'
         }
-      });
+      }
+    })
 
     return {
-      cartId: resevation.flightSummary.cartId,
+      cartId: cartId,
       travelerInfo: {
         _collection: selected,
         _meta: {
