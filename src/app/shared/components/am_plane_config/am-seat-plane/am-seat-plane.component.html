@@ -38,7 +38,7 @@
   </div>
 </ng-template>
 
-<div [ngbPopover]="popContent" [popoverClass]="asignateClass()" [ngClass]="{
+<div [ngbPopover]="status !== 2?popContent:null" [popoverClass]="asignateClass()" [ngClass]="{
 'palinbnt': classType === 'FIRST_CLASS'  && (column === 'D' || column === 'G' || column === 'E'),
 'palinbntC': classType === 'FIRST_CLASS'  && (column === 'C'),
 'palinbntC1': classType === 'FIRST_CLASS'  && column === 'C' && row === '1',
@@ -84,8 +84,9 @@
 'eseatR': classType === 'EXIT_ROW' && (column === 'C' || column === 'F' || column === 'J'),
 'eseatL90': classType === 'EXIT_ROW' && (column === 'A' || column === 'C'),
 'eseatR90': classType === 'EXIT_ROW' && (column === 'B' || column === 'D'),
-'seatop': status == 2
+'seatop': status == 2 && !isSelected,
+'selectedSeat': isSelected
 }">
-    {{column}}
+    <span [ngClass]="{'z-index-10': isSelected}">{{isSelected ? (displayPassengerSelected | nameinitials ): column }}</span>
   </button>
 </div>
