@@ -71,7 +71,7 @@ export class AmSeatPlaneComponent implements OnInit {
     this.passengers = this._passengerService.getPassengerSelection();
     this.reservation = pnrLookUp[0];
   }
-  // subjectToSeatSelectionFee
+
   ngOnInit(): void {
     this.selectedTrip = this.global.getSelectedTrip();
     this.currentPassenger = this._passengerService.getCurrentPassenger();
@@ -80,23 +80,25 @@ export class AmSeatPlaneComponent implements OnInit {
         this.segmentSelected = segment
       }
     });
-    let seatSelectionFee
     this.name = this.seatDiv3.code;
     this.column = this.seatDiv3.column;
     this.row = this.seatDiv3.row;
-    if (this.segmentSelected.seatMap[this.name] && this.segmentSelected.seatMap[this.name].choice.currency && this.segmentSelected.seatMap[this.name].choice.currency.base) {
-      this.cost = this.segmentSelected.seatMap[this.name].choice.currency.total
-      this.type = this.segmentSelected.seatMap[this.name].choice.type
-    } else {
-      if (this.segmentSelected.seatMap[this.name] && this.segmentSelected.seatMap[this.name].choice && this.segmentSelected.seatMap[this.name].choice.subjectToSeatSelectionFee) {
-        seatSelectionFee = this.segmentSelected.seatSelectionFee
-        this.segmentSelected.seatMap[this.name].choice.currency = seatSelectionFee
-        this.cost = this.segmentSelected.seatMap[this.name].choice.currency.total
-      } else {
-        this.cost = 0
-      }
+    const seat = this.segmentSelected.seatMap[this.name];
+    console.log("[segmnet]",  this.segmentSelected)
+    console.log("[seat]", seat)
+
+    if (seat&& seat?.choice.currency && seat.choice?.currency.base) {
+      this.cost = seat.choice.currency.total
+      this.type = seat.choice.type
     }
-    if (this.segmentSelected.seatMap[this.name].status == 'UNAVAILABLE') {
+    else if ( seat.choice.subjectToSeatSelectionFee) {
+      this.cost = this.segmentSelected?.seatSelectionFee.total;
+      this.type = seat.choice.type
+    }
+    else {
+      this.cost = 0
+    }
+    if (seat.status == 'UNAVAILABLE') {
       this.status = 2
     }
 

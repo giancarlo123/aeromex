@@ -24,22 +24,12 @@ export class SeatsService {
   getSeatMap(cartId: string): Observable<SeatMapsInt[]> {
     const timeOfRequest = new Date().getTime().toString();
     const p = {
-      timeOfRequest,
-      pos: 'kiosk',
-      store: 'MX',
-      overrideTsa: 'true',
-      overrideDocv: 'false',
-      kioskId: 'ATOMEXK01',
-      uiVersion: '4.5.19-109',
-      location: 'MEX',
-      currency: 'MXN',
-      paymentEnabled: 'true',
       cartId
     };
 
     const params = new HttpParams({ fromObject: p });
     this._cloudsService.showClouds();
-    return this.http.get<SeatmapCollectionInt>(`${this.url}/seatmaps`, { params })/* .pipe( map (( res ) => res as PNRLookupInt ) )*/
+    return this.http.get<SeatmapCollectionInt>(`${this.url}/seatmaps`, { params })
       .pipe(
         map((res) => {
           this._cloudsService.hideClouds();
