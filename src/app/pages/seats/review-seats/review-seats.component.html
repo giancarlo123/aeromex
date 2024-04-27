@@ -91,11 +91,15 @@
           <img alt="" src="../../../../assets/images/seatsPassengers.svg" />
           <div>{{ 'seatReview.yourSeatSelection' | translate }}</div>
         </div>
-        <div class="am-columns-buttons d-flex">
+        <div class="am-columns-buttons d-flex" *ngIf="segmentFooterStatus.length > 0">
           <div class="am-table-column-select mx-3"
             [ngClass]="{ 'am-table-column-select--onlyRoutes': reservation?.segments?.length >= 3 }"
-            *ngFor="let item of reservation?.segments">
-            <button class="am-select-button fs-16px" (click)="onSelect(item)">
+            *ngFor="let item of reservation?.segments; let i =  index">
+            <button
+              class="btn am-select-button fs-16px"
+              (click)="onSelect(item)"
+              [disabled]="segmentFooterStatus[i]"
+            >
               {{ 'seatReview.optionBtnSelection' | translate}}
             </button>
           </div>

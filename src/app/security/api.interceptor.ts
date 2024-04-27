@@ -31,20 +31,22 @@ export class ApiInterceptor implements HttpInterceptor {
 
 
   addParametersCheckIn(req:HttpRequest<any>){
-    const {store,TSA,DOCV,Location,currency,payment, showIrops} = this._adminService.admin;
+    const {store,TSA,DOCV,Location,currency,Payment, showIrops} = this._adminService.admin;
+
+    console.log("[ADMIN]: ", this._adminService.admin)
 
     const timeOfRequest = new Date().getTime().toString();
     return req.clone({params:
       req.params.set('timeOfRequest',timeOfRequest)
       .set('pos','kiosk')
-      .set('store',store)
+      .set('store',store ?? 'MX')
       .set('overrideTsa',TSA)
       .set('overrideDocv',DOCV)
       .set('kioskId',this._cussService.KioskID)
       .set('uiVersion',packageInfo.version)
       .set('location',Location)
-      .set('currency',currency)
-      .set('paymentEnabled',payment)
+      .set('currency',currency ?? 'MXN')
+      .set('paymentEnabled', Payment)
       .set('uiVersion','4.5.19-109')
       .set('languageUI','es_MX')
       .set('language','ES')

@@ -210,6 +210,11 @@
     .seatop {
       opacity: 0.2;
     }
+    .selectedSeat{
+      opacity: 1;
+      filter: drop-shadow(6px -3px 20px #ff0000);
+      color: $red;
+    }
 
     .rownumber{
       left: 130px;
