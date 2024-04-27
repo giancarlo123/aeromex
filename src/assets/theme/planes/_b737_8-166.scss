@@ -213,12 +213,17 @@
   .seatop{
     opacity: 0.2;
   }
+  .selectedSeat{
+    opacity: 1;
+    filter: drop-shadow(6px -3px 20px #ff0000);
+    color: white;
+  }
 
-    .rownumber{
-      left: 140px;
-      color: black;
-      //z-index: 999;
-      position: absolute;
-    }
+  .rownumber{
+    left: 140px;
+    color: black;
+    //z-index: 999;
+    position: absolute;
+  }
 }
 }

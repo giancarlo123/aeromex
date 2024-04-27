@@ -12,6 +12,9 @@ import { TypesErrors } from "@enums/errors.enum";
 import { error } from 'console';
 import { Segment } from '@app/models/cart/segment.model';
 import { SelectSeatComponent } from "@app/pages/seats/select-seat/select-seat.component";
+import moment from "moment";
+import {PASSENGER_TYPE} from "@app/enums";
+import {SeatsService} from "@services/seats.service";
 
 @Component({
   selector: 'app-am-seat-plane',
@@ -24,6 +27,7 @@ export class AmSeatPlaneComponent implements OnInit {
   @Input() index
   @Input() classType
   @Input() airplane: string;
+  @Input() id: string;
   selectedTrip: Segment;
   seatMap: any
   passengers: Array<Passenger> = [];
@@ -32,11 +36,13 @@ export class AmSeatPlaneComponent implements OnInit {
   name = ''
   cost = 0
   column = ''
+  isSelected = false;
   row = ''
   reservation: Reservation;
   currentPassenger: Passenger
   seatDesc = '';
   segmentSelected: any;
+  displayPassengerSelected: Passenger;
   @ViewChild('popover-body', { static: true, read: ElementRef }) popover: ElementRef<HTMLElement>;
 
   benefits = [
@@ -60,11 +66,15 @@ export class AmSeatPlaneComponent implements OnInit {
     },
   ];
 
-  constructor(private global: GlobalsService, private _passengerService: PassengerService, private _globalService: GlobalsService,
+  constructor(
+    private global: GlobalsService,
+    private _passengerService: PassengerService,
+    private _globalService: GlobalsService,
     private cartService: CartService,
     private apiService: ApiService,
     private router: Router,
     private messages: MessagesService,
+    private _seatService: SeatsService,
     private selectSeat: SelectSeatComponent) {
     const pnrLookUp = this._globalService.getPNRLookup();
     this.seatMap = this.global.getSeatMap();
@@ -73,6 +83,11 @@ export class AmSeatPlaneComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.prepareComponent()
+
+  }
+
+  prepareComponent() {
     this.selectedTrip = this.global.getSelectedTrip();
     this.currentPassenger = this._passengerService.getCurrentPassenger();
     this.seatMap.forEach(segment => {
@@ -81,6 +96,18 @@ export class AmSeatPlaneComponent implements OnInit {
       }
     });
     this.name = this.seatDiv3.code;
+    this.displayPassengerSelected = this.passengers.find(p =>
+      p.seats.find((seat) => {
+        console.log("[X]", `${seat.code} === ${this.seatDiv3.code}`)
+        return  seat.segmentCode == this.selectedTrip.segmentCode && seat.code === this.seatDiv3.code;
+      }
+
+    ))
+
+    if (this.displayPassengerSelected){
+      this.isSelected =  true;
+      this.status = 2
+    }
     this.column = this.seatDiv3.column;
     this.row = this.seatDiv3.row;
     const seat = this.segmentSelected.seatMap[this.name];
@@ -98,12 +125,10 @@ export class AmSeatPlaneComponent implements OnInit {
     else {
       this.cost = 0
     }
-    if (seat.status == 'UNAVAILABLE') {
+    if (seat.status == 'UNAVAILABLE' || this._seatService.validateExitRowDisable(seat, this.currentPassenger)) {
       this.status = 2
     }
-
   }
-  @Input() id: string;
 
   validateCost() {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
@@ -130,11 +155,13 @@ export class AmSeatPlaneComponent implements OnInit {
       next: value => {
         const positionCurrentPassenger = this._passengerService.getPositionCurrentPassenger();
         const nextPosition = positionCurrentPassenger + 1;
+        this.isSelected = true;
         if (this.passengers.length == nextPosition) {
           this._passengerService.setPositionCurrentPassenger(0)
           this.router.navigate(['/seat'])
         } else {
-          this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
+          const seat = this.segmentSelected.seatMap[this.name];
+          seat.status = 'UNAVAILABLE'
           this.status = 2
           this._passengerService.setPositionCurrentPassenger(nextPosition)
           this.selectSeat.validateCheck(true)
@@ -144,7 +171,7 @@ export class AmSeatPlaneComponent implements OnInit {
       error: err => {
         this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
         this.status = 2
-        this.messages.error({ error: err }, err.code, TypesErrors.SEAT_CHANGE_WARN, {})
+        this.messages.error({ error: err }, err.code, TypesErrors.SEAT_CHANGE_WARN, {}).finally()
       },
       complete: () => {
         this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'

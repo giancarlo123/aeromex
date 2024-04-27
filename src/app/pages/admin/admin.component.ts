@@ -48,6 +48,7 @@ export class AdminComponent implements OnInit {
       }
     });
     this.adminData = this.adminServ.admin;
+    console.log(this.adminServ.admin)
     this.keys = Object.entries(this.adminData)
       .filter(data => data[0] !== 'LOCALES')
       .sort((a, b)=> {
