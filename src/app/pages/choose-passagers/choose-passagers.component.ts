@@ -143,7 +143,7 @@ export class ChoosePassagersComponent implements OnInit {
     const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
     console.log(passangerList);
     this._passengerService.setPassengerSelection(passangerList);
-    this.apiService.updateCartInfo(this.global.getReservation()).subscribe({
+    this.apiService.updateCartInfo(this.global.getReservation(),passangerList).subscribe({
       next: value => {
         if (passangerList.length) {
           if (this.navigateToDocv()) {

@@ -76,11 +76,12 @@ export class EditCartComponent implements OnInit {
         this.cartPnrUpdate(this._cartService.buildCartBags());
       break;
       case "payment.bagsWeight":
-        this.cart = this._cartService.removeStackBagsCarryOnExtraWeight();
+        this.cart = this._cartService.removeStackBagsToPayCarryOn();
+        this.cart = this._cartService.removeStackBagsExtraWeight();
         //this.cartPnrUpdate(this._cartService.buildCarryOnExraWeight());
       break;
     }
-    if(this.cart.items?.length == 0){
+    if(this.cart?.items?.length == 0){
       const url = this._globalService.hasPremierBags() ? "/review-bags/bagsPremier" : "/review-bags/bagSelection";
       const state = this._globalService.hasPremierBags() ? {showBags25KgPremier: true} : undefined;
       this._router.navigate([url],{state});
