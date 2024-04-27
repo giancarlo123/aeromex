@@ -465,7 +465,7 @@ export class CartService {
   }
 
   removeSeatsToCart(){ 
-    let cartSeatsRequest: CartRequestPNRInt[];
+    let cartSeatsRequest: CartRequestPNRInt[] = [];
     const passengers = this._passengerService.getPassengerSelection();
     for(let passenger of passengers ){
       const cartRequest = this.buildCartSeats(passenger.id);
