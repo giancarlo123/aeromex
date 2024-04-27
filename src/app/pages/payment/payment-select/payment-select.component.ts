@@ -149,6 +149,7 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
         this.cartPnrUpdate(this._cartService.buildCartBags());
         break;
       case TYPE_CART_PURCHARSE.EXTRA_WEIGHT:
+        this._cartService.cleanBagExtraWeight();
         this.cartPnrUpdate(this._cartService.buildCartExtraWeight(this.reservation));
         this._cartService.removeStackBagsExtraWeight();
         break;

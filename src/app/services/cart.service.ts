@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { TYPE_CART_PURCHARSE } from '../enums/cart.enum';
-import { CartRequestPNRInt, BagPassangerInt, AncillariesCartInt, AncillaryCartInt, BookedCartInt, SegmentsChoicesCartInt, SegmentChoiceCartInt } from '@interfaces/';
+import { CartRequestPNRInt, BagPassangerInt, AncillariesCartInt, AncillaryCartInt, BookedCartInt, SegmentsChoicesCartInt, SegmentChoiceCartInt, SeatPassanger } from '@interfaces/';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '@env/environment';
 import { GlobalsService } from './globals.service';
@@ -17,6 +17,7 @@ export class CartService {
 
   stackBagsToPay: BagPassangerInt[];
   stackBagsCarryOnExtraWeight: BagPassangerInt[];
+  stackSeatsToPay: SeatPassanger[];
   cart: any;
   cartTypeSelect: string;
   bagExtraWeight;
@@ -63,11 +64,11 @@ export class CartService {
   }
 
   private getStackSeatsToPay(){
-    let stackSeatsToPay = [];
+    this.stackSeatsToPay = [];
     this._passengerService.getPassengerSelection().map(x => {
-      stackSeatsToPay.push(...x.seats.filter(y => y.status == SeatPassangerEstatus.PENDING_PAYMENT))
+      this.stackSeatsToPay.push(...x.seats.filter(y => y.status == SeatPassangerEstatus.PENDING_PAYMENT))
     });
-    return stackSeatsToPay;
+    return this.stackSeatsToPay;
   }
 
   addItem(item: { type, quantity, subtotal, currencyCode }) {
@@ -255,6 +256,11 @@ export class CartService {
     return this.bagExtraWeight;
   }
 
+  cleanBagExtraWeight() {
+    this.bagExtraWeight.bag.weightDifference = 0;
+    this.bagExtraWeight.bag.extraWeight = 0;
+  }
+
   buildCartExtraWeight(reservation: Reservation): CartRequestPNRInt {
     let bookedCartInts = [];
     let ancillaries: AncillariesCartInt = { _meta: { class: 'BookedTravelerAncillaryCollection' }, _collection: [] };
@@ -434,13 +440,13 @@ export class CartService {
     return postData;
   }
 
-
+  //Quitar items del carrito
   removeBagsToCart() {
     this.removeStackBagsToPay();
     return this.getCart();
   }
 
-  removeStackBagsToPay() {
+  private removeStackBagsToPay() {
     this.stackBagsToPay = [];
     this._passengerService.getPassengerSelection().map(x => {
       x.bagStack = x.bagStack.filter(y => y.statusBag != StatusBag.TO_PAY)
@@ -458,6 +464,17 @@ export class CartService {
     });
   }
 
+  removeSeatsToCart(){ 
+    let cartSeatsRequest: CartRequestPNRInt[];
+    const passengers = this._passengerService.getPassengerSelection();
+    for(let passenger of passengers ){
+      const cartRequest = this.buildCartSeats(passenger.id);
+      cartSeatsRequest.push(cartRequest);
+      passenger.seats.filter(y => y.status != SeatPassangerEstatus.PENDING_PAYMENT)
+    }
+    this.stackSeatsToPay = [];
+    return cartSeatsRequest;
+  };
 
   //#endregion Cart
 
