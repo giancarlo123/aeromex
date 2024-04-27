@@ -102,7 +102,7 @@ export class CartService {
   removeStackBagsCarryOnExtraWeight() {
     this.stackBagsCarryOnExtraWeight = [];
     this._passengerService.getPassengerSelection().forEach(x => {
-      x.bagStack = x.bagStack.filter(y => y.isExtraWeight)
+      x.bagStackCarryon = x.bagStackCarryon.filter(y => y.isExtraWeight)
     });
   }
 
@@ -117,16 +117,16 @@ export class CartService {
     /*
       Pila de maletas a comprar
     */
-    if (bagsToPay?.length > 0 || bagsToPayCarryOn?.length > 0) {
+    // || bagsToPayCarryOn?.length > 0
+    if (bagsToPay?.length > 0 ) {
       let total = 0;
-      this.cart.currencyCode = bagsToPay[0]?.currency?.currencyCode || bagsToPayCarryOn[0]?.currency?.currencyCode;
+      this.cart.currencyCode = bagsToPay[0]?.currency?.currencyCode;
 
       bagsToPay.forEach(x => total += x?.currency?.total || 0);
-      bagsToPayCarryOn.forEach(x => total += x?.currency?.total || 0);
 
       this.addItem({
         type: 'payment.bagsTitle',
-        quantity: bagsToPay?.length + bagsToPayCarryOn?.length,
+        quantity: bagsToPay?.length,
         subtotal: total,
         currencyCode: this.cart.currencyCode
       })
@@ -135,16 +135,17 @@ export class CartService {
     /*
       Pila de maletas con sobrePeso
     */
-    if (bagsExtraWeight?.length > 0 || bagsCarryOnExtraWeight?.length > 0) {
+    //bagsCarryOnExtraWeight?.length > 0
+    if (bagsExtraWeight?.length > 0 || bagsToPayCarryOn?.length > 0) {
       let total = 0;
-      this.cart.currencyCode = bagsExtraWeight[0]?.currency.currencyCode || bagsCarryOnExtraWeight[0]?.currency?.currencyCode;
+      this.cart.currencyCode = bagsExtraWeight[0]?.currency.currencyCode || bagsToPayCarryOn[0]?.currency?.currencyCode;
 
       bagsExtraWeight.forEach(x => total += x?.currency?.total || 0);
-      bagsCarryOnExtraWeight.forEach(x => total += x?.currency?.total || 0);
+      bagsToPayCarryOn.forEach(x => total += x?.currency?.total || 0);
 
       this.addItem({
         type: 'payment.bagsWeight',
-        quantity: bagsExtraWeight?.length + bagsCarryOnExtraWeight?.length,
+        quantity: bagsExtraWeight?.length + bagsToPayCarryOn?.length,
         subtotal: total,
         currencyCode: this.cart?.currencyCode
       })
@@ -453,6 +454,14 @@ export class CartService {
     });
   }
 
+  removeStackBagsToPayCarryOn() {
+    this.stackBagsToPay = [];
+    this._passengerService.getPassengerSelection().map(x => {
+      x.bagStackCarryon = x.bagStackCarryon.filter(y => y.statusBag != StatusBag.TO_PAY)
+    });
+    return this.getCart();
+  }
+
   removeStackBagsExtraWeight() {
     this.stackBagsToPay = [];
     this._passengerService.getPassengerSelection().map(x => {
@@ -462,9 +471,10 @@ export class CartService {
         bag.weightDifference = 0;
       })
     });
+    return this.getCart();
   }
 
-  removeSeatsToCart(){ 
+  removeSeatsToCart(){
     let cartSeatsRequest: CartRequestPNRInt[];
     const passengers = this._passengerService.getPassengerSelection();
     for(let passenger of passengers ){
