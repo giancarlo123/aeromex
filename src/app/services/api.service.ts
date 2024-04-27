@@ -23,6 +23,7 @@ import { CartMapper } from '@app/mappers/cart.mapper';
 import { PaxMapper } from '@app/mappers/pax.mapper';
 import { ResponsePNRUdateInt } from "@app/interfaces/responsePNRUpdate.interface";
 import { CloudsService } from './clouds.service';
+import {AdminService} from "@services/admin.service";
 
 @Injectable({
   providedIn: 'root',
@@ -33,17 +34,19 @@ export class ApiService {
   constructor(
     private http: HttpClient,
     private _globalService: GlobalsService,
-    private _cloudsService: CloudsService
+    private _cloudsService: CloudsService,
+    private _admin: AdminService
   ) { }
 
   lookupPNR(recordLocator: string): Observable<Reservation[]> {
     const params = new HttpParams({ fromObject: { recordLocator } });
+    const {Location}= this._admin.admin;
     this._cloudsService.showClouds();
     return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(
       map((res) => {
         this._cloudsService.hideClouds();
         this._globalService.setPNRLookUpApi(res?._collection[0]);
-        return PnrLookUpMapper.pnrBuild(res?._collection[0]);
+        return PnrLookUpMapper.pnrBuild(res?._collection[0], Location);
       }), catchError(this.handlerError.bind(this))
     );
   }
@@ -55,12 +58,13 @@ export class ApiService {
     lname: string;
   }): Observable<Reservation[]> {
     const params = new HttpParams({ fromObject: parameters });
+    const {Location} = this._admin.admin
     this._cloudsService.showClouds();
     return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(
       map((res) => {
         this._cloudsService.hideClouds();
         this._globalService.setPNRLookUpApi(res?._collection[0]);
-        return PnrLookUpMapper.pnrBuild(res?._collection[0]);
+        return PnrLookUpMapper.pnrBuild(res?._collection[0],Location);
       }), catchError(this.handlerError.bind(this))
     );
   }
@@ -74,12 +78,13 @@ export class ApiService {
     volunteerOffer: string;
   }) {
     const params = new HttpParams({ fromObject: parameters });
+    const {Location} = this._admin.admin;
     this._cloudsService.showClouds();
     return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(
       map((res) => {
         this._cloudsService.hideClouds();
         this._globalService.setPNRLookUpApi(res?._collection[0]);
-        return PnrLookUpMapper.pnrBuild(res?._collection[0]);
+        return PnrLookUpMapper.pnrBuild(res?._collection[0],Location);
       }), catchError(this.handlerError.bind(this))
     );
   }

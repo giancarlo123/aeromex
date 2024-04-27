@@ -14,6 +14,7 @@ import {
 } from '@interfaces/';
 import { TranslateService } from '@ngx-translate/core';
 import {  BehaviorSubject } from "rxjs";
+import {AdminService} from "@services/admin.service";
 
 @Injectable({
   providedIn: 'root'
@@ -75,6 +76,7 @@ export class GlobalsService {
   isMultiFlightsOpt= false;
   constructor(
     private _traslateService: TranslateService,
+    private _admin: AdminService
   ) { }
 
   //#region LookUp
@@ -93,12 +95,13 @@ export class GlobalsService {
   }
 
   getPNRLookup(): Array<Reservation> {
+    const {Location}= this._admin.admin;
     if (this.pnrLookUp?.length > 0) {
       return this.pnrLookUp;
     } else {
       const sessionPNR = sessionStorage.getItem('pnrLookUpApi');
       if (sessionPNR) {
-        this.pnrLookUp = PnrLookUpMapper.pnrBuild(JSON.parse(sessionPNR));
+        this.pnrLookUp = PnrLookUpMapper.pnrBuild(JSON.parse(sessionPNR),Location);
         return this.pnrLookUp;
       } else {
         return [];

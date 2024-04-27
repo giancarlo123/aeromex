@@ -1,13 +1,23 @@
-import { Injectable } from '@angular/core';
-import { TYPE_CART_PURCHARSE } from '../enums/cart.enum';
-import { CartRequestPNRInt, BagPassangerInt, AncillariesCartInt, AncillaryCartInt, BookedCartInt, SegmentsChoicesCartInt, SegmentChoiceCartInt, SeatPassanger } from '@interfaces/';
-import { HttpClient } from '@angular/common/http';
-import { environment } from '@env/environment';
-import { GlobalsService } from './globals.service';
-import { SeatPassangerEstatus, StatusBag } from '@app/enums';
-import { PassengerService } from './passenger.service';
-import { Passenger, Reservation } from '@app/models';
-import { Segment } from '@app/models/cart/segment.model';
+import {Injectable} from '@angular/core';
+import {TYPE_CART_PURCHARSE} from '../enums/cart.enum';
+import {
+  AncillariesCartInt,
+  AncillaryCartInt,
+  BagPassangerInt,
+  BookedCartInt,
+  CartRequestPNRInt,
+  SeatPassanger,
+  SegmentChoiceCartInt,
+  SegmentsChoicesCartInt
+} from '@interfaces/';
+import {HttpClient} from '@angular/common/http';
+import {environment} from '@env/environment';
+import {GlobalsService} from './globals.service';
+import {SeatPassangerEstatus, StatusBag} from '@app/enums';
+import {PassengerService} from './passenger.service';
+import {Passenger, Reservation} from '@app/models';
+import {Segment} from '@app/models/cart/segment.model';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -456,8 +466,8 @@ export class CartService {
 
   removeStackBagsToPayCarryOn() {
     this.stackBagsToPay = [];
-    this._passengerService.getPassengerSelection().map(x => {
-      x.bagStackCarryon = x.bagStackCarryon.filter(y => y.statusBag != StatusBag.TO_PAY)
+    this._passengerService.getPassengerSelection().forEach(x => {
+      x.bagStackCarryon.forEach(y => y.statusBag = StatusBag.INCLUDE)
     });
     return this.getCart();
   }
