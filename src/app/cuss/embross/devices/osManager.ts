@@ -30,7 +30,6 @@ export default class OosManager {
 
     statusChangeListener = (deviceId, event) => {
         // console.log('statusChangeListener for device id:', deviceId, ', event:', JSON.stringify(event));
-        //debugger;
         this.devMgr.getAppManager().setState(4)
         this.appState = this.devMgr.getAppManager().currentState;
         if (event.key === 'statusIsOK') {

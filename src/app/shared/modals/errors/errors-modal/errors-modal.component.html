@@ -19,6 +19,11 @@
           <span>{{ buttonCopy | translate }}</span>
         </div>
       </button>
+      <button *ngIf="showCancelButton" type="button" class="error-btn {{backGroundButton}} {{colorFontButton}}" (click)="actionBtnCancel()">
+        <div class="error-btn-container">
+          <span>{{ cancelButtonText | translate }}</span>
+        </div>
+      </button>
     </div>
   </div>
 </app-modal-refactor>

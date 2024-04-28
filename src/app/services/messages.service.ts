@@ -148,6 +148,8 @@ export class MessagesService {
     modalRef.componentInstance.sizeModal = opts.sizeModal;
     modalRef.componentInstance.fontWeightTitleError= opts.fontWeightTitleError || '500';
     modalRef.componentInstance.image= opts.image || null;
+    modalRef.componentInstance.showCancelButton = opts.showCancelButton || false;
+    modalRef.componentInstance.cancelButtonText = opts.cancelButtonText || 'errorMsj.cancel' ;
     this.modalRef = modalRef
     return modalRef.result;
   }

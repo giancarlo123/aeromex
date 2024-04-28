@@ -318,7 +318,9 @@
     },
     "errorMsj":{
       "seat_number_no_longer_available_1":"座席",
-      "seat_number_no_longer_available_2": " ご利用できなくなりました。他の座席をお選びください。"
+      "seat_number_no_longer_available_2": " ご利用できなくなりました。他の座席をお選びください。",
+      "noSeatHeader": "座席をまだ指定していません！",
+      "noSeatMsg": "お座席が削除されたようです。 新しい座席を指定するか、おまかせ指定を利用する",
     },
     "continue_save_time": "「続く」を押すと時間を節約できます。お座席は選択いたします ",
     "review_your_seats": "お座席の指定",
@@ -368,7 +370,9 @@
     "subtitleSeat":"座席をタップして選択します",
     "subtotal":"小計",
     "save&exist":"保存して終了",
-    "type": "タイプ"
+    "type": "タイプ",
+    "autoSelectSeatsForMe": "自動座席選択",
+    "chooseSeatsAgain": "再度座席選択"
   },
   "bagsSelection": {
     "title": "ご受託荷物の確認",
