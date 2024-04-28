@@ -73,7 +73,8 @@ export class ReviewSeatsComponent implements OnInit {
 
   initPage() {
     const pnrLookUp = this._globalService.getPNRLookup();
-    this.reservation = pnrLookUp[0];
+    this.reservation = this._globalService.getReservation();
+    console.log("RESERVCION",this.reservation);
     this.language = this._traslateService.currentLang;
     this.showSeatMap = this._admin.admin.showSeatMap
     this.preparePassengers();
@@ -163,8 +164,12 @@ export class ReviewSeatsComponent implements OnInit {
   }
 
   validateTypeSeat(seat, segment) {
+    console.log("ASIENTOS",seat);
+    console.log("SEGMENTOS",segment);
     let seatMaps
     this.seatMap.forEach(seatMapp => {
+      console.log("MapSegmentCode",seatMapp.segment.segmentCode);
+      console.log("SegmentCode",segment.segmentCode);
       if (seatMapp.segment.segmentCode == segment.segmentCode) {
         seatMaps = seatMapp
       }
@@ -240,6 +245,8 @@ export class ReviewSeatsComponent implements OnInit {
 
   onSelect(segment) {
     this._globalService.setSelectedTrip(segment);
+    const seatmap = this.seatMap.find(m => m.segment.segmentCode == segment.segmentCode);
+    this._globalService.setSeatMapSegment(seatmap);
     this._router.navigate(['/seat/seatMap']);
   }
   disableButton(indexMap) {

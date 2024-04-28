@@ -340,9 +340,6 @@ export class GlobalsService {
   }
 
   getSeatMapInfo() {
-    // if (this.seapMapInfoArray.length > 0) {
-    //   return this.seapMapInfoArray;
-    // }
     let SeatMapSession = sessionStorage.getItem('SeatMapInfo');
     SeatMapSession = SeatMapSession ? JSON.parse(SeatMapSession) : []
     this.seapMapInfoArray = []
@@ -354,11 +351,11 @@ export class GlobalsService {
     return this.seapMapInfoArray;
   }
 
-  setSeatMap(obj) {
+  setSeatMapSegment(obj) {
     sessionStorage.setItem('SeatMap', JSON.stringify(obj));
   }
 
-  getSeatMap() {
+  getSeatMapSegmet() {
     const SeatMap = sessionStorage.getItem('SeatMap');
     return SeatMap ? JSON.parse(SeatMap) : {};
   }

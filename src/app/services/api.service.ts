@@ -44,6 +44,7 @@ export class ApiService {
     this._cloudsService.showClouds();
     return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(
       map((res) => {
+        console.log("RES LOOKUPPNR",res)
         this._cloudsService.hideClouds();
         this._globalService.setPNRLookUpApi(res?._collection[0]);
         return PnrLookUpMapper.pnrBuild(res?._collection[0], Location);
