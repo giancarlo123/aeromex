@@ -116,7 +116,6 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
         this.sendCarryOnExraWeight();
         break;
       case TYPE_CART_PURCHARSE.ONLY_SEATS:
-        // this.sendSeatsToCart();
         break;
       case TYPE_CART_PURCHARSE.SEATS_AND_BAGS:
         this.sendBagsToCart();
@@ -149,9 +148,12 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
         this.cartPnrUpdate(this._cartService.buildCartBags());
         break;
       case TYPE_CART_PURCHARSE.EXTRA_WEIGHT:
+        ///maletas normales
         this._cartService.cleanBagExtraWeight();
         this.cartPnrUpdate(this._cartService.buildCartExtraWeight(this.reservation));
         this._cartService.removeStackBagsExtraWeight();
+        //maletas carryon
+        this._cartService.removeStackBagsToPayCarryOn();
         break;
       case TYPE_CART_PURCHARSE.EXTRA_WEIGHT_CARRY_ON:
         this.cartPnrUpdate(this._cartService.buildCarryOnExraWeight(this.reservation));

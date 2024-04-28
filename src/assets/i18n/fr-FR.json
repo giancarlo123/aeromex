@@ -317,7 +317,9 @@
     },
     "errorMsj":{
       "seat_number_no_longer_available_1":"Ce siège",
-      "seat_number_no_longer_available_2":" n'est plus disponible. Veuillez sélectionner un siège différent."
+      "seat_number_no_longer_available_2":" n'est plus disponible. Veuillez sélectionner un siège différent.",
+      "noSeatHeader": "Vous n'avez pas sélectionné vos sièges !",
+      "noSeatMsg": "Il semblerait que vous ayez effacé la sélection de vos sièges. Vous pouvez choisir de nouveau sièges, ou nous pouvons les sélectionner pour vous",
     },
     "continue_save_time": "Appuyez sur CONTINUER pour gagner du temps. Nous sélectionnerons le siège pour vous",
     "review_your_seats": "Vérifiez vos sièges",
@@ -367,7 +369,9 @@
     "subtitleSeat":"Appuyez sur un siège pour le sélectionner",
     "subtotal":"Total",
     "save&exist":"SAUVEGARDER ET QUITTER",
-    "type": "Type"
+    "type": "Type",
+    "autoSelectSeatsForMe": "SÉLECTION AUTOMATIQUE DES SIÈGES POUR MOI",
+    "chooseSeatsAgain": "CHOISISSEZ À NOUVEAU DES SIÈGES"
   },
   "bagsSelection": {
     "title": "Vérifiez vos bagages enregistrés",

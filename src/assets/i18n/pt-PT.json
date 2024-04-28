@@ -336,7 +336,9 @@
     },
     "errorMsj":{
       "seat_number_no_longer_available_1":"Assento",
-      "seat_number_no_longer_available_2":" não está mais disponível. Por favor, selecione outro assento."
+      "seat_number_no_longer_available_2":" não está mais disponível. Por favor, selecione outro assento.",
+      "noSeatHeader": "Você não selecionou nenhum assento!",
+      "noSeatMsg": "Parece que você acabou de excluir seus assentos. Você pode escolher novos assentos agora, ou então podemos escolher os assentos para você",
     },
     "continue_save_time": "Pressione CONTINUAR para economizar tempo. Nós vamos selecionar o assento para você",
     "review_your_seats": "Reveja seus assentos",
@@ -365,7 +367,9 @@
     "subtitleSeat": "Toque em um assento para selecioná-lo",
     "subtotal": "Subtotal",
     "save&exist": "SALVAR E SAIR",
-      "type": "Tipo"
+    "type": "Tipo",
+    "autoSelectSeatsForMe": "AUTOS-SELECIONE O ASSENTOS PARA MIM",
+    "chooseSeatsAgain": "ESCOLHA OS ASSENTOS NOVAMENTE"
   },
   "bagsSelection": {
     "title": "Reveja sua bagagem despachada",
