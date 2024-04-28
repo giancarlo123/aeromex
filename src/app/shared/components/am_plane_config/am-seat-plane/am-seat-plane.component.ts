@@ -67,7 +67,6 @@ export class AmSeatPlaneComponent implements OnInit {
   ];
 
   constructor(
-    private global: GlobalsService,
     private _passengerService: PassengerService,
     private _globalService: GlobalsService,
     private cartService: CartService,
@@ -77,7 +76,7 @@ export class AmSeatPlaneComponent implements OnInit {
     private _seatService: SeatsService,
     private selectSeat: SelectSeatComponent) {
     const pnrLookUp = this._globalService.getPNRLookup();
-    this.seatMap = this.global.getSeatMap();
+    this.seatMap = this._globalService.getSeatMapSegmet();
     this.passengers = this._passengerService.getPassengerSelection();
     this.reservation = pnrLookUp[0];
   }
@@ -88,13 +87,9 @@ export class AmSeatPlaneComponent implements OnInit {
   }
 
   prepareComponent() {
-    this.selectedTrip = this.global.getSelectedTrip();
+    this.selectedTrip = this._globalService.getSelectedTrip();
     this.currentPassenger = this._passengerService.getCurrentPassenger();
-    this.seatMap.forEach(segment => {
-      if (segment.segment.segmentCode == this.selectedTrip.segmentCode) {
-        this.segmentSelected = segment
-      }
-    });
+    this.segmentSelected = this.seatMap;
     this.name = this.seatDiv3.code;
     this.displayPassengerSelected = this.passengers.find(p =>
       p.seats.find((seat) => {
@@ -151,7 +146,7 @@ export class AmSeatPlaneComponent implements OnInit {
     }
     let dataPost = this.cartService.buildCartSeats(this.currentPassenger.id);
 
-    this.apiService.updateCartInfoSeat(this.global.getReservation(), dataPost).subscribe({
+    this.apiService.updateCartInfoSeat(this._globalService.getReservation(), dataPost).subscribe({
       next: value => {
         const positionCurrentPassenger = this._passengerService.getPositionCurrentPassenger();
         const nextPosition = positionCurrentPassenger + 1;

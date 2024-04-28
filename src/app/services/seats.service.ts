@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
-import {catchError, find, map} from 'rxjs/operators';
+import {catchError, map} from 'rxjs/operators';
 import { environment } from '@env/environment';
-import { CartPNRUpdateInt, SeatAirplanes, SeatMapsInt, SeatmapCollectionInt } from '@interfaces/';
+import {CartPNRUpdateInt, SeatAirplanes, SeatMapsInt, SeatmapCollectionInt} from '@interfaces/';
 import { SeatMapsMapper } from '@app/mappers/seat.mapper';
 import { Observable, throwError } from 'rxjs';
 import { CartMapper } from '@app/mappers/cart.mapper';
@@ -124,6 +124,8 @@ export class SeatsService {
       case "788":
         return "P7878";
       case "JC2":
+        return "P180";
+      case "7S8":
         return "P180";
       case "789":
         return "P7879";

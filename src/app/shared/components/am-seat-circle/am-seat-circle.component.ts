@@ -52,7 +52,7 @@ export class AmSeatCircleComponent implements OnInit {
     private apiService : ApiService,
     private router:Router) {
     const pnrLookUp = this._globalService.getPNRLookup();
-    this.seatMap = this.global.getSeatMap();
+    this.seatMap = this.global.getSeatMapSegmet();
     this.passengers = this._passengerService.getPassengerSelection();
     this.reservation = pnrLookUp[0];
   }

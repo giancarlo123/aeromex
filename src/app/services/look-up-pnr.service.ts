@@ -46,7 +46,7 @@ export class LookUpPnrService {
               backdrop : 'static',
               keyboard : false,
             });
-    
+
           modalRef.result.then(this.goHome.bind(this));
         } else if (showIropDeleyed(this.reservation) && this._adminService.admin.showIrops) {
           const modalRef = this.modalService.open(IropsAfectedNoKioskComponent,
@@ -59,13 +59,13 @@ export class LookUpPnrService {
         }
         else if (validateIropsFlow(this.reservation) && this._adminService.admin.showIrops) {
           this._globalService.setReservation(this.reservation);
-    
+
           this._router.navigate(['/srIrops/iropsView']);
         } else {
           this._globalService.setReservation(this.reservation);
           let trip: any = lookUp[0].segments[0];
           this._globalService.setSelectedTrip(trip);
-  
+
           this._router.navigate([this.redirectCases(this.reservation)])
         }
         break;
@@ -80,7 +80,8 @@ export class LookUpPnrService {
           this._globalService.isMultiFlights = true;
           this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
         } else {
-          this._globalService.setReservation(this.reservation);
+          //this._globalService.setReservation(this.reservation);
+          this._globalService.setReservation(openTrips[0]);
           this._router.navigate([this.redirectCases(this.reservation)])
         }
         break;
@@ -107,7 +108,7 @@ export class LookUpPnrService {
           backdrop : 'static',
           keyboard : false,
         });
-      
+
       return '/pnr-lookup';
     }
     else if (validateIropsFlow(reservation) && this._adminService.admin.showIrops) {

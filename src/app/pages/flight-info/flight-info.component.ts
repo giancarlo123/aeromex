@@ -213,15 +213,9 @@ export class FlightInfoComponent implements OnInit {
   }
 
   getSeapMap() {
-    // if ( dataStore.getSeatMapsPromise() != null ) {
-    //   // already made the call for this reservation, don't make it again
-    //   return;
-    // }
-    // will be used on seat review page
-
-    this.seatsServ.getSeatMap(this.global.getPNRLookup()[0].flightSummary.cartId).subscribe({
+    const reservation = this.global.getReservation();
+    this.seatsServ.getSeatMap(reservation.flightSummary.cartId).subscribe({
       next: (response) => {
-        new SeatMap(response[0])
         this.global.setSeatMapInfo(response);
       },
       error: (error: ErrorInt) => {
@@ -229,7 +223,7 @@ export class FlightInfoComponent implements OnInit {
       },
       complete() { }
     });
-    // dataStore.setSeatMapsPromise(seatMapPromise);
+
   }
 
   showMessageGroudAndTSA() {
