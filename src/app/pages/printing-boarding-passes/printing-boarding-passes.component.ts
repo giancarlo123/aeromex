@@ -140,6 +140,10 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   successLookUpPnr(lookUp: Reservation[]) {
     this._passengerService.updateSelectionsPassenger(lookUp);
     this.reservation = this._globalService.getReservation();
+    this._apiService.updateCartInfo(this.reservation, this.passengerSelected).subscribe({
+      next: response => {
+      }
+    });
   }
 
   //#endregion Functions internals

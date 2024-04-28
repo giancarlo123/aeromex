@@ -42,7 +42,7 @@
       </p>
       <p *ngIf="weatherInformation as info else NATemplate" >
 
-        <img *ngIf="info.weather as image" [src]="image" alt="Clima">
+        <img class="weather-icon" *ngIf="info.weather as image" [src]="image" alt="Clima">
         <span *ngIf="info?.text as text">{{ text }}</span>
         <!--8 C° - 23 °C-->
       </p>

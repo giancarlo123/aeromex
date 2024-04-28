@@ -455,7 +455,7 @@
       "include": "Included",
       "document": "Documented",
       "paid": "Paid",
-      "redeemedApplied": ""
+      "redeemedApplied": "Redeemed"
     }
   },
   "fares": {
@@ -988,7 +988,7 @@
     },
     "detail": {
       "selectFFProgram": "Select Frequent Flyer Program",
-      "invalidSelectFFProgram": "",
+      "invalidSelectFFProgram": "This information is required, please complete.",
       "enterFFNumber": "Frequent Flyer Number",
       "enterFFNumberComplete": "Frequent Flyer Number (5 to 12 digits)",
       "enterFFCorporateNumber": "Add your corporate number (optional)",

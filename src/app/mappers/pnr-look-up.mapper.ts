@@ -20,13 +20,13 @@ export class PnrLookUpMapper {
 
   constructor() { }
 
-  static pnrBuild(pnrLookUp: PNRCollectionInt) {
+  static pnrBuild(pnrLookUp: PNRCollectionInt,location: string) {
     this.reservations = [];
     let reservation: Reservation;
     if (pnrLookUp) {
       let carts = pnrLookUp.carts;
       let legs = pnrLookUp.legs;
-      let kioskLocation = 'MEX'//dataStore.getLocation();
+      let kioskLocation = location//dataStore.getLocation();
 
       if (carts._collection.length > 0) {
         carts._collection.forEach(cart => {
