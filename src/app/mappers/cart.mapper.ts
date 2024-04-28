@@ -1,5 +1,7 @@
 import { CartRequestPNRInt } from "@app/interfaces/cart.interface";
 import { Passenger, Reservation } from "@app/models";
+import {PAX_TYPE} from "@app/enums";
+import {Infant} from "@models/infant.model";
 
 export class CartMapper {
 
@@ -25,8 +27,14 @@ export class CartMapper {
     const selected = reservation.passengers.map(passenger => {
       const isSelectedToCheckin = passengers.find(p =>
       p.id == passenger.id).isSelectedToCheckin
+      let id;
+      if (passenger.paxType == PAX_TYPE.INFANT) {
+        id = (passenger as Infant).adultAssociate.id;
+      } else {
+        id = passenger.id;
+      }
       return {
-        id: passenger.id,
+        id: id,
         isSelectedToCheckin,
         _meta: {
           class: 'BookedTraveler'
