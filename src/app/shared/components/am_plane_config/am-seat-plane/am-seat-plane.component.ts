@@ -148,6 +148,13 @@ export class AmSeatPlaneComponent implements OnInit {
 
     this.apiService.updateCartInfoSeat(this._globalService.getReservation(), dataPost).subscribe({
       next: value => {
+        this.displayPassengerSelected = this.passengers.find(p =>
+          p.seats.find((seat) => {
+            console.log("[X]", `${seat.code} === ${this.seatDiv3.code}`)
+            return  seat.segmentCode == this.selectedTrip.segmentCode && seat.code === this.seatDiv3.code;
+          }
+
+        ))
         const positionCurrentPassenger = this._passengerService.getPositionCurrentPassenger();
         const nextPosition = positionCurrentPassenger + 1;
         this.isSelected = true;
@@ -234,6 +241,5 @@ export class AmSeatPlaneComponent implements OnInit {
 }
 
 
-// todo: Refrescar pasajero despues de seleccionar asientos
 // todo: cambiar color del costo a blanco
-// todo: validar warning
+// todo: Validar salida de emergencia

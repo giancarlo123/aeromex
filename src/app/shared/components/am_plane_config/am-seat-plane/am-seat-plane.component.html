@@ -4,7 +4,8 @@
 'amplusmodal': classType === 'AM_PLUS',
 'preferredmodal': classType === 'PREFERRED',
 'coachgenmodal': classType === 'COACH',
-'exitmodal': classType === 'EXIT_ROW'
+'exitmodal': classType === 'EXIT_ROW',
+'eseatRed':isSelected
 }">
     <div class="am-popover-header-seat">
       <div class="am-popover-selectionFor-seat fs-18px text-am-white">
@@ -57,7 +58,8 @@
 'calinbntD': classType === 'COACH' && column === 'D' && row === '40',
 'ealinbnt': classType === 'EXIT_ROW'  && (column === 'D' || column === 'G'),
 'ealinbntC': classType === 'EXIT_ROW'  && column === 'C',
-'calinbnt34': classType === 'COACH' && column === 'D' && row === '34'
+'calinbnt34': classType === 'COACH' && column === 'D' && row === '34',
+'eseatRed':isSelected
 }">
   <button type="button" class="am-seat Center" [disabled]="status == 2"   [ngClass]="{
 'pseatL': classType === 'FIRST_CLASS' && (column === 'A' || column === 'C' || column === 'E'),
@@ -85,6 +87,7 @@
 'eseatL90': classType === 'EXIT_ROW' && (column === 'A' || column === 'C'),
 'eseatR90': classType === 'EXIT_ROW' && (column === 'B' || column === 'D'),
 'seatop': status == 2 && !isSelected,
+'eseatRed':isSelected,
 'selectedSeat': isSelected
 }">
     <span [ngClass]="{'z-index-10': isSelected}">{{isSelected ? (displayPassengerSelected | nameinitials ): column }}</span>
