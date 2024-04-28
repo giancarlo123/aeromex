@@ -392,7 +392,9 @@
     },
     "errorMsj":{
       "seat_number_no_longer_available_1": "Stoel",
-      "seat_number_no_longer_available_2": " is niet meer beschikbaar. Selecteer een andere stoel."
+      "seat_number_no_longer_available_2": " is niet meer beschikbaar. Selecteer een andere stoel.",
+      "noSeatHeader": "U hebt geen stoelen geselecteerd!",
+      "noSeatMsg": "U hebt uw stoelen zojuist gewist. U kunt nu nieuwe stoelen selecteren, of ze automatisch laten selecteren"
     },
     "continue_save_time": "Druk op DOORGAAN om tijd te besparen. Wij selecteren de stoel voor u",
     "review_your_seats": "Controleer uw stoelen",
@@ -421,7 +423,9 @@
     "of" : "van",
     "subtitleSeat":"Tik op een stoel om deze te selecteren",
     "subtotal":"Subtotaal",
-    "save&exist":"OPSLAAN EN VERLATEN"
+    "save&exist":"OPSLAAN EN VERLATEN",
+    "autoSelectSeatsForMe": "SELECTEER AUTOMATISCH VOOR MIJ",
+    "chooseSeatsAgain": "KIES OPNIEUW STOELEN"
   },
   "bagsSelection": {
     "title": "Controleer uw ingecheckte bagage",

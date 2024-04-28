@@ -51,6 +51,8 @@ export interface OptsErrorModal {
     sizeModal?: SizeModal;
     fontWeightTitleError? : string;
     image?: string
+    showCancelButton?: boolean,
+    cancelButtonText?: string,
 }
 export interface ContentHeaderErrorProps {
     header1: string;

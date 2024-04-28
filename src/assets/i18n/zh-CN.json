@@ -338,7 +338,9 @@
     },
     "errorMsj":{
       "seat_number_no_longer_available_1":"座位",
-      "seat_number_no_longer_available_2":" 已不再可选。请另选座位。"
+      "seat_number_no_longer_available_2":" 已不再可选。请另选座位。",
+      "noSeatHeader": "您还没有选择座位！",
+      "noSeatMsg": "看来您刚刚删除了选择的座位。您可以立即选择新的座位，也可让我们为您选择",
     },
     "continue_save_time": "点击“继续”以节省时间，我们将为您选择座位 ",
     "review_your_seats": "核对您的座位",
@@ -366,7 +368,9 @@
     "of" : "的",
     "subtitleSeat":"點擊一個座位即可選擇它",
     "subtotal":"小計",
-    "save&exist":"儲存並退出"
+    "save&exist":"儲存並退出",
+    "autoSelectSeatsForMe": "自动为我选择座位",
+    "chooseSeatsAgain": "再次选择座位"
   },
   "bagsSelection": {
     "title": "核对您的托运行李",

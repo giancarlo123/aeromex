@@ -336,7 +336,9 @@
     },
     "errorMsj":{
       "seat_number_no_longer_available_1":  "Seat",
-      "seat_number_no_longer_available_2":  " is no longer available. Please select a different seat."
+      "seat_number_no_longer_available_2":  " is no longer available. Please select a different seat.",
+      "noSeatHeader": "You haven't selected seats!",
+      "noSeatMsg": "Looks like you just deleted you seats. You can pick new seats now, or we can select them for you",
     },
     "continue_save_time": "Press CONTINUE to save time. We will select the seat for you",
     "review_your_seats": "Review your seats",
@@ -365,7 +367,9 @@
     "save&exist": "SAVE AND EXIT",
     "subtotal": "Sub Total",
     "of": "of",
-    "type": "Type"
+    "type": "Type",
+    "autoSelectSeatsForMe": "AUTO-SELECT SEATS FOR ME",
+    "chooseSeatsAgain": "CHOOSE SEATS AGAIN"
   },
   "bagsSelection": {
     "title": "Check your checked luggage",

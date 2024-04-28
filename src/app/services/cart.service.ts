@@ -32,6 +32,8 @@ export class CartService {
   cartTypeSelect: string;
   bagExtraWeight;
   selectedTrip: Segment;
+  typeCartPurcharse: TYPE_CART_PURCHARSE;
+
   constructor(
     private _globalService: GlobalsService,
     private _passengerService: PassengerService,
@@ -86,7 +88,7 @@ export class CartService {
   }
 
   getTypeCartPurchase(): TYPE_CART_PURCHARSE {
-    let typeCartPurcharse = TYPE_CART_PURCHARSE.ONLY_BAGS;
+    this.typeCartPurcharse = TYPE_CART_PURCHARSE.ONLY_BAGS;
     const hasBagsToPay = this.getStackBagsToPay()?.length > 0;
     const hasBagsToPayCarryOn = this.getStackBagsToPayCarryOn()?.length > 0;
     const hasBagsExtraWeight = this.getStackBagsExtraWeight()?.length > 0;
@@ -94,18 +96,18 @@ export class CartService {
     const hasSeatsToPay = this.getStackSeatsToPay()?.length > 0;
 
     if(hasBagsToPay && hasSeatsToPay){
-      typeCartPurcharse = TYPE_CART_PURCHARSE.SEATS_AND_BAGS
+      this.typeCartPurcharse = TYPE_CART_PURCHARSE.SEATS_AND_BAGS
     }else if (hasBagsToPay || hasBagsToPayCarryOn) {
-      typeCartPurcharse = TYPE_CART_PURCHARSE.ONLY_BAGS
+      this.typeCartPurcharse = TYPE_CART_PURCHARSE.ONLY_BAGS
     } else if (hasBagsExtraWeight) {
-      typeCartPurcharse = TYPE_CART_PURCHARSE.EXTRA_WEIGHT
+      this.typeCartPurcharse = TYPE_CART_PURCHARSE.EXTRA_WEIGHT
     } else if (hasBagsCarryOnExtraWeight){
-      typeCartPurcharse = TYPE_CART_PURCHARSE.EXTRA_WEIGHT_CARRY_ON
+      this.typeCartPurcharse = TYPE_CART_PURCHARSE.EXTRA_WEIGHT_CARRY_ON
     }else if (hasSeatsToPay){
-      typeCartPurcharse = TYPE_CART_PURCHARSE.ONLY_SEATS
+      this.typeCartPurcharse = TYPE_CART_PURCHARSE.ONLY_SEATS
     }
 
-    return typeCartPurcharse
+    return this.typeCartPurcharse
   }
 
   /* Eliminar el sobrePeso de las maletas carry On */
@@ -349,7 +351,7 @@ export class CartService {
     return postData;
   }
 
-  buildCartSeats(idPassenger): CartRequestPNRInt {
+  buildCartSeats(idPassenger,add = true): CartRequestPNRInt {
     const passengers = this._passengerService.getPassengerSelection();
     this.selectedTrip = this._globalService.getSelectedTrip();
     let bookedsCartInts = [];
@@ -364,9 +366,9 @@ export class CartService {
             seatSelectionFee: null,
             seat: {
               _meta : {class : 'SeatChoiceUpsell'},
-              code : seat.code,
+              code : add ? seat.code : null,
               type: seat.type,
-              currency: seat.currency
+              currency: add ?  seat.currency : null
             }
           };
           if(seat.status == SeatPassangerEstatus.ASSIGNED || seat.status == SeatPassangerEstatus.NO_ASSIGNED){
@@ -377,8 +379,9 @@ export class CartService {
           segmentChoices._collection.push(segmentChoiceCartInt);
         }
       }
-
-      segmentChoices = passenger.id == idPassenger?segmentChoices: null
+      if(add){
+        segmentChoices = passenger.id == idPassenger?segmentChoices: null
+      }
       const bookedCartInts: BookedCartInt = {
         _meta: {
           class: 'BookedTraveler',
@@ -485,15 +488,14 @@ export class CartService {
   }
 
   removeSeatsToCart(){
-    let cartSeatsRequest: CartRequestPNRInt[];
+    let cartRequest: CartRequestPNRInt;
     const passengers = this._passengerService.getPassengerSelection();
-    for(let passenger of passengers ){
-      const cartRequest = this.buildCartSeats(passenger.id);
-      cartSeatsRequest.push(cartRequest);
-      passenger.seats.filter(y => y.status != SeatPassangerEstatus.PENDING_PAYMENT)
-    }
+    passengers.forEach(passenger=> {
+      passenger.seats = passenger.seats.filter(y => y.status != SeatPassangerEstatus.PENDING_PAYMENT)
+    })
+    cartRequest = this.buildCartSeats(undefined,false);
     this.stackSeatsToPay = [];
-    return cartSeatsRequest;
+    return cartRequest;
   };
 
   //#endregion Cart
