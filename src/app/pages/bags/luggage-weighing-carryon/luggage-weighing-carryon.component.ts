@@ -55,6 +55,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   finalPassenger: Passenger;
   currentBag: BagPassangerInt;
   loading: boolean = false;
+  isDisabledContinue = false;
   finalPass: boolean = false;
   //#endregion Vars
 
@@ -247,6 +248,11 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
       console.log('bagsPaidorRedem ', this.bagsPaidorRedem);
 
       if (this.weight > 10 && this.weight <= 15) {
+        //add
+        this.currentBag.statusBag = StatusBag.TO_PAY;
+        this.currentBag.commercialName = this.extraBagsCarryon[0]?.commercialName || '';
+        this.currentBag.type = this.extraBagsCarryon[0]?.type || '';
+        this.currentBag.order = this.extraBagsCarryon[0].order;
         this.currentBag.currency = this.extraBagsCarryon[0].currency;
         this.currentBag.type = this.extraBagsCarryon[0].type;
         this.currentBag.isExtraWeight = true;
@@ -262,10 +268,13 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
           this.currentBag.currency = this.bagStack?.length > 0 ? this.extraBags20KG[this.bagStack.length].currency : this.extraBags20KG[0].currency;
           this.routeExtraWeight = '/review-bags/bagSelection';
         }
-        else if (this.weight > 20) {
+        else if (this.weight > 20 && this.weight <= 45) {
           console.log('Comprar de 25KG ', this.extraBags);
           this.currentBag.currency = this.bagStack?.length > 0 ? this.extraBags[this.bagStack.length].currency : this.extraBags[0].currency;
           this.routeExtraWeight = '/review-bags/bagSelection';
+        }
+        else if(this.weight > 45){
+          this.showMaxAllowableWeightError()
         }
       }
       else {
@@ -276,13 +285,21 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
           this.currentBag.currency = this.bagsPaidorRedem?.length > 0 ? this.extraBags20KG[this.bagsPaidorRedem.length].currency : this.extraBags20KG[0].currency;
           this.routeExtraWeight = '/review-bags/bagSelection';
         }
-        else if (this.weight > 20) {
+        else if (this.weight > 20 && this.weight <= 45) {
           console.log('Comprar de 25KG ', this.extraBags);
           this.currentBag.currency = this.bagsPaidorRedem?.length > 0 ? this.extraBags[this.bagsPaidorRedem.length].currency : this.extraBags[0].currency;
           this.routeExtraWeight = '/review-bags/bagSelection';
         }
+        else if(this.weight > 45){
+          this.showMaxAllowableWeightError()
+        }
       }
     }
+  }
+
+  showMaxAllowableWeightError(){
+    this.isDisabledContinue = true;
+    this._message.error({},'',TypesErrors.MAX_BAGGAGE_OVERWEIGHT_LIMIT,{buttonCopy: 'close',colorFontButton:'white-font'});
   }
 
   /* onUpdateBags(data: any) {

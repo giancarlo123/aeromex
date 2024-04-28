@@ -93,31 +93,19 @@ export class SelectSeatComponent implements OnInit {
   }
 
   sectionRow() {
-    this.finalAMapSec = this.global.getSeatMapInfo()[0].getseatInfo();
+    const selectedtrip = this.global.getSelectedTrip();
+    this.finalAMapSec = this.global.getSeatMapInfo().find(m =>
+      m.segment.segmentCode == selectedtrip.segmentCode).getseatInfo();
     console.log("ARRAY FINAL: ", this.finalAMapSec);
     return this.finalAMapSec;
   }
 
   setSiteMap(cartId: string) {
-    let resp: SeatMapsInt[];
-    return this.seatsServ.getSeatMap(cartId).subscribe(
-      (rest) => { resp = rest },
-      (error: ErrorInt) => this.messages.errorMessage({ title: `Code: ${error.error.code}`, text: error.error.msg }),
-      () => {
-        this.global.setSeatMap(resp);
-        let segmentSelected
-        resp.forEach((segment,index) => {
-          if (segment.segment.segmentCode == this.selectedTrip.segmentCode) {
-            segmentSelected = segment
-            this.indexSegment = index +1
-          }
-        });
-        this.airplane = segmentSelected.segment.aircraftType;
+        const selecttrip = this.global.getSelectedTrip();
+        this.airplane = selecttrip.aircraftType;
         this.airplane = this.airplaneMap = this.seatsServ.aircraftTypeMap(this.airplane)
         console.log("[plane]", this.airplane)
         this.seatMapSections = this.sectionRow();
-      }
-    );
   }
 
 

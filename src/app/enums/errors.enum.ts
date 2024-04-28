@@ -54,7 +54,8 @@ export enum TypesErrors {
   PREMIER_TYPE_ADD,
   LIMIT_BAGS,
   MAX_BAGGAGE_OVERWEIGHT_LIMIT,
-  SEAT_CHANGE_WARN
+  SEAT_CHANGE_WARN,
+  SEATS_REMOVE_CART
 }
 
 export enum CodesError{
@@ -71,3 +72,7 @@ export enum CodesErrorJSON{
   ERROR_FROM_JSON = 'ERROR_FROM_JSON',
 }
 
+export enum ResultAlertError{
+  ACCEPT = 1,
+  CANCEL = 2
+}

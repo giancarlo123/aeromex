@@ -55,13 +55,13 @@
         <div class="am-columns-seats d-flex">
           <div class="am-table-column-seat mx-3 fs-22px"
             [ngClass]="{ 'am-table-column-seat--onlyRoutes': reservation?.segments?.length >= 3 }"
-            *ngFor="let seat of reservation?.segments; let iLeg = index">
+            *ngFor="let segment of reservation?.segments; let iLeg = index">
             <div *ngIf="!passenger.seats?.[iLeg]">{{ 'seatReview.withoutSeat' | translate }}</div>
             <div *ngIf="passenger.seats?.[iLeg]">
 
               <div class="d-flex flex-column">
                 <div>
-                  <b>{{ passenger.seats?.[iLeg]?.code }}</b> {{ validateTypeSeat(passenger.seats?.[iLeg], seat) | translate }}
+                  <b>{{ passenger.seats?.[iLeg]?.code }}</b> {{ validateTypeSeat(passenger.seats?.[iLeg], segment) | translate }}
                 </div>
                 <div class="d-flex gap-1" *ngIf="passenger.seats?.[iLeg].status == 3">
                   <img alt="" class="am-img-tagSmall" src="../../../../assets/images/tagGreen.svg" />
@@ -91,11 +91,15 @@
           <img alt="" src="../../../../assets/images/seatsPassengers.svg" />
           <div>{{ 'seatReview.yourSeatSelection' | translate }}</div>
         </div>
-        <div class="am-columns-buttons d-flex">
+        <div class="am-columns-buttons d-flex" *ngIf="segmentFooterStatus.length > 0">
           <div class="am-table-column-select mx-3"
             [ngClass]="{ 'am-table-column-select--onlyRoutes': reservation?.segments?.length >= 3 }"
-            *ngFor="let item of reservation?.segments">
-            <button class="am-select-button fs-16px" (click)="onSelect(item)">
+            *ngFor="let item of reservation?.segments; let i =  index">
+            <button
+              class="btn am-select-button fs-16px"
+              (click)="onSelect(item)"
+              [disabled]="segmentFooterStatus[i]"
+            >
               {{ 'seatReview.optionBtnSelection' | translate}}
             </button>
           </div>

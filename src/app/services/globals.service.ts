@@ -14,6 +14,7 @@ import {
 } from '@interfaces/';
 import { TranslateService } from '@ngx-translate/core';
 import {  BehaviorSubject } from "rxjs";
+import {AdminService} from "@services/admin.service";
 
 @Injectable({
   providedIn: 'root'
@@ -75,6 +76,7 @@ export class GlobalsService {
   isMultiFlightsOpt= false;
   constructor(
     private _traslateService: TranslateService,
+    private _admin: AdminService
   ) { }
 
   //#region LookUp
@@ -93,12 +95,13 @@ export class GlobalsService {
   }
 
   getPNRLookup(): Array<Reservation> {
+    const {Location}= this._admin.admin;
     if (this.pnrLookUp?.length > 0) {
       return this.pnrLookUp;
     } else {
       const sessionPNR = sessionStorage.getItem('pnrLookUpApi');
       if (sessionPNR) {
-        this.pnrLookUp = PnrLookUpMapper.pnrBuild(JSON.parse(sessionPNR));
+        this.pnrLookUp = PnrLookUpMapper.pnrBuild(JSON.parse(sessionPNR),Location);
         return this.pnrLookUp;
       } else {
         return [];
@@ -337,9 +340,6 @@ export class GlobalsService {
   }
 
   getSeatMapInfo() {
-    // if (this.seapMapInfoArray.length > 0) {
-    //   return this.seapMapInfoArray;
-    // }
     let SeatMapSession = sessionStorage.getItem('SeatMapInfo');
     SeatMapSession = SeatMapSession ? JSON.parse(SeatMapSession) : []
     this.seapMapInfoArray = []
@@ -351,11 +351,11 @@ export class GlobalsService {
     return this.seapMapInfoArray;
   }
 
-  setSeatMap(obj) {
+  setSeatMapSegment(obj) {
     sessionStorage.setItem('SeatMap', JSON.stringify(obj));
   }
 
-  getSeatMap() {
+  getSeatMapSegmet() {
     const SeatMap = sessionStorage.getItem('SeatMap');
     return SeatMap ? JSON.parse(SeatMap) : {};
   }

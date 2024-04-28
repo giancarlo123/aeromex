@@ -11,6 +11,8 @@ import { abbreviateString, shortenFfName } from '@app/utils';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiService } from "@services/api.service";
 import { MessagesService } from "@services/messages.service";
+import {AdminService} from "@services/admin.service";
+import {Segment} from "@models/cart/segment.model";
 
 @Component({
   selector: 'app-review-seats',
@@ -46,6 +48,8 @@ export class ReviewSeatsComponent implements OnInit {
   missingSomeSeats: any;
   // TimerEnum = TimerEnum;
   seatMap: any;
+  showSeatMap = true
+  segmentFooterStatus: boolean[] = []
   //#endregion Vars
 
   constructor(
@@ -55,6 +59,7 @@ export class ReviewSeatsComponent implements OnInit {
     private _apiService: ApiService,
     private _passengerService: PassengerService,
     private _messages: MessagesService,
+    private _admin: AdminService,
   ) {
     this.seatMap = this._globalService.getSeatMapInfo();
   }
@@ -68,10 +73,13 @@ export class ReviewSeatsComponent implements OnInit {
 
   initPage() {
     const pnrLookUp = this._globalService.getPNRLookup();
-    this.reservation = pnrLookUp[0];
+    this.reservation = this._globalService.getReservation();
+    console.log("RESERVCION",this.reservation);
     this.language = this._traslateService.currentLang;
+    this.showSeatMap = this._admin.admin.showSeatMap
     this.preparePassengers();
     this.getStatusGlobalSeats();
+    this.prepareFooter()
   }
 
   preparePassengers() {
@@ -83,6 +91,13 @@ export class ReviewSeatsComponent implements OnInit {
       passenger.seats = this.seatDescriptions(passenger.seats)
       passenger.totalseatscurrency = this.checkCostSeats(passenger.seats)
     }
+  }
+
+  prepareFooter() {
+    this.segmentFooterStatus = this.reservation.segments.
+    map((segment, index) => this.disableButton(index))
+
+    console.log("[segmentFooterStatus]",this.segmentFooterStatus);
   }
 
   getStatusGlobalSeats() {
@@ -149,8 +164,12 @@ export class ReviewSeatsComponent implements OnInit {
   }
 
   validateTypeSeat(seat, segment) {
+    console.log("ASIENTOS",seat);
+    console.log("SEGMENTOS",segment);
     let seatMaps
     this.seatMap.forEach(seatMapp => {
+      console.log("MapSegmentCode",seatMapp.segment.segmentCode);
+      console.log("SegmentCode",segment.segmentCode);
       if (seatMapp.segment.segmentCode == segment.segmentCode) {
         seatMaps = seatMapp
       }
@@ -226,7 +245,14 @@ export class ReviewSeatsComponent implements OnInit {
 
   onSelect(segment) {
     this._globalService.setSelectedTrip(segment);
+    const seatmap = this.seatMap.find(m => m.segment.segmentCode == segment.segmentCode);
+    this._globalService.setSeatMapSegment(seatmap);
     this._router.navigate(['/seat/seatMap']);
+  }
+  disableButton(indexMap) {
+    const aviable = this.seatMap[indexMap]?.status
+    // this._globalService.setSelectedTrip(segment);
+    return this.showSeatMap === false && aviable === "AVAILABLE";
   }
 
   onReviewCart() {

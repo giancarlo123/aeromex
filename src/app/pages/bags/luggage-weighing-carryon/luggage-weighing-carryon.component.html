@@ -42,7 +42,7 @@
             <span class="fs-28px">
                 <div [innerHTML]="'LuggageWeighingCarryOn.extraCost2' | translate"
                     *ngIf="limitWeight == 15 && weight > limitWeight"></div>
-                <div [innerHTML]="'LuggageWeighingCarryOn.oneSentence' | translate:{ weightExt: (weight - 10), cost: costValue, symbol: '$' }"
+                <div [innerHTML]="'LuggageWeighingCarryOn.overweight' | translate:{ weightExt: (weight - 10), cost: costValue, symbol: '$' }"
                     *ngIf="limitWeight == 10 && weight > limitWeight"></div>
             </span>
         </span>
@@ -56,10 +56,10 @@
 <app-am-footer
     (back)="onBack()"
     (continue)="onContinue()"
-    [isDisbaleContinue]="weight > 15 && (bagStack.length > 6)"
+    [isDisbaleContinue]="isDisabledContinue"
     [showBack]="true"
     [showContinue]="true"
-    [textContinue]="weight == 0 ? 'bagsSelectionCarryon.table.footer.withoutBaggage' : weight > limitWeight ? 'continue' : 'continue'"
+    [textContinue]="weight == 0 ? 'bagsSelectionCarryon.table.footer.withoutBaggage' : weight > limitWeight ? 'PAY' : 'continue'"
     textOnBack="{{ 'footer.back' | translate }}"
     [weightBag]="!(weight > limitWeight)"
     [totalWeigthBag]="totalWeigthBag"

@@ -517,11 +517,14 @@ function getTextError(id){
         [TypesErrors.MAX_BAGGAGE_OVERWEIGHT_LIMIT]:{
           title:'errorMsj.baggageOverweightLimit.title',
           text:'errorMsj.baggageOverweightLimit.description'
-        }
-        ,
+        },
         [TypesErrors.SEAT_CHANGE_WARN]:{
           title:'seatReview.errorMsj.seat_number_no_longer_available_1',
           text:'seatReview.errorMsj.seat_number_no_longer_available_2'
+        },
+        [TypesErrors.SEATS_REMOVE_CART]:{
+          title:'seatReview.errorMsj.noSeatHeader',
+          text:'seatReview.errorMsj.noSeatMsg'
         }
     }
     return errors[id] || '';
