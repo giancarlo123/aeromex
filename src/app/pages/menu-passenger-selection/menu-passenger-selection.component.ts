@@ -69,11 +69,12 @@ export class MenuPassengerSelectionComponent implements OnInit {
 
   initPage() {
     const pnrLookUp = this._globalService.getPNRLookup();
-    this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
+    //this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
+    this.reservation = this._globalService.reservation;
+    this.flightSummary = this.reservation.flightSummary;
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     this.getValueAvailabilityBagTag();
-    this.flightSummary = this.reservation.flightSummary;
     //console.log('[pnrLookUp]', pnrLookUp)
     console.log('[reservation]', this.reservation)
     this.ATBDevice.enable();
