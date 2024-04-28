@@ -215,7 +215,7 @@
   }
   .selectedSeat{
     opacity: 1;
-    filter: drop-shadow(6px -3px 20px #ff0000);
+    background: rgb(247, 37, 65);
     color: white;
   }
 
@@ -224,6 +224,13 @@
     color: black;
     //z-index: 999;
     position: absolute;
+  }
+  .eseatRed{
+    background: url("/assets/images/seat/redSeat.svg")!important;
+    background-size: 40px;
+    background-repeat: no-repeat;
+    height: 55px;
+    width: 45px;
   }
 }
 }

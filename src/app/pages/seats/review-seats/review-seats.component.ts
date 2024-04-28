@@ -249,6 +249,7 @@ export class ReviewSeatsComponent implements OnInit {
     this._globalService.setSeatMapSegment(seatmap);
     this._router.navigate(['/seat/seatMap']);
   }
+
   disableButton(indexMap) {
     const aviable = this.seatMap[indexMap]?.status
     // this._globalService.setSelectedTrip(segment);

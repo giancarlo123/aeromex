@@ -31,7 +31,6 @@
         height: 60px;
         width: 60px;
       }
-
       .pseatR {
         background: url("/assets/images/seat/EMB190_premier.svg");
         background-size: 55px;
@@ -215,7 +214,13 @@
       filter: drop-shadow(6px -3px 20px #ff0000);
       color: $red;
     }
-
+    .eseatRed{
+      background: url("/assets/images/seat/redSeat.svg")!important;
+      background-size: 48px;
+      background-repeat: no-repeat;
+      height: 60px;
+      width: 40px;
+    }
     .rownumber{
       left: 130px;
       color: black;
