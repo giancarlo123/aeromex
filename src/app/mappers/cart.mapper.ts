@@ -24,17 +24,13 @@ export class CartMapper {
 
   static mapPasengerToRequest(reservation: Reservation, passengers: Passenger[]) {
     const cartId = reservation.flightSummary.cartId;
-    const selected = reservation.passengers.map(passenger => {
+    const selected = reservation.passengers.filter(p => p.paxType != PAX_TYPE.INFANT)
+      .map(passenger => {
       const isSelectedToCheckin = passengers.find(p =>
       p.id == passenger.id).isSelectedToCheckin
-      let id;
-      if (passenger.paxType == PAX_TYPE.INFANT) {
-        id = (passenger as Infant).adultAssociate.id;
-      } else {
-        id = passenger.id;
-      }
+
       return {
-        id: id,
+        id: passenger.id,
         isSelectedToCheckin,
         _meta: {
           class: 'BookedTraveler'
