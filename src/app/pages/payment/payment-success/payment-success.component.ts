@@ -108,6 +108,13 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     return this.getCurrentBagExtraWeight()?.type || '';
   }
 
+  updatecart(){
+    this._apiService.updateCartInfo(this.reservation, this.passengerSelected).subscribe({
+      next: response => {
+      }
+    });
+  }
+
   goToContinue() {
     switch (this.typeCartPurcharse) {
       case TYPE_CART_PURCHARSE.ONLY_BAGS:
@@ -279,6 +286,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
                 this.ATBPrinter.print(receipt);
                 if (this.hasChekin) {
                   if (this._adminService.admin.Payment_And_Weighing_Test) {
+                    this.updatecart();
                     this.goToContinue();
                   }
                 }

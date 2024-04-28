@@ -1,5 +1,7 @@
 import { CartRequestPNRInt } from "@app/interfaces/cart.interface";
 import { Passenger, Reservation } from "@app/models";
+import {PAX_TYPE} from "@app/enums";
+import {Infant} from "@models/infant.model";
 
 export class CartMapper {
 
@@ -22,9 +24,11 @@ export class CartMapper {
 
   static mapPasengerToRequest(reservation: Reservation, passengers: Passenger[]) {
     const cartId = reservation.flightSummary.cartId;
-    const selected = reservation.passengers.map(passenger => {
+    const selected = reservation.passengers.filter(p => p.paxType != PAX_TYPE.INFANT
+    && p.checkinSelected).map(passenger => {
       const isSelectedToCheckin = passengers.find(p =>
-      p.id == passenger.id).isSelectedToCheckin
+      p.id == passenger.id ).isSelectedToCheckin
+
       return {
         id: passenger.id,
         isSelectedToCheckin,
