@@ -47,6 +47,7 @@ export class ChoosePassagersComponent implements OnInit {
   TimerEnum = TimerEnum;
   admin: AdminDataInt;
   previousUrl = '';
+  skyPriority: boolean = false;
 
   constructor(
     private router: Router,
@@ -75,6 +76,7 @@ export class ChoosePassagersComponent implements OnInit {
     this.fareImageIcon = this.selectedTrip.fareFamily !== 'PREMIER' ? this.fareImage : 'PREMIER_CROWN';
     this.continue = true;
     this.isDisable = false;
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.updateContinueButton();
     this._passengerService.setPositionCurrentPassenger(0);
     // this.scheduleChange(this.reservation?.flightSummary)
