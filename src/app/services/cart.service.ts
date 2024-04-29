@@ -359,7 +359,7 @@ export class CartService {
       let segmentChoices: SegmentsChoicesCartInt = { _meta: { class: 'BookedSegmentChoiceCollection' }, _collection: [] };
       const seatsToPay = passenger.seats//filter(seat=> (seat.status == SeatPassangerEstatus.PENDING_PAYMENT ));
       for (let seat of seatsToPay) {
-        if(seat.segmentCode == this.selectedTrip.segmentCode){
+        if((seat.segmentCode == this.selectedTrip.segmentCode) || !add){
           const segmentChoiceCartInt: SegmentChoiceCartInt = {
             _meta: { class: 'SegmentChoice' },
             segmentCode: seat.segmentCode,
@@ -488,12 +488,14 @@ export class CartService {
   }
 
   removeSeatsToCart(){
+    //Generacion de buildCart para actualizacion de carrito a nivel de api
     let cartRequest: CartRequestPNRInt;
+    cartRequest = this.buildCartSeats(undefined,false);
+    //Se quitan los asientos a nivel de memoria para limpiar el carrito
     const passengers = this._passengerService.getPassengerSelection();
     passengers.forEach(passenger=> {
       passenger.seats = passenger.seats.filter(y => y.status != SeatPassangerEstatus.PENDING_PAYMENT)
     })
-    cartRequest = this.buildCartSeats(undefined,false);
     this.stackSeatsToPay = [];
     return cartRequest;
   };

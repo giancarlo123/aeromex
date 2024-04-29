@@ -31,7 +31,7 @@ export class BagMapper {
               class: "BaggageInfo"
             },
             weight: currentBag.weightBag,
-            unit: passenger.freeCheckedBagAllowanceWeightUnit,
+            unit: 'KG',
             codeBagge: currentBag.rficSubcode || ''
           },
           id: passenger.id
