@@ -75,7 +75,6 @@ export class ReviewSeatsComponent implements OnInit {
   //#region Functions internals
 
   initPage() {
-    const pnrLookUp = this._globalService.getPNRLookup();
     this.reservation = this._globalService.getReservation();
     this.language = this._traslateService.currentLang;
     this.showSeatMap = this._admin.admin.showSeatMap
@@ -88,6 +87,7 @@ export class ReviewSeatsComponent implements OnInit {
   preparePassengers() {
     const segments = this.reservation.segments;
     this.passengers = this._passengerService.getPassengerSelection();//?.filter(x=> x.checkinSelected && x.isEligibleToCheckin);
+    console.log(' ******************* ',this.passengers)
     for (let passenger of this.passengers) {
       passenger.displayName = abbreviateString(passenger.displayName, 26);
       passenger.frequentFlyerProgramDisplayName = shortenFfName(passenger);
@@ -99,8 +99,6 @@ export class ReviewSeatsComponent implements OnInit {
   prepareFooter() {
     this.segmentFooterStatus = this.reservation.segments.
     map((segment, index) => this.disableButton(index))
-
-    console.log("[segmentFooterStatus]",this.segmentFooterStatus);
   }
 
   getStatusGlobalSeats() {
@@ -167,12 +165,8 @@ export class ReviewSeatsComponent implements OnInit {
   }
 
   validateTypeSeat(seat, segment) {
-    console.log("ASIENTOS",seat);
-    console.log("SEGMENTOS",segment);
     let seatMaps
     this.seatMap.forEach(seatMapp => {
-      console.log("MapSegmentCode",seatMapp.segment.segmentCode);
-      console.log("SegmentCode",segment.segmentCode);
       if (seatMapp.segment.segmentCode == segment.segmentCode) {
         seatMaps = seatMapp
       }
@@ -291,23 +285,8 @@ export class ReviewSeatsComponent implements OnInit {
     })
   }
   toBoardingPassesSuccess(response: BoardingPassResponseInt) {
-    console.log("[RESPONSE_REPRINT]: ", response)
     this._globalService.setBoardingPassPrinter((response as BoardingPassResponseInt));
     this._router.navigate(['/printingBoardinPasses2']);
-  }
-
-  getSeapMap() {
-    const reservation = this._globalService.getReservation();
-    this.seatsServ.getSeatMap(reservation.flightSummary.cartId).subscribe({
-      next: (response) => {
-        this._globalService.setSeatMapInfo(response);
-      },
-      error: (error: ErrorInt) => {
-        this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
-      },
-      complete() { }
-    });
-
   }
 
 }

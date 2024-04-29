@@ -54,7 +54,6 @@ export class UsPersonFormComponent implements OnInit {
     this.currentLang = this._traslateService.currentLang.replace("-", "_");
     this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
     const passengersSelections = this._passengerService.passengersSelections;
-    console.log('DEntro deeee **************************** ' , passengersSelections)
     const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengersUsPerson;
     if (notApplyAllPassengers) {
       this._passengerService.nextPageIntl()
@@ -134,12 +133,15 @@ export class UsPersonFormComponent implements OnInit {
     this._router.navigate([pagePax || '']);
   }
 
+  //
   onSubmit() {
+    const positionCurrentPassenger = this._passengerService.getPositionCurrentPassenger();
     if (this.infoUsPersonForm.valid) {
       if (this._passengerService.passengersSelections.length > 1) {
         const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengersUsPerson;
-        if (!notApplyAllPassengers || notApplyAllPassengers == undefined) {
-          this.showModalApplyPassengers = true
+        if ((!notApplyAllPassengers || notApplyAllPassengers == undefined) && (positionCurrentPassenger < this._passengerService.passengersSelections.length)) {
+
+            this.showModalApplyPassengers = true
         } else {
           this.nextPagePassenger();
         }
