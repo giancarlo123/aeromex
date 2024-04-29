@@ -11,20 +11,24 @@ export class ErrorsModalDestinationComponent implements OnInit {
   @Input() public printCard: string = '';
   @Input() public uuidError: string = '';
 
-  constructor( 
+  constructor(
     private _router: Router,
     private modalService: NgbModal,
      ) { }
 
   ngOnInit(): void {
     console.log('codeError',this.codeError);
-    
+
   }
-  
+
   actionBtnReservation() {
     this._router.navigate(['/pnr-lookup']);
     this.modalService.dismissAll()
 
+  }
+
+  close() {
+    this.modalService.dismissAll()
   }
 
   actionBtnBoarding() {
@@ -33,9 +37,9 @@ export class ErrorsModalDestinationComponent implements OnInit {
   }
 
   actionBtnPassport() {
-   
+
     this._router.navigate(['/scan-documents/passport']);
     this.modalService.dismissAll()
-  
+
   }
 }
