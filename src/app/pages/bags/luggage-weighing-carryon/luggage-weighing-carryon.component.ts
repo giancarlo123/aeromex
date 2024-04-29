@@ -136,7 +136,6 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   //#endregion Apis
 
   getCurrentPassenger() {
-    console.log("[currentNumberWeightBag]",this.currentNumberWeightBag - 1);
     this.currentPassenger = this.passengerSelected.filter(x => x.bagStackCarryon.find(bag => bag.selected && !bag.used))[0];
   console.log("getCurrentPassenger",this.currentPassenger );
   }
