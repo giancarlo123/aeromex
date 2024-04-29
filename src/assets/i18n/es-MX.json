@@ -336,8 +336,8 @@
       "exitRow": "Salida de emergencia"
     },
     "errorMsj":{
-      "seat_number_no_longer_available_1": "El asiento ",
-      "seat_number_no_longer_available_2": " ya no está disponible. Favor de seleccionar otro asiento.",
+      "seat_number_no_longer_available_1": "ERROR",
+      "seat_number_no_longer_available_2": "El asiento ya no está disponible. Favor de seleccionar otro asiento.",
       "noSeatHeader": "¡Aún no has seleccionado tus asientos!",
       "noSeatMsg": "Parece que eliminaste tus asientos. Puedes elegir nuevamente o nosotros lo haremos por ti"
     },
