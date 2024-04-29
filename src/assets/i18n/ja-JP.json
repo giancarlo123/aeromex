@@ -1002,6 +1002,7 @@
     "finish": "ファイナライズ",
     "changeSeats": "お手荷物受託する",
     "printingBoardingPasses": "打印登机牌",
+    "docIsCarryOn": "荷物の重さを量る",
     "keep": "保存",
     "print": "領収書を印刷",
     "finish2": "終了"

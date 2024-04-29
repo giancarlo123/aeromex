@@ -255,6 +255,5 @@ export class AmSeatPlaneComponent implements OnInit {
 
 }
 
-
 // todo: cambiar color del costo a blanco
 // todo: Validar salida de emergencia
