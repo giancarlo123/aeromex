@@ -18,6 +18,7 @@ export class BagsDropOffResultComponent implements OnInit {
   reservation: Reservation;
   flightSummary: FlightSummary;
   loading = false;
+  textContinue = 'footer.printingBoardingPasses';
   constructor(
     private _global:GlobalsService,
     private _route: Router,
@@ -30,6 +31,16 @@ export class BagsDropOffResultComponent implements OnInit {
     this.reservation = this._global.reservation;
     this.flightSummary = this.reservation.flightSummary
     this.passengerSelected = this._passegersServ.getPassengerSelection()
+    this.isCarryOn()
+  }
+
+  isCarryOn(){
+    const flightSummary = this.flightSummary;
+    if (flightSummary.fareFamily === FARES_FAMILY.BASIC){
+      this.textContinue = 'footer.docIsCarryOn';
+    }else{
+      this.textContinue = 'footer.printingBoardingPasses';
+    }
   }
 
   get countPassengerSelected (): number {
