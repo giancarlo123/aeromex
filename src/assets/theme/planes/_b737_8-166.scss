@@ -213,11 +213,11 @@
   .seatop{
     opacity: 0.2;
   }
-  .selectedSeat{
-    opacity: 1;
-    background: rgb(247, 37, 65);
-    color: white;
-  }
+  // .selectedSeat{
+  //   opacity: 1;
+  //   background: rgb(247, 37, 65);
+  //   color: white;
+  // }
 
   .rownumber{
     left: 140px;
@@ -226,11 +226,12 @@
     position: absolute;
   }
   .eseatRed{
-    background: url("/assets/images/seat/redSeat.svg")!important;
-    background-size: 40px;
-    background-repeat: no-repeat;
+    background: url("/assets/images/seat/SelectedL.svg")!important;
+    background-size: 45px!important;
+    background-repeat: no-repeat !important;
     height: 55px;
     width: 45px;
+    color: white;
   }
 }
 }
