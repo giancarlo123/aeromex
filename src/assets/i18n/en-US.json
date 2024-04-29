@@ -1020,6 +1020,7 @@
     "finish": "FINALIZE",
     "changeSeats": "CHANGE SEATS",
     "printingBoardingPasses": "PRINT BOARDING PASS",
+    "docIsCarryOn": "WEIGH YOUR CARRY ON",
     "keep": "SAVE",
     "print": "PRINT RECEIPT",
     "finish2": "FINISH"
