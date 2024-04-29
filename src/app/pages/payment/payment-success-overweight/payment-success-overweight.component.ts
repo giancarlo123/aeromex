@@ -17,16 +17,19 @@ import { CartService } from '@app/services/cart.service';
 })
 export class PaymentSuccessOverweightComponent implements OnInit {
   bagExtraWeight:BagPassangerInt;
+  skyPriority: boolean = false;
 
   constructor(
     private _router: Router,
     private _cartService: CartService,
+    private _passengerService: PassengerService,
     ) {
   }
 
   ngOnInit(): void {
     const {bag} = this._cartService.getBagExtraWeight();
     this.bagExtraWeight = bag;
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     setTimeout(() => {
       this._router.navigate(['review-bags/print-bagtag'])
     }, 4000);
