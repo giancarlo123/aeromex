@@ -223,11 +223,9 @@ export class SelectSeatComponent implements OnInit {
     });
     switch (select) {
       case 'code':
-        console.log('******************** ' ,name)
         return name
         break;
       case 'type':
-        console.log('******************** ' ,type)
         return type
         break;
       default:

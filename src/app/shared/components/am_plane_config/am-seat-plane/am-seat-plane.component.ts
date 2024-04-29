@@ -205,7 +205,6 @@ export class AmSeatPlaneComponent implements OnInit {
   apiSeatSelect(seatName, dataPost) {
     this.apiService.updateCartInfoSeat(this._globalService.getReservation(), dataPost).subscribe({
       next: (value: any) => {
-        console.log(' ************************ ', value)
         if (!this.validateWarnings(value)) {
           this.displayPassengerSelected = this.passengers.find(p =>
             p.seats.find((seat) => {
