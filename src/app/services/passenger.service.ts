@@ -80,6 +80,9 @@ export class PassengerService {
     return passengersSelect ? true : false;
   }
 
+  get findPaxSkyPriority() {
+    return !!this._globalService.getPassengers().find((pax) => pax.isSkyPriority)
+  }
   //#region International
 
   getCurrentPassengerIntl() {

@@ -32,6 +32,7 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
   subs: Subscription[] = [];
   typePaymentCard: string;
   previousUrl: string = null;
+  skyPriority: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -61,6 +62,7 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
     this.reservation = this._globalService.getReservation();
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.cart = this._cartService.getCart();
     this.sendCartPurcharse();
     this.enablePaymentDevice();

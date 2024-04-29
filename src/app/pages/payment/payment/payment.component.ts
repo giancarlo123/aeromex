@@ -29,6 +29,7 @@ export class PaymentComponent implements OnInit,OnDestroy {
   flowFooter = FLOW_FOOTER;
   fileVideo: string = 'insert';
   subs: Subscription[] = [];
+  skyPriority: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -57,6 +58,7 @@ export class PaymentComponent implements OnInit,OnDestroy {
     this.reservation = this._globalService.getReservation();
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.cart = this._cartService.getCart();
     this.initPaymentDevice();
   }
