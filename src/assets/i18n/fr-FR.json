@@ -1000,6 +1000,7 @@
     "finish": "FINALISER",
     "changeSeats": "CHANGER DE SIÈGE",
     "printingBoardingPasses": "IMPRIMER LA CARTE D'EMBARQUEMENT",
+    "docIsCarryOn": "PESEZ VOS BAGAGES À MAIN",
     "keep": "prudent",
     "print": "IMPRIMER LE REÇU",
     "finish2": "TERMINER"
