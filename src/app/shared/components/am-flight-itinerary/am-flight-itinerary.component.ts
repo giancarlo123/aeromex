@@ -1,6 +1,8 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {BookedSegmentInt, SegmentInt, Segments} from "@interfaces/*";
 import {Segment} from "@models/cart/segment.model";
+import {FlightSummary, Reservation} from "@app/models";
+import {GlobalsService} from "@services/globals.service";
 
 @Component({
   selector: 'app-am-flight-itinerary',
@@ -10,19 +12,22 @@ import {Segment} from "@models/cart/segment.model";
 export class AmFlightItineraryComponent implements OnInit {
   @Input('segments') segmentsModel: Segments;
   @Input() showDuration: boolean = true;
-  @Input() isDarkTheme: boolean = false
+  @Input() isDarkTheme: boolean = false;
+  flightSummary: FlightSummary;
+  reservation: Reservation;
   segments:Array<BookedSegmentInt> = null;
   isNonStop: boolean = true;
   connections: string = ''
   time
   firstSegment: BookedSegmentInt =  null;
   lastSegment:  BookedSegmentInt = null;
-  constructor() { }
+  constructor(private global: GlobalsService) { }
 
   ngOnInit(): void {
     let hours: number = 0;
     let minutes: number = 0
     this.segments = this.segmentsModel._collection;
+    //this.segments = this.flightSummary.segments._collection;
     this.isNonStop = this.segmentsModel.legType === 'NON-STOP';
     this.connections = this.connectionCities;
     const totalFlightTimeInHours = Number((this.segmentsModel.totalFlightTimeInMinutes / 60).toFixed(1));
@@ -31,7 +36,9 @@ export class AmFlightItineraryComponent implements OnInit {
     this.time = `${ hours ? hours + ' h' : ''} ${ minutes ? minutes + ' m' : ''}`
 
     this.firstSegment = this.segments[0];
-    this.lastSegment = this.segments.reverse()[0];
+    //this.lastSegment = this.segments.reverse()[0];
+    const last = this.segments.length
+    this.lastSegment = this.segments[last-1];
   }
 
   private get connectionCities(): string {
