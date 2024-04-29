@@ -53,6 +53,8 @@ export class UsPersonFormComponent implements OnInit {
   ngOnInit() {
     this.currentLang = this._traslateService.currentLang.replace("-", "_");
     this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
+    const passengersSelections = this._passengerService.passengersSelections;
+    console.log('DEntro deeee **************************** ' , passengersSelections)
     const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengersUsPerson;
     if (notApplyAllPassengers) {
       this._passengerService.nextPageIntl()

@@ -122,3 +122,37 @@
     width: 100%;
     z-index: -1;
 }
+
+.applyAllPassengersTitlte {
+  color:rgba(11, 35, 67, 1);
+  font-size: 32px;
+}
+
+.applyAllPassengersButtonsContainer {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 35px;
+
+  &--notApply {
+    font-size: 25px;
+    padding: 0 24px;
+    border: 1px solid rgba(11, 35, 67, 1);
+    border-radius: 100px;
+    color:  rgba(11, 35, 67, 1);
+    background-color: white;
+    width: 290px;
+    height: 70px;
+  }
+
+  &--yesApply {
+    font-size: 25px;
+    padding: 0 24px;
+    border: 1px;
+    border-radius: 100px;
+    color:rgba(255, 255, 255, 1)
+    ;
+    background-color: rgba(233, 27, 47, 1);
+    width: 290px;
+    height: 70px;
+  }
+}
