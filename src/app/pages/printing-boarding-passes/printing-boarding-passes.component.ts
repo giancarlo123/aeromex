@@ -48,6 +48,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   show24Format: boolean =  environment.show24Format;
   interval;
   weatherInformation:InfoWeatherInt = null;
+  skyPriority: boolean = false;
   //#endregion Vars
 
 
@@ -80,6 +81,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.flightSummary = this.reservation.flightSummary;
     this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.dataBoardingPass = this._globalService.getBoardingPassPrinter() as BoardingPassResponseInt;
     console.log('[dataBoardingPass]', this.dataBoardingPass);
     this.getValueAvailabilityBagTag();

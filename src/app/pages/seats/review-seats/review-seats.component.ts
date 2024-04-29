@@ -50,6 +50,7 @@ export class ReviewSeatsComponent implements OnInit {
   seatMap: any;
   showSeatMap = true
   segmentFooterStatus: boolean[] = []
+  skyPriority: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -77,6 +78,7 @@ export class ReviewSeatsComponent implements OnInit {
     console.log("RESERVCION",this.reservation);
     this.language = this._traslateService.currentLang;
     this.showSeatMap = this._admin.admin.showSeatMap
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.preparePassengers();
     this.getStatusGlobalSeats();
     this.prepareFooter()

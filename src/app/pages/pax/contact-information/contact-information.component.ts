@@ -16,7 +16,7 @@ export class ContactInformationComponent implements OnInit {
   passengers: Passenger[] = [];
   contactInfoForm: FormGroup;
   dataPhone: phoneContactInt;
-
+  skyPriority: boolean = false;
   public isShowKeyboard: boolean = false;
 
   constructor(
@@ -27,6 +27,7 @@ export class ContactInformationComponent implements OnInit {
   ) { }
 
   ngOnInit() {
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
     const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
     if (notApplyAllPassengers ) {

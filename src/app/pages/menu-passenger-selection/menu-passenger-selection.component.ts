@@ -46,6 +46,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
   valueDisabledBagTag: boolean = false;
   show24Format: boolean =  environment.show24Format;
   flightSummary: FlightSummary;
+  skyPriority: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -74,6 +75,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
     this.flightSummary = this.reservation.flightSummary;
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.getValueAvailabilityBagTag();
     //console.log('[pnrLookUp]', pnrLookUp)
     console.log('[reservation]', this.reservation)

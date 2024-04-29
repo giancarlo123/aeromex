@@ -30,6 +30,7 @@ export class EmergencyContactComponent implements OnInit {
   passengers: Passenger[] = [];
   showModalApplyPassengers: boolean = false;
   dataPhone: phoneContactInt;
+  skyPriority: boolean = false;
   validateAirUsa:boolean = false;
   optionsSelect: SelectModalData = {
     title: 'modalSelect.residence.title',
@@ -52,6 +53,7 @@ export class EmergencyContactComponent implements OnInit {
   ngOnInit(): void {
     this.validateDestination()
     this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
     if (notApplyAllPassengers) {
       this._passengerService.nextPageIntl()

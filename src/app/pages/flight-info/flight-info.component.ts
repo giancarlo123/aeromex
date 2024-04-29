@@ -58,6 +58,7 @@ export class FlightInfoComponent implements OnInit {
   boarding: string = null;
   show24Format: boolean = environment.show24Format;
   departureDateTime: Date;
+  skyPriority: boolean = false;
   constructor(
     private router: Router,
     private traslateService: TranslateService,
@@ -73,9 +74,9 @@ export class FlightInfoComponent implements OnInit {
     this.preparePage()
     this.getPassengers(this.global.getPNRLookup());
     this.getSeapMap();
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary);
     this.hasFlightStatus = this.flightStatus;
-
     if (this.hasFlightStatus) {
       let foudDestination = Destinations?.getDestinations()?.find(x => x.cityCode == this.flightSummary.arrivalAirport);
       this.nameImage = this.flightSummary.arrivalAirport;
@@ -89,6 +90,7 @@ export class FlightInfoComponent implements OnInit {
     this.selectedTrip = this.global.getSelectedTrip();
     this.reservation = this.global.reservation;
     this.flightSummary = this.reservation.flightSummary;
+
     /*if ( this.flightSummary.segments.legType !== 'NON-STOP') {
       this.connections = this.connectionCities;
     }*/
@@ -324,6 +326,5 @@ export class FlightInfoComponent implements OnInit {
   findPaxMexInternationalDestinatination(passengers: Passenger[]) {
     return !!passengers.find((pax) => pax.travelDocument && pax.travelDocument.nationality === "MX");
   }
-
 
 }

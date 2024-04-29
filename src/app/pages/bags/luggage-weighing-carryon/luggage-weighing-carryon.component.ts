@@ -57,6 +57,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   loading: boolean = false;
   isDisabledContinue = false;
   finalPass: boolean = false;
+  skyPriority: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -90,6 +91,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   initPage() {
     this.reservation = this._globalService.getReservation();// pnrLookUp[0];
     this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.passengerSelected = this._passengerService.getPassengerSelectionbycarryon();
     this.passengerSelectedUse = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
