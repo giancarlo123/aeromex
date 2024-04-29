@@ -174,6 +174,7 @@ export class AmSeatPlaneComponent implements OnInit {
             this.segmentSelected.seatMap[seatName].status = 'AVAILABLE'
             this.segmentSelected.seatMap[seatName].statusNum = 1
             this.segmentSelected.seatMap[seatName].isSelect  = false;
+            this._globalService.setSeatMapSegment(this.segmentSelected)
           }
           const seat = this.segmentSelected.seatMap[this.name];
           seat.status = 'UNAVAILABLE'

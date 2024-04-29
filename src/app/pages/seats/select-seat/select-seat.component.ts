@@ -110,7 +110,7 @@ export class SelectSeatComponent implements OnInit {
 
   loadMapInit(){
     this.seatMap = this.global.getSeatMapInfo()
-    const cartId = this.global.getPNRLookup()[0].flightSummary.cartId;
+    const cartId = this.global.getReservation().flightSummary.cartId;
     this.setSiteMap(cartId);
   }
 
@@ -218,6 +218,20 @@ export class SelectSeatComponent implements OnInit {
         break;
     }
     return text
+  }
+
+  getSeapMap() {
+    const reservation = this.global.getReservation();
+    this.seatsServ.getSeatMap(reservation.flightSummary.cartId).subscribe({
+      next: (response) => {
+        this.global.setSeatMapInfo(response);
+      },
+      error: (error: ErrorInt) => {
+        this.messages.errorMessage({ title: error.error.code, text: error.error.msg })
+      },
+      complete() { }
+    });
+
   }
 
 }
