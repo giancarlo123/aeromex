@@ -163,11 +163,9 @@ export class SelectSeatComponent implements OnInit {
 
   validateCheck(checkstatus) {
     this.totalSeatsPassengers = 0;
-    // console.log('**************************  denytro dee aquiiiii' , checkstatus)
     const positionCurrentPassenger = this.passengerSelect.getPositionCurrentPassenger();
     this.nextPosition = positionCurrentPassenger //+ 1;
     this.currentPassenger = this.passengerSelect.getCurrentPassenger();
-    //  console.log('**************************  denytro dee currentPassenger' , this.passengers)
     this.passengers.map(x => {
       const seats = x.seats.filter(seat => seat.status == 3 && seat.segmentCode == this.selectedTrip.segmentCode);
       seats?.map(x => {
@@ -218,23 +216,34 @@ export class SelectSeatComponent implements OnInit {
     let name = ''
     let type = ''
     seat.forEach(element => {
-      if (element.SegmentCode == segment.segmentCode) {
+      if (element.segmentCode == segment.segmentCode) {
         name = element.code
         type = element.type
       }
     });
     switch (select) {
       case 'code':
+        console.log('******************** ' ,name)
         return name
         break;
       case 'type':
+        console.log('******************** ' ,type)
         return type
         break;
       default:
         return ''
         break
     }
+  }
 
+  getCostSeat(seat, segment) {
+    let cost = 0
+    seat.forEach(element => {
+      if (element.segmentCode == segment.segmentCode) {
+        cost = element?.currency?.total
+      }
+    });
+    return cost
   }
 
   asignateTypeSeat(response) {
