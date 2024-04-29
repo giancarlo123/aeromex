@@ -25,17 +25,6 @@
           <div class="nav-counter"> {{i+1}} {{ 'seatReview.of' | translate}} {{reservation.segments.length}} </div>
           <div class="nav-trip"> {{reservatio.departureAirport}} -> {{reservatio.arrivalAirport}}</div>
         </div>
-
-        <!-- <div class="d-flex am-nav-div">
-          <div class="nav-counter"> 2 of 3 </div>
-          <div class="nav-trip"> CUN -> MEX</div>
-        </div>
-
-        <div class="d-flex am-nav-div">
-          <div class="nav-counter"> 3 of 3 </div>
-          <div class="nav-trip"> MEX -> MTY</div>
-        </div> -->
-
       </div>
     </div>
   </div>
@@ -145,16 +134,16 @@
             <tr class="am-table-row" *ngFor="let passanger of passengers">
               <td class="am-table-column fs-18px"><span>{{passanger.displayName}}</span></td>
 
-              <td class="am-table-column fs-18px opacity-50" *ngIf="!passanger.seats?.[0]?.code"> {{ 'seatReview.withoutSeat' | translate }} </td>
-              <td class="am-table-column fs-18px opacity-50" *ngIf="passanger.seats?.[0]?.code"> <b>{{ passanger.seats?.[0]?.code}}</b> {{ validateTypeSeat(passanger.seats?.[0], selectedTrip) | translate }} </td>
-
-              <td class="am-table-column fs-18px opacity-50" *ngIf="!passanger.seats?.[0]?.type"> {{ 'seatReview.withoutSeat' | translate }} </td>
-              <td class="am-table-column fs-18px opacity-50" *ngIf="passanger.seats?.[0]?.type">{{passanger.seats?.[0]?.type | translate}}</td>
+              <td class="am-table-column fs-18px opacity-50" *ngIf="getCodeSeat(passanger.seats,selectedTrip, 'code') == ''"> {{ 'seatReview.withoutSeat' | translate }} </td>
+              <td class="am-table-column fs-18px opacity-50" *ngIf="getCodeSeat(passanger.seats,selectedTrip, 'code') != ''"> <b>{{ getCodeSeat(passanger.seats,selectedTrip, 'code')}}</b>  </td>
+              <!-- {{ validateTypeSeat(passanger.seats, selectedTrip) | translate }} -->
+              <td class="am-table-column fs-18px opacity-50" *ngIf="getCodeSeat(passanger.seats,selectedTrip, 'type') == '' "> {{ 'seatReview.withoutSeat' | translate }} </td>
+              <td class="am-table-column fs-18px opacity-50" *ngIf="getCodeSeat(passanger.seats,selectedTrip, 'type') != ''">{{getCodeSeat(passanger.seats,selectedTrip, 'type')| translate}}</td>
               <td class="am-table-column fs-18px opacity-50">
                 <div class="d-flex">
-                  <div class="fs-18px" *ngIf="!passanger.seats?.[0]?.code"> {{ 'seatReview.withoutSeat' | translate }} </div>
-                  <div class="fs-18px" *ngIf="passanger.seats?.[0]?.currency?.total"> {{ passanger.seats?.[0]?.currency?.total | currency }} </div>
-                  <div class="am-icon-circle" *ngIf="passanger.seats?.[0]?.currency?.total">
+                  <div class="fs-18px" *ngIf="getCodeSeat(passanger.seats,selectedTrip, 'code') == ''"> {{ 'seatReview.withoutSeat' | translate }} </div>
+                  <div class="fs-18px" *ngIf="getCostSeat(passanger.seats,selectedTrip) > 0"> {{ getCostSeat(passanger.seats,selectedTrip) | currency }} </div>
+                  <div class="am-icon-circle" *ngIf="getCostSeat(passanger.seats,selectedTrip) > 0">
                     <i class="fas fa-check-circle  fa-2x ml-2 am-icon-circle"></i>
                   </div>
                 </div>
