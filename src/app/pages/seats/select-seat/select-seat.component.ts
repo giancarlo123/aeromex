@@ -109,7 +109,7 @@ export class SelectSeatComponent implements OnInit {
   }
 
   loadMapInit(){
-    this.seatMap = this.global.getSeatMapInfo()
+    this.seatMap = this.global.getSeatMapSegmet()
     const cartId = this.global.getReservation().flightSummary.cartId;
     this.setSiteMap(cartId);
   }
