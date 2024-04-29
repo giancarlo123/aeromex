@@ -13,6 +13,7 @@ import { ApiService } from "@services/api.service";
 import { MessagesService } from "@services/messages.service";
 import {AdminService} from "@services/admin.service";
 import {Segment} from "@models/cart/segment.model";
+import { SeatsService } from "@services/seats.service";
 
 @Component({
   selector: 'app-review-seats',
@@ -60,6 +61,7 @@ export class ReviewSeatsComponent implements OnInit {
     private _passengerService: PassengerService,
     private _messages: MessagesService,
     private _admin: AdminService,
+    private seatsServ: SeatsService,
   ) {
     this.seatMap = this._globalService.getSeatMapInfo();
   }
@@ -74,7 +76,6 @@ export class ReviewSeatsComponent implements OnInit {
   initPage() {
     const pnrLookUp = this._globalService.getPNRLookup();
     this.reservation = this._globalService.getReservation();
-    console.log("RESERVCION",this.reservation);
     this.language = this._traslateService.currentLang;
     this.showSeatMap = this._admin.admin.showSeatMap
     this.preparePassengers();
@@ -291,6 +292,20 @@ export class ReviewSeatsComponent implements OnInit {
     console.log("[RESPONSE_REPRINT]: ", response)
     this._globalService.setBoardingPassPrinter((response as BoardingPassResponseInt));
     this._router.navigate(['/printingBoardinPasses2']);
+  }
+
+  getSeapMap() {
+    const reservation = this._globalService.getReservation();
+    this.seatsServ.getSeatMap(reservation.flightSummary.cartId).subscribe({
+      next: (response) => {
+        this._globalService.setSeatMapInfo(response);
+      },
+      error: (error: ErrorInt) => {
+        this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
+      },
+      complete() { }
+    });
+
   }
 
 }
