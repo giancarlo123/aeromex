@@ -320,7 +320,7 @@
       "seat_number_no_longer_available_1":"座席",
       "seat_number_no_longer_available_2": " ご利用できなくなりました。他の座席をお選びください。",
       "noSeatHeader": "座席をまだ指定していません！",
-      "noSeatMsg": "お座席が削除されたようです。 新しい座席を指定するか、おまかせ指定を利用する",
+      "noSeatMsg": "お座席が削除されたようです。 新しい座席を指定するか、おまかせ指定を利用する"
     },
     "continue_save_time": "「続く」を押すと時間を節約できます。お座席は選択いたします ",
     "review_your_seats": "お座席の指定",
@@ -851,7 +851,7 @@
     "toSelectNewFlight": "新しいフライトを選択するには、カウンターまでお越しください。",
     "IropsonoElegibleModal.title": "您的行程已取消。",
     "IropsonoElegibleModal.subTitle": "请前往柜台或致电 +52 (55) 51334000 联系呼叫中心，我们将为您分配新航班。",
-    "IropsBannerButton.title": "更改航班",
+    "IropsBannerButton": "更改航班",
     "IropsBannerChngeYourFlight": "<b>重要提示.</b> 可以按需更改航班",
     "errorIropsKiosk": "请前往柜台修改预订或继续办理登机手续！",
     "reviewConfirm": {
