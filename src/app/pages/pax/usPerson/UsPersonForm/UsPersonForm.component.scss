@@ -15,6 +15,13 @@
     }
 }
 
+.UsPersonForm-title{
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-wrap: nowrap;
+}
+
 .UsPersonForm-description {
     display: flex;
     gap: 32px;

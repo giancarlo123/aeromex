@@ -15,6 +15,13 @@
     }
 }
 
+.AMTimatic-title{
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-wrap: nowrap;
+}
+
 .AMTimatic-description {
     border-bottom: 1px solid $white-3sfade;
     padding: 0 0 20px 0;
@@ -24,6 +31,10 @@
     display: flex;
     margin: 38px 0 0 0;
     width: 100%;
+}
+
+.UsPerson-bottom{
+    margin-bottom: 20px;
 }
 
 .AMTimatic-contentIndications {
