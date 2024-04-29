@@ -858,7 +858,8 @@
     "radioYes": "Yes",
     "radioNo": "No",
     "reason": "Een reden kiezen",
-
+    "havanaCheck": "Als staatsburger van of persoon met een permanente verblijfsvergunning in de Verenigde Staten verklaar ik dat het doel van mijn reis naar Cuba plaatsvindt in het kader van een in de CACR goedgekeurde categorie. Ik beschik over de accreditatiedocumenten voor het geval een overheidsinstantie hierom vraagt.",
+    "havanaCheck2":"Hetzelfde antwoord gebruiken voor alle passagiers in de reservering",
     "modal": {
       "title": "Who is considered a U.S. Person?",
       "ok": "UNDERSTOOD"

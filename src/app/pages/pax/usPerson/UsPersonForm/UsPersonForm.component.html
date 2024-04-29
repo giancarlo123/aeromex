@@ -90,6 +90,20 @@
     <span><b>{{ 'usPerson.havanaBanner1' | translate }}</b> {{ 'usPerson.havanaBanner2' | translate }}</span>
   </div>
 </div>
+
+<app-modal-aplly-info
+[size]="'m'"
+[backGroundColor]="'am-white'"
+[showImage]="false"
+ classNameContainer="applyAllPassengers"
+ *ngIf="showModalApplyPassengers">
+ <p body class="applyAllPassengersTitlte">{{ 'usPerson.havanaCheck2' | translate }}</p>
+ <div footer class="applyAllPassengersButtonsContainer">
+   <button class="applyAllPassengersButtonsContainer--notApply" (click)="applyPassenger(false)">No</button>
+   <button class="applyAllPassengersButtonsContainer--yesApply" (click)="applyPassenger(true)">Si</button>
+ </div>
+</app-modal-aplly-info>
+
 <app-am-footer
     (back)="onBack()"
     (continue)="onSubmit()"

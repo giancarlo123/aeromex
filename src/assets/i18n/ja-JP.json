@@ -777,7 +777,8 @@
     "radioYes": "Yes",
     "radioNo": "No",
     "reason": "理由を一つ選択してください",
-
+    "havanaCheck": "私は、米国市民または米国永住権保持者であり、アエロメヒコ航空の乗客として、キューバへの渡航目的がCACRの認可カテゴリーに該当し、当局から要求された場合に認定を受けるための書類を有していることを宣言します。",
+    "havanaCheck2":"以下の乗客は米国人（USパーソン）とみなされます。",
     "modal": {
       "title": "Who is considered a U.S. Person?",
       "ok": "UNDERSTOOD"

@@ -782,7 +782,8 @@
     "radioYes": "Yes",
     "radioNo": "No",
     "reason": "이유를 선택하세요",
-
+    "havanaCheck": "미국국적자나 미국영주권자, 아에로멕시코의 승객으로, 쿠바로 가는 여행 목적과 관련, CACR에 따라 허가된 범위내에 있으며, 만약 쿠바정부가  추가 서류를 요청하는 경우, 이를 증명할 서류를 가지고 있슴을 선언합니다.",
+    "havanaCheck2":"다음의 승객은 모두 미국인으로 간주합니다",
     "modal": {
       "title": "Who is considered a U.S. Person?",
       "ok": "UNDERSTOOD"
