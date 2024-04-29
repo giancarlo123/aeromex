@@ -104,7 +104,7 @@
  </div>
 </app-modal-aplly-info>
 
-<app-am-footer
+<app-am-footer *ngIf="!showModalApplyPassengers"
     (back)="onBack()"
     (continue)="onSubmit()"
     [isDisbaleContinue]="infoUsPersonForm.invalid"
