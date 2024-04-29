@@ -26,6 +26,7 @@ export class TimaticComponent implements OnInit {
     list: this._localDataServ.countries,
   };
   public isShowKeyboard: boolean = false;
+  public isChecked: boolean = false;
   reservation: Reservation;
   constructor(
     private _router: Router,
@@ -61,6 +62,10 @@ export class TimaticComponent implements OnInit {
   //#region Functions internals
   get formCtrl() {
     return this.timaticForm.controls;
+  }
+
+  toggleChecked(){
+    this.isChecked = !this.isChecked;
   }
 
   getCountryByName(name){

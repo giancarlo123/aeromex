@@ -87,10 +87,18 @@
     width: 50px;
 }
 
+.UsPerson-label-check{
+  width: 320px;
+  padding-left: 10px;
+}
+
+.UsPerson-bottom{
+  padding-bottom: 16px;
+}
+
 .UsPersonForm-content-checkbox {
     align-items: center;
     display: flex;
-    gap: 16px;
 
     .checkmark {
         background: $white;
