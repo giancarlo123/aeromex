@@ -91,7 +91,6 @@ export class AmSeatPlaneComponent implements OnInit {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
     this.segmentSelected = this.seatMap;
     this.name = this.seatDiv3.code;
-    this.seatDiv3.statusNum = 1;
     this.displayPassengerSelected = this.passengers.find(p =>
       p.seats.find((seat) => {
         console.log("[X]", `${seat.code} === ${this.seatDiv3.code}`)
@@ -106,8 +105,6 @@ export class AmSeatPlaneComponent implements OnInit {
     if (this.displayPassengerSelected){
       this.isSelected =  true;
       this.status = 2
-      this.seatDiv3.isSelect = true;
-      this.seatDiv3.statusNum = 2;
     }
     console.log("[segmnet]",  this.segmentSelected)
     console.log("[seat]", seat)
@@ -125,7 +122,6 @@ export class AmSeatPlaneComponent implements OnInit {
     }
     if (seat.status == 'UNAVAILABLE' || this._seatService.validateExitRowDisable(seat, this.currentPassenger)) {
       this.status = 2
-      this.seatDiv3.statusNum = 2
     }
   }
 
@@ -165,7 +161,6 @@ export class AmSeatPlaneComponent implements OnInit {
         const positionCurrentPassenger = this._passengerService.getPositionCurrentPassenger();
         const nextPosition = positionCurrentPassenger + 1;
         this.isSelected = true;
-        this.seatDiv3.isSelect = true;
         if (this.passengers.length == nextPosition) {
           this._passengerService.setPositionCurrentPassenger(0)
           this.router.navigate(['/seat'])
@@ -179,7 +174,6 @@ export class AmSeatPlaneComponent implements OnInit {
           const seat = this.segmentSelected.seatMap[this.name];
           seat.status = 'UNAVAILABLE'
           this.status = 2
-          this.seatDiv3.statusNum = 2;
           this._passengerService.setPositionCurrentPassenger(nextPosition)
           this.selectSeat.validateCheck(true)
           this.selectSeat.loadMapInit()
@@ -199,7 +193,6 @@ export class AmSeatPlaneComponent implements OnInit {
       complete: () => {
         this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
         this.status = 2
-        this.seatDiv3.statusNum = 2
       }
     });
 
