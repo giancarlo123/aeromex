@@ -19,6 +19,7 @@ export class PaymentErrorComponent implements OnInit {
    reservation: Reservation;
    passengerSelected: Passenger[];
    cart: any;
+   skyPriority: boolean = false;
    //#endregion Vars
 
    constructor(
@@ -41,6 +42,7 @@ export class PaymentErrorComponent implements OnInit {
      this.reservation = this._globalService.getReservation();
      this.passengerSelected = this._passengerService.getPassengerSelection();
      this.language = this._traslateService.currentLang;
+     this.skyPriority = this._passengerService.findPaxSkyPriority;
    }
 
    //#endregion Functions internals

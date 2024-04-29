@@ -57,6 +57,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   loading: boolean = false;
   isDisabledContinue = false;
   finalPass: boolean = false;
+  skyPriority: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -90,6 +91,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   initPage() {
     this.reservation = this._globalService.getReservation();// pnrLookUp[0];
     this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.passengerSelected = this._passengerService.getPassengerSelectionbycarryon();
     this.passengerSelectedUse = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
@@ -134,7 +136,6 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   //#endregion Apis
 
   getCurrentPassenger() {
-    console.log("[currentNumberWeightBag]",this.currentNumberWeightBag - 1);
     this.currentPassenger = this.passengerSelected.filter(x => x.bagStackCarryon.find(bag => bag.selected && !bag.used))[0];
   console.log("getCurrentPassenger",this.currentPassenger );
   }
@@ -317,13 +318,19 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   }
 
   saveBagCarryOn() {
-    this.currentBag.isExtraWeight = false;
-    this.currentBag.weightBag = this.weight;
-    this.currentBag.used = true;
-    this.currentBag.paid = false;
-    this.currentBag.statusBag =  StatusBag.DOCUMENT;
-    this.currentPassenger.carryOnChecked = this.weight === 0 ? StatusBagCarryOn.USED_WITHOUT_WEIGHT: StatusBagCarryOn.USED
-  }
+    if(this.weight ==0){
+      this.currentBag.used = true;
+      this.currentBag.statusBag =  StatusBag.INCLUDE;
+    }else{
+      this.currentBag.isExtraWeight = false;
+      this.currentBag.weightBag = this.weight;
+      this.currentBag.used = true;
+      this.currentBag.paid = false;
+      this.currentBag.statusBag =  StatusBag.DOCUMENT;
+      this.currentPassenger.carryOnChecked = this.weight === 0 ? StatusBagCarryOn.USED_WITHOUT_WEIGHT: StatusBagCarryOn.USED
+
+    }
+   }
 
   onBack() {
     for(let i= 0; i < this.passengerSelected.length; i++){

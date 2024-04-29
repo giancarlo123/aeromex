@@ -340,7 +340,7 @@
       "seat_number_no_longer_available_1":"座位",
       "seat_number_no_longer_available_2":" 已不再可选。请另选座位。",
       "noSeatHeader": "您还没有选择座位！",
-      "noSeatMsg": "看来您刚刚删除了选择的座位。您可以立即选择新的座位，也可让我们为您选择",
+      "noSeatMsg": "看来您刚刚删除了选择的座位。您可以立即选择新的座位，也可让我们为您选择"
     },
     "continue_save_time": "点击“继续”以节省时间，我们将为您选择座位 ",
     "review_your_seats": "核对您的座位",
@@ -840,7 +840,7 @@
     "toSelectNewFlight": "如需选择新航班，请前往柜台。",
     "IropsonoElegibleModal.title": "귀하의 일정이 취소되었습니다",
     "IropsonoElegibleModal.subTitle": "请前往柜台或致电 +52 (55) 51334000 联系呼叫中心，我们将为您分配新航班。",
-    "IropsBannerButton.title": "更改航班",
+    "IropsBannerButton": "更改航班",
     "IropsBannerChngeYourFlight": "<b>重要提示.</b> 重要提示可以按需更改航班",
     "errorIropsKiosk": "请前往柜台修改预订或继续办理登机手续！",
     "reviewConfirm": {
@@ -992,6 +992,7 @@
     "finish": "敲定",
     "changeSeats": "托运行李",
     "printingBoardingPasses": "打印登机牌",
+    "docIsCarryOn": "稱重您的手提行李",
     "keep": "保持",
     "print": "列印收據",
     "finish2": "完成"

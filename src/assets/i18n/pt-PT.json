@@ -338,7 +338,7 @@
       "seat_number_no_longer_available_1":"Assento",
       "seat_number_no_longer_available_2":" não está mais disponível. Por favor, selecione outro assento.",
       "noSeatHeader": "Você não selecionou nenhum assento!",
-      "noSeatMsg": "Parece que você acabou de excluir seus assentos. Você pode escolher novos assentos agora, ou então podemos escolher os assentos para você",
+      "noSeatMsg": "Parece que você acabou de excluir seus assentos. Você pode escolher novos assentos agora, ou então podemos escolher os assentos para você"
     },
     "continue_save_time": "Pressione CONTINUAR para economizar tempo. Nós vamos selecionar o assento para você",
     "review_your_seats": "Reveja seus assentos",
@@ -841,7 +841,7 @@
     "toSelectNewFlight": "Para escolher um novo voo, compareça no balcão.",
     "IropsonoElegibleModal.title": "Seu itinerário foi cancelado",
     "IropsonoElegibleModal.subTitle": "Para designar um novo voo, dirija-se ao balcão ou ligue para nosso Call Center no número +52 (55) 51334000",
-    "IropsBannerButton.title": "Alterar voo",
+    "IropsBannerButton": "Alterar voo",
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Se desejar, você pode alterar seu voo",
     "errorIropsKiosk": "Para gerenciar sua reserva ou continuar com seu check-in, dirija-se ao balcão.",
     "reviewConfirm": {
@@ -990,6 +990,7 @@
     "finish": "FINALIZAR",
     "changeSeats": "MUDAR ASSENTOS",
     "printingBoardingPasses": "IMPRIMIR CARTÃO DE EMBARQUE",
+    "docIsCarryOn": "PESAR A BAGAGEM DE MÃO",
     "keep": "SALVAR",
     "print": "IMPRIMIR COMPROVANTE",
     "finish2": "TERMINAR"

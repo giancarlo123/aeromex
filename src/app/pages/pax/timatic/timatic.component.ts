@@ -27,6 +27,7 @@ export class TimaticComponent implements OnInit {
   };
   public isShowKeyboard: boolean = false;
   public isChecked: boolean = false;
+  skyPriority: boolean = false;
   reservation: Reservation;
   constructor(
     private _router: Router,
@@ -40,6 +41,7 @@ export class TimaticComponent implements OnInit {
 
   ngOnInit(): void {
     this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     const timaticInformation = this.currentPassenger?.paxInfo?.timaticInformation || null;
     this.reservation = this.global.reservation;
     this.timaticForm = this.formBuilder.group({

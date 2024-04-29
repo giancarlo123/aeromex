@@ -38,6 +38,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   typeCartPurcharse: TYPE_CART_PURCHARSE;
   passengerSelected: Passenger[];
   issuedBagTags;
+  skyPriority: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -71,6 +72,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this.reservation = this._globalService.getReservation();
     this.cart = this._cartService.getCart();
     this.typeCartPurcharse = this._cartService.getTypeCartPurchase();
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.PaymentDevice.clearTransactionData();
     this.printRecipt();
     let passagersSelect = this._passengerService.getPassengerSelection()

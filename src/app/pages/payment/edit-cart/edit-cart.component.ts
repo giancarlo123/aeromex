@@ -22,6 +22,7 @@ export class EditCartComponent implements OnInit {
   language: string = '';
   reservation: Reservation;
   passengerSelected: Passenger[];
+  skyPriority: boolean = false;
 
   cart: any;
 
@@ -48,6 +49,7 @@ export class EditCartComponent implements OnInit {
     this.reservation = this._globalService.getReservation();
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.cart = this._cartService.getCart();
   }
 

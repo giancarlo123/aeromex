@@ -47,6 +47,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   isDisabledContinue = true;
   textButtonContinue = "CONTINUE";
   scaleEnable =  true;
+  skyPriority: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -79,6 +80,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   initPage() {
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
     this.passengerSelected = this._passengerService.getPassengerSelection();
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.language = this._traslateService.currentLang;
     this.scaleEnable = this._admin.admin.scale;
     this.getInitBag();
