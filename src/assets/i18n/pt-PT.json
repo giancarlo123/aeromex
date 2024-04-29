@@ -774,6 +774,8 @@
     "radioYes": "Yes",
     "radioNo": "No",
     "reason": "Selecionar uma razão",
+    "havanaCheck": "Como cidadão dos Estados Unidos ou residente permanente nos Estados Unidos e passageiro da Aeromexico, declaro que o objetivo da minha viagem a Cuba está em uma categoria autorizada de acordo com o CACR e possuo os documentos para credenciamento caso sejam solicitados por uma autoridade",
+    "havanaCheck2":"Os seguintes passageiros são considerados US persons:",
     "modal": {
       "title": "Who is considered a U.S. Person?",
       "ok": "UNDERSTOOD"

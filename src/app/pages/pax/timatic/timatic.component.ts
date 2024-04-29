@@ -8,6 +8,8 @@ import { PassengerService } from '@app/services/passenger.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
 import FormsValidation from '@app/utils/validations/forms.validation';
 import { TranslateService } from '@ngx-translate/core';
+import { GlobalsService } from '@services/globals.service';
+import { Reservation } from '@app/models/reservation.model';
 
 @Component({
   selector: 'app-timatic',
@@ -24,20 +26,21 @@ export class TimaticComponent implements OnInit {
     list: this._localDataServ.countries,
   };
   public isShowKeyboard: boolean = false;
-
+  reservation: Reservation;
   constructor(
     private _router: Router,
     private formBuilder: FormBuilder,
     public keyboardService: AmKeyboardService,
     private _localDataServ: LocalDataService,
     private _passengerService: PassengerService,
-    private _localeServ: TranslateService
+    private _localeServ: TranslateService,
+    private global: GlobalsService
     ) { }
 
   ngOnInit(): void {
     this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
     const timaticInformation = this.currentPassenger?.paxInfo?.timaticInformation || null;
-
+    this.reservation = this.global.reservation;
     this.timaticForm = this.formBuilder.group({
       countryResidence: [timaticInformation?.countryResidence, Validators.required],
       countryResidenceCode: [timaticInformation?.countryResidenceCode],

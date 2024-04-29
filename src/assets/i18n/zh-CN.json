@@ -774,6 +774,8 @@
     "radioYes": "Yes",
     "radioNo": "No",
     "reason": "选择原因",
+    "havanaCheck":"作为美国公民或美国永久居民和墨西哥航空公司的乘客，我声明前往古巴的目的属于区域贸易协定委员会（CACR）规定的授权范围，并且如果当局要求，我有认证文件。",
+    "havanaCheck2":"以下乘客被认为是美国人：",
     "modal": {
       "title": "Who is considered a U.S. Person?",
       "ok": "UNDERSTOOD"

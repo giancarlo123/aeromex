@@ -12,6 +12,19 @@
       </div>
       <div class="AMTimatic-form">
         <form [formGroup]="timaticForm" (ngSubmit)="onSubmit()">
+              <!-- <div class="UsPersonForm-content-checkbox fs-18px" *ngIf="reservation.toHavana ">
+                <label class="custom-checkbox">
+                    <input
+                        (change)="toggleChecked()"
+                        [checked]="isChecked"
+                        formControlName="usPersonCheck"
+                        id="usPersonCheck"
+                        type="checkbox"
+                    />
+                    <span class="checkmark"></span>
+                </label>
+                {{ 'usPerson.havanaMng4' | translate }}
+            </div> -->
             <am-select-form
             [errorRequired]="'paxForms.timatic.countryResidence'"
             [formControlName]= "'countryResidence'"
