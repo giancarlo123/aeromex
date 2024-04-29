@@ -267,11 +267,12 @@
       position: absolute;
     }
     .eseatRed{
-      background: url("/assets/images/seat/redSeat.svg")!important;
-      background-size: 40px;
+      background: url("/assets/images/seat/SelectedL.svg")!important;
+      background-size: 45px!important;
       background-repeat: no-repeat !important;
       height: 55px;
       width: 45px;
+      color: white;
     }
   }
 }
