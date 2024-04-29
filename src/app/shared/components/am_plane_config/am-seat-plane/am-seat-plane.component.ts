@@ -9,7 +9,6 @@ import { Router } from '@angular/router';
 import { CartService } from "@services/cart.service";
 import { MessagesService } from "@services/messages.service";
 import { TypesErrors } from "@enums/errors.enum";
-import { error } from 'console';
 import { Segment } from '@app/models/cart/segment.model';
 import { SelectSeatComponent } from "@app/pages/seats/select-seat/select-seat.component";
 import moment from "moment";
@@ -93,7 +92,6 @@ export class AmSeatPlaneComponent implements OnInit {
     this.name = this.seatDiv3.code;
     this.displayPassengerSelected = this.passengers.find(p =>
       p.seats.find((seat) => {
-        console.log("[X]", `${seat.code} === ${this.seatDiv3.code}`)
         return  seat.segmentCode == this.selectedTrip.segmentCode && seat.code === this.seatDiv3.code;
       }
 
@@ -106,8 +104,6 @@ export class AmSeatPlaneComponent implements OnInit {
       this.isSelected =  true;
       this.status = 2
     }
-    console.log("[segmnet]",  this.segmentSelected)
-    console.log("[seat]", seat)
 
     if (seat&& seat?.choice.currency && seat.choice?.currency.base) {
       this.cost = seat.choice.currency.total
@@ -153,7 +149,6 @@ export class AmSeatPlaneComponent implements OnInit {
       next: value => {
         this.displayPassengerSelected = this.passengers.find(p =>
           p.seats.find((seat) => {
-            console.log("[X]", `${seat.code} === ${this.seatDiv3.code}`)
             return  seat.segmentCode == this.selectedTrip.segmentCode && seat.code === this.seatDiv3.code;
           }
 
@@ -199,7 +194,6 @@ export class AmSeatPlaneComponent implements OnInit {
   }
 
   asignateClass() {
-    // console.log
     let nameClass = ''
     switch (this.classType) {
       case 'FIRST_CLASS':
@@ -222,7 +216,6 @@ export class AmSeatPlaneComponent implements OnInit {
         nameClass = 'exitmodal';
         this.seatDesc = 'seatReview.faresDesc.exitRow';
     }
-    //console.log(nameClass)
     return nameClass;
   }
 
