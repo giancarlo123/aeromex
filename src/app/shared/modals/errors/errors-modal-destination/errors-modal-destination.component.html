@@ -2,7 +2,7 @@
   [size]="'lg'"
   [backGroundColor]="'am-light'"
   [showImage]="false"
-  [imageClose]="'../../../assets/images/CloseMenu.svg'" 
+  [imageClose]="'../../../assets/images/CloseMenu.svg'"
   [showImageClose]=true
   >
   <div body class="containerError">
@@ -23,6 +23,9 @@
     </div>
     <div *ngIf="codeError == '204131'" class="errorsBtnsPnr">
       <button class="error-confirm-btn" (click)="actionBtnReservation()"><b>{{ "OK" }}</b></button>
+    </div>
+    <div *ngIf="codeError == '202020'" class="errorsBtnsPnr">
+      <button class="error-confirm-btn" (click)="close()"><b>{{ "OK" }}</b></button>
     </div>
   </div>
 </app-modal-refactor>

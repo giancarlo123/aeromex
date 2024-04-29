@@ -87,10 +87,18 @@
     width: 50px;
 }
 
+.UsPerson-label-check{
+  width: 320px;
+  padding-left: 10px;
+}
+
+.UsPerson-bottom{
+  padding-bottom: 16px;
+}
+
 .UsPersonForm-content-checkbox {
     align-items: center;
     display: flex;
-    gap: 16px;
 
     .checkmark {
         background: $white;
@@ -121,4 +129,38 @@
     position: absolute;
     width: 100%;
     z-index: -1;
+}
+
+.applyAllPassengersTitlte {
+  color:rgba(11, 35, 67, 1);
+  font-size: 32px;
+}
+
+.applyAllPassengersButtonsContainer {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 35px;
+
+  &--notApply {
+    font-size: 25px;
+    padding: 0 24px;
+    border: 1px solid rgba(11, 35, 67, 1);
+    border-radius: 100px;
+    color:  rgba(11, 35, 67, 1);
+    background-color: white;
+    width: 290px;
+    height: 70px;
+  }
+
+  &--yesApply {
+    font-size: 25px;
+    padding: 0 24px;
+    border: 1px;
+    border-radius: 100px;
+    color:rgba(255, 255, 255, 1)
+    ;
+    background-color: rgba(233, 27, 47, 1);
+    width: 290px;
+    height: 70px;
+  }
 }
