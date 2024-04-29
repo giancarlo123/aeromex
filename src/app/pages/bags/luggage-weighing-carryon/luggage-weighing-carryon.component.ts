@@ -318,13 +318,19 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   }
 
   saveBagCarryOn() {
+    if(this.weight ==0){
+      this.currentBag.used = true;
+      this.currentBag.statusBag =  StatusBag.INCLUDE;
+    }else{
       this.currentBag.isExtraWeight = false;
       this.currentBag.weightBag = this.weight;
       this.currentBag.used = true;
       this.currentBag.paid = false;
       this.currentBag.statusBag =  StatusBag.DOCUMENT;
       this.currentPassenger.carryOnChecked = this.weight === 0 ? StatusBagCarryOn.USED_WITHOUT_WEIGHT: StatusBagCarryOn.USED
+
     }
+   }
 
   onBack() {
     for(let i= 0; i < this.passengerSelected.length; i++){
