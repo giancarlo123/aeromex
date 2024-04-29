@@ -840,7 +840,7 @@
     "toSelectNewFlight": "Para elegir un nuevo vuelo, por favor acude a mostrador.",
     "IropsonoElegibleModal.title": "Tu itinerario ha sido cancelado",
     "IropsonoElegibleModal.subTitle": "Para asignarte un nuevo vuelo, por favor acude a mostrador o comunícate a nuestro Call Center al +52 (55) 51334000.",
-    "IropsBannerButton.title": "Cambiar vuelo",
+    "IropsBannerButton": "Cambiar vuelo",
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo",
     "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador.",
     "reviewConfirm": {
