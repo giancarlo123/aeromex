@@ -74,7 +74,7 @@ export class SelectSeatComponent implements OnInit {
     this.reservation = this.global.reservation;
     this.selectedTrip = this.global.getSelectedTrip();
     this.seatMap = this.global.getSeatMapInfo()
-    const cartId = this.global.getPNRLookup()[0].flightSummary.cartId;
+    const cartId = this.global.getReservation().flightSummary.cartId;
     this.setSiteMap(cartId);
     this.passengers = this.passengerSelect.getPassengerSelection();
     this.currentPassenger = this.passengerSelect.getCurrentPassenger();
@@ -106,6 +106,12 @@ export class SelectSeatComponent implements OnInit {
         this.airplane = this.airplaneMap = this.seatsServ.aircraftTypeMap(this.airplane)
         console.log("[plane]", this.airplane)
         this.seatMapSections = this.sectionRow();
+  }
+
+  loadMapInit(){
+    this.seatMap = this.global.getSeatMapInfo()
+    const cartId = this.global.getPNRLookup()[0].flightSummary.cartId;
+    this.setSiteMap(cartId);
   }
 
 

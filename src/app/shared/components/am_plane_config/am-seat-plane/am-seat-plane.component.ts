@@ -91,6 +91,7 @@ export class AmSeatPlaneComponent implements OnInit {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
     this.segmentSelected = this.seatMap;
     this.name = this.seatDiv3.code;
+    this.seatDiv3.statusNum = 1;
     this.displayPassengerSelected = this.passengers.find(p =>
       p.seats.find((seat) => {
         console.log("[X]", `${seat.code} === ${this.seatDiv3.code}`)
@@ -99,13 +100,15 @@ export class AmSeatPlaneComponent implements OnInit {
 
     ))
 
-    if (this.displayPassengerSelected){
-      this.isSelected =  true;
-      this.status = 2
-    }
     this.column = this.seatDiv3.column;
     this.row = this.seatDiv3.row;
     const seat = this.segmentSelected.seatMap[this.name];
+    if (this.displayPassengerSelected){
+      this.isSelected =  true;
+      this.status = 2
+      this.seatDiv3.isSelect = true;
+      this.seatDiv3.statusNum = 2;
+    }
     console.log("[segmnet]",  this.segmentSelected)
     console.log("[seat]", seat)
 
@@ -122,6 +125,7 @@ export class AmSeatPlaneComponent implements OnInit {
     }
     if (seat.status == 'UNAVAILABLE' || this._seatService.validateExitRowDisable(seat, this.currentPassenger)) {
       this.status = 2
+      this.seatDiv3.statusNum = 2
     }
   }
 
@@ -129,10 +133,13 @@ export class AmSeatPlaneComponent implements OnInit {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
     let seatAsignated = this.generateSeatSelected();
     let indexSeat
+    let seatName = ''
+    // const oldSeat = this.segmentSelected.find(x=>{x.code})
     if (this.currentPassenger.seats.length > 0) {
       this.currentPassenger.seats.forEach((seat, index) => {
         if (seat.segmentCode == this.selectedTrip.segmentCode) {
           indexSeat = index
+          seatName = seat.code
         }
       });
       if (indexSeat != undefined) {
@@ -158,15 +165,23 @@ export class AmSeatPlaneComponent implements OnInit {
         const positionCurrentPassenger = this._passengerService.getPositionCurrentPassenger();
         const nextPosition = positionCurrentPassenger + 1;
         this.isSelected = true;
+        this.seatDiv3.isSelect = true;
         if (this.passengers.length == nextPosition) {
           this._passengerService.setPositionCurrentPassenger(0)
           this.router.navigate(['/seat'])
         } else {
+          if(seatName != ''){
+            this.segmentSelected.seatMap[seatName].status = 'AVAILABLE'
+            this.segmentSelected.seatMap[seatName].statusNum = 1
+            this.segmentSelected.seatMap[seatName].isSelect  = false;
+          }
           const seat = this.segmentSelected.seatMap[this.name];
           seat.status = 'UNAVAILABLE'
           this.status = 2
+          this.seatDiv3.statusNum = 2;
           this._passengerService.setPositionCurrentPassenger(nextPosition)
           this.selectSeat.validateCheck(true)
+          this.selectSeat.loadMapInit()
           this.currentPassenger = this._passengerService.getCurrentPassenger();
         }
       },
@@ -183,6 +198,7 @@ export class AmSeatPlaneComponent implements OnInit {
       complete: () => {
         this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
         this.status = 2
+        this.seatDiv3.statusNum = 2
       }
     });
 
