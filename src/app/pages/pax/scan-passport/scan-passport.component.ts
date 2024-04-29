@@ -25,7 +25,7 @@ export class ScanpassportComponent implements OnInit, OnDestroy {
     keyboard: false
   }
   subs: Subscription[] = [];
-
+  skyPriority: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -45,6 +45,7 @@ export class ScanpassportComponent implements OnInit, OnDestroy {
 
   //#region Functions internals
   initPage() {
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.initPassenger();
   }
 

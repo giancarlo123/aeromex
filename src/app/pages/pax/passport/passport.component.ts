@@ -48,6 +48,7 @@ export class PassportComponent implements OnInit {
   }
   currentPassenger: Passenger;
   subs: Subscription[] = [];
+  skyPriority: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -73,6 +74,7 @@ export class PassportComponent implements OnInit {
  //#region Functions internals
  initPage() {
   this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
+  this.skyPriority = this._passengerService.findPaxSkyPriority;
   this.initForm();
   this.initSubscriber();
   this.updateServer();

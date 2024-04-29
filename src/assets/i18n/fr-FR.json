@@ -319,7 +319,7 @@
       "seat_number_no_longer_available_1":"Ce siège",
       "seat_number_no_longer_available_2":" n'est plus disponible. Veuillez sélectionner un siège différent.",
       "noSeatHeader": "Vous n'avez pas sélectionné vos sièges !",
-      "noSeatMsg": "Il semblerait que vous ayez effacé la sélection de vos sièges. Vous pouvez choisir de nouveau sièges, ou nous pouvons les sélectionner pour vous",
+      "noSeatMsg": "Il semblerait que vous ayez effacé la sélection de vos sièges. Vous pouvez choisir de nouveau sièges, ou nous pouvons les sélectionner pour vous"
     },
     "continue_save_time": "Appuyez sur CONTINUER pour gagner du temps. Nous sélectionnerons le siège pour vous",
     "review_your_seats": "Vérifiez vos sièges",
@@ -851,7 +851,7 @@
     "toSelectNewFlight": "Pour choisir un nouveau vol, veuillez vous rendre au guichet.",
     "IropsonoElegibleModal.title": "Votre itinéraire a été annulé",
     "IropsonoElegibleModal.subTitle": "Pour vous attribuer un nouveau vol, rendez-vous au guichet ou appelez notre centre d'appel au +52 (55) 51334000.",
-    "IropsBannerButton.title": "Changer de vol",
+    "IropsBannerButton": "Changer de vol",
     "IropsBannerChngeYourFlight": "<b>Important.</b> Si vous le souhaitez, vous pouvez changer votre vol",
     "errorIropsKiosk": "Pour gérer votre réservation ou poursuivre votre enregistrement, veuillez vous rendre au comptoir.",
     "reviewConfirm": {
@@ -1000,6 +1000,7 @@
     "finish": "FINALISER",
     "changeSeats": "CHANGER DE SIÈGE",
     "printingBoardingPasses": "IMPRIMER LA CARTE D'EMBARQUEMENT",
+    "docIsCarryOn": "PESEZ VOS BAGAGES À MAIN",
     "keep": "prudent",
     "print": "IMPRIMER LE REÇU",
     "finish2": "TERMINER"
