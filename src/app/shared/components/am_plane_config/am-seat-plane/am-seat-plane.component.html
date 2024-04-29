@@ -87,8 +87,8 @@
 'eseatL90': classType === 'EXIT_ROW' && (column === 'A' || column === 'C'),
 'eseatR90': classType === 'EXIT_ROW' && (column === 'B' || column === 'D'),
 'seatop': status == 2 && !isSelected,
-'eseatRed':isSelected,
-'selectedSeat': isSelected
+'eseatRed':isSelected
+
 }">
     <span [ngClass]="{'z-index-10': isSelected}">{{isSelected ? (displayPassengerSelected | nameinitials ): column }}</span>
   </button>

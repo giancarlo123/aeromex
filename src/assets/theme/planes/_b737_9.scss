@@ -248,17 +248,17 @@
       opacity: 0.2;
     }
 
-    .selectedSeat{
-      opacity: 0.4;
-      color: white;
-      :after {
-        content: '';
-        filter: brightness(0) saturate(100%) invert(25%) sepia(92%) saturate(6326%) hue-rotate(355deg) brightness(107%) contrast(122%);
-        height: 55px;
-        width: 45px;
-      }
+    // .selectedSeat{
+    //   opacity: 0.4;
+    //   color: white;
+    //   :after {
+    //     content: '';
+    //     filter: brightness(0) saturate(100%) invert(25%) sepia(92%) saturate(6326%) hue-rotate(355deg) brightness(107%) contrast(122%);
+    //     height: 55px;
+    //     width: 45px;
+    //   }
 
-    }
+    // }
 
     .rownumber{
       left: 160px;
@@ -269,7 +269,7 @@
     .eseatRed{
       background: url("/assets/images/seat/redSeat.svg")!important;
       background-size: 40px;
-      background-repeat: no-repeat;
+      background-repeat: no-repeat !important;
       height: 55px;
       width: 45px;
     }
