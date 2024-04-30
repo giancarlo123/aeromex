@@ -163,6 +163,7 @@ export class SelectSeatComponent implements OnInit {
     } else {
       this.passengerSelect.setPositionCurrentPassenger(this.nextPosition)
       this.currentPassenger = this.passengerSelect.getCurrentPassenger();
+      this.loadMapInit()
     }
   }
 
