@@ -254,7 +254,7 @@ export class AmSeatPlaneComponent implements OnInit {
 
   validateWarnings(value) {
     if (value._warnings?._collection?.length > 0) {
-      let [warning] = value._warnings[0];
+      let [warning] = value._warnings._collection;
       this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
       this.status = 2
       this.getAlertWarning(warning)
