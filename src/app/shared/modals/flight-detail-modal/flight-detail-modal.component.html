@@ -58,14 +58,16 @@
             <div class="am-table-column-seat mx-3 fs-24px fw-regular bags-column-width p-3 d-flex justify-content-center align-items-start align-items-center flex-column"
 
             >
-              <p class="mb-0" *ngIf="countBags[iPassenger].bags20 === 0
-              && countBags[iPassenger].bags25 === 0">
-                <img src="assets/images/Checked_Bag_none.svg" alt="Bag non checked">Sin equipaje documentado</p>
-              <p class="mb-0" *ngIf="countBags[iPassenger].bags20 as count20">
-                <img src="assets/images/bags/icon-bag-trash.svg" alt="Bag 20 checked" class="img-bag"> {{ count20 }} {{ 'luggageRules.checkedBaggage' | translate}} 20 kg
+              <!--ountBags[iPassenger].bags20 === 0 && -->
+              <p class="mb-0" *ngIf="countBags[iPassenger].bags25 === 0">
+                <img src="assets/images/Checked_Bag_none.svg" alt="Bag non checked">
+                {{ 'flightSummary.whitoutBag' | translate }}
               </p>
+              <!--<p class="mb-0" *ngIf="countBags[iPassenger].bags20 as count20">
+                <img src="assets/images/bags/icon-bag-trash.svg" alt="Bag 20 checked" class="img-bag"> {{ count20 }} {{ 'luggageRules.checkedBaggage' | translate}} 20 kg
+              </p>-->
               <p class="mb-0" *ngIf="countBags[iPassenger].bags25 as count25" alt="Bag 20 checked" class="img-bag">
-                <img src="assets/images/bags/icon-bag-trash.svg"> {{ count25 }} {{ 'luggageRules.checkedBaggage' | translate}} 25 kg
+                <img src="assets/images/bags/icon-bag-trash.svg"> {{ count25 }} {{ 'luggageRules.checkedBaggage' | translate}} {{  fareFamily === FARES_FAMILY.PREMIER ? 32 : 25 }} kg
               </p>
             </div>
             <div class="am-table-column-price seats-column-width d-flex justify-content-center align-items-start fs-24px p-3 flex-column"
