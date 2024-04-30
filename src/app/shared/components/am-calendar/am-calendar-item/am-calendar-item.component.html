@@ -2,6 +2,7 @@
   class="AmCalendarItem"
   [disabled]="objCalendar.disabled"
   [ngClass]="{'AmCalendarItem-currentDay': objCalendar.selected || selectDay }"
+  (click)="onSelect()"
 >
   <span class="AmCalendarItem-number fs-24px fw-medium-x">
     {{ objCalendar.date.toDate() | date: 'd' }}

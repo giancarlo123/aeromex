@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { AmCalendarComponent } from '@app/shared/modals/am-calendar/am-calendar.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
@@ -8,6 +8,9 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
   styleUrls: ['./am-button-calendar.component.scss']
 })
 export class AmButtonCalendarComponent implements OnInit {
+
+  dateSelected = null;
+  @Output() selected: EventEmitter<any> = new EventEmitter();
 
   constructor(private modalService: NgbModal) { }
 
@@ -23,6 +26,11 @@ export class AmButtonCalendarComponent implements OnInit {
         keyboard : false,
         windowClass: 'Calendar-modal'
       });
+
+    modalRef.result.then((value)=> {
+      this.dateSelected = value;
+      this.selected.emit(value);
+    });
   }
 
 }
