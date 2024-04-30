@@ -313,6 +313,7 @@
     "fightInfo": "Información de Vuelo",
     "infant": "con Infante",
     "whitoutSelection":  "Sin selección",
+    "whitoutBag":  "Sin equipaje documentado",
     "seats": "Asientos"
   },
   "seatReview": {
@@ -336,8 +337,10 @@
       "exitRow": "Salida de emergencia"
     },
     "errorMsj":{
-      "seat_number_no_longer_available_1": "El asiento ",
-      "seat_number_no_longer_available_2": " ya no está disponible. Favor de seleccionar otro asiento."
+      "seat_number_no_longer_available_1": "ERROR",
+      "seat_number_no_longer_available_2": "El asiento ya no está disponible. Favor de seleccionar otro asiento.",
+      "noSeatHeader": "¡Aún no has seleccionado tus asientos!",
+      "noSeatMsg": "Parece que eliminaste tus asientos. Puedes elegir nuevamente o nosotros lo haremos por ti"
     },
     "continue_save_time": "Presiona CONTINUAR para ahorrar tiempo. Nosotros seleccionaremos el asiento por ti",
     "review_your_seats": "Revisa tus asientos",
@@ -366,7 +369,9 @@
     "subtitleSeat":"Toca un asiento para seleccionarlo",
     "save&exist":"GUARDAR Y SALIR",
     "subtotal":"Sub Total",
-    "of" : "de"
+    "of" : "de",
+    "autoSelectSeatsForMe": "SELECCIONAR POR Mí",
+    "chooseSeatsAgain": "SELECCIONAR ASIENTOS"
   },
   "bagsSelection": {
     "title": "Revisa tu equipaje documentado",
@@ -770,6 +775,8 @@
     "radioYes": "Si",
     "radioNo": "No",
     "reason": "Seleccionar una razón",
+    "havanaCheck":"Como ciudadano estadounidense o residente permanente en los EE.UU. y pasajero de Aeromexico, declaro que el propósito de mi viaje a Cuba se realiza bajo una categoría autorizada según las CACR, y cuento con los documentos para la acreditación en caso de que sean solicitados por una autoridad",
+    "havanaCheck2":"Utiliza la misma respuesta para todos los pasajeros de la reserva",
     "modal": {
       "title": "¿Quién es considerado una U.S. Person?",
       "ok": "ENTENDIDO"
@@ -834,7 +841,7 @@
     "toSelectNewFlight": "Para elegir un nuevo vuelo, por favor acude a mostrador.",
     "IropsonoElegibleModal.title": "Tu itinerario ha sido cancelado",
     "IropsonoElegibleModal.subTitle": "Para asignarte un nuevo vuelo, por favor acude a mostrador o comunícate a nuestro Call Center al +52 (55) 51334000.",
-    "IropsBannerButton.title": "Cambiar vuelo",
+    "IropsBannerButton": "Cambiar vuelo",
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo",
     "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador.",
     "reviewConfirm": {
@@ -982,6 +989,7 @@
     "finish": "FINALIZAR",
     "changeSeats": "CAMBIAR ASIENTOS",
     "printingBoardingPasses": "IMPRIMIR PASE DE ABORDAR",
+    "docIsCarryOn": "PESA TU EQUIPAJE DE MANO",
     "keep": "GUARDAR",
     "print": "IMPRIMIR COMPROBANTE",
     "finish2": "TERMINAR"

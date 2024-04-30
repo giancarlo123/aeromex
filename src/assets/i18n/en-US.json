@@ -17,8 +17,8 @@
   "textBaggegeO": "Get 9,600 Aeroméxico Rewards Points",
   "textBaggegeO2": "With your American Express® Aeroméxico Cards card receive this and more benefits.",
   "textBaggegeO3": "Apply at aeromexico.com/american-express-aeromexico",
-  "textBaggegeO4": "Realiza tu check-in",
-  "getBordeginPass": "Get you boarding pass",
+  "textBaggegeO4": "Make your check-in",
+  "getBordeginPass": "Get your boarding pass",
   "chooseLanguage": "Select your language",
   "findReservation": "Let's find your reservation",
   "whereFindReservationCode": "Where do I find my code?",
@@ -29,8 +29,8 @@
   "userBoardingPass": "Use your boarding pass",
   "searchNow": "Search now",
   "scanNow": "Scan now",
-  "findYouPNR": "Find your reservation code",
-  "pnrCompose": "It consists of six (6) characters.",
+  "findYouPNR": "Find your booking code",
+  "pnrCompose": "It is made up of 6 (six) characters",
   "ticketCompose": "They are the thirteen (13) digits of your reservation.",
   "codeConfirmartion": "Confirmation code",
   "example": "Example",
@@ -52,8 +52,8 @@
   "OF": "of",
   "finderpnr":{
     "app": "app",
-    "correo": "Confirmation mail",
-    "reservation": "Your reservation"
+    "correo": "Confirmation e-mail",
+    "reservation": "Your booking"
   },
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Enter destination, airport or flight number",
@@ -251,7 +251,7 @@
   },
   "bagTagPrintingConfirm": {
     "checkingBags": "Checking {{count}} Bag(s)",
-    "bags20": "Luggage <b>20 KG / 44 JB</b>",
+    "bags20": "Baggage of <b>20 KG / 44 JB</b>",
     "bags25": "Baggage <b>25 KG / 55 LB</b>",
     "policybag": "Baggage Policy"
   },
@@ -280,9 +280,9 @@
   },
   "luggageWeighing": {
     "overweight": "Your checked baggage is <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> over the limit",
-    "extraCost": "It is necessary to cover the cost of checked luggage: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost": "You must pay the cost of your checked in baggage: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
     "extraCost2": "It is necessary to cover the cost of checked luggage.",
-    "documentw": "Checked baggage of",
+    "documentw": "Baggage checked in from",
     "surface": "Maximum linear surface area of each piece of luggage: 158 cm/62 in",
     "kg": "KG",
     "weighing": "Maximum weight of",
@@ -294,16 +294,16 @@
     "oneSentence": "Your suitcase is <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> overweight, it has a cost <span class='LuggageWeighing-tagYellow2'>{{symbol} }{{cost}}</span>",
     "carryon": "Carry-on luggage",
     "measures": "Carry-on suitcases with or without wheels whose dimensions do not exceed 55 cm x 40 cm x 25 cm",
-    "needocument": "You will need to check your luggage"
+    "needocument": "You must check in your baggage"
   },
   "home": {
-    "getBordeginPass": "Get you boarding pass"
+    "getBordeginPass": "Get your boarding pass"
   },
   "menuPassengerSelection": {
     "title": "What do you want to do?",
     "printBoardingPass": "Print boarding passes",
     "seatSelect": "Select seats",
-    "bagSelect": "Document or weigh luggage",
+    "bagSelect": "Check in or weigh baggage",
     "flyTitle": "Flight",
     "boarding": "Boarding"
   },
@@ -312,6 +312,7 @@
     "flightInfo": "Flight Information",
     "infant": "with Infant",
     "whitoutSelection": "No selection",
+    "whitoutBag":  "No checked baggage",
     "seats": "Seats"
   },
   "seatReview": {
@@ -336,7 +337,9 @@
     },
     "errorMsj":{
       "seat_number_no_longer_available_1":  "Seat",
-      "seat_number_no_longer_available_2":  " is no longer available. Please select a different seat."
+      "seat_number_no_longer_available_2":  " is no longer available. Please select a different seat.",
+      "noSeatHeader": "You haven't selected seats!",
+      "noSeatMsg": "Looks like you just deleted you seats. You can pick new seats now, or we can select them for you"
     },
     "continue_save_time": "Press CONTINUE to save time. We will select the seat for you",
     "review_your_seats": "Review your seats",
@@ -365,7 +368,9 @@
     "save&exist": "SAVE AND EXIT",
     "subtotal": "Sub Total",
     "of": "of",
-    "type": "Type"
+    "type": "Type",
+    "autoSelectSeatsForMe": "AUTO-SELECT SEATS FOR ME",
+    "chooseSeatsAgain": "CHOOSE SEATS AGAIN"
   },
   "bagsSelection": {
     "title": "Check your checked luggage",
@@ -376,7 +381,7 @@
     "carryOnaddLabel": "Add +5kg",
     "banner": {
       "classic": {
-        "normal": "Purchase your <b>25 kg luggage</b> here. Remember that hand luggage cannot be checked.",
+        "normal": "Acquire here your 25 kg carry-on baggage <b></b>. Remember that the carry-on baggage cannot be checked in.",
         "with20kg": "Purchase <b>your 25 kg luggage</b> here. Remember that hand luggage cannot be checked.<br>20 kg suitcases can only be purchased on our digital channels"
       },
       "amplus": {
@@ -405,7 +410,7 @@
         "price": "Price"
       },
       "footer-extas": {
-        "redeem": "Some passengers have a free 25 kg suitcase. Redeem them now."
+        "redeem": "Some passengers have a 25 kg suitcase with no cost. Redeem them now."
       }
     },
     "bags-payment": {
@@ -443,7 +448,7 @@
         "withoutBaggage": "CONTINUE WITHOUT BAGS"
       },
       "footer-extas": {
-        "redeem": "Some passengers have a free 25 kg suitcase. Redeem them now."
+        "redeem": "Some passengers have a 25 kg suitcase with no cost. Redeem them now."
       }
     },
     "detail-bags-weight": {
@@ -455,7 +460,7 @@
       "include": "Included",
       "document": "Documented",
       "paid": "Paid",
-      "redeemedApplied": ""
+      "redeemedApplied": "Redeemed"
     }
   },
   "fares": {
@@ -501,11 +506,11 @@
     "subTitle": "Your Premier fare includes 2 pieces of 32kg luggage for each passenger. \nFrom the third piece onwards, only 25kg suitcases can be purchased.",
     "no": "NO THANKS, CONTINUE",
     "yes": "YES, BUY MORE LUGGAGE",
-    "total": "Total number of bags to check",
+    "total": "Total suitcases to be checked in",
     "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> DE 32KG</span>"
   },
   "modal20KgOnlyWeb": {
-    "message": "20 kg luggage is only available on the Aeroméxico website and in the app."
+    "message": "20 kg baggage is only available on the Aeromexico web site and in the app."
   },
   "applyForAllPassengers": "Apply to all passengers?",
   "scanPassportInfo": {
@@ -578,9 +583,9 @@
   },
   "modalSelectRelation": {
     "relation": {
-      "title": "Type of relationship",
-      "subtitle": "Enter the type of relationship",
-      "notice": "Select the type of relationship below"
+      "title": "Relationship type",
+      "subtitle": "Enter the relationship type",
+      "notice": "Select below the relationship type"
     }
   },
   "errors": {
@@ -609,7 +614,7 @@
     "boarding": "boarding"
   },
   "validationsForms": {
-    "addressMatch": "Please enter a correct address",
+    "addressMatch": "Enter a correct address",
     "cityMatch": "Enter a correct city",
     "dayMatch": "Enter a correct day",
     "dateRequired": "Please enter a valid date"
@@ -617,6 +622,7 @@
   "paxForms": {
     "destinationAddress": {
       "addressDestination": "This information is required, please enter it.",
+      "cityDestination": "Enter a city",
       "campoAlfanumerico": "Alphanumerical field between 1 and 30 characters",
       "campoAlfanumerico5": "5 character number field",
       "destinationoFAddress": "Destination address",
@@ -769,7 +775,7 @@
       "minor": "Minor",
       "bag_document": "Checked baggage",
       "bag_document2": "pieces already dropped",
-      "no_bag_document": "No checked baggage",
+      "no_bag_document": "Without checked in baggage",
       "not_eligible": "Not eligible to check-in at the kiosk\nPlease see an agent at the counter",
       "premiere": "Premiere",
       "am_plus": "AM Plus",
@@ -800,6 +806,8 @@
     "radioYes": "Yes",
     "radioNo": "No",
     "reason": "Select a reason",
+    "havanaCheck": "As a U.S. citizen or a permanent U.S. resident, I hereby state that the purpose of my trip to Cuba falls under a category authorized under the CACR and I have the documents to prove this if requested by an authority",
+    "havanaCheck2":"Use the same answer for all passengers in the booking",
     "modal": {
       "title": "Who is considered a U.S. Person?",
       "ok": "UNDERSTOOD"
@@ -865,9 +873,9 @@
     "toSelectNewFlight": "To select a new flight, please go to a counter.",
     "IropsonoElegibleModal.title": "Your itinerary has been cancelled",
     "IropsonoElegibleModal.subTitle": "To assign you a new flight, please go to a counter or call our Call Center at +52 (55) 51334000",
-    "IropsBannerButton.title": "Cambiar vuelo",
-    "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo",
-    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador.",
+    "IropsBannerButton": "Change flight",
+    "IropsBannerChngeYourFlight": "<b>Important.</b> If you wish, you can change your flight",
+    "errorIropsKiosk": "To manage your booking or continue with your check-in, please go to a counter",
     "reviewConfirm": {
       "checkConfirm": "Check and confirm",
       "newFlight": "New flight",
@@ -956,28 +964,28 @@
     "en": "",
     "printingBoardingPasses": "Printing Boarding Passes",
     "count": "of {{total}}",
-    "message": "Due to the characteristics of your reservation, we ask you to present yourself at the counter.",
+    "message": "Due to your booking characteristics, we ask you to go to a counter",
     "drop": "BAGGAGE DROP OFF",
     "seat": "CHANGE SEAT",
     "print": "PRINT BOARDING PASS",
     "FINALIZE": "FINALIZE"
   },
   "baggageDropOff": {
-    "title": "You're ready!",
-    "subtitle": "Please hand over your luggage to the advisor<br> located in the area <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
-    "documented": "DOCUMENTED SUITCASES",
-    "final": "FINAL DESTINATION"
+    "title": "You are ready!",
+    "subtitle": "Please deliver your baggage to the adviser<br> located in the area <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
+    "documented": "SUITCASES CHECKED IN",
+    "final": "DESTINATION FINALE"
   },
   "baggageDropOffCarryOn": {
     "title": "You're ready!",
-    "subtitle": "Please hand over your luggage to the advisor<br> located in the area  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
-    "documented": "DOCUMENTED SUITCASES",
-    "final": "FINAL DESTINATION"
+    "subtitle": "Please deliver your baggage to the adviser<br> located in the area  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "SUITCASES CHECKED IN",
+    "final": "DESTINATION FINALE"
   },
   "frequent-flyer": {
     "listPassenger": {
       "title": "Frequent flier program",
-      "subtitle": "Select the passengers you want to enter in the frequent flier program",
+      "subtitle": "Select the passengers you want to enter to the frequent flier program",
       "header.table.colum1": "Passengers",
       "header.table.colum2": "Frequent flier program",
       "header.table.colum3": "Modify",
@@ -987,7 +995,7 @@
     },
     "detail": {
       "selectFFProgram": "Select Frequent Flyer Program",
-      "invalidSelectFFProgram": "",
+      "invalidSelectFFProgram": "This information is required, please complete.",
       "enterFFNumber": "Frequent Flyer Number",
       "enterFFNumberComplete": "Frequent Flyer Number (5 to 12 digits)",
       "enterFFCorporateNumber": "Add your corporate number (optional)",
@@ -1013,6 +1021,7 @@
     "finish": "FINALIZE",
     "changeSeats": "CHANGE SEATS",
     "printingBoardingPasses": "PRINT BOARDING PASS",
+    "docIsCarryOn": "WEIGH YOUR CARRY ON",
     "keep": "SAVE",
     "print": "PRINT RECEIPT",
     "finish2": "FINISH"

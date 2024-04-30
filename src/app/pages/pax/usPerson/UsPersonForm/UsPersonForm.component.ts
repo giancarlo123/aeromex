@@ -6,8 +6,8 @@ import { LocalDataService } from '@app/services/local-data.service';
 import { PassengerService } from '@app/services/passenger.service';
 import { AmKeyboardService } from '@app/shared/components/am-keyboard/am-keyboard.service';
 import { TranslateService } from '@ngx-translate/core';
-import {ModalDisclaimerUSPersonComponent} from "@modals/modal-disclaimer-usperson/modal-disclaimer-usperson.component";
-import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
+import { ModalDisclaimerUSPersonComponent } from "@modals/modal-disclaimer-usperson/modal-disclaimer-usperson.component";
+import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
   selector: 'app-UsPersonForm',
@@ -22,6 +22,7 @@ export class UsPersonFormComponent implements OnInit {
   answer: any;
   indexReason: number;
   usPersonNumberReason: number
+  showModalApplyPassengers: boolean = false;
 
   radios = [
     {
@@ -52,7 +53,8 @@ export class UsPersonFormComponent implements OnInit {
   ngOnInit() {
     this.currentLang = this._traslateService.currentLang.replace("-", "_");
     this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
-    const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
+    const passengersSelections = this._passengerService.passengersSelections;
+    const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengersUsPerson;
     if (notApplyAllPassengers) {
       this._passengerService.nextPageIntl()
     }
@@ -79,11 +81,11 @@ export class UsPersonFormComponent implements OnInit {
   // #events Actions
   toggleAnswer() {
     this.radioAnswer = this.formCtrl.usPersonAnswer.value;
-    if(this.radioAnswer==false){
+    if (this.radioAnswer == false) {
       this.openModal = false;
       const usPersonReason = this.infoUsPersonForm.get('usPersonReason');
       usPersonReason.reset();
-    }else{
+    } else {
       this.openModal = true;
     }
     this.formsValidations(this.radioAnswer);
@@ -131,14 +133,31 @@ export class UsPersonFormComponent implements OnInit {
     this._router.navigate([pagePax || '']);
   }
 
+  //
   onSubmit() {
+    const positionCurrentPassenger = this._passengerService.getPositionCurrentPassenger();
     if (this.infoUsPersonForm.valid) {
-      this.currentPassenger.paxInfo.usPerson = this.infoUsPersonForm.value
-      this.currentPassenger.paxInfo.usPerson.usPersonNumberReason = this.usPersonNumberReason
-      this._passengerService.nextPageIntl();
+      if (positionCurrentPassenger < this._passengerService.getPassengerSelection().length) {
+        const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengersUsPerson;
+        if ((!notApplyAllPassengers || notApplyAllPassengers == undefined)) {
+          this.showModalApplyPassengers = true
+        } else {
+          this.nextPagePassenger();
+        }
+      } else {
+        this.nextPagePassenger();
+      }
     }
   }
-  onShowModal(){
+
+  nextPagePassenger() {
+    this.currentPassenger.paxInfo.usPerson = this.infoUsPersonForm.value
+    this.currentPassenger.paxInfo.usPerson.usPersonNumberReason = this.usPersonNumberReason
+    this._passengerService.nextPageIntl();
+  }
+
+
+  onShowModal() {
     this.modalService.open(ModalDisclaimerUSPersonComponent,
       {
         size: 'xl',
@@ -146,6 +165,18 @@ export class UsPersonFormComponent implements OnInit {
         centered: true,
         fullscreen: 'md'
       });
+  }
+
+  applyPassenger(value) {
+    const passengersSelections = this._passengerService.passengersSelections;
+    if (value) {
+      passengersSelections.forEach(element => {
+        element.paxInfo.notApplyAllPassengersUsPerson = value
+        element.paxInfo.usPerson = this.infoUsPersonForm.value
+        element.paxInfo.usPerson.usPersonNumberReason = this.usPersonNumberReason
+      });
+    }
+    this.nextPagePassenger()
   }
   // #end: events Footer
 

@@ -1,6 +1,6 @@
 {
   "CLOSED": "舱门关闭",
-  "On Time": "准时",
+  "On Time": "航班准时起飞",
   "Delayed": "延迟",
   "Cancelled": "取消",
   "Boarding": "登机中",
@@ -8,39 +8,39 @@
   "textBaggege": "您所有旅行的額外行李箱",
   "textBaggege2": "使用您的桑坦德航空卡，您可以獲得此優惠以及更多優惠。",
   "textBaggege3": "請造訪 aeromexico.com/santander 進行申請",
-  "textBaggegeO4":"Realiza tu check-in",
-  "textBaggegeM": "",
-  "textBaggegeM2": "",
-  "textBaggegeM3": "",
-  "textBaggegeQ": "",
-  "textBaggegeQ2": "",
-  "textBaggegeQ3": "",
-  "textBaggegeO": "",
-  "textBaggegeO2": "",
-  "textBaggegeO3": "",
-  "getBordeginPass": "取得登機證",
+  "textBaggegeO4":"办理登机手续",
+  "textBaggegeM": "更多行程，更多積分獎勵",
+  "textBaggegeM2": "未來 4 個月內，您的旅程可額外獲得高達 50% 的 Aeroméxico 獎勵積分。",
+  "textBaggegeM3": "更多資訊請上 aeromexico-rewards/bonus-points-rewards",
+  "textBaggegeQ": "不要讓任何事情讓你感到驚訝！",
+  "textBaggegeQ2": "享受 Aeroméxico 和 Chubb 保險的保護，讓您和您的家人安心旅行。",
+  "textBaggegeQ3": "了解更多信息，請訪問 Segurodeviajesaeromexico.com",
+  "textBaggegeO": "賺取 9,600 Aeroméxico 獎勵積分",
+  "textBaggegeO2": "透過您的 American Express® Aeroméxico 卡，您可以獲得此優惠以及更多優惠。",
+  "textBaggegeO3": "請造訪 aeromexico.com/american-express-aeromexico 進行申請",
+  "getBordeginPass": "获取登机牌",
   "chooseLanguage": "選擇你的語言",
   "findReservation": "讓我們找出您的預訂",
   "whereFindReservationCode": "我可以在哪裡找到我的程式碼？",
   "enterCode": "輸入您的預訂代碼或機票號碼",
   "otherWays": "其他辦理登機手續的方式",
   "searchByDestination": "按目的地搜尋",
-  "searchByPassport": "護照搜查",
+  "searchByPassport": "按护照搜索",
   "userBoardingPass": "使用您的登機證",
-  "searchNow": "現在搜尋",
-  "scanNow": "裸體掃描",
-  "findYouPNR": "尋找您的預訂代碼",
+  "searchNow": "现在搜索",
+  "scanNow": "现在扫描",
+  "findYouPNR": "查找您的预订代码",
   "codeConfirmartion": "驗證碼",
-  "pnrCompose": "它由六 (6) 個字元組成。",
-  "ticketCompose": "這些是您的預訂的十三 (13) 位數字。",
+  "pnrCompose": "预定代码由六 (6) 个字符组成",
+  "ticketCompose": "是您预订时的十三 (13) 位数字",
   "example": "例子",
-  "ticketNumber": "票號",
+  "ticketNumber": "机票号码",
   "space": "空間",
   "close": "关闭",
-  "accept": "",
+  "accept": "接受",
   "startOver": "重新开始",
-  "important": "",
-  "nextToCounter": "",
+  "important": "重要事项",
+  "nextToCounter": "请前往柜台办理行李登机手续",
   "goBack": "返回",
   "iAgree": "我同意",
   "CONTINUE": "繼續",
@@ -50,9 +50,9 @@
   "OF": "的",
   "Total": "总计",
   "finderpnr":{
-    "app": "應用程式",
-    "correo": "確認郵件",
-    "reservation": "您的預訂"
+    "app": "应用程序",
+    "correo": "确认邮件",
+    "reservation": "您的预订"
   },
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "输入目的地、机场或航班号",
@@ -69,7 +69,7 @@
     "date": "日期",
     "board": "董事會",
     "labelOnlyMexican": "當您使用完自助服務終端後，您必須前往櫃檯附近的代理處填寫統計表。僅適用於墨西哥旅客。",
-    "Duration": "持续时间",
+    "Duration": "飞行时间",
     "Hour": "小时",
     "Hours": "小时",
     "Minute": "分钟",
@@ -107,9 +107,9 @@
     "return": "返回航班"
   },
   "privacyPolicy": "隐私政策",
-  "continue": "",
-  "continueOrAddBags": "",
-  "continueToBagsPrePaid": "",
+  "continue": "继续",
+  "continueOrAddBags": "买买托买超重行李！",
+  "continueToBagsPrePaid": "买买托买超重行李！",
   "importantInfo": {
     "agree": "继续即表示您已阅读并了解上述事项。",
     "bagHeader": "您的行李中不得包含",
@@ -252,7 +252,7 @@
   },
   "bagTagPrintingConfirm": {
     "checkingBags": "正在办理托运第 {{count}} 件行李。",
-    "bags20": "行李：<b>20 公斤 / 44 磅</b>",
+    "bags20": "<b>20 KG / 44 JB</b>的行李",
     "bags25": "行李：<b>25 公斤 / 55 磅</b>",
     "policybag": "行李政策"
   },
@@ -283,7 +283,7 @@
     "overweight": "您的托运行李超过了限额 <span class='LuggageWeighing-tagYellow'>{{value}} 公斤</span>",
     "extraCost": "您需要支付额外的托运行李费用：<span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
     "extraCost2": "您需要支付额外的托运行李费用",
-    "documentw": "托运行李重量为",
+    "documentw": "托运行李",
     "surface": "每件托运行李的最大线性尺寸为：158 厘米/62 英寸",
     "kg": "公斤",
     "weighing": "最大重量为",
@@ -295,10 +295,10 @@
     "oneSentence": "您的行李超重 <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}} 公斤</span>，额外费用为 <span class='LuggageWeighing-tagYellow2'>{{symbol}}{{cost}}</span>",
     "carryon": " 随身行李为",
     "measures": "随身行李包括或不包括轮子，尺寸不超过 55 厘米 x 40 厘米 x 25 厘米",
-    "needocument": "您需要将行李托运"
+    "needocument": "需要托运您的行李"
   },
   "home": {
-    "getBordeginPass": "获取您的登机牌"
+    "getBordeginPass": "获取登机牌"
   },
   "menuPassengerSelection": {
     "title": "您想做什么？",
@@ -313,6 +313,7 @@
     "flightInfo": "航班信息",
     "infant": "带婴儿",
     "whitoutSelection": "没有选择",
+    "whitoutBag":  "无托运行李",
     "seats": "座位"
   },
   "seatReview": {
@@ -338,11 +339,13 @@
     },
     "errorMsj":{
       "seat_number_no_longer_available_1":"座位",
-      "seat_number_no_longer_available_2":" 已不再可选。请另选座位。"
+      "seat_number_no_longer_available_2":" 已不再可选。请另选座位。",
+      "noSeatHeader": "您还没有选择座位！",
+      "noSeatMsg": "看来您刚刚删除了选择的座位。您可以立即选择新的座位，也可让我们为您选择"
     },
     "continue_save_time": "点击“继续”以节省时间，我们将为您选择座位 ",
     "review_your_seats": "核对您的座位",
-    "select_seats": "选择座位",
+    "select_seats": "行李托运/称重",
     "titlePassengers": "乘客",
     "titlePrice": "价格",
     "withoutSeat": "不选择座位 ",
@@ -366,7 +369,9 @@
     "of" : "的",
     "subtitleSeat":"點擊一個座位即可選擇它",
     "subtotal":"小計",
-    "save&exist":"儲存並退出"
+    "save&exist":"儲存並退出",
+    "autoSelectSeatsForMe": "自动为我选择座位",
+    "chooseSeatsAgain": "再次选择座位"
   },
   "bagsSelection": {
     "title": "核对您的托运行李",
@@ -377,7 +382,7 @@
     "carryOnaddLabel": "加+5公斤",
     "banner": {
       "classic": {
-        "normal": "在这里购买您的<b>25公斤行李</b>。请记住手提行李不得托运。",
+        "normal": "在此购买<b>25公斤行李</b>。请记住，手提行李无法托运。",
         "with20kg": "在这里购买您的<b>25公斤行李</b>。请记住手提行李不得托运。<br>20公斤行李只能在我们的数字渠道购买"
       },
       "amplus": {
@@ -402,11 +407,11 @@
         "bags20Kg": "20公斤",
         "bags25Kg": "25公斤",
         "bags32Kg": "32公斤",
-        "bagsPayment": "已付行李",
+        "bagsPayment": "已缴费",
         "price": "价格"
       },
       "footer-extas": {
-        "redeem": "某些乘客享有免费25公斤行李。立即兑现。"
+        "redeem": "在这里，可以托运<b>件您的 25 公斤行李</b>，每位乘客免费。<br>您可以添加更多 25 公斤行李。"
       }
     },
     "bags-payment": {
@@ -420,7 +425,7 @@
     },
     "bag-status": {
       "none": "---",
-      "include": "包含",
+      "include": "行李已添加",
       "paid": "已支付",
       "redeemedAplied": "已兑换"
     },
@@ -444,7 +449,7 @@
         "withoutBaggage": "无行李继续"
       },
       "footer-extas": {
-        "redeem": "一些乘客享有免费的 25 公斤行李。现在兑换。"
+        "redeem": "在这里，可以托运<b>件您的 25 公斤行李</b>，每位乘客免费。<br>您可以添加更多 25 公斤行李。"
       }
     },
     "detail-bags-weight": {
@@ -453,7 +458,7 @@
     },
     "bag-status": {
       "none": "---",
-      "include": "包括",
+      "include": "行李已添加",
       "document": "已托运",
       "paid": "已支付",
       "redeemedAplied": "已兑换"
@@ -462,12 +467,12 @@
   "fares": {
     "Basic": {
         "fareBasicBenefit": "基本个人物品和手提行李",
-        "fareFamily": "基础",
+        "fareFamily": "基础经济舱",
         "fareBasicSeat": "需要额外费用的常规座位选择"
     },
     "Classic": {
         "fareClassicBenefit": "基本个人物品和手提行李",
-        "fareFamily": "经典",
+        "fareFamily": "普通经济舱",
         "fareClassicSeat": "包含在内的常规座位选择"
     },
     "AMPlus": {
@@ -491,7 +496,7 @@
       "minor": "孩子",
       "bag_document":  "件托运行李",
       "bag_document2":  "件已经托运",
-      "no_bag_document": "沒有托運行李",
+      "no_bag_document": "没有托运行李",
       "not_eligible": "不可在售票处办理登机。请前往柜台。",
       "premiere": "Premiere",
     "am_plus": "AM Plus",
@@ -520,11 +525,11 @@
     "subTitle": "您的两等两位票价包括每位乘客两件免两行李，每件行李限重三十二公斤；从第三件起，行李的重量不得超两二十五公斤。",
     "no": "不，谢谢，我要继续",
     "yes": "缴纳超重行李托运费 ",
-    "total": "行李箱總數",
+    "total": "需要托运的行李总数",
     "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> 32公斤</span>"
   },
   "modal20KgOnlyWeb": {
-    "message": "20公斤行李仅在Aeroméxico网站和应用程序上可用。"
+    "message": "20 公斤行李只能在墨西哥航空网站和应用程序中购买。"
   },
   "applyForAllPassengers": "此地址适用于所有乘客",
   "scanPassportInfo": {
@@ -597,9 +602,9 @@
   },
   "modalSelectRelation": {
     "relation": {
-      "title": "關係類型",
-      "subtitle": "輸入關係類型",
-      "notice": "選擇下面的關係類型"
+      "title": "关系类型",
+      "subtitle": "输入关系类型",
+      "notice": "选择下面的关系类型"
     }
   },
   "errors": {
@@ -663,7 +668,7 @@
     "showSeatMap": "Show Seat Map"
   },
   "validationsForms": {
-    "addressMatch": "请输入正确的地址",
+    "addressMatch": "请输入正确地址。",
     "cityMatch": "请输入正确的城市",
     "dayMatch": "请输入正确的日期",
     "dateRequired": "请输入有效日期"
@@ -671,7 +676,7 @@
   "paxForms": {
     "destinationAddress": {
       "addressDestination": "这一信息为必填内容，请完整填写。",
-      "cityDestination": "輸入城市",
+      "cityDestination": "输入城市",
       "campoAlfanumerico": "1-30 个字符之间的字母数字字段",
       "campoAlfanumerico5": "5 個字元的數字字段",
       "destinationoFAddress": "目的地地址",
@@ -770,6 +775,8 @@
     "radioYes": "Yes",
     "radioNo": "No",
     "reason": "选择原因",
+    "havanaCheck":"作为美国公民或美国永久居民和墨西哥航空公司的乘客，我声明前往古巴的目的属于区域贸易协定委员会（CACR）规定的授权范围，并且如果当局要求，我有认证文件。",
+    "havanaCheck2":"以下乘客被认为是美国人：",
     "modal": {
       "title": "Who is considered a U.S. Person?",
       "ok": "UNDERSTOOD"
@@ -834,9 +841,9 @@
     "toSelectNewFlight": "如需选择新航班，请前往柜台。",
     "IropsonoElegibleModal.title": "귀하의 일정이 취소되었습니다",
     "IropsonoElegibleModal.subTitle": "请前往柜台或致电 +52 (55) 51334000 联系呼叫中心，我们将为您分配新航班。",
-    "IropsBannerButton.title": "",
-    "IropsBannerChngeYourFlight": "",
-    "errorIropsKiosk": "",
+    "IropsBannerButton": "更改航班",
+    "IropsBannerChngeYourFlight": "<b>重要提示.</b> 重要提示可以按需更改航班",
+    "errorIropsKiosk": "请前往柜台修改预订或继续办理登机手续！",
     "reviewConfirm": {
       "checkConfirm": "检查并确认。",
       "newFlight": "新航班。",
@@ -877,7 +884,7 @@
     "credit_card_host_error": "无法完成交易，请重试或更改您的旅程选项，以便在没有额外附加的情况下继续。",
     "checkin_error_header": "很抱歉！",
     "checkin_error_message": "无法完成您的登机手续。请前往登机手续柜台办理。",
-    "checkin_over_flight_error_header": "",
+    "checkin_over_flight_error_header": "很抱歉！",
     "checkin_over_flight_error_message": "",
     "checkin_ovi_error_message": "由于乘坐本航班的旅客较多，请到柜台办理座位分配。",
     "scan_passport": "读取护照信息时出错。",
@@ -929,22 +936,22 @@
     "en": "",
     "printingBoardingPasses": "正在打印登机牌",
     "count": "/ {{total}}张",
-    "message": "由於您預訂的特殊性，我們要求您親自到櫃檯辦理。",
+    "message": "根据您的预订，请前往柜台办理。",
     "drop" : "行李托运",
     "seat" : "更改座位",
     "print" : "打印登机牌",
     "FINALIZE":"敲定"
   },
   "baggageDropOff": {
-    "title": "一切办理完毕！",
+    "title": "登机手续已经办理完毕！",
     "subtitle": "请拿好自己的行李，将其交给位于检验区的服务人员。<br><span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
-    "documented": "需要托运的行李",
+    "documented": "行李已经托运",
     "final": "最终目的地"
   },
   "baggageDropOffCarryOn": {
-    "title": "一切办理完毕！",
+    "title": "登机手续已经办理完毕！",
     "subtitle": "請將您的行李交給顧問<br> 位於以下地區  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
-    "documented": "需要托运的行李",
+    "documented": "行李已经托运",
     "final": "最终目的地"
   },
   "frequent-flyer":{
@@ -960,7 +967,7 @@
     },
     "detail":{
       "selectFFProgram": "选择飞行常客计划",
-      "invalidSelectFFProgram": "",
+      "invalidSelectFFProgram": "这一信息为必填内容，请完整填写。",
       "enterFFNumber": "输入计划编号",
       "enterFFNumberComplete": "输入计划编号 预计 5 - 12 个数字",
        "enterFFCorporateNumber": "添加您的公司号码（非必填项）",
@@ -985,7 +992,8 @@
     "continue": "继续",
     "finish": "敲定",
     "changeSeats": "托运行李",
-    "printingBoardingPasses": "列印登機證",
+    "printingBoardingPasses": "打印登机牌",
+    "docIsCarryOn": "稱重您的手提行李",
     "keep": "保持",
     "print": "列印收據",
     "finish2": "完成"

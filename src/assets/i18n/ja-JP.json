@@ -1,6 +1,6 @@
 {
   "CLOSED": "クローズ",
-  "On Time": "定時",
+  "On Time": "航班准时起飞",
   "Delayed": "遅延",
   "Cancelled": "欠航",
   "Boarding": "搭乗",
@@ -17,24 +17,24 @@
   "textBaggegeO": "9,600 アエロメヒコ リワード ポイントを獲得",
   "textBaggegeO2": "American Express® Aeroméxico Cards カードをご利用いただくと、この特典やその他の特典をお楽しみいただけます。",
   "textBaggegeO3": "aeromexico.com/american-express-aeromexico でお申し込みください",
-  "textBaggegeO4":"Realiza tu check-in",
-  "getBordeginPass": "搭乗券を取得します",
+  "textBaggegeO4":"办理登机手续",
+  "getBordeginPass": "获取登机牌",
   "chooseLanguage": "言語を選択してください",
   "findReservation": "予約を探しましょう",
   "whereFindReservationCode": "コードはどこで見つけられますか?",
   "enterCode": "予約コードまたは航空券番号を入力してください",
   "otherWays": "その他のチェックイン方法",
   "searchByDestination": "目的地から探す",
-  "searchByPassport": "パスポートをスキャンする ",
+  "searchByPassport": "按护照搜索",
   "userBoardingPass": "搭乗券をスキャンする",
-  "searchNow": "検索中",
-  "scanNow": "今スキャンして",
-  "findYouPNR": "予約コードを見つける",
+  "searchNow": "现在搜索",
+  "scanNow": "现在扫描",
+  "findYouPNR": "查找您的预订代码",
   "codeConfirmartion": "認証コード",
-  "pnrCompose": "6 つの文字で構成されています。",
-  "ticketCompose": "13桁の番号またご予約確認.",
+  "pnrCompose": "预定代码由六 (6) 个字符组成",
+  "ticketCompose": "是您预订时的十三 (13) 位数字.",
   "example": "例：",
-  "ticketNumber": "チケット番号",
+  "ticketNumber": "机票号码",
   "space": "スペース",
   "close": "閉じる",
   "goBack": "戻る",
@@ -49,9 +49,9 @@
   "OF": "の",
   "Total": "合計",
   "finderpnr":{
-    "app": "アプリ",
-    "correo": "確認メール",
-    "reservation": "ご予約"
+    "app": "应用程序",
+    "correo": "确认邮件",
+    "reservation": "您的预订"
   },
   "nextToCounter": "お手荷物の受託を続けるには、カウンターまでお越しください",
   "itineraryLookupOptions": {
@@ -69,7 +69,7 @@
     "date": "日付",
     "board": "ボード",
     "labelOnlyMexican": "キオスクの使用を終了したら、カウンターの近くにあるエージェントに行って、統計フォームに記入する必要があります。メキシコの旅行者にのみ適用されます。",
-    "Duration": "目的地",
+    "Duration": "飞行时间",
     "On_Time": "定時",
     "Hour": "時間",
     "Hours": "時間",
@@ -232,7 +232,7 @@
 
   "bagTagPrintingConfirm": {
     "checkingBags": "{{count}}スーツケースお預け",
-    "bags20": "<b>20 KG / 44 JB</b> の荷物",
+    "bags20": "<b>20 KG / 44 JB</b>的行李",
     "bags25": "荷物 <b>25 KG / 55 ポンド</b>",
     "policybag": "手荷物ポリシー"
   },
@@ -261,9 +261,9 @@
   },
   "luggageWeighing": {
     "overweight": "受託手荷物は制限を <span class='Luggage Weighing-tagYellow'>{{value}} KG</span> 超過しています",
-    "extraCost": "受託手荷物の費用を負担する必要があります: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost": "需要支付一件托运行李费用：<span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
     "extraCost2": "受託手荷物の費用を負担する必要があります",
-    "documentw": "の受託手荷物",
+    "documentw": "托运行李",
     "surface": "スーツケースあたりの最大直線センチメートル：158センチメートル/62インチ",
     "kg": "KG",
     "weighing": "最大重量",
@@ -275,16 +275,16 @@
     "oneSentence": "あなたのスーツケースは <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> 重量超過のため、料金がかかります <span class='LuggageWeighing-tagYellow2'>{{symbol}}{{cost} }< /スパン>",
     "carryon": "の受託手荷物",
     "measures": "キャスター付き／なし機内持ち込み手荷物寸法は、55cm×40cm×25cmを超えないものとなります",
-    "needocument": "荷物検査が必要になります"
+    "needocument": "需要托运您的行李"
   },
   "home": {
-    "getBordeginPass": "搭乗券を取得してください"
+    "getBordeginPass": "获取登机牌"
   },
   "menuPassengerSelection": {
     "title": "何をご希望されますか",
     "printBoardingPass": "搭乗券のプリントアウト",
-    "seatSelect": "お座席選択",
-    "bagSelect": "荷物の確認または重量測定",
+    "seatSelect": "选择座位",
+    "bagSelect": "行李托运/称重",
     "flyTitle": "フライト",
     "boarding": "搭乗",
     "not_eligible": "キオスクチェックインの対象外, カウンターへどうぞ"
@@ -294,6 +294,7 @@
     "flightInfo": "フライト情報",
     "infant": "幼児と",
     "whitoutSelection": "選択なし",
+    "whitoutBag":  "チェックされた荷物なし",
     "seats": "座席"
   },
   "seatReview": {
@@ -318,11 +319,13 @@
     },
     "errorMsj":{
       "seat_number_no_longer_available_1":"座席",
-      "seat_number_no_longer_available_2": " ご利用できなくなりました。他の座席をお選びください。"
+      "seat_number_no_longer_available_2": " ご利用できなくなりました。他の座席をお選びください。",
+      "noSeatHeader": "座席をまだ指定していません！",
+      "noSeatMsg": "お座席が削除されたようです。 新しい座席を指定するか、おまかせ指定を利用する"
     },
     "continue_save_time": "「続く」を押すと時間を節約できます。お座席は選択いたします ",
     "review_your_seats": "お座席の指定",
-    "select_seats": "複数の座席選択",
+    "select_seats": "选择座位",
     "titlePassengers": "乗客",
     "titlePrice": "価格",
     "withoutSeat": "お座席なし",
@@ -368,7 +371,9 @@
     "subtitleSeat":"座席をタップして選択します",
     "subtotal":"小計",
     "save&exist":"保存して終了",
-    "type": "タイプ"
+    "type": "タイプ",
+    "autoSelectSeatsForMe": "自動座席選択",
+    "chooseSeatsAgain": "再度座席選択"
   },
   "bagsSelection": {
     "title": "ご受託荷物の確認",
@@ -379,7 +384,7 @@
     "carryOnaddLabel": "+5kg 추가",
     "banner": {
       "classic": {
-        "normal": "スーツケースについて 25㎏の手荷物の購入はこちら。機内持ち込み手荷物は預けられないことがありますのでご注意ください",
+        "normal": "在此购买<b>25公斤行李</b>。请记住，手提行李无法托运。",
         "with20kg": "25㎏の手荷物の購入はこちら。機内持ち込み手荷物は預けられないことがありますのでご注意ください。20kgスーツケースは、当社のデジタルチャネルでのみ購入できます"
       },
       "amplus": {
@@ -404,11 +409,11 @@
         "bags20Kg": "20kgスーツケース",
         "bags25Kg": "25kgのスーツケース",
         "bags32Kg": "32kgのスーツケース",
-        "bagsPayment": "前払い",
+        "bagsPayment": "已缴费",
         "price": "価格"
       },
       "footer-extas": {
-        "redeem": "25kgのスーツケースを無料で持っている乗客もいます。 今すぐ引き換えてください。"
+        "redeem": "部分乘客可免费托运一件 25 公斤行李，现在兑换。"
       }
     },
     "bags-payment": {
@@ -422,7 +427,7 @@
     },
     "bag-status": {
       "none": "---",
-      "include": "含まれる",
+      "include": "行李已添加",
       "paid": "支払い済み",
       "redeemedAplied": "特典利用済み"
     },
@@ -446,7 +451,7 @@
         "withoutBaggage": "続く、受託荷物なし"
       },
       "footer-extas": {
-        "redeem": "25kgのスーツケースを無料で持っている乗客もいます。 今すぐ引き換えてください。"
+        "redeem": "部分乘客可免费托运一件 25 公斤行李，现在兑换。"
       }
     },
     "detail-bags-weight": {
@@ -455,21 +460,21 @@
     },
     "bag-status": {
       "none": "---",
-      "include": "含まれる",
+      "include": "行李已添加",
       "document": "チェックイン済み",
       "paid": "支払い済み",
-      "redeemedAplied": ""
+      "redeemedAplied": "特典利用済み"
     }
   },
   "fares": {
     "Basic": {
       "fareBasicBenefit": "身の回り品および手荷物",
-      "fareFamily": "基本",
+      "fareFamily": "基础经济舱",
       "fareBasicSeat": "有料の通常の座席選択"
     },
     "Classic": {
       "fareClassicBenefit": "身の回り品および手荷物",
-      "fareFamily": "クラシック",
+      "fareFamily": "普通经济舱",
       "fareClassicSeat": "無料の通常の座席選択"
     },
     "AMPlus": {
@@ -493,7 +498,7 @@
       "minor": "子供",
       "bag_document":  "受託荷物",
       "bag_document2":  "受託荷物の預かり済み",
-      "no_bag_document": "受託手荷物なし",
+      "no_bag_document": "没有托运行李",
       "not_eligible": "キオスクチェックインの対象外, カウンターへどうぞ",
       "premiere":  "Premiere",
       "am_plus":  "AM Plus",
@@ -522,11 +527,11 @@
     "subTitle": "プレミア運賃では、お一人様 32kgまでの手荷物 2個が無料で含まれています。3個目以降は、25kgのスーツケースのみご購入いただけます。",
     "no": "いいえ、結構です、続く",
     "yes": "はい、スーツケースを買足す ",
-    "total": "スーツケース総数のドキュメンタリー",
+    "total": "需要托运的行李总数",
     "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> DE 32KG</span>"
   },
   "modal20KgOnlyWeb": {
-    "message": "20 kg の荷物は、アエロメヒコ航空のウェブサイトとアプリでのみ購入できます。"
+    "message": "20 公斤行李只能在墨西哥航空网站和应用程序中购买。"
   },
   "applyForAllPassengers": "このアドレスはすべての乗客に適用",
   "scanPassportInfo": {
@@ -599,9 +604,9 @@
   },
   "modalSelectRelation": {
     "relation": {
-      "title": "関係の種類",
-      "subtitle": "関係の種類を入力してください",
-      "notice": "下記から関係の種類を選択してください"
+      "title": "亲属关系类型",
+      "subtitle": "输入亲属关系类型",
+      "notice": "选择下面的亲属关系类型"
     }
   },
   "errors":{
@@ -665,7 +670,7 @@
     "showSeatMap": "Show Seat Map"
   },
   "validationsForms": {
-    "addressMatch": "正しい住所を入力してください",
+    "addressMatch": "请输入正确地址。",
     "cityMatch": "正しい都市名を入力してください",
     "dayMatch": "正しい日付を入力してください",
     "dateRequired": "有効な日付を入力してください"
@@ -673,7 +678,7 @@
   "paxForms": {
     "destinationAddress": {
       "addressDestination": "この情報は必須です。",
-      "cityDestination": "メキシコの都市を入力してください",
+      "cityDestination": "输入城市",
       "campoAlfanumerico": "1-30 个字符之间的字母数字字段",
       "campoAlfanumerico5": "5文字の数字フィールド",
       "destinationoFAddress": "目的地 での住所",
@@ -773,7 +778,8 @@
     "radioYes": "Yes",
     "radioNo": "No",
     "reason": "理由を一つ選択してください",
-
+    "havanaCheck": "私は、米国市民または米国永住権保持者であり、アエロメヒコ航空の乗客として、キューバへの渡航目的がCACRの認可カテゴリーに該当し、当局から要求された場合に認定を受けるための書類を有していることを宣言します。",
+    "havanaCheck2":"以下の乗客は米国人（USパーソン）とみなされます。",
     "modal": {
       "title": "Who is considered a U.S. Person?",
       "ok": "UNDERSTOOD"
@@ -846,9 +852,9 @@
     "toSelectNewFlight": "新しいフライトを選択するには、カウンターまでお越しください。",
     "IropsonoElegibleModal.title": "您的行程已取消。",
     "IropsonoElegibleModal.subTitle": "请前往柜台或致电 +52 (55) 51334000 联系呼叫中心，我们将为您分配新航班。",
-    "IropsBannerButton.title": "Cambiar vuelo",
-    "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo",
-    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador.",
+    "IropsBannerButton": "更改航班",
+    "IropsBannerChngeYourFlight": "<b>重要提示.</b> 可以按需更改航班",
+    "errorIropsKiosk": "请前往柜台修改预订或继续办理登机手续！",
     "reviewConfirm": {
       "checkConfirm": "チェックして確認する  。",
       "newFlight": "新しいフライト 。",
@@ -940,28 +946,28 @@
     "en": "",
     "printingBoardingPasses": "搭乗券の印刷をしています",
     "count": "の {{total}}",
-    "message": "ご予約の特性により、カウンターにお越しいただくようお願い申し上げます。\n",
+    "message": "根据您的预订，请前往柜台办理。\n",
     "drop" : "受託荷物が預かられました",
     "seat" :  "座席変更",
-    "print" : "搭乗券の印刷",
+    "print" : "打印登机牌",
     "FINALIZE":"ファイナライズ"
   },
   "baggageDropOff": {
-    "title": "手続き終了",
+    "title": "登机手续已经办理完毕！",
     "subtitle": "荷物をエリアにいるスタッフにお渡しください。<br> <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
-    "documented": "受託されたお荷物",
-    "final": "最終目的地"
+    "documented": "行李已经托运",
+    "final": "最终目的地"
   },
   "baggageDropOffCarryOn": {
-    "title": "手続き終了",
+    "title": "登机手续已经办理完毕！",
     "subtitle": "アドバイザーにお荷物をお渡しください<br> の地域にあります  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
-    "documented": "受託されたお荷物",
-    "final": "最終目的地"
+    "documented": "行李已经托运",
+    "final": "最终目的地"
   },
   "frequent-flyer":{
     "listPassenger":{
       "title": "飞行常客",
-      "subtitle": "选择您想要加入飞行常客计划的乘客",
+      "subtitle": "选择您想要加入飞行常客计划的乘客。",
       "header.table.colum1": "乗客",
       "header.table.colum2": "飞行常客",
       "header.table.colum3": "修改",
@@ -971,7 +977,7 @@
     },
     "detail":{
       "selectFFProgram": "常連客プログラムを選択",
-      "invalidSelectFFProgram": "",
+      "invalidSelectFFProgram": "この情報は必須です。",
       "enterFFNumber": "プログラム番号を入力",
       "enterFFNumberComplete": "プログラム番号を入力 予想の5-12桁",
       "enterFFCorporateNumber": "添加您的公司号码（非必填项）",
@@ -996,7 +1002,8 @@
     "continue": "続ける",
     "finish": "ファイナライズ",
     "changeSeats": "お手荷物受託する",
-    "printingBoardingPasses": "搭乗券を印刷",
+    "printingBoardingPasses": "打印登机牌",
+    "docIsCarryOn": "荷物の重さを量る",
     "keep": "保存",
     "print": "領収書を印刷",
     "finish2": "終了"
@@ -1053,7 +1060,7 @@
   "bannerIropsFlight": {
     "yourFlightWasAffected": "お客様のフライトは、弊社の運航とは関係のない原因により影響を受けましたので、お客様のため <b>次の利用可能なフライト</b>",
     "continueWithCheckIn": "を準備いたしました。新旅程確認のためチェックインを行ってください。または、ご希望であれば、無料で他のフライトもお選びいただけます",
-    "changeFlight": "フライトの変更 。"
+    "changeFlight": "更改航班 。"
   },
   "importantGua": {
     "titleGua": "グアテマラ行きのフライトに搭乗するための要件",

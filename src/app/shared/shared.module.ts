@@ -31,7 +31,7 @@ import {
   LoyaltyProgramsPipe,
   SeatUbicationPipe
 } from '@pipes/loyalty-programs.pipe';
-import { ShortUUIDPipe } from '@pipes/short-uuid.pipe';
+import {NameInitialsPipe, ShortUUIDPipe} from '@pipes/short-uuid.pipe';
 import { AmShowVideoComponent } from './components/am-show-video/am-show-video.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AmScrollComponent } from '@components/am-scroll/am-scroll.component';
@@ -190,6 +190,7 @@ import { IropReviewItineraryComponent } from './components/srIrops/irop-review-i
     IropReviewItineraryComponent,
     FlightDetailModalComponent,
     SeatUbicationPipe,
+    NameInitialsPipe,
   ],
     exports: [
         NavbarComponent,
@@ -280,6 +281,7 @@ import { IropReviewItineraryComponent } from './components/srIrops/irop-review-i
       FlightDetailModalComponent,
       IropReviewItineraryComponent,
       SeatUbicationPipe,
+      NameInitialsPipe,
     ],
   imports: [
     TranslateModule,

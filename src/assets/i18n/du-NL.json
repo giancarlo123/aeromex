@@ -17,8 +17,8 @@
   "textBaggegeO": "Ontvang 9.600 Aeroméxico Rewards-punten",
   "textBaggegeO2": "Met uw American Express® Aeroméxico Cards-kaart ontvangt u deze en meer voordelen.",
   "textBaggegeO3": "Solliciteer op aeromexico.com/american-express-aeromexico",
-  "textBaggegeO4":"Realiza tu check-in",
-  "getBordeginPass": "Haal je instapkaart",
+  "textBaggegeO4":"Inchecken",
+  "getBordeginPass": "Krijg je boardingpass",
   "chooseLanguage": "Selecteer je taal",
   "findReservation": "Laten we uw reservering zoeken",
   "whereFindReservationCode": "Waar vind ik mijn code?",
@@ -27,14 +27,14 @@
   "searchByDestination": "Zoek op bestemming",
   "searchByPassport": "Zoeken op paspoort",
   "userBoardingPass": "Gebruik uw instapkaart",
-  "searchNow": "Zoek nu",
-  "scanNow": "Scan nu",
-  "findYouPNR": "Zoek uw reserveringscode",
+  "searchNow": "Nu zoeken",
+  "scanNow": "Nu scannen",
+  "findYouPNR": "Vind je reserveringscode",
   "codeConfirmartion": "Bevestigingscode",
-  "pnrCompose": "Het bestaat uit zes (6) karakters.",
-  "ticketCompose": "Het zijn de dertien (13) cijfers van uw reservering.",
+  "pnrCompose": "Deze bestaat uit zes (6) tekens",
+  "ticketCompose": "Het zijn de dertien (13) cijfers van je reservering. ",
   "example": "Voorbeeld",
-  "ticketNumber": "Ticket nummer",
+  "ticketNumber": "Ticketnummer",
   "space": "Ruimte",
   "close": "Sluiten",
   "accept": "Accepteren",
@@ -51,8 +51,8 @@
   "OF": "van",
   "finderpnr":{
     "app": "app",
-    "correo": "Bevestigingsmail",
-    "reservation": "Uw reservatie"
+    "correo": "E-mailadres voor bevestiging",
+    "reservation": "Je reservering"
   },
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Voer uw bestemming, vliegveld of vluchtnummer in",
@@ -65,7 +65,8 @@
     "continue": "GA VERDER",
     "finish": "AFRONDEN",
     "changeSeats": "STOEL VERANDEREN",
-    "printingBoardingPasses": "INSCHAKELINGSKAART AFDRUKKEN",
+    "printingBoardingPasses": "BOARDINGPASS AFDRUKKEN",
+    "docIsCarryOn": "WEEG UW HANDBAGAGE",
     "keep": "HOUDEN",
     "print": "BONUS AFDRUKKEN",
     "finish2": "EINDE"
@@ -264,13 +265,13 @@
   "baggageDropOff": {
     "title": "Je bent klaar!",
     "subtitle": "Geef uw bagage af aan de adviseur<br> die zich in het incheckgedeelte bevindt.<br> <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
-    "documented": "GEDOCUMENTEERDE ZAKKEN",
+    "documented": "INGECHECKTE KOFFERS",
     "final": "EINDBESTEMMING"
   },
   "baggageDropOffCarryOn": {
     "title": "Je bent klaar!",
     "subtitle": "Geef uw bagage af aan de adviseur<br> gelegen in de omgeving van  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
-    "documented": "GEDOCUMENTEERDE ZAKKEN",
+    "documented": "INGECHECKTE KOFFERS",
     "final": "EINDBESTEMMING"
   },
   "frequent-flyer": {
@@ -280,7 +281,7 @@
       "header.table.colum1": "Passagiers",
       "header.table.colum2": "Frequent Flyer-programma",
       "header.table.colum3": "Aanpassen",
-      "no.frequent.flyer.mumber": "Er is geen frequent flyer-nummer",
+      "no.frequent.flyer.mumber": "Er is geen Frequent Flyer-nummer",
       "add": "Toevoegen",
       "edit": "BEWERK"
     },
@@ -307,7 +308,7 @@
   },
   "bagTagPrintingConfirm": {
     "checkingBags": "{{count}} Gepäckstücke werden eingecheckt",
-    "bags20": "bagage <b>20 KG / 44 JB</b>",
+    "bags20": "Bagage van <b>20 KG / 44 LB</b>",
     "bags25": "bagage <b>25 KG / 55 LB</b>",
     "policybag": "Bagagebeleid"
   },
@@ -336,9 +337,9 @@
   },
   "luggageWeighing": {
     "overweight": "Uw ingecheckte bagage is <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> over het limiet",
-    "extraCost": "Het is noodzakelijk om de kosten van ingecheckte bagage te dekken: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost": "Je moet de kosten van een ingecheckte koffer betalen: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
     "extraCost2": "Het is noodzakelijk om de kosten van ingecheckte bagage te dekken",
-    "documentw": "Gecontroleerde bagage",
+    "documentw": "Ingecheckte bagage van",
     "surface": "Maximaal lineair oppervlak van elk stuk bagage: 158 cm/62 in",
     "kg": "KG",
     "weighing": "Maximaal gewicht van",
@@ -350,16 +351,16 @@
     "oneSentence": "Je koffer heeft <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> overgewicht heeft een prijs <span class='LuggageWeighing-tagYellow2'>{{symbol}}{{cost}}</span>",
     "carryon": " handbagage",
     "measures": "Handbagagekoffers met of zonder wielen waarvan de afmetingen niet groter zijn dan de 55 cm x 40 cm x 25 cm",
-    "needocument": "U moet uw bagage controleren"
+    "needocument": "Je zult je bagage moeten inchecken"
   },
   "home": {
-    "getBordeginPass": "Haal uw instapkaart"
+    "getBordeginPass": "Krijg je boardingpass"
   },
   "menuPassengerSelection": {
     "title": "Wat wil je doen?",
     "printBoardingPass": "Instapkaarten afdrukken",
     "seatSelect": "Selecteer stoelen",
-    "bagSelect": "Bagage controleren of wegen",
+    "bagSelect": "Bagage inchecken of wegen",
     "flyTitle": "Vlucht",
     "boarding": "Benadering"
   },
@@ -368,6 +369,7 @@
     "flightInfo": "Vluchtinformatie",
     "infant": "met baby",
     "whitoutSelection": "Geen selectie",
+    "whitoutBag":  "Geen ingecheckte bagage",
     "seats": "Zitplaatsen"
   },
   "seatReview": {
@@ -392,7 +394,9 @@
     },
     "errorMsj":{
       "seat_number_no_longer_available_1": "Stoel",
-      "seat_number_no_longer_available_2": " is niet meer beschikbaar. Selecteer een andere stoel."
+      "seat_number_no_longer_available_2": " is niet meer beschikbaar. Selecteer een andere stoel.",
+      "noSeatHeader": "U hebt geen stoelen geselecteerd!",
+      "noSeatMsg": "U hebt uw stoelen zojuist gewist. U kunt nu nieuwe stoelen selecteren, of ze automatisch laten selecteren"
     },
     "continue_save_time": "Druk op DOORGAAN om tijd te besparen. Wij selecteren de stoel voor u",
     "review_your_seats": "Controleer uw stoelen",
@@ -421,7 +425,9 @@
     "of" : "van",
     "subtitleSeat":"Tik op een stoel om deze te selecteren",
     "subtotal":"Subtotaal",
-    "save&exist":"OPSLAAN EN VERLATEN"
+    "save&exist":"OPSLAAN EN VERLATEN",
+    "autoSelectSeatsForMe": "SELECTEER AUTOMATISCH VOOR MIJ",
+    "chooseSeatsAgain": "KIES OPNIEUW STOELEN"
   },
   "bagsSelection": {
     "title": "Controleer uw ingecheckte bagage",
@@ -432,7 +438,7 @@
     "carryOnaddLabel": "Voeg +5kg toe",
     "banner": {
       "classic": {
-        "normal": "Koop hier uw <b>bagage van 25 kg</b>. Houd er rekening mee dat handbagage niet kan worden ingecheckt.",
+        "normal": "Koop hier je <b>bagage van 25 kg</b>. Onthoud dat handbagage niet kan worden ingecheckt.",
         "with20kg": "Koop hier uw bagage van 25 kg. Houd er rekening mee dat handbagage niet kan worden ingecheckt.<br>Koffers van 20 kg kunnen alleen via onze digitale kanalen worden gekocht."
       },
       "amplus": {
@@ -461,7 +467,7 @@
         "price": "Prijs"
       },
       "footer-extas": {
-        "redeem": "Algunos pasajeros cuentan con una maleta sin costo de 25 kg. Redímelas ahora."
+        "redeem": "Sommige passagiers mogen gratis een koffer van 25 kg meenemen. Nu verzilveren."
       }
     },
     "bags-payment": {
@@ -499,7 +505,7 @@
         "withoutBaggage": "GA VERDEER ZONDER BAGAGE"
       },
       "footer-extas": {
-        "redeem": "Sommige passagiers krijgen gratis een koffer van 25 kg. Wissel ze nu in."
+        "redeem": "Sommige passagiers mogen gratis een koffer van 25 kg meenemen. Nu verzilveren."
       }
     },
     "detail-bags-weight": {
@@ -576,7 +582,7 @@
     "subTitle": "Uw Premier-tarief omvat 2 stuks bagage van 32 kg per passagier. \nVanaf het derde stuk kunnen er alleen koffers van 25 kg worden gekocht.",
     "no": "NEE DANK, DOORGAAN",
     "yes": "JA, KOOP MEER BAGAGE",
-    "total": "Totaal aantal bagage om te controleren",
+    "total": "Totaal aantal koffers om in te checken",
     "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> 32KG</span>"
   },
   "modal20KgOnlyWeb": {
@@ -653,9 +659,9 @@
   },
   "modalSelectRelation": {
     "relatie": {
-      "title": "Type relatie",
-      "subtitle": "Voer het type relatie in",
-      "notice": "Selecteer hieronder het type relatie"
+      "title": "Soort relatie",
+      "subtitle": "Voer het soort relatie in",
+      "notice": "Selecteer hieronder het soort relatie"
     }
   },
   "fouten": {
@@ -684,7 +690,7 @@
     "instappen": "instappen"
   },
   "validationsForms": {
-    "addressMatch": "Voer een correct adres in",
+    "addressMatch": "Voer een juist adres in",
     "cityMatch": "Voer een juiste stad in",
     "dayMatch": "Voer een juiste dag in",
     "dateRequired": "Gelieve een correcte datum in te voeren"
@@ -692,6 +698,7 @@
   "paxForms": {
     "destinationAddress": {
       "addressDestination": "Deze informatie is vereist, voer deze in.",
+      "cityDestination": "Voer een plaats in",
       "campoAlfanumerico": "Alfanumeriek veld met 1-30 tekens",
       "campoAlfanumerico5": "Nummerveld van 5 tekens",
       "destinationoFAddress": "Adres van bestemming",
@@ -853,7 +860,8 @@
     "radioYes": "Yes",
     "radioNo": "No",
     "reason": "Een reden kiezen",
-
+    "havanaCheck": "Als staatsburger van of persoon met een permanente verblijfsvergunning in de Verenigde Staten verklaar ik dat het doel van mijn reis naar Cuba plaatsvindt in het kader van een in de CACR goedgekeurde categorie. Ik beschik over de accreditatiedocumenten voor het geval een overheidsinstantie hierom vraagt.",
+    "havanaCheck2":"Hetzelfde antwoord gebruiken voor alle passagiers in de reservering",
     "modal": {
       "title": "Who is considered a U.S. Person?",
       "ok": "UNDERSTOOD"
@@ -898,6 +906,9 @@
     "french": "Frans",
     "ifPreferGoServiceDesk": "Je kunt ook naar de balie gaan als je dat liever doet",
     "IropsonoElegibleModal.title": "Je reisroute is geannuleerd",
+    "IropsBannerButton": "Vlucht wijzigen",
+    "IropsBannerChngeYourFlight": "<b>Belangrijk.</b> Als je dat wilt, kun je je vlucht wijzigen",
+    "errorIropsKiosk": "Ga naar de balie om je reservering te beheren of door te gaan met inchecken",
     "IropsonoElegibleModal.subTitle": "Om je een nieuwe vlucht te kunnen toewijzen, moet je naar de balie gaan of bellen naar ons Call Center op +52 (55) 51334000",
     "yourFlight": "Je vlucht",
     "hasBeenModified": "is gewijzigd",
@@ -1012,9 +1023,10 @@
     "en": "En",
     "printingBoardingPasses": "Afdrukken Instapkaarten",
     "count": "van {{total}}",
+    "message": "Vanwege de kenmerken van je reservering vragen we je naar de balie te gaan",
     "drop" : "BAGAGE-AFGIFTE",
     "seat" : "WIJZIG STOEL",
-    "print" : "Afdrukken boarding pass",
+    "print" : "BOARDINGPASS AFDRUKKEN",
     "FINALIZE":"AFRONDEN"
   },
   "payment": {

@@ -18,14 +18,16 @@
 }
 
 .tittleError {
-  font-size: 54px;
+  font-size: 50px;
   color: $font-title-error;
 }
 
 .descError {
-    font-size: 24px;
-    line-height: 32px;
-    color: $desc-error-search;
+  width: 80%;
+  margin: auto;
+  font-size: 24px;
+  line-height: 32px;
+  color: $desc-error-search;
 }
 
 .btnsErrorDestination {
@@ -50,7 +52,7 @@
   border-radius: 100px;
   padding:0px 24px;
   border: 1px solid $border-button-error;
-  width: 270px;
+  min-width: 270px;
   height: 70px;
   &-container {
     display: flex;
@@ -69,6 +71,7 @@
   display: flex;
   justify-content: center;
   margin-top: 20px;
+  gap: 20px;
 }
 
 .search-bg {

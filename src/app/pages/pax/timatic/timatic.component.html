@@ -1,4 +1,4 @@
-<app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
+<app-navbar  [showSkyPriority]="skyPriority" [showStartOver]="true" [showShortIcon]="true"></app-navbar>
 <div class="AMTimatic text-am-white" [appAmInactive]="'xxl'">
   <div class="AMTimatic-container" [ngClass]="{ 'AMTimatic-container--keyboard-active': isShowKeyboard }">
     <div class="AMTimatic-title fs-64px">
@@ -12,6 +12,21 @@
       </div>
       <div class="AMTimatic-form">
         <form [formGroup]="timaticForm" (ngSubmit)="onSubmit()">
+              <div class="UsPersonForm-content-checkbox fs-18px UsPerson-bottom" *ngIf="reservation.toHavana ">
+                <label class="UsPerson-label-check d-flex gap-lg-5">
+                <label class="custom-checkbox">
+                    <input
+                        (change)="toggleChecked()"
+                        [checked]="isChecked"
+                        formControlName="usPersonCheck"
+                        id="usPersonCheck"
+                        type="checkbox"
+                    />
+                    <span class="checkmark"></span>
+                </label>
+                {{ 'usPerson.havanaMng4' | translate }}
+                </label>
+            </div>
             <am-select-form
             [errorRequired]="'paxForms.timatic.countryResidence'"
             [formControlName]= "'countryResidence'"

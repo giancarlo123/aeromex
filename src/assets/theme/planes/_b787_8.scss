@@ -278,17 +278,30 @@
     .seatop {
       opacity: 0.2;
     }
+    // .selectedSeat{
+    //   opacity: 1;
+    //   filter: drop-shadow(6px -3px 20px #ff0000);
+    //   color: white;
+    // }
   }
   .rownumber{
     left: 120px;
     color: black;
-    z-index: 999;
+    //z-index: 999;
     position: absolute;
   }
   .rownumber2{
     left: 270px;
     color: black;
-    z-index: 999;
+    //z-index: 999;
     position: absolute;
+  }
+  .eseatRed{
+    background: url("/assets/images/seat/SelectedL.svg")!important;
+    background-size: 45px!important;
+    background-repeat: no-repeat !important;
+    height: 55px;
+    width: 45px;
+    color: white;
   }
 }

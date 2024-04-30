@@ -15,6 +15,13 @@
     }
 }
 
+.AMTimatic-title{
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-wrap: nowrap;
+}
+
 .AMTimatic-description {
     border-bottom: 1px solid $white-3sfade;
     padding: 0 0 20px 0;
@@ -22,9 +29,12 @@
 
 .AMTimatic-content {
     display: flex;
-    gap: 55px;
     margin: 38px 0 0 0;
     width: 100%;
+}
+
+.UsPerson-bottom{
+    margin-bottom: 20px;
 }
 
 .AMTimatic-contentIndications {
@@ -32,7 +42,7 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
-    width: 150px;
+    width: 50px;
 }
 
 .AMTimatic-info {

@@ -46,6 +46,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
   valueDisabledBagTag: boolean = false;
   show24Format: boolean =  environment.show24Format;
   flightSummary: FlightSummary;
+  skyPriority: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -69,11 +70,13 @@ export class MenuPassengerSelectionComponent implements OnInit {
 
   initPage() {
     const pnrLookUp = this._globalService.getPNRLookup();
-    this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
+    //this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
+    this.reservation = this._globalService.reservation;
+    this.flightSummary = this.reservation.flightSummary;
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.getValueAvailabilityBagTag();
-    this.flightSummary = this.reservation.flightSummary;
     //console.log('[pnrLookUp]', pnrLookUp)
     console.log('[reservation]', this.reservation)
     this.ATBDevice.enable();

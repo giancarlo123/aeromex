@@ -52,7 +52,7 @@ export class SelectSeatComponent implements OnInit {
   sitcoachtocoach: SeatmapRowInt;
   totalSeatsPassengers: number = 0;
   refreshCheck: boolean = false;
-  indexSegment : number
+  indexSegment: number
   private refreshdata: Subject<any> = new Subject()
   private refreshdatab: BehaviorSubject<any> = new BehaviorSubject(this.refreshCheck)
 
@@ -73,8 +73,13 @@ export class SelectSeatComponent implements OnInit {
     this.passengerSelect.setPositionCurrentPassenger(0)
     this.reservation = this.global.reservation;
     this.selectedTrip = this.global.getSelectedTrip();
+    this.reservation.segments.forEach((element, index) => {
+      if(element.segmentCode == this.selectedTrip.segmentCode){
+        this.indexSegment = index +1
+      }
+    });
     this.seatMap = this.global.getSeatMapInfo()
-    const cartId = this.global.getPNRLookup()[0].flightSummary.cartId;
+    const cartId = this.global.getReservation().flightSummary.cartId;
     this.setSiteMap(cartId);
     this.passengers = this.passengerSelect.getPassengerSelection();
     this.currentPassenger = this.passengerSelect.getCurrentPassenger();
@@ -93,31 +98,24 @@ export class SelectSeatComponent implements OnInit {
   }
 
   sectionRow() {
-    this.finalAMapSec = this.global.getSeatMapInfo()[0].getseatInfo();
-    console.log("ARRAY FINAL: ", this.finalAMapSec);
+    const selectedtrip = this.global.getSelectedTrip();
+    this.finalAMapSec = this.global.getSeatMapInfo().find(m =>
+      m.segment.segmentCode == selectedtrip.segmentCode).getseatInfo();
     return this.finalAMapSec;
   }
 
   setSiteMap(cartId: string) {
-    let resp: SeatMapsInt[];
-    return this.seatsServ.getSeatMap(cartId).subscribe(
-      (rest) => { resp = rest },
-      (error: ErrorInt) => this.messages.errorMessage({ title: `Code: ${error.error.code}`, text: error.error.msg }),
-      () => {
-        this.global.setSeatMap(resp);
-        let segmentSelected
-        resp.forEach((segment,index) => {
-          if (segment.segment.segmentCode == this.selectedTrip.segmentCode) {
-            segmentSelected = segment
-            this.indexSegment = index +1
-          }
-        });
-        this.airplane = segmentSelected.segment.aircraftType;
-        this.airplane = this.airplaneMap = this.seatsServ.aircraftTypeMap(this.airplane)
-        console.log("[plane]", this.airplane)
-        this.seatMapSections = this.sectionRow();
-      }
-    );
+    const selecttrip = this.global.getSelectedTrip();
+    this.airplane = selecttrip.aircraftType;
+    this.airplane = this.airplaneMap = this.seatsServ.aircraftTypeMap(this.airplane)
+    console.log("[plane]", this.airplane)
+    this.seatMapSections = this.sectionRow();
+  }
+
+  loadMapInit() {
+    this.seatMap = this.global.getSeatMapInfo()
+    const cartId = this.global.getReservation().flightSummary.cartId;
+    this.setSiteMap(cartId);
   }
 
 
@@ -165,16 +163,15 @@ export class SelectSeatComponent implements OnInit {
     } else {
       this.passengerSelect.setPositionCurrentPassenger(this.nextPosition)
       this.currentPassenger = this.passengerSelect.getCurrentPassenger();
+      this.loadMapInit()
     }
   }
 
   validateCheck(checkstatus) {
-    this.totalSeatsPassengers=0;
-    // console.log('**************************  denytro dee aquiiiii' , checkstatus)
+    this.totalSeatsPassengers = 0;
     const positionCurrentPassenger = this.passengerSelect.getPositionCurrentPassenger();
     this.nextPosition = positionCurrentPassenger //+ 1;
     this.currentPassenger = this.passengerSelect.getCurrentPassenger();
-    //  console.log('**************************  denytro dee currentPassenger' , this.passengers)
     this.passengers.map(x => {
       const seats = x.seats.filter(seat => seat.status == 3 && seat.segmentCode == this.selectedTrip.segmentCode);
       seats?.map(x => {
@@ -185,28 +182,72 @@ export class SelectSeatComponent implements OnInit {
   }
 
   validateTypeSeat(seat, segment) {
-    if(seat.length = 0){
+    if (seat.length = 0) {
       return ""
+    } else {
+      let seatMaps
+      let seatName
+      this.seatMap.forEach(seatMapp => {
+        if (seatMapp.segment.segmentCode == segment.segmentCode) {
+          seatMaps = seatMapp
+        }
+      });
+      seat.forEach(element => {
+        if (element.SegmentCode == segment.segmentCode) {
+          seatName = element.code
+        }
+      });
+      let seatDistributionCollection = seatMaps.seatDistributionCollection.seatDistributions
+      let response: any
+      seatDistributionCollection.map(x => {
+        x.columns.map(y => {
+          if (y.code == seatMaps?.seatMap[seatName]?.column) {
+            response = { code: y.code, type: y.seatCharacteristics }
+          }
+        })
+      })
+      if (response != undefined) {
+        if (response.type != null)
+          response.type = response.type[0]
+        response = this.asignateTypeSeat(response)
+        return response
+      } else {
+        return ''
+      }
+
     }
-    let seatMaps
-    this.seatMap.forEach(seatMapp => {
-      if (seatMapp.segment.segmentCode == segment.segmentCode) {
-        seatMaps = seatMapp
+  }
+
+  getCodeSeat(seat, segment, select) {
+    let name = ''
+    let type = ''
+    seat.forEach(element => {
+      if (element.segmentCode == segment.segmentCode) {
+        name = element.code
+        type = element.type
       }
     });
-    let seatDistributionCollection = seatMaps.seatDistributionCollection.seatDistributions
-    let response: any
-    seatDistributionCollection.map(x => {
-      x.columns.map(y => {
-        if (y.code == seatMaps?.seatMap[seat.code]?.column) {
-          response = { code: y.code, type: y.seatCharacteristics }
-        }
-      })
-    })
-    if (response.type != null)
-      response.type = response.type[0]
-    response = this.asignateTypeSeat(response)
-    return response
+    switch (select) {
+      case 'code':
+        return name
+        break;
+      case 'type':
+        return type
+        break;
+      default:
+        return ''
+        break
+    }
+  }
+
+  getCostSeat(seat, segment) {
+    let cost = 0
+    seat.forEach(element => {
+      if (element.segmentCode == segment.segmentCode) {
+        cost = element?.currency?.total
+      }
+    });
+    return cost
   }
 
   asignateTypeSeat(response) {
@@ -224,6 +265,20 @@ export class SelectSeatComponent implements OnInit {
         break;
     }
     return text
+  }
+
+  getSeapMap() {
+    const reservation = this.global.getReservation();
+    this.seatsServ.getSeatMap(reservation.flightSummary.cartId).subscribe({
+      next: (response) => {
+        this.global.setSeatMapInfo(response);
+      },
+      error: (error: ErrorInt) => {
+        this.messages.errorMessage({ title: error.error.code, text: error.error.msg })
+      },
+      complete() { }
+    });
+
   }
 
 }

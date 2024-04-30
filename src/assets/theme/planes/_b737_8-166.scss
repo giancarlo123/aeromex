@@ -213,12 +213,25 @@
   .seatop{
     opacity: 0.2;
   }
+  // .selectedSeat{
+  //   opacity: 1;
+  //   background: rgb(247, 37, 65);
+  //   color: white;
+  // }
 
-    .rownumber{
-      left: 140px;
-      color: black;
-      z-index: 999;
-      position: absolute;
-    }
+  .rownumber{
+    left: 140px;
+    color: black;
+    //z-index: 999;
+    position: absolute;
+  }
+  .eseatRed{
+    background: url("/assets/images/seat/SelectedL.svg")!important;
+    background-size: 45px!important;
+    background-repeat: no-repeat !important;
+    height: 55px;
+    width: 45px;
+    color: white;
+  }
 }
 }

@@ -2,6 +2,7 @@
   [showShortIcon]="true"
   [showStartOver]="true"
   [showResumeFlight]="true"
+  [showSkyPriority]="skyPriority"
 >
 </app-navbar>
 <div class="AMMenuPassengerSelecction_content text-am-white" [appAmInactive]="'gd'">
@@ -89,8 +90,10 @@
   </div>
 
   <div class="AMMenuPassengerSelecction_flyInfo_container">
+    <!--Itinerary Component-->
     <app-am-flight-itinerary [segments]="flightSummary.segments"
     ></app-am-flight-itinerary>
+
     <div class="AMMenuPassengerSelecction_flyInfo_numberfly mx-5">
       <div class="fs-20px text-center text-am-white opacity-60">
         {{ 'menuPassengerSelection.flyTitle' | translate }}
@@ -109,9 +112,6 @@
       </div>
     </div>
   </div>
-  <!--SEGMENTO 2-->
-
-
 
 </div>
 <app-am-footer

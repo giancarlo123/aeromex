@@ -65,6 +65,8 @@ export interface SeatmapRowInt {
     discountPrice?: number;
     travelerOffers: Array<any>
     section: string;
+    isSelect?:boolean;
+    statusNum?:number
     seats?: {
         _collection: Array<SeatmapRowInt>
     }
