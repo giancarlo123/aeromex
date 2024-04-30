@@ -52,6 +52,7 @@ export class TimaticComponent implements OnInit {
       stayDay: [timaticInformation?.stayDay, [Validators.required, FormsValidation.dayMatch()]],
       stayMonth: [timaticInformation?.stayMonth, [Validators.required, FormsValidation.monthMatch()]],
       stayYear: [timaticInformation?.stayYear, [Validators.required, FormsValidation.yearMatch()]],
+      usPersonCheck: [false, Validators.required]
     });
 
     this.keyboardService.getStatusKeyboard().subscribe({
