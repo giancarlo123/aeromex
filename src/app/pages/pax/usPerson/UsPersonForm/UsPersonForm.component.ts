@@ -137,11 +137,10 @@ export class UsPersonFormComponent implements OnInit {
   onSubmit() {
     const positionCurrentPassenger = this._passengerService.getPositionCurrentPassenger();
     if (this.infoUsPersonForm.valid) {
-      if (this._passengerService.passengersSelections.length > 1) {
+      if (positionCurrentPassenger < this._passengerService.getPassengerSelection().length) {
         const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengersUsPerson;
-        if ((!notApplyAllPassengers || notApplyAllPassengers == undefined) && (positionCurrentPassenger < this._passengerService.passengersSelections.length)) {
-
-            this.showModalApplyPassengers = true
+        if ((!notApplyAllPassengers || notApplyAllPassengers == undefined)) {
+          this.showModalApplyPassengers = true
         } else {
           this.nextPagePassenger();
         }
