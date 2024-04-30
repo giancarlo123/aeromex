@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
+import { Observable, map } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -8,12 +9,29 @@ import { environment } from '@env/environment';
 export class IropsService {
 
   urlOrigin = '';
-  urlIrops = environment.urlApiWeb + '/exchanges/am-exchanges-api/pnr/exchange';
+  urlIrops = environment.urlApiWeb + 'v4/exchanges/am-exchanges-api';
+  iropCartID: string;
 
   constructor(private http: HttpClient) { }
 
-  getExchanges() {
-    return this.http.get(`${this.urlIrops}/TBDYJY?lastName=MON&store=mx&language=es&pos=web&isCheckin=false&isPriorityList=false&isCheckedBags=false`);
+  getPNR(pnr: string, lastName: string): Observable<any> {
+    return this.http.get(`${this.urlIrops}/pnr/exchange/${pnr}?lastName=${lastName}&store=mx&language=es&pos=web&isCheckin=false&isPriorityList=false&isCheckedBags=false`)
+    .pipe(
+      map(response => {
+        console.log(' response getPNR ', response);
+        return response;
+      })
+    );
+  }
+
+  getDetails(cartId: string): Observable<any> {
+    return this.http.get(`${this.urlIrops}/fare/exchange/detailed?cartId=${cartId}&multi-city=false&city-pair-dates=MTY_MEX_2024-04-20&travelers=A1_C0_I0_PH0_PC0&exchangeType=outbound&isSDC=true&store=mx&language=es&pos=web`)
+    .pipe(
+      map(response => {
+        console.log(' response getDetails ', response);
+        return response;
+      })
+    );
   }
 
 }
