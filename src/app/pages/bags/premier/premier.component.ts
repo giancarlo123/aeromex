@@ -104,6 +104,22 @@ export class PremierComponent implements OnInit {
     return totalBags;
   }
 
+  reemplaceBagsPendingIncludeReedeem() {//funcion temporal para reemplazar el comportamiento de CERT, que le da prioridad a documentar maletas
+    //incluidas o remedidas en caso de dejar maletas por documentar en este estado, al momento de pasar a la vista de pesaje.
+    this.passengerSelected?.forEach(passenger=>{
+      let bagsPending = passenger?.bagStack.filter(bag=> 
+        (bag.statusBag == StatusBag.INCLUDE || bag.statusBag == StatusBag.REDEEMED) 
+        && (!bag.used && !bag.selected));
+        let bagsRemove = passenger?.bagStack.filter(bag=> bag.statusBag == StatusBag.PAID && bag.selected)
+        if(bagsPending?.length > 0 && bagsRemove?.length > 0){
+          for(let i = 0; i< bagsRemove?.length; i++){ //solo la cantidad por remover se intercambia
+            bagsPending[i].selected = true;
+          }
+          bagsRemove?.forEach(b=> b.selected = false)
+        }
+    });
+  }
+
   //#endregion Functions internals
 
   //#region Apis
@@ -130,7 +146,27 @@ export class PremierComponent implements OnInit {
   }
 
   onContinue() {
-    if (this.existsBagsNotSelected) {
+    if (!this.showBags25Kg) {
+      if (this.hasBags25KgPrePaid || this.hasBags20Kg) {
+        this.showBags25Kg = true;
+      } else {
+        this.openModalPremierDisclaimer(!this.existsBagsNotSelected);
+      }
+    } else {
+      if (this.existsBagsNotSelected) {
+        this.reemplaceBagsPendingIncludeReedeem();
+        this._router.navigate(['/review-bags/luggageWeighing']);
+      } else if (this.showBags25Kg && this.hasBags25KgNoPaid) {
+        this._router.navigate(['/payment/paymentSelect']);
+      } else {
+        this.reemplaceBagsPendingIncludeReedeem();
+        this._router.navigate(['/review-bags/luggageWeighing']);
+      }
+    }
+
+    
+
+    /* if (this.existsBagsNotSelected) {
       //this._globalService.setPassengers(this.passengerSelected);
       this._router.navigate(['/review-bags/luggageWeighing']);
     } else if (this.showBags25Kg && this.hasBags25KgNoPaid) {
@@ -143,7 +179,7 @@ export class PremierComponent implements OnInit {
       }
     } else {
       this._router.navigate(['/review-bags/luggageWeighing']);
-    }
+    } */
   }
 
   onRules(){

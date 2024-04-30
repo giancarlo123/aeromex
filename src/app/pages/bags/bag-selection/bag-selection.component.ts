@@ -54,9 +54,9 @@ export class BagSelectionComponent implements OnInit {
 
   ngOnInit() {
     this.initPage();
-    if (this.fareFamily === this.FARES_FAMILY.PREMIER) {
+    /* if (this.fareFamily === this.FARES_FAMILY.PREMIER) {
       this.openModalPremierDisclaimer()
-    }
+    } */
 
   }
 
@@ -116,9 +116,9 @@ export class BagSelectionComponent implements OnInit {
     return existsSeatsToPay ? true : false;
   }
 
-  get showsBags25Kg() {
+  /* get showsBags25Kg() {
     return this.fareFamily !== this.FARES_FAMILY.PREMIER;
-  }
+  } */
 
   get isDisableContinue() {
     let disableContinue = true;
@@ -210,7 +210,7 @@ export class BagSelectionComponent implements OnInit {
     });
   }
 
-  openModalPremierDisclaimer(): void {
+  /* openModalPremierDisclaimer(): void {
     const modalRef = this.modalService.open(AlertPremierDisclaimerComponent,
       {
         centered: true,
@@ -220,7 +220,7 @@ export class BagSelectionComponent implements OnInit {
         windowClass: 'Premier-modal'
       }
     );
-  }
+  } */
 
   checkIn() {
     this._apiService.checkin(this.reservation.flightSummary.cartId, null, null, null, null).subscribe({
