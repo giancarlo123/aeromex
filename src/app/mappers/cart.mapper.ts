@@ -80,4 +80,39 @@ export class CartMapper {
 
     }
   }
+
+  static mapPasengerToRequestGender(passengers: Passenger[]) {
+    const selected = passengers.map((p) => {
+      return {
+      id: p.id,
+      isSelectedToCheckin: p.checkinSelected,
+      gender: p.gender,
+      _meta: {
+        class: 'BookedTraveler'
+      }
+    }
+    })
+    /*const selected = {
+      id: passenger.id,
+      isSelectedToCheckin: passenger.checkinSelected,
+      gender: passenger.gender,
+      _meta: {
+        class: 'BookedTraveler'
+      }
+    }*/
+
+    return {
+      cartId: null,
+      travelerInfo: {
+        _collection: selected,
+        _meta: {
+          class: 'BookedTravelerCollection'
+        }
+      },
+      _meta: {
+        class: 'CartPNRUpdate'
+      }
+
+    }
+  }
 }
