@@ -12,7 +12,7 @@
       </div>
       <div class="AMTimatic-form">
         <form [formGroup]="timaticForm" (ngSubmit)="onSubmit()">
-              <div class="UsPersonForm-content-checkbox fs-18px UsPerson-bottom" *ngIf="reservation.toHavana ">
+              <div class="UsPersonForm-content-checkbox fs-18px UsPerson-bottom" *ngIf="reservation.toHavana && currentPassenger?.paxInfo?.usPerson?.usPersonNumberReason != undefined ">
                 <label class="UsPerson-label-check d-flex gap-lg-5">
                 <label class="custom-checkbox">
                     <input
@@ -21,6 +21,7 @@
                         formControlName="usPersonCheck"
                         id="usPersonCheck"
                         type="checkbox"
+                        required
                     />
                     <span class="checkmark"></span>
                 </label>
