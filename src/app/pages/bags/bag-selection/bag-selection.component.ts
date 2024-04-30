@@ -116,7 +116,11 @@ export class BagSelectionComponent implements OnInit {
   }
 
   get showsBags25Kg() {
-    return this.fareFamily !== this.FARES_FAMILY.PREMIER && this._passengerService.hasPassengerToCheckIn;
+    return this.fareFamily !== this.FARES_FAMILY.PREMIER || (this.fareFamily === this.FARES_FAMILY.PREMIER && !this._passengerService.hasPassengerToCheckIn);
+  }
+
+  get showsBags32Kg() {
+    return this.fareFamily === this.FARES_FAMILY.PREMIER && this._passengerService.hasPassengerToCheckIn;
   }
 
   get isDisableContinue() {

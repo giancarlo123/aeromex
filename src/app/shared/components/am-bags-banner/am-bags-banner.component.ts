@@ -9,6 +9,7 @@ import {FARES_FAMILY} from "@app/enums";
 export class AmBagsBannerComponent implements OnInit {
   @Input() fareFamily: string;
   @Input() hasBags20Kg: boolean;
+  @Input() showsBags32Kg: boolean;
   image = '';
   text: string;
   constructor() {
@@ -31,6 +32,11 @@ export class AmBagsBannerComponent implements OnInit {
         this.text = `${ translate }premier.normal`
         break;
     }
+  }
+
+  get hasBags32kg() {
+    const isPremier = this.fareFamily == FARES_FAMILY.PREMIER;
+    return isPremier && !this.showsBags32Kg;
   }
 
 }
