@@ -157,6 +157,12 @@
 
 .am-child{
   text-align: end;
-    // margin-top: 15px;
-   // margin-left: 80px;
+  width: 120px;
+  display: flex;
+  align-items: center;
+  margin-left: 10px;
+}
+
+.content-text {
+  height: 100%;
 }
