@@ -176,6 +176,22 @@ export class BagSelectionComponent implements OnInit {
   goToBoardingPassPrinter() {
     this._router.navigate(['/printingBoardinPasses']);
   }
+
+  reemplaceBagsPendingIncludeReedeem(){//funcion temporal para reemplazar el comportamiento de CERT, que le da prioridad a documentar maletas
+    //incluidas o remedidas en caso de dejar maletas por documentar en este estado, al momento de pasar a la vista de pesaje.
+    this.passengerSelected.forEach(passenger=>{
+      let bagsPending = passenger.bagStack.filter(bag=> 
+        (bag.statusBag == StatusBag.INCLUDE || bag.statusBag == StatusBag.REDEEMED) 
+        && (!bag.used && !bag.selected));
+        let bagsRemove = passenger.bagStack.filter(bag=> bag.statusBag == StatusBag.PAID && bag.selected)
+        if(bagsPending?.length > 0 && bagsRemove?.length > 0){
+          for(let i = 0; i< bagsRemove.length; i++){ //solo la cantidad por remover se intercambia
+            bagsPending[i].selected = true;
+          }
+          bagsRemove.forEach(b=> b.selected = false)
+        }
+    });
+  }
   //#endregion Functions internals
 
   //#region Apis
@@ -359,6 +375,7 @@ export class BagSelectionComponent implements OnInit {
           this._router.navigate(['/review-bags/bagSelectionCarryon']);
         }
         else if (this.hasBagsSelected) {
+          this.reemplaceBagsPendingIncludeReedeem();
           this._router.navigate(['/review-bags/luggageWeighing']);
         }
       }
@@ -366,6 +383,7 @@ export class BagSelectionComponent implements OnInit {
         this._router.navigate(['/review-bags/bagSelectionCarryon']);
       }
       else if (this.hasBagsSelected && admin.bagTag && !admin.scale) {
+        this.reemplaceBagsPendingIncludeReedeem();
         this._router.navigate(['/review-bags/luggageWeighing']);
       }
     }
