@@ -3,7 +3,7 @@ import {NgbActiveModal} from "@ng-bootstrap/ng-bootstrap";
 import {GlobalsService} from "@services/globals.service";
 import {PassengerService} from "@services/passenger.service";
 import {FlightSummary, Passenger} from "@app/models";
-import {CHECKIN_STATUS, FARES_FAMILY, TypeBagsWeight} from "@app/enums";
+import {CHECKIN_STATUS, FARES_FAMILY, StatusBag, TypeBagsWeight} from "@app/enums";
 import {SeatMap} from "@models/seatMap.model";
 
 @Component({
@@ -54,10 +54,7 @@ export class FlightDetailModalComponent implements OnInit {
     })
   }
   getBagsCount(passenger: Passenger, type: "25" | "20"): number {
-
-    return passenger.bagsUsed.
-    filter(bag => type === "20"? bag.typeBagWeight === TypeBagsWeight._20KG : bag.typeBagWeight > 3 )
-      .length || 0
+    return passenger.bagStack.filter(b=> b.statusBag === StatusBag.INCLUDE) .length || 0;
   }
 
   getSeat(passenger: Passenger, seatMap: SeatMap = null, segmentCode: string = null): any{

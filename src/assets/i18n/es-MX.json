@@ -313,6 +313,7 @@
     "fightInfo": "Información de Vuelo",
     "infant": "con Infante",
     "whitoutSelection":  "Sin selección",
+    "whitoutBag":  "Sin equipaje documentado",
     "seats": "Asientos"
   },
   "seatReview": {
