@@ -122,7 +122,7 @@ export class EditCartComponent implements OnInit {
         ///maletas normarles
         this._cartService.cleanBagExtraWeight();
         this.cartPnrUpdate(this._cartService.buildCartExtraWeight(this.reservation));
-        this._cartService.removeStackBagsExtraWeight();
+        this.cart = this._cartService.removeStackBagsExtraWeight();
       break;
       case "payment.seat":
         let cartPnr = this._cartService.removeSeatsToCart();

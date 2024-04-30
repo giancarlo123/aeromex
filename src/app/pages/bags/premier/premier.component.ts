@@ -75,6 +75,11 @@ export class PremierComponent implements OnInit {
     return existsBags?.length || 0;
   }
 
+  get hasBagsSelected(){
+    const existsBags = this.passengerSelected.filter(x=> x.bagStack.find(bag=> bag.selected && !bag.used));
+    return existsBags?.length > 0;
+  }
+
   get hasBags25KgNoPaid(){
     const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.typeBagWeight == TypeBagsWeight._25KG && !bag.used && !bag.redeemed && bag.statusBag == StatusBag.TO_PAY));
     return existsBags ? true : false;
