@@ -115,6 +115,7 @@ export class AmSeatPlaneComponent implements OnInit {
 
     }
     else if (seat.choice.subjectToSeatSelectionFee) {
+      this.segmentSelected.seatMap[this.name].choice.currency = this.segmentSelected?.seatSelectionFee
       this.cost = this.segmentSelected?.seatSelectionFee.total;
       this.type = seat.choice.type
     }
