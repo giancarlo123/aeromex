@@ -276,7 +276,7 @@ export class AmSeatPlaneComponent implements OnInit {
 
   validateBenefic(){
     let validate = false
-    if(this.currentPassenger.benefit?._collection?.[0]?.code){
+    if(this.currentPassenger.benefit?._collection?.[0]?.code == 'PLATINUM'){
       validate = true;
     }
     return validate
