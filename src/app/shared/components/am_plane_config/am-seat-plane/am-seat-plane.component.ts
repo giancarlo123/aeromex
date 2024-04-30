@@ -253,7 +253,6 @@ export class AmSeatPlaneComponent implements OnInit {
       complete: () => {
         this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
         this.status = 2
-        this.currentPassenger.seats[this.indexSeat] = this.seatLast
       }
     });
   }
