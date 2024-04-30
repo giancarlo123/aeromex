@@ -28,6 +28,8 @@ export class AmButtonCalendarComponent implements OnInit {
       });
 
     modalRef.result.then((value)=> {
+      console.log('value ', value);
+      
       this.dateSelected = value;
       this.selected.emit(value);
     });

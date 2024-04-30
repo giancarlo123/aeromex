@@ -20,7 +20,7 @@ export class NewFlightComponent implements OnInit {
   ngOnInit() {
     const reservation = this._globalService.getReservation();
 
-    this._iropsService.getPNR(reservation.pnr, reservation.passengers[0].lastName).subscribe((res) => this.dataPNR = res);    
+    this._iropsService.getPNR(reservation?.pnr, reservation?.passengers[0]?.lastName).subscribe((res) => this.dataPNR = res);    
 
     const cartId = this.dataPNR?.cartId || '';
     const details = this._iropsService.getDetails(cartId);

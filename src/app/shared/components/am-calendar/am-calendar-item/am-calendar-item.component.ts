@@ -23,7 +23,9 @@ export class AmCalendarItemComponent implements OnInit {
     this.currentDay = moment(this.currentDate);
   }
 
-  onSelect() {
+  onSelect(e) {
+    console.log('event ', e);
+    
     this.objCalendar.selected = true;
     this.selected.emit(this.objCalendar);
   }
