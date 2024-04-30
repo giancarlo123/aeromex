@@ -53,9 +53,8 @@ appAmInactive="gd"
   [showContinue]="true"
   [showTotal]="bagsToPay"
   [textContinue]="(!showBags25Kg && !hasBags25KgPrePaid && !hasBags20Kg) ? 'continueOrAddBags' : (!showBags25Kg && (hasBags25KgPrePaid || hasBags20Kg)) ? 'continueToBagsPrePaid' : 'continue'"
-
+  [isDisbaleContinue]="showBags25Kg && !hasBagsSelected"
   [totalFooter]="totalAmountBags"
   textOnBack= "goBack"
 >
-<!-- [isDisbaleContinue]="countBagsSelected == 0" -->
 </app-am-footer>

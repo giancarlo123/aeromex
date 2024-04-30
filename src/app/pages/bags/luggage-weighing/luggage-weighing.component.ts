@@ -122,6 +122,14 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
     return total;
   }
 
+  cleanCurrentNumberWeightBag() {
+    this.passengerSelected.map(x => {
+      x.bagStack.filter(bag => bag.selected && bag.used)?.forEach((bag) => {
+        bag.selected = false;
+      });
+    });
+  }
+
   getCurrentPassenger() {
     this.currentPassenger = this.passengerSelected.filter(x => x.bagStack.find(bag => bag.selected && !bag.used))[0];
   }
@@ -245,6 +253,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   }
 
   onBack() {
+    this.cleanCurrentNumberWeightBag();
     const url = this._globalService.hasPremierBags() ? "/review-bags/bagsPremier" : "/review-bags/bagSelection";
     this._router.navigate([url]);
   }
