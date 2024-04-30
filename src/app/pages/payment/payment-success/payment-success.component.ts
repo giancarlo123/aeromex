@@ -144,7 +144,8 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
 
   successDoBagDropOff = (lookUp) => {
     this._passengerService.updateSelectionsPassenger(lookUp);
-    this._router.navigate(['/review-bags/bagSelection']);
+    const url = this._globalService.hasPremierBags() ? "/review-bags/bagsPremier" : "/review-bags/bagSelection";
+    this._router.navigate([url]);
   }
 
   doExtraWeight() {
