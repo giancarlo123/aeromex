@@ -108,8 +108,14 @@ export class AmSeatPlaneComponent implements OnInit {
     if (seat && seat?.choice.currency && seat.choice?.currency.base) {
       this.cost = seat.choice.currency.total
       this.type = seat.choice.type
+      if(this.validateBenefic()){
+        this.cost =  0
+        delete this.segmentSelected.seatMap[this.name].choice.currency
+      }
+
     }
     else if (seat.choice.subjectToSeatSelectionFee) {
+      this.segmentSelected.seatMap[this.name].choice.currency = this.segmentSelected?.seatSelectionFee
       this.cost = this.segmentSelected?.seatSelectionFee.total;
       this.type = seat.choice.type
     }
@@ -249,7 +255,7 @@ export class AmSeatPlaneComponent implements OnInit {
 
   validateWarnings(value) {
     if (value._warnings?._collection?.length > 0) {
-      let [warning] = value._warnings[0];
+      let [warning] = value._warnings._collection;
       this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
       this.status = 2
       this.getAlertWarning(warning)
@@ -266,6 +272,14 @@ export class AmSeatPlaneComponent implements OnInit {
       buttonCopy: 'accept',
       colorFontButton: "white-font"
     }).finally(() => { });
+  }
+
+  validateBenefic(){
+    let validate = false
+    if(this.currentPassenger.benefit?._collection?.[0]?.code == 'PLATINUM'){
+      validate = true;
+    }
+    return validate
   }
 }
 

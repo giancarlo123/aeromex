@@ -39,18 +39,21 @@
       <div class="am-table-row" *ngFor="let passenger of passengers; let iPassenger = index"
         style="margin-bottom: 12px;">
         <div class="am-table-columns-description">
-            <p class="name fs-24px">{{ passenger.displayName | titlecase }}
-              <!-- <span *ngIf="passenger.classificationPaxType == 'CHILD'" class="am-child" > {{ "passengerSelection.passengerButton.minor" | translate}}</span> -->
-            </p>
-            <p class="fs-16px mb-0" *ngIf="passenger.frequentFlyerNumber">
-              {{ 'Frecuent Flyer' }}: {{passenger.frequentFlyerProgramDisplayName}} : {{passenger.frequentFlyerNumber}}
-            </p>
-        </div>
-        <div class="am-table-columns-description am-child align-items-right fs-24px"
-          *ngIf="passenger.classificationPaxType == 'CHILD'">
-          <div class="d-flex flex-column">
-            {{ "passengerSelection.passengerButton.minor" | translate}}
+          <div class="d-flex w-100 justify-content-center align-items-center content-text" >
+            <div class="d-flex flex-column justify-content-center align-items-start content-text" style="max-width: 288px">
+              <p class="name fs-24px">{{ passenger.displayName | titlecase }}
+                <!-- <span *ngIf="passenger.classificationPaxType == 'CHILD'" class="am-child" > {{ "passengerSelection.passengerButton.minor" | translate}}</span> -->
+              </p>
+              <p class="fs-16px mb-0" *ngIf="passenger.frequentFlyerNumber">
+                {{passenger.frequentFlyerProgramDisplayName | loyaltyPrograms }} : {{passenger.frequentFlyerNumber}}
+              </p>
+            </div>
+            <div class=" am-child align-items-right fs-24px content-text"
+                 *ngIf="passenger.classificationPaxType == 'CHILD'">
+              {{ "passengerSelection.passengerButton.minor" | translate}}
+            </div>
           </div>
+
         </div>
         <div class="am-columns-seats d-flex">
           <div class="am-table-column-seat mx-3 fs-22px"

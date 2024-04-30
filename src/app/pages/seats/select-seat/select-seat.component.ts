@@ -73,6 +73,11 @@ export class SelectSeatComponent implements OnInit {
     this.passengerSelect.setPositionCurrentPassenger(0)
     this.reservation = this.global.reservation;
     this.selectedTrip = this.global.getSelectedTrip();
+    this.reservation.segments.forEach((element, index) => {
+      if(element.segmentCode == this.selectedTrip.segmentCode){
+        this.indexSegment = index +1
+      }
+    });
     this.seatMap = this.global.getSeatMapInfo()
     const cartId = this.global.getReservation().flightSummary.cartId;
     this.setSiteMap(cartId);
@@ -158,6 +163,7 @@ export class SelectSeatComponent implements OnInit {
     } else {
       this.passengerSelect.setPositionCurrentPassenger(this.nextPosition)
       this.currentPassenger = this.passengerSelect.getCurrentPassenger();
+      this.loadMapInit()
     }
   }
 
