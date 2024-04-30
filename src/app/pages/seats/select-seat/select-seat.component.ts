@@ -267,20 +267,6 @@ export class SelectSeatComponent implements OnInit {
     return text
   }
 
-  getSeapMap() {
-    const reservation = this.global.getReservation();
-    this.seatsServ.getSeatMap(reservation.flightSummary.cartId).subscribe({
-      next: (response) => {
-        this.global.setSeatMapInfo(response);
-      },
-      error: (error: ErrorInt) => {
-        this.messages.errorMessage({ title: error.error.code, text: error.error.msg })
-      },
-      complete() { }
-    });
-
-  }
-
 }
 
 // todo: Seleccionar diferentes segmetos

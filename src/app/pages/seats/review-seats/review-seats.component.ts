@@ -11,8 +11,8 @@ import { abbreviateString, shortenFfName } from '@app/utils';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiService } from "@services/api.service";
 import { MessagesService } from "@services/messages.service";
-import {AdminService} from "@services/admin.service";
-import {Segment} from "@models/cart/segment.model";
+import { AdminService } from "@services/admin.service";
+import { Segment } from "@models/cart/segment.model";
 import { SeatsService } from "@services/seats.service";
 
 @Component({
@@ -87,7 +87,7 @@ export class ReviewSeatsComponent implements OnInit {
   preparePassengers() {
     const segments = this.reservation.segments;
     this.passengers = this._passengerService.getPassengerSelection();//?.filter(x=> x.checkinSelected && x.isEligibleToCheckin);
-    console.log(' ******************* ',this.passengers)
+    console.log(' ******************* ', this.passengers)
     for (let passenger of this.passengers) {
       passenger.displayName = abbreviateString(passenger.displayName, 26);
       passenger.frequentFlyerProgramDisplayName = shortenFfName(passenger);
@@ -98,7 +98,7 @@ export class ReviewSeatsComponent implements OnInit {
 
   prepareFooter() {
     this.segmentFooterStatus = this.reservation.segments.
-    map((segment, index) => this.disableButton(index))
+      map((segment, index) => this.disableButton(index))
   }
 
   getStatusGlobalSeats() {
@@ -165,17 +165,19 @@ export class ReviewSeatsComponent implements OnInit {
   }
 
   validateTypeSeat(seat, segment) {
-    let seatMaps
-    this.seatMap.forEach(seatMapp => {
-      if (seatMapp.segment.segmentCode == segment.segmentCode) {
-        seatMaps = seatMapp
-      }
-    });
+    let seatIndex = this.validateSeatExist(seat, segment)
+    if (seatIndex == undefined || seatIndex == null) {
+      return ''
+    }
+    let seatMaps = this.validateSegmentExist(segment)
+    if (seatMaps == undefined || seatMaps == null) {
+      return ''
+    }
     let seatDistributionCollection = seatMaps.seatDistributionCollection.seatDistributions
     let response: any
     seatDistributionCollection.map(x => {
       x.columns.map(y => {
-        if (y.code == seatMaps?.seatMap[seat.code]?.column) {
+        if (y.code == seatMaps?.seatMap[seat[seatIndex].code]?.column) {
           response = { code: y.code, type: y.seatCharacteristics }
         }
       })
@@ -184,6 +186,26 @@ export class ReviewSeatsComponent implements OnInit {
       response.type = response.type[0]
     response = this.asignateTypeSeat(response)
     return response
+  }
+
+  validateSeatExist(seat, segment) {
+    let seatIndex
+    seat.forEach((element, index) => {
+      if (element.segmentCode == segment.segmentCode) {
+        seatIndex = index
+      }
+    });
+    return seatIndex
+  }
+
+  validateSegmentExist(segment) {
+    let seatMaps
+    this.seatMap.forEach(seatMapp => {
+      if (seatMapp.segment.segmentCode == segment.segmentCode) {
+        seatMaps = seatMapp
+      }
+    });
+    return seatMaps
   }
 
   asignateTypeSeat(response) {
@@ -207,7 +229,7 @@ export class ReviewSeatsComponent implements OnInit {
     let total = 0
     if (seats != null) {
       seats.forEach(seat => {
-        if(seat.currency){
+        if (seat.currency) {
           total += seat.currency.total
         }
       });
@@ -287,6 +309,38 @@ export class ReviewSeatsComponent implements OnInit {
   toBoardingPassesSuccess(response: BoardingPassResponseInt) {
     this._globalService.setBoardingPassPrinter((response as BoardingPassResponseInt));
     this._router.navigate(['/printingBoardinPasses2']);
+  }
+
+  getCodeSeat(seat, segment, select) {
+    let name = ''
+    let type = ''
+    seat.forEach(element => {
+      if (element.segmentCode == segment.segmentCode) {
+        name = element.code
+        type = element.type
+      }
+    });
+    switch (select) {
+      case 'code':
+        return name
+        break;
+      case 'type':
+        return type
+        break;
+      default:
+        return ''
+        break
+    }
+  }
+
+  getCostSeat(seat, segment, select) {
+    let cost = 0
+    seat.forEach(element => {
+      if (element.segmentCode == segment.segmentCode) {
+        cost = element?.status
+      }
+    });
+    return cost
   }
 
 }
