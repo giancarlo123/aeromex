@@ -294,6 +294,15 @@ export class ApiService {
     return throwError(error);
   }
 
+  updateGender(passengers: Passenger[], cartId) {
+    this._cloudsService.showClouds();
+    return this.http.put<ResponsePNRUdateInt>(`${this.url}/carts/${cartId}`, CartMapper.mapPasengerToRequestGender(passengers))
+      .pipe(map(res=>{
+      this._cloudsService.hideClouds();
+      return res
+    }), catchError(this.handlerError.bind(this)))
+  }
+
   usperson(usPerson,cartId){
     var data = {
       passengers: usPerson
