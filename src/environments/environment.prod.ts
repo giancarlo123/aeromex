@@ -7,12 +7,12 @@ export const environment = {
   //urlApi: 'https://cert-am-kiosk.amlab7.com/checkIn',
   //urlApi: 'https://cert-dev-kiosk.amlab7.com/checkIn',
   /* WEB */
-  urlWeb: 'https://aeromexico.com/',
+  urlWeb: 'https://www.aeromexico.com/',
   //urlWeb: 'https://mad.amlab7.com/',
   /* API WEB */
-  urlApiWeb: 'https://aeromexico.com/api/',
+  urlApiWeb: 'https://www.aeromexico.com/api/',
   //urlApiWeb: 'https://mad.amlab7.com/api/',
-  cmsV2:  'https://aeromexico.com/',
+  cmsV2:  'https://www.aeromexico.com/',
   //cmsV2:  'https://mad.amlab7.com/',
   languages: {
     'es-MX': 'Español',
