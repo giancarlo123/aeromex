@@ -185,10 +185,10 @@ export class BagSelectionComponent implements OnInit {
         && (!bag.used && !bag.selected));
         let bagsRemove = passenger?.bagStack.filter(bag=> bag.statusBag == StatusBag.PAID && bag.selected)
         if(bagsPending?.length > 0 && bagsRemove?.length > 0){
-          for(let i = 0; i< bagsRemove.length; i++){ //solo la cantidad por remover se intercambia
+          for(let i = 0; i< bagsRemove?.length; i++){ //solo la cantidad por remover se intercambia
             bagsPending[i].selected = true;
           }
-          bagsRemove.forEach(b=> b.selected = false)
+          bagsRemove?.forEach(b=> b.selected = false)
         }
     });
   }
