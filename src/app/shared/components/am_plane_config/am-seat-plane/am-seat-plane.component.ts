@@ -42,6 +42,8 @@ export class AmSeatPlaneComponent implements OnInit {
   seatDesc = '';
   segmentSelected: any;
   displayPassengerSelected: Passenger;
+  indexSeat:number
+  seatLast:any
   @ViewChild('popover-body', { static: true, read: ElementRef }) popover: ElementRef<HTMLElement>;
 
   benefits = [
@@ -130,18 +132,19 @@ export class AmSeatPlaneComponent implements OnInit {
   validateCost() {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
     let seatAsignated = this.generateSeatSelected();
-    let indexSeat
+
     let seatName = ''
     // const oldSeat = this.segmentSelected.find(x=>{x.code})
     if (this.currentPassenger.seats.length > 0) {
       this.currentPassenger.seats.forEach((seat, index) => {
         if (seat.segmentCode == this.selectedTrip.segmentCode) {
-          indexSeat = index
+          this.indexSeat = index
           seatName = seat.code
+          this.seatLast = seat;
         }
       });
-      if (indexSeat != undefined) {
-        this.currentPassenger.seats[indexSeat] = seatAsignated
+      if (this.indexSeat != undefined) {
+        this.currentPassenger.seats[this.indexSeat] = seatAsignated
       } else {
         this.currentPassenger.seats.push(seatAsignated)
       }
@@ -244,11 +247,13 @@ export class AmSeatPlaneComponent implements OnInit {
       error: err => {
         this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
         this.status = 2
+        this.currentPassenger.seats[this.indexSeat] = this.seatLast
         this.getAlertWarning(err)
       },
       complete: () => {
         this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
         this.status = 2
+        this.currentPassenger.seats[this.indexSeat] = this.seatLast
       }
     });
   }
@@ -267,6 +272,7 @@ export class AmSeatPlaneComponent implements OnInit {
   }
 
   getAlertWarning(warning){
+    this.currentPassenger.seats[this.indexSeat] = this.seatLast
     this.messages.error({ error: warning }, warning.code, TypesErrors.SEAT_CHANGE_WARN, {
       showButton: true,
       buttonCopy: 'accept',
