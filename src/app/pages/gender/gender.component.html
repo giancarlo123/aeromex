@@ -1,0 +1,54 @@
+<app-navbar
+  [showShortIcon]="true"
+  [showStartOver]="true"
+  [showSkyPriority]="false"
+></app-navbar>
+<div class="AMGender d-flex flex-column">
+  <p class="fs-52px w-100">Actualización de género de pasajeros</p>
+  <app-am-scroll
+  [scrollSpeed]="1.5"
+  >
+    <div class="w-100 AMGender_content" >
+      <table class="w-90">
+        <tr *ngFor="let passenger of passengers">
+          <td class="fs-24px">
+            {{ passenger.displayName | titlecase }}
+          </td>
+          <td>
+            <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
+              <input type="radio" class="btn-check"
+                     [name]="passenger.id" [id]="passenger.id+'F'"
+                     (click)="onSelect(passenger, 'F')"
+              >
+              <label class="btn btn-outline-light fs-24px label-gender" [for]="passenger.id+'F' ">
+                <i class="fa-solid fa-person-dress mx-1"></i>
+                Mujer
+              </label>
+
+              <input type="radio" class="btn-check"
+                     [name]="passenger.id" [id]="passenger.id+'M'"
+                     (click)="onSelect(passenger, 'M')"
+              >
+              <label class="btn btn-outline-light fs-24px label-gender" [for]="passenger.id+'M'">
+                <i class="fa-solid fa-person mx-1"></i>
+                Hombre
+              </label>
+            </div>
+          </td>
+
+        </tr>
+      </table>
+    </div>
+
+  </app-am-scroll>
+
+</div>
+<app-am-footer
+[showBack]="true"
+[showContinue]="true"
+(continue)="onContinue()"
+(back)="onBack()"
+[isDisbaleContinue]="disableForm()"
+>
+
+</app-am-footer>
