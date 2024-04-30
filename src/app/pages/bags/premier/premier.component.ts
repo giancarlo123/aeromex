@@ -163,23 +163,6 @@ export class PremierComponent implements OnInit {
         this._router.navigate(['/review-bags/luggageWeighing']);
       }
     }
-
-    
-
-    /* if (this.existsBagsNotSelected) {
-      //this._globalService.setPassengers(this.passengerSelected);
-      this._router.navigate(['/review-bags/luggageWeighing']);
-    } else if (this.showBags25Kg && this.hasBags25KgNoPaid) {
-      this._router.navigate(['/payment/paymentSelect']);
-    } else if (!this.showBags25Kg) {
-      if (this.hasBags25KgPrePaid || this.hasBags20Kg) {
-        this.showBags25Kg = true;
-      } else {
-        this.openModalPremierDisclaimer(!this.existsBagsNotSelected);
-      }
-    } else {
-      this._router.navigate(['/review-bags/luggageWeighing']);
-    } */
   }
 
   onRules(){
@@ -214,17 +197,5 @@ export class PremierComponent implements OnInit {
         });
     }
   }
-
-  /* openModalPremierConfirm() {
-    const modalRef = this.modalService.open(ConfirmPremierDislaimerComponent,
-      {
-        centered: true,
-        size: 'lg',
-        backdrop : 'static',
-        keyboard : false
-      });
-
-
-  } */
   //#endregion Events
 }

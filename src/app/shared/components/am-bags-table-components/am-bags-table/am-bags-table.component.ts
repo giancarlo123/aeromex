@@ -54,7 +54,6 @@ export class AmBagsTableComponent implements OnInit {
   initPage(){
     if(this.passengers){
       this.getStatusGlobalBags();
-      console.log('++++++++++ ME EJECUTO +++++++++++');
       this.getBagsPrePaid();
     }
   }
@@ -122,8 +121,6 @@ export class AmBagsTableComponent implements OnInit {
     this.bags20KGPaid.forEach((bag) => bag.selected = true);
     this.bags25KGPaid.forEach((bag) => bag.selected = true);
     this.bags32KGPaid.forEach((bag) => bag.selected = true);
-    console.log('bags32KGPaid ', this.bags32KGPaid);
-    
   }
 
   getStatusBagColumnPassenger(passenger:Passenger){
