@@ -108,6 +108,11 @@ export class AmSeatPlaneComponent implements OnInit {
     if (seat && seat?.choice.currency && seat.choice?.currency.base) {
       this.cost = seat.choice.currency.total
       this.type = seat.choice.type
+      if(this.validateBenefic()){
+        this.cost =  0
+        delete this.segmentSelected.seatMap[this.name].choice.currency
+      }
+
     }
     else if (seat.choice.subjectToSeatSelectionFee) {
       this.cost = this.segmentSelected?.seatSelectionFee.total;
@@ -266,6 +271,14 @@ export class AmSeatPlaneComponent implements OnInit {
       buttonCopy: 'accept',
       colorFontButton: "white-font"
     }).finally(() => { });
+  }
+
+  validateBenefic(){
+    let validate = false
+    if(this.currentPassenger.benefit?._collection?.[0]?.code){
+      validate = true;
+    }
+    return validate
   }
 }
 
