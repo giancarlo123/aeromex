@@ -54,7 +54,7 @@ export class BagSelectionComponent implements OnInit {
 
   ngOnInit() {
     this.initPage();
-    if (this.fareFamily === this.FARES_FAMILY.PREMIER) {
+    if (this.fareFamily === this.FARES_FAMILY.PREMIER && this._passengerService.hasPassengerToCheckIn) {
       this.openModalPremierDisclaimer()
     }
 
@@ -76,7 +76,6 @@ export class BagSelectionComponent implements OnInit {
   }
 
   get textContinue() {
-    console.log("[BAGSTOPAY]: ", this.bagsToPay, "[HASPASSENGERTOCHECKIN]: ", this._passengerService.hasPassengerToCheckIn)
     return (this.bagsToPay || this.hasBagsCarryon || this.hasSeatToPay) ? 'footer.continue' : (this._passengerService.hasPassengerToCheckIn ? 'footer.Check-in' : 'footer.continue')
   }
 
@@ -117,7 +116,7 @@ export class BagSelectionComponent implements OnInit {
   }
 
   get showsBags25Kg() {
-    return this.fareFamily !== this.FARES_FAMILY.PREMIER;
+    return this.fareFamily !== this.FARES_FAMILY.PREMIER && this._passengerService.hasPassengerToCheckIn;
   }
 
   get isDisableContinue() {

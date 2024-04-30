@@ -115,8 +115,12 @@ export class AmBagsTableComponent implements OnInit {
 
       this.bags20KGPaid.push(...passenger.bagsPrePaid(TypeBagsWeight._20KG));
       this.bags25KGPaid.push(...passenger.bagsPrePaid(TypeBagsWeight._25KG));
-      this.bags32KGPaid.push(...passenger.bagsPrePaid(TypeBagsWeight._32KG));
+      this.bags32KGPaid.push(...passenger.bagsNotUsed(TypeBagsWeight._32KG));
     });
+    
+    this.bags20KGPaid.forEach((bag) => bag.selected = true);
+    this.bags25KGPaid.forEach((bag) => bag.selected = true);
+    this.bags32KGPaid.forEach((bag) => bag.selected = true);
   }
 
   getStatusBagColumnPassenger(passenger:Passenger){
@@ -128,7 +132,7 @@ export class AmBagsTableComponent implements OnInit {
   }
 
   get isReviewBags(){
-    return !this.isViewPremier && (this.bags20KGPaid?.length > 0 || this.bags25KGPaid?.length > 0 || this.bags32KGPaid?.length > 0) && this.isPremier
+    return !this.isViewPremier && (this.bags20KGPaid?.length > 0 || this.bags25KGPaid?.length > 0) && this.isPremier;
   }
 
   // #endregion Functions internals
