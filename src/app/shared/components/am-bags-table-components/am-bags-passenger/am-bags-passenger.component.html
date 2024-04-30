@@ -21,7 +21,7 @@
     </div>
 
     <p class="AmBagsPassenger-detail-club" *ngIf="passenger?.frequentFlyerNumber">
-      Club Premier: {{ passenger?.frequentFlyerNumber }}
+      {{ passenger?.frequentFlyerProgram | loyaltyPrograms }}: {{ passenger?.frequentFlyerNumber }}
     </p>
   </div>
 </div>

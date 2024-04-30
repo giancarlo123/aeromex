@@ -312,6 +312,7 @@
     "flightInfo": "Flight Information",
     "infant": "with Infant",
     "whitoutSelection": "No selection",
+    "whitoutBag":  "No checked baggage",
     "seats": "Seats"
   },
   "seatReview": {

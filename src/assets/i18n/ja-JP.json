@@ -294,6 +294,7 @@
     "flightInfo": "フライト情報",
     "infant": "幼児と",
     "whitoutSelection": "選択なし",
+    "whitoutBag":  "チェックされた荷物なし",
     "seats": "座席"
   },
   "seatReview": {
