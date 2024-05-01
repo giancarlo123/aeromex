@@ -13,6 +13,7 @@ import {MessagesService} from '@app/services/messages.service';
 import {TranslateService} from '@ngx-translate/core';
 import {PassengerService} from "@services/passenger.service";
 import {TypesErrors} from "@enums/errors.enum";
+import { AdminService } from '@app/services/admin.service';
 
 // import { error } from 'console';
 
@@ -58,6 +59,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   isDisabledContinue = false;
   finalPass: boolean = false;
   skyPriority: boolean = false;
+  testEnable: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -70,7 +72,8 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
     private _passengerService: PassengerService,
     private _cartService: CartService,
     private _bagService: BagsService,
-    private _message: MessagesService
+    private _message: MessagesService,
+    private _admin: AdminService
   ) { }
 
   //#region Functions internals
@@ -95,6 +98,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
     this.passengerSelected = this._passengerService.getPassengerSelectionbycarryon();
     this.passengerSelectedUse = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
+    this.testEnable = this._admin?.admin?.Payment_And_Weighing_Test;
     this.getInitBag();
   }
 

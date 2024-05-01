@@ -48,6 +48,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   textButtonContinue = "CONTINUE";
   scaleEnable =  true;
   skyPriority: boolean = false;
+  testEnable: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -83,6 +84,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
     this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.language = this._traslateService.currentLang;
     this.scaleEnable = this._admin.admin.scale;
+    this.testEnable = this._admin?.admin?.Payment_And_Weighing_Test;
     this.getInitBag();
     this.enableScale();
     this.initListenScale();
