@@ -40,7 +40,7 @@
         </span>
     </div>
 </div>
-<button class="am-close" (click)="handleAddWeight()">
+<button class="am-close" (click)="handleAddWeight()" *ngIf="testEnable">
     <span class="mx-2">
         {{ 'luggageWeighing.getInto' | translate }}
     </span>
