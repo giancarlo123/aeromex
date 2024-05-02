@@ -3,6 +3,7 @@ import { Reservation } from '@app/models';
 import { GlobalsService } from '@app/services/globals.service';
 import { IropsService } from '@app/services/irops.service';
 import moment from 'moment';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-NewFlight',
@@ -14,16 +15,20 @@ export class NewFlightComponent implements OnInit {
   day: any = null;
   dataPNR: any;
   reservation: Reservation;
+  date:any
 
   constructor(
     private _globalService: GlobalsService,
-    private _iropsService: IropsService
-  ) { }
+    private _iropsService: IropsService,
+    private _router: Router
+  ) {
+    this.reservation = this._globalService.getReservation();
+  }
 
   ngOnInit() {
-    this.reservation = this._globalService.getReservation();
 
-    this.day = moment();
+
+    this.day = moment(); 
   }
 
   onSelectDate(daySelected) {
@@ -32,11 +37,27 @@ export class NewFlightComponent implements OnInit {
 
   onContinue() {
     if (this.day) {
-      this._iropsService.getPNR(this.reservation?.pnr, this.reservation?.passengers[0]?.lastName).subscribe((res) => this.dataPNR = res);
-      const cartId = this.dataPNR?.cartId || '';
-      //this._iropsService.getDetails(cartId);
-
-      console.log('dataPNR ', this.dataPNR);
+      this.date =  moment(this.day).format("YYYY-MM-DD");
+       let cityPair = ''
+      this._iropsService.getPNR(this.reservation?.pnr, this.reservation?.passengers[0]?.lastName).subscribe((res) => {
+        cityPair += ''+ this.reservation.flightSummary.departureAirport + '_' + this.reservation.flightSummary.arrivalAirport + '_' + this.date 
+        this.dataPNR = res
+        let validate = false
+        if(this.dataPNR.flightType != 'ONE_WAY'){
+          validate = true
+        }
+        this._iropsService.pnrResponse = {cartId: this.dataPNR.cartId,
+          multiCity: validate,
+          cityPairDates: cityPair,
+          travelers: this.dataPNR.travelersCode ,
+          exchangeType: '' ,
+          store: '' ,
+          language: '' ,
+        
+        }
+        this._router.navigate(['/srIrops/selectNewFlight']);
+      }
+      );   
     }
   }
 }
