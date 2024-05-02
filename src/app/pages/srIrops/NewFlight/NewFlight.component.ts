@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { Reservation } from '@app/models';
 import { GlobalsService } from '@app/services/globals.service';
 import { IropsService } from '@app/services/irops.service';
+import moment from 'moment';
 
 @Component({
   selector: 'app-NewFlight',
@@ -11,6 +13,7 @@ export class NewFlightComponent implements OnInit {
 
   day: any = null;
   dataPNR: any;
+  reservation: Reservation;
 
   constructor(
     private _globalService: GlobalsService,
@@ -18,27 +21,22 @@ export class NewFlightComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    const reservation = this._globalService.getReservation();
+    this.reservation = this._globalService.getReservation();
 
-    this._iropsService.getPNR(reservation?.pnr, reservation?.passengers[0]?.lastName).subscribe((res) => this.dataPNR = res);    
-
-    const cartId = this.dataPNR?.cartId || '';
-    const details = this._iropsService.getDetails(cartId);
-
-    console.log('dataPNR ', this.dataPNR);
-    console.log('details ', details);
+    this.day = moment();
   }
 
   onSelectDate(daySelected) {
-    console.log('daySelected  ', daySelected);
-    
     this.day = daySelected;
   }
 
   onContinue() {
-    console.log('dataPNR ', this.dataPNR);
     if (this.day) {
-      
+      this._iropsService.getPNR(this.reservation?.pnr, this.reservation?.passengers[0]?.lastName).subscribe((res) => this.dataPNR = res);
+      const cartId = this.dataPNR?.cartId || '';
+      //this._iropsService.getDetails(cartId);
+
+      console.log('dataPNR ', this.dataPNR);
     }
   }
 }
