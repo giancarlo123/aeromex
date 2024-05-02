@@ -162,7 +162,7 @@ export class PremierComponent implements OnInit {
       if (this.showBags25Kg && this.hasBags25KgNoPaid) { //1.- revisar maletas por pagar
         this._router.navigate(['/payment/paymentSelect']);
       }else{//maletas por pesar
-        if(this.hasBagsSelected){
+        if(this.hasBagsSelected){ //2.- revisar si hay maletas por pesar
           this.reemplaceBagsPendingIncludeReedeem();
           this._router.navigate(['/review-bags/luggageWeighing']);
         }
