@@ -30,8 +30,9 @@
                   <am-calendar-item
                     [calendar]="day"
                     class="AmCalendar-dayItem"
-                    [currentDate]="currentDate" *ngIf="day"
+                    [currentDate]="currentDate"
                     (selected)="catchDateSelected($event)"
+                    *ngIf="day"
                   ></am-calendar-item>
                 </td>
               </tr>
