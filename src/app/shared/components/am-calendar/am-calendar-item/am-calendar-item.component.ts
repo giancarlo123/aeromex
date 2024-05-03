@@ -20,6 +20,8 @@ export class AmCalendarItemComponent implements OnInit {
   constructor() { }
 
   ngOnInit() {
+    console.log(this.objCalendar);
+    
     this.currentDay = moment(this.currentDate);
   }
 

@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { GlobalsService } from '@app/services/globals.service'
+import { IropsService } from '@app/services/irops.service';
 
 @Component({
   selector: 'app-select-new-flight',
@@ -7,27 +9,31 @@ import { Component, OnInit } from '@angular/core';
 })
 export class SelectNewFlightComponent implements OnInit {
 
-  selectFlight:any
-  constructor() { }
-validatecontinue: boolean = false;
+  selectFlight: any
+  constructor(
+    private _globalService: GlobalsService,
+    private _iropsService: IropsService
+  ) { }
+  validatecontinue: boolean = false;
   ngOnInit(): void {
+    console.log('dentro deee ',this._iropsService.pnrResponse)
     this.selectFlight = [{
-      destination:'MEX', destinationTime: '13:20',origin:'CDG',originTime:'11:30',flight:'AM 223',msg:'Sin escalas, 10h 40m',text : 'Sin costo',check:false
-    },{
-      destination:'MEX', destinationTime: '13:20',origin:'CDG',originTime:'11:30',flight:'AM 223',msg:'Sin escalas, 10h 40m',text : 'Sin costo',check:false
-    },{
-      destination:'MEX', destinationTime: '13:20',origin:'CDG',originTime:'11:30',flight:'AM 223',msg:'Sin escalas, 10h 40m',text : 'Sin costo',check:false
-    },{
-      destination:'MEX', destinationTime: '13:20',origin:'CDG',originTime:'11:30',flight:'AM 223',msg:'Sin escalas, 10h 40m',text : 'Sin costo',check:false
+      destination: 'MEX', destinationTime: '13:20', origin: 'CDG', originTime: '11:30', flight: 'AM 223', msg: 'Sin escalas, 10h 40m', text: 'Sin costo', check: false
+    }, {
+      destination: 'MEX', destinationTime: '13:20', origin: 'CDG', originTime: '11:30', flight: 'AM 223', msg: 'Sin escalas, 10h 40m', text: 'Sin costo', check: false
+    }, {
+      destination: 'MEX', destinationTime: '13:20', origin: 'CDG', originTime: '11:30', flight: 'AM 223', msg: 'Sin escalas, 10h 40m', text: 'Sin costo', check: false
+    }, {
+      destination: 'MEX', destinationTime: '13:20', origin: 'CDG', originTime: '11:30', flight: 'AM 223', msg: 'Sin escalas, 10h 40m', text: 'Sin costo', check: false
     }]
   }
 
-  activecontinue(flight){
-    if(flight.check){
+  activecontinue(flight) {
+    if (flight.check) {
       flight.check = false
       this.validatecontinue = false;
       flight.text = 'Sin costo'
-    }else{
+    } else {
       flight.check = true
       this.validatecontinue = true;
       flight.text = 'Seleccionado'
