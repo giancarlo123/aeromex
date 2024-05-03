@@ -80,36 +80,54 @@ export class InternationFlow {
 
   getRequestCartPnrUpdate(passenger: Passenger, reservation: Reservation): PaxCartPnrUpdate {
     //"dateOfBirth": "2000-11-11",
-
+    let postData
     /* Idea para tratamiento de infante*/
     let id;
     if (passenger.paxType == PAX_TYPE.INFANT) {
       id = (passenger as Infant).adultAssociate.id;
+       postData = {
+        _meta: { class: "CartPNRUpdate" },
+        legCode: reservation.flightSummary.legCode,
+        travelerInfo: {
+          meta: { class: "BookedTravelerUpdateCollection" },
+          _collection: [
+            {
+              meta: { class: "BookedTravelerUpdate" },
+              id: id,
+              isSelectedToCheckin: passenger.checkinSelected,
+              "infant": {
+                "gender": passenger.gender,
+                "dateOfBirth": passenger.dateOfBirth
+              }
+            }
+          ]
+        }
+      }
 
     } else {
       id = passenger.id;
-    }
-
-    let postData: PaxCartPnrUpdate = {
-      _meta: { class: "CartPNRUpdate" },
-      legCode: reservation.flightSummary.legCode,
-      travelerInfo: {
-        meta: { class: "BookedTravelerUpdateCollection" },
-        _collection: [
-          {
-            meta: { class: "BookedTravelerUpdate" },
-            id: id,
-            isSelectedToCheckin: passenger.checkinSelected,
-            gender: passenger.gender,
-            dateOfBirth: passenger.dateOfBirth,
-            countryOfResidence: (passenger.countryOfResidence ? passenger.countryOfResidence : passenger.paxInfo?.passportDocument?.issuingCountryCode),
-            email: (passenger.email ? passenger.email : passenger.paxInfo?.contactInformation?.email),
-            bookingClasses: passenger.bookingClasses,
-            nameRefNumber: passenger.nameRefNumber,
-          }
-        ]
+      postData = {
+        _meta: { class: "CartPNRUpdate" },
+        legCode: reservation.flightSummary.legCode,
+        travelerInfo: {
+          meta: { class: "BookedTravelerUpdateCollection" },
+          _collection: [
+            {
+              meta: { class: "BookedTravelerUpdate" },
+              id: id,
+              isSelectedToCheckin: passenger.checkinSelected,
+              gender: passenger.gender,
+              dateOfBirth: passenger.dateOfBirth,
+              countryOfResidence: (passenger.countryOfResidence ? passenger.countryOfResidence : passenger.paxInfo?.passportDocument?.issuingCountryCode),
+              email: (passenger.email ? passenger.email : passenger.paxInfo?.contactInformation?.email),
+              bookingClasses: passenger.bookingClasses,
+              nameRefNumber: passenger.nameRefNumber,
+            }
+          ]
+        }
       }
     }
+
 
     //destinationAddress
     if (passenger.paxInfo?.destinationAddress) {
@@ -147,15 +165,28 @@ export class InternationFlow {
     }
 
     //travelDocument
-    if (passenger.paxInfo?.passportDocument && passenger.paxInfo?.passportDocument?.passportScanned) {
-      postData.travelerInfo._collection[0].travelDocument = {
-        _meta: { class: "TravelDocument" },
-        documentNumber: passenger.paxInfo?.passportDocument.documentNumber,
-        issuingCountry: passenger.paxInfo?.passportDocument.issuingCountryCode,
-        expirationDate: passenger.paxInfo?.passportDocument.expirationDate,
-        passportScanned: passenger.paxInfo?.passportDocument.passportScanned,
-        nationality: passenger.paxInfo?.passportDocument.nationalityCode
+    if (passenger.paxInfo?.passportDocument) {
+      if(passenger.paxType == PAX_TYPE.INFANT) {
+        postData.travelerInfo._collection[0].infant.travelDocument = {
+          _meta: { class: "TravelDocument" },
+          documentNumber: passenger.paxInfo?.passportDocument.documentNumber,
+          issuingCountry: passenger.paxInfo?.passportDocument.issuingCountryCode,
+          expirationDate: passenger.paxInfo?.passportDocument.expirationDate,
+          passportScanned: passenger.paxInfo?.passportDocument.passportScanned,
+          nationality: passenger.paxInfo?.passportDocument.nationalityCode
+        }
+
+      } else {
+        postData.travelerInfo._collection[0].travelDocument = {
+          _meta: { class: "TravelDocument" },
+          documentNumber: passenger.paxInfo?.passportDocument.documentNumber,
+          issuingCountry: passenger.paxInfo?.passportDocument.issuingCountryCode,
+          expirationDate: passenger.paxInfo?.passportDocument.expirationDate,
+          passportScanned: passenger.paxInfo?.passportDocument.passportScanned,
+          nationality: passenger.paxInfo?.passportDocument.nationalityCode
+        }
       }
+    
     }
 
     //phones
@@ -214,6 +245,23 @@ export class InternationFlow {
         stayDate: passenger.paxInfo.timaticInformation.stayDate,
      */
     if (passenger.paxInfo?.timaticInformation) {
+      if(passenger.paxType == PAX_TYPE.INFANT) { 
+        postData.travelerInfo._collection[0].infant.timaticInfo = {
+          _meta: {class: 'TimaticInfo'},
+          documentType: 1,
+          residencyCountry: passenger.paxInfo.timaticInformation.countryResidenceCode,
+          returnDate: passenger.paxInfo.timaticInformation.stayDate,
+          stayType: 'VACATION'//passenger.paxInfo.timaticInformation.typeStay
+        }
+      } else {
+        postData.travelerInfo._collection[0].timaticInfo = {
+          _meta: {class: 'TimaticInfo'},
+          documentType: 1,
+          residencyCountry: passenger.paxInfo.timaticInformation.countryResidenceCode,
+          returnDate: passenger.paxInfo.timaticInformation.stayDate,
+          stayType: 'VACATION'//passenger.paxInfo.timaticInformation.typeStay
+        }
+      }
       postData.travelerInfo._collection[0].timaticInfo = {
         _meta: {class: 'TimaticInfo'},
         documentType: 1,
