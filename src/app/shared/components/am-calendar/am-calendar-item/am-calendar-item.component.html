@@ -1,7 +1,7 @@
 <button
   class="AmCalendarItem"
   [disabled]="objCalendar.disabled"
-  [ngClass]="{'AmCalendarItem-currentDay': objCalendar.selected || selectDay }"
+  [ngClass]="{'AmCalendarItem-currentDay': objCalendar.selected }"
   (click)="onSelect(objCalendar)"
 >
   <span class="AmCalendarItem-number fs-24px fw-medium-x">
@@ -11,6 +11,6 @@
     alt="arrow"
     class="AmCalendarItem-arrow"
     src="../../../../../assets/images/arrowTrip.svg"
-    *ngIf="objCalendar.selected || selectDay"
+    *ngIf="objCalendar.selected"
   />
 </button>
