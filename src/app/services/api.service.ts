@@ -295,8 +295,10 @@ export class ApiService {
   }
 
   updateGender(passengers: Passenger[], cartId) {
+    const body = CartMapper.mapPasengerToRequestGender(passengers);
+    console.log("[BODY]", body);
     this._cloudsService.showClouds();
-    return this.http.put<ResponsePNRUdateInt>(`${this.url}/carts/${cartId}`, CartMapper.mapPasengerToRequestGender(passengers))
+    return this.http.put<ResponsePNRUdateInt>(`${this.url}/carts/${cartId}`, body)
       .pipe(map(res=>{
       this._cloudsService.hideClouds();
       return res

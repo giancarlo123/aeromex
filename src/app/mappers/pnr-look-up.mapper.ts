@@ -44,6 +44,8 @@ export class PnrLookUpMapper {
             }
             reservation.segments = this.buildFlightSegments(cart, bookedLeg);
             reservation.passengers = this.buildPassengers(cart);
+            //
+            reservation.showGender =  reservation.passengers.filter(p => p.isSelectedToCheckin && (p.gender == null || p.gender == "")).length > 0;
             reservation.apiCart = new CartPNRUpdate({ reservation, apiCart: cart });
             reservation.isStandByBooking = this.isStandByBooking(reservation);
             this.reservations.push(reservation)

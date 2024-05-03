@@ -185,8 +185,6 @@ export class ChoosePassagersComponent implements OnInit {
     }
   }
 
-
-
   navigateToDocv() {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {

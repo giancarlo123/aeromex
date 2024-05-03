@@ -83,6 +83,7 @@ export class CartMapper {
 
   static mapPasengerToRequestGender(passengers: Passenger[]) {
     const selected = passengers.map((p) => {
+    console.log("[PassengerMap]",p);
       return {
       id: p.id,
       isSelectedToCheckin: p.checkinSelected,

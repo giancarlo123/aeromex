@@ -257,7 +257,9 @@ export class ReviewSeatsComponent implements OnInit {
   onBack() {
     if (this.hasPassengerToCheckIn) {
       this._router.navigate(['/choose-passagers']);
-    } else {
+    } else if(this.reservation.flightSummary.isDomestic && this.reservation.showGender){
+      this._router.navigate(['/gender']);
+    } else{
       this._router.navigate(['/menuPassengerSelection']);
     }
   }
