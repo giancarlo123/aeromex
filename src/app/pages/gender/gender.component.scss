@@ -1,0 +1,27 @@
+@import "variables";
+.AMGender {
+  padding: 40px 80px;
+  .AMGender_content {
+    height: 550px;
+    table{
+      tr {
+        border-bottom: 1px solid $white;
+        height: 100px;
+        td:first-child {
+          width: 300px;
+        }
+        td:nth-child(2) {
+
+        }
+      }
+    }
+  }
+}
+
+.label-gender {
+  display: flex;
+  height: 70px;
+  width: 150px;
+  align-items: center;
+  justify-content: center;
+}
