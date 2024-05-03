@@ -207,7 +207,7 @@ export class PremierComponent implements OnInit {
           if (res?.buyMore) {
             this.showBags25Kg = true;
           }else {
-            if (!this.existsBagsNotSelected) {
+            if (this.hasBagsSelected) {
               this._router.navigate(['/review-bags/luggageWeighing']);
             }
           }
