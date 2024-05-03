@@ -135,15 +135,19 @@ export class ImportantInfoComponent implements OnInit {
 
 
   onContinue(): void {
-    const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
-    this._passengerService.setPassengerSelection(passangerList);
-    if (passangerList.length) {
-      if (this.navigateToDocv()) {
-        this._router.navigate(['/pax/scanPassport']);
-      }else if(this.navigateFlowInternational()){
-        this._passengerService.nextPageIntl();
-      }else {
-        this.navigate()
+    if(this.reservation.flightSummary.isDomestic && this.reservation.showGender){
+      this._router.navigate(['/gender']);
+    }else{
+      const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
+      this._passengerService.setPassengerSelection(passangerList);
+      if (passangerList.length) {
+        if (this.navigateToDocv()) {
+          this._router.navigate(['/pax/scanPassport']);
+        }else if(this.navigateFlowInternational()){
+          this._passengerService.nextPageIntl();
+        }else {
+          this.navigate()
+        }
       }
     }
   }
