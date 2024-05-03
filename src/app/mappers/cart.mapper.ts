@@ -28,7 +28,6 @@ export class CartMapper {
     && p.checkinSelected).map(passenger => {
       const isSelectedToCheckin = passengers.find(p =>
       p.id == passenger.id ).checkinSelected
-
       return {
         id: passenger.id,
         isSelectedToCheckin,

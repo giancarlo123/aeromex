@@ -199,6 +199,7 @@ export class GlobalsService {
 
   //set boardingPass
   setBoardingPassPrinter(boardingPassPrinter: BoardingPassResponseInt) { //agregar el tipo de interfaz
+    boardingPassPrinter.value =  boardingPassPrinter.value.filter(x=> x); //se quitan los boardindpass que vengan vacios para que no se contabilicen
     sessionStorage.setItem('boardingPassPrinter', JSON.stringify(boardingPassPrinter));
   }
 
@@ -292,8 +293,8 @@ export class GlobalsService {
     return existsPremierBags ? true : false;
   }
 
-  buildReprintBoardingPassInput() {
-    const passengerIds = this.getPassengers()?.map(x => x.id).filter(id => id != null);
+  buildReprintBoardingPassInput(passengers:Passenger[]) {
+    const passengerIds = passengers?.map(x => x.id).filter(id => id != null);
     return {
       pnrCode: this.reservation.pnr,
       language: this._traslateService.currentLang,
