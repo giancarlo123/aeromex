@@ -4,6 +4,8 @@ import { GlobalsService } from '@app/services/globals.service';
 import { IropsService } from '@app/services/irops.service';
 import moment from 'moment';
 import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import {AdminService} from "@services/admin.service";
 
 @Component({
   selector: 'app-NewFlight',
@@ -16,19 +18,23 @@ export class NewFlightComponent implements OnInit {
   dataPNR: any;
   reservation: Reservation;
   date:any
-
+  language: string = '';
   constructor(
     private _globalService: GlobalsService,
     private _iropsService: IropsService,
-    private _router: Router
+    private _router: Router,
+    private traslateService: TranslateService,
+    private admin: AdminService
   ) {
     this.reservation = this._globalService.getReservation();
+    this.language = this.traslateService.currentLang;
+    this.language = this.language.split('-')[0]
+    console.log(this.traslateService , ' **************** ')
   }
 
   ngOnInit() {
 
-
-    this.day = moment(); 
+    this.day = moment();
   }
 
   onSelectDate(daySelected) {
@@ -39,8 +45,9 @@ export class NewFlightComponent implements OnInit {
     if (this.day) {
       this.date =  moment(this.day).format("YYYY-MM-DD");
        let cityPair = ''
+       const store = this.admin.admin.store.toLowerCase()
       this._iropsService.getPNR(this.reservation?.pnr, this.reservation?.passengers[0]?.lastName).subscribe((res) => {
-        cityPair += ''+ this.reservation.flightSummary.departureAirport + '_' + this.reservation.flightSummary.arrivalAirport + '_' + this.date 
+        cityPair += ''+ this.reservation.flightSummary.departureAirport + '_' + this.reservation.flightSummary.arrivalAirport + '_' + this.date
         this.dataPNR = res
         let validate = false
         if(this.dataPNR.flightType != 'ONE_WAY'){
@@ -50,14 +57,14 @@ export class NewFlightComponent implements OnInit {
           multiCity: validate,
           cityPairDates: cityPair,
           travelers: this.dataPNR.travelersCode ,
-          exchangeType: '' ,
-          store: '' ,
-          language: '' ,
-        
+          exchangeType: 'outbound' ,
+          store: store,
+          language: this.language
+
         }
         this._router.navigate(['/srIrops/selectNewFlight']);
       }
-      );   
+      );
     }
   }
 }
