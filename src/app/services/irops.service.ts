@@ -1,7 +1,9 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
-import { Observable, map } from 'rxjs';
+import { Observable, map ,throwError} from 'rxjs';
+import { CloudsService } from './clouds.service';
+import { catchError } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -20,25 +22,29 @@ export class IropsService {
     'store':string,
     'language':string
   }
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient,private _cloudsService: CloudsService) { }
 
   getPNR(pnr: string, lastName: string): Observable<any> {
+    this._cloudsService.showClouds();
     return this.http.get(`${this.urlIrops}/pnr/exchange/${pnr}?lastName=${lastName}&store=mx&language=es&pos=web&isCheckin=false&isPriorityList=false&isCheckedBags=false`)
       .pipe(
         map(response => {
           // this.response = response
           console.log(' response getPNR ', response);
+          this._cloudsService.hideClouds();
           return response;
-        })
+        }), catchError(this.handlerError.bind(this))
       );
   }
 
   getDetails(cartId: string): Observable<any> {
+    this._cloudsService.showClouds();
     return this.http.get(`${this.urlIrops}/fare/exchange/detailed?cartId=${cartId}&multi-city=false&city-pair-dates=MTY_MEX_2024-04-20&travelers=A1_C0_I0_PH0_PC0&exchangeType=outbound&isSDC=true&store=mx&language=es&pos=web`)
       .pipe(
         map(response => {
+          this._cloudsService.hideClouds();
           return response;
-        })
+        }), catchError(this.handlerError.bind(this))
       );
   }
 
@@ -49,6 +55,11 @@ export class IropsService {
   }
   get pnrResponse(): any {
     return this._pnrResponse;
+  }
+
+  handlerError(error: HttpErrorResponse) {
+    this._cloudsService.hideClouds();
+    return throwError(error);
   }
 
 }
