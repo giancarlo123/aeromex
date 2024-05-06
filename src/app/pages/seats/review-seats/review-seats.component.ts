@@ -296,7 +296,8 @@ export class ReviewSeatsComponent implements OnInit {
 
   toBoardingPasses() {
     // this.toBoardingPassesSuccess({});
-    const postData = this._globalService.buildReprintBoardingPassInput();
+    
+    const postData = this._globalService.buildReprintBoardingPassInput(this.passengers);
     this._apiService.reprintBoardingPasses(postData).subscribe({
       next: this.toBoardingPassesSuccess.bind(this),
       error: (error: ErrorInt) => {
