@@ -80,7 +80,7 @@ export class InternationFlow {
 
   getRequestCartPnrUpdate(passenger: Passenger, reservation: Reservation): PaxCartPnrUpdate {
     //"dateOfBirth": "2000-11-11",
-    let postData
+    let postData:PaxCartPnrUpdate 
     /* Idea para tratamiento de infante*/
     let id;
     if (passenger.paxType == PAX_TYPE.INFANT) {
