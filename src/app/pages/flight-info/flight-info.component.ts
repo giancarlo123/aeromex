@@ -56,8 +56,9 @@ export class FlightInfoComponent implements OnInit {
   @ViewChild('imageRef ', { static: false }) imageRef: ElementRef;
   TimerEnum = TimerEnum;
   boarding: string = null;
-  show24Format: boolean =  environment.show24Format;
-  departureDateTime:Date;
+  show24Format: boolean = environment.show24Format;
+  departureDateTime: Date;
+  skyPriority: boolean = false;
   constructor(
     private router: Router,
     private traslateService: TranslateService,
@@ -73,12 +74,12 @@ export class FlightInfoComponent implements OnInit {
     this.preparePage()
     this.getPassengers(this.global.getPNRLookup());
     this.getSeapMap();
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary);
     this.hasFlightStatus = this.flightStatus;
-
     if (this.hasFlightStatus) {
       let foudDestination = Destinations?.getDestinations()?.find(x => x.cityCode == this.flightSummary.arrivalAirport);
-      this.nameImage = this.loadImageFromCms(foudDestination);
+      this.nameImage = this.flightSummary.arrivalAirport;
       this.enableTSA = false
     }
   }
@@ -89,6 +90,7 @@ export class FlightInfoComponent implements OnInit {
     this.selectedTrip = this.global.getSelectedTrip();
     this.reservation = this.global.reservation;
     this.flightSummary = this.reservation.flightSummary;
+
     /*if ( this.flightSummary.segments.legType !== 'NON-STOP') {
       this.connections = this.connectionCities;
     }*/
@@ -98,13 +100,13 @@ export class FlightInfoComponent implements OnInit {
     let arrival = Airports.findAriportByCode(this.flightSummary.arrivalAirport);
     if (arrival) {
       this.titleDest = arrival.es_MX;
-      this.nameImage = arrival.code + '_large'
+      this.nameImage = arrival.code; /* + '_large' */
       let foudDestination = Destinations.findDestination(arrival.code);
       this.loadImage(foudDestination);
 
       this.flight = `${this.flightSummary.flightNumber}`
       this.showMessageGroudAndTSA()
-      this.boarding =  this.flightSummary.boardingTime;
+      this.boarding = this.flightSummary.boardingTime;
     }
     this.departureDateTime = this.flightSummary.departureDateTime;
     this.status = this.flightSummary.flightStatus.replace('_', ' ')
@@ -132,7 +134,20 @@ export class FlightInfoComponent implements OnInit {
       this.global.setReservation(this.reservation)
       this.router.navigate(['/pax/usPerson/questionUsPerson'])
     } else {
-      this.router.navigate(['/choose-passagers'])
+      if (this.reservation.flightSummary.isDomestic == false) {
+        this.passengersList.forEach(element => {
+          if (element.timaticInfo?.status != "OK TO BOARD") {
+            if (element?.missingCheckinRequiredFields) {
+              element.missingCheckinRequiredFields.push('VISA_REQUIRED')
+              element.internationFlow = new InternationFlow(element.missingCheckinRequiredFields);
+            }
+          }
+        });
+        this.global.setReservation(this.reservation)
+        this.router.navigate(['/choose-passagers'])
+      } else {
+        this.router.navigate(['/choose-passagers'])
+      }
     }
   }
 
@@ -202,15 +217,9 @@ export class FlightInfoComponent implements OnInit {
   }
 
   getSeapMap() {
-    // if ( dataStore.getSeatMapsPromise() != null ) {
-    //   // already made the call for this reservation, don't make it again
-    //   return;
-    // }
-    // will be used on seat review page
-
-    this.seatsServ.getSeatMap(this.global.getPNRLookup()[0].flightSummary.cartId).subscribe({
+    const reservation = this.global.getReservation();
+    this.seatsServ.getSeatMap(reservation.flightSummary.cartId).subscribe({
       next: (response) => {
-        new SeatMap(response[0])
         this.global.setSeatMapInfo(response);
       },
       error: (error: ErrorInt) => {
@@ -218,7 +227,7 @@ export class FlightInfoComponent implements OnInit {
       },
       complete() { }
     });
-    // dataStore.setSeatMapsPromise(seatMapPromise);
+
   }
 
   showMessageGroudAndTSA() {
@@ -319,6 +328,5 @@ export class FlightInfoComponent implements OnInit {
   findPaxMexInternationalDestinatination(passengers: Passenger[]) {
     return !!passengers.find((pax) => pax.travelDocument && pax.travelDocument.nationality === "MX");
   }
-
 
 }

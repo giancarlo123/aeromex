@@ -88,12 +88,13 @@ export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
           console.log('[updateFrequentFlyerNumber]',res);
           // this.router.navigate(['/frequent-flyer'])
           let [warning] = res._warnings._collection;
+ 
           if (warning) {
             this._message.error({
                 error: (warning as ErrorInt)
               },
               warning.code,
-              warning.msg,
+              TypesErrors.FREQUENT_FLIER_ERROR,
               {
                 showButton: true,
               }

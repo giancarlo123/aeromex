@@ -1,3 +1,4 @@
+@import "variables";
 .AMNavbar_header {
   position: absolute;
   top: 0;
@@ -44,9 +45,17 @@
   flex-direction: row;
 }
 
+.AMNavbar_button-resume {
+  background: transparent;
+  color: $white;
+  border: 1px solid $white;
+  border-radius: 100px;
+  padding: 18px 32px;
+}
+
 .AMNavbar_button-startover {
   background: transparent;
-  color: #fff;
+  color: $white;
   border: unset;
 }
 
@@ -64,4 +73,9 @@
 
 .AMNavbar_space {
   height: 101px;
+}
+
+.header-sky-priority {
+  position: relative;
+  left: 50px;
 }

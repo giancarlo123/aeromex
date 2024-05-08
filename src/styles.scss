@@ -209,6 +209,10 @@
   line-height: 74px;
 }
 
+.lh-110px {
+  line-height: 110px;
+}
+
 .bg-am-darkblue {
   background: $blue-dark;
 }
@@ -784,4 +788,9 @@ ngb-progressbar {
   div {
     right: 4%;
   }
+}
+.weather-icon {
+  height: 35px;
+  margin-right: 3px;
+  width: 35px;
 }

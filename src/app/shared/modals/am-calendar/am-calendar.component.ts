@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Calendar } from '@app/interfaces/calendar.interface';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import moment from 'moment';
+import moment, { Moment } from 'moment';
 
 @Component({
   selector: 'am-calendar',
@@ -12,9 +12,11 @@ export class AmCalendarComponent implements OnInit {
 
   calendarMatrix: Calendar[][];
   currentDate: Date;
+  currentDay: Moment;
   currentMonthName: string;
   /* currentYear: number; */
   // months: string[];
+  @Input() daySelected: any;
 
   dayOfMonth: Array<Calendar>;
 
@@ -24,6 +26,7 @@ export class AmCalendarComponent implements OnInit {
   ngOnInit() {
     const today = new Date;
     this.currentDate = today;
+    this.currentDay = moment(); // para 
     const currentMonth = today.getMonth();
     this.currentMonthName = moment().month(currentMonth).format('MMMM');
     /* this.currentYear = currentDate.year(); */
@@ -70,7 +73,7 @@ export class AmCalendarComponent implements OnInit {
     return array.map((m) => {
       if (m) {
         return {
-          selected: this.currentDate == m.toDate(),
+          selected: m.isSame(this.daySelected ?? this.currentDay, 'day'),
           disabled: m.diff(this.currentDate, 'days', false) < 0,
           date: m,
         }
@@ -88,6 +91,12 @@ export class AmCalendarComponent implements OnInit {
     }
 
     return matrix;
+  }
+
+  catchDateSelected(day) {
+    this.daySelected = day;
+
+    this.modal.close(this.daySelected);
   }
 
   onClose() {

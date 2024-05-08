@@ -17,8 +17,8 @@
   "textBaggegeO": "Ontvang 9.600 Aeroméxico Rewards-punten",
   "textBaggegeO2": "Met uw American Express® Aeroméxico Cards-kaart ontvangt u deze en meer voordelen.",
   "textBaggegeO3": "Solliciteer op aeromexico.com/american-express-aeromexico",
-  "textBaggegeO4":"Realiza tu check-in",
-  "getBordeginPass": "Haal je instapkaart",
+  "textBaggegeO4":"Inchecken",
+  "getBordeginPass": "Krijg je boardingpass",
   "chooseLanguage": "Selecteer je taal",
   "findReservation": "Laten we uw reservering zoeken",
   "whereFindReservationCode": "Waar vind ik mijn code?",
@@ -27,14 +27,14 @@
   "searchByDestination": "Zoek op bestemming",
   "searchByPassport": "Zoeken op paspoort",
   "userBoardingPass": "Gebruik uw instapkaart",
-  "searchNow": "Zoek nu",
-  "scanNow": "Scan nu",
-  "findYouPNR": "Zoek uw reserveringscode",
+  "searchNow": "Nu zoeken",
+  "scanNow": "Nu scannen",
+  "findYouPNR": "Vind je reserveringscode",
   "codeConfirmartion": "Bevestigingscode",
-  "pnrCompose": "Het bestaat uit zes (6) karakters.",
-  "ticketCompose": "Het zijn de dertien (13) cijfers van uw reservering.",
+  "pnrCompose": "Deze bestaat uit zes (6) tekens",
+  "ticketCompose": "Het zijn de dertien (13) cijfers van je reservering. ",
   "example": "Voorbeeld",
-  "ticketNumber": "Ticket nummer",
+  "ticketNumber": "Ticketnummer",
   "space": "Ruimte",
   "close": "Sluiten",
   "accept": "Accepteren",
@@ -42,15 +42,17 @@
   "important": "Belangrijk",
   "nextToCounter": "Om uw bagage verder te controleren, gaat u naar de balie.",
   "CONTINUE": "DOORGAAN",
+  "APPLY": "Toepassen",
   "continueCap": "Doorgaan",
   "Total": "Totaal",
   "goBack": "GA TERUG",
   "iAgree": "IK GA AKKOORD",
   "PAY": "BEZAHLEN",
+  "OF": "van",
   "finderpnr":{
     "app": "app",
-    "correo": "Bevestigingsmail",
-    "reservation": "Uw reservatie"
+    "correo": "E-mailadres voor bevestiging",
+    "reservation": "Je reservering"
   },
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Voer uw bestemming, vliegveld of vluchtnummer in",
@@ -58,7 +60,16 @@
     "last_name": "Achternaam"
   },
   "footer": {
-    "Check-in": "Check-in"
+    "Check-in": "Check-in",
+    "back": "GA TERUG",
+    "continue": "GA VERDER",
+    "finish": "AFRONDEN",
+    "changeSeats": "STOEL VERANDEREN",
+    "printingBoardingPasses": "BOARDINGPASS AFDRUKKEN",
+    "docIsCarryOn": "WEEG UW HANDBAGAGE",
+    "keep": "HOUDEN",
+    "print": "BONUS AFDRUKKEN",
+    "finish2": "EINDE"
   },
   "flightInfo": {
     "cancelled": "Deze vlucht is geannuleerd. Vraag om hulp bij een balie van Aeroméxico.",
@@ -254,48 +265,50 @@
   "baggageDropOff": {
     "title": "Je bent klaar!",
     "subtitle": "Geef uw bagage af aan de adviseur<br> die zich in het incheckgedeelte bevindt.<br> <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
-    "documented": "GEDOCUMENTEERDE ZAKKEN",
+    "documented": "INGECHECKTE KOFFERS",
     "final": "EINDBESTEMMING"
   },
   "baggageDropOffCarryOn": {
     "title": "Je bent klaar!",
     "subtitle": "Geef uw bagage af aan de adviseur<br> gelegen in de omgeving van  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
-    "documented": "GEDOCUMENTEERDE ZAKKEN",
+    "documented": "INGECHECKTE KOFFERS",
     "final": "EINDBESTEMMING"
   },
   "frequent-flyer": {
     "listPassenger": {
-      "title": "",
-      "subtitle": "",
-      "header.table.colum1": "",
-      "header.table.colum2": "",
-      "header.table.colum3": "",
-      "no.frequent.flyer.mumber": "",
-      "add": "Toevoegen"
+      "title": "Frequent Flyer-programma",
+      "subtitle": "Kies de passagiers die je wilt invoeren in het Frequent Flyer-programma",
+      "header.table.colum1": "Passagiers",
+      "header.table.colum2": "Frequent Flyer-programma",
+      "header.table.colum3": "Aanpassen",
+      "no.frequent.flyer.mumber": "Er is geen Frequent Flyer-nummer",
+      "add": "Toevoegen",
+      "edit": "BEWERK"
     },
     "detail": {
       "selectFFProgram": "Selecteer het Frequent Flyer Programma",
-      "invalidSelectFFProgram": "",
+      "invalidSelectFFProgram": "Deze informatie is vereist, voer deze in.",
       "enterFFNumber": "Voer het Programmanummer in",
-      "enterFFCorporateNumber": "",
-      "invalidNumber": "",
-      "invalidNumber.5_12_msg": "",
-      "invalidNumber.8_msg": "",
-      "invalidNumber.9_msg": "",
-      "invalidNumber.10_msg": "",
-      "invalidNumber.12_msg": "",
-      "invalidNumber.13_msg": "",
-      "invalidNumber.4_10_msg": "",
-      "invalidNumber.7_8_msg": "",
-      "invalidNumber.8_10_msg": "",
-      "invalidNumber.9_10_msg": "",
-      "invalidNumber.11_19_msg": "",
-      "invalidNumber.2d_9c_msg": ""
+      "enterFFNumberComplete": "Voer uw frequent flyer-nummer in (5 tot 12 cijfers)",
+      "enterFFCorporateNumber": "Geef je bedrijfsnummer op (optioneel)",
+      "invalidNumber": "Onjuist Frequent Flyer Nummer",
+      "invalidNumber.5_12_msg": "5 - 12 cijfers vereist",
+      "invalidNumber.8_msg": "8 cijfers vereist",
+      "invalidNumber.9_msg": "9 cijfers vereist",
+      "invalidNumber.10_msg": "10 cijfers vereist",
+      "invalidNumber.12_msg": "12 cijfers vereist",
+      "invalidNumber.13_msg": "13 cijfers vereist",
+      "invalidNumber.4_10_msg": "4-10 cijfers vereist",
+      "invalidNumber.7_8_msg": "7-8 cijfers vereist",
+      "invalidNumber.8_10_msg": "8-10 cijfers vereist",
+      "invalidNumber.9_10_msg": "9-10 cijfers vereist",
+      "invalidNumber.11_19_msg": "11-19 cijfers vereist",
+      "invalidNumber.2d_9c_msg": "2 karakters en 7 cijfers vereist"
     }
   },
   "bagTagPrintingConfirm": {
     "checkingBags": "{{count}} Gepäckstücke werden eingecheckt",
-    "bags20": "bagage <b>20 KG / 44 JB</b>",
+    "bags20": "Bagage van <b>20 KG / 44 LB</b>",
     "bags25": "bagage <b>25 KG / 55 LB</b>",
     "policybag": "Bagagebeleid"
   },
@@ -324,9 +337,9 @@
   },
   "luggageWeighing": {
     "overweight": "Uw ingecheckte bagage is <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> over het limiet",
-    "extraCost": "Het is noodzakelijk om de kosten van ingecheckte bagage te dekken: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost": "Je moet de kosten van een ingecheckte koffer betalen: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
     "extraCost2": "Het is noodzakelijk om de kosten van ingecheckte bagage te dekken",
-    "documentw": "Gecontroleerde bagage",
+    "documentw": "Ingecheckte bagage van",
     "surface": "Maximaal lineair oppervlak van elk stuk bagage: 158 cm/62 in",
     "kg": "KG",
     "weighing": "Maximaal gewicht van",
@@ -338,25 +351,60 @@
     "oneSentence": "Je koffer heeft <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> overgewicht heeft een prijs <span class='LuggageWeighing-tagYellow2'>{{symbol}}{{cost}}</span>",
     "carryon": " handbagage",
     "measures": "Handbagagekoffers met of zonder wielen waarvan de afmetingen niet groter zijn dan de 55 cm x 40 cm x 25 cm",
-    "needocument": "U moet uw bagage controleren"
+    "needocument": "Je zult je bagage moeten inchecken"
   },
   "home": {
-    "getBordeginPass": "Haal uw instapkaart"
+    "getBordeginPass": "Krijg je boardingpass"
   },
   "menuPassengerSelection": {
     "title": "Wat wil je doen?",
     "printBoardingPass": "Instapkaarten afdrukken",
     "seatSelect": "Selecteer stoelen",
-    "bagSelect": "Bagage controleren of wegen",
+    "bagSelect": "Bagage inchecken of wegen",
     "flyTitle": "Vlucht",
     "boarding": "Benadering"
   },
+  "flightSummary":{
+    "flightResume": "Wat omvat mijn vlucht?",
+    "flightInfo": "Vluchtinformatie",
+    "infant": "met baby",
+    "whitoutSelection": "Geen selectie",
+    "whitoutBag":  "Geen ingecheckte bagage",
+    "seats": "Zitplaatsen"
+  },
   "seatReview": {
+    "benefits" : {
+     "premierOne.0": "180° verstelbare bedstoel",
+     "premierOne.1": "Aangepaste service",
+     "premierOne.2": "Exclusief menu van gerenommeerde chef-koks",
+     "premierOne.3": "Prioriteit tijdens uw reis",
+     "amPlusDesc.0": "Voorrang bij het aan boord gaan van een uitstapplaats",
+      "amPlusDesc.1": "Meer ruimte en comfort",
+      "amPlusDesc.2": "Zitplaats voor de toeristencabine",
+      "preferredDesc.0": "Prioritaire locatie",
+      "preferredDesc.1": "Prioritaire landing",
+      "exitRowDesc": "Meer ruimte tussen de stoelen"
+    },
+    "faresDesc": {
+      "firstClass": "Premiere Cabin",
+      "amPlus": "AM Plus Stoelen",
+      "amPreferred": "AM Stoelen van Voorkeur",
+      "coach": "Coach Cabin",
+      "exitRow": "Nooduitgang"
+    },
+    "errorMsj":{
+      "seat_number_no_longer_available_1": "Stoel",
+      "seat_number_no_longer_available_2": " is niet meer beschikbaar. Selecteer een andere stoel.",
+      "noSeatHeader": "U hebt geen stoelen geselecteerd!",
+      "noSeatMsg": "U hebt uw stoelen zojuist gewist. U kunt nu nieuwe stoelen selecteren, of ze automatisch laten selecteren"
+    },
     "continue_save_time": "Druk op DOORGAAN om tijd te besparen. Wij selecteren de stoel voor u",
     "review_your_seats": "Controleer uw stoelen",
     "select_seats": "Selecteer stoelen",
     "titlePassengers": "Passagiers",
     "titlePrice": "Prijs",
+    "SeatDescription": "Stoel",
+    "type": "Type",
     "withoutSeat": "Zonder stoel",
     "optionBtnSelection": "Selecteer",
     "yourSeatSelection": "Uw keuze van zitplaatsen",
@@ -373,7 +421,13 @@
     "seat_FirstClass": "AM Premier",
     "seat_AmPreferred": "Preferential seating",
     "seat_coach": "Regular seating",
-    "seat_exitRow": "Emergency exit"
+    "seat_exitRow": "Emergency exit",
+    "of" : "van",
+    "subtitleSeat":"Tik op een stoel om deze te selecteren",
+    "subtotal":"Subtotaal",
+    "save&exist":"OPSLAAN EN VERLATEN",
+    "autoSelectSeatsForMe": "SELECTEER AUTOMATISCH VOOR MIJ",
+    "chooseSeatsAgain": "KIES OPNIEUW STOELEN"
   },
   "bagsSelection": {
     "title": "Controleer uw ingecheckte bagage",
@@ -384,7 +438,7 @@
     "carryOnaddLabel": "Voeg +5kg toe",
     "banner": {
       "classic": {
-        "normal": "Koop hier uw <b>bagage van 25 kg</b>. Houd er rekening mee dat handbagage niet kan worden ingecheckt.",
+        "normal": "Koop hier je <b>bagage van 25 kg</b>. Onthoud dat handbagage niet kan worden ingecheckt.",
         "with20kg": "Koop hier uw bagage van 25 kg. Houd er rekening mee dat handbagage niet kan worden ingecheckt.<br>Koffers van 20 kg kunnen alleen via onze digitale kanalen worden gekocht."
       },
       "amplus": {
@@ -413,7 +467,7 @@
         "price": "Prijs"
       },
       "footer-extas": {
-        "redeem": "Algunos pasajeros cuentan con una maleta sin costo de 25 kg. Redímelas ahora."
+        "redeem": "Sommige passagiers mogen gratis een koffer van 25 kg meenemen. Nu verzilveren."
       }
     },
     "bags-payment": {
@@ -451,7 +505,7 @@
         "withoutBaggage": "GA VERDEER ZONDER BAGAGE"
       },
       "footer-extas": {
-        "redeem": "Sommige passagiers krijgen gratis een koffer van 25 kg. Wissel ze nu in."
+        "redeem": "Sommige passagiers mogen gratis een koffer van 25 kg meenemen. Nu verzilveren."
       }
     },
     "detail-bags-weight": {
@@ -490,7 +544,7 @@
   },
   "passengerSelection": {
     "select_pax_checking_in": "Tik op passagiers om ze te selecteren",
-    "add_FF_number": "Agrega número número de viajero frecuente",
+    "add_FF_number": "Frequent flyer-nummer toevoegen",
     "ADD": "Toevoegen",
     "fee": "Tarief",
     "not_eligible": "U kunt niet bij de kiosk inchecken. Ga naar de balie.",
@@ -528,7 +582,7 @@
     "subTitle": "Uw Premier-tarief omvat 2 stuks bagage van 32 kg per passagier. \nVanaf het derde stuk kunnen er alleen koffers van 25 kg worden gekocht.",
     "no": "NEE DANK, DOORGAAN",
     "yes": "JA, KOOP MEER BAGAGE",
-    "total": "Totaal aantal bagage om te controleren",
+    "total": "Totaal aantal koffers om in te checken",
     "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> 32KG</span>"
   },
   "modal20KgOnlyWeb": {
@@ -545,16 +599,16 @@
   "recidivism": {
     "recidivism": "Thuis"
   },
-  "visaInfo": {
+  "visa": {
     "infoPass": "Informatie van",
-    "revInfoVisa": "Controleer de vereiste gegevens en vul deze in.",
+    "revInfoVisa": "Controleer de gegevens en vul de verplichte informatie in",
     "subTitle": "Visuminformatie",
     "checkNotVisa": "Ik heb geen reisvisum",
     "checkVisa": "Ik heb een elektronische eTA-VISUM",
     "type": "Jongen",
     "numberVisa": "Visa nummer",
     "broadcastDate": "Uitzenddatum",
-    "expirationDate": "Uiterste houdbaarheidsdatum",
+    "expirationDate": "Vervaldatum",
     "issuingCity": "Uitgifte stad",
     "destinationCountry": "Land van bestemming"
   },
@@ -584,30 +638,30 @@
     "noMatchResult": "Geen Vereenkomstig Land",
     "issuing": {
       "title": "Land van afgifte paspoort",
-      "subtitle": "Voer het land van afgifte paspoort in",
-      "notice": "Selecteer een van de onderstaande landen van afgifte"
+      "subtitle": "Voer het land van afgifte in",
+      "notice": "Selecteer hieronder het land van afgifte"
     },
     "nacionality": {
       "title": "Nationaliteit",
       "subtitle": "Voer nationaliteit in",
-      "notice": "Selecteer een van de onderstaande nationaliteiten"
+      "notice": "Selecteer hieronder de nationaliteit"
     },
     "country": {
       "title": "Land Van Toepassing Voor VISA",
       "subtitle": "Voer Het Land Voor De VISA In",
       "notice": "Selecteer Hieronder Een Land"
     },
-    "residentie": {
+    "residence": {
       "title": "Land van verblijf",
       "subtitle": "Voer het land van verblijf in",
-      "notice": "Selecteer hieronder uw land van verblijf"
+      "notice": "Selecteer hieronder het land van verblijf"
     }
   },
   "modalSelectRelation": {
     "relatie": {
-      "title": "Type relatie",
-      "subtitle": "Voer het type relatie in",
-      "notice": "Selecteer hieronder het type relatie"
+      "title": "Soort relatie",
+      "subtitle": "Voer het soort relatie in",
+      "notice": "Selecteer hieronder het soort relatie"
     }
   },
   "fouten": {
@@ -636,7 +690,7 @@
     "instappen": "instappen"
   },
   "validationsForms": {
-    "addressMatch": "Voer een correct adres in",
+    "addressMatch": "Voer een juist adres in",
     "cityMatch": "Voer een juiste stad in",
     "dayMatch": "Voer een juiste dag in",
     "dateRequired": "Gelieve een correcte datum in te voeren"
@@ -644,7 +698,8 @@
   "paxForms": {
     "destinationAddress": {
       "addressDestination": "Deze informatie is vereist, voer deze in.",
-      "campoAlfanumerico": "Alfanumeriek veld tussen 1 en 30 tekens",
+      "cityDestination": "Voer een plaats in",
+      "campoAlfanumerico": "Alfanumeriek veld met 1-30 tekens",
       "campoAlfanumerico5": "Nummerveld van 5 tekens",
       "destinationoFAddress": "Adres van bestemming",
       "please_check_info_and_complete_contact": "Geef uw contactgegevens op",
@@ -658,11 +713,13 @@
       "review": "Controleer"
     },
     "residence": {
-      "residence_country": "Land van vestiging"
+      "residence_country": "Land van vestiging",
+      "review": "Controleer",
+      "revInfoVisa": "Controleer de gegevens en vul de verplichte informatie in"
     },
     "contactInformation": {
-      "contactEmail": "Deze informatie is vereist, voer deze in.",
-      "contactPhone": "Deze informatie is vereist, voer deze in."
+      "contactEmail": "Deze informatie is verplicht en moet worden ingevuld",
+      "contactPhone": "Deze informatie is verplicht en moet worden ingevuld"
     },
     "passport": {
         "nationality": "Nationaliteit",
@@ -688,8 +745,8 @@
         "scan_passport": "Paspoort scannen",
         "capture_passport": "Gegevens handmatig invoeren",
         "step-scan-passport": "paspoort scannen",
-        "step-success-scan-passport": "Success",
-        "step-error-scan-passport": "Error",
+        "step-success-scan-passport": "Paspoort geverifieerd",
+        "step-error-scan-passport": "Fout bij het verifiëren van je paspoort",
         "info-success-title": "Paspoort geverifieerd",
         "info-no-verified-title": "Paspoort niet geverifieerd",
         "info-success-content-text": "Je paspoort is gescand en is nu een geverifieerd document ",
@@ -700,7 +757,7 @@
         "info-footer-retry": "OPNIEUW PROBEREN",
         "info-footer-retry-capture": "HANDMATIG INVOEREN",
       "review": "Controleer",
-      "expirationDate": "Uiterste houdbaarheidsdatum",
+      "expirationDate": "Vervaldatum",
       "gender": "Geslacht",
       "male": "Mannelijk",
       "female": "Vrouwelijk",
@@ -711,14 +768,14 @@
     },
     "visa": {
       "infoPass": "Informatie van",
-      "revInfoVisa": "Controleer de vereiste gegevens en vul deze in.",
+      "revInfoVisa": "Controleer de gegevens en vul de verplichte informatie in",
       "subTitle": "Visuminformatie",
       "checkNotVisa": "Ik heb geen reisvisum",
       "checkVisa": "Ik heb een elektronische eTA-VISUM",
       "type": "Jongen",
       "numberVisa": "Visa nummer",
       "broadcastDate": "Uitzenddatum",
-      "expirationDate": "Uiterste houdbaarheidsdatum",
+      "expirationDate": "Vervaldatum",
       "issuingCity": "Uitgifte stad",
       "destinationCountry": "Land van bestemming",
       "emergency_info_mandatory" : "Verplicht"
@@ -780,12 +837,6 @@
       }
     }
   },
-
-
-"visa":{
-
-},
-
   "usPerson": {
     "pleaseCheckInfoComplete": "Please check information and complete any required details below.",
     "havanaMng1":"Travel to Cuba for tourist activities remains prohibited by statute.",
@@ -809,7 +860,8 @@
     "radioYes": "Yes",
     "radioNo": "No",
     "reason": "Een reden kiezen",
-
+    "havanaCheck": "Als staatsburger van of persoon met een permanente verblijfsvergunning in de Verenigde Staten verklaar ik dat het doel van mijn reis naar Cuba plaatsvindt in het kader van een in de CACR goedgekeurde categorie. Ik beschik over de accreditatiedocumenten voor het geval een overheidsinstantie hierom vraagt.",
+    "havanaCheck2":"Hetzelfde antwoord gebruiken voor alle passagiers in de reservering",
     "modal": {
       "title": "Who is considered a U.S. Person?",
       "ok": "UNDERSTOOD"
@@ -819,6 +871,7 @@
   "srIrops": {
     "changeFlight": "Vlucht veranderen",
     "yourItineraryModify": "Je route is gewijzigd",
+    "thanksFor": "Wij waarderen uw begrip.",
     "sorryForInconveniences": "Onze excuses voor het ongemak en bedankt voor je begrip.",
     "protectionItinerary": "We hebben een beschermde route voor je gekozen.",
     "dateFlight": "Datum",
@@ -852,8 +905,11 @@
     "english": "Engels",
     "french": "Frans",
     "ifPreferGoServiceDesk": "Je kunt ook naar de balie gaan als je dat liever doet",
-    "IropsonoElegibleModal.title": "Uw reisschema is geannuleerd",
-    "IropsonoElegibleModal.subTitle": "Om u een nieuwe vlucht toe te wijzen, gaat u naar de balie of neemt u contact op met ons Callcenter op +52 (55) 51334000.",
+    "IropsonoElegibleModal.title": "Je reisroute is geannuleerd",
+    "IropsBannerButton": "Vlucht wijzigen",
+    "IropsBannerChngeYourFlight": "<b>Belangrijk.</b> Als je dat wilt, kun je je vlucht wijzigen",
+    "errorIropsKiosk": "Ga naar de balie om je reservering te beheren of door te gaan met inchecken",
+    "IropsonoElegibleModal.subTitle": "Om je een nieuwe vlucht te kunnen toewijzen, moet je naar de balie gaan of bellen naar ons Call Center op +52 (55) 51334000",
     "yourFlight": "Je vlucht",
     "hasBeenModified": "is gewijzigd",
     "notHasBeenChanges": "is niet gewijzigd",
@@ -877,7 +933,24 @@
 
     "notHaveAvailableFlights": "Op dit moment zijn er helaas geen vluchten beschikbaar om je een nieuwe route toe te wijzen.",
     "toChangeYourFlight": "Ga naar de balie om je vlucht te wijzigen of verder te gaan met inchecken.",
-    "toSelectNewFlight": "Ga naar de balie om een nieuwe vlucht te kiezen."
+    "toSelectNewFlight": "Ga naar de balie om een nieuwe vlucht te kiezen.",
+    "reviewConfirm": {
+      "checkConfirm": "Controleren en bevestigen",
+      "newFlight": "Nieuwe vlucht",
+      "prevFlight": "Vorige vlucht",
+      "hideItinerary": "Route verbergen",
+      "confirmChanges": "Wijzigingen bevestigen",
+      "showItinerary": "Route tonen",
+      "departing": "Vertrekkend",
+      "withOutScales": "Zonder overstappen"
+    },
+    "confirmation": {
+      "itineraryAccepted": "Route geaccepteerd.",
+      "rememberToCheckIn": "Vergeet niet om in te checken op de vluchten van je route.",
+      "flight": "Vlucht",
+      "date": "Datum",
+      "boarding": "Boarding"
+    }
   },
   "errorMsj": {
     "world": "Error",
@@ -920,7 +993,7 @@
     "no" : "Nee",
     "endsession" : "Einde sessie",
     "continue" : "Ga verder",
-
+    "cancel": "Annuleer",
     "static_profile_update": "Statische profielen kunnen niet bewerkt worden",
     "profile_update": "Update profiel mslukt",
     "pinpad-init-fail": "Pinpad kan niet geïnitialiseerd worden.",
@@ -929,7 +1002,10 @@
     "overweight_bag_checkin_error": "Uw koffer heeft overgewicht.  Wilt u het opnieuw proberen? Indien 'Nee', ga naar de balie.",
 
     "email-error": "E-mail is niet verzonden",
-    "baggageOverweightLimit": "Toegestaan maximumgewicht check-in bagage"
+    "baggageOverweightLimit": {
+      "title": "¡Overgewicht limiet!",
+      "description": "Toegestaan maximumgewicht check-in bagage"
+    }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "¡Het spijt ons!",
@@ -947,26 +1023,36 @@
     "en": "En",
     "printingBoardingPasses": "Afdrukken Instapkaarten",
     "count": "van {{total}}",
+    "message": "Vanwege de kenmerken van je reservering vragen we je naar de balie te gaan",
     "drop" : "BAGAGE-AFGIFTE",
     "seat" : "WIJZIG STOEL",
-    "print" : "Afdrukken boarding pass",
+    "print" : "BOARDINGPASS AFDRUKKEN",
     "FINALIZE":"AFRONDEN"
   },
   "payment": {
-    "insertYourCard": "Please insert your card and follow the instructions",
-    "paymentErrorTitle": "Payment refused",
-    "paymentSuccessTitle": "Transaction approved",
-    "paymentSuccessMessage": "You can remove your card. In a few seconds you will be directed to the following screen.",
-    "paymentErrorMessage": "Please verify that the PIN entered is correct.",
-    "confirmYourPurchase": "Confirm your purchase",
-    "selectYourMethodPayment": "Select a payment method",
-    "printingRecipt": "Printing receipt...",
-    "overweightSuccess": "Overweight successfully paid",
-    "overweightregistered": "REGISTERED WEIGHT",
-    "overweightPaid": "OVERWEIGHT PAID",
+    "insertYourCard": "Voer uw kaart in en volg de instructies.",
+    "paymentErrorTitle": "Betaling geweigerd",
+    "paymentSuccessTitle": "Transactie goedgekeurd",
+    "paymentSuccessMessage": "U kunt uw kaart verwijderen. Binnen enkele seconden wordt u doorverwezen naar het volgende scherm.",
+    "paymentErrorMessage": "Controleer of de ingevoerde pincode correct is.",
+    "confirmYourPurchase": "Bevestig uw reservering",
+    "selectYourMethodPayment": "Selecteer uw betaalwijze",
+    "printingRecipt": "Ontvangstbewijs wordt afgedrukt...",
+    "overweightSuccess": "Betaling overgewicht bagage is geslaagd",
+    "overweightregistered": "GEREGISTREERD GEWICHT",
+    "overweightPaid": "OVERGEWICHT BETAALD",
     "bagsTitle":"Extra koffer",
-    "bagsWeight":"Extra weight",
+    "bagsWeight":"Overgewicht",
     "seat": "Stoel"
+  },
+  "cartEdit": {
+    "yourCart": "Jouw winkelwagen",
+    "editYourCart": "Winkelwagen bewerken"
+  },
+  "waitmodal": {
+    "needTime": "Heeft u meer tijd nodig?",
+    "sessionExpired": "Uw sessie verloopt over",
+    "sessionExpired2": "seconden"
   },
   "flightStatus": {
     "on_time": "Op tijd",
@@ -1000,12 +1086,12 @@
     "point3": "3- Zodra het formulier is ingevuld, moet u het aan de balie presenteren."
   },
   "videoScanner": {
-    "wait": "",
-    "scannerPassport": "paspoort scannen",
-    "verifiedPassport": "Success",
-    "errorPassport": "Error",
-    "manualPassport": "",
-    "enterManually": "",
-    "enterError": ""
+    "wait": "Plaats je paspoort boven de lezer in het onderste gedeelte",
+    "scannerPassport": "Paspoort scannen",
+    "verifiedPassport": "Paspoort geverifieerd",
+    "errorPassport": "Fout bij het verifiëren van uw paspoort",
+    "manualPassport": "Je kunt het formulier ook met de hand invullen",
+    "enterManually": "HANDMATIG INVOEREN",
+    "enterError": "OPNIEUW PROBEREN"
   }
 }

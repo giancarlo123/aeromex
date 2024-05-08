@@ -35,7 +35,7 @@ export class LuggageRulesComponent implements OnInit {
     setTimeout(() => {
       let language = this.traslateService.currentLang;
       this.language = language.replace('-', '_')
-      this.cabin = ('Y' === this.selectedTrip.flightSummary._bookingCabin) ? "MAIN" : "PREMIER";
+      this.cabin = ('Y' === this.selectedTrip.flightSummary.bookingCabin) ? "MAIN" : "PREMIER";
       this.selectButton('MEXICO',1);
     }, 100);
     

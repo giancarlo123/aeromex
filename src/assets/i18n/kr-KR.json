@@ -1,6 +1,6 @@
 {
   "CLOSED": "탑승마감",
-  "On Time": "정시 도착",
+  "On Time": "정시에",
   "Delayed": "지연",
   "Cancelled": "취소",
   "Boarding": "탑승 중",
@@ -8,7 +8,7 @@
   "textBaggege": "모든 여행에 추가 여행가방",
   "textBaggege2": "카드로 이 카드와 더 많은 혜택을 받으세요.",
   "textBaggege3": "aeromexico.com/santander에서 신청하세요",
-  "textBaggegeO4":"Realiza tu check-in",
+  "textBaggegeO4":"체크인 하십시오",
   "textBaggegeM": "더 많은 여행, 더 많은 포인트 보너스",
   "textBaggegeM2": "향후 4개월 동안 여행 시 Aeroméxico 리워드 포인트를 최대 50% 더 받으세요.",
   "textBaggegeM3": "자세한 내용은 aeromexico-rewards/bonus-points-rewards에서 확인하세요.",
@@ -18,7 +18,7 @@
   "textBaggegeO": "9,600 Aeroméxico 보상 포인트를 받으세요",
   "textBaggegeO2": "American Express® Aeroméxico 카드 카드로 이 혜택과 더 많은 혜택을 받으세요.",
   "textBaggegeO3": "aeromexico.com/american-express-aeromexico에서 신청하세요",
-  "getBordeginPass": "탑승권 받기",
+  "getBordeginPass": "탑승권을 받으십시오",
   "chooseLanguage": "언어를 선택하세요",
   "findReservation": "예약을 찾아보세요",
   "whereFindReservationCode": "내 코드는 어디서 찾을 수 있나요?",
@@ -29,16 +29,16 @@
   "enterCode": "예약 코드 또는 항공권 번호를 입력하세요.",
   "otherWays": "다른 체크인 방법",
   "searchByDestination": "목적지로 검색",
-  "searchByPassport": "여권으로 검색",
+  "searchByPassport": "여권으로 찾기",
   "userBoardingPass": "탑승권을 사용하세요",
-  "searchNow": "지금 검색",
-  "scanNow": "지금 검색",
-  "findYouPNR": "예약 코드 찾기",
+  "searchNow": "지금 찾으세요",
+  "scanNow": "지금 스캐닝하세요",
+  "findYouPNR": "예약번호를 찾으세요",
   "codeConfirmartion": "확인 코드",
-  "pnrCompose": "6개의 문자로 구성됩니다.",
-  "ticketCompose": "이는 귀하의 예약 번호 13자리입니다.",
+  "pnrCompose": "6개의 글자로 구성되어 있습니다",
+  "ticketCompose": "귀하의 예약번호는 13개의 숫자로 되어 있습니다",
   "example": "예",
-  "ticketNumber": "티켓 번호",
+  "ticketNumber": "티켓번호",
   "space": "스페이스",
   "accept": "수용하다",
   "important": "注意",
@@ -47,8 +47,10 @@
   "continueOrAddBags": "계속하거나 수하물을 추가하십시오",
   "continueToBagsPrePaid": "추가 수하물을 계속하십시오",
   "CONTINUE": "계속하다",
+  "APPLY": "적용하기",
   "continueCap": "계속하다",
   "PAY": "지불하십시오",
+  "OF": "/",
   "Total": "총계",
   "finderpnr":{
     "app": "앱",
@@ -230,7 +232,7 @@
 
   "bagTagPrintingConfirm": {
     "checkingBags": "{{count}} 의 가방을 체크인하다",
-    "bags20": "수하물 <b>20 KG / 44 LB</b>",
+    "bags20": "의 위탁수하물은 20kg/44파운드",
     "bags25": "수하물 <b>25 KG / 55 LB</b>",
     "policybag": "수하물 정책"
   },
@@ -263,7 +265,7 @@
     "overweight": "귀하의 위탁 수하물은 <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> 한계를 넘어서",
     "extraCost": "부치는 수하물 비용을 내셔야 합니다: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
     "extraCost2": "부치는 수하물 비용을 내셔야 합니다",
-    "documentw": "체크한 수하물",
+    "documentw": "위탁수하물",
     "surface": "각 수하물의 최대 직선 면적: 158cm/62인치",
     "kg": "KG",
     "weighing": "표준 백",
@@ -275,23 +277,57 @@
     "oneSentence": "당신의 여행가방에는 <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> 초과 중량, 비용이 들죠 <span class='LuggageWeighing-tagYellow2'>{{symbol}}{{cost}}</span>",
     "carryon": "기내반입물품의 승객 이름",
     "measures": "바퀴가 달렷거나 바퀴가 없는 기내반입이 허용되는 손가방은 55 cm x 40 cm x 25 cm",
-    "needocument": "귀하의 수하물을 등록해야 합니다"
+    "needocument": "수하물을 등록해야 합니다"
   },
   "home": {
-    "getBordeginPass": "탑승권 받기"
+    "getBordeginPass": "탑승권을 받으십시오"
   },
   "menuPassengerSelection": {
     "title": "무엇을 하고자 하십니까?",
     "printBoardingPass": "탑승권 프린트하기",
-    "seatSelect": "좌석 선택",
-    "bagSelect": "수하물을 등록하거나 수하물비용을 납부하십시오",
+    "seatSelect": "좌석을 선택하세요",
+    "bagSelect": "수하물을 등록하시든가 무게를 측정하세요",
     "flyTitle": "비행",
     "boarding": "탑승 중"
   },
+  "flightSummary": {
+    "flightResume": "내 항공편에는 무엇이 포함되어 있나요?",
+    "flightInfo": "항공편 정보",
+    "infant": "유아 동반",
+    "whitoutSelection": "선택 없음",
+
+    "seats": "좌석"
+  },
   "seatReview": {
+    "benefits" : {
+      "premierOne.0": "180° 리클라이닝 침대 시트",
+     "premierOne.1": "맞춤 서비스",
+     "premierOne.2": "유명 셰프의 독점 메뉴",
+     "premierOne.3": "여행 내내 우선 순위",
+     "amPlusDesc.0": "하차 시 경계 우선순위",
+     "amPlusDesc.1": "더 넓은 공간과 편안함",
+     "amPlusDesc.2": "투어리스트 캐빈 앞 좌석",
+     "preferredDesc.0": "우선 위치",
+     "preferredDesc.1": "우선 착륙",
+     "exitRowDesc": "좌석 사이의 공간이 더 넓어졌습니다."
+
+    },
+    "faresDesc": {
+      "firstClass": "프리미에르 선실",
+      "amPlus": "AM Plus 좌석",
+      "amPreferred": "AM Preferred 좌석",
+      "coach": "일반",
+      "exitRow": "출구 좌석줄"
+    },
+    "errorMsj":{
+      "seat_number_no_longer_available_1":"좌석",
+      "seat_number_no_longer_available_2":" 을(를) 더 이상 사용할 수 없습니다. 다른 좌석을 선택해 주십시오.",
+      "noSeatHeader": "좌석을 선택하지 않았습니다!",
+      "noSeatMsg": "좌석을 삭제한 것 같습니다. 지금 직접 새로운 좌석을 선택하거나 당사가 귀하를 위해 좌석을 선택할 수 있습니다."
+    },
     "continue_save_time": "시간을 절약하기 위해 “계속\" 버튼을 누르십시오. 저희가 귀하의 좌석을 정하겠습니다",
     "review_your_seats": "좌석을 확인하십시오",
-    "select_seats": "좌석 선택",
+    "select_seats": "좌석을 선택하세요",
     "titlePassengers": "승객",
     "titlePrice": "가격",
     "withoutSeat": "좌석없음",
@@ -332,7 +368,14 @@
     "SV": "사우디 항공",
     "VN": "베트남 항공",
     "WS": "웨스트제트 항공",
-    "MF": "샤먼 항공"
+    "MF": "샤먼 항공" ,
+    "of" : "~의",
+    "subtitleSeat":"좌석을 탭하여 선택하세요.",
+    "subtotal":"소계",
+    "save&exist":"저장 및 종료",
+    "type": "유형",
+    "autoSelectSeatsForMe": "나를 위한 좌석 자동 선택",
+    "chooseSeatsAgain": "좌석을 다시 선택해 주십시오"
   },
   "bagsSelection": {
     "title": "위탁하신 수하물을 다시 확인하십시요",
@@ -343,7 +386,7 @@
     "carryOnaddLabel": "5kg 중량 추가",
     "banner": {
       "classic": {
-        "normal": "이곳에서 <b>수하물 25kg</b>. 등록하십시오. 기내 휴대 손가방은 부칠 수 없는 점을 명심하십시오.",
+        "normal": "25kg까지 무료로 부칠 수 있는 권리를 구입하세요. 손가방은 부칠 수 없습니다",
         "with20kg": "이곳에서 <b>25kg 수하물</b>. 기내 수하물은 위탁할 수 없다는 점을 기억하세요.<br>20kg 여행가방은 당사 디지털 채널에서만 구매하실 수 있습니다."
       },
       "amplus": {
@@ -368,11 +411,11 @@
         "bags20Kg": "20KG 중",
         "bags25Kg": "25kg 중",
         "bags32Kg": "32KG 중",
-        "bagsPayment": "유급의",
+        "bagsPayment": "대금납부",
         "price": "가격"
       },
       "footer-extas": {
-        "redeem": "일부 승객에게는 25kg의 여행가방이 무료로 제공됩니다. 지금 사용하세요."
+        "redeem": "탑승객중에는 25kg까지 수하물을 부칠 수 있으니, 권한이 있으신 분은 이용하세요"
       }
     },
     "bags-payment": {
@@ -386,7 +429,7 @@
     },
     "bag-status": {
       "none": "---",
-      "include": "포함됨",
+      "include": "수하물이 이미 포함되어 있음",
       "paid": "지불되었음",
       "redeemedAplied": "상환"
     },
@@ -410,7 +453,7 @@
         "withoutBaggage": "백 없이 계속 진행"
       },
       "footer-extas": {
-        "redeem": "일부 승객에게는 25kg의 여행가방이 무료로 제공됩니다. 지금 사용하세요."
+        "redeem": "탑승객중에는 25kg까지 수하물을 부칠 수 있으니, 권한이 있으신 분은 이용하세요"
       }
     },
     "detail-bags-weight": {
@@ -428,12 +471,12 @@
   "fares": {
     "Basic": {
       "fareBasicBenefit": "개인 물품 및 수하물",
-      "fareFamily": "기초적인",
+      "fareFamily": "기본",
       "fareBasicSeat": "유료 좌석 선택"
     },
     "Classic": {
       "fareClassicBenefit": "개인 물품 및 수하물",
-      "fareFamily": "권위 있는",
+      "fareFamily": "클래식",
       "fareClassicSeat": "일반 좌석 선택 포함"
     },
     "AMPlus": {
@@ -483,7 +526,7 @@
     "showSeatMap": "Show Seat Map"
   },
   "validationsForms": {
-    "addressMatch": "정확한 주소를 입력해주세요",
+    "addressMatch": "정확한 주소를 적으세요",
     "cityMatch": "올바른 도시를 입력하세요.",
     "dayMatch": "정확한 날짜를 입력하세요.",
     "dateRequired": "유효한 날짜를 입력해 주십시오."
@@ -491,8 +534,8 @@
   "paxForms": {
     "destinationAddress": {
       "addressDestination": "이 정보는 필수 항목이므로 반드시 기재해 주시기 바랍니다.",
-      "cityDestination": "멕시코의 도시를 입력하세요",
-      "campoAlfanumerico": "1~30자 사이의 영숫자 필드",
+      "cityDestination": "도시 이름을 적으세요",
+      "campoAlfanumerico": "1-30자 사이의 영숫자",
       "campoAlfanumerico5": "5자리 숫자 필드",
       "destinationoFAddress": "목적지 주소",
       "please_check_info_and_complete_contact": "승객 연락처 국가 코드",
@@ -506,20 +549,22 @@
       "review": "검토"
     },
     "contactInformation": {
-      "contactEmail": "이 정보는 필수 항목이므로 반드시 기재해 주시기 바랍니다.",
-      "contactPhone": "이 정보는 필수 항목이므로 반드시 기재해 주시기 바랍니다."
+      "contactEmail": "이 자료가 필요하니 입력해 주세요",
+      "contactPhone": "이 자료가 필요하니 입력해 주세요"
     },
     "residence": {
-      "residence_country": "거주 국가"
+      "residence_country": "거주 국가",
+      "review": "검토",
+      "revInfoVisa": "필요한 자료를 확인하고 모두 적으세요"
     },
     "passport": {
       "indications": "스캐닝만으로 여권자료를 더 빨리, 쉽고 안전하게 입력할 수 있습니다",
       "scan_passport": "여권을 스캐닝하십시오",
       "capture_passport": "수동으로 자료를 입력하십시오",
       "step-scan-passport": "여권 스캐닝",
-      "step-success-scan-passport": "확인된 여권",
-      "step-error-scan-passport": "여권을 확인하는 중에 오류가 발생했습니다.",
-      "info-success-title": "확인된 여권",
+      "step-success-scan-passport": "여권확인",
+      "step-error-scan-passport": "여권확인중 에러발생",
+      "info-success-title": "여권확인",
       "info-no-verified-title": "검색하지 않은 여권",
       "info-success-content-text": "귀하의 여권이 성공적으로 확인되어",
       "info-success-content-text-strong": "귀하의 탑승을 신속하게 할 검증서류가 되었습니다",
@@ -540,17 +585,17 @@
       "female": "여성",
       "ktn": "KTN 번호",
       "date_of_birth": "생년월일",
-      "expirationDate": "비자 발행일"
+      "expirationDate": "만료날짜"
     },
     "visa":{
       "type": "유형",
       "numberVisa": "비자 번호",
       "broadcastDate": "비자 발행일",
-      "expirationDate": "만료일",
+      "expirationDate": "만료날짜",
       "issuingCity": "비자 발급 지역",
       "destinationCountry": "비자 적용 국가 ",
       "infoPass": "검토",
-      "revInfoVisa": "필수 정보를 검토하고 작성해 주세요.",
+      "revInfoVisa": "필요한 자료를 확인하고 모두 적으세요",
       "subTitle": "비자 정보",
       "checkNotVisa": "나는 여행 비자를 제공 할 필요가 없다.",
       "checkVisa": "나는 전자 비자를 가지고있다.eTA",
@@ -563,7 +608,7 @@
     },
     "emergency-contact":{
       "emergency_info_mandatory" : "의무사항",
-      "alfanumerico": "1~30자 사이의 영숫자 필드"
+      "alfanumerico": "1-30자 사이의 영숫자"
     }
   },
 
@@ -577,7 +622,7 @@
       "minor": "체크인됨",
       "bag_document":  "체크한 수하물",
       "bag_document2":  "개 피스가 이미 드롭되었습니다",
-      "no_bag_document": "위탁수하물 없음",
+      "no_bag_document": "위탁수하물이 없음",
       "not_eligible": "발권기에서 체크인할 수 없습니다. 카운터로 이동하십시오.",
       "premiere":  "Premiere",
       "am_plus":  "AM Plus",
@@ -606,11 +651,11 @@
     "subTitle": "프리미어 요금에는 승객 1인당 32kg 수하물 2개가 포함되어 있습니다.\n 세 번째부터는 25kg 캐리어만 구매 가능합니다.",
     "no": "괜찮습니다. 계속 진행하겠습니다",
     "yes": "예, 수하물을 더 구매합니다",
-    "total": "위탁 수하물 총계",
+    "total": "부칠 수하물 총 갯수",
     "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> DE 32KG</span>"
   },
   "modal20KgOnlyWeb": {
-    "message": "20kg 수하물은 아에로멕시코 웹사이트와 앱에서만 구매 가능합니다."
+    "message": "20kg수하물을 부치시려면 아에로멕시코의 웹사이트나 앱에서 권한을 구입하세요"
   },
   "applyForAllPassengers": "모든 승객에게 적용되나요?",
   "scanPassportInfo": {
@@ -623,16 +668,16 @@
   "recidivism": {
     "recidivism": "집"
   },
-  "visaInfo": {
+  "visa": {
     "infoPass": "검토",
-    "revInfoVisa": "필수 정보를 검토하고 작성해 주세요.",
+    "revInfoVisa": "필요한 자료를 확인하고 모두 적으세요",
     "subTitle": "비자 정보",
     "checkNotVisa": "나는 여행 비자를 제공 할 필요가 없다.",
     "checkVisa": "나는 전자 비자를 가지고있다. eTA",
     "type": "유형",
     "numberVisa": "비자 번호",
     "broadcastDate": "비자 발행일",
-    "expirationDate": "비자 발행일",
+    "expirationDate": "만료날짜",
     "issuingCity": "비자 발급 지역",
     "destinationCountry": "비자 적용 국가"
   },
@@ -662,13 +707,13 @@
     "noMatchResult": "일치하는 국가 없음",
     "issuing": {
       "title": "여권 발행 국가",
-      "subtitle": "발행 국가를 입력해 주십시오",
-      "notice": "아래에서 발행 국가를 선택해 주십시오"
+      "subtitle": "발행국 기재",
+      "notice": "아레에 있는 발행국 선택"
     },
     "nacionality": {
       "title": "국적",
-      "subtitle": "국적을 입력해 주십시오",
-      "notice": "아래에서 국적을 선택해 주십시오"
+      "subtitle": "국적 기재",
+      "notice": "아래에 있는 국적 선택"
     },
     "country": {
       "title": "비자 적용 국가 ",
@@ -677,15 +722,15 @@
     },
     "residence": {
       "title": "거주 국가",
-      "subtitle": "거주 국가를 입력해 주십시오",
-      "notice": "아래에서 국가를 선택해 주십시오"
+      "subtitle": "거주 국가명 기재",
+      "notice": "아래에서 거주 국가 선택"
     }
   },
   "modalSelectRelation": {
     "relation": {
-      "title": "관계 유형",
-      "subtitle": "관계 유형을 입력하세요.",
-      "notice": "아래에서 관계 유형을 선택하세요."
+      "title": "가족관계를 입력하십시오",
+      "subtitle": "가족관계를 입력하십시오",
+      "notice": "아래에서 가족관계를 선택하십시오"
     }
   },
   "errors":{
@@ -738,7 +783,8 @@
     "radioYes": "Yes",
     "radioNo": "No",
     "reason": "이유를 선택하세요",
-
+    "havanaCheck": "미국국적자나 미국영주권자, 아에로멕시코의 승객으로, 쿠바로 가는 여행 목적과 관련, CACR에 따라 허가된 범위내에 있으며, 만약 쿠바정부가  추가 서류를 요청하는 경우, 이를 증명할 서류를 가지고 있슴을 선언합니다.",
+    "havanaCheck2":"다음의 승객은 모두 미국인으로 간주합니다",
     "modal": {
       "title": "Who is considered a U.S. Person?",
       "ok": "UNDERSTOOD"
@@ -748,6 +794,7 @@
   "srIrops": {
     "changeFlight": "항공편 변경",
     "yourItineraryModify": "귀하의 일정이 변경되었습니다",
+    "thanksFor": "이해해 주셔서 감사합니다.",
     "sorryForInconveniences": "불편을 끼쳐서 유감이며 귀하의 이해에 감사드립니다",
     "protectionItinerary": "우리는 당신을 보호하기 위한 경로를 선택했습니다",
     "dateFlight": "날짜",
@@ -781,8 +828,12 @@
     "english": "영어",
     "french": "불어",
     "ifPreferGoServiceDesk": "원하시면 카운터로 가십시오",
-    "IropsonoElegibleModal.title": "여행 일정이 취소되었습니다.",
-    "IropsonoElegibleModal.subTitle": "새 항공편을 배정하려면 카운터로 가거나 콜센터 +52 (55) 51334000으로 문의하세요.",
+    "IropsonoElegibleModal.title": "귀하의 일정이 취소되었습니다",
+     "IropsBannerButton": "항공편 변경",
+     "IropsBannerChngeYourFlight": "<b>중요사항.</b> 원하신다면, 귀하의 항공편을 변경할 수 있습니다",
+     "errorIropsKiosk": "예약이나 체크인을 확인하시려면 카우터로 가십시오",
+
+    "IropsonoElegibleModal.subTitle": "새로운 항공편을 찾으시려면 카운터로 가시거나 저희 콜센터 전화 +52 (55)51334000으로 연락하세요",
     "yourFlight": "귀하의 항공편",
     "hasBeenModified": "변경되었습니다",
     "notHasBeenChanges": "변경되지 않았습니다",
@@ -806,7 +857,24 @@
 
     "notHaveAvailableFlights": "현재 귀하의 행선지로 가는 항공편이 없어 유감입니다",
     "toChangeYourFlight": "카운터로 가셔서 귀하의 항공편을 변경하거나 체크인 확인하십시오",
-    "toSelectNewFlight": "새 항공편을 선택하시려면 카운터로 가십시오"
+    "toSelectNewFlight": "새 항공편을 선택하시려면 카운터로 가십시오",
+    "reviewConfirm": {
+      "checkConfirm": "검토하고 확인하기",
+      "newFlight": "새로운 항공편",
+      "prevFlight": "전 항공편",
+      "hideItinerary": "일정표 감추기",
+      "confirmChanges": "변경된 항공편 확인하기",
+      "showItinerary": "显示行程",
+      "departing": "出发",
+      "withOutScales": " 直达"
+    },
+    "confirmation": {
+      "itineraryAccepted": "已接受行程。",
+      "rememberToCheckIn": "请记得为行程中的航班办理登机手续。",
+      "flight": "航班",
+      "date": "日期",
+      "boarding": " 登机"
+    }
   },
   "errorMsj": {
     "world": "오류 발생",
@@ -849,7 +917,7 @@
   "no" : "아니요",
   "endsession" : "세션 종료",
   "continue" : "계속",
-
+  "cancel": "취소",
   "static_profile_update": "고정 프로필을 편집할 수 없습니다.",
   "profile_update": "프로필 업데이트에 실패했습니다.",
   "pinpad-init-fail": "단말기 초기화에 실패했습니다. 다시 시도하십시오.",
@@ -858,7 +926,10 @@
   "overweight_bag_checkin_error": "백이 중량을 초과했습니다.  다시 시도해 주시겠습니까? '아니요'를 선택한 경우, 카운터에 문의하십시오.",
 
   "email-error": "이메일 전송 실패",
-  "baggageOverweightLimit": "체크인할 수 있는 최대 중량은"
+  "baggageOverweightLimit": {
+    "title": "위탁 가능한 최대 무게 초과!",
+    "description": "체크인할 수 있는 최대 중량은"
+  }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "미안합니다",
@@ -876,38 +947,54 @@
     "en": "",
     "printingBoardingPasses": "탑승권 인쇄",
     "count": "/ {{total}}",
-    "message": "예약 특성상 카운터로 직접 오시기 바랍니다.",
+    "message": "귀하의 예약관련, 카운터로 가세요",
     "drop" : "수하물 부치기",
     "seat" :  "좌석 변경",
-    "print" : "탑승권 인쇄",
+    "print" : "탑승건을 프린트하세요",
     "FINALIZE":"마무리"
   },
   "baggageDropOff": {
-    "title": "모두 완료되었습니다!",
+    "title": "다 잘 되었습니다!",
     "subtitle": "어드바이저에게 짐을 맡겨주세요<br> 지역에 위치<br> <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
-    "documented": "위탁수하물 개수",
+    "documented": "위탁 수하물",
     "final": "최종 목적지"
   },
   "baggageDropOffCarryOn": {
-    "title": "모두 완료되었습니다!",
+    "title": "다 잘 되었습니다!",
     "subtitle": "어드바이저에게 짐을 맡겨주세요.<br> 지역에 위치  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
-    "documented": "위탁수하물 개수",
+    "documented": "위탁 수하물",
     "final": "최종 목적지"
   },
   "frequent-flyer":{
     "listPassenger":{
-      "title": "상용 고객 우대 프로그램 선택",
-      "subtitle": "상용고객 프로그램에 참여하고 싶은 승객을 선택하세요",
+      "title": "상용고객 우대프로그램",
+      "subtitle": "상용고객 우대프로그램에 등록하십시오",
       "header.table.colum1": "승객",
-      "header.table.colum2": "상용 고객 우대 프로그램 선택",
-      "header.table.colum3": "수정하다",
-      "no.frequent.flyer.mumber": "상용 고객 번호가 없습니다.",
-      "add": "추가하다"
+      "header.table.colum2": "상용고객 우대프로그램",
+      "header.table.colum3": "변경하기",
+      "no.frequent.flyer.mumber": "상용구객 우대프로그램의 번호가 없습니다",
+      "add": "추가하다",
+      "edit": "편집"
     },
     "detail":{
       "selectFFProgram": "상용 고객 우대 프로그램 선택",
-      "invalidSelectFFProgram": "",
-      "enterFFNumber": "프로그램 번호 입력"
+      "invalidSelectFFProgram": "이 정보는 필수 항목이므로 반드시 기재해 주시기 바랍니다.",
+      "enterFFNumber": "프로그램 번호 입력",
+      "enterFFNumberComplete": "5-12 자릿수 초과",
+      "enterFFCorporateNumber": "귀하의 회사전화 추가 (옵션)",
+      "invalidNumber": "유효하지 않은 상용 고객 우대 번호",
+      "invalidNumber.5_12_msg": "5-12 자릿수 초과",
+      "invalidNumber.8_msg": "8 자릿수 초과",
+      "invalidNumber.9_msg": "9 자릿수 초과",
+      "invalidNumber.10_msg": "10 자릿수 초과",
+      "invalidNumber.12_msg": "12 자릿수 초과",
+      "invalidNumber.13_msg": "13 자릿수 초과",
+      "invalidNumber.4_10_msg": "4-10 자릿수 초과",
+      "invalidNumber.7_8_msg": "7-8 자릿수 초과",
+      "invalidNumber.8_10_msg": "8-10 자릿수 초과",
+      "invalidNumber.9_10_msg": "9-10 자릿수 초과",
+      "invalidNumber.11_19_msg": "11-19 자릿수 초과",
+      "invalidNumber.2d_9c_msg": "2자 및 7 자릿수 초과"
     }
   },
   "footer":{
@@ -916,7 +1003,8 @@
     "continue": "계속",
     "finish": "마무리",
     "changeSeats": "좌석 바꾸기",
-    "printingBoardingPasses": "탑승권 인쇄",
+    "printingBoardingPasses": "탑승건을 프린트하세요",
+    "docIsCarryOn": "수하물 무게 측정",
     "keep": "유지하다",
     "print": "인쇄 영수증",
     "finish2": "완료"
@@ -973,7 +1061,7 @@
   "bannerIropsFlight": {
     "yourFlightWasAffected": "귀하의 항공편이 저희 사정과는 무관한 외부사정으로 인해서 문제가 생겼습니다. 귀하를 위해 <b>다음 항공편을</b> 준비하겠습니다.",
     "continueWithCheckIn": "새로운 일정으로 체크인을 계속 하시든가, 혹은 다른 항공편을 추가비용없이 이용하실 수 있습니다.",
-    "changeFlight": "항공편 바꾸기"
+    "changeFlight": "항공편 변경"
   },
   "importantGua": {
     "titleGua": "과테말라행 항공편 탑승 요건",
@@ -984,12 +1072,12 @@
     "point3": "3- 양식을 작성한 후 카운터에 제시해야 합니다."
   },
   "videoScanner": {
-    "wait": "",
-    "scannerPassport": "여권 스캐닝",
-    "verifiedPassport": "Success",
-    "errorPassport": "Error",
-    "manualPassport": "",
-    "enterManually": "",
-    "enterError": ""
+    "wait": "패스포트를 아래에있는 스캐너에 놓으십시오",
+    "scannerPassport": "여권 스캔 중",
+    "verifiedPassport": "여권확인",
+    "errorPassport": "여권확인중 에러발생",
+    "manualPassport": "손으로 필수 사항을 기재할 수 있습니다",
+    "enterManually": "손으로 기재하세요",
+    "enterError": "다시 시도하세요"
   }
 }

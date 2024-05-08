@@ -72,7 +72,7 @@ export class NoticeBoardingpassComponent implements OnInit{
         });
         if (arrival){
           this.titleDest = arrival.es_MX;
-          this.nameImage = arrival.code+'_large'
+          this.nameImage = arrival.code; /* + '_large' */
           let foudDestination = Destinations.findDestination(arrival.code);
           this.loadImage(foudDestination);
         }
@@ -91,7 +91,7 @@ export class NoticeBoardingpassComponent implements OnInit{
     this.getPassengers(this.global.getPNRLookup());
     this.reservation = this._globalService.getReservation();
     this.flightSummary = this.reservation.flightSummary
-    this.getSeapMap();
+    //this.getSeapMap(); obtner dela fn global
   }
   onContinue(): void {
     //hacer checkin
@@ -156,25 +156,5 @@ export class NoticeBoardingpassComponent implements OnInit{
 
   toggleChecked(){
 
-  }
-
-  getSeapMap(){
-    // if ( dataStore.getSeatMapsPromise() != null ) {
-    //   // already made the call for this reservation, don't make it again
-    //   return;
-    // }
-    // will be used on seat review page
-
-    this.seatsServ.getSeatMap(this.global.getPNRLookup()[0].flightSummary.cartId).subscribe({
-      next: (response) => {
-        new SeatMap(response[0])
-        this.global.setSeatMapInfo(response);
-      },
-      error: (error: ErrorInt) => {
-        this.messages.errorMessage({title: error.error.code, text: error.error.msg})
-      },
-      complete() { }
-    });
-    // dataStore.setSeatMapsPromise(seatMapPromise);
   }
 }

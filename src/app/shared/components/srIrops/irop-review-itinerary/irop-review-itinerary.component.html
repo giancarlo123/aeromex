@@ -1,0 +1,33 @@
+<div class="IropReviewItinerary">
+  <div class="IropReviewItinerary-header" (click)="toggleCollapse()">
+    <div class="IropReviewItinerary-status">
+      <div class="IropReviewItinerary-bullet" [ngClass]="{ 'IropReviewItinerary-bullet--success': type =='new', 'IropReviewItinerary-bullet--warning': type=='old' }">
+      </div>
+      <span class="fs-24px lh-34px fw-medium-x">
+        {{ (type =='new' ? 'srIrops.reviewConfirm.newFlight' : 'srIrops.reviewConfirm.prevFlight') | translate }}
+      </span>
+    </div>
+    <div class="IropReviewItinerary-collapse">
+      <span class="fs-24px lh-34px fw-regular">
+        {{ (isCollapsed ? 'srIrops.reviewConfirm.showItinerary' : 'srIrops.reviewConfirm.hideItinerary') | translate }} 
+        <img alt="" [ngClass]="{ 'rotate': isCollapsed }" src="../../../../../assets/images/arrowUp.svg" />
+      </span>
+    </div>
+  </div>
+  <div class="IropReviewItinerary-body" [class.collapsed]="isCollapsed">
+    <div class="IropReviewItinerary-dateLeave">
+      <span class="fs-24px lh-34px fw-regular">{{ 'Saliendo' | translate }}</span>
+      <span class="fs-36px lh-42px fw-regular">{{ 'Lun. 25 may.' }}</span>
+    </div>
+    <div class="IropReviewItinerary-route">
+      <app-am-flight-itinerary
+        [segments]="segments"
+        [showDuration]="false"
+      ></app-am-flight-itinerary>
+    </div>
+    <div class="IropReviewItinerary-information">
+      <span class="fs-24px lh-30px fw-regular">{{ 'AM 223' }}</span>
+      <span class="fs-24px lh-30px fw-regular">{{ 'Sin escalas, 10h 40m' }}</span>
+    </div>
+  </div>
+</div>

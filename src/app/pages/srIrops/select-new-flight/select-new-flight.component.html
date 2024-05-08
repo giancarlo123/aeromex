@@ -1,5 +1,5 @@
-<app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
-<div class="SelectNewFlight">
+<app-navbar [showStartOver]="true" [showShortIcon]="true" style="background: #020C41 !important;"></app-navbar>
+<div class="SelectNewFlight" style="background: #020C41 !important;">
   <div class="SelectNewFlight-header text-am-white">
     <span class="NewFlight-title fs-42px lh-52px fw-medium-x">
       {{ 'Elige tu nuevo vuelo' }} {{ 'MEX' }}
@@ -48,7 +48,7 @@
             {{ flight.msg }}
           </span>
         </div>
-        <button class="am-close" (click)="activecontinue(flight)">
+        <button class="am-close" (click)="activecontinue(flight)" [ngClass]="{'am-close':flight.check == false , 'am-close-check':flight.check == true}">
           <!-- <span class="mx-2"> -->
             {{ flight.text }}
           <!-- </span> -->
@@ -60,4 +60,4 @@
   </div>
 </div>
 
-<app-am-footer  *ngIf="validatecontinue" [showBack]="true" [showContinue]="true" textContinue="continue" textOnBack="goBack"></app-am-footer>
+<app-am-footer  *ngIf="validatecontinue" [showBack]="true" [showContinue]="true" textContinue="continue" textOnBack="goBack" style="background: #020C41 !important;"></app-am-footer>

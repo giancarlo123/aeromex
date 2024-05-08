@@ -44,30 +44,30 @@ export class SeatMapsMapper {
       seatDistributionCollection:leg.seatDistributionCollection
     };
     for (let index = 0; index < sections.length; index++) {
-      this.parseSection(sections[index], seatMap, sectionInfo,index);
+      this.parseSection(sections[index], seatMap, sectionInfo,index, seatMaps[legIndex]);
     }
   }
 
-  private static parseSection(section, seatMap, sectionInfo,index) {
+  private static parseSection(section, seatMap, sectionInfo,index, seatMapInfo) {
     let sectionCode = this.convertSectionCode(section);
      sectionInfo[index] = section;
     let rows = section.rows._collection;
 
     for (let index = 0; index < rows.length; index++) {
       let isFirstRowOfSection = (index == 0);
-      this.parseRow(rows[index], sectionCode, seatMap, isFirstRowOfSection);
+      this.parseRow(rows[index], sectionCode, seatMap, isFirstRowOfSection, seatMapInfo);
     }
   }
 
-  private static parseRow(row, sectionCode, seatMap, isFirstRowOfSection) {
+  private static parseRow(row, sectionCode, seatMap, isFirstRowOfSection, seatMapInfo) {
     let seats = row.seats._collection;
 
     for (let index = 0; index < seats.length; index++) {
-      this.parseSeat(seats[index], sectionCode, seatMap, isFirstRowOfSection);
+      this.parseSeat(seats[index], sectionCode, seatMap, isFirstRowOfSection,seatMapInfo);
     }
   }
 
-  private static parseSeat(seat, sectionCode, seatMap, setSectionInfo) {
+  private static parseSeat(seat, sectionCode, seatMap, setSectionInfo , seatMapInfo) {
     let seatId = seat.code;
     seatMap[seatId] = seat;
     seat.seatId = seatId;
@@ -76,7 +76,11 @@ export class SeatMapsMapper {
     seat.currentAssigned = false;
     if(seat.choice.currency){
       seat.cost = seat.choice.currency.base;
-    }else{
+    }
+    else if ( seat.choice.subjectToSeatSelectionFee) {
+      seat.cost = seatMapInfo.seatSelectionFee.total;
+    }
+    else{
       seat.cost = 0;
     }
 

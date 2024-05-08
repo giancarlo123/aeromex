@@ -18,10 +18,10 @@ import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import { AdvertisingService } from '@app/services/advertising.service';
 import packageJson from 'package.json';
 import { TimerEnum } from '@app/enums/timer.enum';
-import { IropsService } from '@app/services/irops.service';
 import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 import {ModalDisclaimerUSPersonComponent} from "@modals/modal-disclaimer-usperson/modal-disclaimer-usperson.component";
 import {AdminService} from "@services/admin.service";
+import {FlightDetailModalComponent} from "@modals/flight-detail-modal/flight-detail-modal.component";
 import { FullStoryService } from '@app/services/fullStory.service';
 
 @Component({
@@ -59,8 +59,8 @@ export class InitialComponent implements OnInit, OnDestroy {
     private _passportReaderServ: PassportReaderDeviceService,
     private _lookUpPnrService: LookUpPnrService,
     private _advertising: AdvertisingService,
-    private _iropsServ: IropsService,
     private _admin:  AdminService,
+    //private modalService: NgbModal
     private _fullStoryService: FullStoryService
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
@@ -69,18 +69,7 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this._iropsServ.getExchanges().subscribe({
-      next: (res) => {
-        console.log('resp Irops Service ', res);
-      },
-      error: (err) => {
-        console.log('error Irops Service ', err);
-      },
-      complete: () => {
-        console.log('finaliza Irops Service');
-      }
-    });
-
+    this._globalService.clearSesionStorage();
 
     this._globalService.isMultiFlights = false;
     this._globalService.language$.subscribe( {

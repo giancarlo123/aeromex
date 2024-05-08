@@ -32,6 +32,7 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
   subs: Subscription[] = [];
   typePaymentCard: string;
   previousUrl: string = null;
+  skyPriority: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -61,6 +62,7 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
     this.reservation = this._globalService.getReservation();
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.cart = this._cartService.getCart();
     this.sendCartPurcharse();
     this.enablePaymentDevice();
@@ -116,7 +118,6 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
         this.sendCarryOnExraWeight();
         break;
       case TYPE_CART_PURCHARSE.ONLY_SEATS:
-        // this.sendSeatsToCart();
         break;
       case TYPE_CART_PURCHARSE.SEATS_AND_BAGS:
         this.sendBagsToCart();
@@ -149,8 +150,12 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
         this.cartPnrUpdate(this._cartService.buildCartBags());
         break;
       case TYPE_CART_PURCHARSE.EXTRA_WEIGHT:
+        ///maletas normales
+        this._cartService.cleanBagExtraWeight();
         this.cartPnrUpdate(this._cartService.buildCartExtraWeight(this.reservation));
         this._cartService.removeStackBagsExtraWeight();
+        //maletas carryon
+        this._cartService.removeStackBagsToPayCarryOn();
         break;
       case TYPE_CART_PURCHARSE.EXTRA_WEIGHT_CARRY_ON:
         this.cartPnrUpdate(this._cartService.buildCarryOnExraWeight(this.reservation));

@@ -4,7 +4,8 @@
 'amplusmodal': classType === 'AM_PLUS',
 'preferredmodal': classType === 'PREFERRED',
 'coachgenmodal': classType === 'COACH',
-'exitmodal': classType === 'EXIT_ROW'
+'exitmodal': classType === 'EXIT_ROW',
+'eseatRed':isSelected
 }">
     <div class="am-popover-header-seat">
       <div class="am-popover-selectionFor-seat fs-18px text-am-white">
@@ -19,7 +20,7 @@
         {{ name }}
       </div>
       <div class="fs-18px opacity-60">
-        <span> Asientos {{type}} </span>
+        <span> {{ seatDesc | translate}} </span>
       </div>
     </div>
     <div class="am-popover-footer-seat">
@@ -30,27 +31,36 @@
       </div>
       <div class="am-popover-button-seat" (click)="validateCost()">
         <button class="am-button-seat text-am-white-seat rounded-pill fs-20px bg-red border-0" (click)="validateCost()" style="color: white;">
-          {{cost | currency}}
+          <span *ngIf="cost > 0">{{cost | currency}}</span>
+          <span *ngIf="cost == 0">{{'seatReview.optionBtnSelection' | translate}}</span>
         </button>
       </div>
     </div>
   </div>
 </ng-template>
-<div [ngClass]="{
+
+<div [ngbPopover]="status !== 2?popContent:null" [popoverClass]="asignateClass()" [ngClass]="{
 'palinbnt': classType === 'FIRST_CLASS'  && (column === 'D' || column === 'G' || column === 'E'),
+'palinbntC': classType === 'FIRST_CLASS'  && (column === 'C'),
+'palinbntC1': classType === 'FIRST_CLASS'  && column === 'C' && row === '1',
 'palinbntJ': classType === 'FIRST_CLASS'  && (column === 'J'),
 'palibntD8': classType === 'FIRST_CLASS' && row === '8' && column === 'J',
 'palinbntrow5': classType === 'FIRST_CLASS' && column === 'D' && row === '5',
 'aalinbnt': classType === 'AM_PLUS'  && (column === 'D' || column === 'G'),
+'aalinbntC': classType === 'AM_PLUS'  && column === 'C',
 'pralinbnt': classType === 'PREFERRED'  && (column === 'D' || column === 'G'),
 'pralinbntG': classType === 'PREFERRED'  && column === 'G' && row === '25',
+'pralinbntC': classType === 'PREFERRED'  && column === 'C',
 'calinbntrowsep': classType === 'COACH' && column === 'D' && row === '33',
+'calinbntC': classType === 'COACH'  && column === 'C',
 'calinbnt': classType === 'COACH'  && (column === 'D' || column === 'G'),
 'calinbntDG': classType === 'COACH' && (column === 'D' || column === 'G') && row === '39',
 'calinbntD': classType === 'COACH' && column === 'D' && row === '40',
-'ealinbnt': classType === 'EXIT_ROW'  && (column === 'D' || column === 'G')
+'ealinbnt': classType === 'EXIT_ROW'  && (column === 'D' || column === 'G'),
+'ealinbntC': classType === 'EXIT_ROW'  && column === 'C',
+'calinbnt34': classType === 'COACH' && column === 'D' && row === '34'
 }">
-  <button type="button" class="am-seat Center"  [popoverClass]="asignateClass()" [ngbPopover]="popContent" [disabled]="status == 2"   [ngClass]="{
+  <button type="button" class="am-seat Center" [disabled]="status == 2"   [ngClass]="{
 'pseatL': classType === 'FIRST_CLASS' && (column === 'A' || column === 'C' || column === 'E'),
 'pseatLF': classType === 'FIRST_CLASS' && (column === 'F'),
 'pseatRR': classType === 'FIRST_CLASS' && (column === 'D' ||column === 'J'),
@@ -58,17 +68,27 @@
 'aseatL': classType === 'AM_PLUS' && (column === 'A' || column === 'D' || column === 'G'),
 'aseatC': classType === 'AM_PLUS' && (column === 'B' || column === 'E' || column === 'H'),
 'aseatR': classType === 'AM_PLUS' && (column === 'C' || column === 'F' || column === 'J'),
+'aseatL90': classType === 'AM_PLUS' && (column === 'A' || column === 'C'),
+'aseatR90': classType === 'AM_PLUS' && (column === 'B' || column === 'D'),
 'prseatL': classType === 'PREFERRED' && (column === 'A' || column === 'D' || column === 'G'),
 'prseatC': classType === 'PREFERRED' && (column === 'B' || column === 'E' || column === 'H'),
 'prseatR': classType === 'PREFERRED' && (column === 'C' || column === 'F' || column === 'J'),
+'prseatL90': classType === 'PREFERRED' && (column === 'A' || column === 'C'),
+'prseatR90': classType === 'PREFERRED' && (column === 'B' || column === 'D'),
 'cseatL': classType === 'COACH' && (column === 'A' || column === 'D' || column === 'G'),
 'cseatC': classType === 'COACH' && (column === 'B' || column === 'E' || column === 'H'),
 'cseatR': classType === 'COACH' && (column === 'C' || column === 'F' || column === 'J'),
+'cseatL90': classType === 'COACH' && (column === 'A' || column === 'C'),
+'cseatR90': classType === 'COACH' && (column === 'B' || column === 'D'),
 'eseatL': classType === 'EXIT_ROW' && (column === 'A' || column === 'D' || column === 'G'),
 'eseatC': classType === 'EXIT_ROW' && (column === 'B' || column === 'E' || column === 'H'),
 'eseatR': classType === 'EXIT_ROW' && (column === 'C' || column === 'F' || column === 'J'),
-'seatop': status == 2
+'eseatL90': classType === 'EXIT_ROW' && (column === 'A' || column === 'C'),
+'eseatR90': classType === 'EXIT_ROW' && (column === 'B' || column === 'D'),
+'seatop': status == 2 && !isSelected,
+'eseatRed':isSelected
+
 }">
-    {{column}}
+    <span [ngClass]="{'z-index-10': isSelected}">{{isSelected ? (displayPassengerSelected | nameinitials ): column }}</span>
   </button>
 </div>

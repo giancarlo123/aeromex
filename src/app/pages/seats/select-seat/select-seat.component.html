@@ -4,7 +4,8 @@
     <div class="header bg-white am-main-size">
       <div class="px-2 am-header-class">
         <div class="d-flex">
-          <div class="nav-counter"> {{indexSegment}} de {{reservation.segments.length}} </div>
+          <div class="nav-counter"> {{indexSegment}} {{ 'seatReview.of' | translate}} {{reservation.segments.length}}
+          </div>
           <div class="nav-trip"> {{selectedTrip.departureAirport}} -> {{selectedTrip.arrivalAirport}}</div>
           <div class="px-2 header-picker border-am-left">
             <a class="button-picker" (click)="validateShowDiv('nav')" data-bs-toggle="collapse" role="button" href="#id"
@@ -21,20 +22,9 @@
       data-parent="#rateBox">
       <div class="am-content-options" *ngFor="let reservatio of reservation.segments; let i = index">
         <div class="d-flex am-nav-div">
-          <div class="nav-counter"> {{i+1}} de {{reservation.segments.length}} </div>
+          <div class="nav-counter"> {{i+1}} {{ 'seatReview.of' | translate}} {{reservation.segments.length}} </div>
           <div class="nav-trip"> {{reservatio.departureAirport}} -> {{reservatio.arrivalAirport}}</div>
         </div>
-
-        <!-- <div class="d-flex am-nav-div">
-          <div class="nav-counter"> 2 of 3 </div>
-          <div class="nav-trip"> CUN -> MEX</div>
-        </div>
-
-        <div class="d-flex am-nav-div">
-          <div class="nav-counter"> 3 of 3 </div>
-          <div class="nav-trip"> MEX -> MTY</div>
-        </div> -->
-
       </div>
     </div>
   </div>
@@ -59,25 +49,27 @@
 </nav>
 
 
-<section class="am-seat-view">
-  <!--<div id="airplane" #airplane> -->
-  <div [ngClass]="{
-          'Plane-B737-180': airplane === 'P180',
-          'Plane-B737-166': airplane === 'P166',
-          'Plane-B737-9': airplane === 'P7379',
-          'Plane-EMB190': airplane === 'PE190',
-          'Plane-B787-8': airplane === 'P7878',
-          'Plane-B787-9': airplane === 'P7879'
-          }">>
-    <div class="am-seats d-flex flex-column" *ngIf="seatMapSections && seatMapSections">
-      <app-am-map-plane [airplane]='airplane' [seatDiv]='row' [index]="i"
-        *ngFor="let row of seatMapSections ; index as i"></app-am-map-plane>
+<!--<div id="airplane" #airplane> -->
+<div class="am-seat-view">
+  <app-am-scroll [scrollSpeed]="1.5" [forceScroll]="true">
+    <div [ngClass]="{
+                'Plane-B737-180': airplane === 'P180',
+                'Plane-B737-166': airplane === 'P166',
+                'Plane-B737-9': airplane === 'P7379',
+                'Plane-EMB190': airplane === 'PE190',
+                'Plane-B787-8': airplane === 'P7878',
+                'Plane-B787-9': airplane === 'P7879'
+                }">
+      <div class="plane" *ngIf="seatMapSections">
+        <app-am-map-plane [airplane]='airplane' [seatDiv]='row' [index]="i"
+          *ngFor="let row of seatMapSections ; index as i"></app-am-map-plane>
+      </div>
     </div>
-  </div>
+  </app-am-scroll>
   <div class="am-class-boxes" id="rateBox">
     <!-- <app-am-seat-circle classType="EXIT"></app-am-seat-circle>
-      <app-am-seat-circle name="A2" classType="PREMIER"></app-am-seat-circle>
-      <app-am-seat-circle name="A3" classType="PLUS"></app-am-seat-circle> -->
+            <app-am-seat-circle name="A2" classType="PREMIER"></app-am-seat-circle>
+            <app-am-seat-circle name="A3" classType="PLUS"></app-am-seat-circle> -->
     <div *ngIf="seatMap" class="text-am-dark-gray fs-18px am-name-airplane">
       {{ seatMap.name }}
     </div>
@@ -98,12 +90,13 @@
 
     </app-booking-class-boxes>
   </div>
-</section>
+</div>
 
 <div id="Bloquear" *ngIf="showDiv==true"></div>
 <footer class="fs-26px am-footer">
   <div class="footer-passengers am-footer-he  am-footer-class">
-    {{'bagsSelection.table.headers.passenger' | translate}} {{nextPosition + 1}} of {{passengers.length}}
+    {{'bagsSelection.table.headers.passenger' | translate}} {{nextPosition + 1}} {{ 'seatReview.of' | translate}}
+    {{passengers.length}}
   </div>
   <div class="main footer-current-passengers am-footer-he ">
     <div class="header bg-white am-footer-list">
@@ -112,7 +105,7 @@
           <div class="am-passengers"> {{currentPassenger.displayName}}</div>
 
           <div class="px-2 header-picker border-am-right am-passengers-up">
-            <a class="button-picker" data-bs-toggle="collapse" role="button" href="#passengersList"
+            <a class="button-picker" (click)="validateShowDiv('footer')" data-bs-toggle="collapse" role="button" href="#passengersList "
               aria-expanded="false" aria-controls="passengersList" (click)="  ('footer')">
               <i class="fas fa-caret-up fa-2x ml-2 am-icon"
                 [ngClass]="{'fa-caret-up': footerTab === false, 'fa-caret-down': footerTab == true}"></i>
@@ -122,38 +115,46 @@
       </div>
     </div>
 
+
     <div class="p-4 class-properties collapse am-collade am-panel-table" id="passengersList"
       aria-labelledby="paspassengersListsengers" data-parent="#rateBox">
+      <app-am-scroll [scrollSpeed]="1.5">
+        <div class = "am-size-table">
+          <table class="am-table">
+            <thead class="am-thead">
+            <tr class="am-table-row">
+              <th class="fs-14px" style="background-color: unset">{{'frequent-flyer.listPassenger.header.table.colum1' |
+                translate}}</th>
+              <th class="am-table-column fs-14px" style="width:  20%;">{{'seatReview.SeatDescription'| translate}}</th>
+              <th class="am-table-column fs-14px" style="width:  20%;"> {{'seatReview.type'| translate}}</th>
+              <th class="am-table-column fs-14px" style="width:  20%;"> {{'seatReview.titlePrice'| translate}}</th>
+            </tr>
+            </thead>
+            <tbody class="am-table-body">
+            <tr class="am-table-row" *ngFor="let passanger of passengers">
+              <td class="am-table-column fs-18px"><span>{{passanger.displayName}}</span></td>
 
-      <table class="am-table">
-        <thead class="am-thead">
-          <tr class="am-table-row">
-            <th class="fs-14px" style="background-color: unset">{{'frequent-flyer.listPassenger.header.table.colum1' |
-              translate}}</th>
-            <th class="am-table-column fs-14px" style="width:  20%;">{{'seatReview.SeatDescription'| translate}}</th>
-            <th class="am-table-column fs-14px" style="width:  20%;"> {{'visa.type'| translate}}</th>
-            <th class="am-table-column fs-14px" style="width:  20%;"> {{'seatReview.titlePrice'| translate}}</th>
-          </tr>
-        </thead>
-        <tbody class="am-table-body am-scroll">
-          <tr class="am-table-row" *ngFor="let passanger of passengers">
-            <td class="am-table-column fs-18px"><span>{{passanger.displayName}}</span></td>
-            <td class="am-table-column fs-18px opacity-50">5F Window</td>
-            <td class="am-table-column fs-18px opacity-50">AM Plus</td>
-            <td class="am-table-column fs-18px opacity-50">
-              <div class="d-flex">
-                <div class="fs-18px"> <b>$60</b> USD </div>
-                <div class="am-icon-circle">
-                  <i class="fas fa-check-circle  fa-2x ml-2 am-icon-circle"></i>
+              <td class="am-table-column fs-18px opacity-50" *ngIf="getCodeSeat(passanger.seats,selectedTrip, 'code') == ''"> {{ 'seatReview.withoutSeat' | translate }} </td>
+              <td class="am-table-column fs-18px opacity-50" *ngIf="getCodeSeat(passanger.seats,selectedTrip, 'code') != ''"> <b>{{ getCodeSeat(passanger.seats,selectedTrip, 'code')}}</b>  </td>
+              <!-- {{ validateTypeSeat(passanger.seats, selectedTrip) | translate }} -->
+              <td class="am-table-column fs-18px opacity-50" *ngIf="getCodeSeat(passanger.seats,selectedTrip, 'type') == '' "> {{ 'seatReview.withoutSeat' | translate }} </td>
+              <td class="am-table-column fs-18px opacity-50" *ngIf="getCodeSeat(passanger.seats,selectedTrip, 'type') != ''">{{getCodeSeat(passanger.seats,selectedTrip, 'type')| translate}}</td>
+              <td class="am-table-column fs-18px opacity-50">
+                <div class="d-flex">
+                  <div class="fs-18px" *ngIf="getCodeSeat(passanger.seats,selectedTrip, 'code') == ''"> {{ 'seatReview.withoutSeat' | translate }} </div>
+                  <div class="fs-18px" *ngIf="getCostSeat(passanger.seats,selectedTrip) > 0"> {{ getCostSeat(passanger.seats,selectedTrip) | currency }} </div>
+                  <div class="am-icon-circle" *ngIf="getCostSeat(passanger.seats,selectedTrip) > 0">
+                    <i class="fas fa-check-circle  fa-2x ml-2 am-icon-circle"></i>
+                  </div>
                 </div>
-              </div>
-            </td>
-
-          </tr>
-        </tbody>
-      </table>
-
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </app-am-scroll>
     </div>
+
   </div>
 
   <div class="footer-button ">

@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
 import {OPTIONS_MENU} from '@app/enums';
 import {CartRequestPNRInt} from '@app/interfaces/cart.interface';
-import {Passenger} from '@app/models';
+import {FlightSummary, Passenger} from '@app/models';
 import {Reservation} from '@app/models/reservation.model';
 import {ApiService} from '@app/services/api.service';
 import {GlobalsService} from '@app/services/globals.service';
@@ -45,6 +45,8 @@ export class MenuPassengerSelectionComponent implements OnInit {
   TimerEnum = TimerEnum;
   valueDisabledBagTag: boolean = false;
   show24Format: boolean =  environment.show24Format;
+  flightSummary: FlightSummary;
+  skyPriority: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -68,9 +70,12 @@ export class MenuPassengerSelectionComponent implements OnInit {
 
   initPage() {
     const pnrLookUp = this._globalService.getPNRLookup();
-    this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
+    //this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
+    this.reservation = this._globalService.reservation;
+    this.flightSummary = this.reservation.flightSummary;
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.getValueAvailabilityBagTag();
     //console.log('[pnrLookUp]', pnrLookUp)
     console.log('[reservation]', this.reservation)
@@ -85,7 +90,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
 
 
   toBoardingPasses() {
-    const postData = this._globalService.buildReprintBoardingPassInput();
+    const postData = this._globalService.buildReprintBoardingPassInput(this.passengerSelected);
     this._apiService.reprintBoardingPasses(postData).subscribe({
       next: this.toBoardingPassesSuccess.bind(this),
       error: (error: ErrorInt)=>{

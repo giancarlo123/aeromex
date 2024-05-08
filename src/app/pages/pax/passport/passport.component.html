@@ -1,6 +1,7 @@
 <app-navbar
     [showStartOver]="true"
     [showShortIcon]="true"
+    [showSkyPriority]="skyPriority"
 ></app-navbar>
 <div class="Passport text-am-white" [appAmInactive]="'xxl'">
   <div class="Passport-container">
@@ -148,6 +149,7 @@
                       formControlName="selectedGender"
                       type="radio"
                       [value]="item.value"
+                      id="selectedGender"
                       [attr.disabled]="isScannPassport ? true: null"
                     >
                     {{ item.label | translate }}

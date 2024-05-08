@@ -8,17 +8,17 @@
   "textBaggege": "Une valise supplémentaire sur tous vos déplacements",
   "textBaggege2": "Avec votre carte Sántander Aeroméxico, vous bénéficiez de ces avantages et bien plus encore.",
   "textBaggege3": "Appliquer dans aeromexico.com/santander",
-  "textBaggegeM": "",
+  "textBaggegeM": "Plus de voyages, plus de points bonus",
   "textBaggegeM2": "Obtenez jusqu'à 50 % de points Aeroméxico Rewards en plus sur vos voyages au cours des 4 prochains mois.",
   "textBaggegeM3": "Plus d'informations sur aeromexico-rewards/bonus-points-rewards",
   "textBaggegeQ": "Ne laissez rien vous surprendre !",
   "textBaggegeQ2": "Profitez de la tranquillité d'esprit en sachant que vous et votre famille voyagez protégés avec l'assurance Aeroméxico et Chubb.",
-  "textBaggegeQ3": "",
+  "textBaggegeQ3": "Apprenez-en davantage sur Segurodeviajesaeromexico.com",
   "textBaggegeO": "Gagnez 9 600 points Aeroméxico Rewards",
   "textBaggegeO2": "Avec votre carte American Express® Aeroméxico Cards, vous bénéficiez de ces avantages et bien plus encore.",
-  "textBaggegeO3": "",
-  "textBaggegeO4":"Realiza tu check-in",
-  "getBordeginPass": "Haal uw instapkaart",
+  "textBaggegeO3": "Postulez sur aeromexico.com/american-express-aeromexico",
+  "textBaggegeO4":"S'enregistrer",
+  "getBordeginPass": "Obtenir votre carte d'embarquement",
   "chooseLanguage": "Choisissez votre langue",
   "findReservation": "Trouvons votre réservation",
   "whereFindReservationCode": "Où trouver mon code?",
@@ -26,20 +26,22 @@
   "otherWays": "Autres moyens de s'enregistrer",
   "searchByDestination": "Recherche par destination",
   "searchByPassport": "Recherche par passeport",
-  "userBoardingPass": "Utilisez votre carte d'embarquement",
+  "userBoardingPass": "Utiliser votre carte d'embarquement",
   "searchNow": "Rechercher maintenant",
-  "scanNow": "scanne now",
+  "scanNow": "Scanner maintenant",
   "findYouPNR": "Trouvez votre code de réservation",
   "codeConfirmartion": "Code de confirmation",
-  "pnrCompose": "É composto por seis (6) caracteres.",
+  "pnrCompose": "Composé de six (6) caractères",
   "ticketCompose": "Ce sont les treize (13) chiffres de votre réservation.",
   "example": "Exemple",
   "ticketNumber": "Numéro de billet",
   "space": "Espace",
   "startOver": "Recommencer",
   "CONTINUE": "CONTINUER",
+  "APPLY": "Appliquer",
   "continueCap": "Continuer",
   "PAY": "PAYER",
+  "OF": "de",
   "Total": "Totale",
   "close": "Fermer",
   "accept": "Accepter",
@@ -48,7 +50,7 @@
   "goBack": "RETOUR",
   "iAgree": "J'ACCEPTE",
   "finderpnr":{
-    "app": "application",
+    "app": "appli",
     "correo": "Courriel de confirmation",
     "reservation": "Votre réservation"
   },
@@ -259,9 +261,9 @@
   },
   "luggageWeighing": {
     "overweight": "Vos bagages enregistrés sont <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> au delà des limites",
-    "extraCost": "Il est nécessaire de prendre en charge le coût des bagages enregistrés : <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost": "Vous devez couvrir le coût d'un bagage enregistré : <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}}</span>",
     "extraCost2": "Il est nécessaire de prendre en charge le coût des bagages enregistrés",
-    "documentw": "Bagages enregistrés",
+    "documentw": "Bagages enregistrés de",
     "surface": "Surface linéaire maximale de chaque bagage : 158 cm/62 in",
     "kg": "KG",
     "weighing": "Poids maximum de",
@@ -281,15 +283,48 @@
   "menuPassengerSelection": {
     "title": "Que veux-tu faire?",
     "printBoardingPass": "Imprimer les cartes d'embarquement",
-    "seatSelect": "Sélectionnez des sièges",
-    "bagSelect": "Vérifier ou peser les bagages",
+    "seatSelect": "Choisir des sièges",
+    "bagSelect": "Enregistrer ou peser les bagages",
     "flyTitle": "Vol",
     "boarding": "Abordaje"
   },
+  "flightSummary":{
+    "flightResume": "Que comprend mon vol?",
+    "flightInfo": "Informations de vol",
+    "infant": "avec bébé",
+    "whitoutSelection": "Aucune sélection",
+    "whitoutBag":  "Sans bagage enregistré",
+    "seats": "Sièges"
+  },
   "seatReview": {
+    "benefits": {
+      "premierOne.0": "siège de lit inclinable à 180°",
+      "premierOne.1": "Service personnalisé",
+      "premierOne.2": "Menu exclusif par des chefs renommés",
+      "premierOne.3": "Priorité tout au long de votre trajet",
+      "amPlusDesc.0": "Priorité à la descente",
+      "amPlusDesc.1": "Plus d'espace et de confort",
+      "amPlusDesc.2": "Siège situé devant la cabane touristique",
+      "preferredDesc.0": "Localisation prioritaire",
+      "preferredDesc.1": "Atterrissage prioritaire",
+      "exitRowDesc": "Plus d'espace entre les sièges"
+    },
+    "faresDesc": {
+      "firstClass": "Cabine Premiere",
+      "amPlus": "Sièges AM Plus",
+      "amPreferred": "Sièges préférentiels AM",
+      "coach": "Cabine Principale",
+      "exitRow": "Rangée adjacente aux issues"
+    },
+    "errorMsj":{
+      "seat_number_no_longer_available_1":"Ce siège",
+      "seat_number_no_longer_available_2":" n'est plus disponible. Veuillez sélectionner un siège différent.",
+      "noSeatHeader": "Vous n'avez pas sélectionné vos sièges !",
+      "noSeatMsg": "Il semblerait que vous ayez effacé la sélection de vos sièges. Vous pouvez choisir de nouveau sièges, ou nous pouvons les sélectionner pour vous"
+    },
     "continue_save_time": "Appuyez sur CONTINUER pour gagner du temps. Nous sélectionnerons le siège pour vous",
     "review_your_seats": "Vérifiez vos sièges",
-    "select_seats": "Sélectionnez des sièges",
+    "select_seats": "Choisir des sièges",
     "titlePassengers": "Passagers",
     "titlePrice": "Prix",
     "withoutSeat": "Sans siège",
@@ -330,7 +365,14 @@
     "SV": "Saudi Airlines",
     "VN": "Vietnam Airlines",
     "WS": "West Jet Airlines",
-    "MF": "Xiamen Airlines"
+    "MF": "Xiamen Airlines",
+    "of" : "de",
+    "subtitleSeat":"Appuyez sur un siège pour le sélectionner",
+    "subtotal":"Total",
+    "save&exist":"SAUVEGARDER ET QUITTER",
+    "type": "Type",
+    "autoSelectSeatsForMe": "SÉLECTION AUTOMATIQUE DES SIÈGES POUR MOI",
+    "chooseSeatsAgain": "CHOISISSEZ À NOUVEAU DES SIÈGES"
   },
   "bagsSelection": {
     "title": "Vérifiez vos bagages enregistrés",
@@ -366,11 +408,11 @@
         "bags20Kg": "de 20KG",
         "bags25Kg": "de 25kg",
         "bags32Kg": "de 32kg",
-        "bagsPayment": "Payé",
+        "bagsPayment": "Payés",
         "price": "Prix"
       },
       "footer-extas": {
-        "redeem": "Certains passagers bénéficient d'une valise gratuite de 25 kg. Échangez-les maintenant."
+        "redeem": "Certains passagers bénéficient d'une franchise de bagages de 25 kg. Profitez-en dès maintenant."
       }
     },
     "bags-payment": {
@@ -384,7 +426,7 @@
     },
     "bag-status": {
       "none": "---",
-      "include": "Inclus",
+      "include": "Y compris",
       "paid": "Payé",
       "redeemedAplied": "Remise"
     },
@@ -408,7 +450,7 @@
         "withoutBaggage": "CONTINUER SANS BAGAGE"
       },
       "footer-extas": {
-        "redeem": "Certains passagers bénéficient d'une valise gratuite de 25 kg. Échangez-les maintenant."
+        "redeem": "Certains passagers bénéficient d'une franchise de bagages de 25 kg. Profitez-en dès maintenant."
       }
     },
     "detail-bags-weight": {
@@ -417,7 +459,7 @@
     },
     "bag-status": {
       "none": "---",
-      "include": "Inclus",
+      "include": "Y compris",
       "document": "Documenté",
       "paid": "Payé",
       "redeemedAplied": "Remise"
@@ -426,7 +468,7 @@
   "fares": {
     "Basic": {
       "fareBasicBenefit": "Objet personnel et bagage à main",
-      "fareFamily": "Base",
+      "fareFamily": "Basic",
       "fareBasicSeat": "Sélection de sièges régulière avec coût"
     },
     "Classic": {
@@ -485,11 +527,11 @@
     "subTitle": "Votre tarif Premier comprend 2 bagages de 32 kg pour chaque passager. \nÀ partir de la troisième pièce, seules les valises de 25 kg peuvent être achetées.",
     "no": "NON MERCI, CONTINUER",
     "yes": "OUI, ACHETER PLUS DE BAGAGES",
-    "total": "Total de bagages à vérifier",
+    "total": "Total des bagages enregistrés",
     "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> DE 32KG</span>"
   },
   "modal20KgOnlyWeb": {
-    "message": "Les bagages de 20 kg sont disponibles uniquement sur le site Aeroméxico et dans l'application."
+    "message": "Les bagages de 20 kg sont uniquement disponibles sur le site web et l'appli d'Aeromexico."
   },
   "applyForAllPassengers": "Est-ce que cela s’applique à tous les passagers ?",
   "scanPassportInfo": {
@@ -502,15 +544,15 @@
   "recidivism": {
     "recidivism": "Maison"
   },
-  "visaInfo": {
-    "infoPass": "Información de",
-    "revInfoVisa": "Por favor revisa y completa la información requerida.",
-    "subTitle": "Informations sur les visas",
+  "visa": {
+    "infoPass": "Informations sur",
+    "revInfoVisa": "Veuillez vérifier et compléter les informations demandées",
+    "subTitle": "Informations sur le visa",
     "checkNotVisa": "Je n'ai pas de VISA de voyage",
-    "checkVisa": "J'ai un VISA électronique eTA",
+    "checkVisa": "J'ai une VISA électronique eTA",
     "type": "Type",
     "numberVisa": "Numéro de visa",
-    "broadcastDate": "Date de diffusion",
+    "broadcastDate": "Date d'émission",
     "expirationDate": "Date d'expiration",
     "issuingCity": "Ville d'émission",
     "destinationCountry": "Pays de destination"
@@ -542,12 +584,12 @@
     "issuing": {
       "title": "Pays de délivrance du passeport",
       "subtitle": "Saisissez le pays de délivrance",
-      "notice": "Sélectionnez le pays de délivrance dans la liste ci-dessous"
+      "notice": "Sélectionnez le pays de délivrance ci-dessous"
     },
     "nacionality": {
       "title": "Nationalité",
       "subtitle": "Saisissez la nationalité",
-      "notice": "Sélectionner la nationalité dans la liste ci-dessous"
+      "notice": "Sélectionnez la nationalité ci-dessous"
     },
     "country": {
       "title": "VISA Pays Applicable",
@@ -556,14 +598,14 @@
     },
     "residence": {
       "title": "Pays de residence",
-      "subtitle": "Entrez le pays de résidence",
+      "subtitle": "Saisissez votre pays de résidence",
       "notice": "Sélectionnez votre pays de résidence ci-dessous"
     }
   },
   "modalSelectRelation": {
     "relation": {
       "title": "Type de relation",
-      "subtitle": "Entrez le type de relation",
+      "subtitle": "Saisissez le type de relation",
       "notice": "Sélectionnez le type de relation ci-dessous"
     }
   },
@@ -628,14 +670,14 @@
     }
   },
   "validationsForms": {
-    "addressMatch": "Entrez une adresse correcte",
+    "addressMatch": "Saisissez une adresse valide",
     "cityMatch": "Entrez une ville correcte",
     "dayMatch": "Entrez un jour correct",
     "dateRequired": "Veuillez entrer une date valide"
   },
   "paxForms": { "destinationAddress": {
     "addressDestination": "Cette information est obligatoire,veuillez saisir.",
-    "cityDestination": "Entrez une ville au Mexique",
+    "cityDestination": "Saisissez une ville",
     "campoAlfanumerico": "Champ alphanumérique entre 1 et 30 caractères",
     "campoAlfanumerico5": "Champ numérique à 5 caractères",
     "destinationoFAddress": "Adresse de destination",
@@ -650,11 +692,13 @@
       "review": "Vérification"
   },
     "contactInformation": {
-        "contactEmail": "Cette information est obligatoire, merci de la saisir.",
-        "contactPhone": "Cette information est obligatoire, veuillez la saisir."
+        "contactEmail": "Ces informations sont obligatoires, veuillez les saisir",
+        "contactPhone": "Ces informations sont obligatoires, veuillez les saisir"
     },
     "residence": {
-      "residence_country": "Pays de residence"
+      "residence_country": "Pays de residence",
+      "review": "Vérification",
+      "revInfoVisa": "Veuillez vérifier et compléter les informations demandées"
     },
     "passport": {
       "indications": "Saisissez les données de votre passeport plus rapidement, plus facilement et de manière plus sûre, simplement en les scannant.",
@@ -694,7 +738,7 @@
       "issueingCity": "Ville de délivrance du VISA",
       "destinationCountry": "VISA Pays Applicable",
       "infoPass": "Vérification",
-      "revInfoVisa": "Veuillez vérifier les informations et compléter tous les éléments mentionnés ci-dessous.",
+      "revInfoVisa": "Veuillez vérifier et compléter les informations demandées",
       "subTitle": "Informations sur les visas",
       "checkNotVisa": "Je n'ai pas de VISA de voyage",
       "checkVisa": "J'ai un VISA électronique eTA",
@@ -703,7 +747,7 @@
     },
     "emergency-contact":{
       "emergency_info_mandatory" : "Obligatoire",
-      "alfanumerico": "Champ alphanumérique entre 1 et 30 caractères"
+      "alfanumerico": "hamp alphanumérique entre 1 et 30 caractères"
     },
     "timatic": {
       "countryResidence": "Pays de residence",
@@ -734,7 +778,8 @@
     "radioYes": "Yes",
     "radioNo": "No",
     "reason": "Choisir une raison",
-
+    "havanaCheck": "En tant que citoyen des États-Unis ou résident permanent aux États-Unis et passager d'Aeromexico, je déclare que le but de mon voyage à Cuba relève d'une catégorie autorisée selon le CACR, et que j'ai les documents qui en font preuve au cas où ils seraient demandés par une autorité",
+    "havanaCheck2":"Utilisez la même réponse pour tous les passagers de la réservation",
     "modal": {
       "title": "Who is considered a U.S. Person?",
       "ok": "UNDERSTOOD"
@@ -744,6 +789,7 @@
   "srIrops": {
     "changeFlight": "Changement de vol",
     "yourItineraryModify": "Votre itinéraire a été modifié",
+    "thanksFor": "Nous apprécions votre compréhension.",
     "sorryForInconveniences": "Nous sommes désolés de ce désagrément et vous remercions de votre compréhension.",
     "protectionItinerary": "Nous vous proposons un itinéraire de protection.",
     "dateFlight": "Date de départ",
@@ -805,10 +851,27 @@
     "toChangeYourFlight": "Si vous souhaitez changer de vol ou poursuivre votre enregistrement, veuillez vous rendre au guichet.",
     "toSelectNewFlight": "Pour choisir un nouveau vol, veuillez vous rendre au guichet.",
     "IropsonoElegibleModal.title": "Votre itinéraire a été annulé",
-    "IropsonoElegibleModal.subTitle": "Pour se voir attribuer un nouveau vol, veuillez vous rendre au comptoir ou contacter notre centre d'appels au +52 (55) 51334000.",
-    "IropsBannerButton.title": "Changer de vol",
-    "IropsBannerChngeYourFlight": "<b>Important.</b> Si vous le souhaitez, vous pouvez modifier votre vol",
-    "errorIropsKiosk": "Pour gérer votre réservation ou poursuivre votre enregistrement, veuillez vous présenter au comptoir."
+    "IropsonoElegibleModal.subTitle": "Pour vous attribuer un nouveau vol, rendez-vous au guichet ou appelez notre centre d'appel au +52 (55) 51334000.",
+    "IropsBannerButton": "Changer de vol",
+    "IropsBannerChngeYourFlight": "<b>Important.</b> Si vous le souhaitez, vous pouvez changer votre vol",
+    "errorIropsKiosk": "Pour gérer votre réservation ou poursuivre votre enregistrement, veuillez vous rendre au comptoir.",
+    "reviewConfirm": {
+      "checkConfirm": "Vérifier et confirmer",
+      "newFlight": "Nouveau vol",
+      "prevFlight": "Vol précédent",
+      "hideItinerary": "Cacher l'itinéraire",
+      "confirmChanges": "Confirmer les modifications",
+      "showItinerary": "Afficher l'itinéraire",
+      "departing": "Départ",
+      "withOutScales": "Sans escale"
+    },
+    "confirmation": {
+      "itineraryAccepted": "Itinéraire accepté.",
+      "rememberToCheckIn": "N'oubliez pas de vous enregistrer pour les vols de votre itinéraire.",
+      "flight": "Vol",
+      "date": "Date",
+      "boarding": "Embarquement"
+    }
   },
   "errorMsj": {
     "world": "Erreur",
@@ -851,7 +914,7 @@
     "no" : "Non",
     "endsession" : "Terminer la session",
     "continue" : "Continuer",
-
+    "cancel": "Annuler",
     "static_profile_update": "Les profils statiques des utilisateurs ne peuvent être modifiés",
     "profile_update": "La miise à jour du profil a échoué",
     "pinpad-init-fail": "Echec d'initialisation du clavier",
@@ -860,7 +923,10 @@
     "overweight_bag_checkin_error": "Votre bagage présente un excédent de poids.  Souhaitez-vous essayer de nouveau ? Sinon, veuillez vous rendre au comptoir d'enregistrement.",
 
     "email-error": "Échec de l'envoi de courriel",
-    "baggageOverweightLimit": "Le poids maximum toléré pouvant être enregistré"
+    "baggageOverweightLimit": {
+      "title": "¡Limite d'excédent de poids!!",
+      "description": "Le poids maximum toléré pouvant être enregistré"
+    }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "Désolé !",
@@ -878,38 +944,54 @@
     "en": "En",
     "printingBoardingPasses": "Impression des cartes d'embarquement",
     "count": "sur {{total}}",
-    "message": "Debido a las características de su reservación, te pedimos presentarte en mostrador.",
+    "message": "En raison des caractéristiques de votre réservation, nous vous prions de vous présenter au comptoir.",
     "drop" : "COMPTOIR DE BAGAGES",
     "seat" : "MODIFIER LE SIÈGE",
-    "print" : "Imprimer la carte d'embarquement",
+    "print" : "IMPRIMER LA CARTE D'EMBARQUEMENT",
     "FINALIZE":"FINALISER"
   },
   "baggageDropOff": {
     "title": "Vous êtes prêt !",
     "subtitle": "Merci de remettre vos bagages au conseiller<br> situé sur place<br> <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
-    "documented": "VALISES DOCUMENTÉES",
+    "documented": "BAGAGES ENREGISTRÉS",
     "final": "DESTINATION FINALE"
   },
   "baggageDropOffCarryOn": {
     "title": "Vous êtes prêt !",
     "subtitle": "Merci de remettre vos bagages au conseiller<br> situé sur place  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
-    "documented": "VALISES DOCUMENTÉES",
+    "documented": "BAGAGES ENREGISTRÉS",
     "final": "DESTINATION FINALE"
   },
   "frequent-flyer":{
     "listPassenger":{
-      "title": "Programme de fidélisation",
-      "subtitle": "Choisissez les passagers que vous souhaitez intégrer au programme de fidélisation",
+      "title": "Programme de fidélisation voyageur fréquent",
+      "subtitle": "Choisissez les passagers que vous souhaitez inscrire au programme de fidélisation.",
       "header.table.colum1": "Passagers",
-      "header.table.colum2": "Programme de fidélisation",
+      "header.table.colum2": "Programme de fidélisation voyageur fréquent",
       "header.table.colum3": "Modifier",
-      "no.frequent.flyer.mumber": "Il n'y a pas de numéro de voyageur fréquent",
-      "add": "Ajouter"
+      "no.frequent.flyer.mumber": "Pas de numéro de voyageur fréquent",
+      "add": "Ajouter",
+      "edit": "MODIFIER"
     },
     "detail":{
       "selectFFProgram": "Sélectionnez le Programme FF de passager régulier",
-      "invalidSelectFFProgram": "",
-      "enterFFNumber": "Saisissez le Numéro du Programme"
+      "invalidSelectFFProgram": "Ces informations sont obligatoires, veuillez les renseigner.",
+      "enterFFNumber": "Saisissez le Numéro du Programme",
+      "enterFFNumberComplete": "Saisissez le Numéro du Programme (5 à 12 chiffres)",
+      "enterFFCorporateNumber": "Ajoutez votre numéro d'entreprise (facultatif)",
+      "invalidNumber": "Numéro FF de passager régulier incorrect",
+      "invalidNumber.5_12_msg": "Le numéro doit comporter de 5 à 12 chiffres",
+      "invalidNumber.8_msg": "Le numéro doit comporter 8 chiffres",
+      "invalidNumber.9_msg": "Le numéro doit comporter 9 chiffres",
+      "invalidNumber.10_msg": "Le numéro doit comporter 10 chiffres",
+      "invalidNumber.12_msg": "Le numéro doit comporter 12 chiffres",
+      "invalidNumber.13_msg": "Le numéro doit comporter 13 chiffres",
+      "invalidNumber.4_10_msg": "Le numéro doit comporter 4 à 10 chiffres",
+      "invalidNumber.7_8_msg": "Le numéro doit comporter 7 à 8 chiffres",
+      "invalidNumber.8_10_msg": "Le numéro doit comporter 8 à 10 chiffres",
+      "invalidNumber.9_10_msg": "Le numéro doit comporter 9 à 10 chiffres",
+      "invalidNumber.11_19_msg": "Le numéro doit comporter 11 à 19 chiffres",
+      "invalidNumber.2d_9c_msg": "Le numéro doit comporter 2 caractères et 7 chiffres"
     }
   },
   "footer":{
@@ -919,6 +1001,7 @@
     "finish": "FINALISER",
     "changeSeats": "CHANGER DE SIÈGE",
     "printingBoardingPasses": "IMPRIMER LA CARTE D'EMBARQUEMENT",
+    "docIsCarryOn": "PESEZ VOS BAGAGES À MAIN",
     "keep": "prudent",
     "print": "IMPRIMER LE REÇU",
     "finish2": "TERMINER"
@@ -987,12 +1070,12 @@
     "point3": "3- Une fois le formulaire complété, vous devez le présenter au comptoir."
   },
   "videoScanner": {
-    "wait": "",
-    "scannerPassport": "Balayage du passeport",
-    "verifiedPassport": "Success",
-    "errorPassport": "Error",
-    "manualPassport": "",
-    "enterManually": "",
-    "enterError": ""
+    "wait": "Placez votre passeport sur le scanner situé en bas",
+    "scannerPassport": "Scanne du passeport en cours",
+    "verifiedPassport": "Passeport vérifié",
+    "errorPassport": "Erreur lors de la vérification de votre passeport",
+    "manualPassport": "Vous pouvez également remplir le formulaire manuellement",
+    "enterManually": "SAISIR MANUELLEMENT",
+    "enterError": "RÉESSAYEZ"
   }
 }

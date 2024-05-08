@@ -27,13 +27,14 @@
         {{ 'Fechas' }}
       </span>
       <!-- <input type="date" style="height: 74px; width: 462px; border-radius: 4px;" (click)="handleCalendar()" /> -->
-      <am-button-calendar></am-button-calendar>
+      <am-button-calendar [dayInit]="day" (selected)="onSelectDate($event)"></am-button-calendar>
       <!-- <am-input-form>
       </am-input-form> -->
     </div>
   </div>
 </div>
 <app-am-footer
+  (continue)="onContinue()"
   [showBack]="true"
   [showContinue]="true"
   textContinue="continue"

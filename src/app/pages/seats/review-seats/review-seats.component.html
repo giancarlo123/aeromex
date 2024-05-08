@@ -1,4 +1,4 @@
-<app-navbar [showShortIcon]="true" [showStartOver]="true"></app-navbar>
+<app-navbar [showSkyPriority]="skyPriority" [showShortIcon]="true" [showStartOver]="true"></app-navbar>
 <section class="ReviewSeats-am-content text-am-white animate__animated animate__fadeInDown" [appAmInactive]="'md'">
   <!-- appAmInactive -->
   <div class="d-flex flex-column">
@@ -39,36 +39,46 @@
       <div class="am-table-row" *ngFor="let passenger of passengers; let iPassenger = index"
         style="margin-bottom: 12px;">
         <div class="am-table-columns-description">
-            <p class="name fs-24px">{{ passenger.displayName | titlecase }}
-              <!-- <span *ngIf="passenger.classificationPaxType == 'CHILD'" class="am-child" > {{ "passengerSelection.passengerButton.minor" | translate}}</span> -->
-            </p>
-            <p class="fs-16px mb-0" *ngIf="passenger.frequentFlyerNumber">
-              {{ 'Frecuent Flyer' }}: {{passenger.frequentFlyerProgramDisplayName}} : {{passenger.frequentFlyerNumber}}
-            </p>
-        </div>
-        <div class="am-table-columns-description am-child align-items-right fs-24px"
-          *ngIf="passenger.classificationPaxType == 'CHILD'">
-          <div class="d-flex flex-column">
-            {{ "passengerSelection.passengerButton.minor" | translate}}
+          <div class="d-flex w-100 justify-content-center align-items-center content-text">
+            <div class="d-flex flex-column justify-content-center align-items-start content-text"
+              style="max-width: 288px">
+              <p class="name fs-24px">{{ passenger.displayName | titlecase }}
+                <!-- <span *ngIf="passenger.classificationPaxType == 'CHILD'" class="am-child" > {{ "passengerSelection.passengerButton.minor" | translate}}</span> -->
+              </p>
+              <p class="fs-16px mb-0" *ngIf="passenger.frequentFlyerNumber">
+                {{passenger.frequentFlyerProgramDisplayName | loyaltyPrograms }} : {{passenger.frequentFlyerNumber}}
+              </p>
+            </div>
+            <div class=" am-child align-items-right fs-24px content-text"
+              *ngIf="passenger.classificationPaxType == 'CHILD'">
+              {{ "passengerSelection.passengerButton.minor" | translate}}
+            </div>
           </div>
+
         </div>
         <div class="am-columns-seats d-flex">
           <div class="am-table-column-seat mx-3 fs-22px"
             [ngClass]="{ 'am-table-column-seat--onlyRoutes': reservation?.segments?.length >= 3 }"
-            *ngFor="let seat of reservation?.segments; let iLeg = index">
-            <div *ngIf="!passenger.seats?.[iLeg]">{{ 'seatReview.withoutSeat' | translate }}</div>
-            <div *ngIf="passenger.seats?.[iLeg]">
-
+            *ngFor="let segment of reservation?.segments; let iLeg = index">
+            <!-- <div *ngIf="!passenger.seats?.[iLeg]">{{ 'seatReview.withoutSeat' | translate }}</div>
+            <div *ngIf="passenger.seats?.[iLeg]"> -->
+            <div *ngIf="getCodeSeat(passenger.seats,segment, 'code') == ''">{{ 'seatReview.withoutSeat' | translate }}</div>
+            <div *ngIf="getCodeSeat(passenger.seats,segment, 'code') != ''">
               <div class="d-flex flex-column">
                 <div>
-                  <b>{{ passenger.seats?.[iLeg]?.code }}</b> {{ validateTypeSeat(passenger.seats?.[iLeg], seat) | translate }}
+                  <b>{{ getCodeSeat(passenger.seats,segment, 'code') }}</b> {{ validateTypeSeat(passenger.seats, segment) |
+                  translate }}
                 </div>
-                <div class="d-flex gap-1" *ngIf="passenger.seats?.[iLeg].status == 3">
+                <!-- <div class="d-flex gap-1" *ngIf="passenger.seats?.[iLeg].status == 3"> -->
+                  <div class="d-flex gap-1" *ngIf="getCostSeat(passenger.seats,segment,'status')  == 3">
                   <img alt="" class="am-img-tagSmall" src="../../../../assets/images/tagGreen.svg" />
-                  <div class="fs-16px opacity-60">{{ passenger.seats?.[iLeg]?.type| translate }}</div>
+                  <!-- <div class="fs-16px opacity-60">{{ passenger.seats?.[iLeg]?.type| translate }}</div> -->
+                  <div class="fs-16px opacity-60">{{getCodeSeat(passenger.seats,segment, 'type') | translate }}</div>
                 </div>
-                <div class="d-flex gap-1" *ngIf="passenger.seats?.[iLeg].status != 3">
-                  <div class="fs-16px opacity-60">{{ passenger.seats?.[iLeg]?.type| translate }}</div>
+                <!-- <div class="d-flex gap-1" *ngIf="passenger.seats?.[iLeg].status != 3">
+                  <div class="fs-16px opacity-60">{{ passenger.seats?.[iLeg]?.type| translate }}</div> -->
+                  <div class="d-flex gap-1" *ngIf="getCostSeat(passenger.seats,segment,'status') != 3">
+                    <div class="fs-16px opacity-60">{{ getCodeSeat(passenger.seats,segment, 'type') | translate }}</div>
                 </div>
               </div>
             </div>
@@ -78,7 +88,8 @@
             <div [ngSwitch]="passenger.getStatusSeatPreview()">
               <span *ngSwitchCase="SeatPassangerEstatus.ASSIGNED">{{ 'seatReview.assigned' | translate }}</span>
               <span *ngSwitchCase="SeatPassangerEstatus.PAID">{{ 'seatReview.paid' | translate }}</span>
-              <span *ngSwitchCase="SeatPassangerEstatus.PENDING_PAYMENT">{{passenger.totalseatscurrency | currency}}</span>
+              <span *ngSwitchCase="SeatPassangerEstatus.PENDING_PAYMENT">{{passenger.totalseatscurrency |
+                currency}}</span>
             </div>
           </div>
         </div>
@@ -87,15 +98,16 @@
     </div>
     <div class="am-tfoot am-row-end">
       <div class="am-table-row am-row-footer">
-        <div class="am-table-columns-description-footer fs-22px d-flex gap-1 justify-content-start align-items-center pl-4">
+        <div
+          class="am-table-columns-description-footer fs-22px d-flex gap-1 justify-content-start align-items-center pl-4">
           <img alt="" src="../../../../assets/images/seatsPassengers.svg" />
           <div>{{ 'seatReview.yourSeatSelection' | translate }}</div>
         </div>
-        <div class="am-columns-buttons d-flex">
+        <div class="am-columns-buttons d-flex" *ngIf="segmentFooterStatus.length > 0">
           <div class="am-table-column-select mx-3"
             [ngClass]="{ 'am-table-column-select--onlyRoutes': reservation?.segments?.length >= 3 }"
-            *ngFor="let item of reservation?.segments">
-            <button class="am-select-button fs-16px" (click)="onSelect(item)">
+            *ngFor="let item of reservation?.segments; let i =  index">
+            <button class="btn am-select-button fs-16px" (click)="onSelect(item)" [disabled]="segmentFooterStatus[i]">
               {{ 'seatReview.optionBtnSelection' | translate}}
             </button>
           </div>

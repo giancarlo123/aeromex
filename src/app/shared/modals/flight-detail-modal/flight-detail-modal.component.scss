@@ -1,0 +1,90 @@
+@import "variables";
+.AMFlightDetailModalContainer {
+  padding: 40px 80px 53px 80px;
+  div:first-child {
+    img {
+      height: 60px;
+      width: 60px;
+    }
+  }
+
+  .AMFlightDetailModalHeader {
+    margin-top: 5px;
+    .AMFlightDetailModalBagResume {
+      margin-left: 150px;
+    }
+  }
+}
+
+
+.am-table {
+  height: 521px;
+  width: 100%;
+}
+.am-tbody {
+  height: 460px;
+}
+
+
+.am-table-row {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 4px;
+  display: flex;
+  height: 100px;
+  justify-content: start;
+  position: relative;
+  z-index: 1;
+}
+
+.am-table-row-header {
+  display: flex;
+  height: 65px;
+}
+
+.am-table-columns-description {
+  color: #fff;
+  height: 95px;
+  padding-left: 35px;
+  // min-width: 300px;
+  // max-width: 280px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.bags-column-width {
+  width: 441px !important;
+}
+.seats-column-width {
+  width: 224px !important;
+}
+.am-table-column-seat {
+  p{
+    display: inline-block !important;
+    width: 100%;
+    img {
+      width: 23px !important;;
+      height: 23px !important;
+    }
+  }
+}
+
+.am-table-column {
+  align-items: flex-start;
+  background: rgba($white, 0.1);
+  color: #fff;
+  display: flex;
+  height: 521px;
+  justify-content: flex-start; //flex-start;
+  padding-top: 20px;
+  padding-left: 25px;
+  width: 224px;
+}
+.name{
+  width: 100%;
+  text-wrap: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  // margin-bottom: -25px;
+}

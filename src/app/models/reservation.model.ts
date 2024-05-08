@@ -30,6 +30,7 @@ export class Reservation {
    toHavana: boolean;
    tsaRequired:  boolean = false;
    showNoticeGuatemala: boolean;
+   showGender: boolean = false;
 
   constructor(data?:{pnrCode: string, cart: BookedTravelerCollectionInt, leg: BookedLegInt, kioskLocation: string}) {
     if(data){

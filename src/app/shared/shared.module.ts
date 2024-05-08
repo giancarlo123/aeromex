@@ -24,8 +24,14 @@ import { AmRowSeatComponent } from '@components/am-row-seat/am-row-seat.componen
 import { AmColumnSeatComponent } from '@components/am-column-seat/am-column-seat.component';
 import { WaitModalComponent } from '@modals/wait-modal/wait-modal.component';
 import { AmSelectPassengerComponent } from '@components/am-select-passenger/am-select-passenger.component'
-import {AMPMPipe, HourTo24FromAMPMDatePipe, LocalizedDatePipe, LoyaltyProgramsPipe} from '@pipes/loyalty-programs.pipe';
-import { ShortUUIDPipe } from '@pipes/short-uuid.pipe';
+import {
+  AMPMPipe,
+  HourTo24FromAMPMDatePipe,
+  LocalizedDatePipe,
+  LoyaltyProgramsPipe,
+  SeatUbicationPipe
+} from '@pipes/loyalty-programs.pipe';
+import {NameInitialsPipe, ShortUUIDPipe} from '@pipes/short-uuid.pipe';
 import { AmShowVideoComponent } from './components/am-show-video/am-show-video.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AmScrollComponent } from '@components/am-scroll/am-scroll.component';
@@ -86,6 +92,8 @@ import {AmFlightStatusPipe} from "@pipes/am-flight-status.pipe";
 import { BannerIropsFlightInfoComponent } from './components/banner-irops-flight-info/banner-irops-flight-info.component';
 import { AmButtonCalendarComponent } from './components/am-button-calendar/am-button-calendar.component';
 import { ModalDisclaimerUSPersonComponent } from './modals/modal-disclaimer-usperson/modal-disclaimer-usperson.component';
+import { FlightDetailModalComponent } from './modals/flight-detail-modal/flight-detail-modal.component';
+import { IropReviewItineraryComponent } from './components/srIrops/irop-review-itinerary/irop-review-itinerary.component';
 @NgModule({
   declarations: [
     NavbarComponent,
@@ -179,6 +187,10 @@ import { ModalDisclaimerUSPersonComponent } from './modals/modal-disclaimer-uspe
     BannerIropsFlightInfoComponent,
     AmButtonCalendarComponent,
     ModalDisclaimerUSPersonComponent,
+    IropReviewItineraryComponent,
+    FlightDetailModalComponent,
+    SeatUbicationPipe,
+    NameInitialsPipe,
   ],
     exports: [
         NavbarComponent,
@@ -265,7 +277,11 @@ import { ModalDisclaimerUSPersonComponent } from './modals/modal-disclaimer-uspe
         AmFlightStatusPipe,
         BannerIropsFlightInfoComponent,
         AmButtonCalendarComponent,
-      ModalDisclaimerUSPersonComponent
+      ModalDisclaimerUSPersonComponent,
+      FlightDetailModalComponent,
+      IropReviewItineraryComponent,
+      SeatUbicationPipe,
+      NameInitialsPipe,
     ],
   imports: [
     TranslateModule,

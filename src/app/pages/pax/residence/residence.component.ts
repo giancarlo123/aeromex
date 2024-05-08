@@ -28,6 +28,7 @@ export class ResidenceComponent implements OnInit, AfterViewInit {
     list: this._localDataServ.countries,
   };
   currentPassenger: Passenger;
+  skyPriority: boolean = false;
 
   constructor(
     private fB: FormBuilder,
@@ -50,6 +51,7 @@ export class ResidenceComponent implements OnInit, AfterViewInit {
   }
 
   initPage() {
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
     this.initForm();
   }

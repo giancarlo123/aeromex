@@ -11,6 +11,9 @@ import { abbreviateString, shortenFfName } from '@app/utils';
 import { TranslateService } from '@ngx-translate/core';
 import { ApiService } from "@services/api.service";
 import { MessagesService } from "@services/messages.service";
+import { AdminService } from "@services/admin.service";
+import { Segment } from "@models/cart/segment.model";
+import { SeatsService } from "@services/seats.service";
 
 @Component({
   selector: 'app-review-seats',
@@ -46,6 +49,9 @@ export class ReviewSeatsComponent implements OnInit {
   missingSomeSeats: any;
   // TimerEnum = TimerEnum;
   seatMap: any;
+  showSeatMap = true
+  segmentFooterStatus: boolean[] = []
+  skyPriority: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -55,6 +61,8 @@ export class ReviewSeatsComponent implements OnInit {
     private _apiService: ApiService,
     private _passengerService: PassengerService,
     private _messages: MessagesService,
+    private _admin: AdminService,
+    private seatsServ: SeatsService,
   ) {
     this.seatMap = this._globalService.getSeatMapInfo();
   }
@@ -67,52 +75,30 @@ export class ReviewSeatsComponent implements OnInit {
   //#region Functions internals
 
   initPage() {
-    const pnrLookUp = this._globalService.getPNRLookup();
-    this.reservation = pnrLookUp[0];
+    this.reservation = this._globalService.getReservation();
     this.language = this._traslateService.currentLang;
+    this.showSeatMap = this._admin.admin.showSeatMap
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.preparePassengers();
     this.getStatusGlobalSeats();
+    this.prepareFooter()
   }
 
   preparePassengers() {
     const segments = this.reservation.segments;
     this.passengers = this._passengerService.getPassengerSelection();//?.filter(x=> x.checkinSelected && x.isEligibleToCheckin);
+    console.log(' ******************* ', this.passengers)
     for (let passenger of this.passengers) {
       passenger.displayName = abbreviateString(passenger.displayName, 26);
       passenger.frequentFlyerProgramDisplayName = shortenFfName(passenger);
-      // passenger.seats[0].type = this.seatDescriptions(passenger.seats)
       passenger.seats = this.seatDescriptions(passenger.seats)
       passenger.totalseatscurrency = this.checkCostSeats(passenger.seats)
-      /*if (passenger.seats == null)
-                passenger.seats = [];
-            var seatsMissing = segments.length - passenger.seats.length;
-            for (var missingSeat = 0; missingSeat < seatsMissing; missingSeat++) {
-                passenger.seats.push({seat: null});
-            }
-            for (var seatIndex = 0; seatIndex < passenger.seats.length; seatIndex++) {
-                var seat = passenger.seats[seatIndex];
-                if (seat == null || seat.seat == null || seat.seat.length == 0) {
-                    vm.missingSomeSeats = true;
-                }
-            }*/
-
-      //update passenger.apiSeatsPaids whit selections seats
-      /*for(var indexPaid = 0 ; indexPaid < passenger.apiSeatsPaids; indexPaid++){
-          var seatPaid = passenger.apiSeatsPaids[indexPaid];
-          var exists = false;
-          for (var seatIndex = 0; seatIndex < passenger.seats.length; seatIndex++) {
-              var seat = passenger.seats[seatIndex];
-              if(seatPaid.seat == seat.seat){
-                  exists = true;
-                  break;
-              }
-          }
-          if(exists == false){
-              delete passenger.apiSeatsPaids[indexPaid]
-          }
-      }*/
-      //#endregion update passenger.apiSeatsPaids whit selections seats
     }
+  }
+
+  prepareFooter() {
+    this.segmentFooterStatus = this.reservation.segments.
+      map((segment, index) => this.disableButton(index))
   }
 
   getStatusGlobalSeats() {
@@ -178,33 +164,20 @@ export class ReviewSeatsComponent implements OnInit {
     return seats;
   }
 
-  // validateTypeSeat(seat) {
-  //   let colum = seat.colum
-  //   switch (this.seatMap[0].seatMap[seat[0].code].section) {
-  //   }
-  // }
-
-
-  //   this.passengers.map(x => {
-  //     const seats = x.seats.filter(seat => seat.status == SeatPassangerEstatus.PENDING_PAYMENT);
-  //     seats?.map(x => {
-  //       this.totalSeatsPassengers += +x.cost;
-  //     })
-  //   });
-  // }
-
   validateTypeSeat(seat, segment) {
-    let seatMaps
-    this.seatMap.forEach(seatMapp => {
-      if (seatMapp.segment.segmentCode == segment.segmentCode) {
-        seatMaps = seatMapp
-      }
-    });
+    let seatIndex = this.validateSeatExist(seat, segment)
+    if (seatIndex == undefined || seatIndex == null) {
+      return ''
+    }
+    let seatMaps = this.validateSegmentExist(segment)
+    if (seatMaps == undefined || seatMaps == null) {
+      return ''
+    }
     let seatDistributionCollection = seatMaps.seatDistributionCollection.seatDistributions
     let response: any
     seatDistributionCollection.map(x => {
       x.columns.map(y => {
-        if (y.code == seatMaps?.seatMap[seat.code]?.column) {
+        if (y.code == seatMaps?.seatMap[seat[seatIndex].code]?.column) {
           response = { code: y.code, type: y.seatCharacteristics }
         }
       })
@@ -213,6 +186,26 @@ export class ReviewSeatsComponent implements OnInit {
       response.type = response.type[0]
     response = this.asignateTypeSeat(response)
     return response
+  }
+
+  validateSeatExist(seat, segment) {
+    let seatIndex
+    seat.forEach((element, index) => {
+      if (element.segmentCode == segment.segmentCode) {
+        seatIndex = index
+      }
+    });
+    return seatIndex
+  }
+
+  validateSegmentExist(segment) {
+    let seatMaps
+    this.seatMap.forEach(seatMapp => {
+      if (seatMapp.segment.segmentCode == segment.segmentCode) {
+        seatMaps = seatMapp
+      }
+    });
+    return seatMaps
   }
 
   asignateTypeSeat(response) {
@@ -236,7 +229,7 @@ export class ReviewSeatsComponent implements OnInit {
     let total = 0
     if (seats != null) {
       seats.forEach(seat => {
-        if(seat.currency){
+        if (seat.currency) {
           total += seat.currency.total
         }
       });
@@ -264,14 +257,24 @@ export class ReviewSeatsComponent implements OnInit {
   onBack() {
     if (this.hasPassengerToCheckIn) {
       this._router.navigate(['/choose-passagers']);
-    } else {
+    } else if(this.reservation.flightSummary.isDomestic && this.reservation.showGender){
+      this._router.navigate(['/gender']);
+    } else{
       this._router.navigate(['/menuPassengerSelection']);
     }
   }
 
   onSelect(segment) {
     this._globalService.setSelectedTrip(segment);
+    const seatmap = this.seatMap.find(m => m.segment.segmentCode == segment.segmentCode);
+    this._globalService.setSeatMapSegment(seatmap);
     this._router.navigate(['/seat/seatMap']);
+  }
+
+  disableButton(indexMap) {
+    const aviable = this.seatMap[indexMap]?.status
+    // this._globalService.setSelectedTrip(segment);
+    return this.showSeatMap === false && aviable === "AVAILABLE";
   }
 
   onReviewCart() {
@@ -293,7 +296,8 @@ export class ReviewSeatsComponent implements OnInit {
 
   toBoardingPasses() {
     // this.toBoardingPassesSuccess({});
-    const postData = this._globalService.buildReprintBoardingPassInput();
+    
+    const postData = this._globalService.buildReprintBoardingPassInput(this.passengers);
     this._apiService.reprintBoardingPasses(postData).subscribe({
       next: this.toBoardingPassesSuccess.bind(this),
       error: (error: ErrorInt) => {
@@ -306,10 +310,41 @@ export class ReviewSeatsComponent implements OnInit {
     })
   }
   toBoardingPassesSuccess(response: BoardingPassResponseInt) {
-    console.log("[RESPONSE_REPRINT]: ", response)
     this._globalService.setBoardingPassPrinter((response as BoardingPassResponseInt));
     this._router.navigate(['/printingBoardinPasses2']);
   }
 
+  getCodeSeat(seat, segment, select) {
+    let name = ''
+    let type = ''
+    seat.forEach(element => {
+      if (element.segmentCode == segment.segmentCode) {
+        name = element.code
+        type = element.type
+      }
+    });
+    switch (select) {
+      case 'code':
+        return name
+        break;
+      case 'type':
+        return type
+        break;
+      default:
+        return ''
+        break
+    }
+  }
+
+  getCostSeat(seat, segment, select) {
+    let cost = 0
+    seat.forEach(element => {
+      if (element.segmentCode == segment.segmentCode) {
+        cost = element?.status
+      }
+    });
+    return cost
+  }
+
 }
-// todo: Poner costos  de asientos
+

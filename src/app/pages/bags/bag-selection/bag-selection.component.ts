@@ -37,6 +37,7 @@ export class BagSelectionComponent implements OnInit {
   totalAmountBags: number = 0;
   currencyCodeBags: string = 'MXN';
   TimerEnum = TimerEnum;
+  skyPriority: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -53,7 +54,7 @@ export class BagSelectionComponent implements OnInit {
 
   ngOnInit() {
     this.initPage();
-    if (this.fareFamily === this.FARES_FAMILY.PREMIER) {
+    if (this.fareFamily === this.FARES_FAMILY.PREMIER && this._passengerService.hasPassengerToCheckIn) {
       this.openModalPremierDisclaimer()
     }
 
@@ -64,6 +65,7 @@ export class BagSelectionComponent implements OnInit {
   initPage() {
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
     this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     this.getAncillaries();
@@ -74,7 +76,6 @@ export class BagSelectionComponent implements OnInit {
   }
 
   get textContinue() {
-    console.log("[BAGSTOPAY]: ", this.bagsToPay, "[HASPASSENGERTOCHECKIN]: ", this._passengerService.hasPassengerToCheckIn)
     return (this.bagsToPay || this.hasBagsCarryon || this.hasSeatToPay) ? 'footer.continue' : (this._passengerService.hasPassengerToCheckIn ? 'footer.Check-in' : 'footer.continue')
   }
 
@@ -115,7 +116,11 @@ export class BagSelectionComponent implements OnInit {
   }
 
   get showsBags25Kg() {
-    return this.fareFamily !== this.FARES_FAMILY.PREMIER;
+    return this.fareFamily !== this.FARES_FAMILY.PREMIER || (this.fareFamily === this.FARES_FAMILY.PREMIER && !this._passengerService.hasPassengerToCheckIn);
+  }
+
+  get showsBags32Kg() {
+    return this.fareFamily === this.FARES_FAMILY.PREMIER && this._passengerService.hasPassengerToCheckIn;
   }
 
   get isDisableContinue() {
@@ -173,6 +178,22 @@ export class BagSelectionComponent implements OnInit {
 
   goToBoardingPassPrinter() {
     this._router.navigate(['/printingBoardinPasses']);
+  }
+
+  reemplaceBagsPendingIncludeReedeem(){//funcion temporal para reemplazar el comportamiento de CERT, que le da prioridad a documentar maletas
+    //incluidas o remedidas en caso de dejar maletas por documentar en este estado, al momento de pasar a la vista de pesaje.
+    this.passengerSelected?.forEach(passenger=>{
+      let bagsPending = passenger?.bagStack.filter(bag=> 
+        (bag.statusBag == StatusBag.INCLUDE || bag.statusBag == StatusBag.REDEEMED) 
+        && (!bag.used && !bag.selected));
+        let bagsRemove = passenger?.bagStack.filter(bag=> bag.statusBag == StatusBag.PAID && bag.selected)
+        if(bagsPending?.length > 0 && bagsRemove?.length > 0){
+          for(let i = 0; i< bagsRemove?.length; i++){ //solo la cantidad por remover se intercambia
+            bagsPending[i].selected = true;
+          }
+          bagsRemove?.forEach(b=> b.selected = false)
+        }
+    });
   }
   //#endregion Functions internals
 
@@ -307,7 +328,7 @@ export class BagSelectionComponent implements OnInit {
   }
 
   updateCartInfo() {
-    this._apiService.updateCartInfo(this.reservation).subscribe({
+    this._apiService.updateCartInfo(this.reservation, this.passengerSelected).subscribe({
       next: value => { },
       error: (error) => {
         this._messages.error({ error: (error as ErrorInt) }, error.code, error.msg, { showButton: true, }).finally(() => {
@@ -357,6 +378,7 @@ export class BagSelectionComponent implements OnInit {
           this._router.navigate(['/review-bags/bagSelectionCarryon']);
         }
         else if (this.hasBagsSelected) {
+          this.reemplaceBagsPendingIncludeReedeem();
           this._router.navigate(['/review-bags/luggageWeighing']);
         }
       }
@@ -364,6 +386,7 @@ export class BagSelectionComponent implements OnInit {
         this._router.navigate(['/review-bags/bagSelectionCarryon']);
       }
       else if (this.hasBagsSelected && admin.bagTag && !admin.scale) {
+        this.reemplaceBagsPendingIncludeReedeem();
         this._router.navigate(['/review-bags/luggageWeighing']);
       }
     }

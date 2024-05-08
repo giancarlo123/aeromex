@@ -29,6 +29,7 @@
   "userBoardingPass": "Usar tu pase de abordar",
   "searchNow": "Buscar ahora",
   "scanNow": "Escanear ahora",
+  "startOver": "Volver a empezar ",
   "findYouPNR": "Encuentra tu código de reservación",
   "codeConfirmartion": "Código de confirmación",
   "pnrCompose": "Se compone de seis (6) caracteres.",
@@ -38,14 +39,15 @@
   "space": "Espacio",
   "close": "Cerrar",
   "accept": "Aceptar",
-  "startOver": "Volver a empezar",
   "important": "Importante",
   "nextToCounter": "Para continuar con la documentación de tu equipaje acude a mostrador.",
   "goBack": "REGRESAR",
   "iAgree": "SÍ, ESTOY DE ACUERDO",
   "CONTINUE": "CONTINUAR",
+  "APPLY": "Aplicar",
   "PAY": "PAGAR",
   "Total": "Total",
+  "OF": "de",
   "finderpnr": {
     "app": "app",
     "correo": "Correo de confirmación",
@@ -306,12 +308,46 @@
     "flyTitle": "Vuelo",
     "boarding": "Abordaje"
   },
+  "flightSummary":  {
+    "fightResume": "¿qué incluye mi vuelo?",
+    "fightInfo": "Información de Vuelo",
+    "infant": "con Infante",
+    "whitoutSelection":  "Sin selección",
+    "whitoutBag":  "Sin equipaje documentado",
+    "seats": "Asientos"
+  },
   "seatReview": {
+    "benefits" : {
+      "premierOne.0": "Asiento cama reclinable a 180°",
+      "premierOne.1": "Servicio personalizado",
+      "premierOne.2": "Menú exclusivo por reconocidos chefs",
+      "premierOne.3": "Prioridad durante todo tu viaje",
+      "amPlusDesc.0": "Prioridad al abordar un descenso",
+      "amPlusDesc.1": "Mayor espacio y confort",
+      "amPlusDesc.2": "Asiento ubicado frente a la cabina turística",
+      "preferredDesc.0": "Ubicación prioritaria",
+     "preferredDesc.1": "Aterrizaje prioritario",
+     "exitRowDesc": "Más espacio entre asientos"
+    },
+    "faresDesc" : {
+      "firstClass": "Cabina Premier",
+      "amPlus": "Asientos AM Plus",
+      "amPreferred": "Asientos Preferente",
+      "coach": "Cabina Turista",
+      "exitRow": "Salida de emergencia"
+    },
+    "errorMsj":{
+      "seat_number_no_longer_available_1": "ERROR",
+      "seat_number_no_longer_available_2": "El asiento ya no está disponible. Favor de seleccionar otro asiento.",
+      "noSeatHeader": "¡Aún no has seleccionado tus asientos!",
+      "noSeatMsg": "Parece que eliminaste tus asientos. Puedes elegir nuevamente o nosotros lo haremos por ti"
+    },
     "continue_save_time": "Presiona CONTINUAR para ahorrar tiempo. Nosotros seleccionaremos el asiento por ti",
     "review_your_seats": "Revisa tus asientos",
     "select_seats": "Seleccionar asientos",
     "titlePassengers": "Pasajeros",
     "titlePrice": "Precio",
+    "type": "Tipo",
     "withoutSeat": "Sin asiento",
     "optionBtnSelection": "Seleccionar",
     "yourSeatSelection": "Tu elección asientos",
@@ -332,7 +368,10 @@
     "window": "Ventana",
     "subtitleSeat":"Toca un asiento para seleccionarlo",
     "save&exist":"GUARDAR Y SALIR",
-    "subtotal":"Sub Total"
+    "subtotal":"Sub Total",
+    "of" : "de",
+    "autoSelectSeatsForMe": "SELECCIONAR POR Mí",
+    "chooseSeatsAgain": "SELECCIONAR ASIENTOS"
   },
   "bagsSelection": {
     "title": "Revisa tu equipaje documentado",
@@ -653,11 +692,13 @@
       "review": "Información de"
     },
     "contactInformation": {
-      "contactEmail": "Esta información es requerida, Por favor ingrésala.",
-      "contactPhone": "Esta información es requerida, Por favor ingrésala."
+      "contactEmail": "Esta información es requerida,  favor de ingresarla",
+      "contactPhone": "Esta información es requerida,  favor de ingresarla"
     },
     "residence": {
-      "residence_country": "País de residencia"
+      "residence_country": "País de residencia",
+      "review": "Información de",
+      "revInfoVisa": "Por favor revisa y completa la información requerida."
     },
     "passport": {
       "indications": "Ingresa los datos de tu pasaporte más rápido, fácil y seguro, sólo escaneándolo.",
@@ -734,6 +775,8 @@
     "radioYes": "Si",
     "radioNo": "No",
     "reason": "Seleccionar una razón",
+    "havanaCheck":"Como ciudadano estadounidense o residente permanente en los EE.UU. y pasajero de Aeromexico, declaro que el propósito de mi viaje a Cuba se realiza bajo una categoría autorizada según las CACR, y cuento con los documentos para la acreditación en caso de que sean solicitados por una autoridad",
+    "havanaCheck2":"Utiliza la misma respuesta para todos los pasajeros de la reserva",
     "modal": {
       "title": "¿Quién es considerado una U.S. Person?",
       "ok": "ENTENDIDO"
@@ -798,9 +841,26 @@
     "toSelectNewFlight": "Para elegir un nuevo vuelo, por favor acude a mostrador.",
     "IropsonoElegibleModal.title": "Tu itinerario ha sido cancelado",
     "IropsonoElegibleModal.subTitle": "Para asignarte un nuevo vuelo, por favor acude a mostrador o comunícate a nuestro Call Center al +52 (55) 51334000.",
-    "IropsBannerButton.title": "Cambiar vuelo",
+    "IropsBannerButton": "Cambiar vuelo",
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo",
-    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador."
+    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador.",
+    "reviewConfirm": {
+      "checkConfirm": "Revisar y confirmar",
+      "newFlight": "Vuelo nuevo",
+      "prevFlight": "Vuelo anterior",
+      "hideItinerary": "Ocultar itinerario",
+      "confirmChanges": "Confirmar cambios",
+      "showItinerary": "Mostrar itinerario",
+      "departing": "Saliendo",
+      "withOutScales": "Sin escalas"
+    },
+    "confirmation": {
+      "itineraryAccepted": "Itinerario aceptado.",
+      "rememberToCheckIn": "Recuerda hacer Check-in en los vuelos de tu itinerario.",
+      "flight": "Vuelo",
+      "date": "Fecha",
+      "boarding": "Abordaje"
+    }
   },
   "errorMsj": {
     "world": "Error",
@@ -851,7 +911,10 @@
     "pinpad_manually_entered_error": "La información de la tarjeta de crédito no puede ingresarse manualmente.",
     "overweight_bag_checkin_error": "Lo sentimos. Tu maleta tiene sobrepeso. Por favor quítale peso y vuelve a intentarlo.",
     "email-error": "No se pudo mandar el correo.",
-    "baggageOverweightLimit": "Por favor acude a un mostrador para documentar tu equipaje."
+    "baggageOverweightLimit": {
+      "title": "¡Límite de peso!",
+      "description": "Por favor acude a un mostrador para documentar tu equipaje."
+    }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "¡Lo sentimos!",
@@ -895,12 +958,14 @@
       "header.table.colum2": "Programa de viajero frecuente",
       "header.table.colum3": "Modificar",
       "no.frequent.flyer.mumber": "No hay número de viajero frecuente",
-      "add": "Agregar"
+      "add": "Agregar",
+      "edit": "Editar"
     },
     "detail": {
       "selectFFProgram": "Selecciona tu programa de viajero frecuente",
       "invalidSelectFFProgram": "Esta información es requerida,  favor de ingresarla.",
       "enterFFNumber": "Ingresa tu número de pasajero frecuente",
+      "enterFFNumberComplete": "Ingresa tu número de pasajero frecuente(5-12 dígitos)",
       "enterFFCorporateNumber": "Agrega tu número corporativo (opcional)",
       "invalidNumber": "Número de viajero frecuente inválido",
       "invalidNumber.5_12_msg": "De 5 a 12 dígitos",
@@ -924,6 +989,7 @@
     "finish": "FINALIZAR",
     "changeSeats": "CAMBIAR ASIENTOS",
     "printingBoardingPasses": "IMPRIMIR PASE DE ABORDAR",
+    "docIsCarryOn": "PESA TU EQUIPAJE DE MANO",
     "keep": "GUARDAR",
     "print": "IMPRIMIR COMPROBANTE",
     "finish2": "TERMINAR"

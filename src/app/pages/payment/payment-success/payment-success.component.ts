@@ -38,6 +38,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   typeCartPurcharse: TYPE_CART_PURCHARSE;
   passengerSelected: Passenger[];
   issuedBagTags;
+  skyPriority: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -71,6 +72,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this.reservation = this._globalService.getReservation();
     this.cart = this._cartService.getCart();
     this.typeCartPurcharse = this._cartService.getTypeCartPurchase();
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.PaymentDevice.clearTransactionData();
     this.printRecipt();
     let passagersSelect = this._passengerService.getPassengerSelection()
@@ -108,6 +110,13 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     return this.getCurrentBagExtraWeight()?.type || '';
   }
 
+  updatecart(){
+    this._apiService.updateCartInfo(this.reservation, this.passengerSelected).subscribe({
+      next: response => {
+      }
+    });
+  }
+
   goToContinue() {
     switch (this.typeCartPurcharse) {
       case TYPE_CART_PURCHARSE.ONLY_BAGS:
@@ -135,7 +144,8 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
 
   successDoBagDropOff = (lookUp) => {
     this._passengerService.updateSelectionsPassenger(lookUp);
-    this._router.navigate(['/review-bags/bagSelection']);
+    const url = this._globalService.hasPremierBags() ? "/review-bags/bagsPremier" : "/review-bags/bagSelection";
+    this._router.navigate([url]);
   }
 
   doExtraWeight() {
@@ -279,12 +289,16 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
                 this.ATBPrinter.print(receipt);
                 if (this.hasChekin) {
                   if (this._adminService.admin.Payment_And_Weighing_Test) {
+                    this.updatecart();
                     this.goToContinue();
                   }
                 }
                 else {
-                  if(this.hasChekin && this._adminService.admin.Payment_And_Weighing_Test)
-                  this._router.navigate(['/printingBoardinPasses']);
+                  if(this.hasChekin && this._adminService.admin.Payment_And_Weighing_Test){
+                    this._router.navigate(['/printingBoardinPasses']);
+                  }else{
+                    this._router.navigate(['/printingBoardinPasses']);
+                  }
                 }
               }, 500)
 
@@ -441,7 +455,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   toBoardingPasses() {
     // this.toBoardingPassesSuccess({});
     this.loading = true;
-    const postData = this._globalService.buildReprintBoardingPassInput();
+    const postData = this._globalService.buildReprintBoardingPassInput(this.passengerSelected);
     this._apiService.reprintBoardingPasses(postData).subscribe({
       next: this.toBoardingPassesSuccess.bind(this),
       error: (error: ErrorInt) => {

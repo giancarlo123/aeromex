@@ -47,6 +47,8 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   isDisabledContinue = true;
   textButtonContinue = "CONTINUE";
   scaleEnable =  true;
+  skyPriority: boolean = false;
+  testEnable: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -79,8 +81,10 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   initPage() {
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
     this.passengerSelected = this._passengerService.getPassengerSelection();
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.language = this._traslateService.currentLang;
     this.scaleEnable = this._admin.admin.scale;
+    this.testEnable = this._admin?.admin?.Payment_And_Weighing_Test;
     this.getInitBag();
     this.enableScale();
     this.initListenScale();
@@ -118,6 +122,14 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
       total += x.bagStack.filter(bag => bag.selected && bag.used)?.length
     });
     return total;
+  }
+
+  cleanCurrentNumberWeightBag() {
+    this.passengerSelected.map(x => {
+      x.bagStack.filter(bag => bag.selected && bag.used)?.forEach((bag) => {
+        bag.selected = false;
+      });
+    });
   }
 
   getCurrentPassenger() {
@@ -222,7 +234,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   }
 
   showMaxAllowableWeightError(){
-    this._message.error({},'',TypesErrors.MAX_BAGGAGE_OVERWEIGHT_LIMIT,{buttonCopy: 'accept'});
+    this._message.error({},'',TypesErrors.MAX_BAGGAGE_OVERWEIGHT_LIMIT,{buttonCopy: 'close',colorFontButton:'white-font'});
   }
   //#endregion Functions internals
 
@@ -243,6 +255,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   }
 
   onBack() {
+    this.cleanCurrentNumberWeightBag();
     const url = this._globalService.hasPremierBags() ? "/review-bags/bagsPremier" : "/review-bags/bagSelection";
     this._router.navigate([url]);
   }

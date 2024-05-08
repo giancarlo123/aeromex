@@ -26,6 +26,7 @@ import { AmKeyboardService } from '../am-keyboard/am-keyboard.service';
 
 export class AmSelectFormComponent implements ControlValueAccessor {
 
+  @Input() formControlName;
   @Input() errorPattern = '';
   @Input() errorRequired = '';
   @Input() iconDelete = true;

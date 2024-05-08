@@ -9,9 +9,11 @@ import { Router } from '@angular/router';
 import { CartService } from "@services/cart.service";
 import { MessagesService } from "@services/messages.service";
 import { TypesErrors } from "@enums/errors.enum";
-import { error } from 'console';
 import { Segment } from '@app/models/cart/segment.model';
-import {  SelectSeatComponent} from "@app/pages/seats/select-seat/select-seat.component";
+import { SelectSeatComponent } from "@app/pages/seats/select-seat/select-seat.component";
+import moment from "moment";
+import { PASSENGER_TYPE } from "@app/enums";
+import { SeatsService } from "@services/seats.service";
 
 @Component({
   selector: 'app-am-seat-plane',
@@ -22,7 +24,9 @@ export class AmSeatPlaneComponent implements OnInit {
   @Input() seatDiv3: SeatmapRowInt
   rowsOfBlock: Array<any> = [];
   @Input() index
-  @Input() classType;
+  @Input() classType
+  @Input() airplane: string;
+  @Input() id: string;
   selectedTrip: Segment;
   seatMap: any
   passengers: Array<Passenger> = [];
@@ -31,10 +35,15 @@ export class AmSeatPlaneComponent implements OnInit {
   name = ''
   cost = 0
   column = ''
+  isSelected = false;
   row = ''
   reservation: Reservation;
   currentPassenger: Passenger
+  seatDesc = '';
   segmentSelected: any;
+  displayPassengerSelected: Passenger;
+  indexSeat:number
+  seatLast:any
   @ViewChild('popover-body', { static: true, read: ElementRef }) popover: ElementRef<HTMLElement>;
 
   benefits = [
@@ -58,102 +67,125 @@ export class AmSeatPlaneComponent implements OnInit {
     },
   ];
 
-  constructor(private global: GlobalsService, private _passengerService: PassengerService, private _globalService: GlobalsService,
+  constructor(
+    private _passengerService: PassengerService,
+    private _globalService: GlobalsService,
     private cartService: CartService,
     private apiService: ApiService,
     private router: Router,
     private messages: MessagesService,
-    private selectSeat : SelectSeatComponent) {
-    this.seatMap = this.global.getSeatMap();
+    private _seatService: SeatsService,
+    private selectSeat: SelectSeatComponent) {
     const pnrLookUp = this._globalService.getPNRLookup();
-    this.seatMap = this.global.getSeatMap();
+    this.seatMap = this._globalService.getSeatMapSegmet();
     this.passengers = this._passengerService.getPassengerSelection();
     this.reservation = pnrLookUp[0];
   }
 
   ngOnInit(): void {
-    this.selectedTrip = this.global.getSelectedTrip();
+    this.prepareComponent()
+
+  }
+
+  prepareComponent() {
+    this.selectedTrip = this._globalService.getSelectedTrip();
     this.currentPassenger = this._passengerService.getCurrentPassenger();
-    this.seatMap.forEach(segment => {
-      if (segment.segment.segmentCode == this.selectedTrip.segmentCode) {
-        this.segmentSelected = segment
-      }
-    });
+    this.segmentSelected = this.seatMap;
     this.name = this.seatDiv3.code;
+    this.displayPassengerSelected = this.passengers.find(p =>
+      p.seats.find((seat) => {
+        return seat.segmentCode == this.selectedTrip.segmentCode && seat.code === this.seatDiv3.code;
+      }
+
+      ))
+
     this.column = this.seatDiv3.column;
     this.row = this.seatDiv3.row;
-    if (this.segmentSelected.seatMap[this.name] && this.segmentSelected.seatMap[this.name].choice.currency && this.segmentSelected.seatMap[this.name].choice.currency.base) {
-      this.cost = this.segmentSelected.seatMap[this.name].choice.currency.total
-      this.type = this.segmentSelected.seatMap[this.name].choice.type
-    } else {
-      this.cost = 0
-    }
-    if (this.segmentSelected.seatMap[this.name].status == 'UNAVAILABLE') {
+    const seat = this.segmentSelected.seatMap[this.name];
+    if (this.displayPassengerSelected) {
+      this.isSelected = true;
       this.status = 2
     }
 
+    if (seat && seat?.choice.currency && seat.choice?.currency.base) {
+      this.cost = seat.choice.currency.total
+      this.type = seat.choice.type
+      if(this.validateBenefic()){
+        this.cost =  0
+        delete this.segmentSelected.seatMap[this.name].choice.currency
+      }
+
+    }
+    else if (seat.choice.subjectToSeatSelectionFee) {
+      this.segmentSelected.seatMap[this.name].choice.currency = this.segmentSelected?.seatSelectionFee
+      this.cost = this.segmentSelected?.seatSelectionFee.total;
+      this.type = seat.choice.type
+    }
+    else {
+      this.cost = 0
+    }
+    if (seat.status == 'UNAVAILABLE' || this._seatService.validateExitRowDisable(seat, this.currentPassenger)) {
+      this.status = 2
+    }
   }
-  @Input() id: string;
 
   validateCost() {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
     let seatAsignated = this.generateSeatSelected();
-    let indexSeat
-    this.currentPassenger.seats.forEach((seat, index) => {
-      if (seat.segmentCode == this.selectedTrip.segmentCode) {
-        indexSeat = index
-      }
-    });
-    this.currentPassenger.seats[indexSeat] = seatAsignated
-    let dataPost = this.cartService.buildCartSeats(this.currentPassenger.id);
 
-    this.apiService.updateCartInfoSeat(this.global.getReservation(), dataPost).subscribe({
-      next: value => {
-        const positionCurrentPassenger = this._passengerService.getPositionCurrentPassenger();
-        const nextPosition = positionCurrentPassenger + 1;
-        if (this.passengers.length == nextPosition) {
-          this._passengerService.setPositionCurrentPassenger(0)
-          this.router.navigate(['/seat'])
-        } else {
-          this._passengerService.setPositionCurrentPassenger(nextPosition)
-          this.selectSeat.validateCheck(true)
-          this.currentPassenger = this._passengerService.getCurrentPassenger();
+    let seatName = ''
+    // const oldSeat = this.segmentSelected.find(x=>{x.code})
+    if (this.currentPassenger.seats.length > 0) {
+      this.currentPassenger.seats.forEach((seat, index) => {
+        if (seat.segmentCode == this.selectedTrip.segmentCode) {
+          this.indexSeat = index
+          seatName = seat.code
+          this.seatLast = seat;
         }
-      },
-      error: err => {
-        this.messages.error({ error: err }, err.code, TypesErrors.GENERIC_ERROR, {})
-      },
-      complete: () => {
+      });
+      if (this.indexSeat != undefined) {
+        this.currentPassenger.seats[this.indexSeat] = seatAsignated
+      } else {
+        this.currentPassenger.seats.push(seatAsignated)
       }
-    });
+
+    } else {
+      this.currentPassenger.seats.push(seatAsignated)
+    }
+    let dataPost = this.cartService.buildCartSeats(this.currentPassenger.id);
+    this.apiSeatSelect(seatName, dataPost)
+
 
   }
 
   asignateClass() {
-    // console.log('this.classTypethis.classType ' , this.classType)
     let nameClass = ''
     switch (this.classType) {
       case 'FIRST_CLASS':
         nameClass = 'premiermodal';
+        this.seatDesc = 'seatReview.faresDesc.firstClass';
         break;
       case 'AM_PLUS':
         nameClass = 'amplusmodal';
+        this.seatDesc = 'seatReview.faresDesc.amPlus';
         break;
       case 'PREFERRED':
         nameClass = 'preferredmodal';
+        this.seatDesc = 'seatReview.faresDesc.amPreferred';
         break;
       case 'COACH':
         nameClass = 'coachgenmodal';
+        this.seatDesc = 'seatReview.faresDesc.coach';
         break;
       case 'EXIT_ROW':
         nameClass = 'exitmodal';
+        this.seatDesc = 'seatReview.faresDesc.exitRow';
     }
-    //console.log(nameClass)
     return nameClass;
   }
 
   generateSeatSelected() {
-    let seat = {
+    let seat: any = {
       "_meta": this.segmentSelected.seatMap[this.name].choice._meta,
       "code": this.segmentSelected.seatMap[this.name].code,
       "type": this.segmentSelected.seatMap[this.name].type,
@@ -169,17 +201,92 @@ export class AmSeatPlaneComponent implements OnInit {
       if (this.segmentSelected.seatMap[this.name].choice.currency.base) {
         seat.status = 3
         seat.cost = this.segmentSelected.seatMap[this.name].choice.currency.total
-        if (seat.cost == 0) {
+        if (seat.cost == 0 || seat.cost == null) {
           seat.status = 1
         }
       }
+    } else {
+      seat.subjectToSeatSelectionFee = null
     }
     return seat
   }
 
+  apiSeatSelect(seatName, dataPost) {
+    this.apiService.updateCartInfoSeat(this._globalService.getReservation(), dataPost).subscribe({
+      next: (value: any) => {
+        if (!this.validateWarnings(value)) {
+          this.displayPassengerSelected = this.passengers.find(p =>
+            p.seats.find((seat) => {
+              return seat.segmentCode == this.selectedTrip.segmentCode && seat.code === this.seatDiv3.code;
+            }
+
+            ))
+          const positionCurrentPassenger = this._passengerService.getPositionCurrentPassenger();
+          const nextPosition = positionCurrentPassenger + 1;
+          this.isSelected = true;
+          if (this.passengers.length == nextPosition) {
+            this._passengerService.setPositionCurrentPassenger(0)
+            this.router.navigate(['/seat'])
+          } else {
+            if (seatName != '') {
+              this.segmentSelected.seatMap[seatName].status = 'AVAILABLE'
+              this.segmentSelected.seatMap[seatName].statusNum = 1
+              this.segmentSelected.seatMap[seatName].isSelect = false;
+              this._globalService.setSeatMapSegment(this.segmentSelected)
+            }
+            this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
+            this.status = 2
+            this._passengerService.setPositionCurrentPassenger(nextPosition)
+            this.selectSeat.validateCheck(true)
+            this.selectSeat.loadMapInit()
+            this.currentPassenger = this._passengerService.getCurrentPassenger();
+
+          }
+        }
+      },
+      error: err => {
+        this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
+        this.status = 2
+        this.currentPassenger.seats[this.indexSeat] = this.seatLast
+        this.getAlertWarning(err)
+      },
+      complete: () => {
+        this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
+        this.status = 2
+      }
+    });
+  }
+
+  validateWarnings(value) {
+    if (value._warnings?._collection?.length > 0) {
+      let [warning] = value._warnings._collection;
+      this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
+      this.status = 2
+      this.getAlertWarning(warning)
+
+      return true
+    } else {
+      return false
+    }
+  }
+
+  getAlertWarning(warning){
+    this.currentPassenger.seats[this.indexSeat] = this.seatLast
+    this.messages.error({ error: warning }, warning.code, TypesErrors.SEAT_CHANGE_WARN, {
+      showButton: true,
+      buttonCopy: 'accept',
+      colorFontButton: "white-font"
+    }).finally(() => { });
+  }
+
+  validateBenefic(){
+    let validate = false
+    if(this.currentPassenger.benefit?._collection?.[0]?.code == 'PLATINUM'){
+      validate = true;
+    }
+    return validate
+  }
 }
 
-
-// todo: Refrescar pasajero despues de seleccionar asientos
 // todo: cambiar color del costo a blanco
-// todo: validar warning
+// todo: Validar salida de emergencia

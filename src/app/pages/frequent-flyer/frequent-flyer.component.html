@@ -28,6 +28,9 @@
                     <button class="am-add-button" (click)="onAdd(item)" *ngIf="!item.frequentFlyerProgram">
                       {{'frequent-flyer.listPassenger.add' | translate}}
                     </button>
+                    <button class="am-add-button" (click)="onAdd(item)" *ngIf="item.frequentFlyerProgram">
+                      {{'frequent-flyer.listPassenger.edit' | translate}}
+                    </button>
                 </div>
             </div>
             <!-- <div class="am-body-row" *ngFor="let item of [1,2,4,5,6,7,8,9,10,11,12]"></div> -->
@@ -37,8 +40,11 @@
     </div>
 </div>
 <app-am-footer
-    [showBack]="false"
+    [showBack]="true"
     [showContinue]="true"
     [themeDark]="true"
     (continue)="onSave()"
+    (back)="onBack()"
+    textContinue="APPLY"
+    textOnBack="errorMsj.cancel"
 ></app-am-footer>
