@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import moment from 'moment';
 
 @Component({
@@ -9,13 +9,15 @@ import moment from 'moment';
 export class AmCalendarMonthComponent implements OnInit {
   
   @Input() currentDate: any;
-  months: { [year: number]: string[] } = {};
-  monthsKeys: any[] = [];
+  @Output() monthSelected: EventEmitter<any> = new EventEmitter();
+  // months: { [year: number]: string[] } = {};
+  monthsArr: any[] = [];
+  monthList = {};
 
   constructor() { }
 
   ngOnInit() {
-    const currentDate = moment();
+    /*const currentDate = moment();
     const currentMonth = currentDate.month();
     const currentYear = currentDate.year();
     
@@ -23,7 +25,7 @@ export class AmCalendarMonthComponent implements OnInit {
     let yearToAdd = currentYear;
     let monthToAdd = currentMonth;
 
-    for (let i = 0; i < 12; i++) {
+     for (let i = 0; i < 12; i++) {
       if (!this.months[yearToAdd]) {
         this.months[yearToAdd] = [];
       }
@@ -45,7 +47,38 @@ export class AmCalendarMonthComponent implements OnInit {
 
     for (let year of Object.keys(this.months)) {
       this.monthsKeys.push(year);
+    } */
+
+    let actual = null;
+    const currentDate =  moment();
+
+    for(let i = 0; i <= 11 ; i++) {
+        
+        let dateCreate = moment(currentDate).add(i, 'month');
+        let year = dateCreate.year()
+
+        if (actual != year) {
+            this.monthList[year] = []
+            actual = year;
+        }
+
+        this.monthList[year].push(
+          {
+            dateCreate,
+            selected: true,
+            year
+          }
+        );
     }
+
+    this.monthsArr = this.objectToArray(this.monthList);
+  }
+
+  objectToArray(obj: any): any[] {
+    if (obj) {
+      return Object.keys(obj).map(key => ({ key, value: obj[key] }));
+    }
+    return [];
   }
 
   isCurrentMonth(year: number, month: string, monthIndex: number): boolean {

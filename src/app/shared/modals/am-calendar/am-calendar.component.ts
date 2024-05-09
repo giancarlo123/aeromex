@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Calendar } from '@app/interfaces/calendar.interface';
+import { CalendarInt } from '@app/interfaces/calendar.interface';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import moment, { Moment } from 'moment';
 
@@ -10,7 +10,7 @@ import moment, { Moment } from 'moment';
 })
 export class AmCalendarComponent implements OnInit {
 
-  calendarMatrix: Calendar[][];
+  calendarMatrix: CalendarInt[][];
   currentDate: Date;
   currentDay: Moment;
   currentMonthName: string;
@@ -18,7 +18,7 @@ export class AmCalendarComponent implements OnInit {
   // months: string[];
   @Input() daySelected: any;
 
-  dayOfMonth: Array<Calendar>;
+  dayOfMonth: Array<CalendarInt>;
 
   constructor(public modal: NgbActiveModal) {
   }
@@ -49,7 +49,7 @@ export class AmCalendarComponent implements OnInit {
     return newDate;
   }
 
-  onSelectMonth(firstDay): Array<Calendar> {
+  onSelectMonth(firstDay): Array<CalendarInt> {
     const date = moment(firstDay);
     const calendar = date.daysInMonth();
     const initDay = date.weekday();

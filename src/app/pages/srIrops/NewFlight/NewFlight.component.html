@@ -14,12 +14,12 @@
   <div class="NewFlight-body">
     <div class="NewFlight-routeFlight">
       <span class="fs-42px lh-48px fw-regular d-flex gap-2">
-        {{ 'MEX' }}
+        {{ departureCode }}
         <img alt="" src="../../../../assets/images/arrowRightGray.svg">
-        {{ 'CDG' }}
+        {{ arrivalCode }}
       </span>
       <span class="fs-28px lh-32px fw-regular text-am-white">
-        {{ 'Ciudad de México a Paris' }}
+        {{ departure?.es_MX + ' a ' + arrival?.es_MX }}
       </span>
     </div>
     <div class="NewFlight-inputCalendar text-am-white">

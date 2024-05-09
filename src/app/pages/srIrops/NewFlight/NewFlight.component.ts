@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Reservation } from '@app/models';
+import { Airports, Reservation } from '@app/models';
 import { GlobalsService } from '@app/services/globals.service';
 import { IropsService } from '@app/services/irops.service';
 import moment from 'moment';
@@ -19,6 +19,11 @@ export class NewFlightComponent implements OnInit {
   reservation: Reservation;
   date:any
   language: string = '';
+  arrival: any;
+  arrivalCode: string;
+  departure: any;
+  departureCode: string;
+
   constructor(
     private _globalService: GlobalsService,
     private _iropsService: IropsService,
@@ -27,9 +32,12 @@ export class NewFlightComponent implements OnInit {
     private admin: AdminService
   ) {
     this.reservation = this._globalService.getReservation();
+    this.arrivalCode = this.reservation?.flightSummary?.arrivalAirport;
+    this.departureCode = this.reservation?.flightSummary?.departureAirport;
+    this.arrival = Airports.findAriportByCode(this.arrivalCode);
+    this.departure = Airports.findAriportByCode(this.departureCode);
     this.language = this.traslateService.currentLang;
     this.language = this.language.split('-')[0]
-    console.log(this.traslateService , ' **************** ')
   }
 
   ngOnInit() {
