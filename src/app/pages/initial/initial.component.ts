@@ -10,18 +10,18 @@ import { ApiService } from '@services/api.service';
 import { GlobalsService } from '@services/globals.service';
 import { SharedModule } from "@shared/shared.module";
 import { CommonModule } from "@angular/common";
-import {unsubscribe, validatePNR} from '@utils/index'
+import { unsubscribe, validatePNR } from '@utils/index'
 import { MessagesService } from "@services/messages.service";
 import { PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService } from "@services/devices/";
-import {CodesError, TypesErrors} from "@enums/errors.enum";
+import { CodesError, TypesErrors } from "@enums/errors.enum";
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import { AdvertisingService } from '@app/services/advertising.service';
 import packageJson from 'package.json';
 import { TimerEnum } from '@app/enums/timer.enum';
-import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
-import {ModalDisclaimerUSPersonComponent} from "@modals/modal-disclaimer-usperson/modal-disclaimer-usperson.component";
-import {AdminService} from "@services/admin.service";
-import {FlightDetailModalComponent} from "@modals/flight-detail-modal/flight-detail-modal.component";
+import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
+import { ModalDisclaimerUSPersonComponent } from "@modals/modal-disclaimer-usperson/modal-disclaimer-usperson.component";
+import { AdminService } from "@services/admin.service";
+import { FlightDetailModalComponent } from "@modals/flight-detail-modal/flight-detail-modal.component";
 import { FullStoryService } from '@app/services/fullStory.service';
 
 @Component({
@@ -36,16 +36,17 @@ import { FullStoryService } from '@app/services/fullStory.service';
 })
 export class InitialComponent implements OnInit, OnDestroy {
   image = environment.cmsV2;
-  languages: Record<string,string> = environment.languages;
+  languages: Record<string, string> = environment.languages;
   interval: any;
   subs: Subscription[] = [];
   slidesLang = [];
   TimerEnum = TimerEnum;
   idLang: string = ''
-  slidersLang= [];
+  slidersLang = [];
   versionUI = '';
   versionApi = '';
-  environmentApi= ''
+  environmentApi = ''
+  listenStorySubs;
 
   constructor(
     private _router: Router,
@@ -59,7 +60,7 @@ export class InitialComponent implements OnInit, OnDestroy {
     private _passportReaderServ: PassportReaderDeviceService,
     private _lookUpPnrService: LookUpPnrService,
     private _advertising: AdvertisingService,
-    private _admin:  AdminService,
+    private _admin: AdminService,
     //private modalService: NgbModal
     private _fullStoryService: FullStoryService
   ) {
@@ -72,9 +73,9 @@ export class InitialComponent implements OnInit, OnDestroy {
     this._globalService.clearSesionStorage();
 
     this._globalService.isMultiFlights = false;
-    this._globalService.language$.subscribe( {
-      next: (id )=> {
-      this.slidesLang = this.slidersLang[id.slice(0, 2)]
+    this._globalService.language$.subscribe({
+      next: (id) => {
+        this.slidesLang = this.slidersLang[id.slice(0, 2)]
         this.idLang = id;
 
       }
@@ -92,7 +93,7 @@ export class InitialComponent implements OnInit, OnDestroy {
     this.getApiVersion()
     //this.changeLangServ.start();
     this.initDevice();
-    //this._fullStoryService.sendPage();
+    this.initStory();
   }
 
   ngOnDestroy() {
@@ -134,7 +135,7 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   successReadBarcode(pnr) {
-    console.log('[Lectura de barcode]',pnr)
+    console.log('[Lectura de barcode]', pnr)
     if (validatePNR(pnr)) {
       this.lookupPNR(pnr);
     } else {
@@ -153,6 +154,32 @@ export class InitialComponent implements OnInit, OnDestroy {
       this._globalService.setDataPassportInfoToPnrLookUp(passportInfo);
       this.lookupPNRDestination();
     }
+  }
+
+
+  initStory() {
+    if (!this.listenStorySubs) {
+      this.listenStorySubs = this._fullStoryService.listen().subscribe(response => { this.listenStory(response) })
+    }
+    this._fullStoryService.initStory();
+  }
+
+  listenStory(response) {
+    const { code, data } = response
+    switch (code) {
+      case 'initFullStory':
+        console.log('[FullStory]',JSON.stringify(data.sessionUrl));
+        break
+      case 'getSession':
+        const login = `Sesión iniciada correctamente\nId de Sesión: ${data}`
+        console.log('[FullStory]',login);
+        break;
+      default:
+        console.log('[FullStory]',JSON.stringify(code));
+        console.log('[FullStory]',JSON.stringify(data));
+        break;
+    }
+
   }
   //#endregion Functions internals
 
@@ -186,28 +213,28 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   advertising(lang: string) {
-    if(this.slidersLang.length === 0) {
-    this._advertising.getAdvertising().subscribe({
-      next:(res) => {
-        this.slidersLang = res
-         this.slidesLang = res[lang.slice(0, 2)] || [];
-      },
-      error: (err) => {
-         this._messages.error(null,null,err.message,
-         {
-           backgroundColorModal: 'am-light',
-           showButton: true,
-           showIconImage: false,
-           urlIconImage: '',
-           buttonCopy: 'Ok',
-           colorFontButton: 'white-font',
-           backGroundButton:'search-bg',
-           fontWeightTitleError: '600',
-           sizeModal:'lg900'
-         });
-      }
-    })
-  }
+    if (this.slidersLang.length === 0) {
+      this._advertising.getAdvertising().subscribe({
+        next: (res) => {
+          this.slidersLang = res
+          this.slidesLang = res[lang.slice(0, 2)] || [];
+        },
+        error: (err) => {
+          this._messages.error(null, null, err.message,
+            {
+              backgroundColorModal: 'am-light',
+              showButton: true,
+              showIconImage: false,
+              urlIconImage: '',
+              buttonCopy: 'Ok',
+              colorFontButton: 'white-font',
+              backGroundButton: 'search-bg',
+              fontWeightTitleError: '600',
+              sizeModal: 'lg900'
+            });
+        }
+      })
+    }
   }
 
   removeElementsString(eleString) {
@@ -234,14 +261,14 @@ export class InitialComponent implements OnInit, OnDestroy {
     return Object.values(CodesError).includes(code as CodesError);
   }
   lookupPNRDestination() {
-    const {firstName, lastName} = this._globalService.getDataPassportInfoToPnrLookUp();
+    const { firstName, lastName } = this._globalService.getDataPassportInfoToPnrLookUp();
     const from = this._admin.admin.Location//'MEX'
-    const postData = { from, fname: firstName.toLocaleUpperCase(), lname:lastName.toLocaleUpperCase() }
+    const postData = { from, fname: firstName.toLocaleUpperCase(), lname: lastName.toLocaleUpperCase() }
     this._apiService.lookupPNRByDestination(postData).subscribe({
       next: this._lookUpPnrService.successLookUpPnr,
       error: (error: ErrorInt) => {
-        if(this.isCodeError(error?.error?.code)) {
-          this._messages.errorMessageDestination({error})
+        if (this.isCodeError(error?.error?.code)) {
+          this._messages.errorMessageDestination({ error })
         } else {
           this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
         }

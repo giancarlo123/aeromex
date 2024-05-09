@@ -4,6 +4,7 @@ import { init as initFullStory } from '@fullstory/browser';
 import { FullStory } from '@fullstory/browser'
 import { CussService } from './cuss.service';
 import { Observable, Subject } from 'rxjs';
+import { UserFsInt } from '@app/interfaces';
 
 @Injectable({
   providedIn: 'root'
@@ -27,16 +28,13 @@ export class FullStoryService {
     });
   }
 
-  setSession(user){
-    const {name,displayName,email} = user;
-    FullStory('setIdentity', {
-      uid: user.uid,
-      properties: {
-        name,
-        displayName,
-        email,
-      }
-    });
+  setSession(user:UserFsInt){
+    this.sendSession(user);
+    this.startCapture();
+  }
+
+  sendSession(user:UserFsInt){
+    FullStory('setIdentity',user);
   }
   
 
