@@ -14,6 +14,7 @@ import { CartService } from '@app/services/cart.service';
 import { CussService } from '@app/services/cuss.service';
 import { DataSaleInt } from '@app/interfaces';
 import { AdminService } from '@app/services/admin.service';
+import {environment} from "@env/environment";
 
 @Component({
   selector: 'app-payment',
@@ -76,7 +77,7 @@ export class PaymentComponent implements OnInit,OnDestroy {
 
   startTransitionPayment(){
     setTimeout(()=>{
-      if(this._adminService.admin.Payment_And_Weighing_Test){
+      if(this._adminService.admin.Payment_And_Weighing_Test && environment.isCert){
         const dataTransaccion: DataSaleInt = this._paymentDevice.startTransactionDummy(this.cart.total);
         this.approvedPayment(dataTransaccion);
       }else if(this._adminService.admin.Payment){

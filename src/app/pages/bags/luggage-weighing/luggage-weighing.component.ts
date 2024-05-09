@@ -16,6 +16,7 @@ import {MessagesService} from "@services/messages.service";
 import { CartService } from '@app/services/cart.service';
 import {AdminService} from "@services/admin.service";
 import { TypesErrors } from '@app/enums/errors.enum';
+import {environment} from "@env/environment";
 
 
 @Component({
@@ -84,7 +85,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
     this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.language = this._traslateService.currentLang;
     this.scaleEnable = this._admin.admin.scale;
-    this.testEnable = this._admin?.admin?.Payment_And_Weighing_Test;
+    this.testEnable = this._admin?.admin?.Payment_And_Weighing_Test && environment.isCert;
     this.getInitBag();
     this.enableScale();
     this.initListenScale();
