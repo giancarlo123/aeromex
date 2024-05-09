@@ -22,6 +22,7 @@ import { MessagesService } from '@app/services/messages.service';
 import { CodesError, CodesErrorJSON, TypesErrors } from '@app/enums/errors.enum';
 import { OPERATION_PAY, TYPE_CART_PURCHARSE } from '@app/enums/cart.enum';
 import { BagsService } from '@app/services/bags.service';
+import {environment} from "@env/environment";
 
 @Component({
   selector: 'app-payment-success',
@@ -288,13 +289,13 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
               setTimeout(() => {
                 this.ATBPrinter.print(receipt);
                 if (this.hasChekin) {
-                  if (this._adminService.admin.Payment_And_Weighing_Test) {
+                  if (this._adminService.admin.Payment_And_Weighing_Test && environment.isCert) {
                     this.updatecart();
                     this.goToContinue();
                   }
                 }
                 else {
-                  if(this.hasChekin && this._adminService.admin.Payment_And_Weighing_Test){
+                  if(this.hasChekin && (this._adminService.admin.Payment_And_Weighing_Test && environment.isCert)){
                     this._router.navigate(['/printingBoardinPasses']);
                   }else{
                     this._router.navigate(['/printingBoardinPasses']);

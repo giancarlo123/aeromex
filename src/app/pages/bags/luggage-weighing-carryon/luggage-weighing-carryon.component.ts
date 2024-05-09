@@ -14,6 +14,7 @@ import {TranslateService} from '@ngx-translate/core';
 import {PassengerService} from "@services/passenger.service";
 import {TypesErrors} from "@enums/errors.enum";
 import { AdminService } from '@app/services/admin.service';
+import {environment} from "@env/environment";
 
 // import { error } from 'console';
 
@@ -98,7 +99,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
     this.passengerSelected = this._passengerService.getPassengerSelectionbycarryon();
     this.passengerSelectedUse = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
-    this.testEnable = this._admin?.admin?.Payment_And_Weighing_Test;
+    this.testEnable = this._admin?.admin?.Payment_And_Weighing_Test && environment.isCert;
     this.getInitBag();
   }
 

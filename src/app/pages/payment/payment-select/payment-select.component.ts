@@ -15,6 +15,7 @@ import { Subscription, filter } from 'rxjs';
 import { AdminService } from '@app/services/admin.service';
 import { TYPE_CART_PURCHARSE } from '@app/enums/cart.enum';
 import { UrlService } from '@app/services/url.service';
+import {environment} from "@env/environment";
 
 @Component({
   selector: 'app-payment-select',
@@ -84,7 +85,7 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
   initListenPaymentDevice() {
     const subsPaymentDevice = this._paymentDevice.listen().subscribe({
       next: (event) => {
-        if (event?.action === 'startTransaction' || this._adminService.admin.Payment_And_Weighing_Test) {
+        if (event?.action === 'startTransaction' || (this._adminService.admin.Payment_And_Weighing_Test === true && environment.isCert)) {
           this.enableContinue = true;
         }
       },
@@ -181,7 +182,8 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
   cartPnrUpdate(postData: CartRequestPNRInt) {
     this._seatService.cartPnrUpdate(this.reservation.flightSummary.cartId, postData).subscribe({
       next: (response) => {
-        this.enableContinue = true;
+
+        //this.enableContinue = true;
       },
       error: (error: any) => {
         this.enableContinue = false;
