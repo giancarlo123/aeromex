@@ -30,7 +30,7 @@ export class AdminMapper {
     for (const adminElement of data?._collection) {
       if(adminElement.name !== 'LOCALES') {
         if(Object.keys(admin).includes(adminElement.name)) {
-          if(adminElement.value === "0") {
+          if(adminElement.value === "0" || adminElement.value === "") {
             adminElement.value = "false";
           }
           admin[adminElement.name] = this.determinateValue(adminElement.value);
