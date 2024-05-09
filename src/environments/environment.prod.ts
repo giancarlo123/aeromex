@@ -13,7 +13,7 @@ export const environment = {
   /* API WEB */
   urlApiWeb: 'https://www.aeromexico.com/api/',
   //urlApiWeb: 'https://mad.amlab7.com/api/',
-  cmsV2:  'https://aeromexico.com/',
+  cmsV2:  'https://www.aeromexico.com/',
   //cmsV2:  'https://mad.amlab7.com/',
   languages: {
     'es-MX': 'Español',
