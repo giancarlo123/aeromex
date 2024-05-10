@@ -1,16 +1,17 @@
-<div class="AmCalendarMonth" *ngFor="let year of monthsArr; let x = index;">
+<div class="AmCalendarMonth" *ngFor="let year of monthsArr; let x = index;" id="list-month">
   <span class="AmCalendarMonth-year fs-24px lh-32px fw-medium-x" [ngClass]="{ 'AmCalendarMonth-year--topSize': x >= 1 }">
     {{ year.key }}
   </span>
   <div class="AmCalendarMonth-list">
-    <div
-      class="AmCalendarMonth-item fs-28px lh-42px fw-regular"
+    <a
+      class="AmCalendarMonth-item fs-28px lh-42px fw-regular "
       *ngFor="let month of year.value; let i = index;"
       [ngStyle]="{'color': month.selected ? '#FA0073' : '#035CF7'}"
+      [href]="month.link"
     >
       <span>
         {{ month.dateCreate | date: 'MMM' }}.
       </span>
-    </div>
+    </a>
   </div>
 </div>
