@@ -82,6 +82,32 @@
               "vendorChunk": true,
               "namedChunks": true
             },
+            "cert": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "4mb",
+                  "maximumError": "8mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2Mb",
+                  "maximumError": "4Mb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.cert.ts"
+                }
+              ],
+              "buildOptimizer": true,
+              "outputHashing": "all",
+              "sourceMap": true,
+              "optimization": true,
+              "vendorChunk": true,
+              "namedChunks": true
+            },
             "development": {
               "buildOptimizer": false,
               "optimization": false,
@@ -105,6 +131,9 @@
           "configurations": {
             "production": {
               "browserTarget": "am-kiosk:build:production"
+            },
+            "cert": {
+              "browserTarget": "am-kiosk:build:cert"
             },
             "development": {
               "browserTarget": "am-kiosk:build:development"
