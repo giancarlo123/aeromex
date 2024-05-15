@@ -46,7 +46,6 @@ export class InitialComponent implements OnInit, OnDestroy {
   versionUI = '';
   versionApi = '';
   environmentApi = ''
-  listenStorySubs;
 
   constructor(
     private _router: Router,
@@ -157,11 +156,15 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
 
-  initStory() {
-    if (!this.listenStorySubs) {
-      this.listenStorySubs = this._fullStoryService.listen().subscribe(response => { this.listenStory(response) })
-    }
+  async initStory() {
+    const listenStorySubs = this._fullStoryService.listen().subscribe(response => { this.listenStory(response) })
     this._fullStoryService.initStory();
+    this.subs.push(listenStorySubs);
+    const sesionActive = await this._fullStoryService.getSession();
+    console.log('[FullStory-sesion]',sesionActive);
+    if(sesionActive){
+      this._fullStoryService.stopCapture();
+    }
   }
 
   listenStory(response) {

@@ -30,7 +30,7 @@ export class FullStoryService {
 
   setSession(user:UserFsInt){
     this.sendSession(user);
-    this.startCapture();
+    this.restartCapture();
   }
 
   sendSession(user:UserFsInt){
@@ -47,7 +47,7 @@ export class FullStoryService {
   
 
   async getSession(){
-    const sessionUrlAtTime = await FullStory('getSessionAsync', { format: 'id' });
+    const sessionUrlAtTime = await FullStory('getSession', { format: 'id' });
     this.listen$.next({code:'getSession',data:sessionUrlAtTime});
     return sessionUrlAtTime;
   }
