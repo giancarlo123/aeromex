@@ -1,7 +1,7 @@
 import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 
 @Component({
-  selector: 'app-am-scroll-calendar',
+  selector: 'am-scroll-calendar',
   templateUrl: './am-scroll-calendar.component.html',
   styleUrls: ['./am-scroll-calendar.component.scss']
 })

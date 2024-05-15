@@ -10,17 +10,20 @@ import moment from 'moment';
 export class AmCalendarMonthComponent implements OnInit {
   
   @Input() currentDate: any;
-  @Output() monthSelected: EventEmitter<any> = new EventEmitter();
+  @Input() monthSelected: any;
 
   monthsArr: any[] = [];
 
-  constructor(private _calendarService: CalendarService) { }
+  constructor(
+    private _calendarService: CalendarService,
+  ) { }
 
   ngOnInit() {
     const currentDate =  moment();
 
+    console.log("[[monthSelected]]", this.monthSelected);
+
     this.monthsArr = this._calendarService.createMonthsCalendar(currentDate);
-    
   }
 
   isCurrentMonth(year: number, month: string, monthIndex: number): boolean {

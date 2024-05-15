@@ -6,6 +6,7 @@ import moment from 'moment';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import {AdminService} from "@services/admin.service";
+import { CloudsService } from '@app/services/clouds.service';
 
 @Component({
   selector: 'app-NewFlight',
@@ -52,8 +53,9 @@ export class NewFlightComponent implements OnInit {
   onContinue() {
     if (this.day) {
       this.date =  moment(this.day).format("YYYY-MM-DD");
-       let cityPair = ''
-       const store = this.admin.admin.store.toLowerCase()
+      let cityPair = '';
+      const store = this.admin.admin.store.toLowerCase();
+      
       this._iropsService.getPNR(this.reservation?.pnr, this.reservation?.passengers[0]?.lastName).subscribe((res) => {
         cityPair += ''+ this.reservation.flightSummary.departureAirport + '_' + this.reservation.flightSummary.arrivalAirport + '_' + this.date
         this.dataPNR = res
@@ -61,15 +63,16 @@ export class NewFlightComponent implements OnInit {
         if(this.dataPNR.flightType != 'ONE_WAY'){
           validate = true
         }
-        this._iropsService.pnrResponse = {cartId: this.dataPNR.cartId,
+        this._iropsService.pnrResponse = {
+          cartId: this.dataPNR.cartId,
           multiCity: validate,
           cityPairDates: cityPair,
           travelers: this.dataPNR.travelersCode ,
           exchangeType: 'outbound' ,
           store: store,
           language: this.language
-
         }
+
         this._router.navigate(['/srIrops/selectNewFlight']);
       }
       );

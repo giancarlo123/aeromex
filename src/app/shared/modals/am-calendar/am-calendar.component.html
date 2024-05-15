@@ -7,11 +7,16 @@
       <div class="AmCalendar-months">
         <am-calendar-month
           [currentDate]="currentDay.toDate()"
+          [monthSelected]="monthSelected"
         ></am-calendar-month>
       </div>
       <app-am-scroll>
-        <div style="height: 650px;" id="list-month">
-          <div class="AmCalendar-days" *ngFor="let month of calendars" [id]="'list-item-'+ month.id">
+        <div style="height: 650px;" id="containerMonth">
+          <div class="AmCalendar-days"
+            *ngFor="let month of calendars; let i = index;"
+            [id]="'list-item-' + month.id"
+            [tabIndex]="i"
+          >
             <span class="AmCalendar-monthName fs-24px lh-32px fw-medium-x">
               {{ month.titleMonth }}
             </span>

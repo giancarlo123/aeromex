@@ -15,19 +15,14 @@ export class AmCalendarItemComponent implements OnInit {
   @Output() selected: EventEmitter<any> = new EventEmitter();
 
   currentDay: any;
-  selectDay = false;
 
   constructor() { }
 
   ngOnInit() {
-    console.log(this.objCalendar);
-    
     this.currentDay = moment(this.currentDate);
   }
 
   onSelect(e) {
-    console.log('event ', e);
-    
     this.objCalendar.selected = true;
     this.selected.emit(this.objCalendar);
   }

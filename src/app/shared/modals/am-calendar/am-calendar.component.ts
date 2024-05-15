@@ -16,6 +16,7 @@ export class AmCalendarComponent implements OnInit {
   currentMonthName: string;
   calendarMap: CalendarInt;
   calendars: any;
+  monthSelected: any;
 
   constructor(
     public modal: NgbActiveModal,
@@ -30,6 +31,9 @@ export class AmCalendarComponent implements OnInit {
 
     const firstDay = this._calendarService.getFirstDay(this.currentDay);
     this.calendars = this._calendarService.createCalendars(firstDay, this.daySelected);
+
+    this.monthSelected = this._calendarService.navToMonth(this.daySelected ?? this.currentDay)();
+    console.log("monthSelected", this.monthSelected)
   }
 
   catchDateSelected(day) {

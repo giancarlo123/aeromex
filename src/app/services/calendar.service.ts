@@ -96,7 +96,7 @@ export class CalendarService {
           dateCreate,
           selected: true,
           year,
-          link: `#list-item-${dateCreate.month()}`
+          link: `list-item-${dateCreate.month()}`
         }
       );
     }
@@ -112,17 +112,12 @@ export class CalendarService {
   }
 
   createCalendars(currentDate, daySelected) {
-
-    console.log(currentDate, daySelected);
-    
     let actual = null;
     let monthsList = [];
 
     for (let i = 0; i <= 11; i++) {
 
       let dateCreate = moment(currentDate).add(i, 'month');
-      
-      console.log(dateCreate, i);
 
       monthsList.push(
         this.createCalendar(dateCreate, daySelected)
@@ -130,5 +125,25 @@ export class CalendarService {
     }
 
     return monthsList;
+  }
+
+  navToMonth(date, prefix = 'list-item-') {
+    let month = date.month();
+    const id = `${prefix}${month}`;
+    let element = null;
+    
+    return () => { 
+      setTimeout( () => {
+        element = document.getElementById(id);
+        
+        if (element) {
+          element.scrollIntoView();
+        }
+
+        return element;
+      }, 1000);
+
+      return id;
+    }
   }
 }
