@@ -37,11 +37,13 @@ export class IropsService {
       );
   }
 
-  getDetails(cartId: string): Observable<any> {
+  getDetails(pnr: any): Observable<any> {
+    console.log('PNR INFO ', pnr);
     this._cloudsService.showClouds();
-    return this.http.get(`${this.urlIrops}/fare/exchange/detailed?cartId=${cartId}&multi-city=false&city-pair-dates=MTY_MEX_2024-04-20&travelers=A1_C0_I0_PH0_PC0&exchangeType=outbound&isSDC=true&store=mx&language=es&pos=web`)
+    return this.http.get(`${this.urlIrops}/fare/exchange/detailed?cartId=${pnr.cartId}&multi-city=${pnr.multiCity}&city-pair-dates=${pnr.cityPairDates}&travelers=${pnr.travelers}&exchangeType=${pnr.exchangeType}&isSDC=true&store=${pnr.store}&language=${pnr.language}&pos=web`)
       .pipe(
         map(response => {
+          console.log(' response detail ', response);
           this._cloudsService.hideClouds();
           return response;
         }), catchError(this.handlerError.bind(this))
