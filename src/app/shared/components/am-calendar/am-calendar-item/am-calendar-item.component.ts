@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { Calendar } from '@app/interfaces/calendar.interface';
+import { CalendarItemInt } from '@app/interfaces/calendar.interface';
 import moment from 'moment';
 
 @Component({
@@ -9,25 +9,20 @@ import moment from 'moment';
 })
 export class AmCalendarItemComponent implements OnInit {
 
-  @Input('calendar') objCalendar: Calendar;
+  @Input('calendar') objCalendar: CalendarItemInt;
   @Input() currentDate: Date;
 
   @Output() selected: EventEmitter<any> = new EventEmitter();
 
   currentDay: any;
-  selectDay = false;
 
   constructor() { }
 
   ngOnInit() {
-    console.log(this.objCalendar);
-    
     this.currentDay = moment(this.currentDate);
   }
 
   onSelect(e) {
-    console.log('event ', e);
-    
     this.objCalendar.selected = true;
     this.selected.emit(this.objCalendar);
   }

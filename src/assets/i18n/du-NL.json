@@ -934,6 +934,19 @@
     "notHaveAvailableFlights": "Op dit moment zijn er helaas geen vluchten beschikbaar om je een nieuwe route toe te wijzen.",
     "toChangeYourFlight": "Ga naar de balie om je vlucht te wijzigen of verder te gaan met inchecken.",
     "toSelectNewFlight": "Ga naar de balie om een nieuwe vlucht te kiezen.",
+    "newFlight": {
+      
+    },
+    "calendar": {
+      "selectDate": "Selecteer een datum voor uw nieuwe vlucht.",
+      "mon": "Maa.",
+      "tue": "Din.",
+      "wed": "Woe.",
+      "thu": "Don.",
+      "fri": "Vri.",
+      "sat": "Zat.",
+      "sun": "Zon."
+    },
     "reviewConfirm": {
       "checkConfirm": "Controleren en bevestigen",
       "newFlight": "Nieuwe vlucht",

@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { CloudsService } from '@app/services/clouds.service';
 import { AmCalendarComponent } from '@app/shared/modals/am-calendar/am-calendar.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Moment } from 'moment';
@@ -14,7 +15,10 @@ export class AmButtonCalendarComponent implements OnInit {
   @Input() dayInit: Moment;
   @Output() selected: EventEmitter<any> = new EventEmitter();
 
-  constructor(private modalService: NgbModal) { }
+  constructor(
+    private modalService: NgbModal,
+    private _cloudsService: CloudsService
+  ) { }
 
   ngOnInit() {
     this.dateSelected = this.dateSelected ?? this.dayInit;
@@ -39,6 +43,8 @@ export class AmButtonCalendarComponent implements OnInit {
         this.selected.emit(this.dateSelected);
       }    
     });
+
+    this._cloudsService.hideClouds();
   }
 
 }
