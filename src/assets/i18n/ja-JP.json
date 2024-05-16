@@ -855,6 +855,19 @@
     "IropsBannerButton": "更改航班",
     "IropsBannerChngeYourFlight": "<b>重要提示.</b> 可以按需更改航班",
     "errorIropsKiosk": "请前往柜台修改预订或继续办理登机手续！",
+    "newFlight": {
+      
+    },
+    "calendar": {
+      "selectDate": "新しいフライトの日付を選択してください。",
+      "mon": "月",
+      "tue": "火",
+      "wed": "水",
+      "thu": "木",
+      "fri": "金",
+      "sat": "土",
+      "sun": "日"
+    },
     "reviewConfirm": {
       "checkConfirm": "チェックして確認する  。",
       "newFlight": "新しいフライト 。",

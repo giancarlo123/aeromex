@@ -845,6 +845,19 @@
     "IropsBannerButton": "Alterar voo",
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Se desejar, você pode alterar seu voo",
     "errorIropsKiosk": "Para gerenciar sua reserva ou continuar com seu check-in, dirija-se ao balcão.",
+    "newFlight": {
+      
+    },
+    "calendar": {
+      "selectDate": "Selecione uma data para o seu novo voo.",
+      "mon": "Seg.",
+      "tue": "Ter.",
+      "wed": "Qua.",
+      "thu": "Qui.",
+      "fri": "Sex.",
+      "sat": "Sáb.",
+      "sun": "Dom."
+    },
     "reviewConfirm": {
       "checkConfirm": "Revise e confirme",
       "newFlight": "Novo voo",

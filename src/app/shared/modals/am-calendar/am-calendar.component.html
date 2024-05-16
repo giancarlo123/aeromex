@@ -1,6 +1,6 @@
 <div class="AmCalendar">
   <div class="AmCalendar-header">
-    <span class="fs-32px fw-medium-x lh-42px">{{ 'Selecciona una fecha, para tu nuevo vuelo.' }}</span>
+    <span class="fs-32px fw-medium-x lh-42px">{{ 'srIrops.calendar.selectDate' | translate }}</span>
     <img alt="" src="../../../../assets/images/close-X.svg" (click)="onClose()" />
   </div>
     <div class="AmCalendar-body">
@@ -25,8 +25,8 @@
                 <thead>
                   <tr>
                     <th class="fs-24px fw-regular lh-32px"
-                      *ngFor="let dayWeek of ['Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab', 'Dom']">
-                      {{ dayWeek }}
+                      *ngFor="let dayWeek of ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']">
+                      {{ ('srIrops.calendar.' + dayWeek) | translate }}
                     </th>
                   </tr>
                 </thead>

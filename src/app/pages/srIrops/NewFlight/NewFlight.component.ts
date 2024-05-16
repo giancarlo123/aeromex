@@ -5,7 +5,7 @@ import { IropsService } from '@app/services/irops.service';
 import moment from 'moment';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import {AdminService} from "@services/admin.service";
+import { AdminService } from "@services/admin.service";
 import { CloudsService } from '@app/services/clouds.service';
 
 @Component({
@@ -18,7 +18,7 @@ export class NewFlightComponent implements OnInit {
   day: any = null;
   dataPNR: any;
   reservation: Reservation;
-  date:any
+  date: any
   language: string = '';
   arrival: any;
   arrivalCode: string;
@@ -52,30 +52,34 @@ export class NewFlightComponent implements OnInit {
 
   onContinue() {
     if (this.day) {
-      this.date =  moment(this.day).format("YYYY-MM-DD");
+      this.date = moment(this.day).format("YYYY-MM-DD");
       let cityPair = '';
       const store = this.admin.admin.store.toLowerCase();
-      
-      this._iropsService.getPNR(this.reservation?.pnr, this.reservation?.passengers[0]?.lastName).subscribe((res) => {
-        cityPair += ''+ this.reservation.flightSummary.departureAirport + '_' + this.reservation.flightSummary.arrivalAirport + '_' + this.date
-        this.dataPNR = res
-        let validate = false
-        if(this.dataPNR.flightType != 'ONE_WAY'){
-          validate = true
-        }
-        this._iropsService.pnrResponse = {
-          cartId: this.dataPNR.cartId,
-          multiCity: validate,
-          cityPairDates: cityPair,
-          travelers: this.dataPNR.travelersCode ,
-          exchangeType: 'outbound' ,
-          store: store,
-          language: this.language
-        }
 
-        this._router.navigate(['/srIrops/selectNewFlight']);
-      }
-      );
+      this._iropsService.getPNR(this.reservation?.pnr, this.reservation?.passengers[0]?.lastName).subscribe({
+        next: (res) => {
+          cityPair += '' + this.reservation.flightSummary.departureAirport + '_' + this.reservation.flightSummary.arrivalAirport + '_' + this.date
+          this.dataPNR = res
+          let validate = false
+
+          if (this.dataPNR.flightType != 'ONE_WAY') {
+            validate = true
+          }
+
+          this._iropsService.pnrResponse = {
+            cartId: this.dataPNR.cartId,
+            multiCity: validate,
+            cityPairDates: cityPair,
+            travelers: this.dataPNR.travelersCode,
+            exchangeType: 'outbound',
+            store: store,
+            language: this.language
+          }
+
+          this._router.navigate(['/srIrops/selectNewFlight']);
+        },
+        error: (error) => { console.log(error) }
+      });
     }
   }
 }
