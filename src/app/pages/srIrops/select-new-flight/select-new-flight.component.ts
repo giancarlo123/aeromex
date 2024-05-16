@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { GlobalsService } from '@app/services/globals.service'
 import { IropsService } from '@app/services/irops.service';
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'app-select-new-flight',
@@ -12,12 +13,16 @@ export class SelectNewFlightComponent implements OnInit {
   selectFlight: any
   constructor(
     private _globalService: GlobalsService,
-    private _iropsService: IropsService
+    private _iropsService: IropsService,
+    private _router: Router
   ) { }
   validatecontinue: boolean = false;
   ngOnInit(): void {
-    console.log('dentro deee ',this._iropsService.pnrResponse)
-    this.selectFlight = [{
+    console.log('Get PNR ',this._iropsService.pnrResponse)
+   this._iropsService.getDetails(this._iropsService.pnrResponse)
+      .subscribe(res => console.log(res))
+    this.selectFlight =
+      [{
       destination: 'MEX', destinationTime: '13:20', origin: 'CDG', originTime: '11:30', flight: 'AM 223', msg: 'Sin escalas, 10h 40m', text: 'Sin costo', check: false
     }, {
       destination: 'MEX', destinationTime: '13:20', origin: 'CDG', originTime: '11:30', flight: 'AM 223', msg: 'Sin escalas, 10h 40m', text: 'Sin costo', check: false
@@ -39,6 +44,10 @@ export class SelectNewFlightComponent implements OnInit {
       flight.text = 'Seleccionado'
     }
 
+  }
+
+  onBack() {
+    this._router.navigate(['/srIrops/newFlight']);
   }
 
 }
