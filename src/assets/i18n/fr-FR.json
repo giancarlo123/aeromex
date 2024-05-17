@@ -856,7 +856,9 @@
     "IropsBannerChngeYourFlight": "<b>Important.</b> Si vous le souhaitez, vous pouvez changer votre vol",
     "errorIropsKiosk": "Pour gérer votre réservation ou poursuivre votre enregistrement, veuillez vous rendre au comptoir.",
     "newFlight": {
-      
+      "continueNewDate": "Continuez avec votre nouvelle date",
+      "selectNewDate": "Choisissez votre nouvelle date ou vérifiez d'autres horaires pour la date sélectionnée.",
+      "dates": "Dates"
     },
     "calendar": {
       "selectDate": "Sélectionnez une date pour votre nouveau vol.",

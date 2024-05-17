@@ -2,18 +2,28 @@
 <div class="SelectNewFlight" style="background: #020C41 !important;">
   <div class="SelectNewFlight-header text-am-white">
     <span class="NewFlight-title fs-42px lh-52px fw-medium-x">
-      {{ 'Elige tu nuevo vuelo' }} {{ 'MEX' }}
+      {{ 'Elige tu nuevo vuelo' }} {{ departure }}
       <img alt="" src="../../../../assets/images/arrowRightGray.svg">
-      {{ 'CDG' }}
+      {{ arrival }}
     </span>
   </div>
 
-  <div class="SelectNewFlight-body">
-    <app-am-scroll [scrollSpeed]="1.5">
-      <div *ngFor="let flight of selectFlight" >
-        <app-am-flight-select-itinerary [flight]="flight"></app-am-flight-select-itinerary>
+  <app-am-scroll [scrollSpeed]="1.5">
+    <div class="SelectNewFlight-body">
+      <div *ngFor="let flight of selectFlight">
+        <app-am-flight-select-itinerary
+          [flight]="flight"
+          (select)="onSelectedFlight($event)"
+        ></app-am-flight-select-itinerary>
       </div>
+    </div>
   </app-am-scroll>
-</div>
 
-<app-am-footer  *ngIf="validatecontinue" [showBack]="true" [showContinue]="true" textContinue="continue" textOnBack="goBack" style="background: #020C41 !important;"></app-am-footer>
+<app-am-footer 
+  *ngIf="validatecontinue"
+  [showBack]="true"
+  [showContinue]="true"
+  textContinue="continue"
+  textOnBack="goBack"
+  style="background: #020C41 !important;"
+></app-am-footer>

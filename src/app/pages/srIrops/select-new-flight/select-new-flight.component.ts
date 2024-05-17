@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { GlobalsService } from '@app/services/globals.service'
 import { IropsService } from '@app/services/irops.service';
 import { Router } from "@angular/router";
+import { Reservation } from '@app/models';
 
 @Component({
   selector: 'app-select-new-flight',
@@ -9,10 +10,12 @@ import { Router } from "@angular/router";
   styleUrls: ['./select-new-flight.component.scss']
 })
 export class SelectNewFlightComponent implements OnInit {
-  selectFlight: []
+  selectFlight: any[];
   validatecontinue: boolean = false;
-  listFlights: any[];
-  toggleTextButton = '';
+  selectedItem = null;
+  reservation: Reservation;
+  departure = '';
+  arrival = '';
 
   constructor(
     private _globalService: GlobalsService,
@@ -21,20 +24,34 @@ export class SelectNewFlightComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    console.log('Get PNR ', this._iropsService.pnrResponse)
+    this.reservation = this._globalService.getReservation();
+    this.departure = this.reservation.flightSummary.departureAirport;
+    this.arrival = this.reservation.flightSummary.arrivalAirport;
+
     this._iropsService.getDetails(this._iropsService.pnrResponse)
       .subscribe(res => {
-        this.selectFlight = res._collection[0]._collection
-        // console.log('********************** responbseeee' , res._collection[0]._collection)
-      })
+        this.selectFlight = res;
+        console.log('selectFlight  ', this.selectFlight);
+      });
+  }
+
+  onSelectedFlight(flight) {
+    if (flight && flight.selected) {
+      if (this.selectedItem) {
+        this.selectedItem.selected = false;
+      }
+      this.selectedItem = flight;
+      this.validatecontinue = true;
+    } else {
+      if (this.selectedItem) {
+        this.selectedItem.selected = false;
+        this.selectedItem = null;
+      }
+    }
   }
 
   onBack() {
     this._router.navigate(['/srIrops/newFlight']);
-  }
-
-  validateCheck(response) {
-    this.validatecontinue = response
   }
 
 }
