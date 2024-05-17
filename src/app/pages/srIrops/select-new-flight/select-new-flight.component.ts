@@ -9,14 +9,17 @@ import { Router } from "@angular/router";
   styleUrls: ['./select-new-flight.component.scss']
 })
 export class SelectNewFlightComponent implements OnInit {
+  selectFlight:[]
+  validatecontinue: boolean = false;
+  listFlights: any[];
+  toggleTextButton = '';
 
-  selectFlight: any
   constructor(
     private _globalService: GlobalsService,
     private _iropsService: IropsService,
     private _router: Router
   ) { }
-  validatecontinue: boolean = false;
+
   ngOnInit(): void {
     console.log('Get PNR ', this._iropsService.pnrResponse)
     this._iropsService.getDetails(this._iropsService.pnrResponse)

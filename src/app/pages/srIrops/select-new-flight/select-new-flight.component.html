@@ -6,17 +6,14 @@
       <img alt="" src="../../../../assets/images/arrowRightGray.svg">
       {{ 'CDG' }}
     </span>
-
   </div>
+
   <div class="SelectNewFlight-body">
     <app-am-scroll [scrollSpeed]="1.5">
       <div *ngFor="let flight of selectFlight" >
-
         <app-am-flight-select-itinerary [flight]="flight"></app-am-flight-select-itinerary>
       </div>
-    </app-am-scroll>
-
-  </div>
+  </app-am-scroll>
 </div>
 
 <app-am-footer  *ngIf="validatecontinue" [showBack]="true" [showContinue]="true" textContinue="continue" textOnBack="goBack" style="background: #020C41 !important;"></app-am-footer>

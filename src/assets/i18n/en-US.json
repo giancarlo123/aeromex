@@ -876,6 +876,19 @@
     "IropsBannerButton": "Change flight",
     "IropsBannerChngeYourFlight": "<b>Important.</b> If you wish, you can change your flight",
     "errorIropsKiosk": "To manage your booking or continue with your check-in, please go to a counter",
+    "newFlight": {
+      
+    },
+    "calendar": {
+      "selectDate": "Select a date for your new flight.",
+      "mon": "Mon.",
+      "tue": "Tue.",
+      "wed": "Wed.",
+      "thu": "Thu.",
+      "fri": "Fri.",
+      "sat": "Sat.",
+      "sun": "Sun."
+    },
     "reviewConfirm": {
       "checkConfirm": "Check and confirm",
       "newFlight": "New flight",

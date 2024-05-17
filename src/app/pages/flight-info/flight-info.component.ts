@@ -118,7 +118,7 @@ export class FlightInfoComponent implements OnInit {
       this.showFooter = true;
       this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary);
       this.hasFlightStatus = this.flightStatus;
-      this.showBannerIrops = false; // validateIropsBanner(this.flightSummary.segments._collection);
+      this.showBannerIrops = validateIropsBanner(this.flightSummary.segments._collection);
     }, 2000);
 
   }

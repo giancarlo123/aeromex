@@ -13,14 +13,15 @@ export class IropsService {
   urlOrigin = '';
   urlIrops = environment.urlApiWeb + 'v4/exchanges/am-exchanges-api';
   iropCartID: string;
+  listFlights: any;
   private _pnrResponse: {
     'cartId': string,
     'multiCity': boolean,
     'cityPairDates': string,
     'travelers': string,
     'exchangeType': string,
-    'store':string,
-    'language':string
+    'store': string,
+    'language': string
   }
   constructor(private http: HttpClient,private _cloudsService: CloudsService) { }
 
