@@ -72,6 +72,7 @@ export class InitialComponent implements OnInit, OnDestroy {
     this._globalService.isMultiFlights = false;
     this._globalService.language$.subscribe( {
       next: (id )=> {
+        console.log(id , ' sdddddddddddddddddddddddddddddddddd',this.slidersLang)
       this.slidesLang = this.slidersLang[id.slice(0, 2)]
         this.idLang = id;
 
@@ -183,9 +184,11 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   advertising(lang: string) {
+    console.log('************* ssss' , lang)
     if(this.slidersLang.length === 0) {
     this._advertising.getAdvertising().subscribe({
       next:(res) => {
+        console.log('********************** dddddd ' , res)
         this.slidersLang = res
          this.slidesLang = res[lang.slice(0, 2)] || [];
       },
