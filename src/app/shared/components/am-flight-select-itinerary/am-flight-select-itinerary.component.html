@@ -1,10 +1,10 @@
-<div class=" SelectNewFlight-message-info-init d-flex"  >
+<div class=" SelectNewFlight-message-info-init d-flex">
   <div class="SelectNewFlight-routeFlight">
     <span class="fs-42px lh-48px fw-regular d-flex gap-2">
-      {{ firstSegment?.arrivalDateTime | date:'H:mm'  }}
+      {{ firstSegment?.arrivalDateTime | date:'H:mm' }}
     </span>
     <span class="fs-28px lh-32px fw-regular text-am-white">
-      {{  firstSegment?.arrivalAirport   }}
+      {{ firstSegment?.arrivalAirport }}
     </span>
   </div>
   <div class="SelectNewFlight-seperatator">
@@ -28,7 +28,15 @@
       {{ firstSegment?.departureAirport }}
     </span>
   </div>
-  <div class="SelectNewFlight-routeFlight">
+  <div class="SelectNewFlight-routeFlight" *ngIf="msj == 'srIrops.reviewConfirm.withOutScales'">
+    <span class="fs-42px lh-48px fw-regular d-flex gap-2">
+      {{ firstSegment.aircraftType }}
+    </span>
+    <span class="fs-28px lh-32px fw-regular text-am-white">
+      {{ msj | translate }} {{this.time}}
+    </span>
+  </div>
+  <div class="SelectNewFlight-routeFlight" *ngIf="msj != 'srIrops.reviewConfirm.withOutScales'">
     <span class="fs-42px lh-48px fw-regular d-flex gap-2">
       {{ firstSegment.aircraftType }}
     </span>
@@ -36,8 +44,9 @@
       {{ msj }}
     </span>
   </div>
-  <button class="am-close" (click)="activecontinue(flight)" [ngClass]="{'am-close':flight.check == false , 'am-close-check':flight.check == true}">
-      {{ flight.text }}
+  <button class="am-close" (click)="activecontinue(flight)"
+    [ngClass]="{'am-close':flight.check == false , 'am-close-check':flight.check == true}">
+    {{ flight.text }}
   </button>
 
 </div>

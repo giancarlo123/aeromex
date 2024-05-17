@@ -16,6 +16,7 @@ export class AmFlightSelectItineraryComponent implements OnInit {
   firstSegment: any = null;
   lastSegment: any = null;
   msj
+  select:any
   constructor( private newFlight: SelectNewFlightComponent) { }
 
   ngOnInit(): void {
@@ -36,7 +37,7 @@ export class AmFlightSelectItineraryComponent implements OnInit {
     const last = this.segments.length
     this.lastSegment = this.segments[last - 1];
     if (this.isNonStop) {
-      this.msj = 'Sin escalas,' + this.time
+      this.msj = 'srIrops.reviewConfirm.withOutScales'
     } else {
       this.msj = this.connections + this.time
     }

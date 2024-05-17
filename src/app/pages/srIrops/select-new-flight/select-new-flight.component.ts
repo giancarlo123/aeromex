@@ -9,7 +9,7 @@ import { Router } from "@angular/router";
   styleUrls: ['./select-new-flight.component.scss']
 })
 export class SelectNewFlightComponent implements OnInit {
-  selectFlight:[]
+  selectFlight: []
   validatecontinue: boolean = false;
   listFlights: any[];
   toggleTextButton = '';
@@ -25,18 +25,15 @@ export class SelectNewFlightComponent implements OnInit {
     this._iropsService.getDetails(this._iropsService.pnrResponse)
       .subscribe(res => {
         this.selectFlight = res._collection[0]._collection
-        console.log('********************** responbseeee' , res._collection[0]._collection
-        )
+        // console.log('********************** responbseeee' , res._collection[0]._collection)
       })
   }
-
-
 
   onBack() {
     this._router.navigate(['/srIrops/newFlight']);
   }
 
-  validateCheck(response){
+  validateCheck(response) {
     this.validatecontinue = response
   }
 
