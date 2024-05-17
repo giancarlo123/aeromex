@@ -32,18 +32,18 @@ export class IropsService {
       .pipe(
         map(response => {
           // this.response = response
-          this._cloudsService.hideClouds();
+          //this._cloudsService.hideClouds();
           return response;
         }), catchError(this.handlerError.bind(this))
       );
   }
 
   getDetails(pnr: any): Observable<any> {
-    this._cloudsService.showClouds();
+    //this._cloudsService.showClouds();
     return this.http.get(`${this.urlIrops}/fare/exchange/detailed?cartId=${pnr.cartId}&multi-city=${pnr.multiCity}&city-pair-dates=${pnr.cityPairDates}&travelers=${pnr.travelers}&exchangeType=${pnr.exchangeType}&isSDC=true&store=${pnr.store}&language=${pnr.language}&pos=web`)
       .pipe(
         map(response => {
-          this._cloudsService.hideClouds();
+         // this._cloudsService.hideClouds();
           return IropsMapper.flights(response);
         }), catchError(this.handlerError.bind(this))
       );
