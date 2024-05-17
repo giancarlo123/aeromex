@@ -94,8 +94,7 @@ import { AmButtonCalendarComponent } from './components/am-button-calendar/am-bu
 import { ModalDisclaimerUSPersonComponent } from './modals/modal-disclaimer-usperson/modal-disclaimer-usperson.component';
 import { FlightDetailModalComponent } from './modals/flight-detail-modal/flight-detail-modal.component';
 import { IropReviewItineraryComponent } from './components/srIrops/irop-review-itinerary/irop-review-itinerary.component';
-import { AmScrollCalendarComponent } from './components/am-scroll-calendar/am-scroll-calendar.component';
-
+import { AmFlightSelectItineraryComponent } from './components/am-flight-select-itinerary/am-flight-select-itinerary.component';
 @NgModule({
   declarations: [
     NavbarComponent,
@@ -193,7 +192,7 @@ import { AmScrollCalendarComponent } from './components/am-scroll-calendar/am-sc
     FlightDetailModalComponent,
     SeatUbicationPipe,
     NameInitialsPipe,
-    AmScrollCalendarComponent
+    AmFlightSelectItineraryComponent,
   ],
     exports: [
         NavbarComponent,
@@ -285,7 +284,7 @@ import { AmScrollCalendarComponent } from './components/am-scroll-calendar/am-sc
       IropReviewItineraryComponent,
       SeatUbicationPipe,
       NameInitialsPipe,
-      AmScrollCalendarComponent
+      AmFlightSelectItineraryComponent
     ],
   imports: [
     TranslateModule,
