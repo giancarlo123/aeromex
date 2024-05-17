@@ -48,6 +48,8 @@ export class SelectNewFlightComponent implements OnInit {
         this.selectedItem = null;
       }
     }
+
+    console.log('selectedItem ', this.selectedItem);
   }
 
   onBack() {
