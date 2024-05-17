@@ -935,7 +935,9 @@
     "toChangeYourFlight": "Ga naar de balie om je vlucht te wijzigen of verder te gaan met inchecken.",
     "toSelectNewFlight": "Ga naar de balie om een nieuwe vlucht te kiezen.",
     "newFlight": {
-      
+      "continueNewDate": "Ga door met de nieuwe datum",
+      "selectNewDate": "Kies de nieuwe datum of bekijk andere tijden voor de gekozen datum.",
+      "dates": "Datums"
     },
     "calendar": {
       "selectDate": "Selecteer een datum voor uw nieuwe vlucht.",
