@@ -8,3 +8,4 @@ export * from "./pnr-look-up.mapper"
 export * from './profile.mapper'
 export * from './seat.mapper'
 export * from './advertisingCms.mapper'
+export * from './irops.mapper'

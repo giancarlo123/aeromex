@@ -4,6 +4,7 @@ import { environment } from '@env/environment';
 import { Observable, map ,throwError} from 'rxjs';
 import { CloudsService } from './clouds.service';
 import { catchError } from 'rxjs/operators';
+import { IropsMapper } from '@app/mappers';
 
 @Injectable({
   providedIn: 'root'
@@ -31,7 +32,6 @@ export class IropsService {
       .pipe(
         map(response => {
           // this.response = response
-          console.log(' response getPNR ', response);
           this._cloudsService.hideClouds();
           return response;
         }), catchError(this.handlerError.bind(this))
@@ -39,14 +39,12 @@ export class IropsService {
   }
 
   getDetails(pnr: any): Observable<any> {
-    console.log('PNR INFO ', pnr);
     this._cloudsService.showClouds();
     return this.http.get(`${this.urlIrops}/fare/exchange/detailed?cartId=${pnr.cartId}&multi-city=${pnr.multiCity}&city-pair-dates=${pnr.cityPairDates}&travelers=${pnr.travelers}&exchangeType=${pnr.exchangeType}&isSDC=true&store=${pnr.store}&language=${pnr.language}&pos=web`)
       .pipe(
         map(response => {
-          console.log(' response detail ', response);
           this._cloudsService.hideClouds();
-          return response;
+          return IropsMapper.flights(response);
         }), catchError(this.handlerError.bind(this))
       );
   }
