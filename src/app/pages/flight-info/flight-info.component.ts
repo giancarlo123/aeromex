@@ -118,7 +118,7 @@ export class FlightInfoComponent implements OnInit {
       this.showFooter = true;
       this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary);
       this.hasFlightStatus = this.flightStatus;
-      this.showBannerIrops = false; // validateIropsBanner(this.flightSummary.segments._collection);
+      this.showBannerIrops = validateIropsBanner(this.flightSummary.segments._collection);
     }, 2000);
 
   }
@@ -133,6 +133,8 @@ export class FlightInfoComponent implements OnInit {
       });
       this.global.setReservation(this.reservation)
       this.router.navigate(['/pax/usPerson/questionUsPerson'])
+    } else if(this.global.getReservation().showNoticeGuatemala){
+      this.router.navigate(['/notice-gua']);
     } else {
       if (this.reservation.flightSummary.isDomestic == false) {
         this.passengersList.forEach(element => {
