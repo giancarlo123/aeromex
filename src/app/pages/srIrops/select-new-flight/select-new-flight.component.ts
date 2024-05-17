@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { GlobalsService } from '@app/services/globals.service'
 import { IropsService } from '@app/services/irops.service';
-import {Router} from "@angular/router";
+import { Router } from "@angular/router";
 
 @Component({
   selector: 'app-select-new-flight',
@@ -9,7 +9,7 @@ import {Router} from "@angular/router";
   styleUrls: ['./select-new-flight.component.scss']
 })
 export class SelectNewFlightComponent implements OnInit {
-
+  selectFlight: []
   validatecontinue: boolean = false;
   listFlights: any[];
   toggleTextButton = '';
@@ -21,26 +21,20 @@ export class SelectNewFlightComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    console.log('Get PNR ', this._iropsService.pnrResponse)
     this._iropsService.getDetails(this._iropsService.pnrResponse)
-        .subscribe({
-          next: (res) => {
-            this.listFlights = res?._collection[0]?._collection || [];
-        }});
-  }
-
-  activeContinue() {
-    if (this.validatecontinue) {
-      this.validatecontinue = false;
-      this.toggleTextButton = 'Sin costo';
-    } else {
-      this.validatecontinue = true;
-      this.toggleTextButton = 'Seleccionado';
-    }
-
+      .subscribe(res => {
+        this.selectFlight = res._collection[0]._collection
+        // console.log('********************** responbseeee' , res._collection[0]._collection)
+      })
   }
 
   onBack() {
     this._router.navigate(['/srIrops/newFlight']);
+  }
+
+  validateCheck(response) {
+    this.validatecontinue = response
   }
 
 }
