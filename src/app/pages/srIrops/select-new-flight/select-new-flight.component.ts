@@ -3,6 +3,7 @@ import { GlobalsService } from '@app/services/globals.service'
 import { IropsService } from '@app/services/irops.service';
 import { Router } from "@angular/router";
 import { Reservation } from '@app/models';
+import {CloudsService} from "@services/clouds.service";
 
 @Component({
   selector: 'app-select-new-flight',
@@ -20,6 +21,7 @@ export class SelectNewFlightComponent implements OnInit {
   constructor(
     private _globalService: GlobalsService,
     private _iropsService: IropsService,
+    private _cloudsService: CloudsService,
     private _router: Router
   ) { }
 
@@ -31,6 +33,7 @@ export class SelectNewFlightComponent implements OnInit {
     this._iropsService.getDetails(this._iropsService.pnrResponse)
       .subscribe(res => {
         this.selectFlight = res;
+        this._cloudsService.hideClouds();
         console.log('selectFlight  ', this.selectFlight);
       });
   }
