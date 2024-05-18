@@ -327,7 +327,8 @@ export class Passenger {
     let bagsCarryOn: BagStackInt[] = [];
 
     if (freeBaggagePerLegsArray?.length > 0) {
-      for (let freeBaggage of freeBaggagePerLegsArray) {
+      const [freeBaggage] = freeBaggagePerLegsArray
+      //for (let freeBaggage of freeBaggagePerLegsArray) {
         const freeBaggageAllowance = freeBaggage.freeBaggageAllowance;
         const bagCheckedWeight = freeBaggageAllowance.checkedWeightCollection.find(x => x.checkedWeightUnit == WeightUnit.KG).checkedFreeWeight;
         const bagCheckedWeightCarryon = freeBaggageAllowance.carryOnWeightCollection.find(x => x.carryOnWeightUnit == WeightUnit.KG)?.carryOnWeight;
@@ -348,7 +349,7 @@ export class Passenger {
           }
           bagsCarryOn.push(bagCarryon);
         }
-      }
+      //}
     }
     this.freeCarryOnBagAllowance = bagsChecked?.length;
     this.freeCheckedBagAllowance = bagsCarryOn?.length;

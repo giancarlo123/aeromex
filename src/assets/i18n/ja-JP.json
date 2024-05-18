@@ -856,7 +856,9 @@
     "IropsBannerChngeYourFlight": "<b>重要提示.</b> 可以按需更改航班",
     "errorIropsKiosk": "请前往柜台修改预订或继续办理登机手续！",
     "newFlight": {
-      
+      "continueNewDate": "新しい日付に進みます",
+      "selectNewDate": "新しい日付を選択する、または、選択した日付の他の時間を確認する。",
+      "dates": "日付"
     },
     "calendar": {
       "selectDate": "新しいフライトの日付を選択してください。",

@@ -846,7 +846,9 @@
     "IropsBannerChngeYourFlight": "<b>Importante.</b> Se desejar, você pode alterar seu voo",
     "errorIropsKiosk": "Para gerenciar sua reserva ou continuar com seu check-in, dirija-se ao balcão.",
     "newFlight": {
-      
+      "continueNewDate": "Continuar com sua nova data",
+      "selectNewDate": "Escolha sua nova data ou verifique outros horários para a data selecionada.",
+      "dates": "Datas"
     },
     "calendar": {
       "selectDate": "Selecione uma data para o seu novo voo.",

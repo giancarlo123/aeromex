@@ -845,7 +845,9 @@
     "IropsBannerChngeYourFlight": "<b>重要提示.</b> 重要提示可以按需更改航班",
     "errorIropsKiosk": "请前往柜台修改预订或继续办理登机手续！",
     "newFlight": {
-      
+      "continueNewDate": "继续选择新日期",
+      "selectNewDate": "选择新日期或查看所选日期内的可选时间。",
+      "dates": "日期"
     },
     "calendar": {
       "selectDate": "请选择您的新航班日期。",

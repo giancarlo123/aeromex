@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { GlobalsService } from '@app/services/globals.service'
 import { IropsService } from '@app/services/irops.service';
-import {Router} from "@angular/router";
+import { Router } from "@angular/router";
+import { Reservation } from '@app/models';
+import {CloudsService} from "@services/clouds.service";
 
 @Component({
   selector: 'app-select-new-flight',
@@ -9,34 +11,46 @@ import {Router} from "@angular/router";
   styleUrls: ['./select-new-flight.component.scss']
 })
 export class SelectNewFlightComponent implements OnInit {
-
+  selectFlight: any[];
   validatecontinue: boolean = false;
-  listFlights: any[];
-  toggleTextButton = '';
+  selectedItem = null;
+  reservation: Reservation;
+  departure = '';
+  arrival = '';
 
   constructor(
     private _globalService: GlobalsService,
     private _iropsService: IropsService,
+    private _cloudsService: CloudsService,
     private _router: Router
   ) { }
 
   ngOnInit(): void {
+    this.reservation = this._globalService.getReservation();
+    this.departure = this.reservation.flightSummary.departureAirport;
+    this.arrival = this.reservation.flightSummary.arrivalAirport;
+
     this._iropsService.getDetails(this._iropsService.pnrResponse)
-        .subscribe({
-          next: (res) => {
-            this.listFlights = res?._collection[0]?._collection || [];
-        }});
+      .subscribe(res => {
+        this.selectFlight = res;
+        this._cloudsService.hideClouds();
+        console.log('selectFlight  ', this.selectFlight);
+      });
   }
 
-  activeContinue() {
-    if (this.validatecontinue) {
-      this.validatecontinue = false;
-      this.toggleTextButton = 'Sin costo';
-    } else {
+  onSelectedFlight(flight) {
+    if (flight && flight.selected) {
+      if (this.selectedItem) {
+        this.selectedItem.selected = false;
+      }
+      this.selectedItem = flight;
       this.validatecontinue = true;
-      this.toggleTextButton = 'Seleccionado';
+    } else {
+      if (this.selectedItem) {
+        this.selectedItem.selected = false;
+        this.selectedItem = null;
+      }
     }
-
   }
 
   onBack() {
