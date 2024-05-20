@@ -1,4 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { CalendarService } from '@app/services/calendar.service';
 import moment from 'moment';
 
 @Component({
@@ -9,43 +10,20 @@ import moment from 'moment';
 export class AmCalendarMonthComponent implements OnInit {
   
   @Input() currentDate: any;
-  months: { [year: number]: string[] } = {};
-  monthsKeys: any[] = [];
+  @Input() monthSelected: any;
 
-  constructor() { }
+  monthsArr: any[] = [];
+
+  constructor(
+    private _calendarService: CalendarService,
+  ) { }
 
   ngOnInit() {
-    const currentDate = moment();
-    const currentMonth = currentDate.month();
-    const currentYear = currentDate.year();
-    
-    let monthsToShow = 12;
-    let yearToAdd = currentYear;
-    let monthToAdd = currentMonth;
+    const currentDate =  moment();
 
-    for (let i = 0; i < 12; i++) {
-      if (!this.months[yearToAdd]) {
-        this.months[yearToAdd] = [];
-      }
-      this.months[yearToAdd].push(moment().month(monthToAdd).format('MMM'));
+    console.log("[[monthSelected]]", this.monthSelected);
 
-      monthsToShow--;
-
-      if (monthToAdd === 11) {
-        monthToAdd = 0;
-        yearToAdd++;
-      } else {
-        monthToAdd++;
-      }
-
-      if (monthsToShow === 0) {
-        break;
-      }
-    }
-
-    for (let year of Object.keys(this.months)) {
-      this.monthsKeys.push(year);
-    }
+    this.monthsArr = this._calendarService.createMonthsCalendar(currentDate);
   }
 
   isCurrentMonth(year: number, month: string, monthIndex: number): boolean {

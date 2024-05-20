@@ -72,9 +72,10 @@ export class InitialComponent implements OnInit, OnDestroy {
     this._globalService.clearSesionStorage();
 
     this._globalService.isMultiFlights = false;
-    this._globalService.language$.subscribe({
-      next: (id) => {
-        this.slidesLang = this.slidersLang[id.slice(0, 2)]
+    this._globalService.language$.subscribe( {
+      next: (id )=> {
+        console.log(id , ' sdddddddddddddddddddddddddddddddddd',this.slidersLang)
+      this.slidesLang = this.slidersLang[id.slice(0, 2)]
         this.idLang = id;
 
       }
@@ -174,7 +175,7 @@ export class InitialComponent implements OnInit, OnDestroy {
         console.log('[FullStory]',JSON.stringify(data.sessionUrl));
         break
       case 'getSession':
-        const login = `Id de SesiÃ³n: ${data}`
+        const login = `Id de Sesión: ${data}`
         console.log('[FullStory]',login);
         break;
       default:
@@ -215,28 +216,29 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   advertising(lang: string) {
-    if (this.slidersLang.length === 0) {
-      this._advertising.getAdvertising().subscribe({
-        next: (res) => {
-          this.slidersLang = res
-          this.slidesLang = res[lang.slice(0, 2)] || [];
-        },
-        error: (err) => {
-          this._messages.error(null, null, err.message,
-            {
-              backgroundColorModal: 'am-light',
-              showButton: true,
-              showIconImage: false,
-              urlIconImage: '',
-              buttonCopy: 'Ok',
-              colorFontButton: 'white-font',
-              backGroundButton: 'search-bg',
-              fontWeightTitleError: '600',
-              sizeModal: 'lg900'
-            });
-        }
-      })
-    }
+    console.log('************* ssss' , lang)
+    if(this.slidersLang.length === 0) {
+    this._advertising.getAdvertising().subscribe({
+      next:(res) => {
+        console.log('********************** dddddd ' , res)
+        this.slidersLang = res
+         this.slidesLang = res[lang.slice(0, 2)] || [];
+      },
+      error: (err) => {
+         this._messages.error(null,null,err.message,
+         {
+           backgroundColorModal: 'am-light',
+           showButton: true,
+           showIconImage: false,
+           urlIconImage: '',
+           buttonCopy: 'Ok',
+           colorFontButton: 'white-font',
+           backGroundButton:'search-bg',
+           fontWeightTitleError: '600',
+           sizeModal:'lg900'
+         });
+      }
+    })
   }
 
   removeElementsString(eleString) {

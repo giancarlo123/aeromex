@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { Reservation } from '@app/models';
+import { Airports, Reservation } from '@app/models';
 import { GlobalsService } from '@app/services/globals.service';
 import { IropsService } from '@app/services/irops.service';
 import moment from 'moment';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import {AdminService} from "@services/admin.service";
+import { AdminService } from "@services/admin.service";
+import { CloudsService } from '@app/services/clouds.service';
 
 @Component({
   selector: 'app-NewFlight',
@@ -17,8 +18,13 @@ export class NewFlightComponent implements OnInit {
   day: any = null;
   dataPNR: any;
   reservation: Reservation;
-  date:any
+  date: any
   language: string = '';
+  arrival: any;
+  arrivalCode: string;
+  departure: any;
+  departureCode: string;
+
   constructor(
     private _globalService: GlobalsService,
     private _iropsService: IropsService,
@@ -27,9 +33,12 @@ export class NewFlightComponent implements OnInit {
     private admin: AdminService
   ) {
     this.reservation = this._globalService.getReservation();
+    this.arrivalCode = this.reservation?.flightSummary?.arrivalAirport;
+    this.departureCode = this.reservation?.flightSummary?.departureAirport;
+    this.arrival = Airports.findAriportByCode(this.arrivalCode);
+    this.departure = Airports.findAriportByCode(this.departureCode);
     this.language = this.traslateService.currentLang;
     this.language = this.language.split('-')[0]
-    console.log(this.traslateService , ' **************** ')
   }
 
   ngOnInit() {
@@ -43,28 +52,34 @@ export class NewFlightComponent implements OnInit {
 
   onContinue() {
     if (this.day) {
-      this.date =  moment(this.day).format("YYYY-MM-DD");
-       let cityPair = ''
-       const store = this.admin.admin.store.toLowerCase()
-      this._iropsService.getPNR(this.reservation?.pnr, this.reservation?.passengers[0]?.lastName).subscribe((res) => {
-        cityPair += ''+ this.reservation.flightSummary.departureAirport + '_' + this.reservation.flightSummary.arrivalAirport + '_' + this.date
-        this.dataPNR = res
-        let validate = false
-        if(this.dataPNR.flightType != 'ONE_WAY'){
-          validate = true
-        }
-        this._iropsService.pnrResponse = {cartId: this.dataPNR.cartId,
-          multiCity: validate,
-          cityPairDates: cityPair,
-          travelers: this.dataPNR.travelersCode ,
-          exchangeType: 'outbound' ,
-          store: store,
-          language: this.language
+      this.date = moment(this.day).format("YYYY-MM-DD");
+      let cityPair = '';
+      const store = this.admin.admin.store.toLowerCase();
 
-        }
-        this._router.navigate(['/srIrops/selectNewFlight']);
-      }
-      );
+      this._iropsService.getPNR(this.reservation?.pnr, this.reservation?.passengers[0]?.lastName).subscribe({
+        next: (res) => {
+          cityPair += '' + this.reservation.flightSummary.departureAirport + '_' + this.reservation.flightSummary.arrivalAirport + '_' + this.date
+          this.dataPNR = res
+          let validate = false
+
+          if (this.dataPNR.flightType != 'ONE_WAY') {
+            validate = true
+          }
+
+          this._iropsService.pnrResponse = {
+            cartId: this.dataPNR.cartId,
+            multiCity: validate,
+            cityPairDates: cityPair,
+            travelers: this.dataPNR.travelersCode,
+            exchangeType: 'outbound',
+            store: store,
+            language: this.language
+          }
+
+          this._router.navigate(['/srIrops/selectNewFlight']);
+        },
+        error: (error) => { console.log(error) }
+      });
     }
   }
 }

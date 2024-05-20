@@ -855,6 +855,21 @@
     "IropsBannerButton": "Changer de vol",
     "IropsBannerChngeYourFlight": "<b>Important.</b> Si vous le souhaitez, vous pouvez changer votre vol",
     "errorIropsKiosk": "Pour gérer votre réservation ou poursuivre votre enregistrement, veuillez vous rendre au comptoir.",
+    "newFlight": {
+      "continueNewDate": "Continuez avec votre nouvelle date",
+      "selectNewDate": "Choisissez votre nouvelle date ou vérifiez d'autres horaires pour la date sélectionnée.",
+      "dates": "Dates"
+    },
+    "calendar": {
+      "selectDate": "Sélectionnez une date pour votre nouveau vol.",
+      "mon": "Lun.",
+      "tue": "Mar.",
+      "wed": "Mer.",
+      "thu": "Jeu.",
+      "fri": "Ven.",
+      "sat": "Sam.",
+      "sun": "Dim."
+    },
     "reviewConfirm": {
       "checkConfirm": "Vérifier et confirmer",
       "newFlight": "Nouveau vol",

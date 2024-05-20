@@ -15,7 +15,9 @@
 
 .SelectNewFlight-body {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    height: 650px;
+    margin-left: -45px;
 }
 
 .SelectNewFlight-routeFlight {
@@ -57,8 +59,8 @@
   display: flex;
   height: 100px;
   justify-content: center;
-  min-width: 200px;
-  width: 180px;
+  min-width: 150px;
+  width: 150px;
   margin-left: -70px
 }
 
