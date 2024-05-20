@@ -175,7 +175,7 @@ export class InitialComponent implements OnInit, OnDestroy {
         console.log('[FullStory]',JSON.stringify(data.sessionUrl));
         break
       case 'getSession':
-        const login = `Id de Sesión: ${data}`
+        const login = `Id de Sesion: ${data}`
         console.log('[FullStory]',login);
         break;
       default:
@@ -239,6 +239,7 @@ export class InitialComponent implements OnInit, OnDestroy {
          });
       }
     })
+  }
   }
 
   removeElementsString(eleString) {
