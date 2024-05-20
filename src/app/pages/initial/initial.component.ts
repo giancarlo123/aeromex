@@ -174,12 +174,11 @@ export class InitialComponent implements OnInit, OnDestroy {
         console.log('[FullStory]',JSON.stringify(data.sessionUrl));
         break
       case 'getSession':
-        const login = `Sesión iniciada correctamente\nId de Sesión: ${data}`
+        const login = `Id de Sesión: ${data}`
         console.log('[FullStory]',login);
         break;
       default:
-        console.log('[FullStory]',JSON.stringify(code));
-        console.log('[FullStory]',JSON.stringify(data));
+        console.log('[FullStory]',JSON.stringify(code),JSON.stringify(data));
         break;
     }
 
