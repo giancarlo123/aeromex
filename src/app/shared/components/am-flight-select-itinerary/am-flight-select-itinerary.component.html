@@ -1,16 +1,16 @@
-<div class=" SelectNewFlight-message-info-init d-flex">
+<div class=" SelectNewFlight-message-info-init d-flex text-am-white">
   <div class="SelectNewFlight-routeFlight">
-    <span class="fs-42px lh-48px fw-regular d-flex gap-2">
+    <span class="fs-32px lh-32px  d-flex gap-2">
       {{ firstSegment?.departureDateTime | date:'H:mm' }}
     </span>
-    <span class="fs-28px lh-32px fw-regular text-am-white">
+    <span class="fs-24px lh-24px fw-regular text-am-white">
       {{ firstSegment?.departureAirport }}
     </span>
   </div>
   <div class="SelectNewFlight-seperatator">
     <div class="SelectNewFlight-cirle-dot"></div>
 
-    <div style="width: 350px; display: flex;">
+    <div style="width: 190px; display: flex;">
       <div class="SelectNewFlight-line">
         <span class="AMFlightInfo-circle-conexion">
           1
@@ -21,26 +21,26 @@
     <div class="SelectNewFlight-cirle-dot"></div>
   </div>
   <div class="SelectNewFlight-routeFlight-right">
-    <span class="fs-42px lh-48px fw-regular d-flex gap-2">
+    <span class="fs-32px lh-32px  d-flex gap-2">
       {{ firstSegment?.arrivalDateTime | date:'H:mm' }}
     </span>
-    <span class="fs-28px lh-32px fw-regular text-am-white">
+    <span class="fs-24px lh-32px fw-regular text-am-white">
       {{ firstSegment?.arrivalAirport }}
     </span>
   </div>
   <div class="SelectNewFlight-routeFlight" *ngIf="msj == 'srIrops.reviewConfirm.withOutScales'">
-    <span class="fs-42px lh-48px fw-regular d-flex gap-2">
+    <span class="fs-32px lh-32px fw-regular d-flex gap-2">
       {{ firstSegment.aircraftType }}
     </span>
-    <span class="fs-28px lh-32px fw-regular text-am-white">
+    <span class="fs-24px lh-32px fw-regular text-am-white">
       {{ msj | translate }} {{this.time}}
     </span>
   </div>
-  <div class="SelectNewFlight-routeFlight" *ngIf="msj != 'srIrops.reviewConfirm.withOutScales'">
-    <span class="fs-42px lh-48px fw-regular d-flex gap-2">
+  <div class="SelectNewFlight-routeFlight fw-regular"  *ngIf="msj != 'srIrops.reviewConfirm.withOutScales'">
+    <span class="fs-32px lh-32px  d-flex gap-2">
       {{ firstSegment.aircraftType }}
     </span>
-    <span class="fs-28px lh-32px fw-regular text-am-white">
+    <span class="fs-24px lh-32px fw-regular  text-am-white">
       {{ msj }}
     </span>
   </div>
