@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
-  isCert: false,
+  isCert: true,
 
   /* KIOSK */
   cmsUrl: 'https://live-content-stage.pantheonsite.io',
