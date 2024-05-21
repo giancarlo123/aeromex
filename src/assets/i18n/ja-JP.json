@@ -878,7 +878,7 @@
       "confirmChanges": "変更を確認する。",
       "showItinerary": "旅程を表示する",
       "departing": "離陸",
-      "withOutScales": "直行便"
+      "withOutScales": "直行便,"
     },
     "confirmation": {
       "itineraryAccepted": "旅程は確認されました。",
