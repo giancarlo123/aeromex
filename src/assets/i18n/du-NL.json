@@ -957,7 +957,7 @@
       "confirmChanges": "Wijzigingen bevestigen",
       "showItinerary": "Route tonen",
       "departing": "Vertrekkend",
-      "withOutScales": "Zonder overstappen"
+      "withOutScales": "Zonder overstappen,"
     },
     "confirmation": {
       "itineraryAccepted": "Route geaccepteerd.",
