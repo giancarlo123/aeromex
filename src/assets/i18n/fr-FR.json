@@ -878,7 +878,7 @@
       "confirmChanges": "Confirmer les modifications",
       "showItinerary": "Afficher l'itinéraire",
       "departing": "Départ",
-      "withOutScales": "Sans escale"
+      "withOutScales": "Sans escale,"
     },
     "confirmation": {
       "itineraryAccepted": "Itinéraire accepté.",
