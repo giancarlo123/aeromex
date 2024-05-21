@@ -41,6 +41,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   currentBag: BagPassangerInt;
   loading: boolean = false;
   subs: Subscription[] = [];
+  sendBagTag:boolean = false//variable de control para evitar enviar mas de 1 vez la impresión de maleta
 
   ///sobrepeso
   weight = 0;
@@ -276,6 +277,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
 
   getIssueBagTag( passenger: Passenger, bag: BagPassangerInt, cartId: string) {
     this.isDisabledContinue = true;
+    this.sendBagTag = true;
     this._bagService.getissueBagTag( passenger, bag, cartId ).subscribe({
       next: (value) => {
         if(value.bagTagInfo){
@@ -290,7 +292,8 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
       error: (error: ErrorInt) => {
         this._message.error({ error: error },error?.error?.code,'',{buttonCopy: 'accept'}).finally(()=>{
           this._router.navigate(['/home'])
-        })
+        });
+        this.sendBagTag = false;
       },
       complete: () => {
       }

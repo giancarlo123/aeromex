@@ -57,7 +57,7 @@
 <app-am-footer
     (back)="onBack()"
     (continue)="onContinue()"
-    [isDisbaleContinue]="isDisabledContinue"
+    [isDisbaleContinue]="isDisabledContinue || sendBagTag"
     [showBack]="true"
     [showContinue]="true"
     [textContinue]="weight == 0 ? 'bagsSelectionCarryon.table.footer.withoutBaggage' : weight > limitWeight ? 'PAY' : 'continue'"
