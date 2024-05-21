@@ -662,9 +662,9 @@ export class Passenger {
   //#endregion StackBagsCarryon
 
   public getSeatBenifit(benefit: Benefit) {
-    const benefitData: TierBenefit = benefit ? benefit._collection[0] : undefined//passengerInfo.benefit._collection[0];
+    const benefitData: TierBenefit =  benefit?._collection[0] ?? undefined//passengerInfo.benefit._collection[0];
 
-    if (benefitData) {
+    if (benefitData?.seatBenefits) {
       this.seatBenefit = benefitData.seatBenefits;
       this.seatBenefit.label = "freeSeatUpgradeBenefit";
     } else {
