@@ -110,6 +110,7 @@ export class AmSeatPlaneComponent implements OnInit {
     if (seat && seat?.choice.currency && seat.choice?.currency.base) {
       this.cost = seat.choice.currency.total
       this.type = seat.choice.type
+      console.log('[[[[[[seat]]]]]]',seat);
       if(this.validateBenefic()){
         this.cost =  0
         delete this.segmentSelected.seatMap[this.name].choice.currency
@@ -281,6 +282,7 @@ export class AmSeatPlaneComponent implements OnInit {
 
   validateBenefic(){
     let validate = false
+    //if(this.currentPassenger.seatBenefit.feeRequired.amPlusUgrade)
     if(this.currentPassenger.benefit?._collection?.[0]?.code == 'PLATINUM'){
       validate = true;
     }
