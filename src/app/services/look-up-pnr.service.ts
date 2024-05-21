@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { Segment } from '@app/models/cart/segment.model';
 import { Reservation } from '@app/models/reservation.model';
 import { GlobalsService } from './globals.service';
-import { ErrorInt, PNRCollectionInt, UserFsInt } from '@app/interfaces';
 import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE, PAX_TYPE } from '@app/enums';
 import { Router } from '@angular/router';
 import { MessagesService } from './messages.service';

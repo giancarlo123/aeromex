@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import {environment} from "@env/environment";
 import { init as initFullStory } from '@fullstory/browser';
 import { FullStory } from '@fullstory/browser'
 import { CussService } from './cuss.service';
