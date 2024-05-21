@@ -111,7 +111,7 @@ export class AmSeatPlaneComponent implements OnInit {
       this.cost = seat.choice.currency.total
       this.type = seat.choice.type
       console.log('[[[[[[seat]]]]]]',seat);
-      if(this.validateBenefic()){
+      if(this.validateBenefit()){
         this.cost =  0
         delete this.segmentSelected.seatMap[this.name].choice.currency
       }
@@ -280,12 +280,17 @@ export class AmSeatPlaneComponent implements OnInit {
     }).finally(() => { });
   }
 
-  validateBenefic(){
+  validateBenefit(){
     let validate = false
-    //if(this.currentPassenger.seatBenefit.feeRequired.amPlusUgrade)
+    if(this.classType == "AM_PLUS" && !this.currentPassenger.seatBenefit.feeRequired.amPlusUgrade){
+      validate = true; 
+    }else if(this.classType == "PREFERRED" && !this.currentPassenger.seatBenefit.feeRequired.preferredUpgrade){
+      validate = true
+    }
+    /*  
     if(this.currentPassenger.benefit?._collection?.[0]?.code == 'PLATINUM'){
       validate = true;
-    }
+    }*/
     return validate
   }
 }
