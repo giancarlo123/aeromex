@@ -61,6 +61,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   finalPass: boolean = false;
   skyPriority: boolean = false;
   testEnable: boolean = false;
+  sendBagTag:boolean = false//variable de control para evitar enviar mas de 1 vez la impresión de maleta
   //#endregion Vars
 
   constructor(
@@ -395,17 +396,17 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
   }
 
   saveData() {
+    this.sendBagTag = true;
     this._bagService.bagCarryOnUpdate( this._globalService.getReservation(), this.reservation.flightSummary.cartId ).subscribe({
       next: (value) => {
         this._router.navigate(['/review-bags/bagsCarryoOnDropOffResult']);
-        //this._router.navigate(['/printingBoardinPasses']);
+        this.sendBagTag = false
       },
       error: (error: ErrorInt) => {
         this._message.error({ error: error },error?.error?.code,'',{})
+        this.sendBagTag = false
       },
-      complete: () => {
-
-      }
+      complete: () => {}
     })
   }
   //#endregion Events

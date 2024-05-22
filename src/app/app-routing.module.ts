@@ -110,6 +110,10 @@ const routes: Routes = [
     loadComponent: () => import('./cuss/pocEmbross.component').then(m => m.EmbrossComponent)
   },
   {
+    path: 'fullStory',
+    loadComponent: () => import('./pocs/fs/fullStory.component').then(m => m.FullStoryComponent)
+  },
+  {
     path: '**',
     redirectTo: ''
   }

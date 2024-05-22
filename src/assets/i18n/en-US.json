@@ -899,7 +899,7 @@
       "confirmChanges": "Confirm changes",
       "showItinerary": "Show itinerary",
       "departing": "Departing",
-      "withOutScales": "Without scales"
+      "withOutScales": "Without scales,"
     },
     "confirmation": {
       "itineraryAccepted": "Itinerary accepted.",

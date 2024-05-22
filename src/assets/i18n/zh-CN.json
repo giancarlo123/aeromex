@@ -867,7 +867,7 @@
       "confirmChanges": "确认更改。",
       "showItinerary": "显示行程",
       "departing": "出发",
-      "withOutScales": "直达"
+      "withOutScales": "直达,"
     },
     "confirmation": {
       "itineraryAccepted": "已接受行程。",

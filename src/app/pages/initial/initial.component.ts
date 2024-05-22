@@ -10,18 +10,19 @@ import { ApiService } from '@services/api.service';
 import { GlobalsService } from '@services/globals.service';
 import { SharedModule } from "@shared/shared.module";
 import { CommonModule } from "@angular/common";
-import {unsubscribe, validatePNR} from '@utils/index'
+import { unsubscribe, validatePNR } from '@utils/index'
 import { MessagesService } from "@services/messages.service";
 import { PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService } from "@services/devices/";
-import {CodesError, TypesErrors} from "@enums/errors.enum";
+import { CodesError, TypesErrors } from "@enums/errors.enum";
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import { AdvertisingService } from '@app/services/advertising.service';
 import packageJson from 'package.json';
 import { TimerEnum } from '@app/enums/timer.enum';
-import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
-import {ModalDisclaimerUSPersonComponent} from "@modals/modal-disclaimer-usperson/modal-disclaimer-usperson.component";
-import {AdminService} from "@services/admin.service";
-import {FlightDetailModalComponent} from "@modals/flight-detail-modal/flight-detail-modal.component";
+import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
+import { ModalDisclaimerUSPersonComponent } from "@modals/modal-disclaimer-usperson/modal-disclaimer-usperson.component";
+import { AdminService } from "@services/admin.service";
+import { FlightDetailModalComponent } from "@modals/flight-detail-modal/flight-detail-modal.component";
+import { FullStoryService } from '@app/services/fullStory.service';
 
 @Component({
   standalone: true,
@@ -35,16 +36,16 @@ import {FlightDetailModalComponent} from "@modals/flight-detail-modal/flight-det
 })
 export class InitialComponent implements OnInit, OnDestroy {
   image = environment.cmsV2;
-  languages: Record<string,string> = environment.languages;
+  languages: Record<string, string> = environment.languages;
   interval: any;
   subs: Subscription[] = [];
   slidesLang = [];
   TimerEnum = TimerEnum;
   idLang: string = ''
-  slidersLang= [];
+  slidersLang = [];
   versionUI = '';
   versionApi = '';
-  environmentApi= ''
+  environmentApi = ''
 
   constructor(
     private _router: Router,
@@ -58,8 +59,9 @@ export class InitialComponent implements OnInit, OnDestroy {
     private _passportReaderServ: PassportReaderDeviceService,
     private _lookUpPnrService: LookUpPnrService,
     private _advertising: AdvertisingService,
-    private _admin:  AdminService,
+    private _admin: AdminService,
     //private modalService: NgbModal
+    private _fullStoryService: FullStoryService
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
@@ -91,6 +93,7 @@ export class InitialComponent implements OnInit, OnDestroy {
     this.getApiVersion()
     //this.changeLangServ.start();
     this.initDevice();
+    this.initStory();
   }
 
   ngOnDestroy() {
@@ -132,7 +135,7 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   successReadBarcode(pnr) {
-    console.log('[Lectura de barcode]',pnr)
+    console.log('[Lectura de barcode]', pnr)
     if (validatePNR(pnr)) {
       this.lookupPNR(pnr);
     } else {
@@ -151,6 +154,35 @@ export class InitialComponent implements OnInit, OnDestroy {
       this._globalService.setDataPassportInfoToPnrLookUp(passportInfo);
       this.lookupPNRDestination();
     }
+  }
+
+
+  async initStory() {
+    const listenStorySubs = this._fullStoryService.listen().subscribe(response => { this.listenStory(response) })
+    this._fullStoryService.initStory();
+    this.subs.push(listenStorySubs);
+    const sesionActive = await this._fullStoryService.getSession();
+    console.log('[FullStory-sesion]',sesionActive);
+    if(sesionActive){
+      this._fullStoryService.stopCapture();
+    }
+  }
+
+  listenStory(response) {
+    const { code, data } = response
+    switch (code) {
+      case 'initFullStory':
+        console.log('[FullStory]',JSON.stringify(data.sessionUrl));
+        break
+      case 'getSession':
+        const login = `Id de Sesion: ${data}`
+        console.log('[FullStory]',login);
+        break;
+      default:
+        console.log('[FullStory]',JSON.stringify(code),JSON.stringify(data));
+        break;
+    }
+
   }
   //#endregion Functions internals
 
@@ -234,14 +266,14 @@ export class InitialComponent implements OnInit, OnDestroy {
     return Object.values(CodesError).includes(code as CodesError);
   }
   lookupPNRDestination() {
-    const {firstName, lastName} = this._globalService.getDataPassportInfoToPnrLookUp();
+    const { firstName, lastName } = this._globalService.getDataPassportInfoToPnrLookUp();
     const from = this._admin.admin.Location//'MEX'
-    const postData = { from, fname: firstName.toLocaleUpperCase(), lname:lastName.toLocaleUpperCase() }
+    const postData = { from, fname: firstName.toLocaleUpperCase(), lname: lastName.toLocaleUpperCase() }
     this._apiService.lookupPNRByDestination(postData).subscribe({
       next: this._lookUpPnrService.successLookUpPnr,
       error: (error: ErrorInt) => {
-        if(this.isCodeError(error?.error?.code)) {
-          this._messages.errorMessageDestination({error})
+        if (this.isCodeError(error?.error?.code)) {
+          this._messages.errorMessageDestination({ error })
         } else {
           this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
         }

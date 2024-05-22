@@ -327,7 +327,8 @@ export class Passenger {
     let bagsCarryOn: BagStackInt[] = [];
 
     if (freeBaggagePerLegsArray?.length > 0) {
-      for (let freeBaggage of freeBaggagePerLegsArray) {
+      const [freeBaggage] = freeBaggagePerLegsArray
+      //for (let freeBaggage of freeBaggagePerLegsArray) {
         const freeBaggageAllowance = freeBaggage.freeBaggageAllowance;
         const bagCheckedWeight = freeBaggageAllowance.checkedWeightCollection.find(x => x.checkedWeightUnit == WeightUnit.KG).checkedFreeWeight;
         const bagCheckedWeightCarryon = freeBaggageAllowance.carryOnWeightCollection.find(x => x.carryOnWeightUnit == WeightUnit.KG)?.carryOnWeight;
@@ -348,7 +349,7 @@ export class Passenger {
           }
           bagsCarryOn.push(bagCarryon);
         }
-      }
+      //}
     }
     this.freeCarryOnBagAllowance = bagsChecked?.length;
     this.freeCheckedBagAllowance = bagsCarryOn?.length;
@@ -661,9 +662,9 @@ export class Passenger {
   //#endregion StackBagsCarryon
 
   public getSeatBenifit(benefit: Benefit) {
-    const benefitData: TierBenefit = benefit ? benefit._collection[0] : undefined//passengerInfo.benefit._collection[0];
+    const benefitData: TierBenefit =  benefit?._collection[0] ?? undefined//passengerInfo.benefit._collection[0];
 
-    if (benefitData) {
+    if (benefitData?.seatBenefits) {
       this.seatBenefit = benefitData.seatBenefits;
       this.seatBenefit.label = "freeSeatUpgradeBenefit";
     } else {

@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { Segment } from '@app/models/cart/segment.model';
 import { Reservation } from '@app/models/reservation.model';
 import { GlobalsService } from './globals.service';
-import { ErrorInt, PNRCollectionInt } from '@app/interfaces';
 import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE, PAX_TYPE } from '@app/enums';
 import { Router } from '@angular/router';
 import { MessagesService } from './messages.service';
@@ -12,6 +11,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IropsonoElegibleModalComponent } from '@app/shared/modals/irops/IropsonoElegibleModal.component';
 import { AdminService } from './admin.service';
 import { IropsAfectedNoKioskComponent } from '@app/shared/modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
+import { FullStoryService } from './fullStory.service';
+import { CussService } from './cuss.service';
 
 @Injectable({
   providedIn: 'root'
@@ -28,7 +29,9 @@ export class LookUpPnrService {
     private _router: Router,
     private _message: MessagesService,
     private modalService: NgbModal,
-    private _adminService: AdminService
+    private _adminService: AdminService,
+    private _fullStoryService: FullStoryService,
+    private _cussService: CussService
   ) { }
 
   successLookUpPnr = (lookUp: Reservation[]) => {
@@ -86,6 +89,16 @@ export class LookUpPnrService {
         }
         break;
     }
+
+    const name = `${this._cussService.KioskID}-${this.reservation.pnr}`
+    const user = {
+      uid: name,
+      properties: {
+        name,
+        displayName: name
+      }
+    }
+    this._fullStoryService.setSession(user)
   }
 
   private redirectCases(reservation: Reservation) {
