@@ -21,14 +21,6 @@ export class AmCalendarMonthComponent implements OnInit {
   ngOnInit() {
     const currentDate =  moment();
 
-    console.log("[[monthSelected]]", this.monthSelected);
-
     this.monthsArr = this._calendarService.createMonthsCalendar(currentDate);
-  }
-
-  isCurrentMonth(year: number, month: string, monthIndex: number): boolean {
-    const today = moment();
-    
-    return year === today.year() && month === today.month(monthIndex).format('MMM');
   }
 }

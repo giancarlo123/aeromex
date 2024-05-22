@@ -9,7 +9,7 @@
       [ngStyle]="{ 'color': monthSelected == month.link ? '#FA0073' : '#035CF7' }"
     >
       <span>
-        {{ month.dateCreate | date: 'MMM' }}.
+        {{ month.dateCreate | localizedDate: 'MMM' }}.
       </span>
     </div>
   </div>
