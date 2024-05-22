@@ -427,7 +427,7 @@
       "none": "---",
       "include": "Incluida",
       "paid": "Pagado",
-      "redeemedAplied": "Remidido"
+      "redeemedAplied": "Redimido"
     },
     "bagMaximumWeight": "Maletas cuyas dimensiones no rebasen los 55 cm x 40 cm x 25 cm"
   },
@@ -461,7 +461,7 @@
       "include": "Incluida",
       "document": "Documentada",
       "paid": "Pagado",
-      "redeemedAplied": "Remidido"
+      "redeemedAplied": "Redimido"
     }
   },
   "fares": {
