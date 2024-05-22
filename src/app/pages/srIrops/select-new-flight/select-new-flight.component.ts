@@ -34,7 +34,6 @@ export class SelectNewFlightComponent implements OnInit {
       .subscribe(res => {
         this.selectFlight = res;
         this._cloudsService.hideClouds();
-        console.log('selectFlight  ', this.selectFlight);
       });
   }
 
@@ -51,12 +50,16 @@ export class SelectNewFlightComponent implements OnInit {
         this.selectedItem = null;
       }
     }
-
-    console.log('selectedItem ', this.selectedItem);
   }
 
   onBack() {
     this._router.navigate(['/srIrops/newFlight']);
+  }
+
+  onContinue() {
+    console.log('selectedItem ', this.selectedItem);
+    this._iropsService.flightSelect = this.selectedItem;
+    this._router.navigate(['/srIrops/reviewConfirm']);
   }
 
 }

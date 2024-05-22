@@ -15,6 +15,8 @@ export class IropsService {
   urlIrops = environment.urlApiWeb + 'v4/exchanges/am-exchanges-api';
   iropCartID: string;
   listFlights: any;
+  flightSelect: any;
+
   private _pnrResponse: {
     'cartId': string,
     'multiCity': boolean,
