@@ -19,11 +19,13 @@
     </div>
   </app-am-scroll>
 
-<app-am-footer 
-  *ngIf="validatecontinue"
+<app-am-footer
   [showBack]="true"
   [showContinue]="true"
   textContinue="continue"
   textOnBack="goBack"
+  (back)="onBack()"
+  (continue)="onContinue()"
+  [isDisbaleContinue]="!validatecontinue"
   style="background: #020C41 !important;"
 ></app-am-footer>
