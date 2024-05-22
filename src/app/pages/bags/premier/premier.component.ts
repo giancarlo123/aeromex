@@ -75,6 +75,11 @@ export class PremierComponent implements OnInit {
     return existsBags?.length || 0;
   }
 
+  get hasBagsSelected(){
+    const existsBags = this.passengerSelected.filter(x=> x.bagStack.find(bag=> bag.selected && !bag.used));
+    return existsBags?.length > 0;
+  }
+
   get hasBags25KgNoPaid(){
     const existsBags = this.passengerSelected.find(x=> x.bagStack.find(bag=> bag.typeBagWeight == TypeBagsWeight._25KG && !bag.used && !bag.redeemed && bag.statusBag == StatusBag.TO_PAY));
     return existsBags ? true : false;
@@ -104,6 +109,22 @@ export class PremierComponent implements OnInit {
     return totalBags;
   }
 
+  reemplaceBagsPendingIncludeReedeem() {//funcion temporal para reemplazar el comportamiento de CERT, que le da prioridad a documentar maletas
+    //incluidas o remedidas en caso de dejar maletas por documentar en este estado, al momento de pasar a la vista de pesaje.
+    this.passengerSelected?.forEach(passenger=>{
+      let bagsPending = passenger?.bagStack.filter(bag=> 
+        (bag.statusBag == StatusBag.INCLUDE || bag.statusBag == StatusBag.REDEEMED) 
+        && (!bag.used && !bag.selected));
+        let bagsRemove = passenger?.bagStack.filter(bag=> bag.statusBag == StatusBag.PAID && bag.selected)
+        if(bagsPending?.length > 0 && bagsRemove?.length > 0){
+          for(let i = 0; i< bagsRemove?.length; i++){ //solo la cantidad por remover se intercambia
+            bagsPending[i].selected = true;
+          }
+          bagsRemove?.forEach(b=> b.selected = false)
+        }
+    });
+  }
+
   //#endregion Functions internals
 
   //#region Apis
@@ -130,19 +151,22 @@ export class PremierComponent implements OnInit {
   }
 
   onContinue() {
-    if (this.existsBagsNotSelected) {
-      //this._globalService.setPassengers(this.passengerSelected);
-      this._router.navigate(['/review-bags/luggageWeighing']);
-    } else if (this.showBags25Kg && this.hasBags25KgNoPaid) {
-      this._router.navigate(['/payment/paymentSelect']);
-    } else if (!this.showBags25Kg) {
+    if (!this.showBags25Kg) {///Primer paso del flujo de premier
       if (this.hasBags25KgPrePaid || this.hasBags20Kg) {
         this.showBags25Kg = true;
       } else {
-        this.openModalPremierDisclaimer(!this.existsBagsNotSelected);
+        //this.openModalPremierDisclaimer(!this.existsBagsNotSelected);
+        this.openModalPremierDisclaimer(true);
       }
-    } else {
-      this._router.navigate(['/review-bags/luggageWeighing']);
+    } else {//segundo flujo de premier
+      if (this.showBags25Kg && this.hasBags25KgNoPaid) { //1.- revisar maletas por pagar
+        this._router.navigate(['/payment/paymentSelect']);
+      }else{//maletas por pesar
+        if(this.hasBagsSelected){ //2.- revisar si hay maletas por pesar
+          this.reemplaceBagsPendingIncludeReedeem();
+          this._router.navigate(['/review-bags/luggageWeighing']);
+        }
+      }
     }
   }
 
@@ -173,22 +197,12 @@ export class PremierComponent implements OnInit {
           if (res?.buyMore) {
             this.showBags25Kg = true;
           }else {
-            this._router.navigate(['/review-bags/luggageWeighing']);
+            if (this.hasBagsSelected) {
+              this._router.navigate(['/review-bags/luggageWeighing']);
+            }
           }
         });
     }
   }
-
-  /* openModalPremierConfirm() {
-    const modalRef = this.modalService.open(ConfirmPremierDislaimerComponent,
-      {
-        centered: true,
-        size: 'lg',
-        backdrop : 'static',
-        keyboard : false
-      });
-
-
-  } */
   //#endregion Events
 }

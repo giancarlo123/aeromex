@@ -1,4 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { GlobalsService } from '@app/services/globals.service'
+import { IropsService } from '@app/services/irops.service';
+import { Router } from "@angular/router";
+import { Reservation } from '@app/models';
+import {CloudsService} from "@services/clouds.service";
 
 @Component({
   selector: 'app-select-new-flight',
@@ -6,26 +11,55 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./select-new-flight.component.scss']
 })
 export class SelectNewFlightComponent implements OnInit {
+  selectFlight: any[];
+  validatecontinue: boolean = false;
+  selectedItem = null;
+  reservation: Reservation;
+  departure = '';
+  arrival = '';
 
-  selectFlight:any
-  constructor() { }
-validatecontinue: boolean = false;
+  constructor(
+    private _globalService: GlobalsService,
+    private _iropsService: IropsService,
+    private _cloudsService: CloudsService,
+    private _router: Router
+  ) { }
+
   ngOnInit(): void {
-    this.selectFlight = [{
-      destination:'MEX', destinationTime: '13:20',origin:'CDG',originTime:'11:30',flight:'AM 223',msg:'Sin escalas, 10h 40m',text : 'Sin costo'
-    },{
-      destination:'MEX', destinationTime: '13:20',origin:'CDG',originTime:'11:30',flight:'AM 223',msg:'Sin escalas, 10h 40m',text : 'Sin costo'
-    },{
-      destination:'MEX', destinationTime: '13:20',origin:'CDG',originTime:'11:30',flight:'AM 223',msg:'Sin escalas, 10h 40m',text : 'Sin costo'
-    },{
-      destination:'MEX', destinationTime: '13:20',origin:'CDG',originTime:'11:30',flight:'AM 223',msg:'Sin escalas, 10h 40m',text : 'Sin costo'
-    }]
+    this.reservation = this._globalService.getReservation();
+    this.departure = this.reservation.flightSummary.departureAirport;
+    this.arrival = this.reservation.flightSummary.arrivalAirport;
+
+    this._iropsService.getDetails(this._iropsService.pnrResponse)
+      .subscribe(res => {
+        this.selectFlight = res;
+        this._cloudsService.hideClouds();
+      });
   }
 
-  activecontinue(flight){
-    console.log('dentro')
-    this.validatecontinue = true;
-    flight.text = 'Seleccionado'
+  onSelectedFlight(flight) {
+    if (flight && flight.selected) {
+      if (this.selectedItem) {
+        this.selectedItem.selected = false;
+      }
+      this.selectedItem = flight;
+      this.validatecontinue = true;
+    } else {
+      if (this.selectedItem) {
+        this.selectedItem.selected = false;
+        this.selectedItem = null;
+      }
+    }
+  }
+
+  onBack() {
+    this._router.navigate(['/srIrops/newFlight']);
+  }
+
+  onContinue() {
+    console.log('selectedItem ', this.selectedItem);
+    this._iropsService.flightSelect = this.selectedItem;
+    this._router.navigate(['/srIrops/reviewConfirm']);
   }
 
 }

@@ -1,10 +1,10 @@
 import { PAX_TYPE } from "@app/enums";
 import {
-  BoardingPassInt,
+  BoardingPassInt, BoardingPassResponseInt,
   BookedLegInt,
-  BookedTravelerCollectionInt, DailyForecastsInt,
+  BookedTravelerCollectionInt, DailyForecastsInt, InfoWeatherInt,
   PNRCollectionInt,
-  PNRLookupInt
+  PNRLookupInt, WeatherDataInt
 } from "@app/interfaces";
 import { CartPNRUpdate } from "@app/models/cart/cart-pnr-update.model";
 import { Segment } from "@app/models/cart/segment.model";
@@ -12,6 +12,7 @@ import { Infant } from "@app/models/infant.model";
 import { Passenger } from "@app/models/passenger.model";
 import { Reservation } from "@app/models/reservation.model";
 import {environment} from "@env/environment";
+import {isNight} from "@app/utils";
 
 export class PnrLookUpMapper {
 
@@ -19,13 +20,13 @@ export class PnrLookUpMapper {
 
   constructor() { }
 
-  static pnrBuild(pnrLookUp: PNRCollectionInt) {
+  static pnrBuild(pnrLookUp: PNRCollectionInt,location: string) {
     this.reservations = [];
     let reservation: Reservation;
     if (pnrLookUp) {
       let carts = pnrLookUp.carts;
       let legs = pnrLookUp.legs;
-      let kioskLocation = 'MEX'//dataStore.getLocation();
+      let kioskLocation = location//dataStore.getLocation();
 
       if (carts._collection.length > 0) {
         carts._collection.forEach(cart => {
@@ -43,6 +44,8 @@ export class PnrLookUpMapper {
             }
             reservation.segments = this.buildFlightSegments(cart, bookedLeg);
             reservation.passengers = this.buildPassengers(cart);
+            //
+            reservation.showGender =  reservation.passengers.filter(p => p.isSelectedToCheckin && (p.gender == null || p.gender == "")).length > 0;
             reservation.apiCart = new CartPNRUpdate({ reservation, apiCart: cart });
             reservation.isStandByBooking = this.isStandByBooking(reservation);
             this.reservations.push(reservation)
@@ -134,7 +137,7 @@ export class PnrLookUpMapper {
     return false;
   }
 
-  static mapBoardinPass(data: BoardingPassInt): {pectab: string, value: Array<string> } {
+  static mapBoardinPass(data: BoardingPassInt): {pectab: string, value: Array<string>, weatherInfo: WeatherDataInt} {
     const boardinPasesInfo: {pectab: string, value: Array<string>, weatherInfo} = {
       pectab: data.pectabBoardingPassList[0].value,
       value: [],
@@ -143,7 +146,7 @@ export class PnrLookUpMapper {
         minTemp: data.dailyForecasts.Temperature.Minimum.Value,
         maxTemp: data.dailyForecasts.Temperature.Maximum.Value,
         dayIcon: data.dailyForecasts.Day.Icon,
-        nightIcon: data.dailyForecasts.Night
+        nightIcon: data.dailyForecasts.Night.Icon
       }
     };
 
@@ -154,4 +157,30 @@ export class PnrLookUpMapper {
     return boardinPasesInfo;
   }
 
+  static mapWeatherInfo(bpInfo: BoardingPassResponseInt, segment: Segment): InfoWeatherInt{
+    const arrivalTime = segment.arrivalTime
+    let min;
+    let max;
+    let unit
+    const weather = this.getIconWeather(bpInfo, arrivalTime  );
+    console.log("[weather]", weather)
+    unit = bpInfo?.weatherInfo.unit
+    min = `${bpInfo?.weatherInfo.minTemp} °${unit}`;
+    max = `${bpInfo?.weatherInfo.maxTemp} °${unit}`;
+    return {
+      weather,
+      text: `${min} - ${max}`
+    }
+  }
+  private  static getIconWeather( boardingPass: BoardingPassResponseInt, arrivalDate: string) {
+    let icon = null
+    if(boardingPass.weatherInfo) {
+      const { dayIcon, nightIcon} = boardingPass.weatherInfo
+      const  isNigh = isNight(arrivalDate);
+      icon = `assets/images/weather/${ isNigh ? nightIcon:dayIcon  }.svg`;
+    }
+
+    return icon
+
+  }
 }

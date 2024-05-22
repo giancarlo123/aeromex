@@ -113,7 +113,7 @@ export class Passenger {
   public numBagsDroppedOff: number;
   public numBagsDroppedOff20KG: number;
   public numCheckedInBagsPremier: number;
-
+  public totalseatscurrency: number
   public paidBags = 0;
   public paidBagsAndUsed = 0;
   public reedemBagsAndUSed = 0;
@@ -127,6 +127,7 @@ export class Passenger {
   public freeBaggageAllowancePerLegsArray;
   public freeBaggageAllowance;
   public benefit: any;
+  public totalBags = 0;
   public bagStack: Array<BagPassangerInt> = [];
   public bagStackCarryon: Array<BagPassangerInt> = [];
   ///
@@ -283,7 +284,7 @@ export class Passenger {
     //region maletas en redencion sin aplicar
 
     //region maletas pagadas
-    const ancillaries = this.ancillaries._collection?.filter(x=>x.type != '07X');//omitimos carryon
+    const ancillaries = this.ancillaries._collection?.filter(x=>x.type != '07X' && x.groupCode == GROUP_CODE.BAGS);//omitimos carryon
     for (const acillary of ancillaries) {
       const bagWeight = BagsWeightCode["20KG"].includes(acillary.rficSubcode) ? TypeBagsWeight._20KG : (BagsWeightCode["25KG"].includes(acillary.rficSubcode) ? TypeBagsWeight._25KG : TypeBagsWeight._32KG)
       this.bagStack.push(
@@ -300,7 +301,7 @@ export class Passenger {
     //region maletas pagadas
 
     //region maletas pagadas carryon
-    const ancillariesCarryon = this.ancillaries._collection?.filter(x=>x.type == '07X');//omitimos carryon
+    const ancillariesCarryon = this.ancillaries._collection?.filter(x=>x.type == '07X' && x.groupCode == GROUP_CODE.BAGS);//omitimos carryon
     for (const acillary of ancillariesCarryon) {
       const bagWeight = BagsWeightCode["15KG"].includes(acillary.rficSubcode) ? TypeBagsWeight._15KG : TypeBagsWeight._10KG;
       this.bagStackCarryon[0] =
@@ -311,7 +312,9 @@ export class Passenger {
           typeBagWeight: bagWeight,
           paid: true,
           statusBag: StatusBag.PAID,
+          used: this.carryOnChecked == 1 ? true : false
         }
+        //this.bagStackCarryon[0].used = this.carryOnChecked == 1 ? true : false;
     }
 
     //region maletas pagadas carryon
@@ -324,7 +327,8 @@ export class Passenger {
     let bagsCarryOn: BagStackInt[] = [];
 
     if (freeBaggagePerLegsArray?.length > 0) {
-      for (let freeBaggage of freeBaggagePerLegsArray) {
+      const [freeBaggage] = freeBaggagePerLegsArray
+      //for (let freeBaggage of freeBaggagePerLegsArray) {
         const freeBaggageAllowance = freeBaggage.freeBaggageAllowance;
         const bagCheckedWeight = freeBaggageAllowance.checkedWeightCollection.find(x => x.checkedWeightUnit == WeightUnit.KG).checkedFreeWeight;
         const bagCheckedWeightCarryon = freeBaggageAllowance.carryOnWeightCollection.find(x => x.carryOnWeightUnit == WeightUnit.KG)?.carryOnWeight;
@@ -345,7 +349,7 @@ export class Passenger {
           }
           bagsCarryOn.push(bagCarryon);
         }
-      }
+      //}
     }
     this.freeCarryOnBagAllowance = bagsChecked?.length;
     this.freeCheckedBagAllowance = bagsCarryOn?.length;
@@ -428,7 +432,12 @@ export class Passenger {
 
   //Función que permite obtener el total de las maletas prepagadas
   public bagsPrePaid(bagWeight: TypeBagsWeight){
-    return this.bagStack.filter(x=> x.statusBag == StatusBag.PAID && x.typeBagWeight == bagWeight);
+    return this.bagStack.filter(x=> x.statusBag == StatusBag.PAID && x.typeBagWeight == bagWeight && !x.used);
+  }
+
+  //Función que permite obtener el total de las maletas sin uso
+  public bagsNotUsed(bagWeight: TypeBagsWeight){
+    return this.bagStack.filter(x=> x.typeBagWeight == bagWeight && !x.used);
   }
 
    //Función que permite obtener las maletas usadas/documentadas
@@ -484,17 +493,19 @@ export class Passenger {
   }
 
   //Función que se permite determinar si habilita el boton de agregar maletas en el contador de acuerdo a la columna indicada
-  public availableBagsAdd(bagWeight:TypeBagsWeight){
-    const totalBags = 7;
+  public availableBagsAdd(bagWeight:TypeBagsWeight) {
+    const totalBags = this.totalBags;
 
     if(bagWeight == TypeBagsWeight._20KG){
       return this.bagStack.filter(x=> x.typeBagWeight == TypeBagsWeight._20KG && !x.used && x.selected == false)?.length > 0 ;
-    }else if(bagWeight == TypeBagsWeight._25KG){
+    }else if(bagWeight == TypeBagsWeight._25KG) {
       const bagsRedeemed = this.bagStack.filter(x => x.typeBagWeight == bagWeight && x.statusBag == StatusBag.REDEEMED && !x.used)?.length || 0;
 
       return (totalBags - (this.bagStack?.length - bagsRedeemed)) > 0;
-    }else if(bagWeight == TypeBagsWeight._32KG){
-      return this.bagStack.filter(x=> x.typeBagWeight == TypeBagsWeight._32KG && !x.used && x.selected == false)?.length > 0 ;
+    }else if(bagWeight == TypeBagsWeight._32KG) {
+      const totalBags32kgNotSelect = this.bagStack.filter(x=> x.typeBagWeight == TypeBagsWeight._32KG && !x.used)?.length;
+      const totalBags32kgSelect = this.bagStack.filter(x=> x.typeBagWeight == TypeBagsWeight._32KG && !x.used && x.selected)?.length;
+      return (totalBags32kgNotSelect - totalBags32kgSelect) > 0;
     }else{
       return (totalBags - this.bagStack?.length) > 0
     }
@@ -614,9 +625,10 @@ export class Passenger {
 
   public get getStatusBagColumnCarryon(){
     const bagsToPay = this.bagStackCarryon.find(x => x.statusBag == StatusBag.TO_PAY);
-    const bagsInclude = this.bagStackCarryon.find(x => x.statusBag == StatusBag.INCLUDE);
-    const bagsPaid = this.bagStackCarryon.find(x => x.statusBag == StatusBag.PAID && x.typeBagWeight == TypeBagsWeight._15KG);
-    const bagsDocument = this.bagStackCarryon.find(x => x.statusBag == StatusBag.DOCUMENT);
+    const bagsInclude = this.bagStackCarryon.find(x => x.statusBag == StatusBag.INCLUDE && !x.used);
+    //const bagsPaid = this.bagStackCarryon.find(x => x.statusBag == StatusBag.PAID && x.typeBagWeight == TypeBagsWeight._15KG);
+    const bagsPaid = this.bagStackCarryon.find(x => x.statusBag == StatusBag.PAID && !x.used);
+    const bagsDocument = this.bagStackCarryon.find(x => x.used);
 
     if(bagsToPay) {
       return StatusBag.TO_PAY;
@@ -650,9 +662,9 @@ export class Passenger {
   //#endregion StackBagsCarryon
 
   public getSeatBenifit(benefit: Benefit) {
-    const benefitData: TierBenefit = benefit ? benefit._collection[0] : undefined//passengerInfo.benefit._collection[0];
+    const benefitData: TierBenefit =  benefit?._collection[0] ?? undefined//passengerInfo.benefit._collection[0];
 
-    if (benefitData) {
+    if (benefitData?.seatBenefits) {
       this.seatBenefit = benefitData.seatBenefits;
       this.seatBenefit.label = "freeSeatUpgradeBenefit";
     } else {

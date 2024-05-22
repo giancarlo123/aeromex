@@ -17,8 +17,8 @@
   "textBaggegeO": "Get 9,600 Aeroméxico Rewards Points",
   "textBaggegeO2": "With your American Express® Aeroméxico Cards card receive this and more benefits.",
   "textBaggegeO3": "Apply at aeromexico.com/american-express-aeromexico",
-  "textBaggegeO4":"Realiza tu check-in",
-  "getBordeginPass": "Get you boarding pass",
+  "textBaggegeO4": "Make your check-in",
+  "getBordeginPass": "Get your boarding pass",
   "chooseLanguage": "Select your language",
   "findReservation": "Let's find your reservation",
   "whereFindReservationCode": "Where do I find my code?",
@@ -29,8 +29,8 @@
   "userBoardingPass": "Use your boarding pass",
   "searchNow": "Search now",
   "scanNow": "Scan now",
-  "findYouPNR": "Find your reservation code",
-  "pnrCompose": "It consists of six (6) characters.",
+  "findYouPNR": "Find your booking code",
+  "pnrCompose": "It is made up of 6 (six) characters",
   "ticketCompose": "They are the thirteen (13) digits of your reservation.",
   "codeConfirmartion": "Confirmation code",
   "example": "Example",
@@ -45,13 +45,15 @@
   "goBack": "GO BACK",
   "iAgree": "I AGREE",
   "CONTINUE": "CONTINUE",
+  "APPLY": "Apply",
   "continueCap": "Continue",
   "PAY": "PAY",
   "Total": "Total",
+  "OF": "of",
   "finderpnr":{
     "app": "app",
-    "correo": "Confirmation mail",
-    "reservation": "Your reservation"
+    "correo": "Confirmation e-mail",
+    "reservation": "Your booking"
   },
   "itineraryLookupOptions": {
     "enter_destination_airport_flightNumber": "Enter destination, airport or flight number",
@@ -249,7 +251,7 @@
   },
   "bagTagPrintingConfirm": {
     "checkingBags": "Checking {{count}} Bag(s)",
-    "bags20": "Luggage <b>20 KG / 44 JB</b>",
+    "bags20": "Baggage of <b>20 KG / 44 JB</b>",
     "bags25": "Baggage <b>25 KG / 55 LB</b>",
     "policybag": "Baggage Policy"
   },
@@ -278,8 +280,9 @@
   },
   "luggageWeighing": {
     "overweight": "Your checked baggage is <span class='LuggageWeighing-tagYellow'>{{value}}KG</span> over the limit",
-    "extraCost": "It is necessary to cover the cost of checked luggage: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
-    "documentw": "Checked baggage of",
+    "extraCost": "You must pay the cost of your checked in baggage: <span class='LuggageWeighing-tagYellow'>{{symbol}}{{value}}</span>",
+    "extraCost2": "It is necessary to cover the cost of checked luggage.",
+    "documentw": "Baggage checked in from",
     "surface": "Maximum linear surface area of each piece of luggage: 158 cm/62 in",
     "kg": "KG",
     "weighing": "Maximum weight of",
@@ -291,20 +294,53 @@
     "oneSentence": "Your suitcase is <span class='LuggageWeighingCarryOn-tagYellow'>{{weightExt}}KG</span> overweight, it has a cost <span class='LuggageWeighing-tagYellow2'>{{symbol} }{{cost}}</span>",
     "carryon": "Carry-on luggage",
     "measures": "Carry-on suitcases with or without wheels whose dimensions do not exceed 55 cm x 40 cm x 25 cm",
-    "needocument": "You will need to check your luggage"
+    "needocument": "You must check in your baggage"
   },
   "home": {
-    "getBordeginPass": "Get you boarding pass"
+    "getBordeginPass": "Get your boarding pass"
   },
   "menuPassengerSelection": {
     "title": "What do you want to do?",
     "printBoardingPass": "Print boarding passes",
     "seatSelect": "Select seats",
-    "bagSelect": "Document or weigh luggage",
+    "bagSelect": "Check in or weigh baggage",
     "flyTitle": "Flight",
     "boarding": "Boarding"
   },
+  "flightSummary": {
+    "flightResume": "What does my flight include?",
+    "flightInfo": "Flight Information",
+    "infant": "with Infant",
+    "whitoutSelection": "No selection",
+    "whitoutBag":  "No checked baggage",
+    "seats": "Seats"
+  },
   "seatReview": {
+    "benefits": {
+      "premierOne.0": "180° reclining bed seat",
+      "premierOne.1": "Custom Service",
+      "premierOne.2": "Exclusive menu by renowned chefs",
+      "premierOne.3": "Priority throughout your journey",
+      "amPlusDesc.0": "Priority when bording an alighting",
+      "amPlusDesc.1": "Greater space and confort",
+      "amPlusDesc.2": "Seat located in front of the tourist cabin",
+      "preferredDesc.0": "Priority location",
+      "preferredDesc.1": "Priority landing",
+      "exitRowDesc": "More space between seats"
+    },
+    "faresDesc": {
+      "firstClass": "Premiere Cabin",
+      "amPlus": "AM Plus Seats",
+      "amPreferred": "AM Preferred Seats",
+      "coach": "Coach Cabin",
+      "exitRow": "Exit Row"
+    },
+    "errorMsj":{
+      "seat_number_no_longer_available_1":  "Seat",
+      "seat_number_no_longer_available_2":  " is no longer available. Please select a different seat.",
+      "noSeatHeader": "You haven't selected seats!",
+      "noSeatMsg": "Looks like you just deleted you seats. You can pick new seats now, or we can select them for you"
+    },
     "continue_save_time": "Press CONTINUE to save time. We will select the seat for you",
     "review_your_seats": "Review your seats",
     "select_seats": "Select seats",
@@ -319,7 +355,7 @@
     "unavailable": "Not available",
     "payment_is_due_on_seats_review": "Payment is due for some seats. Please review.",
     "NEXT_PASSENGER": "NEXT PASSENGER",
-    "SeatDescription":"Seat",
+    "SeatDescription": "Seat",
     "seat_AmPlus": "AM Plus",
     "seat_FirstClass": "AM Premier",
     "seat_AmPreferred": "Preferential seating",
@@ -327,7 +363,14 @@
     "seat_exitRow": "Emergency exit",
     "aisle": "Aisle",
     "middle": "Middle",
-    "window": "Window"
+    "window": "Window",
+    "subtitleSeat": "Touch a seat to select it",
+    "save&exist": "SAVE AND EXIT",
+    "subtotal": "Sub Total",
+    "of": "of",
+    "type": "Type",
+    "autoSelectSeatsForMe": "AUTO-SELECT SEATS FOR ME",
+    "chooseSeatsAgain": "CHOOSE SEATS AGAIN"
   },
   "bagsSelection": {
     "title": "Check your checked luggage",
@@ -338,7 +381,7 @@
     "carryOnaddLabel": "Add +5kg",
     "banner": {
       "classic": {
-        "normal": "Purchase your <b>25 kg luggage</b> here. Remember that hand luggage cannot be checked.",
+        "normal": "Acquire here your 25 kg carry-on baggage <b></b>. Remember that the carry-on baggage cannot be checked in.",
         "with20kg": "Purchase <b>your 25 kg luggage</b> here. Remember that hand luggage cannot be checked.<br>20 kg suitcases can only be purchased on our digital channels"
       },
       "amplus": {
@@ -367,7 +410,7 @@
         "price": "Price"
       },
       "footer-extas": {
-        "redeem": "Some passengers have a free 25 kg suitcase. Redeem them now."
+        "redeem": "Some passengers have a 25 kg suitcase with no cost. Redeem them now."
       }
     },
     "bags-payment": {
@@ -397,7 +440,7 @@
         "detail": "Hand luggage",
         "price": "Price",
         "bagsAddExtra": "ADD EXTRA WEIGHT",
-        "news":"NEW!"
+        "news": "NEW!"
       },
       "footer": {
         "passenger": "Total hand luggage",
@@ -405,7 +448,7 @@
         "withoutBaggage": "CONTINUE WITHOUT BAGS"
       },
       "footer-extas": {
-        "redeem": "Some passengers have a free 25 kg suitcase. Redeem them now."
+        "redeem": "Some passengers have a 25 kg suitcase with no cost. Redeem them now."
       }
     },
     "detail-bags-weight": {
@@ -417,7 +460,7 @@
       "include": "Included",
       "document": "Documented",
       "paid": "Paid",
-      "redeemedApplied": ""
+      "redeemedApplied": "Redeemed"
     }
   },
   "fares": {
@@ -463,11 +506,11 @@
     "subTitle": "Your Premier fare includes 2 pieces of 32kg luggage for each passenger. \nFrom the third piece onwards, only 25kg suitcases can be purchased.",
     "no": "NO THANKS, CONTINUE",
     "yes": "YES, BUY MORE LUGGAGE",
-    "total": "Total number of bags to check",
+    "total": "Total suitcases to be checked in",
     "counter": "<span>{{counter}}</span> <span class='AMConfirmPremierDisclaimer_counter'> DE 32KG</span>"
   },
   "modal20KgOnlyWeb": {
-    "message": "20 kg luggage is only available on the Aeroméxico website and in the app."
+    "message": "20 kg baggage is only available on the Aeromexico web site and in the app."
   },
   "applyForAllPassengers": "Apply to all passengers?",
   "scanPassportInfo": {
@@ -478,15 +521,11 @@
     "dataPass": "Enter data manually"
   },
   "recidivism": {
-    "recidivism": "Recidivism"
+    "recidivism": "Residence"
   },
-
-
-  
-
   "visa": {
     "infoPass": "Information about",
-    "revInfoVisa": "Please review and complete the required information.",
+    "revInfoVisa": "Please check and complete the information required",
     "subTitle": "Visa Information",
     "checkNotVisa": "I do not have a travel VISA",
     "checkVisa": "I have an eTA electronic VISA",
@@ -520,6 +559,22 @@
     "returnDate": "Return date"
   },
   "modalSelect": {
+    "noMatchResult": "No matching country",
+    "issuing": {
+      "title": "Passport Issuing Country",
+      "subtitle": "Enter the issue country",
+      "notice": "Select below the issue country"
+    },
+    "nacionality": {
+      "title": "Nationality",
+      "subtitle": "Enter nationality",
+      "notice": "Select below the nationality"
+    },
+    "country": {
+      "title": "Visa Applicable Country",
+      "subtitle": "Enter visa applicable country",
+      "notice": "Select country from below"
+    },
     "residence": {
       "title": "Country of residence",
       "subtitle": "Enter country of residence",
@@ -528,9 +583,9 @@
   },
   "modalSelectRelation": {
     "relation": {
-      "title": "Type of relationship",
-      "subtitle": "Enter the type of relationship",
-      "notice": "Select the type of relationship below"
+      "title": "Relationship type",
+      "subtitle": "Enter the relationship type",
+      "notice": "Select below the relationship type"
     }
   },
   "errors": {
@@ -558,10 +613,17 @@
     "flight": "flight",
     "boarding": "boarding"
   },
+  "validationsForms": {
+    "addressMatch": "Enter a correct address",
+    "cityMatch": "Enter a correct city",
+    "dayMatch": "Enter a correct day",
+    "dateRequired": "Please enter a valid date"
+  },
   "paxForms": {
     "destinationAddress": {
       "addressDestination": "This information is required, please enter it.",
-      "campoAlfanumerico": "Alphanumeric field between 1 and 30 characters",
+      "cityDestination": "Enter a city",
+      "campoAlfanumerico": "Alphanumerical field between 1 and 30 characters",
       "campoAlfanumerico5": "5 character number field",
       "destinationoFAddress": "Destination address",
       "please_check_info_and_complete_contact": "Please provide your contact information.",
@@ -575,47 +637,49 @@
       "review": "Review"
     },
     "residence": {
-      "residence_country": "Country of Residence"
+      "residence_country": "Country of Residence",
+      "review": "Review",
+      "revInfoVisa": "Please review and complete the required information."
     },
     "passport": {
-        "Residence": "Residence",
-        "Country": "Country",
-        "Nationality": "Nationality",
-        "enter_residence_country": "Enter country of residence",
-        "select_residence_country": "Select country from below",
-        "no_match_residence_country": "No matching country",
-        "emergency_contact_area_code": "Emergency contact country code",
-        "contact_info_area_code": "Country code for passenger contact",
-        "enter_area_code": "Enter country code",
-        "select_area_code": "Select country code from below",
-        "no_match_area_code": "No matching country code",
-        "passport_issuing_country_title": "Passport Issuing Country",
-        "enter_issuing_country": "Enter issuing country",
-        "select_issuing_country": "Select issuing country from below",
-        "enter_nationality": "Enter nationality",
-        "select_nationality": "Select nationality from below",
-        "no_match_nationality": "No matching nationality",
-        "emergency_applies_to_all": "This contact applies to all passengers",
-        "emergence_contact": "Emergency Contact",
-        "emergence_contact.skip_prompt": "Would you like to add an emergency contact information?",
-        "enter_info_manually": "Enter information manually",
-        "ktn": "KTN Number",
-        "indications": "Enter your passport data faster, easier and with more safety by simply scanning it",
-        "scan_passport": "Scan passport",
-        "capture_passport": "Enter data manually",
-        "step-scan-passport": "Scanning passport",
-        "step-success-scan-passport": "Success",
-        "step-error-scan-passport": "Error",
-        "info-success-title": "Verified passport",
-        "info-no-verified-title": "Passport not verified",
-        "info-success-content-text": "Your passport has been scanned successfully and now it is a verified passport, ",
-        "info-success-content-text-strong": "expediting your boarding.",
-        "info-success-content-text2": "If any data is incorrect, you can scan your passport again.",
-        "info-capture-content-text": "You must scan your passport so that it is a verified document.",
-        "info-capture-content-text2": "If you enter your information manually, it must be validated in a counter.",
-        "info-footer-retry": "TRY AGAIN",
-        "info-footer-retry-capture": "ENTER MANUALLY",
-        "expirationDate": "Expiration date",
+      "Residence": "Residence",
+      "Country": "Country",
+      "Nationality": "Nationality",
+      "enter_residence_country": "Enter country of residence",
+      "select_residence_country": "Select country from below",
+      "no_match_residence_country": "No matching country",
+      "emergency_contact_area_code": "Emergency contact country code",
+      "contact_info_area_code": "Country code for passenger contact",
+      "enter_area_code": "Enter country code",
+      "select_area_code": "Select country code from below",
+      "no_match_area_code": "No matching country code",
+      "passport_issuing_country_title": "Passport Issuing Country",
+      "enter_issuing_country": "Enter issuing country",
+      "select_issuing_country": "Select issuing country from below",
+      "enter_nationality": "Enter nationality",
+      "select_nationality": "Select nationality from below",
+      "no_match_nationality": "No matching nationality",
+      "emergency_applies_to_all": "This contact applies to all passengers",
+      "emergence_contact": "Emergency Contact",
+      "emergence_contact.skip_prompt": "Would you like to add an emergency contact information?",
+      "enter_info_manually": "Enter information manually",
+      "ktn": "KTN Number",
+      "indications": "Enter your passport data faster, easier and with more safety by simply scanning it",
+      "scan_passport": "Scan passport",
+      "capture_passport": "Enter data manually",
+      "step-scan-passport": "Scanning passport",
+      "step-success-scan-passport": "Verified passport",
+      "step-error-scan-passport": "Error in your passport verification",
+      "info-success-title": "Verified passport",
+      "info-no-verified-title": "Passport not verified",
+      "info-success-content-text": "Your passport has been scanned successfully and now it is a verified passport, ",
+      "info-success-content-text-strong": "expediting your boarding.",
+      "info-success-content-text2": "If any data is incorrect, you can scan your passport again.",
+      "info-capture-content-text": "You must scan your passport so that it is a verified document.",
+      "info-capture-content-text2": "If you enter your information manually, it must be validated in a counter.",
+      "info-footer-retry": "TRY AGAIN",
+      "info-footer-retry-capture": "ENTER MANUALLY",
+      "expirationDate": "Expiration date",
       "review": "Review",
       "gender": "Gender",
       "male": "Male",
@@ -625,6 +689,10 @@
       "passport_issuing_country": "Issuing Country",
       "passport_expiry": "Expiry",
       "nationality": "Nationality"
+    },
+    "contactInformation": {
+      "contactEmail": "This information is required. Please enter it",
+      "contactPhone": "This information is required, please enter it."
     },
     "visa": {
       "infoPass": "Information about",
@@ -638,7 +706,16 @@
       "expirationDate": "Expiration date",
       "issuingCity": "Issuing City",
       "destinationCountry": "Destination Country",
-      "emergency_info_mandatory" : "Mandatory"
+      "emergency_info_mandatory": "Mandatory"
+    },
+    "emergency-contact": {
+      "emergency_info_mandatory": "Mandatory",
+      "alfanumerico": "Alphanumerical field between 1 and 30 characters"
+    },
+    "timatic": {
+      "countryResidence": "Country of residence",
+      "typeStay": "Stay type",
+      "returnDate": "Return date"
     }
   },
   "admin": {
@@ -697,8 +774,8 @@
       "check_in_complete": "Check-in Complete",
       "minor": "Minor",
       "bag_document": "Checked baggage",
-      "bag_document2":  "pieces already dropped",
-      "no_bag_document": "No checked baggage",
+      "bag_document2": "pieces already dropped",
+      "no_bag_document": "Without checked in baggage",
       "not_eligible": "Not eligible to check-in at the kiosk\nPlease see an agent at the counter",
       "premiere": "Premiere",
       "am_plus": "AM Plus",
@@ -729,6 +806,8 @@
     "radioYes": "Yes",
     "radioNo": "No",
     "reason": "Select a reason",
+    "havanaCheck": "As a U.S. citizen or a permanent U.S. resident, I hereby state that the purpose of my trip to Cuba falls under a category authorized under the CACR and I have the documents to prove this if requested by an authority",
+    "havanaCheck2":"Use the same answer for all passengers in the booking",
     "modal": {
       "title": "Who is considered a U.S. Person?",
       "ok": "UNDERSTOOD"
@@ -737,6 +816,7 @@
   "srIrops": {
     "changeFlight": "Change of flight",
     "yourItineraryModify": "Your itinerary has been modified",
+    "thanksFor": "We appreciate your understanding.",
     "sorryForInconveniences": "We are sorry for the inconveniences; thank you for your understanding.",
     "protectionItinerary": "We have selected a protection itinerary for you.",
     "dateFlight": "Date",
@@ -791,11 +871,43 @@
     "notHaveAvailableFlights": "We are sorry! At this moment, we do not have available flights to reassign your itinerary.",
     "toChangeYourFlight": "To change your flight or continue with your check-in, please go to a counter.",
     "toSelectNewFlight": "To select a new flight, please go to a counter.",
-    "IropsonoElegibleModal.title": "Tu itinerario ha sido cancelado",
-    "IropsonoElegibleModal.subTitle": "Para asignarte un nuevo vuelo, por favor acude a mostrador o comunícate a nuestro Call Center al +52 (55) 51334000.",
-    "IropsBannerButton.title": "Cambiar vuelo",
-    "IropsBannerChngeYourFlight": "<b>Importante.</b> Si lo deseas, puedes cambiar tu vuelo",
-    "errorIropsKiosk": "Para administrar tu reservación o continuar con tu Check-in, por favor acude a mostrador."
+    "IropsonoElegibleModal.title": "Your itinerary has been cancelled",
+    "IropsonoElegibleModal.subTitle": "To assign you a new flight, please go to a counter or call our Call Center at +52 (55) 51334000",
+    "IropsBannerButton": "Change flight",
+    "IropsBannerChngeYourFlight": "<b>Important.</b> If you wish, you can change your flight",
+    "errorIropsKiosk": "To manage your booking or continue with your check-in, please go to a counter",
+    "newFlight": {
+      "continueNewDate": "Continue with your new date",
+      "selectNewDate": "Select your new date or consult other schedules for the date selected.",
+      "dates": "Dates"
+    },
+    "calendar": {
+      "selectDate": "Select a date for your new flight.",
+      "mon": "Mon.",
+      "tue": "Tue.",
+      "wed": "Wed.",
+      "thu": "Thu.",
+      "fri": "Fri.",
+      "sat": "Sat.",
+      "sun": "Sun."
+    },
+    "reviewConfirm": {
+      "checkConfirm": "Check and confirm",
+      "newFlight": "New flight",
+      "prevFlight": "Previous flight",
+      "hideItinerary": "Hide itinerary",
+      "confirmChanges": "Confirm changes",
+      "showItinerary": "Show itinerary",
+      "departing": "Departing",
+      "withOutScales": "Without scales,"
+    },
+    "confirmation": {
+      "itineraryAccepted": "Itinerary accepted.",
+      "rememberToCheckIn": "Remember to check in for the flights in your itinerary.",
+      "flight": "Flight",
+      "date": "Date",
+      "boarding": "Boarding"
+    }
   },
   "errorMsj": {
     "world": "Error",
@@ -838,13 +950,18 @@
     "no": "No",
     "endsession": "End Session",
     "continue": "Continue",
+    "cancel": "Cancel",
     "static_profile_update": "Static profiles can not be edited",
     "profile_update": "Failed to update profile",
     "pinpad-init-fail": "Failed to initialize the terminal, please try again.",
     "pinpad_not_read_error": "Terminal not ready, remove any credit cards that might still be in the terminal and try again.",
     "pinpad_manually_entered_error": "Credit card information cannot be entered manually.",
     "overweight_bag_checkin_error": "Your bag is overweight.  Would you like to try again? If 'No', please proceed to the counter.",
-    "email-error": "Failed to send email"
+    "email-error": "Failed to send email",
+    "baggageOverweightLimit": {
+      "title": "¡Overweight limit!",
+      "description": "Please proceed to the airport counter to check your baggage."
+    }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "We are sorry!",
@@ -862,35 +979,54 @@
     "en": "",
     "printingBoardingPasses": "Printing Boarding Passes",
     "count": "of {{total}}",
-    "message": "Due to the characteristics of your reservation, we ask you to present yourself at the counter.",
-    "drop" : "BAGGAGE DROP OFF",
-    "seat" : "CHANGE SEAT",
-    "print" : "PRINT BOARDING PASS",
-    "FINALIZE":"FINALIZE"
+    "message": "Due to your booking characteristics, we ask you to go to a counter",
+    "drop": "BAGGAGE DROP OFF",
+    "seat": "CHANGE SEAT",
+    "print": "PRINT BOARDING PASS",
+    "FINALIZE": "FINALIZE"
   },
   "baggageDropOff": {
-    "title": "You're ready!",
-    "subtitle": "Please hand over your luggage to the advisor<br> located in the area <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
-    "documented": "DOCUMENTED SUITCASES",
-    "final": "FINAL DESTINATION"
+    "title": "You are ready!",
+    "subtitle": "Please deliver your baggage to the adviser<br> located in the area <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2'>BAGGAGE DROP</span>",
+    "documented": "SUITCASES CHECKED IN",
+    "final": "DESTINATION FINALE"
   },
   "baggageDropOffCarryOn": {
     "title": "You're ready!",
-    "subtitle": "Please hand over your luggage to the advisor<br> located in the area  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
-    "documented": "DOCUMENTED SUITCASES",
-    "final": "FINAL DESTINATION"
+    "subtitle": "Please deliver your baggage to the adviser<br> located in the area  <span class='bg-am-darkblue fw-bold py-2 px-4 rounded-2' >BAGGAGE DROP</span>",
+    "documented": "SUITCASES CHECKED IN",
+    "final": "DESTINATION FINALE"
   },
   "frequent-flyer": {
     "listPassenger": {
-      "title": "Frequent flyer program",
-      "subtitle": "Choose the passengers you want to enter the frequent flyer program",
+      "title": "Frequent flier program",
+      "subtitle": "Select the passengers you want to enter to the frequent flier program",
       "header.table.colum1": "Passengers",
-      "header.table.colum2": "Frequent flyer program",
+      "header.table.colum2": "Frequent flier program",
       "header.table.colum3": "Modify",
       "no.frequent.flyer.mumber": "There is no frequent flyer number",
-      "add": "Add"
+      "add": "Add",
+      "edit": "EDIT"
     },
     "detail": {
+      "selectFFProgram": "Select Frequent Flyer Program",
+      "invalidSelectFFProgram": "This information is required, please complete.",
+      "enterFFNumber": "Frequent Flyer Number",
+      "enterFFNumberComplete": "Frequent Flyer Number (5 to 12 digits)",
+      "enterFFCorporateNumber": "Add your corporate number (optional)",
+      "invalidNumber": "Invalid Frequent Flyer Number",
+      "invalidNumber.5_12_msg": "expecting 5-12 digits",
+      "invalidNumber.8_msg": "expecting 8 digits",
+      "invalidNumber.9_msg": "expecting 9 digits",
+      "invalidNumber.10_msg": "expecting 10 digits",
+      "invalidNumber.12_msg": "expecting 12 digits",
+      "invalidNumber.13_msg": "expecting 13 digits",
+      "invalidNumber.4_10_msg": "expecting 4-10 digits",
+      "invalidNumber.7_8_msg": "expecting 7-8 digits",
+      "invalidNumber.8_10_msg": "expecting 8-10 digits",
+      "invalidNumber.9_10_msg": "expecting 9-10 digits",
+      "invalidNumber.11_19_msg": "expecting 11-19 digits",
+      "invalidNumber.2d_9c_msg": "expecting 2 characters and 7 digits"
     }
   },
   "footer": {
@@ -900,6 +1036,7 @@
     "finish": "FINALIZE",
     "changeSeats": "CHANGE SEATS",
     "printingBoardingPasses": "PRINT BOARDING PASS",
+    "docIsCarryOn": "WEIGH YOUR CARRY ON",
     "keep": "SAVE",
     "print": "PRINT RECEIPT",
     "finish2": "FINISH"
@@ -916,8 +1053,8 @@
     "overweightSuccess": "Overweight successfully paid",
     "overweightregistered": "REGISTERED WEIGHT",
     "overweightPaid": "OVERWEIGHT PAID",
-    "bagsTitle":"Bags extra",
-    "bagsWeight":"Extra weight",
+    "bagsTitle": "Bags extra",
+    "bagsWeight": "Extra weight",
     "seat": "Seat"
   },
   "cartEdit": {
@@ -966,5 +1103,14 @@
     "urlgua": "https://farm2.sat.gob.gt/declaDelViajeroGt-web/pages/public/declaracionJuradaDelViajero.html\n",
     "point2": "2- Answer the form.\n",
     "point3": "3- Once the form is completed, you must present it at the counter."
+},
+"videoScanner": {
+  "wait": "Place your passport on the scanner found in the lower part",
+  "scannerPassport": "Scanning passport",
+  "verifiedPassport": "Verified passport",
+  "errorPassport": "Error in your passport verification",
+  "manualPassport": "Or you can also fill out the form manually",
+  "enterManually": "ENTER MANUALLY",
+  "enterError": "TRY AGAIN"
 }
 }

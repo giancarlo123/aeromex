@@ -24,7 +24,7 @@ export interface AdminInt {
   LOCALES: Array<string>;
   maletas25KG: boolean;
   bagTag: boolean;
-  DISABLE_SEAT_MAP: boolean;
+  // DISABLE_SEAT_MAP: boolean;
   DOCV: boolean;
   HANDLE_OVERWEIGHT_BAG: boolean;
   noPassportScanner: boolean;

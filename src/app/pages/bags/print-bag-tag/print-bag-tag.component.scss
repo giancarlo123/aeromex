@@ -72,3 +72,10 @@
     flex-direction: column;
     gap: 15px;
 }
+
+.PrintBagTag-displayName{
+    max-width: 70%;
+    text-overflow: ellipsis;
+    text-wrap: nowrap;
+    overflow: hidden;
+}

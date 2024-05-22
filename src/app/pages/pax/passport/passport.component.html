@@ -1,6 +1,7 @@
 <app-navbar
     [showStartOver]="true"
     [showShortIcon]="true"
+    [showSkyPriority]="skyPriority"
 ></app-navbar>
 <div class="Passport text-am-white" [appAmInactive]="'xxl'">
   <div class="Passport-container">
@@ -114,7 +115,7 @@
             [label] = "'paxForms.passport.nationality'"
             [placeholder]="'paxForms.passport.nationality'"
             [textControl]="formCtrl.nationality"
-            [optionsSelect]="optionsSelect"
+            [optionsSelect]="optionsSelectNacionality"
             [readOnly]="isScannPassport"
             (ngModelChange)="onChangeNationality($event)"
             ></am-select-form>
@@ -148,6 +149,7 @@
                       formControlName="selectedGender"
                       type="radio"
                       [value]="item.value"
+                      id="selectedGender"
                       [attr.disabled]="isScannPassport ? true: null"
                     >
                     {{ item.label | translate }}

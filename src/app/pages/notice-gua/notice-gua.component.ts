@@ -43,12 +43,14 @@ export class NoticeGuaComponent implements OnInit{
     this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
   }
   onBack() {
-    this._router.navigate(['/choose-passagers']);
+   // this._router.navigate(['/choose-passagers']);
+    this._router.navigate(['/flight-info']);
   }
 
 
   onContinue(): void {
-    const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
+    this._router.navigate(['/choose-passagers'])
+   /* const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
     this._passengerService.setPassengerSelection(passangerList);
     if (passangerList.length) {
       if (this.navigateToDocv()) {
@@ -58,7 +60,7 @@ export class NoticeGuaComponent implements OnInit{
       }else {
         this.navigate()
       }
-    }
+    }*/
   }
 
   get hasPassengerFlowInternational() {

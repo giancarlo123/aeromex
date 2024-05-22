@@ -3,6 +3,7 @@
   [showLanguagesButton]="false"
   [showShortIcon]="true"
   [showStartOver]="true"
+  [showSkyPriority]="skyPriority"
 ></app-navbar>
 
 <div class="am-content text-am-white" [appAmInactive]="'gd'">
@@ -37,6 +38,7 @@
         class="mb-4"
         [fareFamily]="fareFamily"
         [hasBags20Kg]="hasBags20Kg"
+        [showsBags32Kg]="showsBags32Kg"
       ></am-bags-banner>
     </div>
   </div>
@@ -45,13 +47,13 @@
     <div class="col-md-12 mt-4">
       <am-bags-table
         (redeem)="onRedeem($event)"
-        (updateBags)= "onUpdateBags($event)"
-        [extraBags]= "extraBags"
-        [hasBags20Kg]= "hasBags20Kg"
-        [hasBags25Kg]= "showsBags25Kg"
-        [hasBags32Kg]= "hasBags32Kg"
-        [hasRedeeme]= "hasRedeeme"
-        [passengers]= "passengerSelected"
+        (updateBags)="onUpdateBags($event)"
+        [extraBags]="extraBags"
+        [hasBags20Kg]="hasBags20Kg"
+        [hasBags25Kg]="showsBags25Kg"
+        [hasBags32Kg]="showsBags32Kg"
+        [hasRedeeme]="hasRedeeme"
+        [passengers]="passengerSelected"
         [isPremier]="false"
       >
       </am-bags-table>

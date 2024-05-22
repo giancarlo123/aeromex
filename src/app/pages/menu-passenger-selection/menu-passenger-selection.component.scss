@@ -81,8 +81,8 @@
   padding: 20px 80px;
   align-items: center;
   background: #002B5C;
-  height: 120px;
-  margin-top: 50px;
+  height: 150px;
+  margin-top: 40px;
   .AMMenuPassengerSelecction_flyInfo_leg {
     display: flex;
     flex-direction: column;
@@ -115,7 +115,7 @@ div.btn-unselected > div:not(.bannerDisabledBags){
   right: 0px;
 
   &-text {
-      color: rgba(255, 255, 255, 1); 
+      color: rgba(255, 255, 255, 1);
       font-size: 16px;
       line-height: 24px;
   }

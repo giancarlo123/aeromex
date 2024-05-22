@@ -29,10 +29,11 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
     [ '', 'space', '@', '.','aux2', 'aux2', 'aux2', 'aux2']
   ];
   private numberKeyboard = [
-      [ '1', '2', '3'],
+    [ '1', '2', '3'],
     [ '4', '5', '6'],
     [ '7', '8', '9'],
-    [ 'ABC', '0', '\tr']
+    [ 'hide', '0', '\tr'],
+    ['aux2', 'aux2', 'aux2', 'aux2']
   ];
   keyBoard: Array<Array<KeyModel>> = [];
 
@@ -61,13 +62,28 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
       if(!nextKey) {
         nextKey = formKeys[0];
       }
+      let nextHtml = document.getElementById(nextKey);
+      if(!nextHtml){
+        for (let index = currentKey + 1; index < formKeys.length; index++) {
+          nextKey = formKeys[index];
+          nextHtml = document.getElementById(nextKey);
+          if(nextHtml){
+            break;
+          }else if(index == formKeys.length - 1){
+            nextKey = formKeys[0];
+            nextHtml = document.getElementById(nextKey);
+          }
+        }
+      }
       const nextControl = this.currentFormCtr.parent.get(nextKey);
-      const nextHtml = document.getElementById(nextKey);
       console.log('con NextKey', nextControl, nextKey, nextHtml);
       const el = document.getElementById(nextKey)
-      const typeEl = el.getAttribute('type')
-      if(typeEl === 'radio' || typeEl === 'checkbox') {
+      const typeEl = el.dataset?.type || el.getAttribute('type')
+      if(typeEl === 'radio' || typeEl === 'checkbox' || typeEl === 'selectAm') {
         this.keboardServ.destroy(true);
+        if(typeEl === 'selectAm'){
+          el.click();
+        }
       }
       el.focus()
     }
@@ -82,13 +98,28 @@ export class AmKeyboardComponent implements OnInit, OnDestroy{
       if (!nextKey) {
         nextKey = formKeys[0];
       }
+      let nextHtml = document.getElementById(nextKey);
+      if(!nextHtml){
+        for (let index = currentKey - 1; index > 0; index--) {
+          nextKey = formKeys[index];
+          nextHtml = document.getElementById(nextKey);
+          if(nextHtml){
+            break;
+          }else if(index == 1){
+            nextKey = formKeys[formKeys.length -1];
+            nextHtml = document.getElementById(nextKey);
+          }
+        }
+      }
       const nextControl = this.currentFormCtr.parent.get(nextKey);
-      const nextHtml = document.getElementById(nextKey);
       console.log('con NextKey', nextControl, nextKey, nextHtml);
       const el = document.getElementById(nextKey)
-      const typeEl = el.getAttribute('type')
-      if(typeEl === 'radio' || typeEl === 'checkbox') {
+      const typeEl = el.dataset?.type || el.getAttribute('type')
+      if(typeEl === 'radio' || typeEl === 'checkbox'|| typeEl === 'selectAm') {
         this.keboardServ.destroy(true);
+        if(typeEl === 'selectAm'){
+          el.click();
+        }
       }
       el.focus()
     }

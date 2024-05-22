@@ -17,6 +17,7 @@
       </div>
     </div>
     <!-- table body -->
+    <app-am-scroll [scrollSpeed]="1.5">
     <div class="AmBagsTable-body">
       <div *ngFor="let item of passengers" class="tr">
         <div class="td">
@@ -43,6 +44,7 @@
         </div>
       </div>
     </div>
+    </app-am-scroll>
   </div>
   <!-- table footer -->
   <div class="AmBagsTable-footer">

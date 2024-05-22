@@ -14,6 +14,7 @@ import { CartService } from '@app/services/cart.service';
 import { CussService } from '@app/services/cuss.service';
 import { DataSaleInt } from '@app/interfaces';
 import { AdminService } from '@app/services/admin.service';
+import {environment} from "@env/environment";
 
 @Component({
   selector: 'app-payment',
@@ -29,6 +30,7 @@ export class PaymentComponent implements OnInit,OnDestroy {
   flowFooter = FLOW_FOOTER;
   fileVideo: string = 'insert';
   subs: Subscription[] = [];
+  skyPriority: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -57,6 +59,7 @@ export class PaymentComponent implements OnInit,OnDestroy {
     this.reservation = this._globalService.getReservation();
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.cart = this._cartService.getCart();
     this.initPaymentDevice();
   }
@@ -74,7 +77,7 @@ export class PaymentComponent implements OnInit,OnDestroy {
 
   startTransitionPayment(){
     setTimeout(()=>{
-      if(this._adminService.admin.Payment_And_Weighing_Test){
+      if(this._adminService.admin.Payment_And_Weighing_Test && environment.isCert){
         const dataTransaccion: DataSaleInt = this._paymentDevice.startTransactionDummy(this.cart.total);
         this.approvedPayment(dataTransaccion);
       }else if(this._adminService.admin.Payment){

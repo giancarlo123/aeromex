@@ -34,6 +34,7 @@ export interface PaxInfoInt {
   contactEmergency?: ContactEmergencyInt;
   passportDocument?: PassportDocumentInt;
   notApplyAllPassengers?: boolean;
+  notApplyAllPassengersUsPerson?: boolean;
   timaticInformation?: TimaticInfoInt;
   visaInfoCaptureInt?:VisaInfoCaptureInt;
   residenceInfo?:ResidenceInfo;

@@ -30,6 +30,7 @@ export class EmergencyContactComponent implements OnInit {
   passengers: Passenger[] = [];
   showModalApplyPassengers: boolean = false;
   dataPhone: phoneContactInt;
+  skyPriority: boolean = false;
   validateAirUsa:boolean = false;
   optionsSelect: SelectModalData = {
     title: 'modalSelect.residence.title',
@@ -52,6 +53,7 @@ export class EmergencyContactComponent implements OnInit {
   ngOnInit(): void {
     this.validateDestination()
     this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
     if (notApplyAllPassengers) {
       this._passengerService.nextPageIntl()
@@ -63,9 +65,9 @@ export class EmergencyContactComponent implements OnInit {
     this.contactInfoForm = this.formBuilder.group({
       contactEmergencCheck: [contactEmergency ? contactEmergency.contactEmergencCheck : false],
       contactEmergencyName: [contactEmergency ? contactEmergency.contactEmergencyName : '', [Validators.required, Validators.pattern(REGEX.CHAR_1_30)]],
-      contactEmergenPhone: [contactEmergency ? contactEmergency.contactEmergenPhone : '', [FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
       contactEmergenCountry: [contactEmergency ? contactEmergency.contactEmergenCountry : '', [Validators.required]],
       contactEmergenCountryCode: [contactEmergency ? contactEmergency.contactEmergenCountryCode : ''],
+      contactEmergenPhone: [contactEmergency ? contactEmergency.contactEmergenPhone : '', [FormsValidation.phoneContactInformation('paxForms.contactInformation.contactPhone')]],
       contactEmergenRelationship: [contactEmergency ? contactEmergency.contactEmergenRelationship : '', [Validators.required]],
     });
 

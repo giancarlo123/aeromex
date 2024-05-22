@@ -1,17 +1,33 @@
-<app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
+<app-navbar  [showSkyPriority]="skyPriority" [showStartOver]="true" [showShortIcon]="true"></app-navbar>
 <div class="AMTimatic text-am-white" [appAmInactive]="'xxl'">
   <div class="AMTimatic-container" [ngClass]="{ 'AMTimatic-container--keyboard-active': isShowKeyboard }">
     <div class="AMTimatic-title fs-64px">
-      {{ 'visa.infoPass' | translate}} {{currentPassenger?.firstName }}
+      {{ 'paxForms.visa.infoPass' | translate}} {{currentPassenger?.firstName }}
     </div>
     <div class="AMTimatic-description fs-28px fw-light-x lh-38px">
-      {{ 'visa.revInfoVisa' | translate}}
+      {{ 'paxForms.visa.revInfoVisa' | translate}}
     </div>
     <div class="AMTimatic-content">
       <div class="AMTimatic-contentIndications">
       </div>
       <div class="AMTimatic-form">
         <form [formGroup]="timaticForm" (ngSubmit)="onSubmit()">
+              <div class="UsPersonForm-content-checkbox fs-18px UsPerson-bottom" *ngIf="reservation.toHavana && currentPassenger?.paxInfo?.usPerson?.usPersonNumberReason != undefined ">
+                <label class="UsPerson-label-check d-flex gap-lg-5">
+                <label class="custom-checkbox">
+                    <input
+                        (change)="toggleChecked()"
+                        [checked]="isChecked"
+                        formControlName="usPersonCheck"
+                        id="usPersonCheck"
+                        type="checkbox"
+                        required
+                    />
+                    <span class="checkmark"></span>
+                </label>
+                {{ 'usPerson.havanaMng4' | translate }}
+                </label>
+            </div>
             <am-select-form
             [errorRequired]="'paxForms.timatic.countryResidence'"
             [formControlName]= "'countryResidence'"

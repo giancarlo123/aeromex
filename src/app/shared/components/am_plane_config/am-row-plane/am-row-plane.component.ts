@@ -11,6 +11,7 @@ export class AmRowPlaneComponent implements OnInit {
   rowsOfBlock: Array<any> = [];
   @Input() index
   @Input() classrow;
+  @Input() airplane: string;
   constructor() { }
 
   ngOnInit(): void {

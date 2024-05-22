@@ -1,6 +1,7 @@
 <app-navbar
     [showShortIcon]="true"
     [showStartOver]="true"
+    [showSkyPriority]="skyPriority"
 ></app-navbar>
 <div class="LuggageWeighing d-flex flex-column text-center">
     <div class="LuggageWeighing-header row w-100">
@@ -33,13 +34,13 @@
             <span class="fs-28px">
                 <div [innerHTML]="'luggageWeighing.overweight' | translate:{ value: currentBag.weightDifference }"></div>
             </span>
-            <span class="fs-28px">
+            <span class="fs-28px" *ngIf="currentBag?.currency?.total">
                 <div [innerHTML]="'luggageWeighing.extraCost' | translate:{ value: currentBag?.currency?.total, symbol: '$' }"></div>
             </span>
         </span>
     </div>
 </div>
-<button class="am-close" (click)="handleAddWeight()">
+<button class="am-close" (click)="handleAddWeight()" *ngIf="testEnable">
     <span class="mx-2">
         {{ 'luggageWeighing.getInto' | translate }}
     </span>
@@ -47,12 +48,12 @@
 <app-am-footer
     (back)="onBack()"
     (continue)="onContinue()"
-    [isDisbaleContinue]="isDisabledContinue"
+    [isDisbaleContinue]="isDisabledContinue || sendBagTag"
     [showBack]="true"
     [showContinue]="true"
     [textContinue]="textButtonContinue"
     textOnBack="{{ 'footer.back' | translate }}"
     [weightBag]="true"
     [totalWeigthBag]="totalWeigthBag"
-    [currentNumberWeightBag] = "currentNumberWeightBag"
+    [currentNumberWeightBag]="currentNumberWeightBag"
 ></app-am-footer>

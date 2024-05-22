@@ -30,6 +30,7 @@ export class BagSelectionCarryonComponent implements OnInit {
    totalAmountBags: number = 0;
    currencyCodeBags: string = 'MXN';
    TimerEnum = TimerEnum;
+   skyPriority: boolean = false;
    //#endregion Vars
 
    constructor(
@@ -50,6 +51,7 @@ export class BagSelectionCarryonComponent implements OnInit {
    initPage() {
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
     this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
      this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     this.getAncillaries();
@@ -105,8 +107,13 @@ export class BagSelectionCarryonComponent implements OnInit {
             value: res.boardingPasses,
             weatherInfo:res.weatherInfo
           }
-          this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt) );
-          this._router.navigate(['/printingBoardinPasses']);
+
+          if(this.bagsToPay){
+            this._router.navigate(['/payment/paymentSelect']);
+          }else{
+            this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt) );
+            this._router.navigate(['/printingBoardinPasses']);
+          }
         }
       },
       complete: ()=>{},
@@ -167,15 +174,13 @@ export class BagSelectionCarryonComponent implements OnInit {
   }
 
   onContinue(){
-    if(this._passengerService.hasPassengerToCheckIn){
+    if(this._passengerService.hasPassengerToCheckIn && !this.bagsToPay){
       this.checkIn();
     }else if(this.bagsToPay){
       this._router.navigate(['/payment/paymentSelect']);
-    }
-    else if((this.hasPassengerToCheckIn) || ((!this.hasPassengerToCheckIn && '') && (!this.hasBagsSelected && !this.bagsToPay))) {
+    }else if((this.hasPassengerToCheckIn) || ((!this.hasPassengerToCheckIn && '') && (!this.hasBagsSelected && !this.bagsToPay))) {
       this.checkIn();
-    }
-    else if(this.hasBagsSelected) {
+    }else if(this.hasBagsSelected) {
       this._router.navigate(['/review-bags/luggageWeighingCarryOn']);
     }
   }

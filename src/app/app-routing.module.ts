@@ -49,6 +49,10 @@ const routes: Routes = [
     loadComponent: () => import('./pages/choose-passagers/choose-passagers.component').then(m => m.ChoosePassagersComponent)
   },
   {
+    path: 'gender',
+    loadComponent: () => import('./pages/gender/gender.component').then(m => m.GenderComponent)
+  },
+  {
     path: 'frequent-flyer',
     loadChildren: () => import('./pages/frequent-flyer/frequent-flyer.module').then(m => m.FrequentFlyerModule)
   },
@@ -104,6 +108,10 @@ const routes: Routes = [
   {
     path: 'cuss',
     loadComponent: () => import('./cuss/pocEmbross.component').then(m => m.EmbrossComponent)
+  },
+  {
+    path: 'fullStory',
+    loadComponent: () => import('./pocs/fs/fullStory.component').then(m => m.FullStoryComponent)
   },
   {
     path: '**',

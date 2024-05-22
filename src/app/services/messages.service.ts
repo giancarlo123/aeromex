@@ -101,7 +101,7 @@ export class MessagesService {
    ) {
 
     const msg = message.error?.error?.msg || message.error?.msg;
-    const uuid = message && message.error?.error?.uuid;
+    const uuid = message && message.error?.error?.uuid || message && message.error?.uuid;
 
    return this.showErrorMessage({code, uuid, subject, msg, opts});
   }
@@ -148,6 +148,8 @@ export class MessagesService {
     modalRef.componentInstance.sizeModal = opts.sizeModal;
     modalRef.componentInstance.fontWeightTitleError= opts.fontWeightTitleError || '500';
     modalRef.componentInstance.image= opts.image || null;
+    modalRef.componentInstance.showCancelButton = opts.showCancelButton || false;
+    modalRef.componentInstance.cancelButtonText = opts.cancelButtonText || 'errorMsj.cancel' ;
     this.modalRef = modalRef
     return modalRef.result;
   }

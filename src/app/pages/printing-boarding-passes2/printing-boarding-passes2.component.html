@@ -1,6 +1,7 @@
 <app-navbar
   [showStartOver]="true"
   [status]="96"
+  [showSkyPriority]="skyPriority"
 >
 </app-navbar>
 <div
@@ -8,7 +9,7 @@
   appAmInactive="md"
 >
   <div class="AMPrintingBoardingPasses_image">
-    <app-am-image [name]="nameImage" [size]="'am-full'" [animated]="true"></app-am-image>
+    <app-am-image [name]="nameImage" [size]="'lg'" [animated]="true"></app-am-image>
   </div>
   <p class="AMPrintingBoardingPasses_title fs-100px fw-regular"> {{ 'boardingPasses.youareCheckedIn' | translate }} </p>
   <div class="AMPrintingBoardingPasses_information">
@@ -40,11 +41,15 @@
       <p>
         {{ 'boardingPasses.weatherIn' | translate }}
       </p>
-      <p >
-        <img  src="./assets/images/weather/Sun.svg" alt="Soleado">
-        <span *ngIf="dataBoardingPass?.weatherInfo">{{ weatherInfo.text}}</span>
+      <p *ngIf="weatherInformation as info else NATemplate" >
+
+        <img class="weather-icon" *ngIf="info.weather as image" [src]="image" alt="Clima">
+        <span *ngIf="info?.text as text">{{ text }}</span>
         <!--8 C° - 23 °C-->
       </p>
+      <ng-template #NATemplate>
+        <p>N/A</p>
+      </ng-template>
     </div>
   </div>
 </div>

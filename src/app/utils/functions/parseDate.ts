@@ -185,21 +185,32 @@ function scheduleChange(flightSummaryParam: FlightSummary, location: string) {
   const {departureDateTime, isDomestic} = flightSummaryParam;
   const now = moment().local(true);
   const departureDateTimeMoment = moment(departureDateTime);
-  const hour: number = isDomestic ? 3: 4;
-  const dateInitValue = departureDateTimeMoment.clone().subtract(hour, "hours");
-  const dateEndValue = departureDateTimeMoment.clone().subtract(isDomestic? 45: 1, isDomestic?"hours": "minutes");
+  const hour: number = -(isDomestic ? 3: 4);
+  const endhour: number = -(isDomestic ? 45 : 1)
+  const endUnit = isDomestic ? "minutes" : "hour";
+  const dateInitValue = moment(departureDateTimeMoment).add(hour, "hours");
+  const dateEndValue = moment(departureDateTimeMoment).add(endhour, endUnit);
   const hostKiosk =  window.location.host;
   let validHostKiosk = true; //LOCAL
   if(!environment.isCert) {
     validHostKiosk = hostKiosk == 'localhost:4200' || hostKiosk.includes('kiosk-am-ui-v2.aero-phoenix');
   }
   let disable  = false;
-  if (location === 'MEX' && !validHostKiosk) {
-    if (!now.isBetween(dateInitValue, dateEndValue)) {
+  if (location === 'MEX' && environment.production){
+    const isBetween = now.isBetween(dateInitValue, dateEndValue)
+    if (isBetween === false){
       disable = true;
     }
   }
   return disable
+}
+
+function isNight(compareDate: string): boolean {
+  const date = moment(compareDate);
+  const initDate = moment("19:00", "HH:mm");
+  const finalDate = moment("06:00", "HH:mm").add(1, "day")
+
+  return date.isBetween(initDate, finalDate);
 }
 
 export {
@@ -213,4 +224,5 @@ export {
   validateLimitBag,
   removeAccents,
   scheduleChange,
+  isNight,
 }

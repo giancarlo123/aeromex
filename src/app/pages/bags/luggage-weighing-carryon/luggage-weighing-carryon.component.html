@@ -1,6 +1,7 @@
 <app-navbar
     [showShortIcon]="true"
     [showStartOver]="true"
+    [showSkyPriority]="skyPriority"
 ></app-navbar>
 <div class="LuggageWeighingCarryOn d-flex flex-column text-center">
     <div class="LuggageWeighingCarryOn-header row w-100">
@@ -40,15 +41,15 @@
                     *ngIf="limitWeight == 15 && weight > limitWeight"></div>
             </span>
             <span class="fs-28px">
-                <div [innerHTML]="'LuggageWeighingCarryOn.extraCost' | translate:{ cost: costValue, symbol: '$' }"
+                <div [innerHTML]="'LuggageWeighingCarryOn.extraCost2' | translate"
                     *ngIf="limitWeight == 15 && weight > limitWeight"></div>
-                <div [innerHTML]="'LuggageWeighingCarryOn.oneSentence' | translate:{ weightExt: (weight - 10), cost: costValue, symbol: '$' }"
+                <div [innerHTML]="'LuggageWeighingCarryOn.overweight' | translate:{ weightExt: (weight - 10), cost: costValue, symbol: '$' }"
                     *ngIf="limitWeight == 10 && weight > limitWeight"></div>
             </span>
         </span>
     </div>
 </div>
-<button class="am-close" (click)="handleAddWeight()">
+<button class="am-close" (click)="handleAddWeight()" *ngIf="testEnable">
     <span class="mx-2">
         {{'luggageWeighing.getInto' | translate}}
     </span>
@@ -56,14 +57,14 @@
 <app-am-footer
     (back)="onBack()"
     (continue)="onContinue()"
-    [isDisbaleContinue]="weight > 15 && (bagStack.length > 6)"
+    [isDisbaleContinue]="isDisabledContinue || sendBagTag"
     [showBack]="true"
     [showContinue]="true"
-    [textContinue]="weight == 0 ? 'bagsSelectionCarryon.table.footer.withoutBaggage' : weight > limitWeight ? 'continue' : 'continue'"
+    [textContinue]="weight == 0 ? 'bagsSelectionCarryon.table.footer.withoutBaggage' : weight > limitWeight ? 'PAY' : 'continue'"
     textOnBack="{{ 'footer.back' | translate }}"
     [weightBag]="!(weight > limitWeight)"
     [totalWeigthBag]="totalWeigthBag"
-    [showTotal]="weight > limitWeight"
-    [totalFooter]="cost"
+    [showTotal]="weight > limitWeight && cost > 0"
+    [totalFooter]="limitWeight == 10 ? cost:0"
     [currentNumberWeightBag]="currentNumberWeightBag"
 ></app-am-footer><!-- En textContinue el primer CONTINUAR sería PAGAR -->

@@ -1,13 +1,13 @@
-<app-navbar [showLanguagesButton]="false" [showShortIcon]="true" [showStartOver]="true"
+<app-navbar [showSkyPriority]="skyPriority" [showLanguagesButton]="false" [showShortIcon]="true" [showStartOver]="true"
             xmlns="http://www.w3.org/1999/html"></app-navbar>
 <section class="AMFlightInfo-section" [appAmInactive]="'xxs'" >
-  <div class="AMFlightInfo-image ">
+  <div class="AMFlightInfo-image">
     <!-- <img #imageRef src="assets/images/lugares/monterrey.png"
       class="AMFlightInfo-image-destination animate__animated animate__zoomIn animate__slower"> -->
-      <app-am-image [name]="nameImage" [size]="'am-full'" [animated]="true" ></app-am-image>
-      <div class="AMFlightInfo-title">
-    <span> {{ titleDest }} </span>
-  </div>
+    <app-am-image [name]="nameImage" [size]="'lg'" [animated]="true" ></app-am-image>
+    <div class="AMFlightInfo-title">
+      <span> {{ titleDest }} </span>
+    </div>
   </div>
   <div class="AMFlightInfo-status" [ngStyle]="{'margin-top': titleDest ? '-80px' : '' }">
     <!--<div class="AMFlightInfo-dot-10" >

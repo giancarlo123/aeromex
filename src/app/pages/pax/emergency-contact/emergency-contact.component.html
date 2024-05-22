@@ -1,13 +1,13 @@
-<app-navbar [showStartOver]="true" [showShortIcon]="true"></app-navbar>
+<app-navbar [showSkyPriority]="skyPriority" [showStartOver]="true" [showShortIcon]="true"></app-navbar>
 <!-- <app-am-pax-title></app-am-pax-title> -->
 
 <div class="AMContactEmergency text-am-white" [appAmInactive]="'xxl'">
   <div class="AMContactEmergency-container" [ngClass]="{ 'AMContactEmergency-container--keyboard-active': isShowKeyboard }">
     <div class="AMContactEmergency-title fs-64px">
-       {{ 'visa.infoPass' | translate}} {{currentPassenger?.firstName}}
+       {{ 'paxForms.visa.infoPass' | translate}} {{currentPassenger?.firstName}}
     </div>
     <div class="AMContactEmergency-description fs-28px fw-light-x lh-38px">
-       {{ 'visa.revInfoVisa' | translate}}
+       {{ 'paxForms.visa.revInfoVisa' | translate}}
     </div>
     <div class="AMContactEmergency-content">
         <div class="AMContactEmergency-contentIndications">
@@ -15,7 +15,7 @@
                 <span>{{ 'contactEmergency.emergency' | translate }}</span>
                  <div class="AMContactEmergency-mandatory">
                     <img alt="" src="../../../assets/images/infoBlue.svg">
-                    <span class="fs-20px opacity-60">{{ 'Obligatorio' }}</span>
+                    <span class="fs-20px opacity-60">{{ 'paxForms.emergency-contact.emergency_info_mandatory' | translate }}</span>
                 </div>
             </div>
         </div>
@@ -41,7 +41,7 @@
                 </div>
                 <am-input-form *ngIf="!isChecked"
                   [errorRequired]="'paxForms.destinationAddress.addressDestination'"
-                  [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
+                  [errorPattern]="'paxForms.emergency-contact.alfanumerico'"
                   [formGroup]="contactInfoForm"
                   [formControlName]="'contactEmergencyName'"
                   [label]="'contactEmergency.nameContact'"

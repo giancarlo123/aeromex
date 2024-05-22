@@ -14,6 +14,7 @@ import {
 } from '@interfaces/';
 import { TranslateService } from '@ngx-translate/core';
 import {  BehaviorSubject } from "rxjs";
+import {AdminService} from "@services/admin.service";
 
 @Injectable({
   providedIn: 'root'
@@ -75,6 +76,7 @@ export class GlobalsService {
   isMultiFlightsOpt= false;
   constructor(
     private _traslateService: TranslateService,
+    private _admin: AdminService
   ) { }
 
   //#region LookUp
@@ -93,12 +95,13 @@ export class GlobalsService {
   }
 
   getPNRLookup(): Array<Reservation> {
+    const {Location}= this._admin.admin;
     if (this.pnrLookUp?.length > 0) {
       return this.pnrLookUp;
     } else {
       const sessionPNR = sessionStorage.getItem('pnrLookUpApi');
       if (sessionPNR) {
-        this.pnrLookUp = PnrLookUpMapper.pnrBuild(JSON.parse(sessionPNR));
+        this.pnrLookUp = PnrLookUpMapper.pnrBuild(JSON.parse(sessionPNR),Location);
         return this.pnrLookUp;
       } else {
         return [];
@@ -137,7 +140,7 @@ export class GlobalsService {
     } else {
       let segmentSelectedTrip = sessionStorage.getItem('selectedTrip') || '';
       this.selectedTrip = new Segment();
-      
+
       if (segmentSelectedTrip) {
         segmentSelectedTrip = JSON.parse(segmentSelectedTrip);
         Object.assign(this.selectedTrip, segmentSelectedTrip)
@@ -196,6 +199,7 @@ export class GlobalsService {
 
   //set boardingPass
   setBoardingPassPrinter(boardingPassPrinter: BoardingPassResponseInt) { //agregar el tipo de interfaz
+    boardingPassPrinter.value =  boardingPassPrinter.value.filter(x=> x); //se quitan los boardindpass que vengan vacios para que no se contabilicen
     sessionStorage.setItem('boardingPassPrinter', JSON.stringify(boardingPassPrinter));
   }
 
@@ -289,8 +293,8 @@ export class GlobalsService {
     return existsPremierBags ? true : false;
   }
 
-  buildReprintBoardingPassInput() {
-    const passengerIds = this.getPassengers()?.map(x => x.id).filter(id => id != null);
+  buildReprintBoardingPassInput(passengers:Passenger[]) {
+    const passengerIds = passengers?.map(x => x.id).filter(id => id != null);
     return {
       pnrCode: this.reservation.pnr,
       language: this._traslateService.currentLang,
@@ -303,6 +307,7 @@ export class GlobalsService {
 
   setAncillaries(ancillaries: ExtrasBagsAncillarieInt) {
     this.ancillaries = ancillaries;
+    this.setTotalAncillariesPassengers(ancillaries);
     sessionStorage.setItem('ancillaries', JSON.stringify(ancillaries));
   }
 
@@ -317,6 +322,14 @@ export class GlobalsService {
     return this.ancillaries;
   }
 
+  setTotalAncillariesPassengers(ancillaries: ExtrasBagsAncillarieInt) {
+    if(ancillaries.extraBags?.length > 0){
+      const lengthExtraBags = ancillaries.extraBags.length - 1
+      const finalBag = ancillaries.extraBags[lengthExtraBags];
+      this.getPassengers().map(x=> x.totalBags = finalBag.order || 7)
+    }
+  }
+
   //#endregion Cart
 
   setSeatMapInfo(seat) {
@@ -328,10 +341,6 @@ export class GlobalsService {
   }
 
   getSeatMapInfo() {
-    if (this.seapMapInfoArray.length > 0) {
-      return this.seapMapInfoArray;
-    }
-
     let SeatMapSession = sessionStorage.getItem('SeatMapInfo');
     SeatMapSession = SeatMapSession ? JSON.parse(SeatMapSession) : []
     this.seapMapInfoArray = []
@@ -343,13 +352,17 @@ export class GlobalsService {
     return this.seapMapInfoArray;
   }
 
-  setSeatMap(obj) {
+  setSeatMapSegment(obj) {
     sessionStorage.setItem('SeatMap', JSON.stringify(obj));
   }
 
-  getSeatMap() {
+  getSeatMapSegmet() {
     const SeatMap = sessionStorage.getItem('SeatMap');
     return SeatMap ? JSON.parse(SeatMap) : {};
+  }
+
+  clearSesionStorage(){
+    sessionStorage.clear();
   }
 
   set isMultiFlights (isMultiple: boolean) {

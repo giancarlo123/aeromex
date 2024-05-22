@@ -16,6 +16,7 @@ import {MessagesService} from "@services/messages.service";
 import { CartService } from '@app/services/cart.service';
 import {AdminService} from "@services/admin.service";
 import { TypesErrors } from '@app/enums/errors.enum';
+import {environment} from "@env/environment";
 
 
 @Component({
@@ -40,6 +41,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   currentBag: BagPassangerInt;
   loading: boolean = false;
   subs: Subscription[] = [];
+  sendBagTag:boolean = false//variable de control para evitar enviar mas de 1 vez la impresión de maleta
 
   ///sobrepeso
   weight = 0;
@@ -47,6 +49,8 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   isDisabledContinue = true;
   textButtonContinue = "CONTINUE";
   scaleEnable =  true;
+  skyPriority: boolean = false;
+  testEnable: boolean = false;
   //#endregion Vars
 
   constructor(
@@ -79,8 +83,10 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   initPage() {
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
     this.passengerSelected = this._passengerService.getPassengerSelection();
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.language = this._traslateService.currentLang;
     this.scaleEnable = this._admin.admin.scale;
+    this.testEnable = this._admin?.admin?.Payment_And_Weighing_Test && environment.isCert;
     this.getInitBag();
     this.enableScale();
     this.initListenScale();
@@ -118,6 +124,14 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
       total += x.bagStack.filter(bag => bag.selected && bag.used)?.length
     });
     return total;
+  }
+
+  cleanCurrentNumberWeightBag() {
+    this.passengerSelected.map(x => {
+      x.bagStack.filter(bag => bag.selected && bag.used)?.forEach((bag) => {
+        bag.selected = false;
+      });
+    });
   }
 
   getCurrentPassenger() {
@@ -205,6 +219,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
           this.disabledContinue(false)
         } else {
           this.disabledContinue()
+          this.showMaxAllowableWeightError()
         }
       } else {//si no es sobre peso, se marca la maleta sin sobrepreso, y hasta q se imprime se marca como usada
         this.currentBag.isExtraWeight = false;
@@ -220,7 +235,9 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
     this.textButtonContinue = textContinue;
   }
 
-
+  showMaxAllowableWeightError(){
+    this._message.error({},'',TypesErrors.MAX_BAGGAGE_OVERWEIGHT_LIMIT,{buttonCopy: 'close',colorFontButton:'white-font'});
+  }
   //#endregion Functions internals
 
   //#region Apis
@@ -240,6 +257,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
   }
 
   onBack() {
+    this.cleanCurrentNumberWeightBag();
     const url = this._globalService.hasPremierBags() ? "/review-bags/bagsPremier" : "/review-bags/bagSelection";
     this._router.navigate([url]);
   }
@@ -259,6 +277,7 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
 
   getIssueBagTag( passenger: Passenger, bag: BagPassangerInt, cartId: string) {
     this.isDisabledContinue = true;
+    this.sendBagTag = true;
     this._bagService.getissueBagTag( passenger, bag, cartId ).subscribe({
       next: (value) => {
         if(value.bagTagInfo){
@@ -273,7 +292,8 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
       error: (error: ErrorInt) => {
         this._message.error({ error: error },error?.error?.code,'',{buttonCopy: 'accept'}).finally(()=>{
           this._router.navigate(['/home'])
-        })
+        });
+        this.sendBagTag = false;
       },
       complete: () => {
       }

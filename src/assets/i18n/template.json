@@ -257,6 +257,31 @@
     "boarding": ""
   },
   "seatReview": {
+    "benefits" : {
+      "premierOne.0": "",
+      "premierOne.1": "",
+      "premierOne.2": "",
+      "premierOne.3": "",
+      "amPlusDesc.0": "",
+      "amPlusDesc.1": "",
+      "amPlusDesc.2": "",
+      "preferredDesc.0": "",
+     "preferredDesc.1": "",
+     "exitRowDesc": ""
+    },
+    "faresDesc" : {
+      "firstClass": "",
+      "amPlus": "",
+      "amPreferred": "",
+      "coach": "",
+      "exitRow": ""
+    },
+    "errorMsj":{
+      "seat_number_no_longer_available_1": "",
+      "seat_number_no_longer_available_2": "",
+      "noSeatHeader": "",
+      "noSeatMsg": ""
+    },
     "continue_save_time": "",
     "review_your_seats": "",
     "select_seats": "",
@@ -740,7 +765,11 @@
     "pinpad_manually_entered_error": "",
     "overweight_bag_checkin_error": "",
 
-    "email-error": ""
+    "email-error": "",
+    "baggageOverweightLimit": {
+      "title": "",
+      "description": ""
+    }
   },
   "errorMsjDestination": {
     "error.msjDestination.title": "",

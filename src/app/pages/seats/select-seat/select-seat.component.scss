@@ -42,7 +42,6 @@ nav {
   border-radius: 24px;
   color: $blue-light;
   height: 54px;
-  padding: 10px;
   width: 210px;
 }
 
@@ -66,10 +65,9 @@ footer {
 .footer-passengers {
   padding-left: 20px;
   width: 210px;
-  font-size: 24px;
+  font-size: 20px;
   color: #0B2343;
   // font-family: Neue Haas Unica Pro;
-  font-size: 24px;
   font-style: normal;
   font-weight: 400;
   // line-height: 31.975px;
@@ -244,7 +242,9 @@ footer {
 }
 
 .am-seat-view{
-background-color: #EBF5F4;
+  height: calc(100% - 190px);
+  width: calc(100% - 40px);
+  background-color: #EBF5F4;
 }
 
 .am-background-color{
@@ -252,9 +252,16 @@ background-color: #EBF5F4;
   width: 391px;
 }
 
+.am-size-table{
+  height: 300px;
+}
+
 .am-panel-table{
+  position: absolute;
   background-color: #fff;
-  width: 720px;
+  width: 770px;
+  z-index: 1000;
+  bottom: 110px;
 }
 .am-border{
   margin-left: 15px;
@@ -294,4 +301,8 @@ line-height: 2.2625rem;
 
 .am-row-block{
   margin-left: 250px;
+}
+
+#passengersList{
+  margin-top: 20px;
 }

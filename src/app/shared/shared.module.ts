@@ -24,8 +24,14 @@ import { AmRowSeatComponent } from '@components/am-row-seat/am-row-seat.componen
 import { AmColumnSeatComponent } from '@components/am-column-seat/am-column-seat.component';
 import { WaitModalComponent } from '@modals/wait-modal/wait-modal.component';
 import { AmSelectPassengerComponent } from '@components/am-select-passenger/am-select-passenger.component'
-import {AMPMPipe, HourTo24FromAMPMDatePipe, LocalizedDatePipe, LoyaltyProgramsPipe} from '@pipes/loyalty-programs.pipe';
-import { ShortUUIDPipe } from '@pipes/short-uuid.pipe';
+import {
+  AMPMPipe,
+  HourTo24FromAMPMDatePipe,
+  LocalizedDatePipe,
+  LoyaltyProgramsPipe,
+  SeatUbicationPipe
+} from '@pipes/loyalty-programs.pipe';
+import {NameInitialsPipe, ShortUUIDPipe} from '@pipes/short-uuid.pipe';
 import { AmShowVideoComponent } from './components/am-show-video/am-show-video.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AmScrollComponent } from '@components/am-scroll/am-scroll.component';
@@ -87,6 +93,9 @@ import { BannerIropsFlightInfoComponent } from './components/banner-irops-flight
 import { AmButtonCalendarComponent } from './components/am-button-calendar/am-button-calendar.component';
 import { ModalDisclaimerUSPersonComponent } from './modals/modal-disclaimer-usperson/modal-disclaimer-usperson.component';
 import { ModalNoticeCanadaComponent } from './modals/modal-canada/modal-canada.component';
+import { FlightDetailModalComponent } from './modals/flight-detail-modal/flight-detail-modal.component';
+import { IropReviewItineraryComponent } from './components/srIrops/irop-review-itinerary/irop-review-itinerary.component';
+import { AmFlightSelectItineraryComponent } from './components/am-flight-select-itinerary/am-flight-select-itinerary.component';
 @NgModule({
   declarations: [
     NavbarComponent,
@@ -181,6 +190,11 @@ import { ModalNoticeCanadaComponent } from './modals/modal-canada/modal-canada.c
     AmButtonCalendarComponent,
     ModalDisclaimerUSPersonComponent,
     ModalNoticeCanadaComponent,
+    IropReviewItineraryComponent,
+    FlightDetailModalComponent,
+    SeatUbicationPipe,
+    NameInitialsPipe,
+    AmFlightSelectItineraryComponent,
   ],
     exports: [
         NavbarComponent,
@@ -268,7 +282,12 @@ import { ModalNoticeCanadaComponent } from './modals/modal-canada/modal-canada.c
         BannerIropsFlightInfoComponent,
         AmButtonCalendarComponent,
       ModalDisclaimerUSPersonComponent,
-      ModalNoticeCanadaComponent
+      ModalNoticeCanadaComponent,
+      FlightDetailModalComponent,
+      IropReviewItineraryComponent,
+      SeatUbicationPipe,
+      NameInitialsPipe,
+      AmFlightSelectItineraryComponent
     ],
   imports: [
     TranslateModule,

@@ -22,13 +22,13 @@
             <button class="LuggageRules-button" [class.active]="selectedButton === 2" (click)="selectButton('USA',2)">
               {{ "luggageRules.usa" | translate }}
             </button>
-            <button class="LuggageRules-button" [class.active]="selectedButton === 3" (click)="selectButton('CARIBBEANCENTRALSOUTHAMERICA',3)">
+            <button class="LuggageRules-button" [class.active]="selectedButton === 3" (click)="selectButton('EUROPE',3)">
               {{ "luggageRules.europe" | translate }}
             </button>
-            <button class="LuggageRules-button" [class.active]="selectedButton === 4" (click)="selectButton('EUROPE',4)">
+            <button class="LuggageRules-button" [class.active]="selectedButton === 4" (click)="selectButton('ASIA',4)">
               {{ "luggageRules.asia" | translate }}
             </button>
-            <button class="LuggageRules-button" [class.active]="selectedButton === 5" (click)="selectButton('ASIA',5)">
+            <button class="LuggageRules-button" [class.active]="selectedButton === 5" (click)="selectButton('CARIBBEANCENTRALSOUTHAMERICA',5)">
               {{ "luggageRules.caribbeanCentralSouthAmerica" | translate }}
             </button>
         </div>
@@ -42,7 +42,7 @@
             <tr>
               <td class="text-am-blue-dark p-4">{{ "luggageRules.checkedBaggage" | translate }}</td>
               <td class="text-am-medium-gray text-center" >{{luggageRulesData.checkedIn.number}}</td>
-              <td class="text-am-medium-gray text-center" > {{luggageRulesData.checkedIn.weight}} </td>
+              <td class="text-am-medium-gray text-center" > {{ luggageRulesData.checkedIn.weight  }} </td>
               <td class="text-am-medium-gray text-center" >{{luggageRulesData.checkedIn.dimensions}} </td>
             </tr>
             <tr>

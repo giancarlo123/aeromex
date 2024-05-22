@@ -1,5 +1,6 @@
 import { Component, OnInit,Input, Output,EventEmitter } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ResultAlertError } from '@app/enums/errors.enum';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 @Component({
   selector: 'app-errors-modal',
   templateUrl: './errors-modal.component.html',
@@ -21,15 +22,21 @@ export class  ErrorsModalComponent implements OnInit {
   @Input() public sizeModal: string = '';
   @Input() public fontWeightTitleError: string = '';
   @Input() public image: string = '';
+  @Input() public showCancelButton = false;
+  @Input() public cancelButtonText ='' 
 
   constructor(
-    private modalService: NgbModal,
+    private modalService: NgbActiveModal,
   ) { }
 
   ngOnInit(): void { }
 
   actionBtn() {
-    this.modalService.dismissAll()
+    this.modalService.close({operation: ResultAlertError.ACCEPT})
+  }
+
+  actionBtnCancel(){
+    this.modalService.close({operation: ResultAlertError.CANCEL})
   }
 
 }

@@ -1,7 +1,7 @@
 <div class="am-container text-am-blue-dark animate__animated animate__fadeInUp animate__slow">
   <!-- -->
   <div class="FrequentFlyerContent" [appAmInactive]="'md'" >
-    <p class="am-title fs-52px my-3">{{ passenger?.displayName }}</p>
+    <p class="am-title fs-52px my-3">{{ passenger?.displayName | titlecase }}</p>
 
     <div class="frequent-flyer-Form">
       <form [formGroup]="formGroup" novalidate>
@@ -22,15 +22,15 @@
             ></am-input-form>
           </div>
         </div>
-        <div class="row">
-          <div class="form-group col-md-5">
+        <div class="row align-items-end">
+          <div class="form-group col-md-6">
             <am-input-form
               [inputFullSize]="true"
-              [errorRequired]="'Esta información es requerida, Por favor ingrésala.'"
+              [errorRequired]="'frequent-flyer.detail.invalidSelectFFProgram'"
               [errorPattern]="loyaltyProgram?.patternError"
               [formControlName]="'frequentFlyer'"
               [formGroup]="formGroup"
-              [label]="'frequent-flyer.detail.enterFFNumber'"
+              [label]="'frequent-flyer.detail.enterFFNumberComplete'"
               [nameInput]="'frequentFlyer'"
               [textControl]="formCtrl.frequentFlyer"
               [maxlength]="loyaltyProgram?.max"
@@ -39,11 +39,11 @@
             >
             </am-input-form>
           </div>
-          <div class="form-group col-md-5">
+          <div class="form-group col-md-6">
             <am-input-form
               [inputFullSize]="true"
-              [errorRequired]="'Esta información es requerida, Por favor ingrésala.'"
-              [errorPattern]="'Campo alfanumero entre 1 y 30 caracteres'"
+              [errorRequired]="'frequent-flyer.detail.invalidSelectFFProgram'"
+              [errorPattern]="'paxForms.destinationAddress.campoAlfanumerico'"
               [formControlName]="'corporarteNumber'"
               [formGroup]="formGroup"
               [label]="'frequent-flyer.detail.enterFFCorporateNumber'"
@@ -70,4 +70,6 @@
   [themeDark]="true"
   (back)="onBack()"
   (continue)="onSave()"
+  textContinue="APPLY"
+  textOnBack="errorMsj.cancel"
 ></app-am-footer>

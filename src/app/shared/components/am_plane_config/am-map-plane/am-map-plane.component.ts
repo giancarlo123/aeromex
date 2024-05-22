@@ -13,8 +13,7 @@ import {SeatDivsInt, SeatmapSectionInt} from "@interfaces/*";
   styleUrls: ['./am-map-plane.component.scss']
 })
 export class AmMapPlaneComponent implements OnInit {
-  seatMap: Array<SeatMap> = [];
-  seatMapSections: Array<SeatmapSectionInt> = []
+  seatMapSegment: Array<SeatMap> = [];
   @Input() seatDiv: SeatmapSectionInt
   @Input() airplane: string;
   class: string;
@@ -27,9 +26,7 @@ export class AmMapPlaneComponent implements OnInit {
               private seatsServ: SeatsService,
               private global: GlobalsService,
               private messages: MessagesService) {
-    this.seatMap = this.global.getSeatMapInfo()
-    this.seatMapSections = this.seatMap[0].getseatInfo();
-
+    this.seatMapSegment = this.global.getSeatMapSegmet();
   }
 
   ngOnInit(): void {

@@ -1,0 +1,128 @@
+@import 'variables';
+
+.SelectNewFlight {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 32px 80px 0 80px;
+}
+
+.SelectNewFlight-header {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.SelectNewFlight-body {
+    display: flex;
+    justify-content: space-between;
+}
+
+.SelectNewFlight-routeFlight {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-weight: 600;
+}
+
+.SelectNewFlight-routeFlight-right {
+  display: flex;
+  flex-direction: column;
+  // gap: 10px;
+  margin-left: -70px;
+  font-weight: 600;
+}
+
+
+
+.SelectNewFlight-inputCalendar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.SelectNewFlight-message-info-init {
+  justify-content: space-between;
+  width: 1024px;
+  height: 150px;
+  margin: 10px auto;
+  background: rgba(1, 3, 36, 0.3);
+  padding: 30px;
+  border-radius: 3px;
+  line-height: 1.0625rem;
+  border: 1px solid white;
+  align-items: center;
+}
+
+.SelectNewFlight-seperatator {
+  align-items: center;
+  display: flex;
+  height: 100px;
+  justify-content: center;
+  min-width: 250px;
+  width: 180px;
+  margin-left: -70px
+}
+
+.SelectNewFlight-line {
+  align-items: center;
+  border: 1px solid #FFF;
+  display: flex;
+  justify-content: center;
+  height: 1px;
+  opacity: 0.6;
+  width: 100%;
+}
+.SelectNewFlight-cirle-dot {
+  width: 13.01px;
+  height: 10.5px;
+  background: rgba(250, 250, 250, 0.6);
+  border-radius: 50%;
+}
+.SelectNewFlight-circle-conexion {
+  align-items: center;
+  background: rgba(240, 240, 240, 1);
+  border-radius: 50%;
+  color: #fff;
+  text-shadow: 0 0 2px #000;
+  display: flex;
+  height: 36.31px;
+  justify-content: center;
+  min-height: 36.31px;
+  min-width: 39px;
+  float: left;
+  left: 7px;
+  position: relative;
+  width: 39px;
+  z-index: 10;
+}
+
+.am-close {
+  background: #035CF7;
+  border-radius: 10px;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  height: 60px;
+  // padding: 18px 45px;
+  width: 160px;
+  align-items: center;
+  text-align: center;
+}
+
+.am-close-check{
+  background-color: #fff;
+  border-color: #fff;
+  color: #020C41;
+  border-radius: 10px;
+  font-size: 18px;
+  height: 60px;
+  // padding: 20px 25px;
+  width: 160px;
+  align-items: center;
+  text-align: center;
+}
+
+.bg-am-medium-blue{
+  background: #020C41 !important;
+}

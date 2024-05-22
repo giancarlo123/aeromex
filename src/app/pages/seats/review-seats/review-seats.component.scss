@@ -45,9 +45,28 @@
 
 .am-table-columns-description {
   color: #fff;
+  height: 100%;
+  padding-left: 35px;
+  // min-width: 300px;
+  max-width: 400px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.am-table-columns-description-footer {
+  color: #fff;
   height: 85px;
   padding-left: 35px;
-  width: 300px;
+  // min-width: 300px;
+  max-width: 400px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-start;
 }
 
 .am-table-column-price {
@@ -132,9 +151,18 @@
   width: 100%;
   text-wrap: nowrap;
   text-overflow: ellipsis;
+  overflow: hidden;
+  margin-bottom: 0px;
 }
 
 .am-child{
   text-align: end;
-    margin-top: 26px;
+  width: 120px;
+  display: flex;
+  align-items: center;
+  margin-left: 10px;
+}
+
+.content-text {
+  height: 100%;
 }

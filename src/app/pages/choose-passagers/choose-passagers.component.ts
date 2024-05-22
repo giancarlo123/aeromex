@@ -47,6 +47,7 @@ export class ChoosePassagersComponent implements OnInit {
   TimerEnum = TimerEnum;
   admin: AdminDataInt;
   previousUrl = '';
+  skyPriority: boolean = false;
 
   constructor(
     private router: Router,
@@ -75,6 +76,7 @@ export class ChoosePassagersComponent implements OnInit {
     this.fareImageIcon = this.selectedTrip.fareFamily !== 'PREMIER' ? this.fareImage : 'PREMIER_CROWN';
     this.continue = true;
     this.isDisable = false;
+    this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.updateContinueButton();
     this._passengerService.setPositionCurrentPassenger(0);
     // this.scheduleChange(this.reservation?.flightSummary)
@@ -111,7 +113,7 @@ export class ChoosePassagersComponent implements OnInit {
     }
 
     this._urlService.previousUrl$.subscribe(url => {
-      url = url === '/menuPassengerSelection' ? '/flight-info' : url;
+      url = url === '/menuPassengerSelection' ? '/flight-info' : '/flight-info' ;
       this.previousUrl = url;
     });
   }
@@ -143,16 +145,12 @@ export class ChoosePassagersComponent implements OnInit {
     const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
     console.log(passangerList);
     this._passengerService.setPassengerSelection(passangerList);
-    this.apiService.updateCartInfo(this.global.getReservation()).subscribe({
+    this.apiService.updateCartInfo(this.global.getReservation(),passangerList).subscribe({
       next: value => {
         if (passangerList.length) {
           if (this.navigateToDocv()) {
             if (this.hasPassengerToCheckIn) {
-              if(this.global.getReservation().showNoticeGuatemala) {
-                this.router.navigate(['/notice-gua']);
-              }else{
                 this.router.navigate(['/information']);
-              }
             } else {
               this.router.navigate(['/pax/scanPassport']);
             }
@@ -173,17 +171,13 @@ export class ChoosePassagersComponent implements OnInit {
 
   navigate() {
     if (this.hasPassengerToCheckIn) {
-      if(this.global.getReservation().showNoticeGuatemala) {
-        this.router.navigate(['/notice-gua']);
-      }else{
+      /*if(this.global.getReservation().showNoticeGuatemala) {
+        this.router.navigate(['/notice-gua']);}*/
         this.router.navigate(['/information']);
-      }
     }else {
       this.router.navigate(['/menuPassengerSelection']);
     }
   }
-
-
 
   navigateToDocv() {
     if (!this.reservation.flightSummary.isDomestic) {
@@ -218,8 +212,8 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   openFrecuentFlyerModal() {
-    // this._passengerService.setPassengerSelection(this.passengers);
-    let selected = this.passengers.find((selected) => selected.checkinSelected === true);
+    let selected = this.passengers.filter((selected) => selected.checkinSelected === true);
+    this._passengerService.setPassengerSelection(selected);
     let titleError = '';
     let messageError = '';
     const warning =  messages.find(x => x._warningDescription == 'warning selection passengers')
@@ -227,7 +221,7 @@ export class ChoosePassagersComponent implements OnInit {
     titleError = warning && warning[currentLanguage].title;
     messageError = warning && warning[currentLanguage].message;
 
-    if (selected) {
+    if (selected?.length > 0) {
       this.router.navigate(['/frequent-flyer']);
     }
     else {
