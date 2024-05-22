@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { CalendarInt, CalendarItemInt } from '@app/interfaces/calendar.interface';
+import { TranslateService } from '@ngx-translate/core';
 import moment from 'moment';
 
 @Injectable({
@@ -8,13 +9,15 @@ import moment from 'moment';
 export class CalendarService {
 
   calendars: CalendarInt;
+  lang: any;
 
-  constructor() { }
+  constructor(private _translateService: TranslateService) { }
 
   createCalendar(currentDay, daySelected): CalendarInt {
     const currentMonth = currentDay.month();
+    this.lang = this._translateService?.currentLang.split('-');
     
-    const titleMonth = moment().month(currentMonth).format('MMMM');
+    const titleMonth = moment().locale(this.lang[0]).month(currentMonth).format('MMMM');
 
     const dayOfMonth = this.onSelectMonth(currentDay, moment(), daySelected);
     const calendarMap = this.transformMatrix(dayOfMonth, 7);
