@@ -282,10 +282,13 @@ export class AmSeatPlaneComponent implements OnInit {
 
   validateBenefit(){
     let validate = false
-    if(this.classType == "AM_PLUS" && !this.currentPassenger.seatBenefit.feeRequired.amPlusUgrade){
-      validate = true; 
-    }else if(this.classType == "PREFERRED" && !this.currentPassenger.seatBenefit.feeRequired.preferredUpgrade){
-      validate = true
+    const feeRequired = this.currentPassenger.seatBenefit?.feeRequired;
+    if(feeRequired){
+      if(this.classType == "AM_PLUS" && !feeRequired.amPlusUgrade){
+        validate = true; 
+      }else if(this.classType == "PREFERRED" && !feeRequired.preferredUpgrade){
+        validate = true
+      }
     }
     /*  
     if(this.currentPassenger.benefit?._collection?.[0]?.code == 'PLATINUM'){
