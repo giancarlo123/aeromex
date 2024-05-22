@@ -1,0 +1,145 @@
+.modal-body {
+  padding: 80px;
+  background-color: white;
+  height: 809px;
+}
+
+.modal-noticeCanada {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &--img {
+    width: 110px;
+    height: 110px;
+  }
+
+  &--h1 {
+    font-size: 46px;
+    font-weight: 500;
+    line-height: 62px;
+    text-align: left;
+    color: #0B2343;
+    margin-left: 50px;
+  }
+}
+
+.modal-subtitle {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 38px;
+  color: #002B5C;
+  margin-top: 30px;
+
+}
+
+.modal-txt {
+  display: flex;
+  margin-top: 20px;
+
+  &-font {
+    color: #000000;
+    font-size: 24px;
+    line-height: 34px;
+    font-weight: 400;
+
+    &-firstTxt {
+      width: 833px;
+      margin-bottom: 25px;
+    }
+
+    &-thirdTxt {
+      margin: 25px 0;
+      width: 98%;
+
+      &--WS {
+        color: #007CC2;
+        text-decoration: underline;
+      }
+    }
+
+    &-fourthTxt {
+      width: 833px;
+    }
+  }
+}
+
+.modal-banner {
+  width: 1280px;
+  height: 90px;
+  border: 1px solid #E5E5E5;
+  padding: 25px 80px;
+  gap: 22px;
+  background: #F7F7F7;
+  display: flex;
+  align-items: center;
+
+  &-txt {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 24px;
+    text-align: left;
+    color: #666666;
+  }
+}
+
+.modal-footer {
+  width: 1280px;
+  height: 125px;
+  background: #EBF5FA;
+  display: flex;
+  justify-content: space-evenly;
+
+}
+
+.margin-check-txt {
+  margin-left: 25px;
+}
+
+.img-exclamation {
+  width: 32px;
+  height: 32px;
+}
+
+.btn-cancel {
+  width: 541px;
+  height: 80px;
+  gap: 0px;
+  border-radius: 100px;
+  border: 1px solid #E5E5E5;
+  opacity: 0px;
+  background: #FFFFFF;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 45px;
+  text-align: center;
+  color: #007CC2;
+}
+
+.btn-next {
+  width: 541px;
+  height: 80px;
+  gap: 0px;
+  border-radius: 100px;
+  border: 1px solid #E5E5E5;
+  opacity: 0px;
+  background: #E91B2F;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 45px;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+::ng-deep .modal-canada .modal-dialog {
+
+  background: #FFFFFF4D;
+
+}
+
+.cananda_QR {
+  width: 255px;
+  height: 255px;
+  border-radius: 10px;
+  border: 1px solid #CCC;
+}
