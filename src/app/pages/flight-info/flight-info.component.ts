@@ -335,7 +335,7 @@ export class FlightInfoComponent implements OnInit {
     if (hasCheckin) {
       hasPaxCanada = this.findPaxMexInternationalDestinatination(passengers);
     }
-    return airportCanada && hasPaxCanada;
+    return airportCanada && hasPaxCanada && flightSummary.flightStatus !== 'FLOWN';
   }
 
   validateShowBannerFrontDesk(passengers, flightSummary) {
