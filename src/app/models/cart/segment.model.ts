@@ -70,7 +70,7 @@ export class Segment {
       this.stops = segment.stops;
 
       this.flightsNewInfo = segment.flightsNewInfo;
-      this.iropEligibility = segment.iropEligibility;
+      //this.iropEligibility = segment.iropEligibility;
       this.isCancelOag = segment.isCancelOag;
       this.isCancelOds = segment.isCancelOds;
       this.isChangeOag = segment.isChangeOag;
