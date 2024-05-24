@@ -42,6 +42,11 @@ export class PnrLookUpMapper {
                 pnrLookUp.corporateRecognition.companyLogo =  `${environment.cmsUrl}/sites/default/files/${pnrLookUp.corporateRecognition.spid}.png`
               }
             }
+
+            console.log('reservation ', reservation);
+
+            if (bookedLeg.iropEligibility) {
+            }
             reservation.segments = this.buildFlightSegments(cart, bookedLeg);
             reservation.passengers = this.buildPassengers(cart);
             //
@@ -101,7 +106,9 @@ export class PnrLookUpMapper {
   private static buildFlightSegments(cart: BookedTravelerCollectionInt, leg: BookedLegInt) {
     let segments: Segment[] = [];
     leg.segments?._collection?.forEach(segment => {
-      segments.push(new Segment({cart, segment:segment.segment}));
+      const newSegmet = new Segment({cart, segment:segment.segment});
+      newSegmet.iropEligibility ??= leg?.iropEligibility;
+      segments.push(newSegmet);
     })
     return segments;
   }
