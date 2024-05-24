@@ -163,7 +163,6 @@ export interface FreeBagAllowanceByCardList {
 }
 
 export interface SeatBenefit{
-
   feeRequired: FeeSeat;
   feeDiscounted: FeeSeat;
   reason: string;
@@ -217,116 +216,6 @@ export interface TaxDetails {
 export interface FeeSeat {
   seatSelection: boolean
   amPlusUgrade: boolean
-  preferredUpgrade: boolean
-
-}
-
-/**
-
- * endRegion Benefit
-
- */
-
-export interface BagBenefitItem{
-  title: string;
-  desc: string;
-  code: string;
-  count: number;
-}
-
-export interface Benefit {
-  _meta: Meta;
-  _collection: TierBenefit[];
-}
-
-export interface TierBenefit {
-  bagBenefit: BagBenefit;
-  bagBenefitCobrand: BagBenefitCobrand;
-  code: string;
-  legCodeBenefits: any;
-  seatBenefits: SeatBenefit;
-}
-
-export interface BagBenefit {
-
-  _meta: Meta;
-
-  freeBagAllowance: FreeBagAllowance;
-
-  legCode: string;
-
-  description: string;
-
-  reason: string;
-
-}
-
-export interface FreeBagAllowance{
-
-  personal: number;
-
-  carryOn: number;
-
-  carryOnWeightKG: any;
-
-  carryOnWeightLB: any;
-
-  checked: number;
-
-  checkedWeightCollection: any[];
-
-  carryOnWeightCollection: any[];
-
-  allowSaleBags: boolean;
-
-}
-
-export interface BagBenefitCobrand {
-
-  _meta: Meta;
-
-  reason: string;
-
-  legCode: string;
-
-  description: string;
-
-  freeBagAllowanceByCardList: FreeBagAllowanceByCardList[];
-
-}
-
-export interface FreeBagAllowanceByCardList {
-
-  cobrandCode: string;
-
-  description: string;
-
-  personal: number;
-
-  carryOn: number;
-
-  checked: number;
-
-  checkedWeightCollection: any[];
-
-}
-
-export interface SeatBenefit{
-
-  feeRequired: FeeSeat;
-
-  feeDiscounted: FeeSeat;
-
-  reason: string;
-
-}
-
-export interface FeeSeat {
-
-  seatSelection: boolean
-
-  amPlusUgrade: boolean
-
   preferredUpgrade: boolean
 
 }
