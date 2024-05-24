@@ -1,4 +1,4 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse ,HttpParams} from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
 import { Observable, map ,throwError} from 'rxjs';
@@ -51,6 +51,40 @@ export class IropsService {
       );
   }
 
+
+  putItinerary(pnr: any, body:any): Observable<any> {
+    console.log(' deeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee')
+    const timeOfRequest =  new Date().getTime().toString();
+    const p = {
+
+      exchangeType:pnr.exchangeType,
+      timeOfRequest,
+      pos: 'kiosk',
+      store: 'MX',
+      overrideTsa: 'true',
+      overrideDocv: 'true',
+      kioskId: 'ATOMEXK01',
+      uiVersion: '4.5.19-109',
+      languageUI: 'es_MX',
+      location: 'MEX',
+      currency: 'MXN',
+      paymentEnabled: 'true',
+      'multi-city':pnr.multiCity,
+      travelers:pnr.travelers,
+      market:body.market
+    };
+
+    const params = new HttpParams ({ fromObject: p });
+    //this._cloudsService.showClouds();
+    // return this.http.put(`${this.urlIrops}/cart/exchange/itinerary/${ pnr.cartId }?store=mx&language=es&pos=web&exchangeType=${ pnr.exchangeType }`)
+    return this.http.put<any>(`${ this.urlIrops }/cart/exchange/itinerary/${pnr.cartId}`, body, { params })
+      .pipe(
+        map(response => {
+         // this._cloudsService.hideClouds();
+          return response;
+        }), catchError(this.handlerError.bind(this))
+      );
+  }
 
 
   set pnrResponse(data: any) {

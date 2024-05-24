@@ -1,15 +1,47 @@
 import { Component, OnInit } from '@angular/core';
-
+import { IropsService } from '@app/services/irops.service';
+import { Router } from "@angular/router";
+import { GlobalsService } from '@app/services/globals.service';
+import { Reservation } from '@app/models';
 @Component({
   selector: 'app-reviewConfirm',
   templateUrl: './reviewConfirm.component.html',
   styleUrls: ['./reviewConfirm.component.scss']
 })
 export class ReviewConfirmComponent implements OnInit {
-
-  constructor() { }
+  reservation: Reservation;
+  constructor(private _iropsService: IropsService,
+    private _router: Router,
+    private _globalService: GlobalsService,) {
+    this.reservation = this._globalService.getReservation();
+  }
 
   ngOnInit() {
+    this.reservation?.pnr
+    console.log(' ******************************* ')
+    console.log(' this._iropsService.pnrResponse ', this._iropsService.pnrResponse)
+    console.log(' this._iropsService.flightSelect ', this._iropsService.flightSelect)
+    console.log(' ******************************* ')
+    this._iropsService.flightSelect.travelersCode = this._iropsService.pnrResponse.travelers
+    this._iropsService.flightSelect.marketType = this.reservation?.flightSummary.marketFlight
+    this._iropsService.flightSelect.market = this.reservation?.flightSummary.marketFlight
+    this._iropsService.flightSelect.marketFlight = this.reservation?.flightSummary.marketFlight
+    this._iropsService.flightSelect.marketFlightType = this.reservation?.flightSummary.marketFlight
+  }
+
+  onContinue() {
+    console.log(' *******************************  onContinue')
+    this._iropsService.putItinerary(this._iropsService.pnrResponse, this._iropsService.flightSelect)
+      .subscribe(res => {
+        console.log('responsee ', res)
+        // this.selectFlight = res;
+        // this._cloudsService.hideClouds();
+      });
+    // this._router.navigate(['/srIrops/reviewConfirm']);
+  }
+
+  onBack() {
+    this._router.navigate(['/srIrops/selectNewFlight']);
   }
 
 }
