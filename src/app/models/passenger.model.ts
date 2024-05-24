@@ -496,8 +496,10 @@ export class Passenger {
 
     bags.map((x, index) => { if (index < count) { x.selected = true } });
 
-    if (count > bags.length) {
-      const extraBags = extrasBags.find(x => x.order == (this.bagStack.length + 1))
+    if(count > bags.length){
+      //const bagsRedeemed = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._25KG && x.statusBag == StatusBag.REDEEMED && !x.used)?.length || 0;
+      let order = count;
+      const extraBags = extrasBags.find(x=> x.order == order)
       this.addBagToPay(TypeBagsWeight._25KG, extraBags);
     }
     //console.log('bagStack',this.bagStack)
