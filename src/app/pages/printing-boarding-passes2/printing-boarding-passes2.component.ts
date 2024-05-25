@@ -91,6 +91,15 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
     this._passengerService.updateSelectionsPassenger(lookUp);
   }
 
+  onImprint() {
+    this._router.navigate(['/printingBoardinPasses']);
+  }
+
+  toBags() {
+    const url = this._globalService.hasPremierBags() ? "/review-bags/bagsPremier" : "/review-bags/bagSelection";
+    this._router.navigate([url]);
+  }
+
   //#endregion Functions internals
 
   //#region Apis
@@ -117,14 +126,13 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
     this.subs.push(suscribeMember);
   }
 
-  onImprint() {
-    this._router.navigate(['/printingBoardinPasses']);
-  }
+
+
   onBags() {
     if(this.hasBagsCarryon){
       this._router.navigate(['/review-bags/bagSelectionCarryon']);
     }else{
-      this._router.navigate(['/review-bags/bagSelection']);
+      this.toBags();
     }
   }
 
