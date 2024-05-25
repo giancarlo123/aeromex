@@ -394,9 +394,9 @@ export class CartService {
 
       bookedsCartInts.push(bookedCartInts);
     }
-
+    const cartId = this._globalService.getReservation().apiCart.cartId;
     let postData: CartRequestPNRInt = {
-      cartId: null,
+      cartId: cartId,
       travelerInfo: {
         _collection: bookedsCartInts,
         _meta: { class: 'BookedTravelerCollection' }
