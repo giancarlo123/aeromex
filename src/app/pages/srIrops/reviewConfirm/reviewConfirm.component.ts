@@ -10,6 +10,7 @@ import { Reservation } from '@app/models';
 })
 export class ReviewConfirmComponent implements OnInit {
   reservation: Reservation;
+
   constructor(private _iropsService: IropsService,
     private _router: Router,
     private _globalService: GlobalsService,) {
@@ -48,22 +49,16 @@ export class ReviewConfirmComponent implements OnInit {
               "typeFlightMarket": this._iropsService.flightSelect.typeFlightMarket,
               "_collection": this._iropsService.flightSelect?._collection
             },
-            "legFare": {
-              "fareId": 1484755294,
-              "fareType": "COACH_CL",
-              "seatsRemaining": 9,
-              "_meta": {
-                "class": "LegFareEstimate"
-              }
-            }
+            "legFare": this._iropsService.flightSelect.fares._collection[0]
+
           }
         ],
       },
-      "legType": this._iropsService.flightSelect.legType,
-      "totalFlightTimeInMinutes": this._iropsService.flightSelect.totalFlightTimeInMinutes,
-      "legCode": this._iropsService.flightSelect.legCode,
-      "transferSegments": this._iropsService.flightSelect.transferSegments,
-      "selected": this._iropsService.flightSelect.selected,
+      "legType": this._iropsService.flightSelect.segments.legType,
+      "totalFlightTimeInMinutes": this._iropsService.flightSelect.segments.totalFlightTimeInMinutes,
+      "legCode": this._iropsService.flightSelect.segments.legCode,
+      "transferSegments": this._iropsService.flightSelect.segments.transferSegments,
+      "selected": this._iropsService.flightSelect.segments.selected,
       "travelersCode": this._iropsService.flightSelect.travelersCode,
       "typeFlightMarket": this._iropsService.flightSelect.typeFlightMarket
     }

@@ -108,11 +108,12 @@ export class AmSeatPlaneComponent implements OnInit {
     }
 
     if (seat && seat?.choice.currency && seat.choice?.currency.base) {
+
       this.cost = seat.choice.currency.total
       this.type = seat.choice.type
-      console.log('[[[[[[seat]]]]]]',seat);
       if(this.validateBenefit()){
         this.cost =  0
+        this.segmentSelected.seatMap[this.name].choice.currency2 = this.segmentSelected.seatMap[this.name].choice.currency
         delete this.segmentSelected.seatMap[this.name].choice.currency
       }
 
@@ -128,6 +129,7 @@ export class AmSeatPlaneComponent implements OnInit {
     if (seat.status == 'UNAVAILABLE' || this._seatService.validateExitRowDisable(seat, this.currentPassenger)) {
       this.status = 2
     }
+    console.log('[[[[[[seat]]]]]]',seat);
   }
 
   validateCost() {
@@ -213,10 +215,12 @@ export class AmSeatPlaneComponent implements OnInit {
       }
     } else if(this.validateBenefit()){
       seat.status = SeatPassangerEstatus.BENEFIT;
+      seat.currency = this.segmentSelected.seatMap[this.name].choice.currency2
     }
     else {
       seat.subjectToSeatSelectionFee = null
     }
+    console.log('*************************** ' , seat)
     return seat
   }
 
