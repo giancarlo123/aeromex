@@ -286,7 +286,7 @@ export class AmSeatPlaneComponent implements OnInit {
     if(feeRequired){
       if(this.classType == "AM_PLUS" && !feeRequired.amPlusUgrade){
         validate = true; 
-      }else if(this.classType == "PREFERRED" && !feeRequired.preferredUpgrade){
+      }else if(this.classType == "PREFERRED" || this.classType == "EXIT_ROW" && !feeRequired.preferredUpgrade){
         validate = true
       }
     }

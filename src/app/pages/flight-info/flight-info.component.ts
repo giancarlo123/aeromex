@@ -325,15 +325,17 @@ export class FlightInfoComponent implements OnInit {
     return this.showBannerIrops && !this.hasFlightStatus && !this.showFooter;
   }
 
-  validateShowModalNoticeCanada(flightSummary,passengers) {
+  validateShowModalNoticeCanada(flightSummary,passengers = []) {
     let hasPaxCanada = true;
-    let airport = Airports.findAriportByCode(flightSummary.arrivalAirport);
+    let airport = Airports.findAriportByCode(flightSummary?.arrivalAirport);
     let airportCanada = airport && airport.country3 === "CAN";
-    let hasCheckin = passengers.find(pax => pax.checkinStatus);
+    const passagersLenght= passengers.length;
+    const passagersFilter = passengers.filter(pax => pax.checkinStatus).length;
+    const hasCheckin = passagersLenght == passagersFilter;
     if (hasCheckin) {
       hasPaxCanada = this.findPaxMexInternationalDestinatination(passengers);
     }
-    return airportCanada && hasPaxCanada;
+    return airportCanada && hasPaxCanada && flightSummary.flightStatus !== 'FLOWN';
   }
 
   validateShowBannerFrontDesk(passengers, flightSummary) {

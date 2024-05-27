@@ -67,11 +67,15 @@ export class AmBagsTableComponent implements OnInit {
     const bagsToPay = statusPassangers.find(x => x == StatusBag.TO_PAY);
 
     if(bagsToPay) {
-      this.statusGlobalBags = StatusBag.TO_PAY;
-    }else if (bagsPaid) {
+      if(!this.isPremier || (this.isPremier && this.isViewPremier )){//se anexa que no este en la vista de maletas de 32kg
+        this.statusGlobalBags = StatusBag.TO_PAY;
+      }
+    }else if (bagsPaid) { 
       this.statusGlobalBags = StatusBag.PAID;
     }else if (bagsReeemedAplied) {
-      this.statusGlobalBags = StatusBag.REDEEMED_APPLIED;
+      if(!this.isPremier || (this.isPremier && this.isViewPremier )){//se anexa que no este en la vista de maletas de 32kg
+        this.statusGlobalBags = StatusBag.REDEEMED_APPLIED;
+      }
     }else if(bagsInclude)
       this.statusGlobalBags = StatusBag.INCLUDE;
     else
