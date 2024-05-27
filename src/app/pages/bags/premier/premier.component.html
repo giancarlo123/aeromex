@@ -31,6 +31,7 @@ appAmInactive="gd"
       <div class="col-md-12 mt-4">
         <am-bags-table
         (updateBags)="onUpdateBags($event)"
+        (redeem)="onRedeem($event)"
         [extraBags]="extraBags"
         [hasBags20Kg]="showBags25Kg && hasBags20Kg"
         [hasBags25Kg]="showBags25Kg"
