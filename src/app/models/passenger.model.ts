@@ -501,12 +501,12 @@ export class Passenger {
       order = count;
     }else{
       bags = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._25KG && !x.used);
-      order = bags.length || count; //si no hay maletas aun, comenzamos en el order de acuerdo al count
+      order = bags.length + 1; //se toma el total de maletas mas la maleta que se acaba de anexar
+    }
 
-      const hasBags32kg = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._32KG);
-      if(hasBags32kg.length > 0){//2.-Escenario cuando existen maletas de 32kg, estas se consideran para obtener el ancillary
-        order += hasBags32kg.length;
-      }
+    const hasBags32kg = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._32KG);
+    if(hasBags32kg.length > 0){//2.-Escenario cuando existen maletas de 32kg, estas se consideran para obtener el ancillary
+      order += hasBags32kg.length;
     }
 
     bags.map((x, index) => { if (index < count) { x.selected = true } });//se colocan las maletas seleccionadas como seleccionadas XD
