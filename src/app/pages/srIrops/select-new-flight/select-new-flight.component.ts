@@ -29,7 +29,7 @@ export class SelectNewFlightComponent implements OnInit {
     this.reservation = this._globalService.getReservation();
     this.departure = this.reservation.flightSummary.departureAirport;
     this.arrival = this.reservation.flightSummary.arrivalAirport;
-
+console.log('this._iropsService.pnrResponsethis._iropsService.pnrResponsethis._iropsService.pnrResponse ' , this._iropsService.pnrResponse)
     this._iropsService.getDetails(this._iropsService.pnrResponse)
       .subscribe(res => {
         this.selectFlight = res;

@@ -153,7 +153,8 @@ export class AmSeatPlaneComponent implements OnInit {
     } else {
       this.currentPassenger.seats.push(seatAsignated)
     }
-    let dataPost = this.cartService.buildCartSeats(this.currentPassenger.id);
+    this.seatMap = this._globalService.getSeatMapSegmet();
+    let dataPost = this.cartService.buildCartSeats(this.currentPassenger.id, this.reservation);
     this.apiSeatSelect(seatName, dataPost)
 
 
@@ -285,12 +286,12 @@ export class AmSeatPlaneComponent implements OnInit {
     const feeRequired = this.currentPassenger.seatBenefit?.feeRequired;
     if(feeRequired){
       if(this.classType == "AM_PLUS" && !feeRequired.amPlusUgrade){
-        validate = true; 
+        validate = true;
       }else if(this.classType == "PREFERRED" || this.classType == "EXIT_ROW" && !feeRequired.preferredUpgrade){
         validate = true
       }
     }
-    /*  
+    /*
     if(this.currentPassenger.benefit?._collection?.[0]?.code == 'PLATINUM'){
       validate = true;
     }*/
