@@ -351,7 +351,7 @@ export class CartService {
     return postData;
   }
 
-  buildCartSeats(idPassenger,add = true): CartRequestPNRInt {
+  buildCartSeats(idPassenger,reservation,add = true): CartRequestPNRInt {
     const passengers = this._passengerService.getPassengerSelection();
     this.selectedTrip = this._globalService.getSelectedTrip();
     let bookedsCartInts = [];
@@ -394,7 +394,7 @@ export class CartService {
 
       bookedsCartInts.push(bookedCartInts);
     }
-    const cartId = this._globalService.getReservation().apiCart.cartId;
+    const cartId = reservation.apiCart.cartId;
     let postData: CartRequestPNRInt = {
       cartId: cartId,
       travelerInfo: {
