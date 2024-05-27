@@ -490,15 +490,27 @@ export class Passenger {
     //console.log('bagStack',this.bagStack)
   }
 
-  //Función que se usa al momento de aumentar una maleta en el contador de la columna de 25kg
+  //Función que se usa al momento de aumentar una maleta en el contador de la columna de 25kg y anexar el ancillary correspondiente
   public onPlus25kg(count: number, extrasBags: BagAncillarieInt[]) {
-    const bags = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._25KG && x.statusBag != StatusBag.REDEEMED && !x.used);
+    //const bagsRedeemed = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._25KG && x.statusBag == StatusBag.REDEEMED && !x.used)?.length || 0;
+    let order,bags=[];
 
-    bags.map((x, index) => { if (index < count) { x.selected = true } });
+    
+    const hasBagsRedeened = this.bagStack.find(x => x.typeBagWeight == TypeBagsWeight._25KG && x.statusBag == StatusBag.REDEEMED && !x.used);
+    if(hasBagsRedeened){//1,- Escenario cuando se tiene una maleta por remedir, esta se omite para tomar el ancillary
+      order = count;
+    }else{
+      bags = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._25KG && !x.used);
+      order = bags.length || count; //si no hay maletas aun, comenzamos en el order de acuerdo al count
 
+      const hasBags32kg = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._32KG);
+      if(hasBags32kg.length > 0){//2.-Escenario cuando existen maletas de 32kg, estas se consideran para obtener el ancillary
+        order += hasBags32kg.length;
+      }
+    }
+
+    bags.map((x, index) => { if (index < count) { x.selected = true } });//se colocan las maletas seleccionadas como seleccionadas XD
     if(count > bags.length){
-      //const bagsRedeemed = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._25KG && x.statusBag == StatusBag.REDEEMED && !x.used)?.length || 0;
-      let order = count;
       const extraBags = extrasBags.find(x=> x.order == order)
       this.addBagToPay(TypeBagsWeight._25KG, extraBags);
     }
@@ -600,11 +612,11 @@ export class Passenger {
       bagsPaid = this.bagStack.find(x => x.statusBag == StatusBag.PAID && !x.used && x.selected && x.typeBagWeight != TypeBagsWeight._25KG);
     }
 
-    if (bagsToPay) {
+    if (bagsToPay && isViewPremier) {
       return StatusBag.TO_PAY;
     } else if (bagsPaid) {
       return StatusBag.PAID;
-    } else if (bagsReeemedAplied) {
+    } else if (bagsReeemedAplied && isViewPremier) {
       return StatusBag.REDEEMED_APPLIED;
     } else if (bagsInclude)
       return StatusBag.INCLUDE;
