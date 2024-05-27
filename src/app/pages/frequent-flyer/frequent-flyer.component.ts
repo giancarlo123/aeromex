@@ -11,6 +11,7 @@ import { unsubscribe } from '@app/utils';
 import { ErrorInt } from '@interfaces/';
 import { GlobalsService } from '@services/globals.service';
 import { Subscription } from 'rxjs';
+import {SeatsService} from "@services/seats.service";
 
 @Component({
   selector: 'app-frequent-flyer',
@@ -30,6 +31,7 @@ export class FrequentFlyerComponent implements OnInit, OnDestroy {
     private _passengerService: PassengerService,
     private _apiService: ApiService,
     private _message: MessagesService,
+    private _seatsServ: SeatsService,
     ) {}
 
   ngOnInit(): void {
@@ -49,7 +51,22 @@ export class FrequentFlyerComponent implements OnInit, OnDestroy {
   successLookUpPnr(lookUp: Reservation[]) {
     this._passengerService.updateSelectionsPassenger(lookUp);
     this.reservation = this._globalService.getReservation();
+    this.getSeapMap();
     this._globalService.reloadPnr = false;
+  }
+
+  getSeapMap() {
+    const reservation = this._globalService.getReservation();
+    this._seatsServ.getSeatMap(reservation.flightSummary.cartId).subscribe({
+      next: (response) => {
+        this._globalService.setSeatMapInfo(response);
+      },
+      error: (error: ErrorInt) => {
+        this._message.errorMessage({ title: error.error.code, text: error.error.msg })
+      },
+      complete() { }
+    });
+
   }
 
   goToChoosePassengers() {

@@ -22,19 +22,19 @@ export class AmFlightSelectItineraryComponent implements OnInit {
 
   ngOnInit(): void {
     if (this.flight.segments._collection?.length) {
-      this.flight = this.flight.segments
+      this.flight = this.flight
     }
 
     let hours: number = 0;
     let minutes: number = 0
 
-    this.segments = this.flight._collection;
-    this.isNonStop = this.flight.legType === 'NON-STOP';
+    this.segments = this.flight.segments._collection;
+    this.isNonStop = this.flight.segments.legType === 'NON-STOP';
     this.connections = this.connectionCities;
 
-    const totalFlightTimeInHours = Number((this.flight.totalFlightTimeInMinutes / 60).toFixed(1));
+    const totalFlightTimeInHours = Number((this.flight.segments.totalFlightTimeInMinutes / 60).toFixed(1));
     hours = Math.floor(totalFlightTimeInHours);
-    minutes = Number(this.flight.totalFlightTimeInMinutes) % 60;
+    minutes = Number(this.flight.segments.totalFlightTimeInMinutes) % 60;
 
     this.time = `${hours ? hours + ' h' : ''} ${minutes ? minutes + ' m' : ''}`
     this.firstSegment = this.segments[0];

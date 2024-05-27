@@ -366,7 +366,7 @@ export class CartService {
             seatSelectionFee: null,
             seat: {
               _meta : {class : 'SeatChoiceUpsell'},
-              code : add ? seat.code : null,
+              code : add ?  seat.code : null,
               type: seat.type,
               currency: add ?  seat.currency : null
             }
@@ -376,10 +376,14 @@ export class CartService {
             segmentChoiceCartInt.seat.subjectToSeatSelectionFee = false
             delete segmentChoiceCartInt.seat.currency
           }
+          if(seat.status == SeatPassangerEstatus.BENEFIT ){
+            segmentChoiceCartInt.seat.currency = seat.currency
+          }
           segmentChoices._collection.push(segmentChoiceCartInt);
         }
       }
       if(add){
+
         segmentChoices = passenger.id == idPassenger?segmentChoices: null
       }
       const bookedCartInts: BookedCartInt = {
@@ -490,7 +494,7 @@ export class CartService {
   removeSeatsToCart(){
     //Generacion de buildCart para actualizacion de carrito a nivel de api
     let cartRequest: CartRequestPNRInt;
-    cartRequest = this.buildCartSeats(undefined,false);
+    cartRequest = this.buildCartSeats(undefined, this._globalService.getReservation() ,false);
     //Se quitan los asientos a nivel de memoria para limpiar el carrito
     const passengers = this._passengerService.getPassengerSelection();
     passengers.forEach(passenger=> {
