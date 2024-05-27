@@ -374,9 +374,11 @@ export class CartService {
           if(seat.status == SeatPassangerEstatus.ASSIGNED || seat.status == SeatPassangerEstatus.NO_ASSIGNED){
             segmentChoiceCartInt.seat._meta = {class : 'SeatChoice'}
             segmentChoiceCartInt.seat.subjectToSeatSelectionFee = false
+            segmentChoiceCartInt.seat.code = seat.code
             delete segmentChoiceCartInt.seat.currency
           }
           if(seat.status == SeatPassangerEstatus.BENEFIT ){
+            segmentChoiceCartInt.seat.code = seat.code
             segmentChoiceCartInt.seat.currency = seat.currency
           }
           segmentChoices._collection.push(segmentChoiceCartInt);
