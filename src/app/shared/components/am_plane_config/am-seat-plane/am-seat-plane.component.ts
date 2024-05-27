@@ -129,7 +129,6 @@ export class AmSeatPlaneComponent implements OnInit {
     if (seat.status == 'UNAVAILABLE' || this._seatService.validateExitRowDisable(seat, this.currentPassenger)) {
       this.status = 2
     }
-    console.log('[[[[[[seat]]]]]]',seat);
   }
 
   validateCost() {
@@ -220,7 +219,6 @@ export class AmSeatPlaneComponent implements OnInit {
     else {
       seat.subjectToSeatSelectionFee = null
     }
-    console.log('*************************** ' , seat)
     return seat
   }
 

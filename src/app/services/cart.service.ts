@@ -359,7 +359,6 @@ export class CartService {
       let segmentChoices: SegmentsChoicesCartInt = { _meta: { class: 'BookedSegmentChoiceCollection' }, _collection: [] };
       const seatsToPay = passenger.seats//filter(seat=> (seat.status == SeatPassangerEstatus.PENDING_PAYMENT ));
       for (let seat of seatsToPay) {
-        console.log("[seat: ]",seat);
         if((seat.segmentCode == this.selectedTrip.segmentCode) || !add){
           const segmentChoiceCartInt: SegmentChoiceCartInt = {
             _meta: { class: 'SegmentChoice' },
@@ -367,9 +366,9 @@ export class CartService {
             seatSelectionFee: null,
             seat: {
               _meta : {class : 'SeatChoiceUpsell'},
-              code : seat.code,
+              code : add ?  seat.code : null,
               type: seat.type,
-              currency: seat.currency
+              currency: add ?  seat.currency : null
             }
           };
           if(seat.status == SeatPassangerEstatus.ASSIGNED || seat.status == SeatPassangerEstatus.NO_ASSIGNED){
@@ -377,10 +376,14 @@ export class CartService {
             segmentChoiceCartInt.seat.subjectToSeatSelectionFee = false
             delete segmentChoiceCartInt.seat.currency
           }
+          if(seat.status == SeatPassangerEstatus.BENEFIT ){
+            segmentChoiceCartInt.seat.currency = seat.currency
+          }
           segmentChoices._collection.push(segmentChoiceCartInt);
         }
       }
       if(add){
+
         segmentChoices = passenger.id == idPassenger?segmentChoices: null
       }
       const bookedCartInts: BookedCartInt = {
@@ -491,7 +494,7 @@ export class CartService {
   removeSeatsToCart(){
     //Generacion de buildCart para actualizacion de carrito a nivel de api
     let cartRequest: CartRequestPNRInt;
-    cartRequest = this.buildCartSeats(undefined,false);
+    cartRequest = this.buildCartSeats(undefined, this._globalService.getReservation() ,false);
     //Se quitan los asientos a nivel de memoria para limpiar el carrito
     const passengers = this._passengerService.getPassengerSelection();
     passengers.forEach(passenger=> {
