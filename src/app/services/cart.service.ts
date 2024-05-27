@@ -359,6 +359,7 @@ export class CartService {
       let segmentChoices: SegmentsChoicesCartInt = { _meta: { class: 'BookedSegmentChoiceCollection' }, _collection: [] };
       const seatsToPay = passenger.seats//filter(seat=> (seat.status == SeatPassangerEstatus.PENDING_PAYMENT ));
       for (let seat of seatsToPay) {
+        console.log("[seat: ]",seat);
         if((seat.segmentCode == this.selectedTrip.segmentCode) || !add){
           const segmentChoiceCartInt: SegmentChoiceCartInt = {
             _meta: { class: 'SegmentChoice' },
@@ -366,7 +367,7 @@ export class CartService {
             seatSelectionFee: null,
             seat: {
               _meta : {class : 'SeatChoiceUpsell'},
-              code : add ? seat.code : null,
+              code : seat.code,
               type: seat.type,
               currency: add ?  seat.currency : null
             }
