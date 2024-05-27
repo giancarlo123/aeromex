@@ -80,7 +80,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
     this.reservation = this._globalService.getReservation();
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.flightSummary = this.reservation.flightSummary;
-    this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
+    this.fareFamily = this.reservation.flightSummary.fareFamily;
     this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.dataBoardingPass = this._globalService.getBoardingPassPrinter() as BoardingPassResponseInt;
     console.log('[dataBoardingPass]', this.dataBoardingPass);
