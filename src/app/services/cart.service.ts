@@ -367,7 +367,7 @@ export class CartService {
             seatSelectionFee: null,
             seat: {
               _meta : {class : 'SeatChoiceUpsell'},
-              code : add ? seat.code : null,
+              code : seat.code,
               type: seat.type,
               currency: add ?  seat.currency : null
             }
