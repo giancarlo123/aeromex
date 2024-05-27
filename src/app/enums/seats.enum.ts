@@ -3,4 +3,5 @@ export enum SeatPassangerEstatus {
   ASSIGNED = 1, //ASIGNADO
   PAID = 2, //PAGADO
   PENDING_PAYMENT = 3, //PENDIENTE DE PAGO
+  BENEFIT = 4
 }

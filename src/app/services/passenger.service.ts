@@ -94,7 +94,7 @@ export class PassengerService {
   nextPageIntl() {
     const passenger = this.getCurrentPassengerIntl();
     if(passenger == undefined){
-      this._router.navigate(['/seat']);
+      this._router.navigate(['/menuPassengerSelection']);
     }
     const nextPage = passenger.internationFlow.nextPage();
     if (nextPage) {

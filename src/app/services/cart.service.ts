@@ -351,7 +351,7 @@ export class CartService {
     return postData;
   }
 
-  buildCartSeats(idPassenger,add = true): CartRequestPNRInt {
+  buildCartSeats(idPassenger,reservation,add = true): CartRequestPNRInt {
     const passengers = this._passengerService.getPassengerSelection();
     this.selectedTrip = this._globalService.getSelectedTrip();
     let bookedsCartInts = [];
@@ -359,6 +359,7 @@ export class CartService {
       let segmentChoices: SegmentsChoicesCartInt = { _meta: { class: 'BookedSegmentChoiceCollection' }, _collection: [] };
       const seatsToPay = passenger.seats//filter(seat=> (seat.status == SeatPassangerEstatus.PENDING_PAYMENT ));
       for (let seat of seatsToPay) {
+        console.log("[seat: ]",seat);
         if((seat.segmentCode == this.selectedTrip.segmentCode) || !add){
           const segmentChoiceCartInt: SegmentChoiceCartInt = {
             _meta: { class: 'SegmentChoice' },
@@ -366,9 +367,9 @@ export class CartService {
             seatSelectionFee: null,
             seat: {
               _meta : {class : 'SeatChoiceUpsell'},
-              code : add ? seat.code : null,
+              code : seat.code,
               type: seat.type,
-              currency: add ?  seat.currency : null
+              currency: seat.currency
             }
           };
           if(seat.status == SeatPassangerEstatus.ASSIGNED || seat.status == SeatPassangerEstatus.NO_ASSIGNED){
@@ -394,9 +395,9 @@ export class CartService {
 
       bookedsCartInts.push(bookedCartInts);
     }
-
+    const cartId = reservation.apiCart.cartId;
     let postData: CartRequestPNRInt = {
-      cartId: null,
+      cartId: cartId,
       travelerInfo: {
         _collection: bookedsCartInts,
         _meta: { class: 'BookedTravelerCollection' }

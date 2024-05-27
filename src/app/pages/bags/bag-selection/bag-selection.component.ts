@@ -64,7 +64,7 @@ export class BagSelectionComponent implements OnInit {
 
   initPage() {
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
-    this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
+    this.fareFamily = this.reservation.flightSummary.fareFamily
     this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
@@ -79,6 +79,10 @@ export class BagSelectionComponent implements OnInit {
     return (this.bagsToPay || this.hasBagsCarryon || this.hasSeatToPay) ? 'footer.continue' : (this._passengerService.hasPassengerToCheckIn ? 'footer.Check-in' : 'footer.continue')
   }
 
+  get isPremier(){
+    return this.fareFamily === this.FARES_FAMILY.PREMIER
+  }
+
   get hasBags20Kg() {
     const existsBags = this.passengerSelected.find(x => x.bagStack.find(bag => bag.typeBagWeight == TypeBagsWeight._20KG));
     return existsBags ? true : false;
@@ -91,13 +95,21 @@ export class BagSelectionComponent implements OnInit {
 
   get hasBags25Kg() {
     const existsBags = this.passengerSelected.find(x => x.bagStack.find(bag => bag.typeBagWeight == TypeBagsWeight._25KG));
-
     return existsBags ? true : false;
   }
 
   get hasRedeeme() {
     const existsBags = this.passengerSelected.find(x => x.bagStack.find(bag => bag.statusBag == StatusBag.REDEEMED || bag.statusBag == StatusBag.REDEEMED_APPLIED));
-    return existsBags ? true : false;
+    if(this._passengerService.hasPassengerToCheckIn && this.isPremier){ //si es premier, no se permite redimir antes de tener checkin
+      return false;
+    }else{
+      return existsBags ? true : false;
+    }
+  }
+
+  get hasRedeemeApplied(){
+    const existsBags = this.passengerSelected.find(x => x.bagStack.find(bag => bag.statusBag == StatusBag.REDEEMED_APPLIED));
+    return existsBags ? true : false; 
   }
 
   get hasBagsSelected() {
@@ -116,11 +128,11 @@ export class BagSelectionComponent implements OnInit {
   }
 
   get showsBags25Kg() {
-    return this.fareFamily !== this.FARES_FAMILY.PREMIER || (this.fareFamily === this.FARES_FAMILY.PREMIER && !this._passengerService.hasPassengerToCheckIn);
+    return !this.isPremier || (this.isPremier && !this._passengerService.hasPassengerToCheckIn);
   }
 
   get showsBags32Kg() {
-    return this.fareFamily === this.FARES_FAMILY.PREMIER && this._passengerService.hasPassengerToCheckIn;
+    return this.isPremier && this._passengerService.hasPassengerToCheckIn;
   }
 
   get isDisableContinue() {
