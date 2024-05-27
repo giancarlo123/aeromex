@@ -162,10 +162,16 @@ export class FlightSummary {
         this.fareFamily = firstSegment.fareFamily;
         
         if (!firstSegment.fareFamily) {
-          if (premierFares.indexOf(firstSegment.bookingClass) > -1) {
+          const {bookingClass} = firstSegment;
+          if (premierFares.indexOf(bookingClass) > -1) {
             this.fareFamily = FARES_FAMILY.PREMIER;
+          }else if(bookingClass?.toLocaleUpperCase() === "W"){
+            this.fareFamily = FARES_FAMILY.AMPLUS;
+          }else if(bookingClass?.toLocaleUpperCase() === "V"){
+            this.fareFamily = FARES_FAMILY.BASIC;
+          }else{
+            this.fareFamily = FARES_FAMILY.CLASSIC
           }
-
         }
         segments._collection.forEach(element => {
           element.segment.iropEligibility = leg.iropEligibility
