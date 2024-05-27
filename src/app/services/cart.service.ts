@@ -369,7 +369,7 @@ export class CartService {
               _meta : {class : 'SeatChoiceUpsell'},
               code : seat.code,
               type: seat.type,
-              currency: add ?  seat.currency : null
+              currency: seat.currency
             }
           };
           if(seat.status == SeatPassangerEstatus.ASSIGNED || seat.status == SeatPassangerEstatus.NO_ASSIGNED){
