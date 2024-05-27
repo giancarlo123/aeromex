@@ -81,7 +81,7 @@ export class EditCartComponent implements OnInit {
       cancelButtonText: 'seatReview.autoSelectSeatsForMe',
       colorFontButton:'white-font'
     }).then(response=>{
-      const {operation} = response;
+      const operation = response?.operation;
       if(this._passengerService.hasPassengerToCheckIn && operation == ResultAlertError.CANCEL){
         this.resolveBags();
       }else{
