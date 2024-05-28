@@ -250,7 +250,7 @@ export class ApiService {
 
   updateCartPax(passenger: Passenger, reservation: Reservation) {
     const cartId = reservation.flightSummary.cartId
-    const postData = passenger.internationFlow.getRequestCartPnrUpdate(passenger, reservation);
+    const postData = passenger?.internationFlow.getRequestCartPnrUpdate(passenger, reservation);
     const timeOfRequest = new Date().getTime().toString();
     const p = {
       timeOfRequest,
