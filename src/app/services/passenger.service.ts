@@ -96,7 +96,7 @@ export class PassengerService {
     if(passenger == undefined){
       this._router.navigate(['/seat']);
     }
-    const nextPage = passenger.internationFlow.nextPage();
+    const nextPage = passenger?.internationFlow.nextPage();
     if (nextPage) {
       this._router.navigate([nextPage]);
     } else {
@@ -107,7 +107,7 @@ export class PassengerService {
       if (positionCurrentPassenger == passengers.length - 1) {
         this._router.navigate(['/seat']);
       } else {
-        const passengerWhitCheckin = passenger.checkinStatus;
+        const passengerWhitCheckin = passenger?.checkinStatus;
         const nextPosition = positionCurrentPassenger + 1;
         this.setPositionCurrentPassenger(nextPosition);
         const nextPassenger = this.getCurrentPassengerIntl();
