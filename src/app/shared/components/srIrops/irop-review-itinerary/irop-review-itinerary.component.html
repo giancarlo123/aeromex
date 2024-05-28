@@ -16,8 +16,8 @@
   </div>
   <div class="IropReviewItinerary-body" [class.collapsed]="isCollapsed">
     <div class="IropReviewItinerary-dateLeave">
-      <span class="fs-24px lh-34px fw-regular">{{ 'Saliendo' | translate }}</span>
-      <span class="fs-36px lh-42px fw-regular">{{ 'Lun. 25 may.' }}</span>
+      <span class="fs-24px lh-34px fw-regular">{{ 'srIrops.reviewConfirm.departing' | translate }}</span>
+      <span class="fs-36px lh-42px fw-regular">{{ departing | localizedDate: 'EEE. dd MMM.' }}</span>
     </div>
     <div class="IropReviewItinerary-route">
       <app-am-flight-itinerary
@@ -26,8 +26,8 @@
       ></app-am-flight-itinerary>
     </div>
     <div class="IropReviewItinerary-information">
-      <span class="fs-24px lh-30px fw-regular">{{ 'AM 223' }}</span>
-      <span class="fs-24px lh-30px fw-regular">{{ 'Sin escalas, 10h 40m' }}</span>
+      <span class="fs-24px lh-30px fw-regular">{{ flightNumber }}</span>
+      <span class="fs-24px lh-30px fw-regular">{{ 'srIrops.reviewConfirm.withOutScales' | translate }}, {{ '10h 40m' }}</span>
     </div>
   </div>
 </div>

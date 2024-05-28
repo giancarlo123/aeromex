@@ -1,6 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Reservation } from '@app/models';
-import { GlobalsService } from '@app/services/globals.service';
 
 @Component({
   selector: 'irop-review-itinerary',
@@ -13,16 +11,27 @@ export class IropReviewItineraryComponent implements OnInit {
   @Input() type;
 
   isCollapsed: boolean = false;
-  reservation: Reservation;
   segments: any;
+  flightSegment: any;
+  departing: any;
 
   constructor(
-    private _globalService: GlobalsService
   ) { }
 
   ngOnInit() {
-    this.reservation = this._globalService.getReservation();
-    this.segments = this.reservation.flightSummary.segments;
+    //this.reservation = this._globalService.getReservation();
+    //this.segments = this.reservation.flightSummary.segments;
+    console.log('segments --- ', this.leg?._collection[0]?.segments);
+    
+    this.segments = this.leg?._collection[0]?.segments;
+    this.flightSegment = this.segments?._collection[0];
+    this.departing = this.flightSegment?.departureDateTime;
+  }
+
+  get flightNumber() {
+    const operatingCarrier = this.flightSegment?.operatingCarrier;
+    const operatingFlightCode = this.flightSegment?.operatingFlightCode;
+    return operatingCarrier + " " + operatingFlightCode;
   }
 
   toggleCollapse() {

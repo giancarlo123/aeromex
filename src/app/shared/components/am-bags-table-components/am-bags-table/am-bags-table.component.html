@@ -38,7 +38,7 @@
             </am-bags-passenger>
           </div>
           <div *ngIf="hasRedeeme" class="td">
-            <am-bag-redeemed *ngIf="item.hasRedeeme"
+            <am-bag-redeemed
               [active]="item.hasRedeemed"
               (onRedeeme)="onRedeemed($event , item)"
             ></am-bag-redeemed>
