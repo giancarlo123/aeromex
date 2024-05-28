@@ -143,7 +143,6 @@ export class ChoosePassagersComponent implements OnInit {
 
   doContinue(): void {
     const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
-   const passangerCheckin =  passangerList.some(passenger => passenger.checkinStatus);
     console.log(passangerList);
     this._passengerService.setPassengerSelection(passangerList);
     this.apiService.updateCartInfo(this.global.getReservation(),passangerList).subscribe({
@@ -155,7 +154,7 @@ export class ChoosePassagersComponent implements OnInit {
             } else {
               this.router.navigate(['/pax/scanPassport']);
             }
-          } else if (this.navigateFlowInternational() && !passangerCheckin) {
+          } else if (this.navigateFlowInternational()) {
             this._passengerService.nextPageIntl();
           } else {
             this.navigate()
