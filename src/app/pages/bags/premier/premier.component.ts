@@ -171,8 +171,9 @@ export class PremierComponent implements OnInit {
             currency: acillary?.currency || undefined
           }
           passenger.bagStack.push(newAncillary);
-          passenger.bagStack = passenger.bagStack.filter(bags => bags.statusBag != StatusBag.REDEEMED)
+          passenger.bagStack = passenger.bagStack.filter(bags => bags.statusBag != StatusBag.REDEEMED);
           this._globalService.setPassenger(passenger);
+          this._bags.updateSelectBagsMiddleware(passenger);
           this.updateCartInfo();
         }
       },
