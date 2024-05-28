@@ -5,9 +5,9 @@
 
   </div>
   <div class="d-flex justify-content-center align-items-center mb-3 mt-3" *ngIf="firstSegment">
-    <div class="mx-2" *ngIf="firstSegment?.segment.departureDateTime">
-      <div class="fs-42px">{{ firstSegment.segment?.departureDateTime | date:'H:mm' }}</div>
-      <div class="fs-22px my-3">{{ firstSegment?.segment.departureAirport }}</div>
+    <div class="mx-2" *ngIf="firstSegment?.segment?.departureDateTime || firstSegment?.departureDateTime">
+      <div class="fs-42px">{{ firstSegment.segment?.departureDateTime || firstSegment?.departureDateTime | date:'H:mm' }}</div>
+      <div class="fs-22px my-3">{{ firstSegment?.segment?.departureAirport || firstSegment?.departureAirport }}</div>
     </div>
     <div class="mx-3">
       <div class="AMFlightInfo-seperatator">
@@ -33,8 +33,8 @@
       </div>
     </div>
     <div class="mx-2" *ngIf="lastSegment">
-      <div class="fs-42px">{{ lastSegment.segment?.estimatedArrivalTime || lastSegment.segment?.arrivalDateTime | date:'H:mm' }}</div>
-      <div class="fs-22px my-3">{{ lastSegment.segment?.arrivalAirport }}</div>
+      <div class="fs-42px">{{ lastSegment?.segment?.estimatedArrivalTime || lastSegment?.segment?.arrivalDateTime || lastSegment?.arrivalDateTime | date:'H:mm' }}</div>
+      <div class="fs-22px my-3">{{ lastSegment.segment?.arrivalAirport || lastSegment?.arrivalAirport }}</div>
     </div>
   </div>
 </div>
