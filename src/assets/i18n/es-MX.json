@@ -66,7 +66,7 @@
     "flightNotOperatedByAm": "Este vuelo no es operado por Aeroméxico. Solicita ayuda en un mostrador de",
     "flight": "Vuelo",
     "date": "Fecha",
-    "board": "Aborde",
+    "board": "Abordaje",
     "labelOnlyMexican": "Al terminar de utilizar el quiosco, deberás dirigirte con un agente ubicado cerca del mostrador para llenar un formato estadístico. Solo aplica para viajeros mexicanos.",
     "Duration": "Duración",
     "Hour": "hora,",
@@ -468,7 +468,7 @@
     "Basic": {
       "fareBasicBenefit": "Artículo personal y equipaje de mano de",
       "fareFamily": "Básica",
-      "fareBasicSeat": "Selección de siento regular con costo"
+      "fareBasicSeat": "Selección de asiento regular con costo"
     },
     "Classic": {
       "fareClassicBenefit": "Artículo personal y equipaje de mano de",
@@ -478,7 +478,7 @@
     "AMPlus": {
       "fareAMPlusBenefit": "Artículo personal y equipaje de mano de",
       "fareFamily": "AM Plus",
-      "fareAMPlusSeat": "Selección de siento AM Plus incluida"
+      "fareAMPlusSeat": "Selección de asiento AM Plus incluida"
     },
     "Premier": {
       "farePremierBenefit": "Artículo personal y equipaje de mano de",
