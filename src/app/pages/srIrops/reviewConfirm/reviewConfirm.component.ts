@@ -9,22 +9,25 @@ import { Reservation } from '@app/models';
   styleUrls: ['./reviewConfirm.component.scss']
 })
 export class ReviewConfirmComponent implements OnInit {
-  reservation: Reservation;
+  
+  fareChoices: any;
+  bookedTrip: any;
 
-  constructor(private _iropsService: IropsService,
+  constructor(
+    private _iropsService: IropsService,
     private _router: Router,
-    private _globalService: GlobalsService,) {
-    this.reservation = this._globalService.getReservation();
+  ) {
   }
 
   ngOnInit() {
-    this.reservation?.pnr
     console.log(this._iropsService.responseItinerary, ' *******************************')
+
+    this.fareChoices = this._iropsService?.responseItinerary?.fareChoices; // vuelo nuevo
+    this.bookedTrip = this._iropsService?.responseItinerary?.bookedTrip; // vuelo anterior
   }
 
   onContinue() {
-
-    // this._router.navigate(['/srIrops/reviewConfirm']);
+    console.log('fareChoices ', this.fareChoices, 'bookedTrip ', this.bookedTrip);
   }
 
   onBack() {
