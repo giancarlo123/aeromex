@@ -3,7 +3,7 @@ import { GlobalsService } from '@app/services/globals.service'
 import { IropsService } from '@app/services/irops.service';
 import { Router } from "@angular/router";
 import { Reservation } from '@app/models';
-import {CloudsService} from "@services/clouds.service";
+import { CloudsService } from "@services/clouds.service";
 
 @Component({
   selector: 'app-select-new-flight',
@@ -29,7 +29,6 @@ export class SelectNewFlightComponent implements OnInit {
     this.reservation = this._globalService.getReservation();
     this.departure = this.reservation.flightSummary.departureAirport;
     this.arrival = this.reservation.flightSummary.arrivalAirport;
-console.log('this._iropsService.pnrResponsethis._iropsService.pnrResponsethis._iropsService.pnrResponse ' , this._iropsService.pnrResponse)
     this._iropsService.getDetails(this._iropsService.pnrResponse)
       .subscribe(res => {
         this.selectFlight = res;
@@ -59,7 +58,14 @@ console.log('this._iropsService.pnrResponsethis._iropsService.pnrResponsethis._i
   onContinue() {
     console.log('selectedItem ', this.selectedItem);
     this._iropsService.flightSelect = this.selectedItem;
-    this._router.navigate(['/srIrops/reviewConfirm']);
+    this._iropsService.flightSelect.travelersCode = this._iropsService.pnrResponse.travelers
+    this._iropsService.flightSelect.typeFlightMarket = this.reservation?.flightSummary.marketFlight
+    this._iropsService.setItinerary(this._iropsService.pnrResponse, this._iropsService.flightSelect)
+      .subscribe(res => {
+        this._iropsService.responseItinerary = res;
+        this._cloudsService.hideClouds();
+        this._router.navigate(['/srIrops/reviewConfirm']);
+      });
   }
 
 }

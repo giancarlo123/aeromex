@@ -19,59 +19,11 @@ export class ReviewConfirmComponent implements OnInit {
 
   ngOnInit() {
     this.reservation?.pnr
-    console.log(' ******************************* ')
-    console.log(' this._iropsService.pnrResponse ', this._iropsService.pnrResponse)
-    console.log(' this._iropsService.flightSelect ', this._iropsService.flightSelect)
-    console.log(' ******************************* ')
-    this._iropsService.flightSelect.travelersCode = this._iropsService.pnrResponse.travelers
-    this._iropsService.flightSelect.typeFlightMarket = this.reservation?.flightSummary.marketFlight
-    // this._iropsService.flightSelect.marketingFlightCode = this._iropsService.flightSelect._collection[0].marketingFlightCode
-  }
-
-  generateBody() {
-    const body = {
-      fareChoices: {
-        "_meta": {
-          "class": "FareChoiceCollection"
-        },
-        "_collection": [
-          {
-            "_meta": {
-              "class": "FareChoice"
-            },
-            "segments": {
-              "legType": this._iropsService.flightSelect.legType,
-              "totalFlightTimeInMinutes": this._iropsService.flightSelect.totalFlightTimeInMinutes,
-              "legCode": this._iropsService.flightSelect.legCode,
-              "transferSegments": this._iropsService.flightSelect.transferSegments,
-              "selected": this._iropsService.flightSelect.selected,
-              "travelersCode": this._iropsService.flightSelect.travelersCode,
-              "typeFlightMarket": this._iropsService.flightSelect.typeFlightMarket,
-              "_collection": this._iropsService.flightSelect?._collection
-            },
-            "legFare": this._iropsService.flightSelect.fares._collection[0]
-
-          }
-        ],
-      },
-      "legType": this._iropsService.flightSelect.segments.legType,
-      "totalFlightTimeInMinutes": this._iropsService.flightSelect.segments.totalFlightTimeInMinutes,
-      "legCode": this._iropsService.flightSelect.segments.legCode,
-      "transferSegments": this._iropsService.flightSelect.segments.transferSegments,
-      "selected": this._iropsService.flightSelect.segments.selected,
-      "travelersCode": this._iropsService.flightSelect.travelersCode,
-      "typeFlightMarket": this._iropsService.flightSelect.typeFlightMarket
-    }
-    return body
+    console.log(this._iropsService.responseItinerary, ' *******************************')
   }
 
   onContinue() {
-    this._iropsService.putItinerary(this._iropsService.pnrResponse, this.generateBody())
-      .subscribe(res => {
-        console.log('responsee ', res)
-        // this.selectFlight = res;
-        // this._cloudsService.hideClouds();
-      });
+
     // this._router.navigate(['/srIrops/reviewConfirm']);
   }
 
