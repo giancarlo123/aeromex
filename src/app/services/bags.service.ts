@@ -5,10 +5,11 @@ import { Passenger, Reservation } from "@app/models";
 import { BagAncillarieInt, BagPassangerInt, IssueBagInt, IssueBagsDTO } from "@interfaces/*";
 import { BagMapper, CartMapper } from "@app/mappers";
 import { map } from "rxjs/operators";
-import { Observable } from "rxjs";
+import { Observable, Subject } from "rxjs";
 import { GlobalsService } from "@services/globals.service";
 import { ResponsePNRUdateInt } from "@app/interfaces/responsePNRUpdate.interface";
 import { CloudsService } from './clouds.service';
+import { StatusBag } from '@app/enums';
 
 @Injectable({
   providedIn: 'root'
@@ -17,6 +18,7 @@ export class BagsService {
   private url = environment.urlApi;
   private mapper = new BagMapper();
   private _issueBagTag: IssueBagInt;
+  updateTableGlobalStatus$ = new Subject<boolean>();
 
   constructor(
     private http: HttpClient,
@@ -54,6 +56,24 @@ export class BagsService {
           return this.mapper.mapRedeemBagDTOtoResponse(response, passenger.id)
         })
       )
+  }
+
+  updateSelectBagsMiddleware(passenger:Passenger){
+    const indexMiddlewareSelect = passenger.bagStack.findIndex(bag => bag.selected && !bag.used);
+    passenger.bagStack.forEach((bag,index)=>{
+      if(index < indexMiddlewareSelect && !bag.used){
+        bag.selected = true
+      }
+    });
+    this.updateTableGlobalStatusBags(true);
+  }
+
+  updateTableGlobalStatusBags(update:boolean){
+    this.updateTableGlobalStatus$.next(update);
+  }
+
+  getUpdateTableGlobalStatusBags(){
+    return this.updateTableGlobalStatus$.asObservable();
   }
 
 

@@ -1,16 +1,19 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import {TypeBagsWeight, FARES_FAMILY, StatusBag} from "@app/enums";
 import { BagAncillarieInt, BagPassangerInt, ExtrasBagsAncillarieInt } from '@app/interfaces';
 import { Passenger } from '@app/models';
+import { BagsService } from '@app/services/bags.service';
 import { Bags20kgOnlyWebAppModalComponent } from '@app/shared/modals/bags-20kg-only-web-app-modal/bags-20kg-only-web-app-modal.component';
+import { unsubscribe } from '@app/utils';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'am-bags-table',
   templateUrl: './am-bags-table.component.html',
   styleUrls: ['./am-bags-table.component.scss']
 })
-export class AmBagsTableComponent implements OnInit {
+export class AmBagsTableComponent implements OnInit, OnDestroy {
 
    // #region Vars input
    @Input() extraBags: BagAncillarieInt[]; //requerido
@@ -42,12 +45,20 @@ export class AmBagsTableComponent implements OnInit {
   StatusBag = StatusBag; //Enumeracion para usar en el html
   statusGlobalBags: StatusBag;
   totalAmountBags: number = 0;
+  subs: Array<Subscription> = [];
 
-  constructor(private modalService: NgbModal) {
-  }
+  constructor(
+    private modalService: NgbModal,
+    private _bagsServide: BagsService
+  ) {}
+
 
   ngOnInit(): void {
     this.initPage();
+  }
+
+  ngOnDestroy(): void {
+    unsubscribe(this.subs)
   }
 
   // #region Functions internals
@@ -55,7 +66,17 @@ export class AmBagsTableComponent implements OnInit {
     if(this.passengers){
       this.getStatusGlobalBags();
       this.getBagsPrePaid();
+      this.initSubscribe();
     }
+  }
+
+  initSubscribe(){
+    const subsUpdateGlobal = this._bagsServide.getUpdateTableGlobalStatusBags().subscribe(update=>{
+      if(update){
+        this.getStatusGlobalBags();
+      }
+    })
+    this.subs.push(subsUpdateGlobal)
   }
 
   getStatusGlobalBags(){
