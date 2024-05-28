@@ -324,9 +324,10 @@ export class GlobalsService {
 
   setTotalAncillariesPassengers(ancillaries: ExtrasBagsAncillarieInt) {
     if(ancillaries.extraBags?.length > 0){
-      const lengthExtraBags = ancillaries.extraBags.length - 1
-      const finalBag = ancillaries.extraBags[lengthExtraBags];
-      this.getPassengers().map(x=> x.totalBags = finalBag.order || 7)
+      const lengthExtraBags = ancillaries.extraBags.length
+      /*const lengthExtraBags = ancillaries.extraBags.length - 1
+      const finalBag = ancillaries.extraBags[lengthExtraBags];*/
+      this.getPassengers().map(x=> x.totalBags = lengthExtraBags || 7)
     }
   }
 
