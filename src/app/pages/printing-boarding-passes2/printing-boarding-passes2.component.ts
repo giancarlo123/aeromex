@@ -71,7 +71,7 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.flightSummary = this.reservation.flightSummary;
     this.skyPriority = this._passengerService.findPaxSkyPriority;
-    this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
+    this.fareFamily = this.reservation.flightSummary.fareFamily;
     this.dataBoardingPass = this._globalService.getBoardingPassPrinter() as BoardingPassResponseInt;
     this.getValueAvailabilityBagTag()
     this.apiLookupPNR(this.reservation.pnr);
