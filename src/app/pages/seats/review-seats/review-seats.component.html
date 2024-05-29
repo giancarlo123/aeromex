@@ -49,8 +49,12 @@
                 {{passenger.frequentFlyerProgramDisplayName | loyaltyPrograms }} : {{passenger.frequentFlyerNumber}}
               </p>
             </div>
+            <div class=" am-child-full align-items-right fs-24px content-text "
+              *ngIf="passenger.classificationPaxType == 'CHILD' && reservation?.segments?.length < 3">
+              {{ "passengerSelection.passengerButton.minor" | translate}}
+            </div>
             <div class=" am-child align-items-right fs-24px content-text"
-              *ngIf="passenger.classificationPaxType == 'CHILD'">
+              *ngIf="passenger.classificationPaxType == 'CHILD' && reservation?.segments?.length > 3">
               {{ "passengerSelection.passengerButton.minor" | translate}}
             </div>
           </div>

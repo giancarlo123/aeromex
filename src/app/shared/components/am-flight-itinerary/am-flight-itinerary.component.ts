@@ -15,12 +15,12 @@ export class AmFlightItineraryComponent implements OnInit {
   @Input() isDarkTheme: boolean = false;
   flightSummary: FlightSummary;
   reservation: Reservation;
-  segments:Array<BookedSegmentInt> = null;
+  segments:Array<any> = null;
   isNonStop: boolean = true;
   connections: string = ''
   time
-  firstSegment: BookedSegmentInt =  null;
-  lastSegment:  BookedSegmentInt = null;
+  firstSegment: any =  null;
+  lastSegment:  any = null;
   constructor(private global: GlobalsService) { }
 
   ngOnInit(): void {
