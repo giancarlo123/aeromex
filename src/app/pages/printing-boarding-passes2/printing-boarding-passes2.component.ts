@@ -11,7 +11,7 @@ import {BoardingPassResponseInt, ErrorInt, InfoWeatherInt} from "@interfaces/*";
 import {Subscription} from "rxjs";
 import {FARES_FAMILY} from "@app/enums";
 import {MessagesService} from "@services/messages.service";
-import {scheduleChange, unsubscribe} from "@app/utils";
+import {scheduleChange, unsubscribe, validateLimitBag} from "@app/utils";
 import {CodesError, TypesErrors} from "@enums/errors.enum";
 import {environment} from "@env/environment";
 import {AdminService} from "@services/admin.service";
@@ -129,7 +129,26 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
 
 
   onBags() {
-    if(this.hasBagsCarryon){
+    if (validateLimitBag(this._passengerService.getPassengerSelection())) {
+      this._messages.error({
+      },'',TypesErrors.LIMIT_BAGS, {
+        showButton: true,
+        buttonCopy: 'accept',
+        showIconImage: false,
+        colorFontButton: 'white-font',
+        backGroundButton:'search-bg',
+        sizeModal: 'lg',
+        fontWeightTitleError : '600',
+        image: '../../../../../assets/images/bags/limitBags.svg',
+      })
+        .finally(() =>{
+          this._router.navigate(['/']);
+        });
+
+      return
+    }
+    if(this.hasBagsCarryon)
+    {
       this._router.navigate(['/review-bags/bagSelectionCarryon']);
     }else{
       this.toBags();
