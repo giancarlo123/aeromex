@@ -6,7 +6,7 @@ export const environment = {
   cmsUrl: 'https://live-content-stage.pantheonsite.io',
   urlApi: 'https://rc-am-kiosk.amlab7.com/checkIn',
   /* WEB */
-  rlWeb: 'https://www.aeromexico.com/',
+  urlWeb: 'https://www.aeromexico.com/',
   /* API WEB */
   urlApiWeb: 'https://www.aeromexico.com/api/',
   cmsV2:  'https://www.aeromexico.com/',
