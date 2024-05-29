@@ -95,7 +95,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
 
   initPage() {
     this.reservation = this._globalService.getReservation();// pnrLookUp[0];
-    this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
+    this.fareFamily = this.reservation.flightSummary.fareFamily;
     this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.passengerSelected = this._passengerService.getPassengerSelectionbycarryon();
     this.passengerSelectedUse = this._passengerService.getPassengerSelection();

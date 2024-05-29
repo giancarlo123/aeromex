@@ -12,7 +12,7 @@ import { TypesErrors } from "@enums/errors.enum";
 import { Segment } from '@app/models/cart/segment.model';
 import { SelectSeatComponent } from "@app/pages/seats/select-seat/select-seat.component";
 import moment from "moment";
-import { PASSENGER_TYPE } from "@app/enums";
+import {PASSENGER_TYPE, SeatPassangerEstatus} from "@app/enums";
 import { SeatsService } from "@services/seats.service";
 
 @Component({
@@ -108,10 +108,12 @@ export class AmSeatPlaneComponent implements OnInit {
     }
 
     if (seat && seat?.choice.currency && seat.choice?.currency.base) {
+
       this.cost = seat.choice.currency.total
       this.type = seat.choice.type
-      if(this.validateBenefic()){
+      if(this.validateBenefit()){
         this.cost =  0
+        this.segmentSelected.seatMap[this.name].choice.currency2 = this.segmentSelected.seatMap[this.name].choice.currency
         delete this.segmentSelected.seatMap[this.name].choice.currency
       }
 
@@ -133,6 +135,7 @@ export class AmSeatPlaneComponent implements OnInit {
     this.currentPassenger = this._passengerService.getCurrentPassenger();
     let seatAsignated = this.generateSeatSelected();
 
+
     let seatName = ''
     // const oldSeat = this.segmentSelected.find(x=>{x.code})
     if (this.currentPassenger.seats.length > 0) {
@@ -152,7 +155,11 @@ export class AmSeatPlaneComponent implements OnInit {
     } else {
       this.currentPassenger.seats.push(seatAsignated)
     }
-    let dataPost = this.cartService.buildCartSeats(this.currentPassenger.id);
+    this.seatMap = this._globalService.getSeatMapSegmet();
+
+    const statusVal = seatAsignated.status == SeatPassangerEstatus.BENEFIT? false:true;
+
+    let dataPost = this.cartService.buildCartSeats(this.currentPassenger.id, this.reservation,statusVal);
     this.apiSeatSelect(seatName, dataPost)
 
 
@@ -190,7 +197,7 @@ export class AmSeatPlaneComponent implements OnInit {
       "code": this.segmentSelected.seatMap[this.name].code,
       "type": this.segmentSelected.seatMap[this.name].type,
       "currency": null,
-      "status": 0,
+      "status": SeatPassangerEstatus.NO_ASSIGNED,
       "paidSeat": false,
       "paymentDue": false,
       "segmentCode": this.selectedTrip.segmentCode,
@@ -199,13 +206,17 @@ export class AmSeatPlaneComponent implements OnInit {
     if (this.segmentSelected.seatMap[this.name].choice.currency != null) {
       seat.currency = this.segmentSelected.seatMap[this.name].choice.currency
       if (this.segmentSelected.seatMap[this.name].choice.currency.base) {
-        seat.status = 3
+        seat.status = SeatPassangerEstatus.PENDING_PAYMENT;
         seat.cost = this.segmentSelected.seatMap[this.name].choice.currency.total
         if (seat.cost == 0 || seat.cost == null) {
-          seat.status = 1
+          seat.status = SeatPassangerEstatus.ASSIGNED;
         }
       }
-    } else {
+    } else if(this.validateBenefit()){
+      seat.status = SeatPassangerEstatus.BENEFIT;
+      seat.currency = this.segmentSelected.seatMap[this.name].choice.currency2
+    }
+    else {
       seat.subjectToSeatSelectionFee = null
     }
     return seat
@@ -279,11 +290,20 @@ export class AmSeatPlaneComponent implements OnInit {
     }).finally(() => { });
   }
 
-  validateBenefic(){
+  validateBenefit(){
     let validate = false
+    const feeRequired = this.currentPassenger.seatBenefit?.feeRequired;
+    if(feeRequired){
+      if(this.classType == "AM_PLUS" && !feeRequired.amPlusUgrade){
+        validate = true;
+      }else if(this.classType == "PREFERRED" || this.classType == "EXIT_ROW" && !feeRequired.preferredUpgrade){
+        validate = true
+      }
+    }
+    /*
     if(this.currentPassenger.benefit?._collection?.[0]?.code == 'PLATINUM'){
       validate = true;
-    }
+    }*/
     return validate
   }
 }

@@ -42,6 +42,11 @@ export class PnrLookUpMapper {
                 pnrLookUp.corporateRecognition.companyLogo =  `${environment.cmsUrl}/sites/default/files/${pnrLookUp.corporateRecognition.spid}.png`
               }
             }
+
+            console.log('reservation ', reservation);
+
+            if (bookedLeg.iropEligibility) {
+            }
             reservation.segments = this.buildFlightSegments(cart, bookedLeg);
             reservation.passengers = this.buildPassengers(cart);
             //
@@ -101,7 +106,9 @@ export class PnrLookUpMapper {
   private static buildFlightSegments(cart: BookedTravelerCollectionInt, leg: BookedLegInt) {
     let segments: Segment[] = [];
     leg.segments?._collection?.forEach(segment => {
-      segments.push(new Segment({cart, segment:segment.segment}));
+      const newSegmet = new Segment({cart, segment:segment.segment});
+      newSegmet.iropEligibility ??= leg?.iropEligibility;
+      segments.push(newSegmet);
     })
     return segments;
   }
@@ -138,16 +145,20 @@ export class PnrLookUpMapper {
   }
 
   static mapBoardinPass(data: BoardingPassInt): {pectab: string, value: Array<string>, weatherInfo: WeatherDataInt} {
+    let weatherInfo = undefined;
+    if(data.dailyForecasts){
+      weatherInfo = {
+        unit: data.dailyForecasts.Temperature?.Maximum?.Unit,
+        minTemp: data.dailyForecasts.Temperature?.Minimum?.Value,
+        maxTemp: data.dailyForecasts.Temperature?.Maximum?.Value,
+        dayIcon: data.dailyForecasts.Day?.Icon,
+        nightIcon: data.dailyForecasts.Night?.Icon
+      }
+    }
     const boardinPasesInfo: {pectab: string, value: Array<string>, weatherInfo} = {
       pectab: data.pectabBoardingPassList[0].value,
       value: [],
-      weatherInfo: {
-        unit: data.dailyForecasts.Temperature.Maximum.Unit,
-        minTemp: data.dailyForecasts.Temperature.Minimum.Value,
-        maxTemp: data.dailyForecasts.Temperature.Maximum.Value,
-        dayIcon: data.dailyForecasts.Day.Icon,
-        nightIcon: data.dailyForecasts.Night.Icon
-      }
+      weatherInfo
     };
 
     for (const boardinPases of data._collection) {

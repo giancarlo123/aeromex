@@ -6,10 +6,13 @@ import { Passenger, Reservation } from '@app/models';
 import { Router } from '@angular/router';
 import { GlobalsService } from '@app/services/globals.service';
 import { TranslateService } from '@ngx-translate/core';
-import { TypeBagsWeight, StatusBag } from '@app/enums';
+import { TypeBagsWeight, StatusBag, GROUP_CODE } from '@app/enums';
 import { ApiService } from '@app/services/api.service';
-import { BagAncillarieInt } from '@app/interfaces';
+import { BagAncillarieInt, BagPassangerInt, ErrorInt } from '@app/interfaces';
 import { PassengerService } from '@app/services/passenger.service';
+import { BagsService } from '@app/services/bags.service';
+import { MessagesService } from '@app/services/messages.service';
+import { getUniqueId } from '@app/utils';
 
 @Component({
   selector: 'app-premier',
@@ -33,7 +36,9 @@ export class PremierComponent implements OnInit {
     private _globalService: GlobalsService,
     private _passengerService: PassengerService,
     private _traslateService: TranslateService,
-    private _apiService: ApiService
+    private _apiService: ApiService,
+    private _bags: BagsService,
+    private _messages: MessagesService,
     ) {
       this.readParameter();
     }
@@ -125,6 +130,9 @@ export class PremierComponent implements OnInit {
     });
   }
 
+  getBagByPassenger(passenger) {
+    return !!(passenger.bagStack.find(bag => bag.used || bag.statusBag === StatusBag.REDEEMED_APPLIED || bag.statusBag === StatusBag.PAID))
+  }
   //#endregion Functions internals
 
   //#region Apis
@@ -136,6 +144,60 @@ export class PremierComponent implements OnInit {
       this.extraBags = res.extraBags;
     });
   }
+
+  private bagRedeem(passenger: Passenger, cartId: string, extraAncillaries: BagAncillarieInt[], tierLevel: string, legCode: string) {
+    this._bags.bagRedeem(passenger, cartId, extraAncillaries, tierLevel, legCode).subscribe({
+      next: (res) => {
+        const warning = res.warning;
+        if (warning) {
+          this._messages.error({ error: (warning as ErrorInt) }, warning.code, '', { showButton: true, })
+        } else {
+          let [acillary] = extraAncillaries;
+          let newAncillary: BagPassangerInt = {
+            idBag: getUniqueId(4),
+            commercialName: acillary?.commercialName || '',
+            emdConsummedAtIssuance: '',
+            legCode: '',
+            quantity: 1,
+            order: acillary.order,
+            used: false,
+            groupCode: GROUP_CODE.BAGS,
+            selected: true,
+            type: acillary?.type || '',
+            rficSubcode: '',
+            typeBagWeight: TypeBagsWeight._25KG,
+            paid: false,
+            statusBag: StatusBag.REDEEMED_APPLIED,
+            currency: acillary?.currency || undefined
+          }
+          passenger.bagStack.push(newAncillary);
+          passenger.bagStack = passenger.bagStack.filter(bags => bags.statusBag != StatusBag.REDEEMED);
+          this._globalService.setPassenger(passenger);
+          this._bags.updateSelectBagsMiddleware(passenger);
+          this.updateCartInfo();
+        }
+      },
+      error: (error) => {
+        this._messages.error({ error: (error as ErrorInt) }, error.code, error.msg, { showButton: true, }).finally(() => {
+          this._router.navigate(['/home']);
+        })
+      },
+      complete: () => {
+      }
+    })
+  }
+
+  updateCartInfo() {
+    this._apiService.updateCartInfo(this.reservation, this.passengerSelected).subscribe({
+      next: value => { },
+      error: (error) => {
+        this._messages.error({ error: (error as ErrorInt) }, error.code, error.msg, { showButton: true, }).finally(() => {
+          this._router.navigate(['/home']);
+        })
+      },
+      complete: () => { }
+    });
+  }
   //#endregion Apis
 
   //#region Events
@@ -144,6 +206,48 @@ export class PremierComponent implements OnInit {
     this.totalAmountBags = data?.totalAmountBags || 0;
     this.currencyCodeBags = data?.currencyCodeBags;
     this.bagsToPay = this.totalAmountBags > 0;
+  }
+
+  onRedeem({ event, passenger }) {
+    const validate = this.getBagByPassenger(passenger);
+    if (validate) {
+      this._messages.error({
+        typesError: null,
+        error: {
+          error: {
+            code: '',
+            actionable: '',
+            uuid: '',
+            msg: 'El usuario no tiene permiso para redimir'
+          },
+          statusText: '',
+          message: 'El usuario no tiene permiso para redimir',
+          msg: 'El usuario no tiene permiso para redimir',
+          status: '500',
+          code: '',
+          uuid: '',
+        }
+      }, '',
+        'El usuario no tiene permoso para redimir', {
+        backgroundColorModal: 'am-light',
+        showButton: true,
+        showIconImage: true,
+        buttonCopy: 'errorMsj.msj.button',
+        colorFontButton: 'white-font',
+        backGroundButton: 'search-bg',
+        fontWeightTitleError: '600'
+      })
+    }
+    else {
+      const flightSummary = this.reservation.flightSummary;
+      this.bagRedeem(
+        passenger,
+        flightSummary.cartId,
+        this.extraBags,
+        passenger.benefitCode,
+        flightSummary.legCode
+      )
+    }
   }
 
   onBack() {

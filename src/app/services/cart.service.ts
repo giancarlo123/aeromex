@@ -351,7 +351,7 @@ export class CartService {
     return postData;
   }
 
-  buildCartSeats(idPassenger,add = true): CartRequestPNRInt {
+  buildCartSeats(idPassenger,reservation,add = true): CartRequestPNRInt {
     const passengers = this._passengerService.getPassengerSelection();
     this.selectedTrip = this._globalService.getSelectedTrip();
     let bookedsCartInts = [];
@@ -366,7 +366,7 @@ export class CartService {
             seatSelectionFee: null,
             seat: {
               _meta : {class : 'SeatChoiceUpsell'},
-              code : add ? seat.code : null,
+              code : add ?  seat.code : null,
               type: seat.type,
               currency: add ?  seat.currency : null
             }
@@ -374,12 +374,18 @@ export class CartService {
           if(seat.status == SeatPassangerEstatus.ASSIGNED || seat.status == SeatPassangerEstatus.NO_ASSIGNED){
             segmentChoiceCartInt.seat._meta = {class : 'SeatChoice'}
             segmentChoiceCartInt.seat.subjectToSeatSelectionFee = false
+            segmentChoiceCartInt.seat.code = seat.code
             delete segmentChoiceCartInt.seat.currency
+          }
+          if(seat.status == SeatPassangerEstatus.BENEFIT ){
+            segmentChoiceCartInt.seat.code = seat.code
+            segmentChoiceCartInt.seat.currency = seat.currency
           }
           segmentChoices._collection.push(segmentChoiceCartInt);
         }
       }
       if(add){
+
         segmentChoices = passenger.id == idPassenger?segmentChoices: null
       }
       const bookedCartInts: BookedCartInt = {
@@ -394,9 +400,9 @@ export class CartService {
 
       bookedsCartInts.push(bookedCartInts);
     }
-
+    const cartId = reservation.apiCart.cartId;
     let postData: CartRequestPNRInt = {
-      cartId: null,
+      cartId: cartId,
       travelerInfo: {
         _collection: bookedsCartInts,
         _meta: { class: 'BookedTravelerCollection' }
@@ -490,7 +496,7 @@ export class CartService {
   removeSeatsToCart(){
     //Generacion de buildCart para actualizacion de carrito a nivel de api
     let cartRequest: CartRequestPNRInt;
-    cartRequest = this.buildCartSeats(undefined,false);
+    cartRequest = this.buildCartSeats(undefined, this._globalService.getReservation() ,false);
     //Se quitan los asientos a nivel de memoria para limpiar el carrito
     const passengers = this._passengerService.getPassengerSelection();
     passengers.forEach(passenger=> {

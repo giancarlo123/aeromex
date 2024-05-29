@@ -5,7 +5,8 @@ import {
   BookedSegmentInt,
   BookedTravelerCollectionInt,
   SegmentInt,
-  Segments
+  Segments,
+  iropEligibilityInt
 } from "@interfaces/*";
 
 export class FlightSummary {
@@ -48,6 +49,7 @@ export class FlightSummary {
   unpaidAncillaries: AncillaryInt[];
   bookingCabin: string;
   flightStatus: FLIGHT_STATUS;
+  iropEligibility: iropEligibilityInt;
 
   constructor(cart: BookedTravelerCollectionInt, leg: BookedLegInt, kioskLocation: string) {
     const premierFares = ['J', 'F', 'C', 'D', 'I', 'Z', 'O'];
@@ -158,13 +160,24 @@ export class FlightSummary {
         this.arrivalCity = this.getCityName(this.arrivalAirport);
         this.operatingCarrier = firstSegment.operatingCarrier;
         this.fareFamily = firstSegment.fareFamily;
+        
         if (!firstSegment.fareFamily) {
-          if (premierFares.indexOf(firstSegment.bookingClass) > -1) {
+          const {bookingClass} = firstSegment;
+          if (premierFares.indexOf(bookingClass) > -1) {
             this.fareFamily = FARES_FAMILY.PREMIER;
+          }else if(bookingClass?.toLocaleUpperCase() === "W"){
+            this.fareFamily = FARES_FAMILY.AMPLUS;
+          }else if(bookingClass?.toLocaleUpperCase() === "V"){
+            this.fareFamily = FARES_FAMILY.BASIC;
+          }else{
+            this.fareFamily = FARES_FAMILY.CLASSIC
           }
-
         }
-
+        segments._collection.forEach(element => {
+          element.segment.iropEligibility = leg.iropEligibility
+          /* if (leg.iropEligibility) {
+          } */
+        });
         this.segments = segments;
       }
 

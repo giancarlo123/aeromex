@@ -163,7 +163,6 @@ export interface FreeBagAllowanceByCardList {
 }
 
 export interface SeatBenefit{
-
   feeRequired: FeeSeat;
   feeDiscounted: FeeSeat;
   reason: string;
@@ -217,116 +216,6 @@ export interface TaxDetails {
 export interface FeeSeat {
   seatSelection: boolean
   amPlusUgrade: boolean
-  preferredUpgrade: boolean
-
-}
-
-/**
-
- * endRegion Benefit
-
- */
-
-export interface BagBenefitItem{
-  title: string;
-  desc: string;
-  code: string;
-  count: number;
-}
-
-export interface Benefit {
-  _meta: Meta;
-  _collection: TierBenefit[];
-}
-
-export interface TierBenefit {
-  bagBenefit: BagBenefit;
-  bagBenefitCobrand: BagBenefitCobrand;
-  code: string;
-  legCodeBenefits: any;
-  seatBenefits: SeatBenefit;
-}
-
-export interface BagBenefit {
-
-  _meta: Meta;
-
-  freeBagAllowance: FreeBagAllowance;
-
-  legCode: string;
-
-  description: string;
-
-  reason: string;
-
-}
-
-export interface FreeBagAllowance{
-
-  personal: number;
-
-  carryOn: number;
-
-  carryOnWeightKG: any;
-
-  carryOnWeightLB: any;
-
-  checked: number;
-
-  checkedWeightCollection: any[];
-
-  carryOnWeightCollection: any[];
-
-  allowSaleBags: boolean;
-
-}
-
-export interface BagBenefitCobrand {
-
-  _meta: Meta;
-
-  reason: string;
-
-  legCode: string;
-
-  description: string;
-
-  freeBagAllowanceByCardList: FreeBagAllowanceByCardList[];
-
-}
-
-export interface FreeBagAllowanceByCardList {
-
-  cobrandCode: string;
-
-  description: string;
-
-  personal: number;
-
-  carryOn: number;
-
-  checked: number;
-
-  checkedWeightCollection: any[];
-
-}
-
-export interface SeatBenefit{
-
-  feeRequired: FeeSeat;
-
-  feeDiscounted: FeeSeat;
-
-  reason: string;
-
-}
-
-export interface FeeSeat {
-
-  seatSelection: boolean
-
-  amPlusUgrade: boolean
-
   preferredUpgrade: boolean
 
 }
@@ -671,44 +560,45 @@ export interface Segments {
 
 export interface BookedLegInt {
     _meta: Meta;
-    estimatedDepartureTime: Date;
-    scheduledDepartureTime: Date;
-    boardingTime: string;
-    remainingTimeToBoard: number;
-    boardingTerminal: string;
-    boardingGate: string;
-    cabin?: any;
-    isChangeAvailable: boolean;
-    flightStatus: string;
-    checkinStatus: CHECKIN_STATUS;
-    originalCheckinStatus: string;
-    manageStatus: string;
-    segments: Segments;
-    domestic: boolean;
-    carryOn: boolean;
-    standByReservation: boolean;
-    upgradeReservation: boolean;
     applyForUpgrade: boolean;
-    showUpgradeList: boolean;
-    groundHandled: boolean;
-    closedForEarlyChk: boolean;
-    priorityReservation: boolean;
-    onStandByList: boolean;
-    onUpgradeList: boolean;
-    paxOnStandByList: number;
-    paxOnUpgradeList: number;
-    standByListPaxLimit: number;
+    boardingGate: string;
+    boardingTerminal: string;
+    boardingTime: string;
+    cabin?: any;
+    carryOn: boolean;
     checkInRestrictedByStandbyConstraint: boolean;
-    regionKey: REGION_KEY;
-    marketFlight: MARKET_FLIGHT;
-    seatSelectionType: string;
+    checkinStatus: CHECKIN_STATUS;
+    closedForEarlyChk: boolean;
+    domestic: boolean;
+    estimatedDepartureTime: Date;
     firstBagPolicyType?: any;
+    flightStatus: string;
+    groundHandled: boolean;
+    isChangeAvailable: boolean;
+    isGroundedReservation: boolean;
+    iropEligibility: iropEligibilityInt;
     itineraryPartType: string;
     lookUpTime: number;
-    isGroundedReservation: boolean;
-    seamlessCheckin: boolean;
+    manageStatus: string;
+    marketFlight: MARKET_FLIGHT;
+    onStandByList: boolean;
+    onUpgradeList: boolean;
     operatingHandler?: any;
+    originalCheckinStatus: string;
     ovsReservation: boolean;
+    paxOnStandByList: number;
+    paxOnUpgradeList: number;
+    priorityReservation: boolean;
+    regionKey: REGION_KEY;
+    remainingTimeToBoard: number;
+    scheduledDepartureTime: Date;
+    seamlessCheckin: boolean;
+    seatSelectionType: string;
+    segments: Segments;
+    showUpgradeList: boolean;
+    standByListPaxLimit: number;
+    standByReservation: boolean;
+    upgradeReservation: boolean;
 }
 
 export interface Legs {

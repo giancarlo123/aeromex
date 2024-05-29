@@ -11,7 +11,7 @@ import {BoardingPassResponseInt, ErrorInt, InfoWeatherInt} from "@interfaces/*";
 import {Subscription} from "rxjs";
 import {FARES_FAMILY} from "@app/enums";
 import {MessagesService} from "@services/messages.service";
-import {scheduleChange, unsubscribe} from "@app/utils";
+import {scheduleChange, unsubscribe, validateLimitBag} from "@app/utils";
 import {CodesError, TypesErrors} from "@enums/errors.enum";
 import {environment} from "@env/environment";
 import {AdminService} from "@services/admin.service";
@@ -71,7 +71,7 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.flightSummary = this.reservation.flightSummary;
     this.skyPriority = this._passengerService.findPaxSkyPriority;
-    this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
+    this.fareFamily = this.reservation.flightSummary.fareFamily;
     this.dataBoardingPass = this._globalService.getBoardingPassPrinter() as BoardingPassResponseInt;
     this.getValueAvailabilityBagTag()
     this.apiLookupPNR(this.reservation.pnr);
@@ -89,6 +89,15 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
   successLookUpPnr(lookUp: Reservation[]) {
     this.reservation = lookUp[0];
     this._passengerService.updateSelectionsPassenger(lookUp);
+  }
+
+  onImprint() {
+    this._router.navigate(['/printingBoardinPasses']);
+  }
+
+  toBags() {
+    const url = this._globalService.hasPremierBags() ? "/review-bags/bagsPremier" : "/review-bags/bagSelection";
+    this._router.navigate([url]);
   }
 
   //#endregion Functions internals
@@ -117,14 +126,32 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
     this.subs.push(suscribeMember);
   }
 
-  onImprint() {
-    this._router.navigate(['/printingBoardinPasses']);
-  }
+
+
   onBags() {
-    if(this.hasBagsCarryon){
+    if (validateLimitBag(this._passengerService.getPassengerSelection())) {
+      this._messages.error({
+      },'',TypesErrors.LIMIT_BAGS, {
+        showButton: true,
+        buttonCopy: 'accept',
+        showIconImage: false,
+        colorFontButton: 'white-font',
+        backGroundButton:'search-bg',
+        sizeModal: 'lg',
+        fontWeightTitleError : '600',
+        image: '../../../../../assets/images/bags/limitBags.svg',
+      })
+        .finally(() =>{
+          this._router.navigate(['/']);
+        });
+
+      return
+    }
+    if(this.hasBagsCarryon)
+    {
       this._router.navigate(['/review-bags/bagSelectionCarryon']);
     }else{
-      this._router.navigate(['/review-bags/bagSelection']);
+      this.toBags();
     }
   }
 

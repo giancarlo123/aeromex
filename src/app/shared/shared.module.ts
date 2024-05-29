@@ -92,6 +92,7 @@ import {AmFlightStatusPipe} from "@pipes/am-flight-status.pipe";
 import { BannerIropsFlightInfoComponent } from './components/banner-irops-flight-info/banner-irops-flight-info.component';
 import { AmButtonCalendarComponent } from './components/am-button-calendar/am-button-calendar.component';
 import { ModalDisclaimerUSPersonComponent } from './modals/modal-disclaimer-usperson/modal-disclaimer-usperson.component';
+import { ModalNoticeCanadaComponent } from './modals/modal-canada/modal-canada.component';
 import { FlightDetailModalComponent } from './modals/flight-detail-modal/flight-detail-modal.component';
 import { IropReviewItineraryComponent } from './components/srIrops/irop-review-itinerary/irop-review-itinerary.component';
 import { AmFlightSelectItineraryComponent } from './components/am-flight-select-itinerary/am-flight-select-itinerary.component';
@@ -188,6 +189,7 @@ import { AmFlightSelectItineraryComponent } from './components/am-flight-select-
     BannerIropsFlightInfoComponent,
     AmButtonCalendarComponent,
     ModalDisclaimerUSPersonComponent,
+    ModalNoticeCanadaComponent,
     IropReviewItineraryComponent,
     FlightDetailModalComponent,
     SeatUbicationPipe,
@@ -280,6 +282,7 @@ import { AmFlightSelectItineraryComponent } from './components/am-flight-select-
         BannerIropsFlightInfoComponent,
         AmButtonCalendarComponent,
       ModalDisclaimerUSPersonComponent,
+      ModalNoticeCanadaComponent,
       FlightDetailModalComponent,
       IropReviewItineraryComponent,
       SeatUbicationPipe,

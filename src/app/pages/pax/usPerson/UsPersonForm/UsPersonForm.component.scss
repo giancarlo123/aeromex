@@ -107,6 +107,9 @@
     align-items: center;
     display: flex;
 
+  .labelespaciado{
+    margin-right: 20px;
+  }
     .checkmark {
         background: $white;
         height: 32px;
@@ -170,4 +173,6 @@
     width: 290px;
     height: 70px;
   }
+
+
 }

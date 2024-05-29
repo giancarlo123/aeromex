@@ -23,6 +23,8 @@ import moment from "moment";
 import { IropsService } from '@app/services/irops.service';
 import { PassengerService } from '@app/services/passenger.service';
 import { InternationFlow } from "@app/models/internationFlow.model";
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalNoticeCanadaComponent } from '@app/shared/modals/modal-canada/modal-canada.component'
 @Component({
   standalone: true,
   selector: 'app-flight-info',
@@ -68,6 +70,7 @@ export class FlightInfoComponent implements OnInit {
     private seatsServ: SeatsService,
     private _iropsServ: IropsService,
     private _passengerService: PassengerService,
+    private modalService: NgbModal,
   ) { }
 
   ngOnInit(): void {
@@ -85,7 +88,6 @@ export class FlightInfoComponent implements OnInit {
   }
 
   preparePage() {
-
     // obtenemos el trip seleccionado
     this.selectedTrip = this.global.getSelectedTrip();
     this.reservation = this.global.reservation;
@@ -97,6 +99,17 @@ export class FlightInfoComponent implements OnInit {
     // obtenemos lenguaje
     // this.language = this.traslateService.currentLang;
     //obtenemos los aeropuertos
+    
+    if (this.validateShowModalNoticeCanada(this.flightSummary,this.reservation.passengers) ) {
+      const modalRef = this.modalService.open(ModalNoticeCanadaComponent,{
+        fullscreen: true,
+        centered: true,
+        keyboard: false,
+        backdrop: false,
+        windowClass: 'modal-canada'
+      })
+    }
+
     let arrival = Airports.findAriportByCode(this.flightSummary.arrivalAirport);
     if (arrival) {
       this.titleDest = arrival.es_MX;
@@ -175,7 +188,6 @@ export class FlightInfoComponent implements OnInit {
 
     return boardingTime ? times : null;
   }
-
 
   getDateAbordingSeg() {
 
@@ -311,6 +323,19 @@ export class FlightInfoComponent implements OnInit {
 
   get validateBannerIrops() {
     return this.showBannerIrops && !this.hasFlightStatus && !this.showFooter;
+  }
+
+  validateShowModalNoticeCanada(flightSummary,passengers = []) {
+    let hasPaxCanada = true;
+    let airport = Airports.findAriportByCode(flightSummary?.arrivalAirport);
+    let airportCanada = airport && airport.country3 === "CAN";
+    const passagersLenght= passengers.length;
+    const passagersFilter = passengers.filter(pax => pax.checkinStatus).length;
+    const hasCheckin = passagersLenght == passagersFilter;
+    if (hasCheckin) {
+      hasPaxCanada = this.findPaxMexInternationalDestinatination(passengers);
+    }
+    return airportCanada && hasPaxCanada && flightSummary.flightStatus !== 'FLOWN';
   }
 
   validateShowBannerFrontDesk(passengers, flightSummary) {

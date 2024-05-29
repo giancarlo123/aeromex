@@ -12,7 +12,7 @@ import { ATBPrinterDeviceService } from "@services/devices";
 import { CodesError, TypesErrors } from '@app/enums/errors.enum';
 import { Subscription} from 'rxjs';
 import { MessagesService } from '@app/services/messages.service';
-import {scheduleChange, unsubscribe, isNight} from '@app/utils';
+import {scheduleChange, unsubscribe, isNight, validateLimitBag} from '@app/utils';
 import { FARES_FAMILY } from '@app/enums';
 import {environment} from "@env/environment";
 import {AdminService} from "@services/admin.service";
@@ -80,7 +80,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
     this.reservation = this._globalService.getReservation();
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.flightSummary = this.reservation.flightSummary;
-    this.fareFamily = this._globalService.getSelectedTrip().fareFamily;
+    this.fareFamily = this.reservation.flightSummary.fareFamily;
     this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.dataBoardingPass = this._globalService.getBoardingPassPrinter() as BoardingPassResponseInt;
     console.log('[dataBoardingPass]', this.dataBoardingPass);
@@ -185,6 +185,24 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   }
 
   onBags() {
+    if (validateLimitBag(this._passengerService.getPassengerSelection())) {
+      this.message.error({
+      },'',TypesErrors.LIMIT_BAGS, {
+        showButton: true,
+        buttonCopy: 'accept',
+        showIconImage: false,
+        colorFontButton: 'white-font',
+        backGroundButton:'search-bg',
+        sizeModal: 'lg',
+        fontWeightTitleError : '600',
+        image: '../../../../../assets/images/bags/limitBags.svg',
+      })
+        .finally(() =>{
+          this._router.navigate(['/']);
+        });
+
+      return
+    }
     const url = this._globalService.hasPremierBags() ? "/review-bags/bagsPremier" : "/review-bags/bagSelection";
     this._router.navigate([url]);
   }

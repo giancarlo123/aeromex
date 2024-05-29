@@ -1,7 +1,7 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
-import { Observable, map ,throwError} from 'rxjs';
+import { Observable, map, throwError } from 'rxjs';
 import { CloudsService } from './clouds.service';
 import { catchError } from 'rxjs/operators';
 import { IropsMapper } from '@app/mappers';
@@ -16,6 +16,7 @@ export class IropsService {
   iropCartID: string;
   listFlights: any;
   flightSelect: any;
+  responseItinerary: any
 
   private _pnrResponse: {
     'cartId': string,
@@ -26,7 +27,7 @@ export class IropsService {
     'store': string,
     'language': string
   }
-  constructor(private http: HttpClient,private _cloudsService: CloudsService) { }
+  constructor(private http: HttpClient, private _cloudsService: CloudsService) { }
 
   getPNR(pnr: string, lastName: string): Observable<any> {
     this._cloudsService.showClouds();
@@ -45,12 +46,45 @@ export class IropsService {
     return this.http.get(`${this.urlIrops}/fare/exchange/detailed?cartId=${pnr.cartId}&multi-city=${pnr.multiCity}&city-pair-dates=${pnr.cityPairDates}&travelers=${pnr.travelers}&exchangeType=${pnr.exchangeType}&isSDC=true&store=${pnr.store}&language=${pnr.language}&pos=web`)
       .pipe(
         map(response => {
-         // this._cloudsService.hideClouds();
+          // this._cloudsService.hideClouds();
           return IropsMapper.flights(response);
         }), catchError(this.handlerError.bind(this))
       );
   }
 
+
+  setItinerary(pnr: any, body: any): Observable<any> {
+    const timeOfRequest = new Date().getTime().toString();
+    const p = {
+
+      exchangeType: pnr.exchangeType,
+      timeOfRequest,
+      pos: 'kiosk',
+      store: 'MX',
+      overrideTsa: 'true',
+      overrideDocv: 'true',
+      kioskId: 'ATOMEXK01',
+      uiVersion: '4.5.19-109',
+      languageUI: 'es_MX',
+      location: 'MEX',
+      currency: 'MXN',
+      paymentEnabled: 'true',
+      'multi-city': pnr.multiCity,
+      travelers: pnr.travelers,
+      market: body.market
+    };
+
+    const params = new HttpParams({ fromObject: p });
+    this._cloudsService.showClouds();
+
+    return this.http.put<any>(`${this.urlIrops}/cart/exchange/itinerary/${pnr.cartId}`, IropsMapper.mapSelectedRequest(body), { params })
+      .pipe(
+        map(response => {
+          this._cloudsService.hideClouds();
+          return response;
+        }), catchError(this.handlerError.bind(this))
+      );
+  }
 
 
   set pnrResponse(data: any) {
