@@ -66,10 +66,10 @@ export class AmBagsTableComponent implements OnInit, OnDestroy {
   // #region Functions internals
   initPage(){
     if(this.passengers){
+      this.isDomestic = this.reservation?.flightSummary?.isDomestic
       this.getStatusGlobalBags();
       this.getBagsPrePaid();
       this.initSubscribe();
-      this.isDomestic = this.reservation.flightSummary.isDomestic
     }
   }
 

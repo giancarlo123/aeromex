@@ -71,10 +71,6 @@ export class BagSelectionComponent implements OnInit {
     this.getAncillaries();
   }
 
-  getStateGlobal() {
-
-  }
-
   get textContinue() {
     return (this.bagsToPay || this.hasBagsCarryon || this.hasSeatToPay) ? 'footer.continue' : (this._passengerService.hasPassengerToCheckIn ? 'footer.Check-in' : 'footer.continue')
   }

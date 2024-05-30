@@ -491,13 +491,16 @@ export class Passenger {
   }
 
   //Función que se usa al momento de aumentar una maleta en el contador de la columna de 25kg y anexar el ancillary correspondiente
-  public onPlus25kg(count: number, extrasBags: BagAncillarieInt[],isDomestic:boolean) {
+  public onPlus25kg(count: number, extrasBags: BagAncillarieInt[], isDomestic:boolean) {
     const countBagsIncludeOthers = this.bagStack.filter(x => x.typeBagWeight != TypeBagsWeight._25KG && x.statusBag == StatusBag.INCLUDE)?.length || 0;
     const countBagsUsed = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._25KG && x.used)?.length || 0;
     let bags = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._25KG && !x.used && x.statusBag != StatusBag.REDEEMED);
     bags.map((x, index) => { if (index < count) { x.selected = true } });//se colocan las maletas seleccionadas como seleccionadas XD
     if(count > bags.length){//count > bags.length indica que hay maletas que anexar por pagar
       let order = count + countBagsIncludeOthers + countBagsUsed;//se toma el contador q trae mas las maletas incluidas de otro pesaje y las maletas usadas
+      if(this.hasInfant  && !isDomestic){//si tiene infante y es un vuelo internacional, se descuenta la maleta incluida del infante
+        order -= 1;
+      }
       const extraBags = extrasBags.find(x=> x.order == order)
       this.addBagToPay(TypeBagsWeight._25KG, extraBags);
     }
@@ -535,7 +538,7 @@ export class Passenger {
       const bags25Kg = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._25KG)?.length || 0;
       const bagsRedeemed = this.bagStack.filter(x => x.typeBagWeight == bagWeight && x.statusBag == StatusBag.REDEEMED && !x.used)?.length || 0;
       const bagsInclude = this.bagStack.filter(x => x.typeBagWeight == bagWeight && x.statusBag == StatusBag.INCLUDE)?.length || 0;
-      if((bags25Kg - bagsRedeemed) == 7) return false //temporal hasta q salga lo de menor (quitar esto cuando se haga lo de menor)
+      //if((bags25Kg - bagsRedeemed) == 7) return false //temporal hasta q salga lo de menor (quitar esto cuando se haga lo de menor)
       return (totalBags - (bags25Kg - bagsRedeemed - bagsInclude)) > 0;
     } else if (bagWeight == TypeBagsWeight._32KG) {
       const totalBags32kgNotSelect = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._32KG && !x.used)?.length;
