@@ -128,10 +128,12 @@ export class FlightInfoComponent implements OnInit {
 
     // this.selectedTrip.segment.stops.length > 0
     setTimeout(() => {
-      this.showFooter = true;
       this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary);
       this.hasFlightStatus = this.flightStatus;
       this.showBannerIrops = validateIropsBanner(this.flightSummary.segments._collection);
+      if (!this.showBannerIrops && !this.hasFlightStatus) {
+        this.showFooter = true;
+      }
     }, 2000);
 
   }
