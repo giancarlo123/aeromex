@@ -491,7 +491,7 @@ export class Passenger {
   }
 
   //Función que se usa al momento de aumentar una maleta en el contador de la columna de 25kg y anexar el ancillary correspondiente
-  public onPlus25kg(count: number, extrasBags: BagAncillarieInt[]) {
+  public onPlus25kg(count: number, extrasBags: BagAncillarieInt[],isDomestic:boolean) {
     const countBagsIncludeOthers = this.bagStack.filter(x => x.typeBagWeight != TypeBagsWeight._25KG && x.statusBag == StatusBag.INCLUDE)?.length || 0;
     const countBagsUsed = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._25KG && x.used)?.length || 0;
     let bags = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._25KG && !x.used && x.statusBag != StatusBag.REDEEMED);
