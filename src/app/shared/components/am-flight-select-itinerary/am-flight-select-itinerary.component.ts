@@ -17,10 +17,16 @@ export class AmFlightSelectItineraryComponent implements OnInit {
   firstSegment: any = null;
   lastSegment: any = null;
   msj;
-
+  flightSeg:any
   constructor( private newFlight: SelectNewFlightComponent) { }
 
   ngOnInit(): void {
+    this.flight.segments._collection.forEach(element => {
+      element.type = 'irops'
+      element.segment = element
+    });
+    this.flightSeg =  this.flight
+    this.flightSeg.segments.type = 'irops'
     if (this.flight.segments._collection?.length) {
       this.flight = this.flight
     }
