@@ -1,8 +1,8 @@
-import {Component, Input, OnInit} from '@angular/core';
-import {BookedSegmentInt, SegmentInt, Segments} from "@interfaces/*";
-import {Segment} from "@models/cart/segment.model";
-import {FlightSummary, Reservation} from "@app/models";
-import {GlobalsService} from "@services/globals.service";
+import { Component, Input, OnInit } from '@angular/core';
+import { BookedSegmentInt, SegmentInt, Segments } from "@interfaces/*";
+import { Segment } from "@models/cart/segment.model";
+import { FlightSummary, Reservation } from "@app/models";
+import { GlobalsService } from "@services/globals.service";
 
 @Component({
   selector: 'app-am-flight-itinerary',
@@ -15,17 +15,21 @@ export class AmFlightItineraryComponent implements OnInit {
   @Input() isDarkTheme: boolean = false;
   flightSummary: FlightSummary;
   reservation: Reservation;
-  segments:Array<any> = null;
+  segments: Array<any> = null;
   isNonStop: boolean = true;
   connections: string = ''
   time
-  firstSegment: any =  null;
-  lastSegment:  any = null;
+  showDurationF: boolean = false;
+  firstSegment: any = null;
+  lastSegment: any = null;
   constructor(private global: GlobalsService) { }
 
   ngOnInit(): void {
     let hours: number = 0;
     let minutes: number = 0
+    if (this.segmentsModel?.type == 'irops') {
+      this.showDurationF = true
+    }
     this.segments = this.segmentsModel._collection;
     //this.segments = this.flightSummary.segments._collection;
     this.isNonStop = this.segmentsModel.legType === 'NON-STOP';
@@ -33,17 +37,17 @@ export class AmFlightItineraryComponent implements OnInit {
     const totalFlightTimeInHours = Number((this.segmentsModel.totalFlightTimeInMinutes / 60).toFixed(1));
     hours = Math.floor(totalFlightTimeInHours);
     minutes = Number(this.segmentsModel.totalFlightTimeInMinutes) % 60;
-    this.time = `${ hours ? hours + ' h' : ''} ${ minutes ? minutes + ' m' : ''}`
+    this.time = `${hours ? hours + ' h' : ''} ${minutes ? minutes + ' m' : ''}`
 
     this.firstSegment = this.segments[0];
     //this.lastSegment = this.segments.reverse()[0];
     const last = this.segments.length
-    this.lastSegment = this.segments[last-1];
+    this.lastSegment = this.segments[last - 1];
   }
 
   private get connectionCities(): string {
-    const filter = this.segments.filter((p,j)=> j > 0 );
-    const map = filter.map( (m) =>  m.segment.departureAirport);
+    const filter = this.segments.filter((p, j) => j > 0);
+    const map = filter.map((m) => m.segment.departureAirport);
     return map?.join(", ") ?? "";
   }
 

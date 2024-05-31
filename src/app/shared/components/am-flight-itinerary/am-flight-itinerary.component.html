@@ -1,5 +1,5 @@
 <div class="AMFlightInfo-segment">
-  <div class="text-center opacity-50 fs-22px mb-4" *ngIf="showDuration">
+  <div class="text-center opacity-50 fs-22px mb-4 am-visible" *ngIf="showDuration">
     <!-- TODO: Falta  saber como obtener esto -->
     <span> {{ 'flightInfo.Duration' | translate }} - {{  time }}</span>
 
@@ -9,7 +9,7 @@
       <div class="fs-42px">{{ firstSegment.segment?.departureDateTime || firstSegment?.departureDateTime | date:'H:mm' }}</div>
       <div class="fs-22px my-3">{{ firstSegment?.segment?.departureAirport || firstSegment?.departureAirport }}</div>
     </div>
-    <div class="mx-3">
+    <div class="mx-3" [ngClass]="{ 'mx-3-3k': showDurationF }">
       <div class="AMFlightInfo-seperatator">
         <div class="AMFlightInfo-cirle-dot" [ngClass]="{ 'AMFlightInfo-cirle-dot--dark': isDarkTheme }"></div>
 
@@ -29,7 +29,7 @@
 
       </div>
       <div class="text-center fs-22px" *ngIf="!isNonStop">
-        {{ connections }}
+        {{ connections }}  <span *ngIf="showDurationF"> {{ 'flightInfo.Duration' | translate }} - {{  time }}</span>
       </div>
     </div>
     <div class="mx-2" *ngIf="lastSegment">
