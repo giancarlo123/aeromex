@@ -51,7 +51,7 @@ export class AmFlightSelectItineraryComponent implements OnInit {
     if (this.isNonStop) {
       this.msj = 'srIrops.reviewConfirm.withOutScales'
     } else {
-      this.msj = this.connections + this.time
+      this.msj = 'srIrops.connecting' // this.connections + this.time
     }
   }
 
