@@ -1,5 +1,5 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import { Router } from '@angular/router';
+import {Router} from '@angular/router';
 import {BoardingPassResponseInt, ErrorInt, InfoWeatherInt} from '@app/interfaces';
 import { Airports, FlightSummary, Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
@@ -12,11 +12,12 @@ import { ATBPrinterDeviceService } from "@services/devices";
 import { CodesError, TypesErrors } from '@app/enums/errors.enum';
 import { Subscription} from 'rxjs';
 import { MessagesService } from '@app/services/messages.service';
-import {scheduleChange, unsubscribe, isNight, validateLimitBag} from '@app/utils';
+import {scheduleChange, unsubscribe, messageParamsGeneric, isNight, validateLimitBag} from '@app/utils';
 import { FARES_FAMILY } from '@app/enums';
 import {environment} from "@env/environment";
 import {AdminService} from "@services/admin.service";
 import {PnrLookUpMapper} from "@app/mappers";
+
 @Component({
   standalone: true,
   selector: 'app-printing-boarding-passes',
@@ -144,6 +145,9 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
     this.reservation = this._globalService.getReservation();
     this._apiService.updateCartInfo(this.reservation, this.passengerSelected).subscribe({
       next: response => {
+      },
+      error: (error: ErrorInt) => {
+        this.message.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {})
       }
     });
   }
@@ -161,7 +165,8 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
         if (error?.error?.code == CodesError.RESERVATION_PNR_NOT_FOUND) {
           this.message.error({ error: error },error?.error?.code,'',{})
         } else {
-          this.message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
+          this.message.error({ typesError: TypesErrors.RESERVATION_NOT_FOUND }, error.code, TypesErrors.RESERVATION_NOT_FOUND, messageParamsGeneric ).finally(() => {})
+          // this._messages.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
         }
       },
       complete: () => {

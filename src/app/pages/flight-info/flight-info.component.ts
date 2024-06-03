@@ -240,6 +240,7 @@ export class FlightInfoComponent implements OnInit {
       },
       error: (error: ErrorInt) => {
         this.messages.errorMessage({ title: error.error.code, text: error.error.msg })
+
       },
       complete() { }
     });
