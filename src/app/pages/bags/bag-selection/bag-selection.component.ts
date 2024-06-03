@@ -80,7 +80,7 @@ export class BagSelectionComponent implements OnInit {
   }
 
   get hasBags20Kg() {
-    const existsBags = this.passengerSelected.find(x => x.bagStack.find(bag => bag.typeBagWeight == TypeBagsWeight._20KG));
+    const existsBags = this.passengerSelected.find(x => x.bagStack.find(bag => bag.typeBagWeight == TypeBagsWeight._20KG && !bag.used));
     return existsBags ? true : false;
   }
 

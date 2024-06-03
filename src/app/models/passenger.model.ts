@@ -494,10 +494,11 @@ export class Passenger {
   public onPlus25kg(count: number, extrasBags: BagAncillarieInt[], isDomestic:boolean) {
     const countBagsIncludeOthers = this.bagStack.filter(x => x.typeBagWeight != TypeBagsWeight._25KG && x.statusBag == StatusBag.INCLUDE)?.length || 0;
     const countBagsUsed = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._25KG && x.used)?.length || 0;
+    const countBags20kg= this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._20KG)?.length || 0;
     let bags = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._25KG && !x.used && x.statusBag != StatusBag.REDEEMED);
     bags.map((x, index) => { if (index < count) { x.selected = true } });//se colocan las maletas seleccionadas como seleccionadas XD
     if(count > bags.length){//count > bags.length indica que hay maletas que anexar por pagar
-      let order = count + countBagsIncludeOthers + countBagsUsed;//se toma el contador q trae mas las maletas incluidas de otro pesaje y las maletas usadas
+      let order = count + countBagsIncludeOthers + countBagsUsed + countBags20kg;//se toma el contador q trae mas las maletas incluidas de otro pesaje y las maletas usadas
       if(this.hasInfant  && !isDomestic){//si tiene infante y es un vuelo internacional, se descuenta la maleta incluida del infante
         order -= 1;
       }
@@ -536,10 +537,11 @@ export class Passenger {
       return this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._20KG && !x.used && x.selected == false)?.length > 0;
     } else if (bagWeight == TypeBagsWeight._25KG) {
       const bags25Kg = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._25KG)?.length || 0;
+      const bags20Kg = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._20KG)?.length || 0;
       const bagsRedeemed = this.bagStack.filter(x => x.typeBagWeight == bagWeight && x.statusBag == StatusBag.REDEEMED && !x.used)?.length || 0;
       const bagsInclude = this.bagStack.filter(x => x.typeBagWeight == bagWeight && x.statusBag == StatusBag.INCLUDE)?.length || 0;
       //if((bags25Kg - bagsRedeemed) == 7) return false //temporal hasta q salga lo de menor (quitar esto cuando se haga lo de menor)
-      return (totalBags - (bags25Kg - bagsRedeemed - bagsInclude)) > 0;
+      return (totalBags - (bags25Kg - bagsRedeemed - bagsInclude) - bags20Kg) > 0;
     } else if (bagWeight == TypeBagsWeight._32KG) {
       const totalBags32kgNotSelect = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._32KG && !x.used)?.length;
       const totalBags32kgSelect = this.bagStack.filter(x => x.typeBagWeight == TypeBagsWeight._32KG && !x.used && x.selected)?.length;
