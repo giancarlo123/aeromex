@@ -9,6 +9,7 @@ import { GlobalsService } from '@app/services/globals.service';
 import { TranslateService } from '@ngx-translate/core';
 import {PassengerService} from "@services/passenger.service";
 import { MessagesService } from '@app/services/messages.service';
+import {messageParamsGeneric} from "@app/utils";
 
 @Component({
   selector: 'app-bag-selection-carryon',
@@ -92,7 +93,7 @@ export class BagSelectionCarryonComponent implements OnInit {
           },
             warning.code,
             '',
-            { showButton: true }
+            messageParamsGeneric
           ).finally(() => {
             this._router.navigate(['/home']);
           })
@@ -117,7 +118,9 @@ export class BagSelectionCarryonComponent implements OnInit {
         }
       },
       complete: ()=>{},
-      error: (error)=>{}
+      error: (error)=>{
+        this._message.error({error}, error?.error?.code,'', messageParamsGeneric)
+      }
     });
   }
 

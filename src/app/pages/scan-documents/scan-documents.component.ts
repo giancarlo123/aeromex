@@ -12,7 +12,7 @@ import { MessagesService } from '@app/services/messages.service';
 import { CodesErrorDestination, TypesErrors } from '@app/enums/errors.enum';
 import { ErrorInt, PassportInfoInt } from '@app/interfaces';
 import { Segment } from '@app/models/cart/segment.model';
-import { unsubscribe, validatePNR } from '@app/utils';
+import {messageParamsGeneric, unsubscribe, validatePNR} from '@app/utils';
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import { AdminService } from '@app/services/admin.service';
 
@@ -85,9 +85,12 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     if (this.typeDocument = DocumentTypeScan.PASSPORT) {
       const passportSub = this._passportReaderServ.listen().subscribe({
         next: (passportInfo) => { this.successReadPassport(passportInfo) },
-        error: (err) => {
+        error: (error: ErrorInt) => {
           //this._messages.errorMessage({ title: 'Errror', text: err.toString(), typesError: TypesErrors.PP_SCAN_FAIL })
-          this._messages.errorMessage({ title: err.error.code, text: err.error.msg })
+          // this._messages.errorMessage({ title: err.error.code, text: err.error.msg })
+          this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
+            // this.router.navigate(['/home']);
+          });
         }
       });
       this.subs.push(passportSub);
@@ -131,7 +134,9 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
         this._barcodeServ.disable();
       },
       error: (error: ErrorInt) => {
-        this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
+        this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
+          // this.router.navigate(['/home']);
+        });
       },
     })
   }
@@ -146,7 +151,9 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
         if(this.isCodeError(error?.error?.code)) {
           this._messages.errorMessageDestination({error})
         } else {
-          this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
+          this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
+            // this.router.navigate(['/home']);
+          });
         }
       },
       complete() { }

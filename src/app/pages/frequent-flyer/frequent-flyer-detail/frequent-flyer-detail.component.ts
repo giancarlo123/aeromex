@@ -11,6 +11,7 @@ import { MessagesService } from '@app/services/messages.service';
 import {ResponsePNRUdateInt} from "@app/interfaces/responsePNRUpdate.interface";
 import { TimerEnum } from '@app/enums/timer.enum';
 import { TypesErrors } from '@app/enums/errors.enum';
+import { messageParamsGeneric } from '@utils/constants/errors'
 
 @Component({
   selector: 'app-frequent-flyer-detail',
@@ -88,16 +89,14 @@ export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
           console.log('[updateFrequentFlyerNumber]',res);
           // this.router.navigate(['/frequent-flyer'])
           let [warning] = res._warnings._collection;
- 
+
           if (warning) {
             this._message.error({
                 error: (warning as ErrorInt)
               },
               warning.code,
               TypesErrors.FREQUENT_FLIER_ERROR,
-              {
-                showButton: true,
-              }
+              messageParamsGeneric
             ).finally(() => {
               if (warning?.actionable === "FIX") {
                 this.passenger.frequentFlyerNumber = '';
@@ -116,8 +115,9 @@ export class FrequentFlyerDetailComponent implements OnInit, OnDestroy {
 
         },
         error: (error: ErrorInt) => {
-          //this._message.error({error,}, () => {})
-          //this._message.error({error:error},error?.error?.code,()=>{});
+          this._message.error({ error: (error as ErrorInt) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
+            this.router.navigate(['/home']);
+          });
         },
         complete: () => {
 
