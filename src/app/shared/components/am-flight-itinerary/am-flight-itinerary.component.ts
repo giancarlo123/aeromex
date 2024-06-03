@@ -37,6 +37,7 @@ export class AmFlightItineraryComponent implements OnInit {
       this.showDurationF = true
     }
     this.segments = this.segmentsModel._collection;
+    console.log(this.segments , ' ksdjsdsdsdsdsdsdsdsdsdsd')
     //this.segments = this.flightSummary.segments._collection;
     this.isNonStop = this.segmentsModel.legType === 'NON-STOP';
     this.connections = this.connectionCities;
