@@ -31,6 +31,7 @@ export class AmFlightItineraryComponent implements OnInit {
       this.showDurationF = true
     }
     this.segments = this.segmentsModel._collection;
+    console.log(this.segments , ' ksdjsdsdsdsdsdsdsdsdsdsd')
     //this.segments = this.flightSummary.segments._collection;
     this.isNonStop = this.segmentsModel.legType === 'NON-STOP';
     this.connections = this.connectionCities;
@@ -47,6 +48,7 @@ export class AmFlightItineraryComponent implements OnInit {
 
   private get connectionCities(): string {
     const filter = this.segments.filter((p, j) => j > 0);
+    console.log(filter, ' asdlkjlsjkldfskj')
     const map = filter.map((m) => m.segment.departureAirport);
     return map?.join(", ") ?? "";
   }

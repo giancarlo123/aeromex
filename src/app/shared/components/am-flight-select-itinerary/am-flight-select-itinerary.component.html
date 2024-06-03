@@ -25,7 +25,7 @@
       {{ firstSegment?.arrivalAirport }}
     </span>
   </div> -->
-  <app-am-flight-itinerary [segments]="flightSeg.segments" [showDuration]="false"
+  <app-am-flight-itinerary [segments]="flightSeg.segments" [showDuration]="false" class="am-itinerary"
       ></app-am-flight-itinerary>
   <div class="SelectNewFlight-routeFlight" *ngIf="msj == 'srIrops.reviewConfirm.withOutScales'">
     <span class="fs-32px lh-32px fw-regular d-flex gap-2">
@@ -37,10 +37,10 @@
   </div>
   <div class="SelectNewFlight-routeFlight fw-regular"  *ngIf="msj != 'srIrops.reviewConfirm.withOutScales'">
     <span class="fs-32px lh-32px  d-flex gap-2">
-      {{ firstSegment.aircraftType }}
+      {{ firstSegment.aircraftType }} <span *ngIf="lastSegment.aircraftType != undefined">, {{lastSegment.aircraftType}}</span>
     </span>
     <span class="fs-24px lh-32px fw-regular  text-am-white">
-      {{ msj }}
+     {{segments.length -1}} {{ msj | translate  }} {{this.time}}
     </span>
   </div>
   <button class="am-close" (click)="activeContinue(flight)"

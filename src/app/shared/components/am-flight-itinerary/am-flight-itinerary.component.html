@@ -28,8 +28,8 @@
         <div class="AMFlightInfo-cirle-dot" [ngClass]="{ 'AMFlightInfo-cirle-dot--dark': isDarkTheme }"></div>
 
       </div>
-      <div class="text-center fs-22px" *ngIf="!isNonStop">
-        {{ connections }}  <span *ngIf="showDurationF"> {{ 'flightInfo.Duration' | translate }} - {{  time }}</span>
+      <div class="text-center fs-22px" *ngIf="!isNonStop" [ngClass]="{ 'am-label': showDurationF }">
+        {{ connections }}  <span *ngIf="showDurationF">   {{  time }}</span>
       </div>
     </div>
     <div class="mx-2" *ngIf="lastSegment">
