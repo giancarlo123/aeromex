@@ -94,6 +94,12 @@ function msToTime(duration) {
   };
 }
 
+function convertMinutes(minutes) {
+  const hours = Math.floor(minutes / 60);
+  const restMinutes = minutes % 60;
+  return `${hours}h ${restMinutes}m`;
+}
+
 function parseTime(departureDateTime, arrivalDateTime) {
   const splitDeparture = departureDateTime.split('T');
   const splitArrival = arrivalDateTime.split('T');
@@ -140,6 +146,7 @@ export {
   validateIropsBanner,
   getTime,
   calculateTimeFlight,
+  convertMinutes,
   parseTime,
   getSegmentDepartureDate,
   getSegmentArrivalDate,

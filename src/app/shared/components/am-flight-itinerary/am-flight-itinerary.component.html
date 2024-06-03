@@ -7,9 +7,9 @@
   <div class="d-flex justify-content-center align-items-center mb-3 mt-3" *ngIf="firstSegment">
     <div class="mx-2" *ngIf="firstSegment?.segment?.departureDateTime || firstSegment?.departureDateTime">
       <div class="fs-42px">{{ firstSegment.segment?.departureDateTime || firstSegment?.departureDateTime | date:'H:mm' }}</div>
-      <div class="fs-22px my-3">{{ firstSegment?.segment?.departureAirport || firstSegment?.departureAirport }}</div>
+      <div class="fs-22px my-3">{{ departureAirport }}</div>
     </div>
-    <div class="mx-3" [ngClass]="{ 'mx-3-3k': showDurationF }">
+    <div class="mx-3" [ngClass]="{ 'mx-3-3k': segmentsModel?.type == 'irops' }">
       <div class="AMFlightInfo-seperatator">
         <div class="AMFlightInfo-cirle-dot" [ngClass]="{ 'AMFlightInfo-cirle-dot--dark': isDarkTheme }"></div>
 
@@ -17,7 +17,7 @@
           <div class="AMFlightInfo-line" [ngClass]="{ 'AMFlightInfo-line--dark': isDarkTheme }">
               <span
                 class="AMFlightInfo-circle-conexion"
-                *ngIf="!isNonStop"
+                *ngIf="!isNonStop && hasConnect.length > 0"
                 [ngClass]="{ 'AMFlightInfo-circle-conexion--dark': isDarkTheme }"
               >
                 {{ segments.length -1 }}
@@ -28,13 +28,16 @@
         <div class="AMFlightInfo-cirle-dot" [ngClass]="{ 'AMFlightInfo-cirle-dot--dark': isDarkTheme }"></div>
 
       </div>
-      <div class="text-center fs-22px" *ngIf="!isNonStop" [ngClass]="{ 'am-label': showDurationF }">
-        {{ connections }}  <span *ngIf="showDurationF">   {{  time }}</span>
+      <div class="text-center fs-22px" *ngIf="!isNonStop">
+        {{ connections }} 
+        <span *ngIf="hasConnect.length == 1">
+          <span *ngIf="timeConnecting.hours > 0">{{ timeConnecting.hours }}h</span> {{ timeConnecting.minutes }}m
+        </span>
       </div>
     </div>
     <div class="mx-2" *ngIf="lastSegment">
-      <div class="fs-42px">{{ lastSegment?.segment?.estimatedArrivalTime || lastSegment?.segment?.arrivalDateTime || lastSegment?.arrivalDateTime | date:'H:mm' }}</div>
-      <div class="fs-22px my-3">{{ lastSegment.segment?.arrivalAirport || lastSegment?.arrivalAirport }}</div>
+      <div class="fs-42px">{{ lastSegment?.segment?.arrivalDateTime || lastSegment?.arrivalDateTime || lastSegment?.segment?.estimatedArrivalTime | date:'H:mm' }}</div>
+      <div class="fs-22px my-3">{{ arrivalAirport }}</div>
     </div>
   </div>
 </div>
