@@ -22,7 +22,6 @@ export class AmFlightItineraryComponent implements OnInit {
   connections: string = ''
   timeConnecting
   time
-  showDurationF: boolean = false;
   firstSegment: any = null;
   lastSegment: any = null;
   departureAirport: string;
@@ -33,11 +32,8 @@ export class AmFlightItineraryComponent implements OnInit {
   ngOnInit(): void {
     let hours: number = 0;
     let minutes: number = 0
-    if (this.segmentsModel?.type == 'irops') {
-      this.showDurationF = true
-    }
+
     this.segments = this.segmentsModel._collection;
-    console.log(this.segments , ' ksdjsdsdsdsdsdsdsdsdsdsd')
     //this.segments = this.flightSummary.segments._collection;
     this.isNonStop = this.segmentsModel.legType === 'NON-STOP';
     this.connections = this.connectionCities;
@@ -52,7 +48,8 @@ export class AmFlightItineraryComponent implements OnInit {
     this.lastSegment = this.segments[last - 1];
 
     this.departureAirport = this.firstSegment?.segment?.departureAirport || this.firstSegment?.departureAirport;
-    this.arrivalAirport = this.lastSegment.segment?.arrivalAirport || this.lastSegment?.arrivalAirport
+    this.arrivalAirport = this.lastSegment.segment?.arrivalAirport || this.lastSegment?.arrivalAirport;
+    
     if (this.hasConnect.length == 1) {
       this.timeConnecting = calculateTimeFlight(
         this.firstSegment?.segment?.arrivalDateTime || this.firstSegment?.arrivalDateTime,
