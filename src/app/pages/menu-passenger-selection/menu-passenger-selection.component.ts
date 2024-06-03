@@ -14,7 +14,7 @@ import {ATBPrinterDeviceService} from "@services/devices";
 import {BoardingPassResponseInt, ErrorInt} from "@interfaces/*";
 import {PassengerService} from "@services/passenger.service";
 import {CartService} from '@app/services/cart.service';
-import {scheduleChange, validateLimitBag} from "@app/utils";
+import {messageParamsGeneric, scheduleChange, validateLimitBag} from "@app/utils";
 import {MessagesService} from "@services/messages.service";
 import {TypesErrors} from "@enums/errors.enum";
 import { TimerEnum } from '@app/enums/timer.enum';
@@ -94,11 +94,9 @@ export class MenuPassengerSelectionComponent implements OnInit {
     this._apiService.reprintBoardingPasses(postData).subscribe({
       next: this.toBoardingPassesSuccess.bind(this),
       error: (error: ErrorInt)=>{
-        this._messages.error({error}, error.code, '', {
-          showButton: true,
-          buttonCopy: 'accept',
-          colorFontButton: "white-font"
-        }).then(()=>{});
+        this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
+          // this.router.navigate(['/home']);
+        });
       }
     })
   }
@@ -158,7 +156,11 @@ export class MenuPassengerSelectionComponent implements OnInit {
             break;
         }
       },
-      error(error: any) {},
+      error: (error: ErrorInt) =>{
+        this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
+          // this.router.navigate(['/home']);
+        });
+      },
       complete: () => { },
     })
   }

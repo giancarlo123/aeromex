@@ -13,9 +13,9 @@ import { PassengerService } from '@app/services/passenger.service';
 import { PAX_TYPE } from '@app/enums';
 import { AdminService } from "@services/admin.service";
 import { TimerEnum } from '@app/enums/timer.enum';
-import { messages } from '@utils/constants/messagesWarnings'
+import { messages, messageParamsGeneric } from "@app/utils"
 import { TranslateService } from '@ngx-translate/core';
-import { AdminDataInt } from '@app/interfaces';
+import {AdminDataInt, ErrorInt} from '@app/interfaces';
 import { UrlService } from '@app/services/url.service';
 @Component({
   standalone: true,
@@ -58,7 +58,8 @@ export class ChoosePassagersComponent implements OnInit {
     private _passengerService: PassengerService,
     private adminService: AdminService,
     private _translateService: TranslateService,
-    private _urlService: UrlService
+    private _urlService: UrlService,
+
   ) { }
 
   ngOnInit(): void {
@@ -147,7 +148,13 @@ export class ChoosePassagersComponent implements OnInit {
     console.log(passangerList);
     this._passengerService.setPassengerSelection(passangerList);
     this.apiService.updateCartInfo(this.global.getReservation(),passangerList).subscribe({
-      next: value => {
+      next: (value: any) => {
+        if(value?._warnings._collection && value?._warnings._collection.length > 0) {
+          const [warning] = value._warnings._collection;
+          if (warning) {
+            this.messages.error({ error: (warning as ErrorInt) }, warning.code, '', messageParamsGeneric)
+          }
+        }
         if (passangerList.length) {
           if (this.navigateToDocv()) {
             if (this.hasPassengerToCheckIn) {
@@ -162,7 +169,10 @@ export class ChoosePassagersComponent implements OnInit {
           }
         }
       },
-      error: err => {
+      error: error => {
+        this.messages.error({ error: (error as ErrorInt) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
+          // this.router.navigate(['/home']);
+        });
       },
       complete: () => {
       }
