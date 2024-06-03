@@ -29,9 +29,9 @@
       <span class="fs-24px lh-30px fw-regular">{{ flightNumber }}</span>
       <span class="fs-24px lh-30px fw-regular">
         <span *ngIf="isNonStop">{{ 'srIrops.reviewConfirm.withOutScales' | translate }}</span>
-        <span *ngIf="!isNonStop">{{ 'srIrops.connecting' | translate }}</span>
-        <span *ngIf="!isNonStop">{{ 'srIrops.connectings' | translate }}</span>
-        <span>, {{ '10h 40m' }}</span><!-- tiempo total de vuelo -->
+        <span *ngIf="!isNonStop && connecting == 1">{{ connecting }} {{ 'srIrops.connecting' | translate }}</span>
+        <span *ngIf="!isNonStop && connecting > 1">{{ connecting }} {{ 'srIrops.connectings' | translate }}</span>
+        <span>, {{ totalTime }}</span><!-- tiempo total de vuelo -->
       </span>
     </div>
   </div>

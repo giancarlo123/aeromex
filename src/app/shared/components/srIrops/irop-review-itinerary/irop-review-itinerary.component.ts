@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { join } from 'path';
+import { convertMinutes } from '@app/utils/functions/srIrops';
 
 @Component({
   selector: 'irop-review-itinerary',
@@ -17,20 +17,23 @@ export class IropReviewItineraryComponent implements OnInit {
   departing: any;
   isNonStop: boolean;
   flightNumber: string;
+  connecting: number;
+  totalTime: string;
 
   constructor(
   ) { }
 
   ngOnInit() {
-    console.log('leg --- ', this.leg);
-    
     this.segments = this.leg?._collection[0]?.segments;
 
     this.flightSegment = this.segments?._collection[0];
     this.departing = this.flightSegment?.departureDateTime;
 
+
     this.isNonStop = this.nonStop;
     this.flightNumber = this.fNumber;
+    this.connecting = this.segments?._collection.length - 1;
+    this.totalTime = this.calcTotalTimeFlying;
   }
 
   get nonStop() {
@@ -44,6 +47,16 @@ export class IropReviewItineraryComponent implements OnInit {
 
       return `${operatingCarrier} ${operatingFlightCode}`;
     }).join(', ');
+  }
+
+  get calcTotalTimeFlying() {
+    let time = 0;
+    
+    this.segments._collection.forEach((seg) => {
+      time += seg?.flightDurationInMinutes;
+    });
+
+    return convertMinutes(time);
   }
 
   toggleCollapse() {
