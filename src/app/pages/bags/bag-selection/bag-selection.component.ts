@@ -12,7 +12,7 @@ import { AdminService } from "@services/admin.service";
 import { PassengerService } from "@services/passenger.service";
 import { BagsService } from "@services/bags.service";
 import { MessagesService } from "@services/messages.service";
-import { getUniqueId } from "@app/utils";
+import {getUniqueId, messageParamsGeneric} from "@app/utils";
 import { TimerEnum } from '@app/enums/timer.enum';
 import { TypesErrors } from '@app/enums/errors.enum';
 import { error } from 'console';
@@ -195,8 +195,8 @@ export class BagSelectionComponent implements OnInit {
   reemplaceBagsPendingIncludeReedeem(){//funcion temporal para reemplazar el comportamiento de CERT, que le da prioridad a documentar maletas
     //incluidas o remedidas en caso de dejar maletas por documentar en este estado, al momento de pasar a la vista de pesaje.
     this.passengerSelected?.forEach(passenger=>{
-      let bagsPending = passenger?.bagStack.filter(bag=> 
-        (bag.statusBag == StatusBag.INCLUDE || bag.statusBag == StatusBag.REDEEMED) 
+      let bagsPending = passenger?.bagStack.filter(bag=>
+        (bag.statusBag == StatusBag.INCLUDE || bag.statusBag == StatusBag.REDEEMED)
         && (!bag.used && !bag.selected));
         let bagsRemove = passenger?.bagStack.filter(bag=> bag.statusBag == StatusBag.PAID && bag.selected)
         if(bagsPending?.length > 0 && bagsRemove?.length > 0){
@@ -221,7 +221,15 @@ export class BagSelectionComponent implements OnInit {
       },
       complete: () => {
       },
-      error: (error) => { }
+      error: (error: ErrorInt) => {
+        this._messages.error({
+            error: (error)
+          },
+          error.code,
+          null,
+          messageParamsGeneric
+        )
+      }
     });
   }
 
@@ -254,7 +262,7 @@ export class BagSelectionComponent implements OnInit {
             },
               warning.code,
               null,
-              { showButton: true,buttonCopy: 'accept' }
+              messageParamsGeneric
             ).finally(() => {
               this._router.navigate(['/home']);
             })
@@ -333,7 +341,7 @@ export class BagSelectionComponent implements OnInit {
       error: (error) => {
         this._messages.error({ error: (error as ErrorInt) }, error.code, error.msg, { showButton: true, }).finally(() => {
           this._router.navigate(['/home']);
-        })
+        });
       },
       complete: () => {
       }

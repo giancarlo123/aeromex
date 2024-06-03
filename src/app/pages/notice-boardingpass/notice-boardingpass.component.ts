@@ -13,6 +13,7 @@ import {SeatMap} from "@models/seatMap.model";
 import {ApiService} from "@services/api.service";
 import {PassengerService} from "@services/passenger.service";
 import { TimerEnum } from '@app/enums/timer.enum';
+import {messageParamsGeneric} from "@app/utils";
 
 @Component({
   selector: 'app-notice-boardingpass',
@@ -43,7 +44,7 @@ export class NoticeBoardingpassComponent implements OnInit{
     private traslateService: TranslateService,
     private airportsService: AirportsService,
     private global: GlobalsService,
-    private messages: MessagesService,
+    private _messages: MessagesService,
     private seatsServ: SeatsService,
     private _router: Router,
     private _globalService: GlobalsService,
@@ -63,7 +64,9 @@ export class NoticeBoardingpassComponent implements OnInit{
         airportsResponse = res as Array<AirportsInt>;
       },
       (error: ErrorInt) => {
-        this.messages.errorMessage({title:`Code: ${ error.error.code }`, text: error.error.msg});
+        this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
+          // this.router.navigate(['/home']);
+        });
       },
       () => {
         this.airportsList = airportsResponse as Array<AirportsInt>;
@@ -111,6 +114,7 @@ export class NoticeBoardingpassComponent implements OnInit{
         console.log('imprimir pase de abordar');
       },
       error: (error)=>{
+        this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {})
         console.log('[Checkin]', error);
         //imprimir pase de abordar
         console.log('imprimir pase de abordar');
