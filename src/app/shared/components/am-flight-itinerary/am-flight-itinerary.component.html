@@ -1,4 +1,4 @@
-<div class="AMFlightInfo-segment">
+<div class="AMFlightInfo-segment" [ngClass]="{ 'AMFlightInfo-segment-irops': showDurationF }">
   <div class="text-center opacity-50 fs-22px mb-4 am-visible" *ngIf="showDuration">
     <!-- TODO: Falta  saber como obtener esto -->
     <span> {{ 'flightInfo.Duration' | translate }} - {{  time }}</span>
