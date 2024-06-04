@@ -79,7 +79,9 @@ export class FindByDestinationComponent implements OnInit, OnDestroy {
     const from = 'MEX'
     const postData = { from, to, fname: this.firstNameValue.toLocaleUpperCase(), lname: this.lastNameValue.toLocaleUpperCase() }
     this._apiService.lookupPNRByDestination(postData).subscribe({
-      next: this._lookUpPnrService.successLookUpPnr,
+      next: (response: Reservation[]) =>{
+        this._lookUpPnrService.successLookUpPnr(response,'DES')
+      },
       error: (error: ErrorInt) => {
         if(this.isCodeError(error?.error?.code)) {
           this._messages.errorMessageDestination({error})
