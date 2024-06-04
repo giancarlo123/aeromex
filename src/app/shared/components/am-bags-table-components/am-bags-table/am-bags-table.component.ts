@@ -1,7 +1,7 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import {TypeBagsWeight, FARES_FAMILY, StatusBag} from "@app/enums";
 import { BagAncillarieInt, BagPassangerInt, ExtrasBagsAncillarieInt } from '@app/interfaces';
-import { Passenger } from '@app/models';
+import { Passenger, Reservation } from '@app/models';
 import { BagsService } from '@app/services/bags.service';
 import { Bags20kgOnlyWebAppModalComponent } from '@app/shared/modals/bags-20kg-only-web-app-modal/bags-20kg-only-web-app-modal.component';
 import { unsubscribe } from '@app/utils';
@@ -18,6 +18,7 @@ export class AmBagsTableComponent implements OnInit, OnDestroy {
    // #region Vars input
    @Input() extraBags: BagAncillarieInt[]; //requerido
    @Input() fareFamily: string;
+   @Input() reservation: Reservation; //requerido
    @Input() hasBagPayment: boolean = true;
    @Input() hasBags20Kg: boolean = false;
    @Input() hasBags25Kg: boolean = false;
@@ -46,6 +47,7 @@ export class AmBagsTableComponent implements OnInit, OnDestroy {
   statusGlobalBags: StatusBag;
   totalAmountBags: number = 0;
   subs: Array<Subscription> = [];
+  isDomestic:boolean;
 
   constructor(
     private modalService: NgbModal,
@@ -64,6 +66,7 @@ export class AmBagsTableComponent implements OnInit, OnDestroy {
   // #region Functions internals
   initPage(){
     if(this.passengers){
+      this.isDomestic = this.reservation?.flightSummary?.isDomestic
       this.getStatusGlobalBags();
       this.getBagsPrePaid();
       this.initSubscribe();

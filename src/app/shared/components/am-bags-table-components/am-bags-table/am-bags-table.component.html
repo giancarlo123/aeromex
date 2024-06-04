@@ -38,7 +38,7 @@
             </am-bags-passenger>
           </div>
           <div *ngIf="hasRedeeme" class="td">
-            <am-bag-redeemed
+            <am-bag-redeemed *ngIf="item.hasRedeeme || item.hasRedeemed"
               [active]="item.hasRedeemed"
               (onRedeeme)="onRedeemed($event , item)"
             ></am-bag-redeemed>
@@ -78,7 +78,7 @@
             <am-counter
               (handleCount)="handleCountBags($event)"
               (minus)="item.onMinusBag($event, BagsWeight._25KG)"
-              (plus)="item.onPlus25kg($event,extraBags)"
+              (plus)="item.onPlus25kg($event,extraBags,isDomestic)"
               [count]="item.bags25Kg"
               [enablePlus]="item.availableBagsAdd(BagsWeight._25KG)"
             >

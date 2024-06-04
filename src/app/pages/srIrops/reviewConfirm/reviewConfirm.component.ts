@@ -20,14 +20,13 @@ export class ReviewConfirmComponent implements OnInit {
   }
 
   ngOnInit() {
-    console.log(this._iropsService.responseItinerary, ' *******************************')
-
     this.fareChoices = this._iropsService?.responseItinerary?.fareChoices; // vuelo nuevo
     this.bookedTrip = this._iropsService?.responseItinerary?.bookedTrip; // vuelo anterior
   }
 
   onContinue() {
     console.log('fareChoices ', this.fareChoices, 'bookedTrip ', this.bookedTrip);
+    this._router.navigate(['/srIrops/confirmation']);
   }
 
   onBack() {
