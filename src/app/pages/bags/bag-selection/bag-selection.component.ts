@@ -320,7 +320,7 @@ export class BagSelectionComponent implements OnInit {
             currency: acillary?.currency || undefined
           }
           passenger.bagStack.push(newAncillary);
-          passenger.bagStack = passenger.bagStack.filter(bags => bags.statusBag != StatusBag.REDEEMED)
+          passenger.bagStack = passenger.bagStack.filter(bags => bags.statusBag != StatusBag.REDEEMED && bags.statusBag != StatusBag.TO_PAY)
           this._globalService.setPassenger(passenger);
           this._bags.updateSelectBagsMiddleware(passenger);
           this.updateCartInfo();
