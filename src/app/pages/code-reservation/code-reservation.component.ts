@@ -159,7 +159,9 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
   //#region Apis
   apiLookupPNR(pnr) {
     const suscribeMember = this.apiService.lookupPNR(pnr).subscribe({
-      next: this._lookUpPnrService.successLookUpPnr,
+      next: (response: Reservation[]) =>{
+        this._lookUpPnrService.successLookUpPnr(response,'PNR')
+      },
       error: (error: ErrorInt) => {
         console.log('error ', error, error.error);
 
@@ -227,7 +229,9 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
     const from = this.admin.admin.Location//'MEX'
     const postData = { from, fname: firstName.toLocaleUpperCase(), lname:lastName.toLocaleUpperCase() }
     this.apiService.lookupPNRByDestination(postData).subscribe({
-      next: this._lookUpPnrService.successLookUpPnr,
+      next: (response: Reservation[]) =>{
+        this._lookUpPnrService.successLookUpPnr(response,'PNR')
+      },
       error: (error: ErrorInt) => {
         if(this.isCodeError(error?.error?.code)) {
           this.message.printErrorCard(TypesErrors.DEST_SEARCH_FAIL , error?.error);

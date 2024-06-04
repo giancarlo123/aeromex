@@ -13,7 +13,8 @@ import { AdminService } from './admin.service';
 import { IropsAfectedNoKioskComponent } from '@app/shared/modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
 import { FullStoryService } from './fullStory.service';
 import { CussService } from './cuss.service';
-
+import { environment } from '@env/environment';
+export type OriginLookUp = 'PAS' | 'DES' | 'PAA' | 'PNR'
 @Injectable({
   providedIn: 'root'
 })
@@ -23,6 +24,7 @@ export class LookUpPnrService {
   selectedSegment: Segment | null = null;
   pnrLookupFailureCount = 0;
   showModalIrops = false;
+  isCert = environment.isCert
 
   constructor(
     private _globalService: GlobalsService,
@@ -34,7 +36,7 @@ export class LookUpPnrService {
     private _cussService: CussService
   ) { }
 
-  successLookUpPnr = (lookUp: Reservation[]) => {
+  successLookUpPnr = (lookUp: Reservation[], origin: OriginLookUp) => {
     this._globalService.setPNRLookUp(lookUp);
     this.reservation = lookUp[0];
     const { flightItineraryType } = this.reservation;
@@ -46,8 +48,8 @@ export class LookUpPnrService {
             {
               centered: true,
               size: 'lg',
-              backdrop : 'static',
-              keyboard : false,
+              backdrop: 'static',
+              keyboard: false,
             });
 
           modalRef.result.then(this.goHome.bind(this));
@@ -56,8 +58,8 @@ export class LookUpPnrService {
             {
               centered: true,
               size: 'lg',
-              backdrop : 'static',
-              keyboard : false,
+              backdrop: 'static',
+              keyboard: false,
             });
         }
         else if (validateIropsFlow(this.reservation) && this._adminService.admin.showIrops) {
@@ -90,15 +92,17 @@ export class LookUpPnrService {
         break;
     }
 
-    const name = `${this._cussService.KioskID}-${this.reservation.pnr}`
-    const user = {
-      uid: name,
-      properties: {
-        name,
-        displayName: name
+    if (!this.isCert) {
+      const name = `${this._cussService.KioskID}-${origin}-${this.reservation.pnr}`
+      const user = {
+        uid: name,
+        properties: {
+          name,
+          displayName: name
+        }
       }
+      this._fullStoryService.setSession(user)
     }
-    this._fullStoryService.setSession(user)
   }
 
   private redirectCases(reservation: Reservation) {
@@ -107,8 +111,8 @@ export class LookUpPnrService {
         {
           centered: true,
           size: 'lg',
-          backdrop : 'static',
-          keyboard : false,
+          backdrop: 'static',
+          keyboard: false,
         });
 
       return '/pnr-lookup';
@@ -118,8 +122,8 @@ export class LookUpPnrService {
         {
           centered: true,
           size: 'lg',
-          backdrop : 'static',
-          keyboard : false,
+          backdrop: 'static',
+          keyboard: false,
         });
 
       return '/pnr-lookup';
@@ -136,7 +140,7 @@ export class LookUpPnrService {
       return '/notice-boardingpass';
     }
     else {
-      return  '/flight-info';
+      return '/flight-info';
     }
   }
 
@@ -144,7 +148,7 @@ export class LookUpPnrService {
     return reservation?.passengers?.length == 1 && (reservation.passengers[0].paxType === PAX_TYPE.CHILD || reservation.passengers[0].classificationPaxType === PAX_TYPE.CHILD);
   }
 
-  showBoaringpass(){
+  showBoaringpass() {
     const cartId = this._globalService.getPNRLookup()[0].flightSummary.cartId;
 
     return false;

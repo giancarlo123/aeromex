@@ -23,6 +23,7 @@ import { ModalDisclaimerUSPersonComponent } from "@modals/modal-disclaimer-usper
 import { AdminService } from "@services/admin.service";
 import { FlightDetailModalComponent } from "@modals/flight-detail-modal/flight-detail-modal.component";
 import { FullStoryService } from '@app/services/fullStory.service';
+import { Reservation } from '@app/models';
 
 @Component({
   standalone: true,
@@ -205,8 +206,8 @@ export class InitialComponent implements OnInit, OnDestroy {
 
   lookupPNR(pnr: string) {
     this._apiService.lookupPNR(pnr).subscribe({
-      next: (reservation) => {
-        this._lookUpPnrService.successLookUpPnr(reservation);
+      next: (response: Reservation[]) =>{
+        this._lookUpPnrService.successLookUpPnr(response,'PAA')
         this._barcodeServ.disable()
       },
       error: (error: ErrorInt) => {
@@ -270,7 +271,9 @@ export class InitialComponent implements OnInit, OnDestroy {
     const from = this._admin.admin.Location//'MEX'
     const postData = { from, fname: firstName.toLocaleUpperCase(), lname: lastName.toLocaleUpperCase() }
     this._apiService.lookupPNRByDestination(postData).subscribe({
-      next: this._lookUpPnrService.successLookUpPnr,
+      next: (response: Reservation[]) =>{
+        this._lookUpPnrService.successLookUpPnr(response,'DES')
+      },
       error: (error: ErrorInt) => {
         if (this.isCodeError(error?.error?.code)) {
           this._messages.errorMessageDestination({ error })

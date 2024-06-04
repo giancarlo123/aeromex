@@ -15,6 +15,7 @@ import { Segment } from '@app/models/cart/segment.model';
 import { unsubscribe, validatePNR } from '@app/utils';
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import { AdminService } from '@app/services/admin.service';
+import { Reservation } from '@app/models';
 
 @Component({
   standalone: true,
@@ -95,7 +96,6 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
   }
 
   successReadBarcode(pnr) {
-    console.log('[Lectura de barcode]',pnr)
     if (validatePNR(pnr)) {
       this.lookupPNR(pnr);
     } else {
@@ -126,8 +126,8 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
 
   lookupPNR(pnr: string) {
     this._apiService.lookupPNR(pnr).subscribe({
-      next: (reservation) => {
-        this._lookUpPnrService.successLookUpPnr(reservation);
+      next: (response: Reservation[]) =>{
+        this._lookUpPnrService.successLookUpPnr(response,'PAA')
         this._barcodeServ.disable();
       },
       error: (error: ErrorInt) => {
@@ -141,7 +141,9 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     const from = this._adminService.admin.Location//'MEX'
     const postData = { from, fname: firstName.toLocaleUpperCase(), lname:lastName.toLocaleUpperCase() }
     this._apiService.lookupPNRByDestination(postData).subscribe({
-      next: this._lookUpPnrService.successLookUpPnr,
+      next: (response: Reservation[]) =>{
+        this._lookUpPnrService.successLookUpPnr(response,'PAS')
+      },
       error: (error: ErrorInt) => {
         if(this.isCodeError(error?.error?.code)) {
           this._messages.errorMessageDestination({error})
