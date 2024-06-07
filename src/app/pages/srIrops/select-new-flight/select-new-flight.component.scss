@@ -124,3 +124,27 @@
 .bg-am-medium-blue{
   background: #020C41 !important;
 }
+
+.SelectNewFlight-noFlights {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+  padding: 80px;
+}
+
+.SelectNewFlight-noFlightsTexts, .SelectNewFlight-noFlightsButton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 635px;
+}
+
+.SelectNewFlight-noFlightsTexts {
+  gap: 16px;
+}
+
+.SelectNewFlight-noFlightsButton {
+  gap: 10px;
+}

@@ -48,6 +48,7 @@ export class NewFlightComponent implements OnInit {
 
   onSelectDate(daySelected) {
     this.day = daySelected;
+    this._iropsService.dateSelected = daySelected;
   }
 
   onContinue() {

@@ -13,6 +13,7 @@ export class AmButtonCalendarComponent implements OnInit {
 
   dateSelected = null;
   @Input() dayInit: Moment;
+  @Input() fullSize: boolean = false;
   @Output() selected: EventEmitter<any> = new EventEmitter();
 
   constructor(

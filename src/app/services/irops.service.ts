@@ -5,6 +5,7 @@ import { Observable, map, throwError } from 'rxjs';
 import { CloudsService } from './clouds.service';
 import { catchError } from 'rxjs/operators';
 import { IropsMapper } from '@app/mappers';
+import { Moment } from 'moment';
 
 @Injectable({
   providedIn: 'root'
@@ -16,7 +17,8 @@ export class IropsService {
   iropCartID: string;
   listFlights: any;
   flightSelect: any;
-  responseItinerary: any
+  responseItinerary: any;
+  dateSelected: Moment;
 
   private _pnrResponse: {
     'cartId': string,
