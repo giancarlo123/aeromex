@@ -5,7 +5,7 @@ import { GlobalsService } from './globals.service';
 import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE, PAX_TYPE } from '@app/enums';
 import { Router } from '@angular/router';
 import { MessagesService } from './messages.service';
-import { CodesError, TypesErrors } from '@app/enums/errors.enum';
+import { CodesError, CodesErrorDestination, CodesErrorJSON, TypesErrors } from '@app/enums/errors.enum';
 import { validateIropsFlow, showIropCancel, showIropDeleyed } from "@utils/functions/srIrops";
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IropsonoElegibleModalComponent } from '@app/shared/modals/irops/IropsonoElegibleModal.component';
@@ -14,7 +14,8 @@ import { IropsAfectedNoKioskComponent } from '@app/shared/modals/irops-afected-n
 import { FullStoryService } from './fullStory.service';
 import { CussService } from './cuss.service';
 import { environment } from '@env/environment';
-export type OriginLookUp = 'PAS' | 'DES' | 'PAA' | 'PNR'
+import { ErrorInt } from '@app/interfaces';
+export type OriginLookUp = 'PAS' | 'DES' | 'PAA' | 'PNR' //PASAPORTE,DESTINO,PASE DE ABORDAR,POR PNR,
 @Injectable({
   providedIn: 'root'
 })
@@ -91,9 +92,43 @@ export class LookUpPnrService {
         }
         break;
     }
+    this.saveSessionLookUpPnrFullStory(this.reservation.pnr, origin);
+  }
 
+  errorLookUpPnr = (error: ErrorInt, pnr: string, origin: OriginLookUp) => {
+    if (this.isCodeError(error?.error?.code)) {
+      this._message.error({
+        error: error
+      }, error?.error?.code, CodesErrorJSON.ERROR_FROM_JSON,
+        {
+          backgroundColorModal: 'am-light',
+          showButton: true,
+          showIconImage: true,
+          urlIconImage: '../../../../../assets/images/Reload_Search.svg',
+          buttonCopy: 'errorMsj.msj.button',
+          colorFontButton: 'white-font',
+          backGroundButton: 'search-bg',
+          fontWeightTitleError: '600',
+          sizeModal: 'sd'
+        })
+    } else if (this.isCodeErrorDestination(error?.error?.code)) {
+      this._message.printErrorCard(TypesErrors.DEST_SEARCH_FAIL, error?.error);
+      this._message.errorMessageDestination({ error })
+    } else {
+      this._message.errorMessage({ title: error.error.code, text: error.error.msg })
+    }
+    this.saveSessionLookUpPnrFullStory(pnr, origin, 'Error');
+  }
+
+  async saveSessionLookUpPnrFullStory(pnr: string, origin: OriginLookUp, error: string = '') {
     if (!this.isCert) {
-      const name = `${this._cussService.KioskID}-${origin}-${this.reservation.pnr}`
+      const sesionActive = await this._fullStoryService.getSession();
+      console.log('[FullStory-sesion]', sesionActive);
+      if (sesionActive) {
+        this._fullStoryService.stopCapture();
+      }
+      let name = `${this._cussService.KioskID}-${origin}-${pnr}`
+      name += error ? `-${error}` : ``;
       const user = {
         uid: name,
         properties: {
@@ -103,6 +138,14 @@ export class LookUpPnrService {
       }
       this._fullStoryService.setSession(user)
     }
+  }
+
+  private isCodeError(code: string): code is CodesError {
+    return Object.values(CodesError).includes(code as CodesError);
+  }
+
+  private isCodeErrorDestination(code: string): code is CodesErrorDestination {
+    return Object.values(CodesErrorDestination).includes(code as CodesErrorDestination);
   }
 
   private redirectCases(reservation: Reservation) {
