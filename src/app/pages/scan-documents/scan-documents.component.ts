@@ -119,10 +119,6 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     }
   }
 
-  isCodeError(code: string): code is CodesErrorDestination {
-    return Object.values(CodesErrorDestination).includes(code as CodesErrorDestination);
-  }
-
   //#endregion Functions internals
 
   //#region Apis
@@ -134,9 +130,7 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
         this._barcodeServ.disable();
       },
       error: (error: ErrorInt) => {
-        this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
-          // this.router.navigate(['/home']);
-        });
+        this._lookUpPnrService.errorLookUpPnr(error,pnr,'PAA');
       },
     })
   }
@@ -150,13 +144,7 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
         this._lookUpPnrService.successLookUpPnr(response,'PAS')
       },
       error: (error: ErrorInt) => {
-        if(this.isCodeError(error?.error?.code)) {
-          this._messages.errorMessageDestination({error})
-        } else {
-          this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
-            // this.router.navigate(['/home']);
-          });
-        }
+        this._lookUpPnrService.errorLookUpPnr(error,'NA','PAS');
       },
       complete() { }
     });

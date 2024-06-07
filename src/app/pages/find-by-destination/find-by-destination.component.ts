@@ -83,12 +83,8 @@ export class FindByDestinationComponent implements OnInit, OnDestroy {
         this._lookUpPnrService.successLookUpPnr(response,'DES')
       },
       error: (error: ErrorInt) => {
-        if(this.isCodeError(error?.error?.code)) {
-          this._messages.errorMessageDestination({error})
-        } else {
-          this._messages.error({error}, error?.error?.code,'',messageParamsGeneric)
-        }
-
+        const pnr  = this.pnrValue;
+        this._lookUpPnrService.errorLookUpPnr(error,pnr,'DES');
       },
       complete() { }
     });
@@ -147,9 +143,6 @@ export class FindByDestinationComponent implements OnInit, OnDestroy {
     });
   }
 
-  isCodeError(code: string): code is CodesErrorDestination {
-    return Object.values(CodesErrorDestination).includes(code as CodesErrorDestination);
-  }
 
   cleanAirports() {
     this.airportsFinder = [];
