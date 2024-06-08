@@ -86,6 +86,19 @@ export class IropsService {
       );
   }
 
+  doPurchase(pnr: any, body: any) {
+    console.log('  ****************************************** ',pnr , body)
+    const timeOfRequest = new Date().getTime().toString();
+    this._cloudsService.showClouds();
+    // const body = MapperIrops.mapperResponsePurchase(cartId);
+    return this.http.post<any>(`${this.urlIrops}/exchange/pnr/purchase?${pnr.cartId}`, IropsMapper.mapperResponsePurchase(body,pnr))
+      .pipe(
+        map(response => {
+          this._cloudsService.hideClouds();
+          return response;
+        }), catchError(this.handlerError.bind(this))
+      );
+  }
 
   set pnrResponse(data: any) {
     this._pnrResponse = data;
