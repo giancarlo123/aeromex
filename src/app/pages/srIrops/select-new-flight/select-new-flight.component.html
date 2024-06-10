@@ -1,45 +1,47 @@
 <app-navbar [showStartOver]="true" [showShortIcon]="true" style="background: #020C41 !important;"></app-navbar>
-<div class="SelectNewFlight" style="background: #020C41 !important;" *ngIf="(selectFlight && selectFlight.length > 0 && hasElements); esle naContent">
-  <div class="SelectNewFlight-header text-am-white">
-    <span class="NewFlight-title fs-42px lh-52px fw-medium-x">
-      {{ 'Elige tu nuevo vuelo' }} {{ departure }}
-      <img alt="" src="../../../../assets/images/arrowRightGray.svg">
-      {{ arrival }}
-    </span>
-  </div>
-
-  <app-am-scroll [scrollSpeed]="1.5">
-    <div class="SelectNewFlight-body">
-      <div *ngFor="let flight of selectFlight">
-        <app-am-flight-select-itinerary
-          [flight]="flight"
-          (select)="onSelectedFlight($event)"
-        ></app-am-flight-select-itinerary>
-      </div>
+<div *ngIf="!loading">
+  <div class="SelectNewFlight" style="background: #020C41 !important;" *ngIf="(selectFlight && selectFlight.length > 0 && !hasElements); esle naContent">
+    <div class="SelectNewFlight-header text-am-white">
+      <span class="NewFlight-title fs-42px lh-52px fw-medium-x">
+        {{ 'Elige tu nuevo vuelo' }} {{ departure }}
+        <img alt="" src="../../../../assets/images/arrowRightGray.svg">
+        {{ arrival }}
+      </span>
     </div>
-  </app-am-scroll>
-</div>
-<div class="SelectNewFlight-noFlights" #naContent>
-  <div class="SelectNewFlight-noFlightsImage">
-    <img alt="" src="../../../../assets/images/planeLines.png" />
+
+    <app-am-scroll [scrollSpeed]="1.5">
+      <div class="SelectNewFlight-body">
+        <div *ngFor="let flight of selectFlight">
+          <app-am-flight-select-itinerary
+            [flight]="flight"
+            (select)="onSelectedFlight($event)"
+          ></app-am-flight-select-itinerary>
+        </div>
+      </div>
+    </app-am-scroll>
   </div>
-  <div class="SelectNewFlight-noFlightsTexts">
-    <span class="fs-52px lh-62px fw-medium-x text-center">
-      {{ '¡Oh, no! No hay vuelos disponibles para este día' }}
-    </span>
-    <span class="fs-24px lh-32px fw-regular text-center">
-      {{ 'Por favor, selecciona otra fecha para este vuelo' }}
-    </span>
-  </div>
-  <div class="SelectNewFlight-noFlightsButton">
-    <span class="fs-24px lh-32px fw-regular">
-      {{ 'Saliendo' }}
-    </span>
-    <am-button-calendar
-      [dayInit]="dateSelected"
-      (selected)="onChangeDate($event)"
-      [fullSize]="true"
-    ></am-button-calendar>
+  <div class="SelectNewFlight-noFlights" #naContent>
+    <div class="SelectNewFlight-noFlightsImage">
+      <img alt="" src="../../../../assets/images/planeLines.png" />
+    </div>
+    <div class="SelectNewFlight-noFlightsTexts">
+      <span class="fs-52px lh-62px fw-medium-x text-center">
+        {{ '¡Oh, no! No hay vuelos disponibles para este día' }}
+      </span>
+      <span class="fs-24px lh-32px fw-regular text-center">
+        {{ 'Por favor, selecciona otra fecha para este vuelo' }}
+      </span>
+    </div>
+    <div class="SelectNewFlight-noFlightsButton">
+      <span class="fs-24px lh-32px fw-regular">
+        {{ 'Saliendo' }}
+      </span>
+      <am-button-calendar
+        [dayInit]="dateSelected"
+        (selected)="onChangeDate($event)"
+        [fullSize]="true"
+      ></am-button-calendar>
+    </div>
   </div>
 </div>
 <app-am-footer
