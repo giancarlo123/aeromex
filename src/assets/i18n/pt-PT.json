@@ -664,7 +664,8 @@
     "showIrops": "Mostrar IROP",
     "showUSPerson": "Mostrar Pessoa dos EUA",
     "store": "Loja",
-    "showSeatMap": "Mostrar Mapa de Assentos"
+    "showSeatMap": "Mostrar Mapa de Assentos",
+    "iropReaccommed": "Enable Irop Reaccommed"
   },
   "validationsForms": {
     "addressMatch": "Digite um endereço correto",
