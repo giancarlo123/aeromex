@@ -71,10 +71,6 @@ export class BagSelectionComponent implements OnInit {
     this.getAncillaries();
   }
 
-  getStateGlobal() {
-
-  }
-
   get textContinue() {
     return (this.bagsToPay || this.hasBagsCarryon || this.hasSeatToPay) ? 'footer.continue' : (this._passengerService.hasPassengerToCheckIn ? 'footer.Check-in' : 'footer.continue')
   }
@@ -84,7 +80,7 @@ export class BagSelectionComponent implements OnInit {
   }
 
   get hasBags20Kg() {
-    const existsBags = this.passengerSelected.find(x => x.bagStack.find(bag => bag.typeBagWeight == TypeBagsWeight._20KG));
+    const existsBags = this.passengerSelected.find(x => x.bagStack.find(bag => bag.typeBagWeight == TypeBagsWeight._20KG && !bag.used));
     return existsBags ? true : false;
   }
 
@@ -324,7 +320,7 @@ export class BagSelectionComponent implements OnInit {
             currency: acillary?.currency || undefined
           }
           passenger.bagStack.push(newAncillary);
-          passenger.bagStack = passenger.bagStack.filter(bags => bags.statusBag != StatusBag.REDEEMED)
+          passenger.bagStack = passenger.bagStack.filter(bags => bags.statusBag != StatusBag.REDEEMED && bags.statusBag != StatusBag.TO_PAY)
           this._globalService.setPassenger(passenger);
           this._bags.updateSelectBagsMiddleware(passenger);
           this.updateCartInfo();
