@@ -7,6 +7,8 @@ import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { AdminService } from "@services/admin.service";
 import { CloudsService } from '@app/services/clouds.service';
+import { MessagesService } from "@services/messages.service";
+import { TypesErrors } from "@enums/errors.enum";
 
 @Component({
   selector: 'app-NewFlight',
@@ -30,7 +32,8 @@ export class NewFlightComponent implements OnInit {
     private _iropsService: IropsService,
     private _router: Router,
     private traslateService: TranslateService,
-    private admin: AdminService
+    private admin: AdminService,
+    private messages: MessagesService
   ) {
     this.reservation = this._globalService.getReservation();
     this.arrivalCode = this.reservation?.flightSummary?.arrivalAirport;
@@ -78,8 +81,17 @@ export class NewFlightComponent implements OnInit {
 
           this._router.navigate(['/srIrops/selectNewFlight']);
         },
-        error: (error) => { console.log(error) }
+        error: (error) => { this.getAlertWarning(error)}
       });
     }
+  }
+
+  getAlertWarning(warning){
+
+    this.messages.error({ error: warning }, warning.code, TypesErrors.SEAT_CHANGE_WARN, {
+      showButton: true,
+      buttonCopy: 'accept',
+      colorFontButton: "white-font"
+    }).finally(() => { });
   }
 }

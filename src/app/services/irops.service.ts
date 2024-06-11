@@ -89,9 +89,29 @@ export class IropsService {
   doPurchase(pnr: any, body: any) {
     console.log('  ****************************************** ',pnr , body)
     const timeOfRequest = new Date().getTime().toString();
+    const p = {
+      exchangeType: pnr.exchangeType,
+      timeOfRequest,
+      pos: 'kiosk',
+      store: 'MX',
+      overrideTsa: 'true',
+      overrideDocv: 'true',
+      kioskId: 'ATOMEXK01',
+      uiVersion: '4.5.19-109',
+      language: 'es',
+      location: 'MEX',
+      currency: 'MXN',
+      Payment : 'true',
+      paymentEnabled: 'true',
+      'multi-city': pnr.multiCity,
+      travelers: pnr.travelers,
+      market: body.market
+    };
+
+    const params = new HttpParams({ fromObject: p });
     this._cloudsService.showClouds();
     // const body = MapperIrops.mapperResponsePurchase(cartId);
-    return this.http.post<any>(`${this.urlIrops}/exchange/pnr/purchase?${pnr.cartId}`, IropsMapper.mapperResponsePurchase(body,pnr))
+    return this.http.post<any>(`${this.urlIrops}/exchange/pnr/purchase?${pnr.cartId}`, IropsMapper.mapperResponsePurchase(body,pnr),{params})
       .pipe(
         map(response => {
           this._cloudsService.hideClouds();

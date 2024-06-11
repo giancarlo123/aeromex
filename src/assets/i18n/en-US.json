@@ -961,6 +961,10 @@
     "baggageOverweightLimit": {
       "title": "¡Overweight limit!",
       "description": "Please proceed to the airport counter to check your baggage."
+    },
+    "irops":{
+      "err":"There was an error processing your flight change.",
+      "repeat":"Try again"
     }
   },
   "errorMsjDestination": {

@@ -525,6 +525,10 @@ function getTextError(id){
         [TypesErrors.SEATS_REMOVE_CART]:{
           title:'seatReview.errorMsj.noSeatHeader',
           text:'seatReview.errorMsj.noSeatMsg'
+        },
+        [TypesErrors.CHANGUE_FLIGHT_IROPS]:{
+          title:'errorMsj.msj.title',
+          text:'errorMsj.irops.err'
         }
     }
     return errors[id] || '';

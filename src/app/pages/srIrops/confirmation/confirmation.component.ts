@@ -2,8 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { IropsService } from '@app/services/irops.service';
 import { Router } from "@angular/router";
 import { GlobalsService } from '@app/services/globals.service';
-import { Reservation,Airports } from '@app/models';
+import { Reservation, Airports } from '@app/models';
 import { CloudsService } from "@services/clouds.service";
+import { MessagesService } from "@services/messages.service";
+import { TypesErrors } from "@enums/errors.enum";
 
 @Component({
   selector: 'app-confirmation',
@@ -24,6 +26,7 @@ export class ConfirmationComponent implements OnInit {
     private _router: Router,
     private _cloudsService: CloudsService,
     private _globalService: GlobalsService,
+    private messages: MessagesService
   ) { }
 
   ngOnInit() {
@@ -45,11 +48,19 @@ export class ConfirmationComponent implements OnInit {
 
   onContinue() {
     this._iropsService.doPurchase(this._iropsService.pnrResponse, this.fareChoices)
-      .subscribe(res => {
-        // this._iropsService.responseItinerary = res;
-        this._cloudsService.hideClouds();
-        // this._router.navigate(['/srIrops/reviewConfirm']);
+      .subscribe({
+        next: (res) => {
+          this._cloudsService.hideClouds();
+        },
+        error: (error) => { this.getAlertWarning(error) }
       });
-    console.log('Click continue');
+  }
+
+  getAlertWarning(warning) {
+    this.messages.error({ error: warning }, warning.code, TypesErrors.CHANGUE_FLIGHT_IROPS, {
+      showButton: true,
+      buttonCopy: 'errorMsj.irops.repeat',
+      colorFontButton: "white-font"
+    }).finally(() => { });
   }
 }
