@@ -31,7 +31,7 @@ export class ApiInterceptor implements HttpInterceptor {
 
 
   addParametersCheckIn(req:HttpRequest<any>){
-    const {store,TSA,DOCV,Location,currency,Payment, showIrops} = this._adminService.admin;
+    const {store,TSA,DOCV,Location,currency,Payment, iropReaccommed} = this._adminService.admin;
 
     console.log("[ADMIN]: ", this._adminService.admin)
 
@@ -51,7 +51,7 @@ export class ApiInterceptor implements HttpInterceptor {
       .set('languageUI','es_MX')
       .set('language','ES')
       .set('uuid',uuidv4())
-      .set('reaccommed', showIrops)
+      .set('reaccommed', iropReaccommed)
     });
   }
 
