@@ -141,7 +141,8 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
         this._lookUpPnrService.successLookUpPnr(response,'PAS')
       },
       error: (error: ErrorInt) => {
-        this._lookUpPnrService.errorLookUpPnr(error,'NA','PAS');
+        const name = `${firstName}${lastName.substring(0,3)}`
+        this._lookUpPnrService.errorLookUpPnr(error,name,'PAS');
       },
       complete() { }
     });

@@ -136,7 +136,6 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   successReadBarcode(pnr) {
-    console.log('[Lectura de barcode]', pnr)
     if (validatePNR(pnr)) {
       this.lookupPNR(pnr);
     } else {
@@ -270,10 +269,11 @@ export class InitialComponent implements OnInit, OnDestroy {
     const postData = { from, fname: firstName.toLocaleUpperCase(), lname: lastName.toLocaleUpperCase() }
     this._apiService.lookupPNRByDestination(postData).subscribe({
       next: (response: Reservation[]) =>{
-        this._lookUpPnrService.successLookUpPnr(response,'DES');
+        this._lookUpPnrService.successLookUpPnr(response,'PAS');
       },
       error: (error: ErrorInt) => {
-        this._lookUpPnrService.errorLookUpPnr(error,'NA','DES');
+        const name = `${firstName}${lastName.substring(0,3)}`
+        this._lookUpPnrService.errorLookUpPnr(error,name,'PAS');
       },
       complete() { }
     });

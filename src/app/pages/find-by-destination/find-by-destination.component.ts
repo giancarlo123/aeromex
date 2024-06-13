@@ -82,8 +82,7 @@ export class FindByDestinationComponent implements OnInit, OnDestroy {
         this._lookUpPnrService.successLookUpPnr(response,'DES')
       },
       error: (error: ErrorInt) => {
-        const pnr  = this.pnrValue;
-        this._lookUpPnrService.errorLookUpPnr(error,pnr,'DES');
+        this._lookUpPnrService.errorLookUpPnr(error,to,'DES');
       },
       complete() { }
     });

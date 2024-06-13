@@ -117,13 +117,13 @@ export class LookUpPnrService {
     } else {
       this._message.errorMessage({ title: error.error.code, text: error.error.msg })
     }
-    this.saveSessionLookUpPnrFullStory(pnr, origin, 'Error');
+    this.saveSessionLookUpPnrFullStory(pnr, origin, 'ERROR');
   }
 
   async saveSessionLookUpPnrFullStory(pnr: string, origin: OriginLookUp, error: string = '') {
     if (!this.isCert) {
       const sesionActive = await this._fullStoryService.getSession();
-      console.log('[FullStory-sesion]', sesionActive);
+      console.log('[FullStory-sesionActive]', sesionActive);
       if (sesionActive) {
         this._fullStoryService.stopCapture();
       }
