@@ -3,7 +3,8 @@ export const environment = {
   isCert: true,
   /* KIOSK */
   cmsUrl: 'https://live-content-stage.pantheonsite.io',
-  urlApi: 'https://cert-am-kiosk.amlab7.com/checkIn',
+  // urlApi: 'https://cert-am-kiosk.amlab7.com/checkIn',
+  urlApi: 'https://checkin-api-am-kioskos-v1.aero-phoenix.com/checkIn',
   /* WEB */
   urlWeb: 'https://mad.amlab7.com/',
   /* API WEB */
