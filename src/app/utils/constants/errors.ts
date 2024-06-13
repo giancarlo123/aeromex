@@ -1,3 +1,5 @@
+import {OptsErrorModal} from "@interfaces/*";
+
 export const errors = [
   {
     "_errorDescription": "Generic system error",
@@ -1785,4 +1787,19 @@ export const errors = [
       "message": "Cher client,\nNotre priorité est de vous offrir le meilleur service. Votre vol est très demandé et une démarche supplémentaire est nécessaire pour finaliser l'attribution de vos sièges. Merci de vous présenter à nos guichets"
     }
   }
-]
+];
+
+export  const messageParamsGeneric: OptsErrorModal = {
+  backgroundColorModal: 'am-light',
+  showButton: true,
+  buttonCopy: 'errorMsj.continue',
+  showIconImage: false,
+  urlIconImage: '',
+  colorFontButton: 'white-font',
+  backGroundButton: 'search-bg',
+  sizeModal: 'sd',
+  fontWeightTitleError: '600',
+  image: '',
+  showCancelButton: false,
+  cancelButtonText: ''
+}

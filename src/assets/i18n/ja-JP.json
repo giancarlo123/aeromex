@@ -667,7 +667,8 @@
     "showIrops": "Show IROP",
     "showUSPerson": "Show USPerson",
     "store": "Store",
-    "showSeatMap": "Show Seat Map"
+    "showSeatMap": "Show Seat Map",
+    "iropReaccommed": "Enable Irop Reaccommed"
   },
   "validationsForms": {
     "addressMatch": "请输入正确地址。",
