@@ -16,6 +16,7 @@ import { Segment } from '@app/models/cart/segment.model';
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import { TimerEnum } from '@app/enums/timer.enum';
 import { CodesErrorDestination } from '@app/enums/errors.enum';
+import {messageParamsGeneric} from "@app/utils";
 
 @Component({
   standalone: true,
@@ -83,7 +84,7 @@ export class FindByDestinationComponent implements OnInit, OnDestroy {
         if(this.isCodeError(error?.error?.code)) {
           this._messages.errorMessageDestination({error})
         } else {
-          this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
+          this._messages.error({error}, error?.error?.code,'',messageParamsGeneric)
         }
 
       },
