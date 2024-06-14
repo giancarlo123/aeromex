@@ -9,7 +9,7 @@ import {GlobalsService} from '@app/services/globals.service';
 import {TranslateService} from '@ngx-translate/core';
 import {PassengerService} from "@services/passenger.service";
 import {ScaleDeviceService} from '@services/devices/scale-device.service'
-import {unsubscribe} from '@app/utils';
+import {messageParamsGeneric, unsubscribe} from '@app/utils';
 import {Subscription} from 'rxjs';
 import {BagsService} from "@services/bags.service";
 import {MessagesService} from "@services/messages.service";
@@ -284,13 +284,13 @@ export class LuggageWeighingComponent implements OnInit, OnDestroy {
           this._bagService.issueBagTag = value
           this._router.navigate(['review-bags/print-bagtag'])
         }else{
-          this._message.error({typesError: TypesErrors.GENERIC_ERROR },'','',{buttonCopy: 'accept'}).finally(()=>{
+          this._message.error({typesError: TypesErrors.GENERIC_ERROR },'','',messageParamsGeneric).finally(()=>{
             this._router.navigate(['/home'])
           })
         }
       },
       error: (error: ErrorInt) => {
-        this._message.error({ error: error },error?.error?.code,'',{buttonCopy: 'accept'}).finally(()=>{
+        this._message.error({ error: error },error?.error?.code,'',messageParamsGeneric).finally(()=>{
           this._router.navigate(['/home'])
         });
         this.sendBagTag = false;

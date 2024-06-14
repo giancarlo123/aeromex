@@ -15,6 +15,7 @@ import {PassengerService} from "@services/passenger.service";
 import {TypesErrors} from "@enums/errors.enum";
 import { AdminService } from '@app/services/admin.service';
 import {environment} from "@env/environment";
+import {messageParamsGeneric} from "@app/utils";
 
 // import { error } from 'console';
 
@@ -403,7 +404,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
         this.sendBagTag = false
       },
       error: (error: ErrorInt) => {
-        this._message.error({ error: error },error?.error?.code,'',{})
+        this._message.error({ error: error },error?.error?.code,'',messageParamsGeneric)
         this.sendBagTag = false
       },
       complete: () => {}

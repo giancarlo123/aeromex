@@ -1,16 +1,16 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { CodesError, TypesErrors } from '@app/enums/errors.enum';
-import { TimerEnum } from '@app/enums/timer.enum';
-import { Reservation } from '@app/models';
-import { Passenger } from '@app/models/passenger.model';
-import { ApiService } from '@app/services/api.service';
-import { MessagesService } from '@app/services/messages.service';
-import { PassengerService } from '@app/services/passenger.service';
-import { unsubscribe } from '@app/utils';
-import { ErrorInt } from '@interfaces/';
-import { GlobalsService } from '@services/globals.service';
-import { Subscription } from 'rxjs';
+import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Router} from '@angular/router';
+import {CodesError, TypesErrors} from '@app/enums/errors.enum';
+import {TimerEnum} from '@app/enums/timer.enum';
+import {Reservation} from '@app/models';
+import {Passenger} from '@app/models/passenger.model';
+import {ApiService} from '@app/services/api.service';
+import {MessagesService} from '@app/services/messages.service';
+import {PassengerService} from '@app/services/passenger.service';
+import {messageParamsGeneric, unsubscribe} from '@app/utils';
+import {ErrorInt} from '@interfaces/';
+import {GlobalsService} from '@services/globals.service';
+import {Subscription} from 'rxjs';
 import {SeatsService} from "@services/seats.service";
 
 @Component({
@@ -88,9 +88,15 @@ export class FrequentFlyerComponent implements OnInit, OnDestroy {
       },
       error: (error: ErrorInt) => {
         if (error?.error?.code == CodesError.RESERVATION_PNR_NOT_FOUND) {
-          this._message.error({ error: error },error?.error?.code,'',{})
+          this._message.error({ error: error },error?.error?.code,'', messageParamsGeneric)
         } else {
-          this._message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
+          this._message.error({
+            error
+          },
+            error.code,
+            '',
+            messageParamsGeneric
+            );
         }
       },
       complete: () => {

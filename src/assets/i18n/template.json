@@ -567,7 +567,8 @@
     "showIrops": "",
     "showUSPerson": "",
     "store": "",
-    "showSeatMap": ""
+    "showSeatMap": "",
+    "iropReaccommed": ""
   },
   "validationsForms": {
     "addressMatch": "",
