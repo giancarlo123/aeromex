@@ -55,16 +55,18 @@ export class SelectNewFlightComponent implements OnInit {
         next: res => {
           this.selectFlight = res;
 
-
           if (this.selectFlight.length == 0) {
-            this.buttonTextCancel = "irops.error.cancel";
-            this.buttonTextContinue = "irops.error.continue";
+            this.buttonTextCancel = "Regresar a Check-in";
+            this.buttonTextContinue = "Cambiar fecha";
           }
 
           this.hasElements = isChange;
           this._cloudsService.hideClouds();
         },
         error: error => {
+          this.selectFlight = [];
+          this.hasElements = false;
+          this._cloudsService.hideClouds();
           console.log('error -> ', error);
         },
         complete: () => {
@@ -103,9 +105,12 @@ export class SelectNewFlightComponent implements OnInit {
 
   onContinue() {
     if (this.hasElements) {
+      console.log('iropsService.pnrResponse 1 ', this._iropsService?.pnrResponse);
       this.hasElements = false;
       this.getDetails(this.dateSelected, true);
     } else {
+      console.log('iropsService.pnrResponse 2 ', this._iropsService?.pnrResponse);
+      
       this._iropsService.flightSelect = this.selectedItem;
       this._iropsService.flightSelect.travelersCode = this._iropsService?.pnrResponse?.travelers;
       this._iropsService.flightSelect.typeFlightMarket = this.reservation?.flightSummary?.marketFlight;

@@ -2,7 +2,11 @@
 export class IropsMapper {
 
   static flights(detailFlight) {
-    return detailFlight._collection[0]._collection.map((flight) => {
+    if (!detailFlight || !detailFlight._collection || !detailFlight._collection[0] || !detailFlight._collection[0]._collection) {
+      return [];
+    }
+  
+    return detailFlight?._collection[0]?._collection.map((flight) => {
       return { ...flight, selected: false }
     });
   }
