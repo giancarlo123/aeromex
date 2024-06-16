@@ -932,7 +932,8 @@
     },
     "irops":{
       "err":"Hubo un error al continuar con tu cambio de vuelo",
-      "repeat":"Intentar de nuevo"
+      "repeat":"Intentar de nuevo",
+      "initStart":"COMENZAR DE NUEVO"
     }
   },
   "errorMsjDestination": {

@@ -42,6 +42,7 @@ export class IropsService {
   }
 
   getDetails(pnr: any): Observable<any> {
+    console.log('ksdfjhsakjdhaskdjhaksdjasd ' , pnr)
     //this._cloudsService.showClouds();
     return this.http.get(`${this.urlIrops}/fare/exchange/detailed?cartId=${pnr.cartId}&multi-city=${pnr.multiCity}&city-pair-dates=${pnr.cityPairDates}&travelers=${pnr.travelers}&exchangeType=${pnr.exchangeType}&isSDC=true&store=${pnr.store}&language=${pnr.language}&pos=web`)
       .pipe(

@@ -964,7 +964,8 @@
     },
     "irops":{
       "err":"There was an error processing your flight change.",
-      "repeat":"Try again"
+      "repeat":"Try again",
+      "initStart":"START AGAIN"
     }
   },
   "errorMsjDestination": {

@@ -76,7 +76,8 @@ export class NewFlightComponent implements OnInit {
             travelers: this.dataPNR.travelersCode,
             exchangeType: 'outbound',
             store: store,
-            language: this.language
+            language: this.language,
+            validateConfirm:0
           }
 
           this._router.navigate(['/srIrops/selectNewFlight']);

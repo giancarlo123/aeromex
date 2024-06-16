@@ -47,12 +47,20 @@ export class ConfirmationComponent implements OnInit {
   }
 
   onContinue() {
+    this._iropsService.pnrResponse.validateConfirm ++
     this._iropsService.doPurchase(this._iropsService.pnrResponse, this.fareChoices)
       .subscribe({
         next: (res) => {
           this._cloudsService.hideClouds();
         },
-        error: (error) => { this.getAlertWarning(error) }
+        error: (error) => {
+          if(this._iropsService.pnrResponse.validateConfirm == 2){
+            this.getAlertWarningExit(error)
+          }else{
+            this.getAlertWarning(error)
+          }
+        }
+
       });
   }
 
@@ -61,6 +69,14 @@ export class ConfirmationComponent implements OnInit {
       showButton: true,
       buttonCopy: 'errorMsj.irops.repeat',
       colorFontButton: "white-font"
-    }).finally(() => { });
+    }).finally(() => { this.onContinue()});
+  }
+
+  getAlertWarningExit(warning) {
+    this.messages.error({ error: warning }, warning.code, TypesErrors.CHANGUE_FLIGHT_IROPS, {
+      showButton: true,
+      buttonCopy: 'errorMsj.irops.initStart',
+      colorFontButton: "white-font"
+    }).finally(() => {this._router.navigate(['/srIrops/newFlight']); });
   }
 }
