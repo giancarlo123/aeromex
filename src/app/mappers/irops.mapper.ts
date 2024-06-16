@@ -52,10 +52,11 @@ export class IropsMapper {
         "class": "PurchaseOrder"
       },
       "cartId": pnr.cartId,
+      paymentEnabled: 'true',
       "fingerprintSessionId": "aeromexicomivnkmggzw",
       "refund": true,
       "retryCount": 0,
-      "3DSRedirectURL": `$https://int.aeromexico.io/es-mx/3ds-reroute?cart=${pnr.cartId}&itinerary=MEX_GDL_2018-10-25&travelers=A1_C0_I0_PH0_PC0&3ds-success=true`,
+      "3DSRedirectURL": `$https://int.aeromexico.io/es-mx/3ds-reroute?cart=${pnr.cartId}&itinerary=${pnr.cityPairDates}&travelers=${pnr.travelers}&3ds-success=true`,
       "operation": "EXCHANGE",
       "fareChoices":body
     }

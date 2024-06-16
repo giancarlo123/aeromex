@@ -68,7 +68,9 @@ export class ConfirmationComponent implements OnInit {
     this.messages.error({ error: warning }, warning.code, TypesErrors.CHANGUE_FLIGHT_IROPS, {
       showButton: true,
       buttonCopy: 'errorMsj.irops.repeat',
-      colorFontButton: "white-font"
+      colorFontButton: "white-font",
+      codeError:warning.code,
+      uuidError:warning?.uuid
     }).finally(() => { this.onContinue()});
   }
 

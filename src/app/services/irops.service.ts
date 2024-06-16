@@ -88,9 +88,9 @@ export class IropsService {
   }
 
   doPurchase(pnr: any, body: any) {
-    console.log('  ****************************************** ',pnr , body)
     const timeOfRequest = new Date().getTime().toString();
     const p = {
+      cartId: pnr.cartId,
       exchangeType: pnr.exchangeType,
       timeOfRequest,
       pos: 'kiosk',
@@ -112,7 +112,7 @@ export class IropsService {
     const params = new HttpParams({ fromObject: p });
     this._cloudsService.showClouds();
     // const body = MapperIrops.mapperResponsePurchase(cartId);
-    return this.http.post<any>(`${this.urlIrops}/exchange/pnr/purchase?${pnr.cartId}`, IropsMapper.mapperResponsePurchase(body,pnr),{params})
+    return this.http.post<any>(`${this.urlIrops}/exchange/pnr/purchase?`, IropsMapper.mapperResponsePurchase(body,pnr),{params})
       .pipe(
         map(response => {
           this._cloudsService.hideClouds();
