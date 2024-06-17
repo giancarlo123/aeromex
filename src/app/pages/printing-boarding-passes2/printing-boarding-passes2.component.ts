@@ -11,7 +11,7 @@ import {BoardingPassResponseInt, ErrorInt, InfoWeatherInt} from "@interfaces/*";
 import {Subscription} from "rxjs";
 import {FARES_FAMILY} from "@app/enums";
 import {MessagesService} from "@services/messages.service";
-import {scheduleChange, unsubscribe, validateLimitBag} from "@app/utils";
+import {scheduleChange, unsubscribe,messageParamsGeneric,validateLimitBag } from "@app/utils";
 import {CodesError, TypesErrors} from "@enums/errors.enum";
 import {environment} from "@env/environment";
 import {AdminService} from "@services/admin.service";
@@ -113,7 +113,8 @@ export class PrintingBoardingPasses2Component implements OnInit, OnDestroy {
         if (error?.error?.code == CodesError.RESERVATION_PNR_NOT_FOUND) {
           this._messages.error({ error: error },error?.error?.code,'',{})
         } else {
-          this._messages.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
+          this._messages.error({ typesError: TypesErrors.RESERVATION_NOT_FOUND }, error.code, TypesErrors.RESERVATION_NOT_FOUND, messageParamsGeneric ).finally(() => {})
+          // this._messages.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
         }
       },
       complete: () => {

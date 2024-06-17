@@ -19,7 +19,7 @@ import {CommonModule} from "@angular/common";
 import {AdminService} from "@services/admin.service";
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import {BarcodeDeviceService, PassportReaderDeviceService} from "@services/devices";
-import {unsubscribe, validatePNR} from "@app/utils";
+import {messageParamsGeneric, unsubscribe, validatePNR} from "@app/utils";
 
 @Component({
   standalone: true,
@@ -233,7 +233,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
           this.message.printErrorCard(TypesErrors.DEST_SEARCH_FAIL , error?.error);
           this.message.errorMessageDestination({error})
         } else {
-          this.message.errorMessage({ title: error.error.code, text: error.error.msg })
+          this.message.error({error}, error?.error?.code,'', messageParamsGeneric)
         }
       },
       complete() { }

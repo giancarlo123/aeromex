@@ -25,6 +25,7 @@ import { PassengerService } from '@app/services/passenger.service';
 import { InternationFlow } from "@app/models/internationFlow.model";
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalNoticeCanadaComponent } from '@app/shared/modals/modal-canada/modal-canada.component'
+import {AdminService} from "@services/admin.service";
 @Component({
   standalone: true,
   selector: 'app-flight-info',
@@ -71,6 +72,7 @@ export class FlightInfoComponent implements OnInit {
     private _iropsServ: IropsService,
     private _passengerService: PassengerService,
     private modalService: NgbModal,
+    private _admin: AdminService,
   ) { }
 
   ngOnInit(): void {
@@ -99,7 +101,7 @@ export class FlightInfoComponent implements OnInit {
     // obtenemos lenguaje
     // this.language = this.traslateService.currentLang;
     //obtenemos los aeropuertos
-    
+
     if (this.validateShowModalNoticeCanada(this.flightSummary,this.reservation.passengers) ) {
       const modalRef = this.modalService.open(ModalNoticeCanadaComponent,{
         fullscreen: true,
@@ -130,7 +132,7 @@ export class FlightInfoComponent implements OnInit {
     setTimeout(() => {
       this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary);
       this.hasFlightStatus = this.flightStatus;
-      this.showBannerIrops = validateIropsBanner(this.flightSummary.segments._collection);
+      this.showBannerIrops = validateIropsBanner(this.flightSummary.segments._collection) && this._admin.admin?.iropReaccommed;
       if (!this.showBannerIrops && !this.hasFlightStatus) {
         this.showFooter = true;
       }
@@ -240,6 +242,7 @@ export class FlightInfoComponent implements OnInit {
       },
       error: (error: ErrorInt) => {
         this.messages.errorMessage({ title: error.error.code, text: error.error.msg })
+
       },
       complete() { }
     });
