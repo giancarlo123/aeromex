@@ -5,6 +5,8 @@ import { Router } from "@angular/router";
 import { Reservation } from '@app/models';
 import { CloudsService } from "@services/clouds.service";
 import moment, { Moment } from 'moment';
+import { MessagesService } from '@app/services/messages.service';
+import { messageParamsGeneric } from '@app/utils';
 
 @Component({
   selector: 'app-select-new-flight',
@@ -28,7 +30,8 @@ export class SelectNewFlightComponent implements OnInit {
     private _globalService: GlobalsService,
     private _iropsService: IropsService,
     private _cloudsService: CloudsService,
-    private _router: Router
+    private _router: Router,
+    private _message: MessagesService,
   ) { }
 
   ngOnInit(): void {
@@ -60,14 +63,14 @@ export class SelectNewFlightComponent implements OnInit {
             this.buttonTextContinue = "Cambiar fecha";
           }
 
-          this.hasElements = isChange;
+          this.hasElements = this.selectFlight.length > 0;
           this._cloudsService.hideClouds();
         },
         error: error => {
           this.selectFlight = [];
           this.hasElements = false;
           this._cloudsService.hideClouds();
-          console.log('error -> ', error);
+          this._message.error({ error: error }, error?.error?.code, '', messageParamsGeneric);
         },
         complete: () => {
           this.loading = false;
@@ -97,23 +100,25 @@ export class SelectNewFlightComponent implements OnInit {
 
   onBack() {
     if (this.hasElements) {
-      this._router.navigate(['/srIrops/iropsView']);
+      this._router.navigate(['/flight-info']); // TO DO: pendiente ver a donde regresar
     } else {
       this._router.navigate(['/srIrops/newFlight']);
     }
   }
 
   onContinue() {
-    if (this.hasElements) {
+    if (!this.hasElements) {
       console.log('iropsService.pnrResponse 1 ', this._iropsService?.pnrResponse);
       this.hasElements = false;
       this.getDetails(this.dateSelected, true);
     } else {
-      console.log('iropsService.pnrResponse 2 ', this._iropsService?.pnrResponse);
+      console.log('iropsService.pnrResponse 2 ', this._iropsService?.pnrResponse, this.selectedItem, this._iropsService.flightSelect);
       
-      this._iropsService.flightSelect = this.selectedItem;
-      this._iropsService.flightSelect.travelersCode = this._iropsService?.pnrResponse?.travelers;
-      this._iropsService.flightSelect.typeFlightMarket = this.reservation?.flightSummary?.marketFlight;
+      if (this.selectedItem) {
+        this._iropsService.flightSelect = this.selectedItem;
+        this._iropsService.flightSelect.travelersCode = this._iropsService?.pnrResponse?.travelers;
+        this._iropsService.flightSelect.typeFlightMarket = this.reservation?.flightSummary?.marketFlight;
+      }
 
       this._iropsService.setItinerary(this._iropsService?.pnrResponse, this._iropsService?.flightSelect)
         .subscribe(res => {

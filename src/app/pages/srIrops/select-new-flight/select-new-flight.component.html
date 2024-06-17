@@ -4,7 +4,7 @@
   style="background: #020C41 !important;"
 ></app-navbar>
 <div *ngIf="!loading">
-  <div class="SelectNewFlight" style="background: #020C41 !important;" *ngIf="selectFlight.length > 0 && !hasElements; else naContent">
+  <div class="SelectNewFlight" style="background: #020C41 !important;" *ngIf="selectFlight.length > 0; else naContent">
     <div class="SelectNewFlight-header text-am-white">
       <span class="NewFlight-title fs-42px lh-52px fw-medium-x">
         {{ 'Elige tu nuevo vuelo' }} {{ departure }}
