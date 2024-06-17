@@ -4,7 +4,7 @@ export const environment = {
 
   /* KIOSK */
   cmsUrl: 'https://live-content-stage.pantheonsite.io',
-  urlApi: 'https://am-kiosk.amlab7.com/checkIn',
+  urlApi: 'https://checkin-api-am-kioskos-prod.aero-phoenix.com/checkIn',
   /* WEB */
   urlWeb: 'https://www.aeromexico.com/',
   /* API WEB */
