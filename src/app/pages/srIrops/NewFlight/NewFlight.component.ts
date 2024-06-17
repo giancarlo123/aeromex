@@ -89,7 +89,7 @@ export class NewFlightComponent implements OnInit {
 
   getAlertWarning(warning){
 
-    this.messages.error({ error: warning }, warning.code, TypesErrors.SEAT_CHANGE_WARN, {
+    this.messages.error({ error: warning }, warning.code, TypesErrors.GENERIC_ERROR, {
       showButton: true,
       buttonCopy: 'accept',
       colorFontButton: "white-font"
