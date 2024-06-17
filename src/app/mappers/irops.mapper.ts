@@ -8,7 +8,7 @@ export class IropsMapper {
   }
 
 
-  static mapSelectedRequest(flightSelect){
+  static mapSelectedRequest(flightSelect) {
     const body = {
       fareChoices: {
         "_meta": {
@@ -43,5 +43,23 @@ export class IropsMapper {
       "typeFlightMarket": flightSelect.typeFlightMarket
     }
     return body
+  }
+
+
+  static mapperResponsePurchase(body,pnr) {
+    let response = {
+      "_meta": {
+        "class": "PurchaseOrder"
+      },
+      "cartId": pnr.cartId,
+      paymentEnabled: 'true',
+      "fingerprintSessionId": "aeromexicomivnkmggzw",
+      "refund": true,
+      "retryCount": 0,
+      "3DSRedirectURL": `$https://int.aeromexico.io/es-mx/3ds-reroute?cart=${pnr.cartId}&itinerary=${pnr.cityPairDates}&travelers=${pnr.travelers}&3ds-success=true`,
+      "operation": "EXCHANGE",
+      "fareChoices":body
+    }
+    return response
   }
 }
