@@ -17,10 +17,16 @@ export class AmFlightSelectItineraryComponent implements OnInit {
   firstSegment: any = null;
   lastSegment: any = null;
   msj;
-
+  flightSeg:any
   constructor( private newFlight: SelectNewFlightComponent) { }
 
   ngOnInit(): void {
+    this.flight.segments._collection.forEach(element => {
+      element.type = 'irops'
+      element.segment = element
+    });
+    this.flightSeg =  this.flight
+    this.flightSeg.segments.type = 'irops'
     if (this.flight.segments._collection?.length) {
       this.flight = this.flight
     }
@@ -45,7 +51,7 @@ export class AmFlightSelectItineraryComponent implements OnInit {
     if (this.isNonStop) {
       this.msj = 'srIrops.reviewConfirm.withOutScales'
     } else {
-      this.msj = this.connections + this.time
+      this.msj = 'srIrops.connecting' // this.connections + this.time
     }
   }
 

@@ -523,7 +523,8 @@
     "showIrops": "Show IROP",
     "showUSPerson": "Show USPerson",
     "store": "Store",
-    "showSeatMap": "Show Seat Map"
+    "showSeatMap": "Show Seat Map",
+    "iropReaccommed": "Enable Irop Reaccommed"
   },
   "validationsForms": {
     "addressMatch": "정확한 주소를 적으세요",

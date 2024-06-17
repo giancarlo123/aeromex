@@ -44,18 +44,19 @@ function validateIropsFlow(pnr: any): Boolean {
   return isElegible;
 }
 
-function validateIropsBanner(segments: Array<BookedSegmentInt>): boolean {  
-  return segments.find(seg => {
-    const { segment } = seg;
-    const { iropEligibility } = segment;
+function validateIropsBanner(segments: Array<BookedSegmentInt>): boolean {
+
+  return !!segments.find(seg => {
+    const {segment} = seg;
+    const {iropEligibility} = segment;
     let exist = false;
-    
-    if ( iropEligibility ) {
+
+    if (iropEligibility) {
       exist = iropEligibility?.iropAffected && iropEligibility?.elegibilityToExchange;
     }
- 
+
     return exist;
-  }) ? true : false;
+  });
 }
 
 /* End: Validate Functions */
@@ -79,7 +80,7 @@ function getTime(dateTime): String {
 
 function calculateTimeFlight(departureOrigin, departureNew) {
   const resDate = Date.parse(departureNew) - Date.parse(departureOrigin);
-  
+
   return msToTime(resDate);
 }
 
@@ -92,6 +93,12 @@ function msToTime(duration) {
       minutes,
       status: hours > 0 || minutes > 0 ? 'DELAYED' : 'AHEAD',
   };
+}
+
+function convertMinutes(minutes) {
+  const hours = Math.floor(minutes / 60);
+  const restMinutes = minutes % 60;
+  return `${hours}h ${restMinutes}m`;
 }
 
 function parseTime(departureDateTime, arrivalDateTime) {
@@ -140,6 +147,7 @@ export {
   validateIropsBanner,
   getTime,
   calculateTimeFlight,
+  convertMinutes,
   parseTime,
   getSegmentDepartureDate,
   getSegmentArrivalDate,

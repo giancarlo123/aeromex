@@ -547,6 +547,7 @@ export interface BookedSegmentInt {
     _meta: Meta;
     checkinIneligibleReasons: any[];
     segment: SegmentInt;
+    type:string
 }
 
 export interface Segments {
@@ -556,6 +557,7 @@ export interface Segments {
     tripId?: any;
     legType: string;
     totalFlightTimeInMinutes: number;
+    type:string
 }
 
 export interface BookedLegInt {

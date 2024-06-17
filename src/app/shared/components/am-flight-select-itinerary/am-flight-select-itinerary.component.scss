@@ -22,7 +22,7 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
-    font-weight: 600;
+    // font-weight: 600;
 }
 
 .SelectNewFlight-routeFlight-right {
@@ -125,4 +125,14 @@
 
 .bg-am-medium-blue{
   background: #020C41 !important;
+}
+
+
+
+.mx-3{
+  margin-top: -37px !important;
+}
+
+.am-itinerary{
+  margin-top: 25px!important ;
 }

@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { Airports, Reservation } from '@app/models';
 import { GlobalsService } from '@app/services/globals.service';
 
@@ -15,7 +16,10 @@ export class ConfirmationComponent implements OnInit {
   nameImage: string;
   segments: any;
 
-  constructor(private _globalServ: GlobalsService) { }
+  constructor(
+    private _globalServ: GlobalsService,
+    private _router: Router
+  ) { }
 
   ngOnInit() {
     this.reservation = this._globalServ.getReservation();

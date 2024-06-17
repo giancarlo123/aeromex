@@ -10,7 +10,7 @@ import { ApiService } from '@services/api.service';
 import { GlobalsService } from '@services/globals.service';
 import { SharedModule } from "@shared/shared.module";
 import { CommonModule } from "@angular/common";
-import { unsubscribe, validatePNR } from '@utils/index'
+import {messageParamsGeneric, unsubscribe, validatePNR} from '@utils/index'
 import { MessagesService } from "@services/messages.service";
 import { PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService } from "@services/devices/";
 import { CodesError, TypesErrors } from "@enums/errors.enum";
@@ -210,7 +210,9 @@ export class InitialComponent implements OnInit, OnDestroy {
         this._barcodeServ.disable()
       },
       error: (error: ErrorInt) => {
-        this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
+        this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
+          // this.router.navigate(['/home']);
+        });
       },
     })
   }
@@ -275,7 +277,9 @@ export class InitialComponent implements OnInit, OnDestroy {
         if (this.isCodeError(error?.error?.code)) {
           this._messages.errorMessageDestination({ error })
         } else {
-          this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
+          this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
+            // this.router.navigate(['/home']);
+          });
         }
       },
       complete() { }
