@@ -1,14 +1,34 @@
 
 export class IropsMapper {
 
-  static flights(detailFlight) {
+  static flights(detailFlight, fareType) {
     if (!detailFlight || !detailFlight._collection || !detailFlight._collection[0] || !detailFlight._collection[0]._collection) {
       return [];
     }
   
-    return detailFlight?._collection[0]?._collection.map((flight) => {
+    return detailFlight?._collection[0]?._collection
+    .filter((flight) => {
+      return this.flightsWithOutCost(flight, fareType);
+    })
+    .map((flight) => {
       return { ...flight, selected: false }
     });
+  }
+
+  static flightsWithOutCost(flight, fareType) {
+      let isValid = false;
+
+      const faresCollection = flight?.fares?._collection;
+
+      if (faresCollection.length > 0) {
+        const findFare = faresCollection.find((fare) => fare.fareType == fareType);
+
+        if (findFare) {
+          isValid = findFare.estimate.currency.total == 0 && (findFare.changeFeeWaived || findFare.priceDifferenceWaived);
+        }
+      }
+      
+      return isValid;
   }
 
 

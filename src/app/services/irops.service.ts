@@ -19,15 +19,16 @@ export class IropsService {
   flightSelect: any;
   responseItinerary: any;
   dateSelected: Moment;
+  fareType: string;
 
   private _pnrResponse: {
-    'cartId': string,
-    'multiCity': boolean,
-    'cityPairDates': string,
-    'travelers': string,
-    'exchangeType': string,
-    'store': string,
-    'language': string
+    cartId: string,
+    multiCity: boolean,
+    cityPairDates: string,
+    travelers: string,
+    exchangeType: string,
+    store: string,
+    language: string
   }
   constructor(private http: HttpClient, private _cloudsService: CloudsService) { }
 
@@ -49,7 +50,7 @@ export class IropsService {
       .pipe(
         map(response => {
           // this._cloudsService.hideClouds();
-          return IropsMapper.flights(response);
+          return IropsMapper.flights(response, this.fareType);
         }), catchError(this.handlerError.bind(this))
       );
   }

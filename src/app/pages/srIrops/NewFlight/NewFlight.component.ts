@@ -55,7 +55,8 @@ export class NewFlightComponent implements OnInit {
     if (this.day) {
       this.date = moment(this.day).format("YYYY-MM-DD");
       let cityPair = '';
-      const store = this.admin.admin.store.toLowerCase();
+      const adminStore = this.admin?.admin?.store || 'mx';
+      const store = adminStore.toLowerCase();
 
       this._iropsService.getPNR(this.reservation?.pnr, this.reservation?.passengers[0]?.lastName).subscribe({
         next: (res) => {
@@ -63,7 +64,10 @@ export class NewFlightComponent implements OnInit {
           this.dataPNR = res
           let validate = false
 
-          if (this.dataPNR.flightType != 'ONE_WAY') {
+          this._iropsService.fareType = this.dataPNR?.legs?._collection[0]?.segments?._collection[0]?.fareType;
+
+
+          if (this.dataPNR.flightType == 'MULTI_CITY') {
             validate = true
           }
 

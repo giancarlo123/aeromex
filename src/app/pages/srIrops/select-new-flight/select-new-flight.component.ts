@@ -100,7 +100,7 @@ export class SelectNewFlightComponent implements OnInit {
 
   onBack() {
     if (this.hasElements) {
-      this._router.navigate(['/flight-info']); // TO DO: pendiente ver a donde regresar
+      this._router.navigate(['/srIrops/newFlight']); // TO DO: pendiente ver a donde regresar
     } else {
       this._router.navigate(['/srIrops/newFlight']);
     }
