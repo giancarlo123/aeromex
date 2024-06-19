@@ -10,7 +10,7 @@ import { ApiService } from '@services/api.service';
 import { GlobalsService } from '@services/globals.service';
 import { SharedModule } from "@shared/shared.module";
 import { CommonModule } from "@angular/common";
-import { unsubscribe, validatePNR } from '@utils/index'
+import {messageParamsGeneric, unsubscribe, validatePNR} from '@utils/index'
 import { MessagesService } from "@services/messages.service";
 import { PassportReaderDeviceService, BarcodeDeviceService, ATBPrinterDeviceService } from "@services/devices/";
 import { CodesError, TypesErrors } from "@enums/errors.enum";

@@ -751,7 +751,8 @@
     "showIrops": "Show IROP",
     "showUSPerson": "Show USPerson",
     "store": "Store",
-    "showSeatMap": "Show Seat Map"
+    "showSeatMap": "Show Seat Map",
+    "iropReaccommed": "Enable Irop Reaccommed"
   },
   "errors": {
     "pnrLookup": {
@@ -961,6 +962,11 @@
     "baggageOverweightLimit": {
       "title": "¡Overweight limit!",
       "description": "Please proceed to the airport counter to check your baggage."
+    },
+    "irops":{
+      "err":"There was an error processing your flight change.",
+      "repeat":"Try again",
+      "initStart":"START AGAIN"
     }
   },
   "errorMsjDestination": {

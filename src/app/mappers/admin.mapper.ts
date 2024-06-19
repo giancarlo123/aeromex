@@ -25,6 +25,7 @@ export class AdminMapper {
       showIrops: false,
       showUSPerson: true,
       showSeatMap: true,
+      iropReaccommed: false,
     };
     admin.maletas25KG = data.maletas25KG;
     for (const adminElement of data?._collection) {

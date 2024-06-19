@@ -16,6 +16,7 @@ import { Segment } from '@app/models/cart/segment.model';
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import { TimerEnum } from '@app/enums/timer.enum';
 import { CodesErrorDestination } from '@app/enums/errors.enum';
+import {messageParamsGeneric} from "@app/utils";
 
 @Component({
   standalone: true,

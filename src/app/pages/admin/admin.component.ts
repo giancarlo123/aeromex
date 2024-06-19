@@ -10,6 +10,8 @@ import {Admin} from "@app/enums";
 import {MessagesService} from "@services/messages.service";
 import {TypesErrors} from "@enums/errors.enum";
 import {Router} from "@angular/router";
+import {messageParamsGeneric} from "@app/utils";
+import {ErrorInt} from "@interfaces/*";
 
 @Component({
   standalone: true,
@@ -97,8 +99,10 @@ export class AdminComponent implements OnInit {
           this.router.navigate(["/"])
         })
       },
-      error: err => {
-        this.messages.errorMessage({title:'', text:'Error al actualizar', typesError: TypesErrors.GENERIC_ERROR})
+      error: (error: ErrorInt) => {
+        this.messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
+          // this.router.navigate(['/home']);
+        });
       },
       complete: () => {}
     })

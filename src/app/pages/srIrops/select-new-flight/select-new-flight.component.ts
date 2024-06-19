@@ -4,6 +4,8 @@ import { IropsService } from '@app/services/irops.service';
 import { Router } from "@angular/router";
 import { Reservation } from '@app/models';
 import { CloudsService } from "@services/clouds.service";
+import { MessagesService } from "@services/messages.service";
+import { TypesErrors } from "@enums/errors.enum";
 
 @Component({
   selector: 'app-select-new-flight',
@@ -22,7 +24,8 @@ export class SelectNewFlightComponent implements OnInit {
     private _globalService: GlobalsService,
     private _iropsService: IropsService,
     private _cloudsService: CloudsService,
-    private _router: Router
+    private _router: Router,
+    private messages: MessagesService
   ) { }
 
   ngOnInit(): void {
@@ -61,11 +64,23 @@ export class SelectNewFlightComponent implements OnInit {
     this._iropsService.flightSelect.travelersCode = this._iropsService.pnrResponse.travelers
     this._iropsService.flightSelect.typeFlightMarket = this.reservation?.flightSummary.marketFlight
     this._iropsService.setItinerary(this._iropsService.pnrResponse, this._iropsService.flightSelect)
-      .subscribe(res => {
-        this._iropsService.responseItinerary = res;
-        this._cloudsService.hideClouds();
-        this._router.navigate(['/srIrops/reviewConfirm']);
+      .subscribe({
+        next: (res) => {
+          this._iropsService.responseItinerary = res;
+          this._cloudsService.hideClouds();
+          this._router.navigate(['/srIrops/reviewConfirm']);
+        },
+        error: (error) => { this.getAlertWarning(error) }
       });
+  }
+
+  getAlertWarning(warning) {
+
+    this.messages.error({ error: warning }, warning.code, TypesErrors.CHANGUE_FLIGHT_IROPS, {
+      showButton: true,
+      buttonCopy: 'errorMsj.irops.repeat',
+      colorFontButton: "white-font"
+    }).finally(() => { });
   }
 
 }

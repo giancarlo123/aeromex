@@ -666,7 +666,8 @@
     "showIrops": "Show IROP",
     "showUSPerson": "Show USPerson",
     "store": "Store",
-    "showSeatMap": "Show Seat Map"
+    "showSeatMap": "Show Seat Map",
+    "iropReaccommed": "Enable Irop Reaccommed"
   },
   "validationsForms": {
     "addressMatch": "Ingrese una dirección correcta",
@@ -929,6 +930,11 @@
     "baggageOverweightLimit": {
       "title": "¡Límite de peso!",
       "description": "Por favor acude a un mostrador para documentar tu equipaje."
+    },
+    "irops":{
+      "err":"Hubo un error al continuar con tu cambio de vuelo",
+      "repeat":"Intentar de nuevo",
+      "initStart":"COMENZAR DE NUEVO"
     }
   },
   "errorMsjDestination": {
