@@ -42,9 +42,7 @@ export class SelectNewFlightComponent implements OnInit {
 
     this.dateSelected = this._iropsService?.dateSelected ?? moment();
 
-    setTimeout(() => {
-      this.getDetails();
-    }, 1000);
+    this.getDetails();
   }
 
   getDetails(date = null, isChange = false) {
