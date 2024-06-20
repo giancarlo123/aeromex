@@ -32,17 +32,17 @@
   <div class="Confirmation-flightInfo">
     <div class="Confirmation-flight">
       <span class="fs-24px lh-34px fw-regular">{{ 'srIrops.confirmation.flight' | translate }}</span>
-      <span class="fs-42px lh-52px fw-medium-x text-am-white">{{ 'AM 918' }}</span>
+      <span class="fs-42px lh-52px fw-medium-x text-am-white">{{ flightNumber }}</span>
     </div>
     <div class="Confirmation-separator"></div>
     <div class="Confirmation-date">
       <span class="fs-24px lh-34px fw-regular">{{ 'srIrops.confirmation.date' | translate }}</span>
-      <span class="fs-42px lh-52px fw-medium-x text-am-white">{{ 'Diciembre 7, 2024' }}</span>
+      <span class="fs-42px lh-52px fw-medium-x text-am-white">{{ date | localizedDate:'longDate' }}</span>
     </div>
     <div class="Confirmation-separator"></div>
     <div class="Confirmation-boarding">
       <span class="fs-24px lh-34px fw-regular">{{ 'srIrops.confirmation.boarding' | translate }}</span>
-      <span class="fs-42px lh-52px fw-medium-x text-am-white">{{ '11:00' }}</span>
+      <span class="fs-42px lh-52px fw-medium-x text-am-white">{{ arrivalDateTime | date:'H:mm' }}</span>
     </div>
   </div>
   <div class="Confirmation-itinerary">
