@@ -6,6 +6,7 @@ import { Reservation, Airports } from '@app/models';
 import { CloudsService } from "@services/clouds.service";
 import { MessagesService } from "@services/messages.service";
 import { TypesErrors } from "@enums/errors.enum";
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-confirmation',
@@ -20,7 +21,10 @@ export class ConfirmationComponent implements OnInit {
   nameImage: string;
   segments: any;
   fareChoices: any;
-
+  flightNumber: string;
+  arrivalDateTime:string;
+  date:string
+  show24Format: boolean = environment.show24Format;
   constructor(
     private _iropsService: IropsService,
     private _router: Router,
@@ -32,13 +36,16 @@ export class ConfirmationComponent implements OnInit {
   ngOnInit() {
     this.reservation = this._globalService.getReservation();
     this.flightSummary = this.reservation?.flightSummary;
-    this.segments = this.reservation?.flightSummary?.segments;
+    this.segments = this._iropsService?.responseItinerary?.fareChoices._collection[0].segments;
     this.reservation = this._globalService.getReservation();
     this.fareChoices = this._iropsService?.responseItinerary?.fareChoices; // vuelo nuevo
-    console.log(this.fareChoices)
+    this.flightNumber = this.fNumber;
+    this.arrivalDateTime = this.arrivalDate
+    this.date = this.arrivalDate
     let arrival = Airports.findAriportByCode(this.flightSummary?.arrivalAirport);
-
-    console.log('Arrival   ', arrival);
+    console.log('******************',this._iropsService?.responseItinerary)
+    console.log('******************',this.flightNumber)
+    console.log('******************',this.arrivalDateTime)
 
     if (arrival) {
       this.titleDest = arrival?.es_MX;
@@ -48,7 +55,7 @@ export class ConfirmationComponent implements OnInit {
 
   onContinue() {
     this._iropsService.pnrResponse.validateConfirm ++
-    this._iropsService.doPurchase(this._iropsService.pnrResponse, this.fareChoices)
+    this._iropsService.doPurchase(this._iropsService.pnrResponse, this._iropsService?.responseItinerary?.fareChoices)
       .subscribe({
         next: (res) => {
           this._cloudsService.hideClouds();
@@ -80,5 +87,22 @@ export class ConfirmationComponent implements OnInit {
       buttonCopy: 'errorMsj.irops.initStart',
       colorFontButton: "white-font"
     }).finally(() => {this._router.navigate(['/srIrops/newFlight']); });
+  }
+
+  get fNumber() {
+    return this._iropsService?.responseItinerary?.fareChoices._collection[0].segments._collection.map((seg) => {
+      const operatingCarrier = seg?.operatingCarrier;
+      const operatingFlightCode = seg?.operatingFlightCode;
+
+      return `${operatingCarrier} ${operatingFlightCode}`;
+    }).join(', ');
+  }
+
+  get arrivalDate() {
+    return this._iropsService?.responseItinerary?.fareChoices._collection[0].segments._collection.map((seg) => {
+      const arrivalDateTime = seg?.departureDateTime;
+
+      return arrivalDateTime
+    }).join(', ');
   }
 }
