@@ -7,4 +7,8 @@
     justify-content: space-between;
     padding: 20px 15px;
     width: 462px;
+
+    &--fullSize {
+        width: 100%;
+    }
 }
