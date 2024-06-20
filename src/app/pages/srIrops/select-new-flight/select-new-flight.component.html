@@ -3,11 +3,11 @@
   [showShortIcon]="true"
   style="background: #020C41 !important;"
 ></app-navbar>
-<div *ngIf="!loading" appAmInactive="md">
+<div *ngIf="!loading">
   <div class="SelectNewFlight" style="background: #020C41 !important;" *ngIf="selectFlight.length > 0; else naContent">
     <div class="SelectNewFlight-header text-am-white">
       <span class="NewFlight-title fs-42px lh-52px fw-medium-x">
-        {{ 'Elige tu nuevo vuelo' }} {{ departure }}
+        {{ 'srIrops.selectNewFlight.selectFlight' | translate }} {{ departure }}
         <img alt="" src="../../../../assets/images/arrowRightGray.svg">
         {{ arrival }}
       </span>
@@ -31,15 +31,15 @@
       </div>
       <div class="SelectNewFlight-noFlightsTexts">
         <span class="fs-52px lh-62px fw-medium-x text-center">
-          {{ '¡Oh, no! No hay vuelos disponibles para este día' }}
+          {{ 'srIrops.noFlightsAvailable.title' | translate }}
         </span>
         <span class="fs-24px lh-32px fw-regular text-center">
-          {{ 'Por favor, selecciona otra fecha para este vuelo' }}
+          {{ 'srIrops.noFlightsAvailable.selectAnother' | translate }}
         </span>
       </div>
       <div class="SelectNewFlight-noFlightsButton">
         <span class="fs-24px lh-32px fw-regular">
-          {{ 'Saliendo' }}
+          {{ 'srIrops.noFlightsAvailable.departure' | translate }}
         </span>
         <am-button-calendar
           [dayInit]="dateSelected"

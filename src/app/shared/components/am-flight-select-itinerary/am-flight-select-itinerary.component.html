@@ -45,7 +45,7 @@
   </div>
   <button class="am-close" (click)="activeContinue(flight)"
     [ngClass]="{'am-close': !flight.selected , 'am-close-check': flight.selected }">
-    {{ (flight.selected ? 'Seleccionado' : 'Sin Costo') }}
+    {{ (flight.selected ? 'srIrops.selectNewFlight.withNoCost' : 'srIrops.selectNewFlight.selected') | translate }}
   </button>
 
 </div>
