@@ -7,6 +7,7 @@ import { CloudsService } from "@services/clouds.service";
 import moment, { Moment } from 'moment';
 import { MessagesService } from '@app/services/messages.service';
 import { messageParamsGeneric } from '@app/utils';
+import { TypesErrors } from "@enums/errors.enum";
 
 @Component({
   selector: 'app-select-new-flight',
@@ -100,7 +101,7 @@ export class SelectNewFlightComponent implements OnInit {
 
   onBack() {
     if (this.hasElements) {
-      this._router.navigate(['/srIrops/newFlight']); // TO DO: pendiente ver a donde regresar
+      this._router.navigate(['/srIrops/iropsView']);
     } else {
       this._router.navigate(['/srIrops/newFlight']);
     }
@@ -108,12 +109,9 @@ export class SelectNewFlightComponent implements OnInit {
 
   onContinue() {
     if (!this.hasElements) {
-      console.log('iropsService.pnrResponse 1 ', this._iropsService?.pnrResponse);
       this.hasElements = false;
       this.getDetails(this.dateSelected, true);
     } else {
-      console.log('iropsService.pnrResponse 2 ', this._iropsService?.pnrResponse, this.selectedItem, this._iropsService.flightSelect);
-      
       if (this.selectedItem) {
         this._iropsService.flightSelect = this.selectedItem;
         this._iropsService.flightSelect.travelersCode = this._iropsService?.pnrResponse?.travelers;
@@ -121,10 +119,15 @@ export class SelectNewFlightComponent implements OnInit {
       }
 
       this._iropsService.setItinerary(this._iropsService?.pnrResponse, this._iropsService?.flightSelect)
-        .subscribe(res => {
+        .subscribe({
+          next: (res) => { 
           this._iropsService.responseItinerary = res;
           this._cloudsService.hideClouds();
           this._router.navigate(['/srIrops/reviewConfirm']);
+          },
+          error: (error) => {
+            this._message.error({ error: error }, error?.error?.code, '', messageParamsGeneric);
+          }
         });
     }
   }
