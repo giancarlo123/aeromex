@@ -171,8 +171,9 @@ export class FlightInfoComponent implements OnInit {
   }
 
   onChange(): void {
-    this._iropsServ.urlOrigin = 'cambios-cancelaciones';
-    this.router.navigate(['/srIrops/wrapperIrops'])
+    // this._iropsServ.urlOrigin = 'cambios-cancelaciones';
+    // this.router.navigate(['/srIrops/wrapperIrops'])
+    this.router.navigate(['/srIrops/newFlight'])
   }
 
   get statusFlightCopy(): string {

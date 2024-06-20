@@ -950,6 +950,18 @@
       "sat": "Zat.",
       "sun": "Zon."
     },
+    "selectNewFlight": {
+      "selectFlight": "Kies je nieuwe vlucht",
+      "withNoCost": "Zonder kosten",
+      "selected": "Geselecteerd"
+    },
+    "noFlightsAvailable": {
+      "title": "Er zijn helaas geen vluchten beschikbaar voor deze dag",
+      "selectAnother": "Kies een andere datum voor deze vlucht",
+      "departure": "Datum heen",
+      "return": "Datum terug",
+      "changeDate": "Datum wijzigen"
+    },
     "reviewConfirm": {
       "checkConfirm": "Controleren en bevestigen",
       "newFlight": "Nieuwe vlucht",

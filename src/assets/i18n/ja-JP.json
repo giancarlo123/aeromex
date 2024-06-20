@@ -871,6 +871,18 @@
       "sat": "土",
       "sun": "日"
     },
+    "selectNewFlight": {
+      "selectFlight": "新しいフライトを選択する",
+      "withNoCost": "無料",
+      "selected": "選択"
+    },
+    "noFlightsAvailable": {
+      "title": "この日にご利用いただけるフライトはございません",
+      "selectAnother": "このフライトの別の日程をお選びください",
+      "departure": "出発",
+      "return": "帰り",
+      "changeDate": "日程の変更"
+    },
     "reviewConfirm": {
       "checkConfirm": "チェックして確認する  。",
       "newFlight": "新しいフライト 。",

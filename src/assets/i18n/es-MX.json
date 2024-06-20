@@ -860,6 +860,18 @@
       "sat": "Sab.",
       "sun": "Dom."
     },
+    "selectNewFlight": {
+      "selectFlight": "Elige tu nuevo vuelo",
+      "withNoCost": "Sin Costo",
+      "selected": "Seleccionado"
+    },
+    "noFlightsAvailable": {
+      "title": "¡Oh, no! No hay vuelos disponibles para este día",
+      "selectAnother": "Por favor, selecciona otra fecha para este vuelo",
+      "departure": "Saliendo",
+      "return": "Regresar",
+      "changeDate": "Cambiar fecha"
+    },
     "reviewConfirm": {
       "checkConfirm": "Revisar y confirmar",
       "newFlight": "Vuelo nuevo",
