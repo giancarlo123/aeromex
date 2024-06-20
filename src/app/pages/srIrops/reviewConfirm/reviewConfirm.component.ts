@@ -9,7 +9,7 @@ import { Reservation } from '@app/models';
   styleUrls: ['./reviewConfirm.component.scss']
 })
 export class ReviewConfirmComponent implements OnInit {
-  
+
   fareChoices: any;
   bookedTrip: any;
 

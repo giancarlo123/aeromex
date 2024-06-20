@@ -1,14 +1,38 @@
 
 export class IropsMapper {
 
-  static flights(detailFlight) {
-    return detailFlight._collection[0]._collection.map((flight) => {
+  static flights(detailFlight, fareType) {
+    if (!detailFlight || !detailFlight._collection || !detailFlight._collection[0] || !detailFlight._collection[0]._collection) {
+      return [];
+    }
+  
+    return detailFlight?._collection[0]?._collection
+    .filter((flight) => {
+      return this.flightsWithOutCost(flight, fareType);
+    })
+    .map((flight) => {
       return { ...flight, selected: false }
     });
   }
 
+  static flightsWithOutCost(flight, fareType) {
+      let isValid = false;
 
-  static mapSelectedRequest(flightSelect){
+      const faresCollection = flight?.fares?._collection;
+
+      if (faresCollection.length > 0) {
+        const findFare = faresCollection.find((fare) => fare.fareType == fareType);
+
+        if (findFare) {
+          isValid = findFare.estimate.currency.total == 0 && (findFare.changeFeeWaived || findFare.priceDifferenceWaived);
+        }
+      }
+      
+      return isValid;
+  }
+
+
+  static mapSelectedRequest(flightSelect) {
     const body = {
       fareChoices: {
         "_meta": {
@@ -43,5 +67,23 @@ export class IropsMapper {
       "typeFlightMarket": flightSelect.typeFlightMarket
     }
     return body
+  }
+
+
+  static mapperResponsePurchase(body,pnr) {
+    let response = {
+      "_meta": {
+        "class": "PurchaseOrder"
+      },
+      "cartId": pnr.cartId,
+      paymentEnabled: 'true',
+      "fingerprintSessionId": "aeromexicomivnkmggzw",
+      "refund": true,
+      "retryCount": 0,
+      "3DSRedirectURL": `$https://int.aeromexico.io/es-mx/3ds-reroute?cart=${pnr.cartId}&itinerary=${pnr.cityPairDates}&travelers=${pnr.travelers}&3ds-success=true`,
+      "operation": "EXCHANGE",
+      "fareChoices":body
+    }
+    return response
   }
 }

@@ -5,6 +5,7 @@ import { Observable, map, throwError } from 'rxjs';
 import { CloudsService } from './clouds.service';
 import { catchError } from 'rxjs/operators';
 import { IropsMapper } from '@app/mappers';
+import { Moment } from 'moment';
 
 @Injectable({
   providedIn: 'root'
@@ -16,16 +17,18 @@ export class IropsService {
   iropCartID: string;
   listFlights: any;
   flightSelect: any;
-  responseItinerary: any
+  responseItinerary: any;
+  dateSelected: Moment;
+  fareType: string;
 
   private _pnrResponse: {
-    'cartId': string,
-    'multiCity': boolean,
-    'cityPairDates': string,
-    'travelers': string,
-    'exchangeType': string,
-    'store': string,
-    'language': string
+    cartId: string,
+    multiCity: boolean,
+    cityPairDates: string,
+    travelers: string,
+    exchangeType: string,
+    store: string,
+    language: string
   }
   constructor(private http: HttpClient, private _cloudsService: CloudsService) { }
 
@@ -42,12 +45,13 @@ export class IropsService {
   }
 
   getDetails(pnr: any): Observable<any> {
+    console.log('ksdfjhsakjdhaskdjhaksdjasd ' , pnr)
     //this._cloudsService.showClouds();
     return this.http.get(`${this.urlIrops}/fare/exchange/detailed?cartId=${pnr.cartId}&multi-city=${pnr.multiCity}&city-pair-dates=${pnr.cityPairDates}&travelers=${pnr.travelers}&exchangeType=${pnr.exchangeType}&isSDC=true&store=${pnr.store}&language=${pnr.language}&pos=web`)
       .pipe(
         map(response => {
           // this._cloudsService.hideClouds();
-          return IropsMapper.flights(response);
+          return IropsMapper.flights(response, this.fareType);
         }), catchError(this.handlerError.bind(this))
       );
   }
@@ -86,6 +90,39 @@ export class IropsService {
       );
   }
 
+  doPurchase(pnr: any, body: any) {
+    const timeOfRequest = new Date().getTime().toString();
+    const p = {
+      cartId: pnr.cartId,
+      exchangeType: pnr.exchangeType,
+      timeOfRequest,
+      pos: 'kiosk',
+      store: 'MX',
+      overrideTsa: 'true',
+      overrideDocv: 'true',
+      kioskId: 'ATOMEXK01',
+      uiVersion: '4.5.19-109',
+      language: 'es',
+      location: 'MEX',
+      currency: 'MXN',
+      Payment : 'true',
+      paymentEnabled: 'true',
+      'multi-city': pnr.multiCity,
+      travelers: pnr.travelers,
+      market: body.market
+    };
+
+    const params = new HttpParams({ fromObject: p });
+    this._cloudsService.showClouds();
+    // const body = MapperIrops.mapperResponsePurchase(cartId);
+    return this.http.post<any>(`${this.urlIrops}/exchange/pnr/purchase?`, IropsMapper.mapperResponsePurchase(body,pnr),{params})
+      .pipe(
+        map(response => {
+          this._cloudsService.hideClouds();
+          return response;
+        }), catchError(this.handlerError.bind(this))
+      );
+  }
 
   set pnrResponse(data: any) {
     this._pnrResponse = data;

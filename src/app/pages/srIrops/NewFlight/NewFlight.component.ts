@@ -7,6 +7,8 @@ import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { AdminService } from "@services/admin.service";
 import { CloudsService } from '@app/services/clouds.service';
+import { MessagesService } from "@services/messages.service";
+import { TypesErrors } from "@enums/errors.enum";
 
 @Component({
   selector: 'app-NewFlight',
@@ -30,7 +32,8 @@ export class NewFlightComponent implements OnInit {
     private _iropsService: IropsService,
     private _router: Router,
     private traslateService: TranslateService,
-    private admin: AdminService
+    private admin: AdminService,
+    private messages: MessagesService
   ) {
     this.reservation = this._globalService.getReservation();
     this.arrivalCode = this.reservation?.flightSummary?.arrivalAirport;
@@ -48,13 +51,15 @@ export class NewFlightComponent implements OnInit {
 
   onSelectDate(daySelected) {
     this.day = daySelected;
+    this._iropsService.dateSelected = daySelected;
   }
 
   onContinue() {
     if (this.day) {
       this.date = moment(this.day).format("YYYY-MM-DD");
       let cityPair = '';
-      const store = this.admin.admin.store.toLowerCase();
+      const adminStore = this.admin?.admin?.store || 'mx';
+      const store = adminStore.toLowerCase();
 
       this._iropsService.getPNR(this.reservation?.pnr, this.reservation?.passengers[0]?.lastName).subscribe({
         next: (res) => {
@@ -62,7 +67,10 @@ export class NewFlightComponent implements OnInit {
           this.dataPNR = res
           let validate = false
 
-          if (this.dataPNR.flightType != 'ONE_WAY') {
+          this._iropsService.fareType = this.dataPNR?.legs?._collection[0]?.segments?._collection[0]?.fareType;
+
+
+          if (this.dataPNR.flightType == 'MULTI_CITY') {
             validate = true
           }
 
@@ -73,13 +81,23 @@ export class NewFlightComponent implements OnInit {
             travelers: this.dataPNR.travelersCode,
             exchangeType: 'outbound',
             store: store,
-            language: this.language
+            language: this.language,
+            validateConfirm:0
           }
 
           this._router.navigate(['/srIrops/selectNewFlight']);
         },
-        error: (error) => { console.log(error) }
+        error: (error) => { this.getAlertWarning(error)}
       });
     }
+  }
+
+  getAlertWarning(warning){
+
+    this.messages.error({ error: warning }, warning.code, TypesErrors.GENERIC_ERROR, {
+      showButton: true,
+      buttonCopy: 'accept',
+      colorFontButton: "white-font"
+    }).finally(() => { });
   }
 }

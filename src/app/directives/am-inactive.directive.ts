@@ -1,13 +1,13 @@
 import {Directive, ElementRef, HostListener, Input, OnDestroy} from '@angular/core';
-import {MessagesService} from "../services/messages.service";
+import {MessagesService} from "@services/messages.service";
 import {Router} from "@angular/router";
 import {Subscription} from 'rxjs';
 import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
-import {WaitModalComponent} from '../shared/modals/wait-modal/wait-modal.component';
+import {WaitModalComponent} from '@shared/modals/wait-modal/wait-modal.component';
 import {ErrorInt} from '../interfaces';
 import {AmKeyboardService} from "@components/am-keyboard/am-keyboard.service";
 import { TimerEnum } from '@app/enums/timer.enum';
-export type TimerInactive = 'xxs' | 'xs' | 'xs' | 'ch' | 'md' | 'gd' | 'xl' | 'xxl' | 'initial';
+export type TimerInactive = 'xxs' | 'xs' | 'ch' | 'md' | 'gd' | 'xl' | 'xxl' | 'initial';
 @Directive({
   selector: '[appAmInactive]'
 })
