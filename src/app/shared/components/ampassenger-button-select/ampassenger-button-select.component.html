@@ -62,13 +62,20 @@
                     class="fs-18px">
                    {{ passanger.bagsUsed?.length }}
                    </span>
-            <img
+            <!-- <img
               class="am-image"
               src="./assets/images/{{getImageBagsUsed(passanger.bagsUsed?.length)}}.svg"
               alt="text">
             <span  [ngClass]=" passanger.bagsUsed?.length > 0 ? fareFamilyTextColor : 'am-text-NoBags' ">
                     {{ getCopyBagsUsed(passanger.bagsUsed?.length) | translate }}
-                  </span>
+                  </span> -->
+                  <img
+                  class="am-image"
+                  src="./assets/images/{{getImageBagsUsed(passanger.bagsNotUsedTotal?.length)}}.svg"
+                  alt="text">
+            <span  [ngClass]=" passanger.bagsNotUsedTotal?.length > 0 ? fareFamilyTextColor : 'am-text-NoBags' ">
+              {{ passanger.bagsNotUsedTotal?.length}}
+            </span>
           </div>
           <div class="animate__animated animate__zoomIn animate__faster am-content-seat">
             <img
