@@ -60,8 +60,8 @@ export class SelectNewFlightComponent implements OnInit {
           this.selectFlight = res;
 
           if (this.selectFlight.length == 0) {
-            this.buttonTextCancel = "Regresar a Check-in";
-            this.buttonTextContinue = "Cambiar fecha";
+            this.buttonTextCancel = "srIrops.noFlightsAvailable.return";
+            this.buttonTextContinue = "srIrops.noFlightsAvailable.changeDate";
           }
 
           this.hasElements = this.selectFlight.length > 0;

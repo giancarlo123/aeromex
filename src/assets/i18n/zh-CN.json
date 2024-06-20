@@ -860,6 +860,18 @@
       "sat": "周六",
       "sun": "周日"
     },
+    "selectNewFlight": {
+      "selectFlight": "选择您的新航班",
+      "withNoCost": "免费",
+      "selected": "已选择"
+    },
+    "noFlightsAvailable": {
+      "title": "哦，不好了！今天没有航班",
+      "selectAnother": "请选择其他日期的航班",
+      "departure": "正在退出",
+      "return": " 返回",
+      "changeDate": " 更改日期"
+    },
     "reviewConfirm": {
       "checkConfirm": "检查并确认。",
       "newFlight": "新航班。",
