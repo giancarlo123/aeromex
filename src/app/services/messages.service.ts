@@ -123,7 +123,7 @@ export class MessagesService {
       titleError = getTextError(subject).title;
       messageError = getTextError(subject).text;
     } else {
-      titleError = this._translateService.instant(subject as string);
+      titleError = this._translateService.instant((subject || 'errorMsj.msj.title') as string);
       messageError = msg;
     }
 

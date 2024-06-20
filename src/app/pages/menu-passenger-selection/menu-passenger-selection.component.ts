@@ -47,6 +47,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
   show24Format: boolean =  environment.show24Format;
   flightSummary: FlightSummary;
   skyPriority: boolean = false;
+  submitContinue:boolean;
   //#endregion Vars
 
   constructor(
@@ -97,6 +98,9 @@ export class MenuPassengerSelectionComponent implements OnInit {
         this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
           // this.router.navigate(['/home']);
         });
+      },
+      complete: () =>{
+        this.submitContinue = false;
       }
     })
   }
@@ -161,7 +165,9 @@ export class MenuPassengerSelectionComponent implements OnInit {
           // this.router.navigate(['/home']);
         });
       },
-      complete: () => { },
+      complete: () => { 
+        this.submitContinue = false;
+      },
     })
   }
 
@@ -190,6 +196,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
   }
 
   onContinue() {
+    this.submitContinue = true;
     switch (this.optionSelected) {
       case OPTIONS_MENU.PRINTING_BOARDING_PASS:
         this.toBoardingPasses();

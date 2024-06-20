@@ -118,5 +118,5 @@
   [showContinue]="true"
   [showBack]="true"
   (continue)="onContinue()" (back)="onBack()"
-  [isDisbaleContinue]="!optionSelected"
+  [isDisbaleContinue]="!optionSelected || submitContinue"
 ></app-am-footer>
