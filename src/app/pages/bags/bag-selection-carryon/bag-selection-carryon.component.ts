@@ -122,6 +122,7 @@ export class BagSelectionCarryonComponent implements OnInit {
         this.submitContinue = false;
       },
       error: (error)=>{
+        this.submitContinue = false;
         this._message.error({error}, error?.error?.code,'', messageParamsGeneric)
       }
     });

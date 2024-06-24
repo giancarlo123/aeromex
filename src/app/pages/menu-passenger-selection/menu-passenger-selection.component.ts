@@ -98,6 +98,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
         this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
           // this.router.navigate(['/home']);
         });
+        this.submitContinue = false;
       },
       complete: () =>{
         this.submitContinue = false;
@@ -164,6 +165,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
         this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
           // this.router.navigate(['/home']);
         });
+        this.submitContinue = false;
       },
       complete: () => { 
         this.submitContinue = false;
