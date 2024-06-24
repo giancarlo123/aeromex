@@ -15,7 +15,7 @@ import { AdminService } from "@services/admin.service";
 import { TimerEnum } from '@app/enums/timer.enum';
 import { messages, messageParamsGeneric } from "@app/utils"
 import { TranslateService } from '@ngx-translate/core';
-import {AdminDataInt, ErrorInt} from '@app/interfaces';
+import { AdminDataInt, ErrorInt } from '@app/interfaces';
 import { UrlService } from '@app/services/url.service';
 @Component({
   standalone: true,
@@ -48,6 +48,7 @@ export class ChoosePassagersComponent implements OnInit {
   admin: AdminDataInt;
   previousUrl = '';
   skyPriority: boolean = false;
+  submitContinue:boolean;
 
   constructor(
     private router: Router,
@@ -114,7 +115,7 @@ export class ChoosePassagersComponent implements OnInit {
     }
 
     this._urlService.previousUrl$.subscribe(url => {
-      url = url === '/menuPassengerSelection' ? '/flight-info' : '/flight-info' ;
+      url = url === '/menuPassengerSelection' ? '/flight-info' : '/flight-info';
       this.previousUrl = url;
     });
   }
@@ -143,13 +144,14 @@ export class ChoosePassagersComponent implements OnInit {
   }
 
   doContinue(): void {
+    this.submitContinue = true;
     const passangerList = this.passengers.filter(passenger => passenger.checkinSelected) || [];
-   const passangerCheckin =  passangerList.some(passenger => passenger.checkinStatus);
+    const passangerCheckin = passangerList.some(passenger => passenger.checkinStatus);
     console.log(passangerList);
     this._passengerService.setPassengerSelection(passangerList);
-    this.apiService.updateCartInfo(this.global.getReservation(),passangerList).subscribe({
+    this.apiService.updateCartInfo(this.global.getReservation(), passangerList).subscribe({
       next: (value: any) => {
-        if(value?._warnings._collection && value?._warnings._collection.length > 0) {
+        if (value?._warnings._collection && value?._warnings._collection.length > 0) {
           const [warning] = value._warnings._collection;
           if (warning) {
             this.messages.error({ error: (warning as ErrorInt) }, warning.code, '', messageParamsGeneric)
@@ -158,7 +160,7 @@ export class ChoosePassagersComponent implements OnInit {
         if (passangerList.length) {
           if (this.navigateToDocv()) {
             if (this.hasPassengerToCheckIn) {
-                this.router.navigate(['/information']);
+              this.router.navigate(['/information']);
             } else {
               this.router.navigate(['/pax/scanPassport']);
             }
@@ -170,11 +172,13 @@ export class ChoosePassagersComponent implements OnInit {
         }
       },
       error: error => {
-        this.messages.error({ error: (error as ErrorInt) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
+        this.messages.error({ error: (error as ErrorInt) }, error.code, error.msg, messageParamsGeneric).finally(() => {
           // this.router.navigate(['/home']);
         });
+        this.submitContinue = false;
       },
       complete: () => {
+        this.submitContinue = false;
       }
     });
 
@@ -184,8 +188,8 @@ export class ChoosePassagersComponent implements OnInit {
     if (this.hasPassengerToCheckIn) {
       /*if(this.global.getReservation().showNoticeGuatemala) {
         this.router.navigate(['/notice-gua']);}*/
-        this.router.navigate(['/information']);
-    }else {
+      this.router.navigate(['/information']);
+    } else {
       this.router.navigate(['/menuPassengerSelection']);
     }
   }
@@ -194,7 +198,7 @@ export class ChoosePassagersComponent implements OnInit {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {
         if (this.hasPassengerDocv) {
-          const indexPassenger = this.passengerToSeleccion.filter(x=> x.checkinSelected)?.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
+          const indexPassenger = this.passengerToSeleccion.filter(x => x.checkinSelected)?.findIndex(passenger => passenger.id == this.hasPassengerDocv.id)
           this._passengerService.setPositionCurrentPassenger(indexPassenger);
           return true
         }
@@ -207,7 +211,7 @@ export class ChoosePassagersComponent implements OnInit {
     if (!this.reservation.flightSummary.isDomestic) {
       if (this.adminService.admin.DOCV) {
         if (this.hasPassengerFlowInternational) {
-          const indexPassenger = this.passengerToSeleccion.filter(x=> x.checkinSelected)?.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
+          const indexPassenger = this.passengerToSeleccion.filter(x => x.checkinSelected)?.findIndex(passenger => passenger.id == this.hasPassengerFlowInternational.id)
           this._passengerService.setPositionCurrentPassenger(indexPassenger);
           return true
         }
@@ -227,7 +231,7 @@ export class ChoosePassagersComponent implements OnInit {
     this._passengerService.setPassengerSelection(selected);
     let titleError = '';
     let messageError = '';
-    const warning =  messages.find(x => x._warningDescription == 'warning selection passengers')
+    const warning = messages.find(x => x._warningDescription == 'warning selection passengers')
     const currentLanguage = this._translateService.currentLang.replace("-", "_")
     titleError = warning && warning[currentLanguage].title;
     messageError = warning && warning[currentLanguage].message;
