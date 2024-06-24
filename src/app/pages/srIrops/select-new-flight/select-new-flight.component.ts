@@ -101,9 +101,9 @@ export class SelectNewFlightComponent implements OnInit {
 
   onBack() {
     if (this.hasElements) {
-      this._router.navigate(['/srIrops/iropsView']);
-    } else {
       this._router.navigate(['/srIrops/newFlight']);
+    } else {
+      this._router.navigate(['/srIrops/iropsView']);
     }
   }
 

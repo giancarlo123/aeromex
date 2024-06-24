@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Passenger, Reservation } from '@app/models';
 import { GlobalsService } from '@app/services/globals.service';
 import { TYPE_IROPS } from '@app/enums/irops.enum';
-import { calculateTimeFlight, checkSegmentIsAffected } from '@app/utils/functions/srIrops';
+import { calculateTimeFlight, checkSegmentIsAffected, verifyChildAlone } from '@app/utils/functions/srIrops';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IropsService } from '@app/services/irops.service';
@@ -145,7 +145,7 @@ export class IropsComponent implements OnInit {
       (segModified.length == 1 && segments.length == 2) ||
       (segModified.length == 2 && segments.length == 2)
     ) {
-      return timeDif.hours < 0 || timeDif.minutes < 0 ? 5 : 2;
+      return (timeDif.hours < 0 || timeDif.minutes <= 0 && timeDif.status == 'AHEAD') ? 5 : 2;
     } else if (segModified.length >= 2 && segments.length >= 3) {
       return 3;
     } else if (segModified.length == 1 && segments.length >= 3) {
@@ -197,10 +197,15 @@ export class IropsComponent implements OnInit {
 
   onCheckIn() {
     if (this.segCancel) {
-      this._iropsServ.urlOrigin = 'sr-inicio';
-      this._router.navigate(['/srIrops/wrapperIrops']);
+      // this._iropsServ.urlOrigin = 'sr-inicio';
+      // this._router.navigate(['/srIrops/wrapperIrops']);
+      this._router.navigate(['/srIrops/newFlight']);
     } else {
-      this._router.navigate(['/choose-passagers']);
+      if (verifyChildAlone(this.reservation?.passengers)) {
+        this._router.navigate(['/notice-child']);
+      } else {
+        this._router.navigate(['/choose-passagers']);
+      }
     }
   }
 }

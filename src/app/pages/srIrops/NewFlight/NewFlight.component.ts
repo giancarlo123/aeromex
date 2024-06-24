@@ -9,6 +9,7 @@ import { AdminService } from "@services/admin.service";
 import { CloudsService } from '@app/services/clouds.service';
 import { MessagesService } from "@services/messages.service";
 import { TypesErrors } from "@enums/errors.enum";
+import { UrlService } from '@app/services/url.service';
 
 @Component({
   selector: 'app-NewFlight',
@@ -26,6 +27,7 @@ export class NewFlightComponent implements OnInit {
   arrivalCode: string;
   departure: any;
   departureCode: string;
+  previousUrl: string;
 
   constructor(
     private _globalService: GlobalsService,
@@ -33,7 +35,8 @@ export class NewFlightComponent implements OnInit {
     private _router: Router,
     private traslateService: TranslateService,
     private admin: AdminService,
-    private messages: MessagesService
+    private messages: MessagesService,
+    private _urlService: UrlService,
   ) {
     this.reservation = this._globalService.getReservation();
     this.arrivalCode = this.reservation?.flightSummary?.arrivalAirport;
@@ -45,13 +48,20 @@ export class NewFlightComponent implements OnInit {
   }
 
   ngOnInit() {
-
     this.day = moment();
+    this._urlService.previousUrl$.subscribe(url => {
+      url = url === '/srIrops/iropsView' ? '/srIrops/iropsView' : '/flight-info' ;
+      this.previousUrl = url;
+    });
   }
 
   onSelectDate(daySelected) {
     this.day = daySelected;
     this._iropsService.dateSelected = daySelected;
+  }
+
+  onBack() {
+    this._router.navigate([this.previousUrl]);
   }
 
   onContinue() {
