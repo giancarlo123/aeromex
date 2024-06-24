@@ -6,7 +6,7 @@ import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE, PAX_TYPE } from '@app/enums';
 import { Router } from '@angular/router';
 import { MessagesService } from './messages.service';
 import { CodesError, TypesErrors } from '@app/enums/errors.enum';
-import { validateIropsFlow, showIropCancel, showIropDeleyed } from "@utils/functions/srIrops";
+import { validateIropsFlow, showIropCancel, showIropDeleyed, verifyChildAlone } from "@utils/functions/srIrops";
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IropsonoElegibleModalComponent } from '@app/shared/modals/irops/IropsonoElegibleModal.component';
 import { AdminService } from './admin.service';
@@ -129,7 +129,7 @@ export class LookUpPnrService {
 
       return '/srIrops/iropsView';
     }
-    else if (this.validationChildAlone(reservation)) {
+    else if (verifyChildAlone(reservation?.passengers)) {
       return '/notice-child';
     }
     else if (reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
@@ -138,10 +138,6 @@ export class LookUpPnrService {
     else {
       return  '/flight-info';
     }
-  }
-
-  validationChildAlone(reservation: Reservation) {
-    return reservation?.passengers?.length == 1 && (reservation.passengers[0].paxType === PAX_TYPE.CHILD || reservation.passengers[0].classificationPaxType === PAX_TYPE.CHILD);
   }
 
   showBoaringpass(){
