@@ -475,7 +475,7 @@ export class Passenger {
 
   //Función que permite obtener el total de las maletas sin uso
   public get bagsNotUsedTotal() {
-    return this.bagStack.filter(x => !x.used);
+    return this.bagStack.filter(x => !x.used && x.statusBag !== StatusBag.TO_PAY && x.statusBag != StatusBag.REDEEMED);
   }
 
   //Función que permite obtener las maletas usadas/documentadas
