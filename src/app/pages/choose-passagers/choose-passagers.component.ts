@@ -175,6 +175,7 @@ export class ChoosePassagersComponent implements OnInit {
         this.messages.error({ error: (error as ErrorInt) }, error.code, error.msg, messageParamsGeneric).finally(() => {
           // this.router.navigate(['/home']);
         });
+        this.submitContinue = false;
       },
       complete: () => {
         this.submitContinue = false;

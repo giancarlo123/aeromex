@@ -276,7 +276,8 @@ export class BagSelectionComponent implements OnInit {
         this.submitContinue = false;
        },
       error: (error) => {
-        this.checkinFailure(error)
+        this.checkinFailure(error);
+        this.submitContinue = false;
       }
     });
   }
