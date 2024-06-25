@@ -81,13 +81,7 @@ export class BagsDropOffResultComponent implements OnInit {
 
   toBoardingPasses() {
     this.loading = true;
-    const postData = {
-      pnrCode: '',
-      language: '',
-      legCode: '',
-      passengerIds: [],
-    }
-    //this._global.buildReprintBoardingPassInput(this.passengerSelected);
+    const postData = this._global.buildReprintBoardingPassInput(this.passengerSelected);
     this._apiService.reprintBoardingPasses(postData).subscribe({
       next: this.toBoardingPassesSuccess.bind(this),
       error: (error: ErrorInt) => {
