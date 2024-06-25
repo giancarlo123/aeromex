@@ -7,6 +7,7 @@ import { CloudsService } from "@services/clouds.service";
 import { MessagesService } from "@services/messages.service";
 import { TypesErrors } from "@enums/errors.enum";
 import { environment } from '@env/environment';
+import { verifyChildAlone } from '@app/utils/functions/srIrops';
 
 @Component({
   selector: 'app-confirmation',
@@ -59,6 +60,11 @@ export class ConfirmationComponent implements OnInit {
       .subscribe({
         next: (res) => {
           this._cloudsService.hideClouds();
+          if (verifyChildAlone(this.reservation?.passengers)) {
+            this._router.navigate(['/notice-child']);
+          } else {
+            this._router.navigate(['/flight-info']);
+          }
         },
         error: (error) => {
           if(this._iropsService.pnrResponse.validateConfirm == 2){

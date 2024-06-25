@@ -42,7 +42,7 @@ export class IropReviewItineraryComponent implements OnInit {
 
   get fNumber() {
     return this.segments._collection.map((seg) => {
-      const operatingCarrier = seg?.operatingCarrier;
+      const operatingCarrier = seg?.marketingCarrier;
       const operatingFlightCode = seg?.operatingFlightCode;
 
       return `${operatingCarrier} ${operatingFlightCode}`;
