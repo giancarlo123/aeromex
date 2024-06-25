@@ -69,10 +69,11 @@ export class LookUpPnrService {
           let trip: any = lookUp[0].segments[0];
           this._globalService.setSelectedTrip(trip);
 
-          this._router.navigate([this.redirectCases(this.reservation)])
+          this._router.navigate([this.redirectCases(this.reservation,lookUp)])
         }
         break;
       case FLIGHT_ITINERARY_TYPE.ROUNDTRIP: case FLIGHT_ITINERARY_TYPE.MULTICITY:
+
         let tripSelected: Segment | null;
         //busqueda de reservaciones abiertas
         console.log("[lookUp]: ", lookUp)
@@ -85,7 +86,7 @@ export class LookUpPnrService {
         } else {
           //this._globalService.setReservation(this.reservation);
           this._globalService.setReservation(openTrips[0]);
-          this._router.navigate([this.redirectCases(this.reservation)])
+          this._router.navigate([this.redirectCases(this.reservation,lookUp)])
         }
         break;
     }
@@ -101,7 +102,7 @@ export class LookUpPnrService {
     this._fullStoryService.setSession(user)
   }
 
-  private redirectCases(reservation: Reservation) {
+  private redirectCases(reservation: Reservation, lookUp:any) {
     if (showIropCancel(reservation) && this._adminService.admin.showIrops) {
       const modalRef = this.modalService.open(IropsonoElegibleModalComponent,
         {
@@ -134,6 +135,9 @@ export class LookUpPnrService {
     }
     else if (reservation.flightSummary.segments._collection[0].segment.isStandbySeatAviable) {
       return '/notice-boardingpass';
+    }
+    else if (lookUp.length > 1){
+      return  '/flight-select';
     }
     else {
       return  '/flight-info';
