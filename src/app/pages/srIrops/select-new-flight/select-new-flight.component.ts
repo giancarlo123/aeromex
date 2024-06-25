@@ -95,6 +95,7 @@ export class SelectNewFlightComponent implements OnInit {
       if (this.selectedItem) {
         this.selectedItem.selected = false;
         this.selectedItem = null;
+        this.validatecontinue = false;
       }
     }
   }

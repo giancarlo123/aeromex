@@ -29,7 +29,7 @@
       ></app-am-flight-itinerary>
   <div class="SelectNewFlight-routeFlight" *ngIf="msj == 'srIrops.reviewConfirm.withOutScales'">
     <span class="fs-32px lh-32px fw-regular d-flex gap-2">
-      {{ firstSegment.aircraftType }}
+      {{ firstSegment.marketingCarrier + ' ' + firstSegment.marketingFlightCode }}
     </span>
     <span class="fs-24px lh-32px fw-regular text-am-white">
       {{ msj | translate }} {{this.time}}
@@ -37,7 +37,7 @@
   </div>
   <div class="SelectNewFlight-routeFlight fw-regular"  *ngIf="msj != 'srIrops.reviewConfirm.withOutScales'">
     <span class="fs-32px lh-32px  d-flex gap-2">
-      {{ firstSegment.aircraftType }} <span *ngIf="lastSegment.aircraftType != undefined">, {{lastSegment.aircraftType}}</span>
+      {{ firstSegment.marketingCarrier + ' ' + firstSegment.marketingFlightCode }} <span *ngIf="lastSegment.aircraftType != undefined">, {{ lastSegment.marketingCarrier + ' ' + lastSegment.marketingFlightCode }}</span>
     </span>
     <span class="fs-24px lh-32px fw-regular  text-am-white">
      {{segments.length -1}} {{ msj | translate  }} {{this.time}}
@@ -45,7 +45,7 @@
   </div>
   <button class="am-close" (click)="activeContinue(flight)"
     [ngClass]="{'am-close': !flight.selected , 'am-close-check': flight.selected }">
-    {{ (flight.selected ? 'srIrops.selectNewFlight.selected' : 'srIrops.selectNewFlight.withNoCost') | translate }}srIrops.selectNewFlight.selected
+    {{ (flight.selected ? 'srIrops.selectNewFlight.selected' : 'srIrops.selectNewFlight.withNoCost') | translate }}
   </button>
 
 </div>
