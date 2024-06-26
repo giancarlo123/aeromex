@@ -6,6 +6,9 @@ import { calculateTimeFlight, checkSegmentIsAffected, verifyChildAlone } from '@
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IropsService } from '@app/services/irops.service';
+import { SeatsService } from '@app/services/seats.service';
+import { MessagesService } from '@app/services/messages.service';
+import { ErrorInt } from '@interfaces/'
 
 @Component({
   selector: 'app-Irops',
@@ -43,10 +46,13 @@ export class IropsComponent implements OnInit {
     private modalService: NgbModal,
     private _globalService: GlobalsService,
     private _router: Router,
-    private _iropsServ: IropsService
+    private _iropsServ: IropsService,
+    private seatsServ: SeatsService,
+    private messages: MessagesService,
   ) { }
 
   ngOnInit() {
+    this.getSeapMap();
     this.reservation = this._globalService.getReservation();
     this.passegers = this._globalService.getPassengers();
     this.nameImg = this.reservation?.flightSummary?.arrivalAirport; /* + '_large' */
@@ -193,6 +199,21 @@ export class IropsComponent implements OnInit {
     } else {
       return 0;
     }
+  }
+
+  getSeapMap() {
+    const reservation = this._globalService.getReservation();
+    this.seatsServ.getSeatMap(reservation.flightSummary.cartId).subscribe({
+      next: (response) => {
+        this._globalService.setSeatMapInfo(response);
+      },
+      error: (error: ErrorInt) => {
+        this.messages.errorMessage({ title: error.error.code, text: error.error.msg })
+
+      },
+      complete() { }
+    });
+
   }
 
   onCheckIn() {
