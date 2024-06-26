@@ -22,6 +22,8 @@ export class BagsCarryOnDropOffComponent implements OnInit {
   myHTML=`<span class="bg-am-darkblue fw-bold py-2 px-4 rounded-2">BAGGAGE DROP</span>`;
   loading = false;
   subs: Subscription[] = [];
+  submitContinue:boolean;
+
   constructor(
     private _global:GlobalsService,
     private _route: Router,
@@ -92,6 +94,7 @@ export class BagsCarryOnDropOffComponent implements OnInit {
   }
 
   toBoardingPasses() {
+    this.submitContinue = true;
     this.loading = true;
     const postData = this._global.buildReprintBoardingPassInput(this.passengerSelected);
     this._apiService.reprintBoardingPasses(postData).subscribe({
@@ -101,7 +104,10 @@ export class BagsCarryOnDropOffComponent implements OnInit {
           showButton: true,
           buttonCopy: 'accept',
           colorFontButton: "white-font"
-        }).finally(() => { });
+        }).finally(() => {
+          this._route.navigate(['/'])
+          this.submitContinue = false;
+         });
       }
     })
   }
@@ -109,6 +115,7 @@ export class BagsCarryOnDropOffComponent implements OnInit {
     this.loading = false
     this._global.setBoardingPassPrinter((response as BoardingPassResponseInt));
     this._route.navigate(['/printingBoardinPasses']);
+    this.submitContinue = false;
   }
 
 }
