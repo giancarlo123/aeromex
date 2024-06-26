@@ -6,7 +6,7 @@ import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE, PAX_TYPE } from '@app/enums';
 import { Router } from '@angular/router';
 import { MessagesService } from './messages.service';
 import { CodesError, TypesErrors } from '@app/enums/errors.enum';
-import { validateIropsFlow, showIropCancel, showIropDeleyed, verifyChildAlone } from "@utils/functions/srIrops";
+import { validateIropsFlow, showIropCancel, verifyChildAlone } from "@utils/functions/srIrops";
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IropsonoElegibleModalComponent } from '@app/shared/modals/irops/IropsonoElegibleModal.component';
 import { AdminService } from './admin.service';
@@ -51,7 +51,7 @@ export class LookUpPnrService {
             });
 
           modalRef.result.then(this.goHome.bind(this));
-        } else if (showIropDeleyed(this.reservation) && this._adminService.admin.showIrops) {
+        } /* else if (showIropDeleyed(this.reservation) && this._adminService.admin.showIrops) {
           const modalRef = this.modalService.open(IropsAfectedNoKioskComponent,
             {
               centered: true,
@@ -59,7 +59,7 @@ export class LookUpPnrService {
               backdrop : 'static',
               keyboard : false,
             });
-        }
+        } */
         else if (validateIropsFlow(this.reservation) && this._adminService.admin.showIrops) {
           this._globalService.setReservation(this.reservation);
 
@@ -114,7 +114,7 @@ export class LookUpPnrService {
 
       return '/pnr-lookup';
     }
-    else if (showIropDeleyed(reservation) && this._adminService.admin.showIrops) {
+    /* else if (showIropDeleyed(reservation) && this._adminService.admin.showIrops) {
       const modalRef = this.modalService.open(IropsAfectedNoKioskComponent,
         {
           centered: true,
@@ -124,7 +124,7 @@ export class LookUpPnrService {
         });
 
       return '/pnr-lookup';
-    }
+    } */
     else if (validateIropsFlow(reservation) && this._adminService.admin.showIrops) {
       this._globalService.setReservation(reservation);
 
