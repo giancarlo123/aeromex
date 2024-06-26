@@ -77,7 +77,7 @@ export class LookUpPnrService {
         let tripSelected: Segment | null;
         //busqueda de reservaciones abiertas
         console.log("[lookUp]: ", lookUp)
-        const openTrips = lookUp.filter(x => x.checkinStatus !== CHECKIN_STATUS.CLOSED);
+        const openTrips = lookUp//.filter(x => x.checkinStatus !== CHECKIN_STATUS.CLOSED);
         tripSelected = openTrips?.reverse()[0]?.segments[0] || lookUp.reverse()[0].segments[0];
         this._globalService.setSelectedTrip(tripSelected);
         if (openTrips?.length > 1) {
