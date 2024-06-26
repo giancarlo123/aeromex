@@ -880,7 +880,7 @@
       "title": "Mince! il n'y a pas de vols disponibles pour ce jour",
       "selectAnother": "Veuillez choisir une autre date pour ce vol",
       "departure": "Départ",
-      "return": "Retour",
+      "return": "Retour à l'enregistrement",
       "changeDate": "Changement de date"
     },
     "reviewConfirm": {
