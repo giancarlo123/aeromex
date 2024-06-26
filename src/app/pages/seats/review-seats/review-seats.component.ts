@@ -159,9 +159,7 @@ export class ReviewSeatsComponent implements OnInit {
           }
         });
       });
-
     }
-
     return seats;
   }
 
@@ -176,8 +174,8 @@ export class ReviewSeatsComponent implements OnInit {
     }
     let seatDistributionCollection = seatMaps.seatDistributionCollection.seatDistributions
     let response: any
-    seatDistributionCollection.map(x => {
-      x.columns.map(y => {
+    seatDistributionCollection?.map(x => {
+      x.columns?.map(y => {
         if (y.code == seatMaps?.seatMap[seat[seatIndex].code]?.column) {
           response = { code: y.code, type: y.seatCharacteristics }
         }
