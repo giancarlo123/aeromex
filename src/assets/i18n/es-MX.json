@@ -869,7 +869,7 @@
       "title": "¡Oh, no! No hay vuelos disponibles para este día",
       "selectAnother": "Por favor, selecciona otra fecha para este vuelo",
       "departure": "Saliendo",
-      "return": "Regresar",
+      "return": "Regresar a Check-in",
       "changeDate": "Cambiar fecha"
     },
     "reviewConfirm": {

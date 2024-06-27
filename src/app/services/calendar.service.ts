@@ -19,7 +19,7 @@ export class CalendarService {
     
     const titleMonth = moment().locale(this.lang[0]).month(currentMonth).format('MMMM');
 
-    const dayOfMonth = this.onSelectMonth(currentDay, moment(), daySelected);
+    const dayOfMonth = this.onSelectMonth(currentDay, moment(), daySelected, currentMonth);
     const calendarMap = this.transformMatrix(dayOfMonth, 7);
 
     return {
@@ -36,17 +36,18 @@ export class CalendarService {
     return newDate;
   }
 
-  onSelectMonth(firstDay, currentDay, daySelected): Array<CalendarItemInt> {
+  onSelectMonth(firstDay, currentDay, daySelected, currentMonth): Array<CalendarItemInt> {
     const date = moment(firstDay);
     const calendar = date.daysInMonth();
-    const initDay = date.weekday();
-    const complete = initDay - 1;
-
-    const initDate = moment(firstDay).subtract(complete, 'd');
+    const initDay = date.weekday(); //dia del inicio de la semana (1-Lun,2-Mar,3-Mie,4-Jue,5-Vie,6-Sab,7-Dom)
+    const complete = initDay > 0 ? initDay - 1 : 6;//Son los dias a restar al mes actual, para rellenar al inicio del mes con los dias del mes anterior.
+    // el 6 coloca para los casos que el inicio de mes es un domingo
+    
+    const initDate = moment(firstDay).subtract(complete, 'd');//Resta a la fecha recibida, los dias de complete
     const array = [moment(initDate)];
     const lastDay = moment(firstDay).add((calendar - 1), 'd');
 
-    while (initDate.toDate() <= lastDay.toDate()) {
+    while (initDate.toDate() < lastDay.toDate()) {
       initDate.add(1, 'd');
       array.push(moment(initDate));
     }
@@ -60,8 +61,8 @@ export class CalendarService {
     return array.map((m) => {
       if (m) {
         return {
-          selected: m.isSame(daySelected ?? currentDay, 'day'),
-          disabled: m.diff(currentDay.toDate(), 'days', false) < 0,
+          selected: m.isSame(daySelected ?? currentDay, 'day') && m.month() == currentMonth,
+          disabled: m.diff(currentDay.toDate(), 'days', false) < 0 || m.month() < currentMonth,
           date: m,
         }
       }
@@ -149,4 +150,6 @@ export class CalendarService {
       return id;
     }
   }
+
+
 }

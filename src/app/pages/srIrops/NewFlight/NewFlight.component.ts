@@ -73,12 +73,14 @@ export class NewFlightComponent implements OnInit {
 
       this._iropsService.getPNR(this.reservation?.pnr, this.reservation?.passengers[0]?.lastName).subscribe({
         next: (res) => {
-          cityPair += '' + this.reservation.flightSummary.departureAirport + '_' + this.reservation.flightSummary.arrivalAirport + '_' + this.date
           this.dataPNR = res
           let validate = false
 
+          cityPair = `${this.reservation.flightSummary.departureAirport}_${this.reservation.flightSummary.arrivalAirport}_${this.date}`;
           this._iropsService.fareType = this.dataPNR?.legs?._collection[0]?.segments?._collection[0]?.fareType;
+          const itineraryPartType = this.reservation.flightSummary.itineraryPartType;
 
+          console.log('itineraryPartType ', itineraryPartType);
 
           if (this.dataPNR.flightType == 'MULTI_CITY') {
             validate = true
@@ -89,10 +91,10 @@ export class NewFlightComponent implements OnInit {
             multiCity: validate,
             cityPairDates: cityPair,
             travelers: this.dataPNR.travelersCode,
-            exchangeType: 'outbound',
+            exchangeType: itineraryPartType,
             store: store,
             language: this.language,
-            validateConfirm:0
+            validateConfirm: 0
           }
 
           this._router.navigate(['/srIrops/selectNewFlight']);

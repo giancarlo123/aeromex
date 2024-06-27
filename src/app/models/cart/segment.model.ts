@@ -38,7 +38,8 @@ export class Segment {
   estimatedDepartureTime: Date;
   boardingTime: string;
   stops: any[];
-
+  
+  itineraryPartType: string;
   flightsNewInfo: flightsNewInfoInt;
   iropEligibility: iropEligibilityInt;
   isCancelOag: boolean;

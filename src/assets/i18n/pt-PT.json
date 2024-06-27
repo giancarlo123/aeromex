@@ -870,7 +870,7 @@
       "title": "Oh não! Não há voos disponíveis para este dia",
       "selectAnother": "Selecione uma data diferente para este voo",
       "departure": "Partida",
-      "return": "Voltar",
+      "return": "Voltar ao check-in",
       "changeDate": "Alterar data"
     },
     "reviewConfirm": {

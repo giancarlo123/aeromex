@@ -64,7 +64,7 @@ export class WaitModalComponent implements OnInit, OnDestroy{
     this.modalService.dismissAll();
   }
   onConfirm(){
-    this.modalService.dismissAll();
+    this.modal.dismiss();
   }
   decrementTime(initial: any) {
     const wait = timer(15000,1000)

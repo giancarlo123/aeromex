@@ -9,12 +9,15 @@
     </span>
   </div>
   <div class="ReviewConfirm-body">
+    <!-- Vuelo Nuevo -->
     <irop-review-itinerary
       [leg]="fareChoices"
       type="new"
     ></irop-review-itinerary>
+    <!-- Vuelo Anterior -->
     <irop-review-itinerary
       [leg]="bookedTrip"
+      [exchangeType]="exchangeType"
       type="old"
     ></irop-review-itinerary>
   </div>
