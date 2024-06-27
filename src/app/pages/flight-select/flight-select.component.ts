@@ -9,8 +9,8 @@ import { environment } from '@env/environment';
 import { AirportsInt, BookedSegmentInt, ErrorInt, PNRLookupInt } from '../../interfaces'
 import { Reservation } from '@app/models/reservation.model';
 import { Segment } from '@app/models/cart/segment.model';
-import {SharedModule} from "@shared/shared.module";
-import {CommonModule} from "@angular/common";
+import { SharedModule } from "@shared/shared.module";
+import { CommonModule } from "@angular/common";
 import { TimerEnum } from '@app/enums/timer.enum';
 import { showIropCancel, validateIropsFlow } from '@app/utils/functions/srIrops';
 import { AdminService } from '@app/services/admin.service';
@@ -46,7 +46,7 @@ export class FlightSelectComponent implements OnInit {
   trip: any
   departingFlight: any;
   returningFlight: any;
-  selected= false
+  selected = false
 
   @ViewChild('imageRef ', { static: false }) imageRef: ElementRef;
   TimerEnum = TimerEnum;
@@ -67,11 +67,20 @@ export class FlightSelectComponent implements OnInit {
     //obtenemos los aeropuertos
     let airportsResponse: Array<AirportsInt>;
     this.trip = this.global.getPNRLookup()
+    this.trip.sort((a, b) => {
+      if (a.flightSummary.departureDateTime < b.flightSummary.departureDateTime) {
+        return -1;
+      }
+      if (a.flightSummary.departureDateTime > b.flightSummary.departureDateTime) {
+        return 1;
+      }
+      return 0;
+    })
     this.departingFlight = this.trip[0]
     this.returningFlight = this.trip[1]
 
     let arrival = Airports.findAriportByCode(this.selectedTrip.arrivalAirport)
-    
+
     if (arrival) {
       this.titleDest = arrival.es_MX;
       let foudDestination = Destinations.findDestination(arrival.code);
@@ -108,8 +117,8 @@ export class FlightSelectComponent implements OnInit {
         {
           centered: true,
           size: 'lg',
-          backdrop : 'static',
-          keyboard : false,
+          backdrop: 'static',
+          keyboard: false,
         });
 
       // modalRef.result.then(this.goHome.bind(this))
@@ -151,7 +160,7 @@ export class FlightSelectComponent implements OnInit {
     return abording;
   }
 
-  setPassengers(pnrLookUp: Reservation[],index) {
+  setPassengers(pnrLookUp: Reservation[], index) {
     const passengers = pnrLookUp[index].passengers;
     this.passengersList = passengers;
   }
@@ -169,18 +178,18 @@ export class FlightSelectComponent implements OnInit {
 
   validateFlight(type) {
     this.selectedFlight = type;
-    setTimeout(()=>{this.selected = true}, 0)
+    setTimeout(() => { this.selected = true }, 0)
     // let trip: any = this.global.getPNRLookup()
     console.log(this.trip[0].segments, 'this.selectedTrip', this.selectedFlight)
     let tripSelected: null | Segment = null
     if (type == 'returning') {
       tripSelected = this.trip[1].segments[0];
-      this.setPassengers(this.global.getPNRLookup(),1);
+      this.setPassengers(this.global.getPNRLookup(), 1);
       this.global.setReservation(this.trip[1]);
       this.global.setSelectedTrip(tripSelected);
     } else {
       tripSelected = this.trip[0].segments[0];
-      this.setPassengers(this.global.getPNRLookup(),0);
+      this.setPassengers(this.global.getPNRLookup(), 0);
       this.global.setReservation(this.trip[0]);
       this.global.setSelectedTrip(tripSelected);
     }
