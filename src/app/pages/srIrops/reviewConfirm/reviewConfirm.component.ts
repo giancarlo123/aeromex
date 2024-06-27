@@ -12,6 +12,7 @@ export class ReviewConfirmComponent implements OnInit {
 
   fareChoices: any;
   bookedTrip: any;
+  exchangeType: string;
 
   constructor(
     private _iropsService: IropsService,
@@ -22,6 +23,7 @@ export class ReviewConfirmComponent implements OnInit {
   ngOnInit() {
     this.fareChoices = this._iropsService?.responseItinerary?.fareChoices; // vuelo nuevo
     this.bookedTrip = this._iropsService?.responseItinerary?.bookedTrip; // vuelo anterior
+    this.exchangeType = this._iropsService?.responseItinerary?.exchangeType;
   }
 
   onContinue() {
