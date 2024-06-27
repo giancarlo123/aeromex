@@ -43,6 +43,7 @@ export class ConfirmationComponent implements OnInit {
     this.flightNumber = this.fNumber;
     this.arrivalDateTime = this.arrivalDate
     this.date = this.arrivalDate
+
     let arrival = Airports.findAriportByCode(this.flightSummary?.arrivalAirport);
     console.log('******************',this._iropsService?.responseItinerary)
     console.log('******************',this.flightNumber)
