@@ -9,6 +9,7 @@ import { convertMinutes } from '@app/utils/functions/srIrops';
 export class IropReviewItineraryComponent implements OnInit {
 
   @Input() leg;
+  @Input() exchangeType = 'OUTBOUND';
   @Input() type;
 
   isCollapsed: boolean = false;
@@ -19,12 +20,14 @@ export class IropReviewItineraryComponent implements OnInit {
   flightNumber: string;
   connecting: number;
   totalTime: string;
+  segNumber: number;
 
   constructor(
   ) { }
 
   ngOnInit() {
-    this.segments = this.leg?._collection[0]?.segments;
+    this.segNumber = this.exchangeType == 'OUTBOUND' ? 0 : 1;
+    this.segments = this.leg?._collection[this.segNumber]?.segments;
 
     this.flightSegment = this.segments?._collection[0];
     this.departing = this.flightSegment?.departureDateTime;
@@ -37,7 +40,7 @@ export class IropReviewItineraryComponent implements OnInit {
   }
 
   get nonStop() {
-    return this.leg?._collection[0]?.segments?.legType == 'NON-STOP' || this.leg?._collection[0]?.legType == 'NON-STOP';
+    return this.leg?._collection[this.segNumber]?.segments?.legType == 'NON-STOP' || this.leg?._collection[this.segNumber]?.legType == 'NON-STOP';
   }
 
   get fNumber() {
