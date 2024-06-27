@@ -43,10 +43,6 @@ export class PnrLookUpMapper {
               }
             }
 
-            console.log('reservation ', reservation);
-
-            if (bookedLeg.iropEligibility) {
-            }
             reservation.segments = this.buildFlightSegments(cart, bookedLeg);
             reservation.passengers = this.buildPassengers(cart);
             //
