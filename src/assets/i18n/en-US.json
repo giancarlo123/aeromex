@@ -901,7 +901,7 @@
       "title": "Oh, no! There are no flights available for this day",
       "selectAnother": "Please select another date for this flight",
       "departure": "Departure",
-      "return": "Return",
+      "return": "Go back to Check-in",
       "changeDate": "Change date"
     },
     "reviewConfirm": {
