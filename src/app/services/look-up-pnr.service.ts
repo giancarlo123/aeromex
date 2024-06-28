@@ -73,7 +73,6 @@ export class LookUpPnrService {
         }
         break;
       case FLIGHT_ITINERARY_TYPE.ROUNDTRIP: case FLIGHT_ITINERARY_TYPE.MULTICITY:
-
         let tripSelected: Segment | null;
         //busqueda de reservaciones abiertas
         console.log("[lookUp]: ", lookUp)
@@ -143,7 +142,8 @@ export class LookUpPnrService {
       return '/flight-select';
     }
     else {
-      return '/flight-info';
+      this._globalService.isMultiFlights = false;
+      return  '/flight-info';
     }
   }
 
