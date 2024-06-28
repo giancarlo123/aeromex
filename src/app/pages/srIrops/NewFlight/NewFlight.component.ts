@@ -57,7 +57,6 @@ export class NewFlightComponent implements OnInit {
 
   onSelectDate(daySelected) {
     this.day = daySelected;
-    this._iropsService.dateSelected = daySelected;
   }
 
   onBack() {
@@ -66,6 +65,7 @@ export class NewFlightComponent implements OnInit {
 
   onContinue() {
     if (this.day) {
+      this._iropsService.dateSelected = this.day;
       this.date = moment(this.day).format("YYYY-MM-DD");
       let cityPair = '';
       const adminStore = this.admin?.admin?.store || 'mx';
