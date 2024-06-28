@@ -27,7 +27,6 @@ export class ReviewConfirmComponent implements OnInit {
   }
 
   onContinue() {
-    console.log('fareChoices ', this.fareChoices, 'bookedTrip ', this.bookedTrip);
     this._router.navigate(['/srIrops/confirmation']);
   }
 
