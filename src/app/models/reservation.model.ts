@@ -31,6 +31,7 @@ export class Reservation {
    tsaRequired:  boolean = false;
    showNoticeGuatemala: boolean;
    showGender: boolean = false;
+   ovsReservation:boolean
 
   constructor(data?:{pnrCode: string, cart: BookedTravelerCollectionInt, leg: BookedLegInt, kioskLocation: string}) {
     if(data){
@@ -44,6 +45,7 @@ export class Reservation {
       this.toHavana = cart.toHavana;
       this.showNoticeGuatemala = cart.showNoticeGuatemala;
       this.checkinStatus = leg.checkinStatus;
+      this.ovsReservation = leg.ovsReservation
     }
   }
 }

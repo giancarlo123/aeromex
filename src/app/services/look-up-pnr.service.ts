@@ -13,6 +13,8 @@ import { AdminService } from './admin.service';
 import { IropsAfectedNoKioskComponent } from '@app/shared/modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
 import { FullStoryService } from './fullStory.service';
 import { CussService } from './cuss.service';
+import { SeatsService } from "@services/seats.service";
+import { ErrorInt } from '@app/interfaces/'
 
 @Injectable({
   providedIn: 'root'
@@ -23,7 +25,8 @@ export class LookUpPnrService {
   selectedSegment: Segment | null = null;
   pnrLookupFailureCount = 0;
   showModalIrops = false;
-
+  aviableSeats: 0
+  seatMap: any
   constructor(
     private _globalService: GlobalsService,
     private _router: Router,
@@ -31,14 +34,14 @@ export class LookUpPnrService {
     private modalService: NgbModal,
     private _adminService: AdminService,
     private _fullStoryService: FullStoryService,
-    private _cussService: CussService
+    private _cussService: CussService,
+    private _seatsServ: SeatsService,
   ) { }
 
   successLookUpPnr = (lookUp: Reservation[]) => {
     this._globalService.setPNRLookUp(lookUp);
     this.reservation = lookUp[0];
     const { flightItineraryType } = this.reservation;
-
     switch (flightItineraryType) {
       case FLIGHT_ITINERARY_TYPE.ONEWAY:
         if (showIropCancel(this.reservation) && this._adminService.admin.showIrops) {
@@ -68,8 +71,13 @@ export class LookUpPnrService {
           this._globalService.setReservation(this.reservation);
           let trip: any = lookUp[0].segments[0];
           this._globalService.setSelectedTrip(trip);
+          let valid = this.showLimiteBoardingPass()
+          if (valid) {
+            this._router.navigate(["/notice-boardingpass"])
+          } else {
+            this._router.navigate([this.redirectCases(this.reservation, lookUp)])
+          }
 
-          this._router.navigate([this.redirectCases(this.reservation, lookUp)])
         }
         break;
       case FLIGHT_ITINERARY_TYPE.ROUNDTRIP: case FLIGHT_ITINERARY_TYPE.MULTICITY:
@@ -79,13 +87,18 @@ export class LookUpPnrService {
         const openTrips = this.orderArray(lookUp)//.filter(x => x.checkinStatus !== CHECKIN_STATUS.CLOSED);
         tripSelected = openTrips?.reverse()[0]?.segments[0] || lookUp.reverse()[0].segments[0];
         this._globalService.setSelectedTrip(tripSelected);
-        if (openTrips?.length > 1) {
-          this._globalService.isMultiFlights = true;
-            this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
+        let valid = this.showLimiteBoardingPass()
+        if (valid) {
+          this._router.navigate(["/notice-boardingpass"])
         } else {
-          //this._globalService.setReservation(this.reservation);
-          this._globalService.setReservation(openTrips[0]);
-          this._router.navigate([this.redirectCases(this.reservation, lookUp)])
+          if (openTrips?.length > 1) {
+            this._globalService.isMultiFlights = true;
+            this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
+          } else {
+            //this._globalService.setReservation(this.reservation);
+            this._globalService.setReservation(openTrips[0]);
+            this._router.navigate([this.redirectCases(this.reservation, lookUp)])
+          }
         }
         break;
     }
@@ -143,7 +156,7 @@ export class LookUpPnrService {
     }
     else {
       this._globalService.isMultiFlights = false;
-      return  '/flight-info';
+      return '/flight-info';
     }
   }
 
@@ -178,4 +191,53 @@ export class LookUpPnrService {
     })
     return openTrips
   }
+
+  getSeapMap() {
+    const reservation = this._globalService.getReservation();
+    this._seatsServ.getSeatMap(reservation.flightSummary.cartId).subscribe({
+      next: (response) => {
+        this._globalService.setSeatMapInfo(response);
+        this.seatMap = response
+        // this.showLimiteBoardingPass()
+      },
+      error: (error: ErrorInt) => {
+        this._message.errorMessage({ title: error.error.code, text: error.error.msg })
+
+      },
+      complete() { }
+    });
+
+  }
+
+  showLimiteBoardingPass() {
+    this.aviableSeats = 0;
+    //Recuparar variables PNR
+    const reservation = this._globalService.getReservation();
+    const trip: any = this._globalService.getSelectedTrip();
+    const classAv = reservation.flightSummary.bookingCabin;
+    const seatPal = trip.standbySeatAviables
+    const statusOnClosed = this.reservation.flightSummary.checkinStatus === 'CLOSED';
+    const premier = ["J", "F", "C", "O", "D", "I", "Z"];
+    let hasCheckin = 0;
+    //valida el estatus de vuelo
+    if(reservation.ovsReservation){
+      if (!statusOnClosed) {
+        //busca si esta dentro de la lista de premier
+        if (!premier.find(p => p === classAv)) {
+          var avisble = seatPal + this.aviableSeats;
+          if (!avisble || reservation.passengers.length > avisble) {
+            hasCheckin = reservation.passengers
+              .filter(passenger => passenger.checkinStatus || passenger.onPriorityCodeListOVS).length
+
+            if (hasCheckin === 0) {
+              return true
+
+            }
+          }
+        }
+      }
+    }
+    return false
+  }
+
 }
