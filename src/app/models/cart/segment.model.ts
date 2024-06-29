@@ -38,7 +38,7 @@ export class Segment {
   estimatedDepartureTime: Date;
   boardingTime: string;
   stops: any[];
-  
+  standbySeatAviables: number
   itineraryPartType: string;
   flightsNewInfo: flightsNewInfoInt;
   iropEligibility: iropEligibilityInt;
@@ -46,10 +46,9 @@ export class Segment {
   isCancelOds: boolean;
   isChangeOag: boolean;
   isChangeOds: boolean;
-
-  constructor(data?:{cart: BookedTravelerCollectionInt, segment: SegmentInt}) {
-    if(data){
-      const {cart,segment} = data;
+  constructor(data?: { cart: BookedTravelerCollectionInt, segment: SegmentInt }) {
+    if (data) {
+      const { cart, segment } = data;
 
       this.aircraftType = segment.aircraftType;
       this.arrivalAirport = segment.arrivalAirport;
@@ -69,14 +68,12 @@ export class Segment {
       this.estimatedDepartureTime = segment.estimatedDepartureTime;
       this.boardingTime = segment.boardingTime;
       this.stops = segment.stops;
-
       this.flightsNewInfo = segment.flightsNewInfo;
       //this.iropEligibility = segment.iropEligibility;
       this.isCancelOag = segment.isCancelOag;
       this.isCancelOds = segment.isCancelOds;
       this.isChangeOag = segment.isChangeOag;
       this.isChangeOds = segment.isChangeOds;
-
       if (this.layoverToNextSegmentsInMinutes && this.layoverToNextSegmentsInMinutes > 0) {
         this.layoverHours = Math.floor(this.layoverToNextSegmentsInHours);
         this.layoverMinutes = Number(this.layoverToNextSegmentsInMinutes) % 60;
@@ -87,6 +84,7 @@ export class Segment {
       this.departureCityName = ""; //dataStore.getCityName(this.departureAirport);
       this.isPremierAvailable = segment.isPremierAvailable;
       this.premiereUpgrade = this.buildPremiereUpgrade(cart, this.segmentCode, this.isPremierAvailable);
+      this.standbySeatAviables = segment.standbySeatAviables
     }
   }
 
