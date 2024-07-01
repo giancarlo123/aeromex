@@ -220,7 +220,7 @@ export class LookUpPnrService {
     const premier = ["J", "F", "C", "O", "D", "I", "Z"];
     let hasCheckin = 0;
     //valida el estatus de vuelo
-    if(reservation.ovsReservation){
+    // if(reservation.ovsReservation){
       if (!statusOnClosed) {
         //busca si esta dentro de la lista de premier
         if (!premier.find(p => p === classAv)) {
@@ -236,7 +236,7 @@ export class LookUpPnrService {
           }
         }
       }
-    }
+    // }
     return false
   }
 
