@@ -49,8 +49,8 @@ export class ConfirmationComponent implements OnInit {
     this.reservation = this._globalService.getReservation();
     this.fareChoices = this._iropsService?.responseItinerary?.fareChoices; // vuelo nuevo
     this.flightNumber = this.fNumber;
-    this.arrivalDateTime = this.arrivalDate
-    this.date = this.arrivalDate
+    this.arrivalDateTime = this.arrivalDate;
+    this.date = this.arrivalDate;
 
     let arrival = Airports.findAriportByCode(this.flightSummary?.arrivalAirport);
 
@@ -74,9 +74,9 @@ export class ConfirmationComponent implements OnInit {
         },
         error: (error) => {
           if(this._iropsService.pnrResponse.validateConfirm == 2){
-            this.getAlertWarningExit(error)
+            this.getAlertWarningExit(error);
           }else{
-            this.getAlertWarning(error)
+            this.getAlertWarningExit(error);
           }
           this.submitContinue = false;
         }
@@ -93,13 +93,7 @@ export class ConfirmationComponent implements OnInit {
         if (error?.error?.code == CodesError.RESERVATION_PNR_NOT_FOUND) {
           this._message.error({ error: error },error?.error?.code,'', messageParamsGeneric)
         } else {
-          this._message.error({
-            error
-          },
-            error.code,
-            '',
-            messageParamsGeneric
-            );
+          this._message.error({ error }, error.code, '', messageParamsGeneric);
         }
         this.submitContinue = false;
       },
