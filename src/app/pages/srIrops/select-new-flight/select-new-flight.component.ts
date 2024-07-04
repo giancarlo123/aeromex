@@ -71,7 +71,8 @@ export class SelectNewFlightComponent implements OnInit {
           this.selectFlight = [];
           this.hasElements = false;
           this._cloudsService.hideClouds();
-          this._message.error({ error: error }, error?.error?.code, '', messageParamsGeneric);
+          this.loading = false;
+          // this._message.error({ error: error }, error?.error?.code, '', messageParamsGeneric);
         },
         complete: () => {
           this.loading = false;
@@ -127,9 +128,17 @@ export class SelectNewFlightComponent implements OnInit {
           this._router.navigate(['/srIrops/reviewConfirm']);
           },
           error: (error) => {
-            this._message.error({ error: error }, error?.error?.code, '', messageParamsGeneric);
+            this.getAlertWarningExit(error);
           }
         });
     }
+  }
+
+  getAlertWarningExit(warning) {
+    this._message.error({ error: warning }, warning.code, TypesErrors.CHANGUE_FLIGHT_IROPS, {
+      showButton: true,
+      buttonCopy: 'errorMsj.irops.initStart',
+      colorFontButton: "white-font"
+    }).finally(() => {this._router.navigate(['/srIrops/newFlight']); });
   }
 }

@@ -35,7 +35,7 @@ export class NewFlightComponent implements OnInit {
     private _router: Router,
     private traslateService: TranslateService,
     private admin: AdminService,
-    private messages: MessagesService,
+    private _message: MessagesService,
     private _urlService: UrlService,
   ) {
     this.reservation = this._globalService.getReservation();
@@ -80,8 +80,6 @@ export class NewFlightComponent implements OnInit {
           this._iropsService.fareType = this.dataPNR?.legs?._collection[0]?.segments?._collection[0]?.fareType;
           const itineraryPartType = this.reservation.flightSummary.itineraryPartType;
 
-          console.log('itineraryPartType ', itineraryPartType);
-
           if (this.dataPNR.flightType == 'MULTI_CITY') {
             validate = true
           }
@@ -99,17 +97,16 @@ export class NewFlightComponent implements OnInit {
 
           this._router.navigate(['/srIrops/selectNewFlight']);
         },
-        error: (error) => { this.getAlertWarning(error)}
+        error: (error) => { this.getAlertWarningExit(error)}
       });
     }
   }
 
-  getAlertWarning(warning){
-
-    this.messages.error({ error: warning }, warning.code, TypesErrors.GENERIC_ERROR, {
+  getAlertWarningExit(warning) {
+    this._message.error({ error: warning }, warning.code, TypesErrors.CHANGUE_FLIGHT_IROPS, {
       showButton: true,
-      buttonCopy: 'accept',
+      buttonCopy: 'errorMsj.irops.initStart',
       colorFontButton: "white-font"
-    }).finally(() => { });
+    }).finally(() => {this._router.navigate(['/srIrops/newFlight']); });
   }
 }
