@@ -12,6 +12,7 @@ import { ErrorInt } from '@app/interfaces';
 import { messageParamsGeneric } from '@app/utils';
 import { Subscription } from 'rxjs';
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
+import moment, { Moment } from 'moment';
 
 @Component({
   selector: 'app-confirmation',
@@ -27,8 +28,8 @@ export class ConfirmationComponent implements OnInit {
   segments: any;
   fareChoices: any;
   flightNumber: string;
-  arrivalDateTime: string;
   date: string;
+  bordingTime: Moment;
   show24Format: boolean = environment.show24Format;
   subs: Subscription[] = [];
   submitContinue: boolean;
@@ -48,9 +49,15 @@ export class ConfirmationComponent implements OnInit {
     this.segments = this._iropsService?.responseItinerary?.fareChoices._collection[0].segments;
     this.reservation = this._globalService.getReservation();
     this.fareChoices = this._iropsService?.responseItinerary?.fareChoices; // vuelo nuevo
-    this.flightNumber = this.fNumber;
-    this.arrivalDateTime = this.arrivalDate;
-    this.date = this.arrivalDate;
+    this.flightNumber = this.splitCharacters(this.fNumber);
+    this.date = this.splitCharacters(this.arrivalDate);
+    
+    const isDomestic = this.flightSummary?.isDomestic;
+    const endhour: number = -(isDomestic ? 45 : 1)
+    const endUnit = isDomestic ? "minutes" : "hour";
+
+    this.bordingTime = moment(this.date).add(endhour, endUnit);
+
 
     let arrival = Airports.findAriportByCode(this.flightSummary?.arrivalAirport);
 
@@ -136,5 +143,11 @@ export class ConfirmationComponent implements OnInit {
 
       return arrivalDateTime
     }).join(', ');
+  }
+
+  splitCharacters(value) {
+    const cutChart = value.split(',');
+
+    return cutChart[0];
   }
 }
