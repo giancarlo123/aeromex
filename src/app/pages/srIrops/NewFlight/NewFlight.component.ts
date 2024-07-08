@@ -10,6 +10,7 @@ import { CloudsService } from '@app/services/clouds.service';
 import { MessagesService } from "@services/messages.service";
 import { TypesErrors } from "@enums/errors.enum";
 import { UrlService } from '@app/services/url.service';
+import { validateCkiPax } from '@app/utils/functions/general';
 
 @Component({
   selector: 'app-NewFlight',
@@ -70,8 +71,9 @@ export class NewFlightComponent implements OnInit {
       let cityPair = '';
       const adminStore = this.admin?.admin?.store || 'mx';
       const store = adminStore.toLowerCase();
+      const hasCkiPax = validateCkiPax(this.reservation?.passengers) ? true : false;
 
-      this._iropsService.getPNR(this.reservation?.pnr, this.reservation?.passengers[0]?.lastName).subscribe({
+      this._iropsService.getPNR(this.reservation?.pnr, this.reservation?.passengers[0]?.lastName, hasCkiPax).subscribe({
         next: (res) => {
           this.dataPNR = res
           let validate = false
