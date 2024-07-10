@@ -892,6 +892,18 @@
       "sat": "Sat.",
       "sun": "Sun."
     },
+    "selectNewFlight": {
+      "selectFlight": "Select your new flight",
+      "withNoCost": "With no cost",
+      "selected": "Selected"
+    },
+    "noFlightsAvailable": {
+      "title": "Oh, no! There are no flights available for this day",
+      "selectAnother": "Please select another date for this flight",
+      "departure": "Departure",
+      "return": "Go back to Check-in",
+      "changeDate": "Change date"
+    },
     "reviewConfirm": {
       "checkConfirm": "Check and confirm",
       "newFlight": "New flight",

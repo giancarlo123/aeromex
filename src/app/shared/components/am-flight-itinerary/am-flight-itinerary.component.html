@@ -17,7 +17,7 @@
           <div class="AMFlightInfo-line" [ngClass]="{ 'AMFlightInfo-line--dark': isDarkTheme }">
               <span
                 class="AMFlightInfo-circle-conexion"
-                *ngIf="!isNonStop"
+                *ngIf="!isNonStop && hasConnect.length > 0"
                 [ngClass]="{ 'AMFlightInfo-circle-conexion--dark': isDarkTheme }"
               >
                 {{ segments.length -1 }}
