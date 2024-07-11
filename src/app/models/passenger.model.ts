@@ -301,7 +301,7 @@ export class Passenger {
     //region maletas pagadas
 
     //region maletas pagadas carryon
-    const ancillariesCarryon = this.ancillaries._collection?.filter(x => x.type == '07X' && x.groupCode == GROUP_CODE.BAGS);//omitimos carryon
+    const ancillariesCarryon = this.ancillaries._collection?.filter(x => x.type == '07X' && x.groupCode == GROUP_CODE.TRAVEL_SERVICES);//omitimos carryon GROUP_CODE.BAGS
     for (const acillary of ancillariesCarryon) {
       const bagWeight = BagsWeightCode["15KG"].includes(acillary.rficSubcode) ? TypeBagsWeight._15KG : TypeBagsWeight._10KG;
       this.bagStackCarryon[0] =
@@ -353,7 +353,7 @@ export class Passenger {
     }
 
     //bags standar
-    if (freeBaggage.checked > 0 || freeBaggage.carryOn) { //maletas incluidas 
+    if (freeBaggage.checked > 0 || freeBaggage.carryOn) { //maletas incluidas
       const exitsBagsInclude = bagsChecked.find(bag => bag.bagWeight == TypeBagsWeight._20KG
         || bag.bagWeight == TypeBagsWeight._25KG
         || bag.bagWeight == TypeBagsWeight._32KG)

@@ -5,6 +5,7 @@ import { Observable, map, throwError } from 'rxjs';
 import { CloudsService } from './clouds.service';
 import { catchError } from 'rxjs/operators';
 import { IropsMapper } from '@app/mappers';
+import { Moment } from 'moment';
 
 @Injectable({
   providedIn: 'root'
@@ -16,16 +17,18 @@ export class IropsService {
   iropCartID: string;
   listFlights: any;
   flightSelect: any;
-  responseItinerary: any
+  responseItinerary: any;
+  dateSelected: Moment;
+  fareType: string;
 
   private _pnrResponse: {
-    'cartId': string,
-    'multiCity': boolean,
-    'cityPairDates': string,
-    'travelers': string,
-    'exchangeType': string,
-    'store': string,
-    'language': string
+    cartId: string,
+    multiCity: boolean,
+    cityPairDates: string,
+    travelers: string,
+    exchangeType: string,
+    store: string,
+    language: string
   }
   constructor(private http: HttpClient, private _cloudsService: CloudsService) { }
 
@@ -42,13 +45,12 @@ export class IropsService {
   }
 
   getDetails(pnr: any): Observable<any> {
-    console.log('ksdfjhsakjdhaskdjhaksdjasd ' , pnr)
     //this._cloudsService.showClouds();
     return this.http.get(`${this.urlIrops}/fare/exchange/detailed?cartId=${pnr.cartId}&multi-city=${pnr.multiCity}&city-pair-dates=${pnr.cityPairDates}&travelers=${pnr.travelers}&exchangeType=${pnr.exchangeType}&isSDC=true&store=${pnr.store}&language=${pnr.language}&pos=web`)
       .pipe(
         map(response => {
           // this._cloudsService.hideClouds();
-          return IropsMapper.flights(response);
+          return IropsMapper.flights(response, this.fareType);
         }), catchError(this.handlerError.bind(this))
       );
   }

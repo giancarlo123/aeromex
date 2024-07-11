@@ -2,7 +2,7 @@
   [showStartOver]="true"
   [showShortIcon]="true"
 ></app-navbar>
-<div class="NewFlight">
+<div class="NewFlight" appAmInactive="md">
   <div class="NewFlight-header text-am-white">
     <span class="NewFlight-title fs-42px lh-52px fw-medium-x">
       {{ 'srIrops.newFlight.continueNewDate' | translate }}
@@ -34,6 +34,7 @@
   </div>
 </div>
 <app-am-footer
+  (back)="onBack()"
   (continue)="onContinue()"
   [showBack]="true"
   [showContinue]="true"
