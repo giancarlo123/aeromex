@@ -114,6 +114,10 @@ const routes: Routes = [
     loadComponent: () => import('./pocs/fs/fullStory.component').then(m => m.FullStoryComponent)
   },
   {
+    path: 'ga4',
+    loadComponent: () => import('./pocs/ga4/ga4.component').then(m => m.Ga4Component)
+  },
+  {
     path: '**',
     redirectTo: ''
   }

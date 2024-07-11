@@ -1,0 +1,50 @@
+<app-navbar
+  [showLanguagesButton]="true"
+></app-navbar>
+<div id="poc-ga4">
+    <div class="container">
+
+        <div class="row mt-4">
+            <div class="col-md-4 text-am-white">
+                <h3 style="color: #ffffff;">TEST-Ga4</h3>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-md-8">
+                <div class="card-amount">
+                    <h4 class="text-secondary">Enviar DataLayer</h4>
+                    <div class="row">
+                        <div class="col-auto">
+                            <button class="btn mx-1 btn-sm btn-success" (click)="onStart()">Iniciar Ga4
+                            </button>
+                        </div>
+                    </div>
+                    <hr>
+                    <form class="g-3" [formGroup]="frm">
+                        <div class="row mb-2">
+                            <div class="col-md-12">
+                                <label for="event" class="form-label">Evento</label>
+                                <textarea [placeholder]="placeholder" class="form-control" cols="10" rows="10" formControlName="event"></textarea>
+                            </div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-12 d-flex gap-2">
+                                <button type="button" class="btn btn-primary" (click)="sendEvent()" [disabled]="frm.invalid">
+                                    Enviar evento
+                                </button>
+                                <button type="button" class="btn btn-warning" (click)="clearEvent()" >
+                                    Limpiar
+                                </button>
+                            </div>
+                        </div>
+                        
+                    </form>
+                    <div class="terminal">
+                        <p *ngFor="let item of console">{{item}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr>
+    </div>
+</div>
