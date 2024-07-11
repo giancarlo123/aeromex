@@ -29,7 +29,7 @@
                         </div>
                         <div class="row mb-2">
                             <div class="col-12 d-flex gap-2">
-                                <button type="button" class="btn btn-primary" (click)="sendEvent()" [disabled]="!initPoc || frm.invalid">
+                                <button type="button" class="btn btn-primary" (click)="sendEvent()" [disabled]="frm.invalid">
                                     Enviar evento
                                 </button>
                                 <button type="button" class="btn btn-warning" (click)="clearEvent()" >

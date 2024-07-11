@@ -23,6 +23,7 @@ import { ModalDisclaimerUSPersonComponent } from "@modals/modal-disclaimer-usper
 import { AdminService } from "@services/admin.service";
 import { FlightDetailModalComponent } from "@modals/flight-detail-modal/flight-detail-modal.component";
 import { FullStoryService } from '@app/services/fullStory.service';
+import { Ga4Service } from '@app/services/ga4.service ';
 
 @Component({
   standalone: true,
@@ -61,7 +62,8 @@ export class InitialComponent implements OnInit, OnDestroy {
     private _advertising: AdvertisingService,
     private _admin: AdminService,
     //private modalService: NgbModal
-    private _fullStoryService: FullStoryService
+    private _fullStoryService: FullStoryService,
+    private _ga4Service: Ga4Service
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
@@ -94,6 +96,7 @@ export class InitialComponent implements OnInit, OnDestroy {
     //this.changeLangServ.start();
     this.initDevice();
     this.initStory();
+    this.initGa4();
   }
 
   ngOnDestroy() {
@@ -184,6 +187,33 @@ export class InitialComponent implements OnInit, OnDestroy {
     }
 
   }
+
+
+  initGa4() {
+    const sesionActive = this._ga4Service.getDatalayer();
+    console.log('[Ga4]',sesionActive);
+    if(sesionActive?.length == 0){
+      const listen = this._ga4Service.listen().subscribe(response => { this.listenGa4(response) })
+      this._ga4Service.initGa4();
+      this.subs.push(listen);
+    }
+  }
+
+  listenGa4(response) {
+    const { code, data } = response;
+    switch (code) {
+      case 'initGa4':
+        if (data) {
+          console.log('Se ha iniciado correctamente Ga4');
+        }
+        break;
+      case 'sendEvent':
+        console.log(`Se ha enviado el evento:`);
+        break
+    }
+  }
+
+
   //#endregion Functions internals
 
   //#region Apis

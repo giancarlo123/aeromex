@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { ErrorGA4 } from '@app/models';
 import { GoogleTagManagerService } from 'angular-google-tag-manager';
 import { Observable, Subject } from 'rxjs';
 
@@ -19,6 +20,10 @@ export class Ga4Service {
     });
   }
 
+  getDatalayer(){
+    return this._googleTagManager.getDataLayer();
+  }
+
   listen(): Observable<any> {
     return this.listen$.asObservable();
   }
@@ -28,4 +33,10 @@ export class Ga4Service {
       this.listen$.next({code:'sendEvent',data:response});
     });
   }
+
+  sendErrorEvent(data){
+    const errorEvent = new ErrorGA4(data);
+    this.sendEvent(errorEvent);
+  }
+
 }
