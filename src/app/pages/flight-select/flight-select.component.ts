@@ -87,16 +87,16 @@ export class FlightSelectComponent implements OnInit {
       this.loadImage(foudDestination);
     }
 
-    this.departingFlight.arrivalCity = Airports.findAriportByCode(this.departingFlight.flightSummary.arrivalAirport);
+    this.departingFlight.arrivalCity = Airports.findAriportByCode(this.departingFlight.flightSummary.arrivalAirport) || {};
 
-    this.returningFlight.departureCity = Airports.findAriportByCode(this.returningFlight.flightSummary.departureAirport);
+    this.returningFlight.departureCity = Airports.findAriportByCode(this.returningFlight.flightSummary.departureAirport) || {};
 
-    this.departingFlight.departureCity = Airports.findAriportByCode(this.departingFlight.flightSummary.departureAirport);
+    this.departingFlight.departureCity = Airports.findAriportByCode(this.departingFlight.flightSummary.departureAirport) || {};
 
-    this.returningFlight.arrivalCity = Airports.findAriportByCode(this.returningFlight.flightSummary.arrivalAirport);
+    this.returningFlight.arrivalCity = Airports.findAriportByCode(this.returningFlight.flightSummary.arrivalAirport) || {};
 
-    this.returningFlight.arrivalCity.nameImage = this.returningFlight.arrivalCity.code; /* + '_large' */
-    this.departingFlight.arrivalCity.nameImage = this.departingFlight.arrivalCity.code; /* + '_large' */
+    this.returningFlight.arrivalCity.nameImage = this.returningFlight?.arrivalCity?.code || ''; /* + '_large' */
+    this.departingFlight.arrivalCity.nameImage = this.departingFlight?.arrivalCity?.code || ''; /* + '_large' */
 
     this.status = this.selectedTrip.flightStatus.replace('_', ' ')
     this.flight = `${this.selectedTrip.flightNumber}`
