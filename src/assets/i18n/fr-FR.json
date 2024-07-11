@@ -871,6 +871,18 @@
       "sat": "Sam.",
       "sun": "Dim."
     },
+    "selectNewFlight": {
+      "selectFlight": "Choisissez votre nouveau vol",
+      "withNoCost": "Gratuit",
+      "selected": "Sélectionné"
+    },
+    "noFlightsAvailable": {
+      "title": "Mince! il n'y a pas de vols disponibles pour ce jour",
+      "selectAnother": "Veuillez choisir une autre date pour ce vol",
+      "departure": "Départ",
+      "return": "Retour à l'enregistrement",
+      "changeDate": "Changement de date"
+    },
     "reviewConfirm": {
       "checkConfirm": "Vérifier et confirmer",
       "newFlight": "Nouveau vol",

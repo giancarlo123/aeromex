@@ -874,6 +874,18 @@
       "sat": "토",
       "sun": "일"
     },
+    "selectNewFlight": {
+      "selectFlight": "새로운 항공편을 선택하세요",
+      "withNoCost": "추가비용없음",
+      "selected": "선택하였음"
+    },
+    "noFlightsAvailable": {
+      "title": "안됩니다! 이 날에는 이용 가능한 항공편이 없습니다",
+      "selectAnother": "이 항공편의 다른 날짜를 선택하십시오",
+      "departure": "출발합니다",
+      "return": "체크인으로 돌아가기",
+      "changeDate": " 날짜를 변경하세요"
+    },
     "reviewConfirm": {
       "checkConfirm": "검토하고 확인하기",
       "newFlight": "새로운 항공편",

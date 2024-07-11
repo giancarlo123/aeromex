@@ -1,5 +1,7 @@
+import { PAX_TYPE } from "@app/enums";
 import { BookedSegmentInt } from "@app/interfaces";
 import { Reservation } from "@app/models";
+import moment from "moment";
 
 const SEGMENT_STATUS = ['SC', 'WK'];
 
@@ -7,17 +9,15 @@ const SEGMENT_STATUS = ['SC', 'WK'];
 
 function showIropCancel(pnr: Reservation): Boolean {
   const arrayCollection = pnr?.flightSummary?.segments?._collection;
-  const passengersNotEligible =  pnr?.passengers?.find((p) => !p.isEligibleToCheckin);
-  const filterIropEligibility = arrayCollection.filter(x => !x.segment.iropEligibility?.isEligibility || passengersNotEligible);
+  const filterIropEligibility = arrayCollection.filter(x => !x.segment.iropEligibility?.isEligibility);
   const isIropCancel = filterIropEligibility.some(x => (x.segment.isCancelOds || x.segment.isCancelOag) || SEGMENT_STATUS.includes(x.segment.segmentStatus))
 
 
   return isIropCancel;
 }
 
-function showIropDeleyed(pnr: Reservation): Boolean {
+/* function showIropDeleyed(pnr: Reservation): Boolean {
   const arrayCollection = pnr?.flightSummary?.segments?._collection;
-  const passengersNotEligible =  pnr?.passengers?.find((p) => !p.isEligibleToCheckin);
   let arrayAfects = [];
   let isIropDelay = false;
 
@@ -25,10 +25,10 @@ function showIropDeleyed(pnr: Reservation): Boolean {
     x => ((x.segment.isChangeOds || x.segment.isChangeOag) || SEGMENT_STATUS.includes(x.segment.segmentStatus))
   );
 
-  isIropDelay = arrayAfects.length > 0 && passengersNotEligible ? true : false;
+  isIropDelay = arrayAfects.length > 0 ? true : false;
 
   return isIropDelay;
-}
+} */
 
 function validateIropsFlow(pnr: any): Boolean {
   const arrayCollection = pnr?.flightSummary?.segments?._collection;
@@ -79,12 +79,29 @@ function getTime(dateTime): String {
 }
 
 function calculateTimeFlight(departureOrigin, departureNew) {
-  const resDate = Date.parse(departureNew) - Date.parse(departureOrigin);
+  let newDate = moment(departureNew);
+  let oldDate = moment(departureOrigin);
 
-  return msToTime(resDate);
+  let diferences = newDate.diff(oldDate, 'hours', true);
+  let hours = Math.floor(diferences);
+
+  let minutes = Math.round((diferences - hours) * 60)
+  const time = moment().startOf('day').add(hours, 'hours').add(minutes, 'minutes');
+
+  let hourDiff = time.hours();
+  let minutesDiff = time.minutes();
+  
+  /* const resDate = Date.parse(departureNew) - Date.parse(departureOrigin);
+
+  return msToTime(resDate); */
+  return {
+    hours: hourDiff,
+    minutes: minutesDiff,
+    status: hourDiff > 0 || minutesDiff > 0 ? 'DELAYED' : 'AHEAD',
+  };
 }
 
-function msToTime(duration) {
+/* function msToTime(duration) {
   const minutes = Math.floor((duration / (1000 * 60)) % 60) || 0,
     hours = Math.floor((duration / (1000 * 60 * 60)) % 24) || 0;
 
@@ -93,7 +110,7 @@ function msToTime(duration) {
       minutes,
       status: hours > 0 || minutes > 0 ? 'DELAYED' : 'AHEAD',
   };
-}
+} */
 
 function convertMinutes(minutes) {
   const hours = Math.floor(minutes / 60);
@@ -112,6 +129,10 @@ function parseTime(departureDateTime, arrivalDateTime) {
     departureTime: `${hourDeparture[0]}:${hourDeparture[1]}`,
     arrivalTime: `${hourArrival[0]}:${hourArrival[1]}`
   };
+}
+
+function verifyChildAlone(passengers) {
+  return passengers?.length == 1 && (passengers[0].paxType === PAX_TYPE.CHILD || passengers[0].classificationPaxType === PAX_TYPE.CHILD);
 }
 
 function getSegmentDepartureDate(segment) {
@@ -142,13 +163,14 @@ function checkSegmentIsAffected(segment) {
 
 export {
   showIropCancel,
-  showIropDeleyed,
+  /* showIropDeleyed, */
   validateIropsFlow,
   validateIropsBanner,
   getTime,
   calculateTimeFlight,
   convertMinutes,
   parseTime,
+  verifyChildAlone,
   getSegmentDepartureDate,
   getSegmentArrivalDate,
   checkSegmentIsAffected,

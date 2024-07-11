@@ -115,7 +115,11 @@ export class ChoosePassagersComponent implements OnInit {
     }
 
     this._urlService.previousUrl$.subscribe(url => {
-      url = url === '/menuPassengerSelection' ? '/flight-info' : '/flight-info';
+      if (url === '/srIrops/iropsView') {
+        url = '/srIrops/iropsView';
+      } else {
+        url = '/flight-info';
+      }
       this.previousUrl = url;
     });
   }

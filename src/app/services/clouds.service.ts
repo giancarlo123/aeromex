@@ -25,8 +25,7 @@ export class CloudsService {
       this.loadingCount = 0;
     }
     if (this.loadingCount == 0) {
-      setTimeout(() =>this.cloudLoading.next(false),    200)
-
+      this.cloudLoading.next(false);
     }
   }
 }

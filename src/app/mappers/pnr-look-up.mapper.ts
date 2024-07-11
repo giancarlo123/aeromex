@@ -43,10 +43,6 @@ export class PnrLookUpMapper {
               }
             }
 
-            console.log('reservation ', reservation);
-
-            if (bookedLeg.iropEligibility) {
-            }
             reservation.segments = this.buildFlightSegments(cart, bookedLeg);
             reservation.passengers = this.buildPassengers(cart);
             //
@@ -107,10 +103,18 @@ export class PnrLookUpMapper {
     let segments: Segment[] = [];
     leg.segments?._collection?.forEach(segment => {
       const newSegmet = new Segment({cart, segment:segment.segment});
-      newSegmet.iropEligibility ??= leg?.iropEligibility;
+
+      newSegmet.iropEligibility ??= this.valideElegibility(leg?.iropEligibility);
       segments.push(newSegmet);
     })
     return segments;
+  }
+  private static valideElegibility(iropEligibility) {
+    if (iropEligibility) {
+      iropEligibility.isEligibility = environment.isCert && !environment.production ? 
+      true : iropEligibility.isEligibility;
+    }
+    return iropEligibility;
   }
 
   private static buildPassengers(cart:BookedTravelerCollectionInt) {

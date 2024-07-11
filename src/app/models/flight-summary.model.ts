@@ -50,6 +50,7 @@ export class FlightSummary {
   bookingCabin: string;
   flightStatus: FLIGHT_STATUS;
   iropEligibility: iropEligibilityInt;
+  itineraryPartType: string;
 
   constructor(cart: BookedTravelerCollectionInt, leg: BookedLegInt, kioskLocation: string) {
     const premierFares = ['J', 'F', 'C', 'D', 'I', 'Z', 'O'];
@@ -66,6 +67,8 @@ export class FlightSummary {
     this.marketFlight = leg.marketFlight;
     this.checkInRestrictedByStandbyConstraint = leg.checkInRestrictedByStandbyConstraint;
 
+    this.itineraryPartType = leg.itineraryPartType;
+    
     const segments = leg.segments;
     if ( segments.legCode === cart.legCode ) {
 
