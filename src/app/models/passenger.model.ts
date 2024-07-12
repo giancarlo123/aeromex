@@ -468,9 +468,14 @@ export class Passenger {
     return this.bagStack.filter(x => x.statusBag == StatusBag.PAID && x.typeBagWeight == bagWeight && !x.used);
   }
 
-  //Función que permite obtener el total de las maletas sin uso
+  //Función que permite obtener el total de las maletas sin uso de cierto peso (20,25,32..)
   public bagsNotUsed(bagWeight: TypeBagsWeight) {
     return this.bagStack.filter(x => x.typeBagWeight == bagWeight && !x.used);
+  }
+
+  //Función que permite obtener el total de las maletas sin uso
+  public get bagsNotUsedTotal() {
+    return this.bagStack.filter(x => !x.used && x.statusBag !== StatusBag.TO_PAY && x.statusBag != StatusBag.REDEEMED);
   }
 
   //Función que permite obtener las maletas usadas/documentadas
