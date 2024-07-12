@@ -56,6 +56,7 @@
         [passengers]="passengerSelected"
         [isPremier]="isPremier"
         [reservation]="reservation"
+        [setViewPremier]="true"
       >
       </am-bags-table>
     </div>
@@ -68,7 +69,7 @@
 [currencyCode]="currencyCodeBags"
 [showBack]="true"
 [showContinue]="true"
-[isDisbaleContinue]="isDisableContinue"
+[isDisbaleContinue]="isDisableContinue || submitContinue"
 [showTotal]="bagsToPay"
 [textContinue]="textContinue"
 [totalFooter]="totalAmountBags"
