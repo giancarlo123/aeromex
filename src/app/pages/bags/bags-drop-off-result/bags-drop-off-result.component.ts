@@ -20,6 +20,8 @@ export class BagsDropOffResultComponent implements OnInit {
   loading = false;
   textContinue = 'footer.printingBoardingPasses';
   skyPriority: boolean = false;
+  submitContinue:boolean;
+
   constructor(
     private _global:GlobalsService,
     private _route: Router,
@@ -64,6 +66,7 @@ export class BagsDropOffResultComponent implements OnInit {
   }
 
   onContinue() {
+    this.submitContinue = true;
     const flightSummary = this.flightSummary;
     if (flightSummary.fareFamily === FARES_FAMILY.BASIC){
       this._route.navigate(['/review-bags/bagSelectionCarryon'])
@@ -75,6 +78,7 @@ export class BagsDropOffResultComponent implements OnInit {
   onFinish(){
     this._route.navigate(['/'])
   }
+
   toBoardingPasses() {
     this.loading = true;
     const postData = this._global.buildReprintBoardingPassInput(this.passengerSelected);
@@ -85,13 +89,20 @@ export class BagsDropOffResultComponent implements OnInit {
           showButton: true,
           buttonCopy: 'accept',
           colorFontButton: "white-font"
-        }).finally(() => { });
+        }).finally(() => { 
+          this._route.navigate(['/'])
+          this.submitContinue = false;
+        });
+      },
+      complete: ()=>{
       }
     })
   }
+
   toBoardingPassesSuccess(response: BoardingPassResponseInt) {
     this.loading = false
     this._global.setBoardingPassPrinter((response as BoardingPassResponseInt));
     this._route.navigate(['/printingBoardinPasses']);
+    this.submitContinue = false;
   }
 }

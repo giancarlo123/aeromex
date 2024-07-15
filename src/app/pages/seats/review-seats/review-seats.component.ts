@@ -52,6 +52,7 @@ export class ReviewSeatsComponent implements OnInit {
   showSeatMap = true
   segmentFooterStatus: boolean[] = []
   skyPriority: boolean = false;
+  submitContinue:boolean;
   //#endregion Vars
 
   constructor(
@@ -158,9 +159,7 @@ export class ReviewSeatsComponent implements OnInit {
           }
         });
       });
-
     }
-
     return seats;
   }
 
@@ -175,8 +174,8 @@ export class ReviewSeatsComponent implements OnInit {
     }
     let seatDistributionCollection = seatMaps.seatDistributionCollection.seatDistributions
     let response: any
-    seatDistributionCollection.map(x => {
-      x.columns.map(y => {
+    seatDistributionCollection?.map(x => {
+      x.columns?.map(y => {
         if (y.code == seatMaps?.seatMap[seat[seatIndex].code]?.column) {
           response = { code: y.code, type: y.seatCharacteristics }
         }
@@ -282,6 +281,7 @@ export class ReviewSeatsComponent implements OnInit {
   }
 
   onContinue() {
+    this.submitContinue = true;
     if (this.hasPassengerToCheckIn) {
       this._router.navigate(['/review-bags/bagSelection']);
     } else {
@@ -306,12 +306,14 @@ export class ReviewSeatsComponent implements OnInit {
           buttonCopy: 'accept',
           colorFontButton: "white-font"
         }).finally(() => { });
+        this.submitContinue = false;
       }
     })
   }
   toBoardingPassesSuccess(response: BoardingPassResponseInt) {
     this._globalService.setBoardingPassPrinter((response as BoardingPassResponseInt));
     this._router.navigate(['/printingBoardinPasses2']);
+    this.submitContinue = false;
   }
 
   getCodeSeat(seat, segment, select) {

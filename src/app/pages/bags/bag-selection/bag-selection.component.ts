@@ -38,6 +38,7 @@ export class BagSelectionComponent implements OnInit {
   currencyCodeBags: string = 'MXN';
   TimerEnum = TimerEnum;
   skyPriority: boolean = false;
+  submitContinue:boolean;
   //#endregion Vars
 
   constructor(
@@ -271,9 +272,12 @@ export class BagSelectionComponent implements OnInit {
           this.goToBoardingPassPrinter();
         }
       },
-      complete: () => { },
+      complete: () => {
+        this.submitContinue = false;
+       },
       error: (error) => {
-        this.checkinFailure(error)
+        this.checkinFailure(error);
+        this.submitContinue = false;
       }
     });
   }
@@ -373,6 +377,7 @@ export class BagSelectionComponent implements OnInit {
   }
 
   onContinue() {
+    this.submitContinue = true;
     const admin = this._admin.admin;
     if (this.bagsToPay || this.hasSeatToPay) {
       this._router.navigate(['/payment/paymentSelect']);

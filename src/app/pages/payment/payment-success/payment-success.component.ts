@@ -190,13 +190,31 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   }
 
   successDoSeat = (response) => {
-    const printingBP: BoardingPassResponseInt = {
-      pectab: response.boardingPassPrinterInit,
-      value: response.boardingPasses,
-      weatherInfo: response.weatherInfo
+    if (response.warnings?.length > 0) {
+      let [warning] = response.warnings;
+      this._message.error({
+        error: (warning as ErrorInt)
+      },
+        warning.code,
+        '',
+        { showButton: true }
+      ).finally(() => {
+        this._router.navigate(['/home']);
+      })
+      this._message.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
+    } else {
+      if (this.reservation.toHavana) {
+        this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
+        });
+      }
+      const printingBP: BoardingPassResponseInt = {
+        pectab: response.boardingPassPrinterInit,
+        value: response.boardingPasses,
+        weatherInfo: response.weatherInfo
+      }
+      this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt));
+      this._router.navigate(['/printingBoardinPasses']);
     }
-    this._globalService.setBoardingPassPrinter((printingBP as BoardingPassResponseInt));
-    this._router.navigate(['/printingBoardinPasses']);
   }
 
   doSeatAndBags() {
@@ -367,27 +385,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
 
   checkIn(cartId, successCheckIn) {
     this._apiService.checkin(cartId, null, null, null, null).subscribe({
-      next: (res) => {
-        if (res.warnings?.length > 0) {
-          let [warning] = res.warnings;
-          this._message.error({
-            error: (warning as ErrorInt)
-          },
-            warning.code,
-            '',
-            { showButton: true }
-          ).finally(() => {
-            this._router.navigate(['/home']);
-          })
-          this._message.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
-        } else {
-          if (this.reservation.toHavana) {
-            this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
-            });
-          }
-          successCheckIn
-        }
-      },
+      next: successCheckIn,
       complete: () => { this.loading = false; },
       error: (error: ErrorInt) => {
         this._message.error({ error }, error.code, '', {
