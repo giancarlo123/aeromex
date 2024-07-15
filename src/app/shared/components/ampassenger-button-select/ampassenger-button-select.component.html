@@ -57,7 +57,7 @@
         </p>
         <div class="am-information">
           <div class="animate__animated_1 animate__zoomIn animate__faster d-inline-block">
-                  <span
+              <!--     <span
                     *ngIf="passanger.bagsUsed?.length"
                     class="fs-18px">
                    {{ passanger.bagsUsed?.length }}
@@ -68,7 +68,14 @@
               alt="text">
             <span  [ngClass]=" passanger.bagsUsed?.length > 0 ? fareFamilyTextColor : 'am-text-NoBags' ">
                     {{ getCopyBagsUsed(passanger.bagsUsed?.length) | translate }}
-                  </span>
+                  </span> -->
+                  <img
+                  class="am-image"
+                  src="./assets/images/{{getImageBagsUsed(passanger.bagsNotUsedTotal?.length)}}.svg"
+                  alt="text">
+            <span  [ngClass]="passanger.bagsNotUsedTotal?.length > 0 ? fareFamilyTextColor : 'am-text-NoBags' ">
+              {{ passanger.bagsNotUsedTotal?.length > 0 ? passanger.bagsNotUsedTotal?.length : ''}} {{ getCopyBagsUsed(passanger.bagsNotUsedTotal?.length) | translate }}
+            </span>
           </div>
           <div class="animate__animated animate__zoomIn animate__faster am-content-seat">
             <img
