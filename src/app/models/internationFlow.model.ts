@@ -113,6 +113,7 @@ export class InternationFlow {
 
     //destinationAddress
     if (passenger.paxInfo?.destinationAddress) {
+      console.log('dentro de **************************** passenger.paxInfo?.destinationAddress',passenger.paxInfo?.destinationAddress)
       postData.travelerInfo._collection[0].destinationAddress = {
         addressOne: passenger.paxInfo.destinationAddress.addressDestination,
         addressTwo: "",
@@ -147,7 +148,7 @@ export class InternationFlow {
     }
 
     //travelDocument
-    if (passenger.paxInfo?.passportDocument && passenger.paxInfo?.passportDocument?.passportScanned) {
+    if (passenger.paxInfo?.passportDocument && passenger.paxInfo?.passportDocument?.passportScanned != null) {
       postData.travelerInfo._collection[0].travelDocument = {
         _meta: { class: "TravelDocument" },
         documentNumber: passenger.paxInfo?.passportDocument.documentNumber,
