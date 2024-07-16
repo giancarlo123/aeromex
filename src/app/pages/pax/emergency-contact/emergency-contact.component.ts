@@ -172,6 +172,15 @@ export class EmergencyContactComponent implements OnInit {
     if (this.reservation.flightSummary.regionKey == 'USA' ) {
         this.validateAirUsa = true
     }
+    const airs =['AUS','DFW','DEN','FAT','IAH','JFK','LAS','LAX','MCO','MIA','ORD','SMF','SFO','SAT']
+    this.reservation.segments.forEach(element => {
+      airs.forEach(air => {
+        if(air== element.arrivalAirport){
+          this.validateAirUsa = true
+        }
+      });
+      
+    });
 }
 
   /*onChangeCountry(country) {
