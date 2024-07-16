@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { DestinationGA4Int, ErrorGA4Int, KioskPropertiesGA4Int, PrintEventGA4Int, ScanPassportG4Int } from '@app/interfaces/ga4.interface';
 import { DestinationGa4, ErrorGA4, KioskPropertiesGa4, PrintingBPGa4, ScanPassportGa4 } from '@app/models';
 import { GoogleTagManagerService } from 'angular-google-tag-manager';
 import { Observable, Subject } from 'rxjs';
@@ -37,27 +38,27 @@ export class Ga4Service {
   //#endregion Functions Internals
 
   //#region Functions Public
-  sendErrorEvent(data: any){
+  sendErrorEvent(data: ErrorGA4Int){
     const errorEvent = new ErrorGA4(data);
     this.sendEvent(errorEvent);
   }
 
-  sendPrintingBPEvent(data: any){
+  sendPrintingBPEvent(data: PrintEventGA4Int){
     const printingBPEvent = new PrintingBPGa4(data);
     this.sendEvent(printingBPEvent);
   }
 
-  sendPassportScanEvent(data: any){
+  sendPassportScanEvent(data: ScanPassportG4Int){
     const scanPassportEvent = new ScanPassportGa4(data);
     this.sendEvent(scanPassportEvent);
   }
 
-  sendDestinationEvent(data: any){
+  sendDestinationEvent(data: DestinationGA4Int){
     const destinationEvent = new DestinationGa4(data);
     this.sendEvent(destinationEvent);
   }
 
-  sendKioskPropertiesEvent(data: any){
+  sendKioskPropertiesEvent(data: KioskPropertiesGA4Int){
     const kioskEvent = new KioskPropertiesGa4(data);
     this.sendEvent(kioskEvent);
   }

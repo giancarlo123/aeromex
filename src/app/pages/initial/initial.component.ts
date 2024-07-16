@@ -24,6 +24,8 @@ import { AdminService } from "@services/admin.service";
 import { FlightDetailModalComponent } from "@modals/flight-detail-modal/flight-detail-modal.component";
 import { FullStoryService } from '@app/services/fullStory.service';
 import { Ga4Service } from '@app/services/ga4.service ';
+import { DestinationGA4Int, KioskPropertiesGA4Int } from '@app/interfaces/ga4.interface';
+import { Reservation } from '@app/models';
 
 @Component({
   standalone: true,
@@ -196,6 +198,20 @@ export class InitialComponent implements OnInit, OnDestroy {
       this._ga4Service.initGa4();
       this.subs.push(listen);
     }
+    /*Notas de Ga4 para Juan
+    const kioskPropertiesGA4Int:KioskPropertiesGA4Int = {
+      event : '',
+      funnel_name: '',
+      kiosk_id: '',
+      languaje: '',
+      page_location: '',
+      page_title: '',
+      screen_resolution: '',
+      storefront: '',
+      sub_funnel_name: ''
+    }
+    this._ga4Service.sendKioskPropertiesEvent(kioskPropertiesGA4Int);
+    */
   }
 
   listenGa4(response) {
