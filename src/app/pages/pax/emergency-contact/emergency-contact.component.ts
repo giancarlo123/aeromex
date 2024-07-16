@@ -168,7 +168,8 @@ export class EmergencyContactComponent implements OnInit {
     // let flightSummaryDestination = this.rese
     this.reservation = this._globalService.getReservation();//pnrLookUp[0];//
     // console.log('Dentro vm.flightSummaryDestination ', vm.flightSummaryDestination)
-    if (this.reservation.flightSummary.marketFlight == 'EUROPA' || this.reservation.flightSummary.regionKey == 'AS' || this.reservation.flightSummary.marketFlight == 'TRANSBORDER') {
+    // if (this.reservation.flightSummary.marketFlight == 'EUROPA' || this.reservation.flightSummary.regionKey == 'AS' || this.reservation.flightSummary.marketFlight == 'TRANSBORDER') {
+    if (this.reservation.flightSummary.regionKey == 'USA' ) {
         this.validateAirUsa = true
     }
 }
