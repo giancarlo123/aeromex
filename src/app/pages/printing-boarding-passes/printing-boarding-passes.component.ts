@@ -17,6 +17,8 @@ import { FARES_FAMILY } from '@app/enums';
 import {environment} from "@env/environment";
 import {AdminService} from "@services/admin.service";
 import {PnrLookUpMapper} from "@app/mappers";
+import { Ga4Service } from '@app/services/ga4.service ';
+import { PrintEventGA4Int } from '@app/interfaces/ga4.interface';
 
 @Component({
   standalone: true,
@@ -62,6 +64,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
     private ATBDevice: ATBPrinterDeviceService,
     private message: MessagesService,
     private _admin: AdminService,
+    private _ga4Service: Ga4Service
   ) { }
 
   ngOnInit() {
@@ -223,6 +226,13 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       next: (res) => {
         if (res.message === "ticketPrinted") {
           this.boarginPassesInfo.currentNum = res.value.current;
+          /*GA4 notas para hugo
+          const printEventGA4Int: PrintEventGA4Int = {
+            num_boarding_pass_print: res.value.current,
+            ...this.reservation.getFlightDataGa4()
+          }
+          this._ga4Service.sendPrintingBPEvent(printEventGA4Int);
+          */
         }
       },
       error: error => { },

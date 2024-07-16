@@ -12,11 +12,12 @@ export class KioskPropertiesGa4 extends EventGA4{
 
   constructor(data){
     super(data);
+    this.event = 'User Properties';
     this.storefront = data?.storefront;
     this.page_location = data?.page_location;
     this.page_title = data?.page_title;
     this.page_referrer = data?.page_referrer;
-    this.screen_resolution = data?.screen_resolution;
+    this.screen_resolution = data?.screen_resolution || '1280x1024';
     this.language = data?.language;
     this.kiosk_id = data?.kiosk_id;
   }

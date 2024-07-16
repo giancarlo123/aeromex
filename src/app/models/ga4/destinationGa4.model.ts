@@ -6,7 +6,8 @@ export class DestinationGa4 extends FlightDataGa4{
 
   constructor(data){
     super(data);
-    this.eticket = data?.eticket;
+    this.event = 'destination_lookup';
+    this.eticket = data?.eticket || 0;
   }
 
 }

@@ -17,18 +17,20 @@ export class ScanPassportGa4 extends FlightDataGa4{
 
   constructor(data){
     super(data);
-    this.visa_req = data?.visa_req;
-    this.resid_req = data?.resid_req;
-    this.returndate_req = data?.returndate_req;
-    this.addressdest_req = data?.addressdest_req;
-    this.emergency_contact_req = data?.emergency_contact_req;
-    this.returndate_ok = data?.returndate_ok;
-    this.addressdest_ok = data?.addressdest_ok;
-    this.emergency_contact_ok = data?.emergency_contact_ok;
-    this.pass_ok = data?.pass_ok;
-    this.visa_ok = data?.visa_ok;
-    this.res_ok = data?.res_ok;
-    this.success_type = data?.success_type;
+    this.event = 'scan_passport';
+
+    this.visa_req = data?.visa_req || 'False';
+    this.resid_req = data?.resid_req || 'False';
+    this.returndate_req = data?.returndate_req || 'False';
+    this.addressdest_req = data?.addressdest_req || 'False';
+    this.emergency_contact_req = data?.emergency_contact_req || 'False';
+    this.returndate_ok = data?.returndate_ok || 'False';
+    this.addressdest_ok = data?.addressdest_ok || 'False';
+    this.emergency_contact_ok = data?.emergency_contact_ok || 'False';
+    this.pass_ok = data?.pass_ok || 'False';
+    this.visa_ok = data?.visa_ok || 'False';
+    this.res_ok = data?.res_ok || 'False';
+    this.success_type = data?.success_type || 0;
   }
 
 }
