@@ -54,14 +54,15 @@ export interface KioskPropertiesGA4Int extends EventGA4Int{
     page_location?: string;
     kiosk_id?: string;
     page_title?: string;
+    page_referrer?: string;
     screen_resolution?: string;
-    languaje?: string;
+    language?: string;
 }
 
 export interface ErrorGA4Int extends EventGA4Int{
-    errror_mesage?: string;
+    error_message?: string;
     error_type?: ErrorType;
-    errror_category?: ErrorCategory
+    error_category?: ErrorCategory
     error_code?: string
     error_desc?: string;
     error_source?: string;
