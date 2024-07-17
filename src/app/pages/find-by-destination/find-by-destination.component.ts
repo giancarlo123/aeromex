@@ -79,14 +79,11 @@ export class FindByDestinationComponent implements OnInit, OnDestroy {
     const from = 'MEX'
     const postData = { from, to, fname: this.firstNameValue.toLocaleUpperCase(), lname: this.lastNameValue.toLocaleUpperCase() }
     this._apiService.lookupPNRByDestination(postData).subscribe({
-      next: this._lookUpPnrService.successLookUpPnr,
+      next: (response: Reservation[]) =>{
+        this._lookUpPnrService.successLookUpPnr(response,'DES')
+      },
       error: (error: ErrorInt) => {
-        if(this.isCodeError(error?.error?.code)) {
-          this._messages.errorMessageDestination({error})
-        } else {
-          this._messages.error({error}, error?.error?.code,'',messageParamsGeneric)
-        }
-
+        this._lookUpPnrService.errorLookUpPnr(error,to,'DES');
       },
       complete() { }
     });
@@ -145,9 +142,6 @@ export class FindByDestinationComponent implements OnInit, OnDestroy {
     });
   }
 
-  isCodeError(code: string): code is CodesErrorDestination {
-    return Object.values(CodesErrorDestination).includes(code as CodesErrorDestination);
-  }
 
   cleanAirports() {
     this.airportsFinder = [];

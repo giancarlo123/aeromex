@@ -139,7 +139,6 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   successReadBarcode(pnr) {
-    console.log('[Lectura de barcode]', pnr)
     if (validatePNR(pnr)) {
       this.lookupPNR(pnr);
     } else {
@@ -250,14 +249,12 @@ export class InitialComponent implements OnInit, OnDestroy {
 
   lookupPNR(pnr: string) {
     this._apiService.lookupPNR(pnr).subscribe({
-      next: (reservation) => {
-        this._lookUpPnrService.successLookUpPnr(reservation);
+      next: (response: Reservation[]) =>{
+        this._lookUpPnrService.successLookUpPnr(response,'PAA')
         this._barcodeServ.disable()
       },
       error: (error: ErrorInt) => {
-        this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
-          // this.router.navigate(['/home']);
-        });
+        this._lookUpPnrService.errorLookUpPnr(error,pnr,'PAA');
       },
     })
   }
@@ -309,23 +306,18 @@ export class InitialComponent implements OnInit, OnDestroy {
       }
     })
   }
-  isCodeError(code: string): code is CodesError {
-    return Object.values(CodesError).includes(code as CodesError);
-  }
+
   lookupPNRDestination() {
     const { firstName, lastName } = this._globalService.getDataPassportInfoToPnrLookUp();
     const from = this._admin.admin.Location//'MEX'
     const postData = { from, fname: firstName.toLocaleUpperCase(), lname: lastName.toLocaleUpperCase() }
     this._apiService.lookupPNRByDestination(postData).subscribe({
-      next: this._lookUpPnrService.successLookUpPnr,
+      next: (response: Reservation[]) =>{
+        this._lookUpPnrService.successLookUpPnr(response,'PAS');
+      },
       error: (error: ErrorInt) => {
-        if (this.isCodeError(error?.error?.code)) {
-          this._messages.errorMessageDestination({ error })
-        } else {
-          this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
-            // this.router.navigate(['/home']);
-          });
-        }
+        const name = `${firstName}${lastName.substring(0,3)}`
+        this._lookUpPnrService.errorLookUpPnr(error,name,'PAS');
       },
       complete() { }
     });

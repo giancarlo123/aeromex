@@ -5,7 +5,7 @@ import { GlobalsService } from './globals.service';
 import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE, PAX_TYPE } from '@app/enums';
 import { Router } from '@angular/router';
 import { MessagesService } from './messages.service';
-import { CodesError, TypesErrors } from '@app/enums/errors.enum';
+import { CodesError, CodesErrorDestination, CodesErrorJSON, TypesErrors } from '@app/enums/errors.enum';
 import { validateIropsFlow, showIropCancel, verifyChildAlone } from "@utils/functions/srIrops";
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IropsonoElegibleModalComponent } from '@app/shared/modals/irops/IropsonoElegibleModal.component';
@@ -13,7 +13,9 @@ import { AdminService } from './admin.service';
 import { IropsAfectedNoKioskComponent } from '@app/shared/modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
 import { FullStoryService } from './fullStory.service';
 import { CussService } from './cuss.service';
-
+import { environment } from '@env/environment';
+import { ErrorInt } from '@app/interfaces';
+export type OriginLookUp = 'PAS' | 'DES' | 'PAA' | 'PNR' //PASAPORTE,DESTINO,PASE DE ABORDAR,POR PNR,
 @Injectable({
   providedIn: 'root'
 })
@@ -23,6 +25,7 @@ export class LookUpPnrService {
   selectedSegment: Segment | null = null;
   pnrLookupFailureCount = 0;
   showModalIrops = false;
+  isCert = environment.isCert
 
   constructor(
     private _globalService: GlobalsService,
@@ -34,7 +37,7 @@ export class LookUpPnrService {
     private _cussService: CussService
   ) { }
 
-  successLookUpPnr = (lookUp: Reservation[]) => {
+  successLookUpPnr = (lookUp: Reservation[], origin: OriginLookUp) => {
     this._globalService.setPNRLookUp(lookUp);
     this.reservation = lookUp[0];
     const { flightItineraryType } = this.reservation;
@@ -56,8 +59,8 @@ export class LookUpPnrService {
             {
               centered: true,
               size: 'lg',
-              backdrop : 'static',
-              keyboard : false,
+              backdrop: 'static',
+              keyboard: false,
             });
         } */
         else if (validateIropsFlow(this.reservation) && this._adminService.admin.showIrops) {
@@ -89,16 +92,60 @@ export class LookUpPnrService {
         }
         break;
     }
+    this.saveSessionLookUpPnrFullStory(this.reservation.pnr, origin);
+  }
 
-    const name = `${this._cussService.KioskID}-${this.reservation.pnr}`
-    const user = {
-      uid: name,
-      properties: {
-        name,
-        displayName: name
-      }
+  errorLookUpPnr = (error: ErrorInt, pnr: string, origin: OriginLookUp) => {
+    if (this.isCodeError(error?.error?.code)) {
+      this._message.error({
+        error: error
+      }, error?.error?.code, CodesErrorJSON.ERROR_FROM_JSON,
+        {
+          backgroundColorModal: 'am-light',
+          showButton: true,
+          showIconImage: true,
+          urlIconImage: '../../../../../assets/images/Reload_Search.svg',
+          buttonCopy: 'errorMsj.msj.button',
+          colorFontButton: 'white-font',
+          backGroundButton: 'search-bg',
+          fontWeightTitleError: '600',
+          sizeModal: 'sd'
+        })
+    } else if (this.isCodeErrorDestination(error?.error?.code)) {
+      this._message.printErrorCard(TypesErrors.DEST_SEARCH_FAIL, error?.error);
+      this._message.errorMessageDestination({ error })
+    } else {
+      this._message.errorMessage({ title: error.error.code, text: error.error.msg })
     }
-    this._fullStoryService.setSession(user)
+    this.saveSessionLookUpPnrFullStory(pnr, origin, 'ERROR');
+  }
+
+  async saveSessionLookUpPnrFullStory(pnr: string, origin: OriginLookUp, error: string = '') {
+    if (!this.isCert) {
+      const sesionActive = await this._fullStoryService.getSession();
+      console.log('[FullStory-sesionActive]', sesionActive);
+      if (sesionActive) {
+        this._fullStoryService.stopCapture();
+      }
+      let name = `${this._cussService.KioskID}-${origin}-${pnr}`
+      name += error ? `-${error}` : ``;
+      const user = {
+        uid: name,
+        properties: {
+          name,
+          displayName: name
+        }
+      }
+      this._fullStoryService.setSession(user)
+    }
+  }
+
+  private isCodeError(code: string): code is CodesError {
+    return Object.values(CodesError).includes(code as CodesError);
+  }
+
+  private isCodeErrorDestination(code: string): code is CodesErrorDestination {
+    return Object.values(CodesErrorDestination).includes(code as CodesErrorDestination);
   }
 
   private redirectCases(reservation: Reservation, lookUp: any) {
@@ -118,8 +165,8 @@ export class LookUpPnrService {
         {
           centered: true,
           size: 'lg',
-          backdrop : 'static',
-          keyboard : false,
+          backdrop: 'static',
+          keyboard: false,
         });
 
       return '/pnr-lookup';
@@ -145,6 +192,10 @@ export class LookUpPnrService {
       this._globalService.isMultiFlights = false;
       return  '/flight-info';
     }
+  }
+
+  validationChildAlone(reservation: Reservation) {
+    return reservation?.passengers?.length == 1 && (reservation.passengers[0].paxType === PAX_TYPE.CHILD || reservation.passengers[0].classificationPaxType === PAX_TYPE.CHILD);
   }
 
   showBoaringpass() {
