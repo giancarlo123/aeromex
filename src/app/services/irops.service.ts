@@ -32,9 +32,9 @@ export class IropsService {
   }
   constructor(private http: HttpClient, private _cloudsService: CloudsService) { }
 
-  getPNR(pnr: string, lastName: string): Observable<any> {
+  getPNR(pnr: string, lastName: string, hasCkiPax: boolean): Observable<any> {
     this._cloudsService.showClouds();
-    return this.http.get(`${this.urlIrops}/pnr/exchange/${pnr}?lastName=${lastName}&store=mx&language=es&pos=web&isCheckin=false&isPriorityList=false&isCheckedBags=false`)
+    return this.http.get(`${this.urlIrops}/pnr/exchange/${pnr}?lastName=${lastName}&store=mx&language=es&pos=web&isCheckin=${hasCkiPax}&isPriorityList=false&isCheckedBags=false`)
       .pipe(
         map(response => {
           // this.response = response
