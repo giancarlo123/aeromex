@@ -18,7 +18,7 @@ import { ErrorInt } from '@app/interfaces/'
 
 import { environment } from '@env/environment';
 import { ErrorInt } from '@app/interfaces';
-export type OriginLookUp = 'PAS' | 'DES' | 'PAA' | 'PNR' //PASAPORTE,DESTINO,PASE DE ABORDAR,POR PNR,
+export type OriginLookUp = 'PAS' | 'DES' | 'PAA' | 'PNR' | 'SR' //PASAPORTE,DESTINO,PASE DE ABORDAR,POR PNR,
 @Injectable({
   providedIn: 'root'
 })
@@ -136,7 +136,7 @@ export class LookUpPnrService {
   }
 
   async saveSessionLookUpPnrFullStory(pnr: string, origin: OriginLookUp, error: string = '') {
-    if (!this.isCert) {
+    if (!this.isCert && origin!= 'SR') {
       const sesionActive = await this._fullStoryService.getSession();
       console.log('[FullStory-sesionActive]', sesionActive);
       if (sesionActive) {

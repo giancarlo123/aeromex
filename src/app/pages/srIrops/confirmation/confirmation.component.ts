@@ -93,7 +93,7 @@ export class ConfirmationComponent implements OnInit {
   apiLookupPNR(pnr) {
     const suscribeMember = this._apiService.lookupPNR(pnr).subscribe({
       next: (response) => {
-        this._pnrLookUp.successLookUpPnr(response);
+        this._pnrLookUp.successLookUpPnr(response,'SR');
         this.submitContinue = false;
       },
       error: (error: ErrorInt) => {
