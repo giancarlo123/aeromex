@@ -12,7 +12,7 @@ export interface EventGA4Int{
 }
 
 export interface FlightDataInt extends EventGA4Int{
-    outbound_dearture_date?: string;
+    outbound_departure_date?: string;
     inbound_departure_date?: string;
     outbound_arrival_date?: string;
     inbound_arrival_date?: string;
@@ -20,13 +20,12 @@ export interface FlightDataInt extends EventGA4Int{
     destination?: string;
     trip_type?: TripType;
     market_od?: string;
-    market_nod?: string;
+    market_ndod?: string;
     market_segment?: string;
     pnr?: string;
     region?: Region;
     zone: Zone;
 }
-
 export interface PrintEventGA4Int extends FlightDataInt {
     num_boarding_pass_print?: number;
 }
@@ -38,9 +37,10 @@ export interface DestinationGA4Int extends FlightDataInt {
 export interface ScanPassportG4Int extends FlightDataInt {
     visa_req?: string;
     resid_req?: string;
-    return_date?: string;
+    returndate_req?: string;
     addressdest_req?: string;
-    return_date_ok?: string;
+    emergency_contact_req?: string;
+    returndate_ok?: string;
     addressdest_ok?: string;
     emergency_contact_ok?: string;
     pass_ok?: string;
@@ -48,7 +48,6 @@ export interface ScanPassportG4Int extends FlightDataInt {
     res_ok?: string;
     success_type?: string;
 }
-
 export interface KioskPropertiesGA4Int extends EventGA4Int{
     storefront?: string;
     page_location?: string;
