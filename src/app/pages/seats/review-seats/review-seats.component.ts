@@ -181,8 +181,12 @@ export class ReviewSeatsComponent implements OnInit {
         }
       })
     })
-    if (response.type != null)
+    if (response?.type != undefined){
       response.type = response.type[0]
+    }else{
+      return ''
+    }
+
     response = this.asignateTypeSeat(response)
     return response
   }
@@ -216,7 +220,9 @@ export class ReviewSeatsComponent implements OnInit {
       case 'Window':
         text = 'seatReview.window'
         break;
-
+      case 'premier':
+        text = ''
+        break;
       default:
         text = 'seatReview.middle'
         break;
@@ -296,7 +302,7 @@ export class ReviewSeatsComponent implements OnInit {
 
   toBoardingPasses() {
     // this.toBoardingPassesSuccess({});
-    
+
     const postData = this._globalService.buildReprintBoardingPassInput(this.passengers);
     this._apiService.reprintBoardingPasses(postData).subscribe({
       next: this.toBoardingPassesSuccess.bind(this),
