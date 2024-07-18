@@ -1,4 +1,4 @@
-export type Region = "CAM" | "USA" | "SUD" | "AFR" | "ASIEUR" | "CAN" | "CAR" | "ASI" | "AFR" | "OCE" | "PLA" | "LOC Y FRO";
+// export type Region = "CAM" | "USA" | "SUD" | "AFR" | "ASIEUR" | "CAN" | "CAR" | "ASI" | "AFR" | "OCE" | "PLA" | "LOC Y FRO";
 export type TripType = "OW" | "RT" | "MC";
 export type Zone = "INT" | "DOM";
 export type ErrorType = "Fatal" | "Error" | "warning";
@@ -23,7 +23,7 @@ export interface FlightDataInt extends EventGA4Int{
     market_ndod?: string;
     market_segment?: string;
     pnr?: string;
-    region?: Region;
+    region?: string;
     zone: Zone;
 }
 export interface PrintEventGA4Int extends FlightDataInt {

@@ -26,6 +26,7 @@ import { InternationFlow } from "@app/models/internationFlow.model";
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalNoticeCanadaComponent } from '@app/shared/modals/modal-canada/modal-canada.component'
 import {AdminService} from "@services/admin.service";
+import { Ga4Service } from '@app/services/ga4.service ';
 @Component({
   standalone: true,
   selector: 'app-flight-info',
@@ -73,9 +74,11 @@ export class FlightInfoComponent implements OnInit {
     private _passengerService: PassengerService,
     private modalService: NgbModal,
     private _admin: AdminService,
+    private _ga4:Ga4Service
   ) { }
 
   ngOnInit(): void {
+    this._ga4.getFlightDataGa4()
     this.preparePage()
     this.getPassengers(this.global.getPNRLookup());
     this.getSeapMap();
