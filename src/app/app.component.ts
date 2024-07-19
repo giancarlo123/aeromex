@@ -13,6 +13,8 @@ import { NavigationEnd, Router } from '@angular/router';
 import {filter, Observable} from 'rxjs';
 import { UrlService } from './services/url.service';
 import { CloudsService } from './services/clouds.service';
+import { Ga4Service } from './services/ga4.service ';
+import { KioskPropertiesGA4Int } from './interfaces/ga4.interface';
 
 @Component({
   selector: 'app-root',
@@ -31,14 +33,15 @@ export class AppComponent implements OnInit, OnDestroy {
   constructor(
     private _router: Router,
     private cussServ: CussService,
-    translate: TranslateService,
+    private translate: TranslateService,
     private imageService: ImagesCmsService,
     private localServ: LocalDataService,
     private airportServ: AirportsService,
     private apiServ: ApiService,
     private adminServ: AdminService,
     private urlService: UrlService,
-    private _cloudsService: CloudsService
+    private _cloudsService: CloudsService,
+    private _ga4Service: Ga4Service,
   ) {
     const idByURL = this.getKioskIDByURL();
     if (idByURL) {
@@ -74,6 +77,9 @@ export class AppComponent implements OnInit, OnDestroy {
       this.previousUrl = this.currentUrl;
       this.currentUrl = event.url;
       this.urlService.setPreviousUrl(this.previousUrl);
+      const title = this._router.config.find(x=> x.path == this.currentUrl.replace('/',''))?.title || 'Home';
+      this.urlService.currentTitle = title;
+      this.sendEventPropertiesGa4(title);
     });
     this.showLoading =  this._cloudsService.cloudLoading$
     /*this._cloudsService.cloudLoading$.subscribe(showCloud => {
@@ -189,5 +195,24 @@ export class AppComponent implements OnInit, OnDestroy {
     return multipleParams && multipleParams.length > 0 ? multipleParams[0].get('KioskID') : null;
   }
 
+  sendEventPropertiesGa4(subFunnelName) {
+    const kioskId = this.cussServ.KioskID;
+    const sfLang = this.translate.currentLang.split('-');
+    
+    const kioskPropertiesGA4: KioskPropertiesGA4Int = {
+      funnel_name: 'KIOSK',
+      kiosk_id: kioskId,
+      language: sfLang[0],
+      page_location: this.currentUrl,
+      page_title: subFunnelName,
+      screen_resolution: '1280x1024',
+      storefront: sfLang[1],
+      sub_funnel_name: subFunnelName//Dynamic
+    }
+
+    console.log('[kioskPropertiesGA4]', kioskPropertiesGA4);
+
+    this._ga4Service.sendKioskPropertiesEvent(kioskPropertiesGA4); 
+  }
 }
 

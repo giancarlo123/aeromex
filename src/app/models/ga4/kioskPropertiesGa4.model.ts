@@ -12,7 +12,7 @@ export class KioskPropertiesGa4 extends EventGA4{
 
   constructor(data){
     super(data);
-    this.event = 'User Properties';
+    this.event = 'user_properties';
     this.storefront = data?.storefront;
     this.page_location = data?.page_location;
     this.page_title = data?.page_title;

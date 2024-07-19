@@ -197,20 +197,6 @@ export class InitialComponent implements OnInit, OnDestroy {
       this._ga4Service.initGa4();
       this.subs.push(listen);
     }
-    /*Notas de Ga4 para Juan
-    const kioskPropertiesGA4Int:KioskPropertiesGA4Int = {
-      event : '',
-      funnel_name: '',
-      kiosk_id: '',
-      languaje: '',
-      page_location: '',
-      page_title: '',
-      screen_resolution: '',
-      storefront: '',
-      sub_funnel_name: ''
-    }
-    this._ga4Service.sendKioskPropertiesEvent(kioskPropertiesGA4Int);
-    */
   }
 
   listenGa4(response) {
