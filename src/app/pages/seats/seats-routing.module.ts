@@ -7,15 +7,18 @@ import {ExitRowComponent} from "pages/seats/exit-row/exit-row.component";
 const routes: Routes = [
   {
     path: '',
-    component: ReviewSeatsComponent
+    component: ReviewSeatsComponent,
+    title: 'select_seat'
   },
   {
     path: 'seatMap',
-    component: SelectSeatComponent
+    component: SelectSeatComponent,
+    title: 'select_seat_map'
   },
   {
     path: 'exitRow',
-    component: ExitRowComponent
+    component: ExitRowComponent,
+    title: ''
   }
 ];
 

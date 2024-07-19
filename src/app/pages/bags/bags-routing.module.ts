@@ -14,43 +14,53 @@ import { BagsCarryOnDropOffComponent } from './bags-carryon-drop-off/bags-carryo
 const routes: Routes = [
   {
     path: 'bagSelection',
-    component: BagSelectionComponent
+    component: BagSelectionComponent,
+    title: 'select_luggage'
   },
   {
     path: 'printBagTagConfirm',
-    component: BagTagPrintingConfirmComponent
+    component: BagTagPrintingConfirmComponent,
+    title: ''
   },
   {
     path: 'luggageWeighing',
-    component: LuggageWeighingComponent
+    component: LuggageWeighingComponent,
+    title: 'weigh_luggage'
   },
   {
     path: 'print-bagtag',
-    component: PrintBagTagComponent
+    component: PrintBagTagComponent,
+    title: 'printing_bagtag, TODO: successful_printing'
   },
   {
     path: 'luggage-rules',
-    component: LuggageRulesComponent
+    component: LuggageRulesComponent,
+    title: ''
   },
   {
     path: 'bagsDropOffResult',
-    component: BagsDropOffResultComponent
+    component: BagsDropOffResultComponent,
+    title: ''
   },
   {
     path: 'bagsCarryoOnDropOffResult',
-    component: BagsCarryOnDropOffComponent
+    component: BagsCarryOnDropOffComponent,
+    title: ''
   },
   {
     path: 'bagsPremier',
-    component: PremierComponent
+    component: PremierComponent,
+    title: 'select_premierluggage, TODO: Modal'
   },
   {
     path: 'bagSelectionCarryon',
-    component: BagSelectionCarryonComponent
+    component: BagSelectionCarryonComponent,
+    title: 'select_carryon'
   },
   {
     path: 'luggageWeighingCarryOn',
-    component: LuggageWeighingCarryOnComponent
+    component: LuggageWeighingCarryOnComponent,
+    title: 'weigh_carryon'
   }
 ];
 

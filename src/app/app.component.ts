@@ -77,7 +77,7 @@ export class AppComponent implements OnInit, OnDestroy {
       this.previousUrl = this.currentUrl;
       this.currentUrl = event.url;
       this.urlService.setPreviousUrl(this.previousUrl);
-      const title = this._router.config.find(x=> x.path == this.currentUrl.replace('/',''))?.title || 'Home';
+      const title = this._router.config.find(x=> x.path.includes(this.currentUrl))?.title || 'Home';
       this.urlService.currentTitle = title;
       this.sendEventPropertiesGa4(title);
     });
@@ -200,7 +200,6 @@ export class AppComponent implements OnInit, OnDestroy {
     const sfLang = this.translate.currentLang.split('-');
     
     const kioskPropertiesGA4: KioskPropertiesGA4Int = {
-      funnel_name: 'KIOSK',
       kiosk_id: kioskId,
       language: sfLang[0],
       page_location: this.currentUrl,

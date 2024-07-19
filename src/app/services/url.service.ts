@@ -10,6 +10,7 @@ export class UrlService {
   private previousUrl: BehaviorSubject<string> = new BehaviorSubject<string>(null);
   public previousUrl$: Observable<string> = this.previousUrl.asObservable();
   public currentTitle;
+  public subFunnelName;
 
   constructor(
     private http: HttpClient,
