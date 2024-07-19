@@ -24,14 +24,14 @@ export interface FlightDataInt extends EventGA4Int{
     market_segment?: string;
     pnr?: string;
     region?: string;
-    zone: Zone;
+    zone?: Zone;
 }
 export interface PrintEventGA4Int extends FlightDataInt {
     num_boarding_pass_print?: number;
 }
 
 export interface DestinationGA4Int extends FlightDataInt {
-    eticket?: number;
+    eticket?: string;
 }
 
 export interface ScanPassportG4Int extends FlightDataInt {
