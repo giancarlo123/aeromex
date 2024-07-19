@@ -71,7 +71,8 @@ export class Ga4Service {
   }
 
   sendDestinationEvent(data: DestinationGA4Int) {
-    const destinationEvent = new DestinationGa4(data)
+    const flightDataGa4: FlightDataInt  = this.getFlightDataGa4();
+    const destinationEvent = new DestinationGa4({...data,...flightDataGa4});
     this.sendEvent(destinationEvent)
   }
 

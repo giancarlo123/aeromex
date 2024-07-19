@@ -6,7 +6,7 @@ export class EventGA4{
 
   constructor(data){
     this.event = data?.event;
-    this.funnel_name = data?.funnel_name;
+    //this.funnel_name = data?.funnel_name;
     this.sub_funnel_name = data?.sub_funnel_name;
   }
 

@@ -107,7 +107,7 @@ export class GlobalsService {
         return [];
       }
     }
-  }
+  } 
 
   setReservation(reservation: Reservation): void {
     if (reservation || Object.keys(reservation).length > 0) {
