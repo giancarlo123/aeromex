@@ -1,7 +1,7 @@
 export class EventGA4{
 
   public event: string;
-  public funnel_name: string = 'CKI';
+  public funnel_name: string = 'KOS';
   public sub_funnel_name: string;
 
   constructor(data){

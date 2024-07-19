@@ -9,27 +9,33 @@ import { ConfirmationComponent } from './confirmation/confirmation.component';
 const routes: Routes = [
   {
     path: 'iropsView',
-    component: IropsComponent
+    component: IropsComponent,
+    title: ''
   },
   {
     path: 'newFlight',
-    component: NewFlightComponent
+    component: NewFlightComponent,
+    title: 'SR_select_day, TODO: SR_calendar'
   },
   {
     path: 'wrapperIrops',
-    component: WrapperIropsComponent
+    component: WrapperIropsComponent,
+    title: ''
   },
   {
     path: 'selectNewFlight',
-    component: SelectNewFlightComponent
+    component: SelectNewFlightComponent,
+    title: 'SR_select_flight, TODO: SR_unavailable_flights'
   },
   {
     path: 'reviewConfirm',
-    component: ReviewConfirmComponent
+    component: ReviewConfirmComponent,
+    title: 'SR_confirm_flight'
   },
   {
     path: 'confirmation',
-    component: ConfirmationComponent
+    component: ConfirmationComponent,
+    title: 'SR_successful_flightchange'
   }
 ];
 

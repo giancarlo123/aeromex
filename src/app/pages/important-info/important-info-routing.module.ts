@@ -7,7 +7,7 @@ const routes: Routes = [
   {
     path: '',
     component: ImportantInfoComponent,
-    
+    title: 'privacy_policy'
   },
   {
     path: 'privacy-policy',
