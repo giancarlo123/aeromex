@@ -81,6 +81,16 @@ export class Reservation {
     return marketNdOd.sort().join('-');
   }
 
+  /**
+   * @description 13 caracteres numéricos asociado a cada pasajero, si existen más de uno se concatenan con | sin espacios.
+   */
+  get getEticketGa4(){
+    return this.passengers.map(passenger=>{
+      return passenger.allTicketNumbers.map(ticket=>{
+        return ticket
+      }).join('|')
+    }).join('|');
+  }
   //#endregion  Ga4
   
 }

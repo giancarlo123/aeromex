@@ -15,6 +15,9 @@ import { FullStoryService } from './fullStory.service';
 import { CussService } from './cuss.service';
 import { environment } from '@env/environment';
 import { ErrorInt } from '@app/interfaces';
+import { Ga4Service } from './ga4.service ';
+import { DestinationGA4Int, ScanPassportG4Int } from '@app/interfaces/ga4.interface';
+import { UrlService } from './url.service';
 export type OriginLookUp = 'PAS' | 'DES' | 'PAA' | 'PNR' | 'SR' //PASAPORTE,DESTINO,PASE DE ABORDAR,POR PNR,
 @Injectable({
   providedIn: 'root'
@@ -34,7 +37,9 @@ export class LookUpPnrService {
     private modalService: NgbModal,
     private _adminService: AdminService,
     private _fullStoryService: FullStoryService,
-    private _cussService: CussService
+    private _cussService: CussService,
+    private _ga4Service: Ga4Service,
+    private _urlService: UrlService,
   ) { }
 
   successLookUpPnr = (lookUp: Reservation[], origin: OriginLookUp) => {
@@ -92,6 +97,7 @@ export class LookUpPnrService {
         }
         break;
     }
+    this.sendEventGa4(origin)
     this.saveSessionLookUpPnrFullStory(this.reservation.pnr, origin);
   }
 
@@ -191,6 +197,26 @@ export class LookUpPnrService {
     else {
       this._globalService.isMultiFlights = false;
       return  '/flight-info';
+    }
+  }
+
+  private sendEventGa4(origin: OriginLookUp){
+    switch (origin) {
+      case 'DES':
+        const destinationGA4Int:DestinationGA4Int = {
+          eticket: this.reservation.getEticketGa4,
+          //sub_funnel_name: this._urlService.
+        }
+        this._ga4Service.sendDestinationEvent(destinationGA4Int)   
+        break;
+      case 'PAS':
+        const scanPassportG4Int:ScanPassportG4Int = {
+          //sub_funnel_name: this._urlService.
+        }
+        this._ga4Service.sendDestinationEvent(destinationGA4Int)   
+        break;
+      default:
+        break;
     }
   }
 
