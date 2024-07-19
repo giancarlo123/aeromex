@@ -205,11 +205,11 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
     const postData = { from, fname: firstName.toLocaleUpperCase(), lname: lastName.toLocaleUpperCase() }
     this.apiService.lookupPNRByDestination(postData).subscribe({
       next: (response: Reservation[]) => {
-        this._lookUpPnrService.successLookUpPnr(response, 'DES')
+        this._lookUpPnrService.successLookUpPnr(response, 'PAS')
       },
       error: (error: ErrorInt) => {
-        const { pnr } = this.pnrForm.value;
-        this._lookUpPnrService.errorLookUpPnr(error, pnr, 'DES');
+        const name = `${firstName}${lastName.substring(0,3)}`
+        this._lookUpPnrService.errorLookUpPnr(error, name, 'PAS');
       },
       complete() { }
     });

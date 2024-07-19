@@ -6,7 +6,7 @@ const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./pages/initial/initial.component').then(m => m.InitialComponent),
-
+    title: 'Home'
   },
   {
     path: 'languages',
@@ -14,7 +14,8 @@ const routes: Routes = [
   },
   {
     path: 'pnr-lookup',
-    loadComponent: () => import('./pages/code-reservation/code-reservation.component').then(m => m.CodeReservationComponent)
+    loadComponent: () => import('./pages/code-reservation/code-reservation.component').then(m => m.CodeReservationComponent),
+    title: 'PNR_lookup'
   },
   {
     path: 'notice-child',
