@@ -61,7 +61,8 @@ export class Ga4Service {
   }
 
   sendPrintingBPEvent(data: PrintEventGA4Int) {
-    const printingBPEvent = new PrintingBPGa4(data)
+    const flightDataGa4: FlightDataInt  = this.getFlightDataGa4();
+    const printingBPEvent = new PrintingBPGa4({...data,...flightDataGa4})
     this.sendEvent(printingBPEvent)
   }
 
@@ -86,10 +87,10 @@ export class Ga4Service {
     const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()
 
     const flightDataGa4: FlightDataInt = {
-      outbound_departure_date: this.getOutboundDate(reservations),
-      inbound_departure_date: this.getInboundDate(reservations),
-      outbound_arrival_date: this.getOutboundDate(reservations,'arrival'),
-      inbound_arrival_date: this.getInboundDate(reservations,'arrival'),
+      outbound_departure_date: this.getOutboundDate(reservations),// OW SOLLO SE LLENA CUANDO VA DE UN SOLO LADO -- OUTBOUND
+      inbound_departure_date: this.getInboundDate(reservations),// RT AMBOS LADOS SE LLENAN  -- INBOUND,, si vienen los dos outbound y inbuend  si viene uno solo inbuound
+      outbound_arrival_date: this.getOutboundDate(reservations,'arrival'),//
+      inbound_arrival_date: this.getInboundDate(reservations,'arrival'),//
       origin: reservation?.flightSummary?.departureAirport,
       destination: reservation?.flightSummary?.arrivalAirport,
       zone: reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT',
