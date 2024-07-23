@@ -98,6 +98,11 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       this.ATBDevice.load(this.dataBoardingPass.pectab);
       this.ATBDevice.print(this.dataBoardingPass.value);
       this.printBoardinPasses();
+
+      // setTimeout(() => {
+      //   this.ATBDevice.listen$.complete()
+      //   this.ATBDevice.isComplete = true;
+      // }, 4000)
       console.log("[isOK]", this.ATBDevice.isOK())
       if(this.dataBoardingPass.weatherInfo) {
         this.weatherInformation = PnrLookUpMapper.mapWeatherInfo(this.dataBoardingPass, this._globalService.getSelectedTrip())
@@ -227,8 +232,14 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   printBoardinPasses() {
     const sub = this.ATBDevice.listen().subscribe({
       next: (res) => {
-        this.numBoardingPassPrint = res.value.current;
+        this.numBoardingPassPrint = res.value.total;
         if (res.message === "ticketPrinted") {
+          const printEventGA4Int: PrintEventGA4Int = {
+            num_boarding_pass_print: res.value.current,
+            funnel_name: "KOS",
+            sub_funnel_name: 'printing_boardingpass'
+          }
+          this._ga4Service.sendPrintingBPEvent(printEventGA4Int);
           this.boarginPassesInfo.currentNum = res.value.current;
         }
       },
@@ -244,7 +255,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
             const printEventGA4Int: PrintEventGA4Int = {
               num_boarding_pass_print: this.numBoardingPassPrint,
               funnel_name: "KOS",
-              sub_funnel_name: this.urlService.currentTitle
+              sub_funnel_name: 'successful_printing_boardingpass'
             }
             this._ga4Service.sendPrintingBPEvent(printEventGA4Int);
             this.apiLookupPNR(this.reservation.pnr);
