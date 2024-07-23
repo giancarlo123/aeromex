@@ -13,6 +13,7 @@ export class UrlService {
   public currentTitle;
   public currentUrl;
   public subFunnelName;
+  public currentUrl: string;
 
   constructor(
     private http: HttpClient,

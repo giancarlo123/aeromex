@@ -1,16 +1,19 @@
 import { Injectable } from '@angular/core';
 import Swal from 'sweetalert2'
-import {SelectModalComponent} from "@modals/select-modal/select-modal.component";
-import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
-import {SelectModalData, ErrorInt, OptsErrorModal } from "@interfaces/*";
+import { SelectModalComponent } from "@modals/select-modal/select-modal.component";
+import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
+import { SelectModalData, ErrorInt, OptsErrorModal } from "@interfaces/*";
 import { CodesErrorJSON, TypesErrors } from '@app/enums/errors.enum';
-import { format, prepPectabDynamicContent,getTextError } from "@utils/formats/printFormat";
+import { format, prepPectabDynamicContent, getTextError } from "@utils/formats/printFormat";
 import { TranslateService } from '@ngx-translate/core';
 import { ErrorsModalComponent } from '@app/shared/modals/errors/errors-modal/errors-modal.component';
 import { ErrorsModalDestinationComponent } from '@app/shared/modals/errors/errors-modal-destination/errors-modal-destination.component';
 import { ATBPrinterDeviceService } from './devices';
 import { errors } from '@utils/constants/errors'
 import { Passenger, Reservation } from '@app/models';
+import { Ga4Service } from './ga4.service ';
+import { ErrorGA4Int } from '@app/interfaces/ga4.interface';
+import { UrlService } from './url.service';
 
 @Injectable({
   providedIn: 'root'
@@ -37,24 +40,26 @@ export class MessagesService {
     private modalService: NgbModal,
     private _translateService: TranslateService,
     private ATBPrinter: ATBPrinterDeviceService,
-  ) {}
+    private _ga4Service: Ga4Service,
+    private _urlService: UrlService
+  ) { }
 
-  successMessage(title: string, text: string, callback: any = () => {} ) {
+  successMessage(title: string, text: string, callback: any = () => { }) {
     Swal.fire({
       title,
       text,
       imageUrl: '../../assets/images/alert/warning.svg',
       imageWidth: 92,
       ...this.opts
-    }).then( () => {
+    }).then(() => {
       callback()
     })
-    .catch( error => {
+      .catch(error => {
 
-    })
+      })
   }
 
-  errorMessageDestination(message:{
+  errorMessageDestination(message: {
     error?: ErrorInt
   },) {
 
@@ -69,57 +74,59 @@ export class MessagesService {
     const code = message && message.error?.error?.code;
     modalRef.componentInstance.codeError = code;
     modalRef.componentInstance.uuidError = uuid;
+    const messageError = this._translateService.instant('errors.pnrLookup.reservationNoFound.text');
+    const {error} = message
+    this.sendEventErrorGa4(messageError, code,error)
   }
 
-  errorMessage(message:{title?: string, text?: string,typesError?: TypesErrors}, callback: any = () => {} ) {
-    if(message.typesError){
-      Object.assign(message,this.getError(message.typesError));
+  errorMessage(message: { title?: string, text?: string, typesError?: TypesErrors }, callback: any = () => { }) {
+    if (message.typesError) {
+      Object.assign(message, this.getError(message.typesError));
     }
-    const {title,text} = message;
+    const { title, text } = message;
     Swal.fire({
       title,
       text,
       imageUrl: '../../assets/images/alert/warning.svg',
       imageWidth: 92,
       ...this.opts
-    }).then( () => {
+    }).then(() => {
       callback()
     })
-    .catch( error => {
+      .catch(error => {
 
-    })
+      })
   }
 
-  error(message:{
+  error(message: {
     typesError?: TypesErrors,
     // printCard?: boolean = false,
     error?: ErrorInt
   },
-   code: string,
-   subject: TypesErrors | CodesErrorJSON | string,
-   opts: OptsErrorModal
-   ) {
+    code: string,
+    subject: TypesErrors | CodesErrorJSON | string,
+    opts: OptsErrorModal
+  ) {
 
     const msg = message.error?.error?.msg || message.error?.msg;
     const uuid = message && message.error?.error?.uuid || message && message.error?.uuid;
-
-   return this.showErrorMessage({code, uuid, subject, msg, opts});
+    return this.showErrorMessage({ code, uuid, subject, msg, opts }, message.error);
   }
 
-  showErrorMessage(params:{code: string, uuid: string, subject: TypesErrors | CodesErrorJSON | string, msg, opts: OptsErrorModal}) {
+  showErrorMessage(params: { code: string, uuid: string, subject: TypesErrors | CodesErrorJSON | string, msg, opts: OptsErrorModal },error) {
     this.closeAll();
-    const {code, uuid, subject, msg = '', opts} = params
+    const { code, uuid, subject, msg = '', opts } = params
     let titleError = '' as any;
     let messageError = '' as any;
-    if(subject == CodesErrorJSON.ERROR_FROM_JSON) {
+    if (subject == CodesErrorJSON.ERROR_FROM_JSON) {
       const currentLanguage = this._translateService.currentLang.replace("-", "_")
       const arrayCode = code && errors.filter(x => x.code == code)
-       titleError = arrayCode && arrayCode[0][currentLanguage].title;
-       messageError = arrayCode && arrayCode[0][currentLanguage].message;
-    }else if(subject === '' || subject === null){
+      titleError = arrayCode && arrayCode[0][currentLanguage].title;
+      messageError = arrayCode && arrayCode[0][currentLanguage].message;
+    } else if (subject === '' || subject === null) {
       titleError = 'errorMsj.generic_header';
       messageError = msg;
-    } else if(getTextError(subject) !== ''){
+    } else if (getTextError(subject) !== '') {
       titleError = getTextError(subject).title;
       messageError = getTextError(subject).text;
     } else {
@@ -140,44 +147,48 @@ export class MessagesService {
     modalRef.componentInstance.uuidError = uuid;
     modalRef.componentInstance.backgroundColorModal = opts.backgroundColorModal || 'am-light';
     modalRef.componentInstance.showButton = opts.showButton || true;
-    modalRef.componentInstance.buttonCopy = opts.buttonCopy || 'errorMsj.msj.button' ;
+    modalRef.componentInstance.buttonCopy = opts.buttonCopy || 'errorMsj.msj.button';
     modalRef.componentInstance.showIconImage = opts.showIconImage || false;
     modalRef.componentInstance.urlIconImage = opts.urlIconImage;
-    modalRef.componentInstance.colorFontButton = opts.colorFontButton ||"blue-font";
+    modalRef.componentInstance.colorFontButton = opts.colorFontButton || "blue-font";
     modalRef.componentInstance.backGroundButton = opts.backGroundButton || 'search-bg';
     modalRef.componentInstance.sizeModal = opts.sizeModal;
-    modalRef.componentInstance.fontWeightTitleError= opts.fontWeightTitleError || '500';
-    modalRef.componentInstance.image= opts.image || null;
+    modalRef.componentInstance.fontWeightTitleError = opts.fontWeightTitleError || '500';
+    modalRef.componentInstance.image = opts.image || null;
     modalRef.componentInstance.showCancelButton = opts.showCancelButton || false;
-    modalRef.componentInstance.cancelButtonText = opts.cancelButtonText || 'errorMsj.cancel' ;
+    modalRef.componentInstance.cancelButtonText = opts.cancelButtonText || 'errorMsj.cancel';
     this.modalRef = modalRef
+
+    //Ga4
+    debugger
+    this.sendEventErrorGa4(messageError, code,error)
     return modalRef.result;
   }
 
-  printErrorCard(id:number, error: any, pnr: string = '', reservation:Reservation | null = null, passengersSelection: Array<Passenger> | null = null ) {
+  printErrorCard(id: number, error: any, pnr: string = '', reservation: Reservation | null = null, passengersSelection: Array<Passenger> | null = null) {
     const currentLanguage = this._translateService.currentLang.replace("-", "_")
     const formatPrinter = format;
-    const content = prepPectabDynamicContent(id, error,pnr,reservation?.flightSummary,passengersSelection,currentLanguage);
+    const content = prepPectabDynamicContent(id, error, pnr, reservation?.flightSummary, passengersSelection, currentLanguage);
     this.ATBPrinter.load(formatPrinter)
     setTimeout(() => this.ATBPrinter.print(content), 800);
   }
 
-  infoMessage(title: string, text: string, callback: any = () => {} ) {
+  infoMessage(title: string, text: string, callback: any = () => { }) {
     Swal.fire({
       title,
       text,
       imageUrl: '../../assets/images/alert/warning.svg',
       imageWidth: 92,
       ...this.opts
-    }).then( () => {
+    }).then(() => {
       callback();
     })
-    .catch( error => {
+      .catch(error => {
 
-    })
+      })
   }
 
-  warnMessage(title: string, text: string, callback: any = () => {} ) {
+  warnMessage(title: string, text: string, callback: any = () => { }) {
     return Swal.fire({
       title,
       text,
@@ -187,7 +198,7 @@ export class MessagesService {
     });
   }
 
-  confirmRestart(title: string, text: string, callback: any = () => {} ) {
+  confirmRestart(title: string, text: string, callback: any = () => { }) {
     return Swal.fire({
       title,
       text,
@@ -216,7 +227,7 @@ export class MessagesService {
     return modalRef.result;
   }
 
-  closeError(){
+  closeError() {
     this.modalService.dismissAll();
   }
 
@@ -291,12 +302,52 @@ export class MessagesService {
 
   closeAll() {
     console.log("[modalRef]", this.modalRef);
-    if(this.modalRef) {
+    if (this.modalRef) {
       this.modalRef?.close();
 
     }
     if (Swal) {
       Swal.close();
     }
+  }
+
+  /*  response de warnings, estos son cuando no responde el api un error a nivel http
+  {
+    "_meta": {
+        "class": "Warning"
+    },
+    "code": "201013",
+    "uuid": "7095b7fd-8f62-4bb1-9e42-f3e16b2a8040",
+    "actionable": "CONTINUE",
+    "msg": "PASSENGERS WITH TIMATIC STATUS NOT OK TO BOARD",
+    "extraInfo": {
+        "extra": null,
+        "debugging_stuff_here": null,
+        "stackTrace": null
+    }
+}
+   */
+  sendEventErrorGa4(messageError, code, dataError) {
+    debugger
+    let error = dataError.error
+    if(!error){
+      error = {
+        _meta: dataError._meta,
+        actionable: `${dataError.actionable[0].toUpperCase()}${dataError.actionable.substring(1).toLowerCase()}`,
+        msg: dataError.msg
+      }
+    }
+    const errorGA4Int: ErrorGA4Int = {
+      error_message: messageError,
+      error_type: error._meta.class,
+      error_category: error.actionable, //"Abort"|"Fix"...
+      error_code: code, 
+      error_desc: error.msg,//error?.extraInfo?.extra?.includes('400')? '400':'500',//cuando es un warning no llega este dato, por lo tanto que enviamos?
+      error_source: 'Kiosk',
+      error_url: this._urlService.currentUrl,
+      statusCode: dataError.status == 400 ? '400': '500',//error.extraInfo.extra.includes('400')? '400':'500  //cuando es un warning no llega este dato, por lo tanto que enviamos?
+    }
+    this._ga4Service.sendErrorEvent(errorGA4Int)
+
   }
 }
