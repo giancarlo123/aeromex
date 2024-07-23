@@ -11,7 +11,7 @@ const routes: Routes = [
   {
     path: 'languages',
     loadComponent: () => import('./pages/languages/languages.component').then(m => m.LanguagesComponent),
-    title: ''
+    title: 'TODO: languages'
   },
   {
     path: 'pnr-lookup',
@@ -21,7 +21,7 @@ const routes: Routes = [
   {
     path: 'notice-child',
     loadChildren: () => import('./pages/notice-child/notice-child.module').then(m => m.NoticeChildModule),
-    title: ''
+    title: 'Unaccompanied_child'
   },
   {
     path: 'notice-gua',
@@ -46,7 +46,7 @@ const routes: Routes = [
   {
     path: 'flight-info',
     loadComponent: () => import('./pages/flight-info/flight-info.component').then(m => m.FlightInfoComponent),
-    title: 'reservation_status'
+    title: 'reservation_status, TODO: docv_reservation'
   },
   {
     path: 'flight-select',

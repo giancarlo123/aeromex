@@ -10,7 +10,7 @@ const routes: Routes = [
   {
     path: 'iropsView',
     component: IropsComponent,
-    title: ''
+    title: 'reservation_status_delay, TODO: reservation_status_canceled'
   },
   {
     path: 'newFlight',
