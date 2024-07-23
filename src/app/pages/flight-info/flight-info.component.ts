@@ -154,14 +154,16 @@ export class FlightInfoComponent implements OnInit {
       this.router.navigate(['/notice-gua']);
     } else {
       if (this.reservation.flightSummary.isDomestic == false) {
-        this.passengersList.forEach(element => {
-          if (element.timaticInfo?.status != "OK TO BOARD") {
-            if (element?.missingCheckinRequiredFields) {
-              element.missingCheckinRequiredFields.push('VISA_REQUIRED')
-              element.internationFlow = new InternationFlow(element.missingCheckinRequiredFields);
+        if(this.reservation.flightSummary.regionKey == 'USA' || this.reservation.flightSummary.regionKey == 'CAN'){
+          this.passengersList.forEach(element => {
+            if (element.timaticInfo?.status != "OK TO BOARD") {
+              if (element?.missingCheckinRequiredFields) {
+                element.missingCheckinRequiredFields.push('VISA_REQUIRED')
+                element.internationFlow = new InternationFlow(element.missingCheckinRequiredFields);
+              }
             }
-          }
-        });
+          });
+        }
         this.global.setReservation(this.reservation)
         this.router.navigate(['/choose-passagers'])
       } else {
