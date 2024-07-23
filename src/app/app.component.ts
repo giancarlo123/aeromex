@@ -9,7 +9,7 @@ import { AirportsService } from '@services/airports.service';
 import { ApiService } from '@services/api.service';
 import { CussService } from '@services/cuss.service';
 import { AdminService } from "@services/admin.service";
-import { NavigationEnd, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import {filter, Observable} from 'rxjs';
 import { UrlService } from './services/url.service';
 import { CloudsService } from './services/clouds.service';
@@ -42,6 +42,7 @@ export class AppComponent implements OnInit, OnDestroy {
     private urlService: UrlService,
     private _cloudsService: CloudsService,
     private _ga4Service: Ga4Service,
+    private activatedRoute: ActivatedRoute,
   ) {
     const idByURL = this.getKioskIDByURL();
     if (idByURL) {
@@ -76,8 +77,10 @@ export class AppComponent implements OnInit, OnDestroy {
     ).subscribe((event: any) => {
       this.previousUrl = this.currentUrl;
       this.currentUrl = event.url;
+      this.urlService.currentUrl = event.url;
       this.urlService.setPreviousUrl(this.previousUrl);
-      const title = this._router.config.find(x=> x.path.includes(this.currentUrl))?.title || 'Home';
+      const title = this.getRouteTitle(this.activatedRoute.root);
+      //this._router.config.find(x=> x.path.includes(this.currentUrl))?.title || 'Home';
       this.urlService.currentTitle = title;
       this.sendEventPropertiesGa4(title);
     });
@@ -85,6 +88,13 @@ export class AppComponent implements OnInit, OnDestroy {
     /*this._cloudsService.cloudLoading$.subscribe(showCloud => {
       this.showLoading = showCloud;
     });*/
+  }
+
+  private getRouteTitle(route: ActivatedRoute): string | undefined {
+    while (route.firstChild) {
+      route = route.firstChild;
+    }
+    return route.snapshot.data['title'];
   }
 
   loadLoyaltyPrograms() {

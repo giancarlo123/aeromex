@@ -11,6 +11,7 @@ export class UrlService {
   public previousUrl$: Observable<string> = this.previousUrl.asObservable();
   public currentTitle;
   public subFunnelName;
+  public currentUrl: string;
 
   constructor(
     private http: HttpClient,

@@ -14,7 +14,7 @@ export class ErrorGA4 extends EventGA4 {
 
   constructor(data){
     super(data)
-    this.event = 'Error'
+    this.event = 'am_error'
     this.error_message = data?.error_message;
     this.error_type = data?.error_type || 'Error';
     this.error_category = data?.error_category || 'Fix';

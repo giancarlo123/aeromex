@@ -89,7 +89,7 @@ export class LookUpPnrService {
         this._globalService.setSelectedTrip(tripSelected);
         if (openTrips?.length > 1) {
           this._globalService.isMultiFlights = true;
-            this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
+          this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
         } else {
           //this._globalService.setReservation(this.reservation);
           this._globalService.setReservation(openTrips[0]);
@@ -121,13 +121,27 @@ export class LookUpPnrService {
       this._message.printErrorCard(TypesErrors.DEST_SEARCH_FAIL, error?.error);
       this._message.errorMessageDestination({ error })
     } else {
-      this._message.errorMessage({ title: error.error.code, text: error.error.msg })
+      this._message.error({
+        error: error
+      },
+        error?.error?.code, TypesErrors.RESERVATION_NOT_FOUND,
+        {
+          backgroundColorModal: 'am-light',
+          showButton: true,
+          showIconImage: true,
+          urlIconImage: '../../../../../assets/images/Reload_Search.svg',
+          buttonCopy: 'errorMsj.msj.button',
+          colorFontButton: 'white-font',
+          backGroundButton: 'search-bg',
+          fontWeightTitleError: '600',
+          sizeModal: 'sd'
+        })
     }
     this.saveSessionLookUpPnrFullStory(pnr, origin, 'ERROR');
   }
 
   async saveSessionLookUpPnrFullStory(pnr: string, origin: OriginLookUp, error: string = '') {
-    if (!this.isCert && origin!= 'SR') {
+    if (!this.isCert && origin != 'SR') {
       const sesionActive = await this._fullStoryService.getSession();
       console.log('[FullStory-sesionActive]', sesionActive);
       if (sesionActive) {
@@ -196,24 +210,24 @@ export class LookUpPnrService {
     }
     else {
       this._globalService.isMultiFlights = false;
-      return  '/flight-info';
+      return '/flight-info';
     }
   }
 
-  private sendEventGa4(origin: OriginLookUp){
+  private sendEventGa4(origin: OriginLookUp) {
     switch (origin) {
       case 'DES':
-        const destinationGA4Int:DestinationGA4Int = {
+        const destinationGA4Int: DestinationGA4Int = {
           eticket: this.reservation.getEticketGa4,
-          //sub_funnel_name: this._urlService.
+          sub_funnel_name: this._urlService.subFunnelName
         }
-        this._ga4Service.sendDestinationEvent(destinationGA4Int)   
+        this._ga4Service.sendDestinationEvent(destinationGA4Int)
         break;
       case 'PAS':
-        const scanPassportG4Int:ScanPassportG4Int = {
+        const scanPassportG4Int: ScanPassportG4Int = {
           //sub_funnel_name: this._urlService.
         }
-        this._ga4Service.sendDestinationEvent(destinationGA4Int)   
+        this._ga4Service.sendDestinationEvent(destinationGA4Int)
         break;
       default:
         break;

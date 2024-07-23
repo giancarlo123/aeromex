@@ -2,7 +2,7 @@
 export type TripType = "OW" | "RT" | "MC";
 export type Zone = "INT" | "DOM";
 export type ErrorType = "Fatal" | "Error" | "warning";
-export type ErrorCategory = "Abort" | "Fix";
+export type ErrorCategory = "ABORT" | "FIX" | "CONTINUE";
 export type StatusCode = '500' | '400';
 
 export interface EventGA4Int{ 
