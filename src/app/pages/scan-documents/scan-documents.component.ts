@@ -16,6 +16,8 @@ import {messageParamsGeneric, unsubscribe, validatePNR} from '@app/utils';
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import { AdminService } from '@app/services/admin.service';
 import { Reservation } from '@app/models';
+import { Ga4Service } from '@app/services/ga4.service ';
+import { ScanPassportG4Int } from '@app/interfaces/ga4.interface';
 
 @Component({
   standalone: true,
@@ -46,7 +48,8 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     private _traslateService: TranslateService,
     private _apiService: ApiService,
     private _lookUpPnrService: LookUpPnrService,
-    private _adminService: AdminService
+    private _adminService: AdminService,
+    private _ga4Service: Ga4Service
   ) {
     this.typeDocument = activeRoute.snapshot.params.type;
   }
@@ -109,6 +112,23 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
   successReadPassport(passportInfo: PassportInfoInt) {
     const firstName = passportInfo.firstName;
     const lastName = passportInfo.lastName
+
+    console.log('passportInfo -- ', passportInfo);
+
+    const passportScan: ScanPassportG4Int = {
+      visa_req: "True",// Valor de ejemplo.
+      resid_req: "True", // Valor de ejemplo.
+      returndate_req: "True",// Valor de ejemplo.
+      addressdest_req: "True",
+      emergency_contact_req: "True",// Valor de ejemplo.
+      pass_ok: "True", // Valor de ejemplo.
+      visa_ok: "True",// Valor de ejemplo.
+      res_ok: "True",
+      success_type: "1",// Valor de ejemplo.
+    }
+
+    this._ga4Service.sendPassportScanEvent(passportScan);
+
     if (!firstName || !lastName) {
       this._messages.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
       return;
