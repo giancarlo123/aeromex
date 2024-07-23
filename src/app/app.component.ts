@@ -77,7 +77,9 @@ export class AppComponent implements OnInit, OnDestroy {
       this.previousUrl = this.currentUrl;
       this.currentUrl = event.url;
       this.urlService.setPreviousUrl(this.previousUrl);
-      const title = this._router.config.find(x=> x.path.includes(this.currentUrl))?.title || 'Home';
+      console.log('[** currentUrl **] ', this.currentUrl, event, this._router.config);
+      
+      const title = this.getTitleForMetric(this.currentUrl);
       this.urlService.currentTitle = title;
       this.sendEventPropertiesGa4(title);
     });
@@ -193,6 +195,41 @@ export class AppComponent implements OnInit, OnDestroy {
       return map.set(elemnt[0], elemnt[1]);
     }) : [];
     return multipleParams && multipleParams.length > 0 ? multipleParams[0].get('KioskID') : null;
+  }
+
+  getTitleForMetric(currentUrl) {
+    const router = this._router.config.find(x=> x.path.includes(currentUrl.replace(/\//g, "")));
+    let title;
+    if (router) {
+      const children = this._router.routerState.root?.firstChild;
+      if (children) {
+          title = children.title
+      } else {
+        title = router.title
+      }
+    }
+    else {
+      if (currentUrl == '/') {
+        title = 'Home'
+      }
+    }
+
+    /*
+    for(let route of this._router.config) {
+      const path = route.path;
+  
+      if (path.includes(currentUrl.replace(/\//g, ""))) {
+        return route?.title;
+      } else if (path == '/') {
+        return 'Home'
+      } else if (route?.children?.length > 1) {
+        const routeList = route.children;
+  
+        return routeList.find(x=> x.path.includes(currentUrl))?.title || '';
+      }
+    }
+*/
+    return title;
   }
 
   sendEventPropertiesGa4(subFunnelName) {
