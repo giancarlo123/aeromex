@@ -87,6 +87,10 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     }
 
     if (this.typeDocument = DocumentTypeScan.PASSPORT) {
+       // DUMMY PASSPORT
+      setTimeout(() => {
+        this._passportReaderServ.readDummy();
+      }, 1000);
       const passportSub = this._passportReaderServ.listen().subscribe({
         next: (passportInfo) => { this.successReadPassport(passportInfo) },
         error: (error: ErrorInt) => {
@@ -112,22 +116,6 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
   successReadPassport(passportInfo: PassportInfoInt) {
     const firstName = passportInfo.firstName;
     const lastName = passportInfo.lastName
-
-    console.log('passportInfo -- ', passportInfo);
-
-    const passportScan: ScanPassportG4Int = {
-      visa_req: "True",// Valor de ejemplo.
-      resid_req: "True", // Valor de ejemplo.
-      returndate_req: "True",// Valor de ejemplo.
-      addressdest_req: "True",
-      emergency_contact_req: "True",// Valor de ejemplo.
-      pass_ok: "True", // Valor de ejemplo.
-      visa_ok: "True",// Valor de ejemplo.
-      res_ok: "True",
-      success_type: "1",// Valor de ejemplo.
-    }
-
-    this._ga4Service.sendPassportScanEvent(passportScan);
 
     if (!firstName || !lastName) {
       this._messages.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
