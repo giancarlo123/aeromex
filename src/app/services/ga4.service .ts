@@ -67,7 +67,8 @@ export class Ga4Service {
   }
 
   sendPassportScanEvent(data: ScanPassportG4Int) {
-    const scanPassportEvent = new ScanPassportGa4(data)
+    const flightDataGa4: FlightDataInt  = this.getFlightDataGa4();
+    const scanPassportEvent = new ScanPassportGa4({ ...data, ...flightDataGa4 });
     this.sendEvent(scanPassportEvent)
   }
 

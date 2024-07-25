@@ -6,11 +6,13 @@ import { FrequentFlyerComponent } from './frequent-flyer.component';
 const routes: Routes = [
   {
     path: '',
-    component: FrequentFlyerComponent
+    component: FrequentFlyerComponent,
+    data: { title: 'add_FFN' }
   },
   {
     path: 'detail',
-    component: FrequentFlyerDetailComponent
+    component: FrequentFlyerDetailComponent,
+    data: { title: 'add_user_FFN' }
   }
 ];
 
