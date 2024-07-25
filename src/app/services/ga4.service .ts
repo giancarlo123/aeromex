@@ -88,8 +88,7 @@ export class Ga4Service {
     const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()
 
     const flightDataGa4: FlightDataInt = {
-      outbound_departure_date: this.getOutboundDate(reservations),// OW SOLLO SE LLENA CUANDO VA DE UN SOLO LADO -- OUTBOUND
-      inbound_departure_date: this.getInboundDate(reservations),// RT AMBOS LADOS SE LLENAN  -- INBOUND,, si vienen los dos outbound y inbuend  si viene uno solo inbuound
+      outbound_departure_date: this.getOutboundDate(reservations),
       outbound_arrival_date: this.getOutboundDate(reservations,'arrival'),//
       inbound_arrival_date: this.getInboundDate(reservations,'arrival'),//
       origin: reservation?.flightSummary?.departureAirport,
