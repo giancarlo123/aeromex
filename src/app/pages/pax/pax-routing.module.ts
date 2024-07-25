@@ -15,55 +15,55 @@ const routes: Routes = [
   {
     path: 'contactInformation',
     component: ContactInformationComponent,
-    title: ''
+    data: { title: '' }
   },
   {
     path: 'destinationAddress',
     component: DestinationAddressComponent,
-    title: ''
+    data: { title: '' }
   },
   {
     path: 'residence',
     component: ResidenceComponent,
-    title: ''
+    data: { title: '' }
   },
   {
     path: 'passport',
     component: PassportComponent,
-    title: 'passport_docv'
+    data: { title: 'passport_docv' }
   },
   {
     path: 'scanPassport',
     component: ScanpassportComponent,
-    title: 'passport_scan'
+    data: { title: 'passport_scan' }
   },
   {
     path: 'visa',
     component: VisaComponent,
-    title: ''
+    data: { title: '' }
   }
   ,
   {
     path: 'timatic',
     component: TimaticComponent,
-    title: ''
+    data: { title: '' }
   }
   ,
   {
     path: 'emergency-contact',
     component: EmergencyContactComponent,
-    title: ''
+    data: { title: '' }
   },
   {
     path: 'usPerson/formUsPerson',
     component: UsPersonFormComponent,
-    title: ''
+    data: { title: '' }
   }
   ,
   {
     path: 'usPerson/questionUsPerson',
     component: UsPersonQuestionComponent,
-    title: ''
+    data: { title: '' }
   }
 ];
 

@@ -7,12 +7,12 @@ const routes: Routes = [
   {
     path: '',
     component: FrequentFlyerComponent,
-    title: 'add_FFN'
+    data: { title: 'add_FFN' }
   },
   {
     path: 'detail',
     component: FrequentFlyerDetailComponent,
-    title: 'add_user_FFN'
+    data: { title: 'add_user_FFN' }
   }
 ];
 
