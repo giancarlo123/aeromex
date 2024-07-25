@@ -11,32 +11,32 @@ const routes: Routes = [
   {
     path: 'paymentSelect',
     component: PaymentSelectComponent,
-    title: 'select_payment'
+    data: { title: 'select_payment' }
   },
   {
     path: 'editCart',
     component: EditCartComponent,
-    title: ''
+    data: { title: '' }
   },
   {
     path: 'payment',
     component: PaymentComponent,
-    title: 'introduce_payment'
+    data: { title: 'introduce_payment' }
   },
   {
     path: 'payment-success',
     component: PaymentSuccessComponent,
-    title: 'successful_payment'
+    data: { title: 'successful_payment' }
   },
   {
     path: 'payment-success-overweight',
     component: PaymentSuccessOverweightComponent,
-    title: 'overweight_successful_payment'
+    data: { title: 'overweight_successful_payment' }
   },
   {
     path: 'payment-error',
     component: PaymentErrorComponent,
-    title: 'unsuccessful_payment'
+    data: { title: 'unsuccessful_payment' }
   }
 
 ];

@@ -9,8 +9,8 @@ import { AirportsService } from '@services/airports.service';
 import { ApiService } from '@services/api.service';
 import { CussService } from '@services/cuss.service';
 import { AdminService } from "@services/admin.service";
-import { NavigationEnd, Router } from '@angular/router';
-import {filter, Observable} from 'rxjs';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { filter, map, mergeMap, Observable } from 'rxjs';
 import { UrlService } from './services/url.service';
 import { CloudsService } from './services/clouds.service';
 import { Ga4Service } from './services/ga4.service ';
@@ -27,11 +27,11 @@ export class AppComponent implements OnInit, OnDestroy {
   isReady = false;
   previousUrl: string;
   currentUrl: string;
-  // showLoading: boolean = false;
   showLoading: Observable<any>;
 
   constructor(
     private _router: Router,
+    private _activatedRoute: ActivatedRoute,
     private cussServ: CussService,
     private translate: TranslateService,
     private imageService: ImagesCmsService,
@@ -47,9 +47,8 @@ export class AppComponent implements OnInit, OnDestroy {
     if (idByURL) {
       cussServ.KioskID = idByURL;
       this.getKioskProfile(idByURL);
-    }
-    else {
-      this.findKioksID()
+    } else {
+      this.findKioksID();
     }
     translate.use('es-MX');
     this.loadAirports();
@@ -66,9 +65,8 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.initListenUrl()
+    this.initListenUrl();
   }
-
 
   initListenUrl() {
     this._router.events.pipe(
@@ -77,13 +75,13 @@ export class AppComponent implements OnInit, OnDestroy {
       this.previousUrl = this.currentUrl;
       this.currentUrl = event.url;
       this.urlService.setPreviousUrl(this.previousUrl);
-      console.log('[** currentUrl **] ', this.currentUrl, event, this._router.config);
-      
-      const title = this.getTitleForMetric(this.currentUrl);
-      this.urlService.currentTitle = title;
-      this.sendEventPropertiesGa4(title);
+      this.getDataForMetric().then((data: any) => {
+        this.urlService.currentTitle = data?.title || 'NA';
+        this.urlService.subFunnelName = data?.subFunnelName || 'NA';
+        this.sendEventPropertiesGa4(data.title);
+      });
     });
-    this.showLoading =  this._cloudsService.cloudLoading$
+    this.showLoading = this._cloudsService.cloudLoading$;
     /*this._cloudsService.cloudLoading$.subscribe(showCloud => {
       this.showLoading = showCloud;
     });*/
@@ -94,8 +92,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.localServ.getLoyaltyPrograms().subscribe({
       next: res => {
         response = res;
-      }
-      ,
+      },
       error: (error: ErrorInt) => {
         console.warn(error);
       },
@@ -107,7 +104,6 @@ export class AppComponent implements OnInit, OnDestroy {
 
   loadDestinations() {
     let response: any;
-
     this.imageService.getDestinations().subscribe({
       next: res => {
         response = res;
@@ -118,12 +114,11 @@ export class AppComponent implements OnInit, OnDestroy {
       complete: () => {
         Destinations.setDestinations(response);
       }
-    })
+    });
   }
 
   loadAirports() {
     let response: any;
-
     this.airportServ.loadAirports().subscribe({
       next: (res) => {
         response = res;
@@ -138,37 +133,33 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   loadCountries() {
-    this.localServ.getCountries().subscribe(
-      {
-        next: (countries) => {
-          this.localServ.countries = countries;
-        },
-        error: () => { }
-      }
-    )
+    this.localServ.getCountries().subscribe({
+      next: (countries) => {
+        this.localServ.countries = countries;
+      },
+      error: () => { }
+    });
   }
 
   getBagsRules() {
-    this.localServ.getBagsRules().subscribe(
-      {
-        next: (bagRules) => {
-          this.localServ.bagRules = bagRules;
-        },
-        error: () => { }
-      }
-    )
+    this.localServ.getBagsRules().subscribe({
+      next: (bagRules) => {
+        this.localServ.bagRules = bagRules;
+      },
+      error: () => { }
+    });
   }
 
   getKioskProfile(KioskID: string) {
     this.adminServ.getKioskProfile(KioskID).subscribe({
       next: (res) => {
         this.adminServ.admin = res;
-        setTimeout(() => {//not touch
+        setTimeout(() => {
           this.isReady = true;
         }, 0);
       },
       error: err => {
-        console.error(err)
+        console.error(err);
       },
       complete: () => { }
     });
@@ -180,7 +171,6 @@ export class AppComponent implements OnInit, OnDestroy {
         if (id) {
           this.cussServ.KioskID = id;
           this.getKioskProfile(id);
-          // this.isReady = true;
         }
       }
     });
@@ -188,54 +178,36 @@ export class AppComponent implements OnInit, OnDestroy {
 
   getKioskIDByURL(): string {
     const url = window.location.href;
-    const params = url.split("?")
+    const params = url.split("?");
     let multipleParams = params && params.length > 1 ? params[1].split("&").map(value => {
-      const elemnt = value.split("=");
+      const element = value.split("=");
       const map = new Map();
-      return map.set(elemnt[0], elemnt[1]);
+      return map.set(element[0], element[1]);
     }) : [];
     return multipleParams && multipleParams.length > 0 ? multipleParams[0].get('KioskID') : null;
   }
 
-  getTitleForMetric(currentUrl) {
-    const router = this._router.config.find(x=> x.path.includes(currentUrl.replace(/\//g, "")));
-    let title;
-    if (router) {
-      const children = this._router.routerState.root?.firstChild;
-      if (children) {
-          title = children.title
-      } else {
-        title = router.title
-      }
-    }
-    else {
-      if (currentUrl == '/') {
-        title = 'Home'
-      }
-    }
-
-    /*
-    for(let route of this._router.config) {
-      const path = route.path;
-  
-      if (path.includes(currentUrl.replace(/\//g, ""))) {
-        return route?.title;
-      } else if (path == '/') {
-        return 'Home'
-      } else if (route?.children?.length > 1) {
-        const routeList = route.children;
-  
-        return routeList.find(x=> x.path.includes(currentUrl))?.title || '';
-      }
-    }
-*/
-    return title;
+  getDataForMetric(): Promise<any> {
+    return new Promise((resolve) => {
+      this._router.events.pipe(
+        filter(event => event instanceof NavigationEnd),
+        map(() => this._activatedRoute),
+        map(route => {
+          while (route.firstChild) {
+            route = route.firstChild;
+          }
+          return route;
+        }),
+        mergeMap(route => route.data)
+      ).subscribe(data => {
+        resolve(data);
+      });
+    });
   }
 
   sendEventPropertiesGa4(subFunnelName) {
     const kioskId = this.cussServ.KioskID;
     const sfLang = this.translate.currentLang.split('-');
-    
     const kioskPropertiesGA4: KioskPropertiesGA4Int = {
       kiosk_id: kioskId,
       language: sfLang[0],
@@ -243,12 +215,10 @@ export class AppComponent implements OnInit, OnDestroy {
       page_title: subFunnelName,
       screen_resolution: '1280x1024',
       storefront: sfLang[1],
-      sub_funnel_name: subFunnelName//Dynamic
-    }
+      sub_funnel_name: subFunnelName
+    };
 
     console.log('[kioskPropertiesGA4]', kioskPropertiesGA4);
-
-    this._ga4Service.sendKioskPropertiesEvent(kioskPropertiesGA4); 
+    this._ga4Service.sendKioskPropertiesEvent(kioskPropertiesGA4);
   }
 }
-

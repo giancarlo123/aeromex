@@ -5,7 +5,8 @@ import { NoticeChildComponent } from "./notice-child.component";
 const routes: Routes = [
   {
     path: '',
-    component: NoticeChildComponent
+    component: NoticeChildComponent,
+    data: { title: 'Unaccompanied_child' }
   }
 ];
 
