@@ -70,6 +70,7 @@ export class ReviewSeatsComponent implements OnInit {
 
   ngOnInit(): void {
     this.initPage();
+    this.getSeapMap();
   }
 
 
@@ -353,6 +354,23 @@ export class ReviewSeatsComponent implements OnInit {
     });
     return cost
   }
+
+  getSeapMap() {
+    const reservation = this._globalService.getReservation();
+    this.seatsServ.getSeatMap(reservation.flightSummary.cartId).subscribe({
+      next: (response) => {
+        this._globalService.setSeatMapInfo(response);
+
+      },
+      error: (error: ErrorInt) => {
+        this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
+
+      },
+      complete() { }
+    });
+
+  }
+
 
 }
 
