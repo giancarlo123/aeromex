@@ -119,13 +119,13 @@ export class Ga4Service {
   }
 
   getInboundDate(reservations: Reservation[], typeDate:typeDate = 'departure') {
-    let outboundDate;
+    let inboundDate;
     const countReservation = reservations.length;
     if(countReservation > 1){
       const reservation = reservations[countReservation - 1];
-      outboundDate = typeDate == 'departure' ? reservation.segments[0]?.estimatedDepartureTime : reservation.segments[0]?.estimatedArrivalTime
+      inboundDate = typeDate == 'departure' ? reservation.segments[0]?.estimatedDepartureTime : reservation.segments[0]?.estimatedArrivalTime
     }
-    return outboundDate ? parseDateFormat(outboundDate,'YYYYMMDD') : 'NA';
+    return inboundDate ? parseDateFormat(inboundDate,'YYYYMMDD') : 'NA';
   }
   //#endregion Functions Public
 }
