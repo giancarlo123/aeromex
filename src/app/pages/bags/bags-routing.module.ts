@@ -40,12 +40,12 @@ const routes: Routes = [
   {
     path: 'bagsDropOffResult',
     component: BagsDropOffResultComponent,
-    data: { title: '' }
+    data: { title: 'successful_baggagedrop' }
   },
   {
     path: 'bagsCarryoOnDropOffResult',
     component: BagsCarryOnDropOffComponent,
-    data: { title: '' }
+    data: { title: 'successful_baggagedrop_tocarryon' }
   },
   {
     path: 'bagsPremier',
