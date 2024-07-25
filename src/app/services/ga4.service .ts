@@ -61,7 +61,8 @@ export class Ga4Service {
   }
 
   sendPrintingBPEvent(data: PrintEventGA4Int) {
-    const printingBPEvent = new PrintingBPGa4(data)
+    const flightDataGa4: FlightDataInt  = this.getFlightDataGa4();
+    const printingBPEvent = new PrintingBPGa4({...data,...flightDataGa4})
     this.sendEvent(printingBPEvent)
   }
 
