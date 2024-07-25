@@ -48,7 +48,7 @@ const routes: Routes = [
   {
     path: 'flight-select',
     loadComponent: () => import('./pages/flight-select/flight-select.component').then(m => m.FlightSelectComponent),
-    data: { title: '' }
+    data: { title: 'flight_select' }
   },
   {
     path: 'choose-passagers',

@@ -15,17 +15,17 @@ const routes: Routes = [
   {
     path: 'contactInformation',
     component: ContactInformationComponent,
-    data: { title: '' }
+    data: { title: 'contactinformation' }
   },
   {
     path: 'destinationAddress',
     component: DestinationAddressComponent,
-    data: { title: '' }
+    data: { title: 'destination_adress' }
   },
   {
     path: 'residence',
     component: ResidenceComponent,
-    data: { title: '' }
+    data: { title: 'residence' }
   },
   {
     path: 'passport',
@@ -40,19 +40,19 @@ const routes: Routes = [
   {
     path: 'visa',
     component: VisaComponent,
-    data: { title: '' }
+    data: { title: 'visa_information' }
   }
   ,
   {
     path: 'timatic',
     component: TimaticComponent,
-    data: { title: '' }
+    data: { title: 'stay_information' }
   }
   ,
   {
     path: 'emergency-contact',
     component: EmergencyContactComponent,
-    data: { title: '' }
+    data: { title: 'emergency_contact' }
   },
   {
     path: 'usPerson/formUsPerson',
