@@ -8,17 +8,17 @@ const routes: Routes = [
   {
     path: '',
     component: ReviewSeatsComponent,
-    title: 'select_seat'
+    data: { title: 'select_seat' }
   },
   {
     path: 'seatMap',
     component: SelectSeatComponent,
-    title: 'select_seat_map'
+    data: { title: 'select_seat_map' }
   },
   {
     path: 'exitRow',
     component: ExitRowComponent,
-    title: ''
+    data: { title: '' }
   }
 ];
 

@@ -15,52 +15,52 @@ const routes: Routes = [
   {
     path: 'bagSelection',
     component: BagSelectionComponent,
-    title: 'select_luggage'
+    data: { title: 'select_luggage' }
   },
   {
     path: 'printBagTagConfirm',
     component: BagTagPrintingConfirmComponent,
-    title: ''
+    data: { title: '' }
   },
   {
     path: 'luggageWeighing',
     component: LuggageWeighingComponent,
-    title: 'weigh_luggage'
+    data: { title: 'weigh_luggage' }
   },
   {
     path: 'print-bagtag',
     component: PrintBagTagComponent,
-    title: 'printing_bagtag, TODO: successful_printing'
+    data: { title: 'printing_bagtag, TODO: successful_printing' }
   },
   {
     path: 'luggage-rules',
     component: LuggageRulesComponent,
-    title: ''
+    data: { title: '' }
   },
   {
     path: 'bagsDropOffResult',
     component: BagsDropOffResultComponent,
-    title: ''
+    data: { title: 'successful_baggagedrop' }
   },
   {
     path: 'bagsCarryoOnDropOffResult',
     component: BagsCarryOnDropOffComponent,
-    title: ''
+    data: { title: 'successful_baggagedrop_tocarryon' }
   },
   {
     path: 'bagsPremier',
     component: PremierComponent,
-    title: 'select_premierluggage, TODO: Modal'
+    data: { title: 'select_premierluggage, TODO: Modal' }
   },
   {
     path: 'bagSelectionCarryon',
     component: BagSelectionCarryonComponent,
-    title: 'select_carryon'
+    data: { title: 'select_carryon' }
   },
   {
     path: 'luggageWeighingCarryOn',
     component: LuggageWeighingCarryOnComponent,
-    title: 'weigh_carryon'
+    data: { title: 'weigh_carryon' }
   }
 ];
 

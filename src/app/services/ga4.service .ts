@@ -66,7 +66,8 @@ export class Ga4Service {
   }
 
   sendPassportScanEvent(data: ScanPassportG4Int) {
-    const scanPassportEvent = new ScanPassportGa4(data)
+    const flightDataGa4: FlightDataInt  = this.getFlightDataGa4();
+    const scanPassportEvent = new ScanPassportGa4({ ...data, ...flightDataGa4 });
     this.sendEvent(scanPassportEvent)
   }
 
@@ -88,8 +89,8 @@ export class Ga4Service {
     const flightDataGa4: FlightDataInt = {
       outbound_departure_date: this.getOutboundDate(reservations),
       inbound_departure_date: this.getInboundDate(reservations),
-      outbound_arrival_date: this.getOutboundDate(reservations,'arrival'),
-      inbound_arrival_date: this.getInboundDate(reservations,'arrival'),
+      outbound_arrival_date: this.getOutboundDate(reservations, 'arrival'),
+      inbound_arrival_date: this.getInboundDate(reservations, 'arrival'),
       origin: reservation?.flightSummary?.departureAirport,
       destination: reservation?.flightSummary?.arrivalAirport,
       zone: reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT',
@@ -112,19 +113,19 @@ export class Ga4Service {
       .join('/')
   }
 
-  getInboundDate(reservations: Reservation[],typeDate:typeDate = 'departure') {
+  getOutboundDate(reservations: Reservation[], typeDate:typeDate = 'departure') {
     let date =  typeDate == 'departure' ? reservations[0]?.segments[0]?.estimatedDepartureTime : reservations[0]?.segments[0]?.estimatedArrivalTime;
-    return date ? parseDateFormat(date,'YYYYMMDD') : '';
+    return date ? parseDateFormat(date,'YYYYMMDD') : 'NA';
   }
 
-  getOutboundDate(reservations: Reservation[],typeDate:typeDate = 'departure') {
-    let outboundDate;
+  getInboundDate(reservations: Reservation[], typeDate:typeDate = 'departure') {
+    let inboundDate;
     const countReservation = reservations.length;
     if(countReservation > 1){
-      const reservation = reservations[countReservation-1];
-      outboundDate = typeDate == 'departure' ? reservation.segments[0]?.estimatedDepartureTime : reservation.segments[0]?.estimatedArrivalTime
+      const reservation = reservations[countReservation - 1];
+      inboundDate = typeDate == 'departure' ? reservation.segments[0]?.estimatedDepartureTime : reservation.segments[0]?.estimatedArrivalTime
     }
-    return outboundDate ? parseDateFormat(outboundDate,'YYYYMMDD') : '';
+    return inboundDate ? parseDateFormat(inboundDate,'YYYYMMDD') : 'NA';
   }
   //#endregion Functions Public
 }
