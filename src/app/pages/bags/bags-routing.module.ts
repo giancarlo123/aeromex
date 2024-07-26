@@ -30,7 +30,7 @@ const routes: Routes = [
   {
     path: 'print-bagtag',
     component: PrintBagTagComponent,
-    data: { title: 'printing_bagtag, TODO: successful_printing' }
+    data: { title: 'printing_bagtag' }
   },
   {
     path: 'luggage-rules',
@@ -50,7 +50,7 @@ const routes: Routes = [
   {
     path: 'bagsPremier',
     component: PremierComponent,
-    data: { title: 'select_premierluggage, TODO: Modal' }
+    data: { title: 'select_premierluggage' }
   },
   {
     path: 'bagSelectionCarryon',
