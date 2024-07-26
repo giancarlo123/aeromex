@@ -226,7 +226,7 @@ export class LookUpPnrService {
       case 'DES':
         const destinationGA4Int: DestinationGA4Int = {
           eticket: this.reservation.getEticketGa4,
-          sub_funnel_name: 'successful_destination_lookup'
+          sub_funnel_name: 'reservation_status'
         }
         this._ga4Service.sendDestinationEvent(destinationGA4Int)
         break;
