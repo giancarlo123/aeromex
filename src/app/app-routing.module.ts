@@ -11,7 +11,6 @@ const routes: Routes = [
   {
     path: 'languages',
     loadComponent: () => import('./pages/languages/languages.component').then(m => m.LanguagesComponent),
-    data: { title: 'TODO: languages' }
   },
   {
     path: 'pnr-lookup',
@@ -38,12 +37,12 @@ const routes: Routes = [
   {
     path: 'scan-documents/:type',
     loadComponent: () => import('./pages/scan-documents/scan-documents.component').then(m => m.ScanDocumentsComponent),
-    data: { title: 'TODO: Pendiente' }
+    data: { title: 'scan_documents' }
   },
   {
     path: 'flight-info',
     loadComponent: () => import('./pages/flight-info/flight-info.component').then(m => m.FlightInfoComponent),
-    data: { title: 'reservation_status, TODO: docv_reservation' }
+    data: { title: 'reservation_status' } // TODO: docv_reservation
   },
   {
     path: 'flight-select',
@@ -91,7 +90,7 @@ const routes: Routes = [
   {
     path: 'printingBoardinPasses',
     loadComponent: () => import('./pages/printing-boarding-passes/printing-boarding-passes.component').then(m => m.PrintingBoardingPassesComponent),
-    data: { title: 'printing_boardingpass, TODO: successful_printing' }
+    data: { title: 'printing_boardingpass' }
   },
   {
     path: 'printingBoardinPasses2',
