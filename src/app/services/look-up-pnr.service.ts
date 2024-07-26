@@ -32,6 +32,13 @@ export class LookUpPnrService {
   isCert = environment.isCert
   aviableSeats: 0
   seatMap: any
+  subFunnelNameError = {
+    'PAS': 'unsuccessful_looup_passport',
+    'DES': 'unsuccessful_looup_destination',
+    'PAA': 'unsuccessful_looup_pasboard',
+    'PNR': 'unsuccessful_looup_pnr',
+    'SR': 'NA'
+  }
 
   constructor(
     private _globalService: GlobalsService,
@@ -129,10 +136,10 @@ export class LookUpPnrService {
           backGroundButton: 'search-bg',
           fontWeightTitleError: '600',
           sizeModal: 'sd'
-        })
+        }, this.subFunnelNameError[origin])
     } else if (this.isCodeErrorDestination(error?.error?.code)) {
       this._message.printErrorCard(TypesErrors.DEST_SEARCH_FAIL, error?.error);
-      this._message.errorMessageDestination({ error })
+      this._message.errorMessageDestination({ error }, this.subFunnelNameError[origin])
     } else {
       this._message.error({
         error: error
@@ -148,7 +155,7 @@ export class LookUpPnrService {
           backGroundButton: 'search-bg',
           fontWeightTitleError: '600',
           sizeModal: 'sd'
-        })
+        }, this.subFunnelNameError[origin])
     }
     this.saveSessionLookUpPnrFullStory(pnr, origin, 'ERROR');
   }
@@ -232,7 +239,7 @@ export class LookUpPnrService {
       case 'DES':
         const destinationGA4Int: DestinationGA4Int = {
           eticket: this.reservation.getEticketGa4,
-          sub_funnel_name: this._urlService.subFunnelName
+          sub_funnel_name: 'successful_destination_lookup'
         }
         this._ga4Service.sendDestinationEvent(destinationGA4Int)
         break;
