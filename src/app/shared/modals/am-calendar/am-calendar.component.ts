@@ -1,6 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { CalendarInt } from '@app/interfaces/calendar.interface';
+import { KioskPropertiesGA4Int } from '@app/interfaces/ga4.interface';
 import { CalendarService } from '@app/services/calendar.service';
+import { Ga4Service } from '@app/services/ga4.service ';
+import { UrlService } from '@app/services/url.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import moment, { Moment } from 'moment';
 
@@ -20,11 +23,23 @@ export class AmCalendarComponent implements OnInit {
 
   constructor(
     public modal: NgbActiveModal,
-    private _calendarService: CalendarService
+    private _calendarService: CalendarService,
+    private _urlService: UrlService,
+    private _ga4Service: Ga4Service
   ) {
   }
 
   ngOnInit() {
+    const userPropertiesModal: KioskPropertiesGA4Int = {
+      page_location: this._urlService.currentUrl,
+      page_title: this._urlService.currentTitle,
+      page_referrer: this._urlService.beforeUrl,
+      screen_resolution: '1280x1024',
+      sub_funnel_name: 'SR_calendar_select_day'
+    };
+
+    this._ga4Service.sendKioskPropertiesEvent(userPropertiesModal);
+
     this.currentDay = moment();
 
     this.calendarMap = this._calendarService.createCalendar(this.currentDay, this.daySelected);
