@@ -6,7 +6,7 @@ const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./pages/initial/initial.component').then(m => m.InitialComponent),
-    data: { title: 'Home' }
+    data: { subFunnel: 'Home' }
   },
   {
     path: 'languages',
@@ -15,7 +15,7 @@ const routes: Routes = [
   {
     path: 'pnr-lookup',
     loadComponent: () => import('./pages/code-reservation/code-reservation.component').then(m => m.CodeReservationComponent),
-    data: { title: 'PNR_lookup' }
+    data: { subFunnel: 'PNR_lookup' }
   },
   {
     path: 'notice-child',
@@ -32,27 +32,27 @@ const routes: Routes = [
   {
     path: 'find-destination',
     loadComponent: () => import('./pages/find-by-destination/find-by-destination.component').then(m => m.FindByDestinationComponent),
-    data: { title: 'destination_lookup' }
+    data: { subFunnel: 'destination_lookup' }
   },
   {
     path: 'scan-documents/:type',
     loadComponent: () => import('./pages/scan-documents/scan-documents.component').then(m => m.ScanDocumentsComponent),
-    data: { title: 'scan_documents' }
+    data: { subFunnel: 'scan_documents' }
   },
   {
     path: 'flight-info',
     loadComponent: () => import('./pages/flight-info/flight-info.component').then(m => m.FlightInfoComponent),
-    data: { title: 'reservation_status' } // TODO: docv_reservation
+    data: { subFunnel: 'reservation_status' } // TODO: docv_reservation
   },
   {
     path: 'flight-select',
     loadComponent: () => import('./pages/flight-select/flight-select.component').then(m => m.FlightSelectComponent),
-    data: { title: 'flight_select' }
+    data: { subFunnel: 'flight_select' }
   },
   {
     path: 'choose-passagers',
     loadComponent: () => import('./pages/choose-passagers/choose-passagers.component').then(m => m.ChoosePassagersComponent),
-    data: { title: 'passenger_selection' }
+    data: { subFunnel: 'passenger_selection' }
   },
   {
     path: 'gender',
@@ -80,7 +80,7 @@ const routes: Routes = [
   {
     path: 'menuPassengerSelection',
     loadComponent: () => import('./pages/menu-passenger-selection/menu-passenger-selection.component').then(m => m.MenuPassengerSelectionComponent),
-    data: { title: 'travelhub_menu' }
+    data: { subFunnel: 'travelhub_menu' }
   },
   {
     path: 'review-bags',
@@ -90,17 +90,17 @@ const routes: Routes = [
   {
     path: 'printingBoardinPasses',
     loadComponent: () => import('./pages/printing-boarding-passes/printing-boarding-passes.component').then(m => m.PrintingBoardingPassesComponent),
-    data: { title: 'printing_boardingpass' }
+    data: { subFunnel: 'printing_boardingpass' }
   },
   {
     path: 'printingBoardinPasses2',
     loadComponent: () => import('./pages/printing-boarding-passes2/printing-boarding-passes2.component').then(m => m.PrintingBoardingPasses2Component),
-    data: { title: 'printing_boardingpass' }
+    data: { subFunnel: 'printing_boardingpass' }
   },
   {
     path: 'printingBoardinPasses3',
     loadChildren: () => import('./pages/printing-boarding-passes3/printing-boarding-passes3.module').then(m => m.PrintingBoardingPassesModule3),
-    data: { title: 'printing_boardingpass' }
+    data: { subFunnel: 'printing_boardingpass' }
   },
   {
     path: 'pax',

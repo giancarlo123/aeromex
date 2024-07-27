@@ -8,6 +8,9 @@ import moment, { Moment } from 'moment';
 import { MessagesService } from '@app/services/messages.service';
 import { messageParamsGeneric } from '@app/utils';
 import { TypesErrors } from "@enums/errors.enum";
+import { UrlService } from '@app/services/url.service';
+import { Ga4Service } from '@app/services/ga4.service ';
+import { KioskPropertiesGA4Int } from '@app/interfaces/ga4.interface';
 
 @Component({
   selector: 'app-select-new-flight',
@@ -33,6 +36,8 @@ export class SelectNewFlightComponent implements OnInit {
     private _cloudsService: CloudsService,
     private _router: Router,
     private _message: MessagesService,
+    private _urlService: UrlService,
+    private _ga4Service: Ga4Service
   ) { }
 
   ngOnInit(): void {
@@ -62,7 +67,19 @@ export class SelectNewFlightComponent implements OnInit {
           if (this.selectFlight.length == 0) {
             this.buttonTextCancel = "srIrops.noFlightsAvailable.return";
             this.buttonTextContinue = "srIrops.noFlightsAvailable.changeDate";
+            this._urlService.subFunnelName = 'SR_unavailable_flights';
+          } else {
+            this._urlService.subFunnelName = 'SR_select_flight';
           }
+
+          const userPropertiesModal: KioskPropertiesGA4Int = {
+            page_location: this._urlService.currentUrl,
+            page_referrer: this._urlService.beforeUrl,
+            screen_resolution: '1280x1024',
+            sub_funnel_name: this._urlService.subFunnelName
+          };
+      
+          this._ga4Service.sendKioskPropertiesEvent(userPropertiesModal);
 
           this.hasElements = this.selectFlight.length > 0;
           this._cloudsService.hideClouds();

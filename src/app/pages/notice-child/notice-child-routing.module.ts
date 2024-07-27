@@ -6,7 +6,7 @@ const routes: Routes = [
   {
     path: '',
     component: NoticeChildComponent,
-    data: { title: 'Unaccompanied_child' }
+    data: { subFunnel: 'Unaccompanied_child' }
   }
 ];
 

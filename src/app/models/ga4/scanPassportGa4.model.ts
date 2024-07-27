@@ -1,6 +1,6 @@
 import { FlightDataGa4 } from "./flightDataGa4.model";
 
-export class ScanPassportGa4 extends FlightDataGa4{
+export class ScanPassportGa4 extends FlightDataGa4 {
 
   visa_req: string;// Valor de ejemplo -> "True"
   resid_req: string; // Valor de ejemplo -> "True"
