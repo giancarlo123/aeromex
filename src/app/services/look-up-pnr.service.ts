@@ -211,10 +211,10 @@ export class LookUpPnrService {
         break;
       case 'PAS':
         const scanPassport: ScanPassportG4Int = {
-          sub_funnel_name: this._urlService.subFunnelName,
+          sub_funnel_name: 'reservation_status',
         }
 
-        this._ga4Service.sendPassportScanEvent(scanPassport); 
+        this._ga4Service.sendPassportScanEvent(scanPassport);
         break;
       default:
         break;

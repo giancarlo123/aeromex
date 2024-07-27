@@ -32,7 +32,6 @@ export class AmCalendarComponent implements OnInit {
   ngOnInit() {
     const userPropertiesModal: KioskPropertiesGA4Int = {
       page_location: this._urlService.currentUrl,
-      page_title: this._urlService.currentTitle,
       page_referrer: this._urlService.beforeUrl,
       screen_resolution: '1280x1024',
       sub_funnel_name: 'SR_calendar_select_day'

@@ -22,6 +22,7 @@ import { KioskPropertiesGA4Int } from './interfaces/ga4.interface';
 })
 export class AppComponent implements OnInit, OnDestroy {
 
+  restrictionSubFunnels = [ 'scan_documents', 'reservation_status_delay', 'SR_select_flight', 'privacy_policy_info']
   title = 'kioskos';
   isReady = false;
   previousUrl: string;
@@ -37,7 +38,7 @@ export class AppComponent implements OnInit, OnDestroy {
     private localServ: LocalDataService,
     private airportServ: AirportsService,
     private adminServ: AdminService,
-    private urlService: UrlService,
+    private _urlService: UrlService,
     private _cloudsService: CloudsService,
     private _ga4Service: Ga4Service,
   ) {
@@ -72,12 +73,16 @@ export class AppComponent implements OnInit, OnDestroy {
     ).subscribe((event: any) => {
       this.previousUrl = this.currentUrl;
       this.currentUrl = event.url;
-      this.urlService.setPreviousUrl(this.previousUrl);
+      this._urlService.setPreviousUrl(this.previousUrl);
+      
       this.getDataForMetric().then((data: any) => {
-        this.urlService.currentUrl = this.currentUrl || 'NA';
-        this.urlService.currentTitle = data?.title || 'NA';
-        // this.urlService.subFunnelName = data?.subFunnelName || 'NA';
-        this.sendEventPropertiesGa4(data.title);
+        this._urlService.currentUrl = this.currentUrl || 'NA';
+        // this._urlService.currentTitle = data?.subFunnel || 'NA';
+        
+        if (!this.restrictionSubFunnels.includes(data?.subFunnel)) {
+          this._urlService.subFunnelName = data?.subFunnel || 'NA';
+          this.sendEventPropertiesGa4(data?.subFunnel);
+        }
       });
     });
     this.showLoading = this._cloudsService.cloudLoading$;
@@ -207,7 +212,6 @@ export class AppComponent implements OnInit, OnDestroy {
   sendEventPropertiesGa4(subFunnelName) {
     const kioskPropertiesGA4: KioskPropertiesGA4Int = {
       page_location: this.currentUrl,
-      page_title: subFunnelName,
       screen_resolution: '1280x1024',
       sub_funnel_name: subFunnelName
     };
