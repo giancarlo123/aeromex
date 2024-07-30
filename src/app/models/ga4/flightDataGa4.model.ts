@@ -18,19 +18,19 @@ export class FlightDataGa4 extends EventGA4{
 
   constructor(data){
     super(data);
-    this.outbound_departure_date = data?.outbound_departure_date;
-    this.inbound_departure_date = data?.inbound_departure_date;
-    this.outbound_arrival_date = data?.outbound_arrival_date;
-    this.inbound_arrival_date = data?.inbound_arrival_date;
-    this.origin = data?.origin;
-    this.destination = data?.destination;
-    this.zone = data?.zone;
-    this.trip_type = data?.trip_type;
-    this.market_od = data?.market_od;
-    this.market_ndod = data?.market_ndod;
-    this.market_segment = data?.market_segment;
-    this.pnr = data?.pnr;
-    this.region = data?.region;
+    this.outbound_departure_date = data?.outbound_departure_date || 'NA';
+    this.inbound_departure_date = data?.inbound_departure_date || 'NA';
+    this.outbound_arrival_date = data?.outbound_arrival_date || 'NA';
+    this.inbound_arrival_date = data?.inbound_arrival_date || 'NA';
+    this.origin = data?.origin || 'NA';
+    this.destination = data?.destination || 'NA';
+    this.zone = data?.zone || 'NA';
+    this.trip_type = data?.trip_type || 'NA';
+    this.market_od = data?.market_od || 'NA';
+    this.market_ndod = data?.market_ndod || 'NA';
+    this.market_segment = data?.market_segment || 'NA';
+    this.pnr = data?.pnr || 'NA';
+    this.region = data?.region || 'NA';
   }
 
 }

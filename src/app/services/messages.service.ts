@@ -328,7 +328,6 @@ export class MessagesService {
 }
    */
   sendEventErrorGa4(messageError, code, dataError,subFunnelName?) {
-    debugger
     let error = dataError.error
     if(!error){
       error = {
