@@ -52,7 +52,6 @@ export interface KioskPropertiesGA4Int extends EventGA4Int{
     storefront?: string;
     page_location?: string;
     kiosk_id?: string;
-    page_title?: string;
     page_referrer?: string;
     screen_resolution?: string;
     language?: string;

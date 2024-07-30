@@ -232,16 +232,7 @@ export class LookUpPnrService {
         break;
       case 'PAS':
         const scanPassport: ScanPassportG4Int = {
-          sub_funnel_name: this._urlService.subFunnelName,
-          /* visa_req: "True",// Valor de ejemplo.
-          resid_req: "True", // Valor de ejemplo.
-          returndate_req: "True",// Valor de ejemplo.
-          addressdest_req: "True",
-          emergency_contact_req: "True",// Valor de ejemplo.
-          pass_ok: "True", // Valor de ejemplo.
-          visa_ok: "True",// Valor de ejemplo.
-          res_ok: "True",
-          success_type: "1",// Valor de ejemplo. */
+          sub_funnel_name: 'reservation_status',
         }
 
         this._ga4Service.sendPassportScanEvent(scanPassport);

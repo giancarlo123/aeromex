@@ -10,32 +10,32 @@ const routes: Routes = [
   {
     path: 'iropsView',
     component: IropsComponent,
-    data: { title: 'reservation_status_delay, TODO: reservation_status_canceled' }
+    data: { subFunnel: 'reservation_status_delay' }
   },
   {
     path: 'newFlight',
     component: NewFlightComponent,
-    data: { title: 'SR_select_day, TODO: SR_calendar' }
+    data: { subFunnel: 'SR_select_day' }
   },
   {
     path: 'wrapperIrops',
     component: WrapperIropsComponent,
-    data: { title: '' }
+    data: { subFunnel: '' }
   },
   {
     path: 'selectNewFlight',
     component: SelectNewFlightComponent,
-    data: { title: 'SR_select_flight, TODO: SR_unavailable_flights' }
+    data: { subFunnel: 'SR_select_flight' }
   },
   {
     path: 'reviewConfirm',
     component: ReviewConfirmComponent,
-    data: { title: 'SR_confirm_flight' }
+    data: { subFunnel: 'SR_confirm_flight' }
   },
   {
     path: 'confirmation',
     component: ConfirmationComponent,
-    data: { title: 'SR_successful_flightchange' }
+    data: { subFunnel: 'SR_successful_flightchange' }
   }
 ];
 

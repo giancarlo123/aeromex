@@ -19,6 +19,9 @@ import { GoogleTagManagerService } from 'angular-google-tag-manager'
 import { Observable, Subject } from 'rxjs'
 import { GlobalsService } from './globals.service'
 import { parseDateFormat } from '@app/utils'
+import { CussService } from './cuss.service'
+import { TranslateService } from '@ngx-translate/core'
+import { UrlService } from './url.service'
 
 type typeDate = 'departure' | 'arrival'
 @Injectable({
@@ -30,6 +33,9 @@ export class Ga4Service {
   constructor(
     private _googleTagManager: GoogleTagManagerService,
     private _serviceGlobal: GlobalsService,
+    private _cussService: CussService,
+    private _translateService: TranslateService,
+    private _urlService: UrlService
   ) {}
 
   //#region Functions Internals
@@ -61,7 +67,8 @@ export class Ga4Service {
   }
 
   sendPrintingBPEvent(data: PrintEventGA4Int) {
-    const printingBPEvent = new PrintingBPGa4(data)
+    const flightDataGa4: FlightDataInt  = this.getFlightDataGa4();
+    const printingBPEvent = new PrintingBPGa4({ ...data, ...flightDataGa4 });
     this.sendEvent(printingBPEvent)
   }
 
@@ -73,7 +80,7 @@ export class Ga4Service {
 
   sendDestinationEvent(data: DestinationGA4Int) {
     const flightDataGa4: FlightDataInt  = this.getFlightDataGa4();
-    const destinationEvent = new DestinationGa4({...data,...flightDataGa4});
+    const destinationEvent = new DestinationGa4({ ...data, ...flightDataGa4 });
     this.sendEvent(destinationEvent)
   }
 
@@ -83,8 +90,25 @@ export class Ga4Service {
   }
 
   sendKioskPropertiesEvent(data: KioskPropertiesGA4Int) {
-    const kioskEvent = new KioskPropertiesGa4(data)
-    this.sendEvent(kioskEvent)
+    const userPropData = this.getDataUserProperties();
+    const kioskEvent = new KioskPropertiesGa4({ ...data, ...userPropData });
+    this.sendEvent(kioskEvent);
+  }
+
+  getDataUserProperties() {
+    const kioskId = this._cussService.KioskID;
+    const storef = this._translateService.currentLang.toLowerCase();
+    const language = this._serviceGlobal.languageSelected;
+    const beforeUrl = this._urlService.beforeUrl;
+
+    const userPropertiesData: KioskPropertiesGA4Int = {
+      kiosk_id: kioskId,
+      language: language.text,
+      storefront: storef,
+      page_referrer: beforeUrl
+    };
+
+    return userPropertiesData;
   }
 
   getFlightDataGa4() {

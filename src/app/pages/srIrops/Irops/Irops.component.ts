@@ -9,6 +9,9 @@ import { IropsService } from '@app/services/irops.service';
 import { SeatsService } from '@app/services/seats.service';
 import { MessagesService } from '@app/services/messages.service';
 import { ErrorInt } from '@interfaces/'
+import { KioskPropertiesGA4Int } from '@app/interfaces/ga4.interface';
+import { UrlService } from '@app/services/url.service';
+import { Ga4Service } from '@app/services/ga4.service ';
 
 @Component({
   selector: 'app-Irops',
@@ -49,6 +52,8 @@ export class IropsComponent implements OnInit {
     private _iropsServ: IropsService,
     private seatsServ: SeatsService,
     private messages: MessagesService,
+    private _urlService: UrlService,
+    private _ga4Service: Ga4Service
   ) { }
 
   ngOnInit() {
@@ -62,7 +67,19 @@ export class IropsComponent implements OnInit {
     this.segmentCanceled();
     if (!this.segCancel) {
       this.segmentsAfected();
+      this._urlService.subFunnelName = 'reservation_status_delay';
+    } else {
+      this._urlService.subFunnelName = 'reservation_status_canceled';
     }
+
+    const userPropertiesModal: KioskPropertiesGA4Int = {
+      page_location: this._urlService.currentUrl,
+      page_referrer: this._urlService.beforeUrl,
+      screen_resolution: '1280x1024',
+      sub_funnel_name: this._urlService.subFunnelName
+    };
+
+    this._ga4Service.sendKioskPropertiesEvent(userPropertiesModal);
   }
 
   segmentCanceled() {
