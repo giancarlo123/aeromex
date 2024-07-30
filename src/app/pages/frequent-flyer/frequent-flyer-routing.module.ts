@@ -7,12 +7,12 @@ const routes: Routes = [
   {
     path: '',
     component: FrequentFlyerComponent,
-    data: { title: 'add_FFN' }
+    data: { subFunnel: 'add_FFN' }
   },
   {
     path: 'detail',
     component: FrequentFlyerDetailComponent,
-    data: { title: 'add_user_FFN' }
+    data: { subFunnel: 'add_user_FFN' }
   }
 ];
 

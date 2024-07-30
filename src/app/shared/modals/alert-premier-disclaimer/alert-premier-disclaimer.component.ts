@@ -37,7 +37,6 @@ export class AlertPremierDisclaimerComponent implements OnInit {
     if (this.options.buyMoreBags) {
       const userPropertiesModal: KioskPropertiesGA4Int = {
         page_location: this._urlService.currentUrl,
-        page_title: this._urlService.currentTitle,
         page_referrer: this._urlService.beforeUrl,
         screen_resolution: '1280x1024',
         sub_funnel_name: 'modal_premierluggage'

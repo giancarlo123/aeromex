@@ -15,52 +15,52 @@ const routes: Routes = [
   {
     path: 'bagSelection',
     component: BagSelectionComponent,
-    data: { title: 'select_luggage' }
+    data: { subFunnel: 'select_luggage' }
   },
   {
     path: 'printBagTagConfirm',
     component: BagTagPrintingConfirmComponent,
-    data: { title: '' }
+    data: { subFunnel: '' }
   },
   {
     path: 'luggageWeighing',
     component: LuggageWeighingComponent,
-    data: { title: 'weigh_luggage' }
+    data: { subFunnel: 'weigh_luggage' }
   },
   {
     path: 'print-bagtag',
     component: PrintBagTagComponent,
-    data: { title: 'printing_bagtag' }
+    data: { subFunnel: 'printing_bagtag' }
   },
   {
     path: 'luggage-rules',
     component: LuggageRulesComponent,
-    data: { title: '' }
+    data: { subFunnel: '' }
   },
   {
     path: 'bagsDropOffResult',
     component: BagsDropOffResultComponent,
-    data: { title: 'successful_baggagedrop' }
+    data: { subFunnel: 'successful_baggagedrop' }
   },
   {
     path: 'bagsCarryoOnDropOffResult',
     component: BagsCarryOnDropOffComponent,
-    data: { title: 'successful_baggagedrop_tocarryon' }
+    data: { subFunnel: 'successful_baggagedrop_tocarryon' }
   },
   {
     path: 'bagsPremier',
     component: PremierComponent,
-    data: { title: 'select_premierluggage' }
+    data: { subFunnel: 'select_premierluggage' }
   },
   {
     path: 'bagSelectionCarryon',
     component: BagSelectionCarryonComponent,
-    data: { title: 'select_carryon' }
+    data: { subFunnel: 'select_carryon' }
   },
   {
     path: 'luggageWeighingCarryOn',
     component: LuggageWeighingCarryOnComponent,
-    data: { title: 'weigh_carryon' }
+    data: { subFunnel: 'weigh_carryon' }
   }
 ];
 

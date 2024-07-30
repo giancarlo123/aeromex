@@ -15,55 +15,55 @@ const routes: Routes = [
   {
     path: 'contactInformation',
     component: ContactInformationComponent,
-    data: { title: 'contactinformation' }
+    data: { subFunnel: 'contactinformation' }
   },
   {
     path: 'destinationAddress',
     component: DestinationAddressComponent,
-    data: { title: 'destination_adress' }
+    data: { subFunnel: 'destination_adress' }
   },
   {
     path: 'residence',
     component: ResidenceComponent,
-    data: { title: 'residence' }
+    data: { subFunnel: 'residence' }
   },
   {
     path: 'passport',
     component: PassportComponent,
-    data: { title: 'passport_docv' }
+    data: { subFunnel: 'passport_docv' }
   },
   {
     path: 'scanPassport',
     component: ScanpassportComponent,
-    data: { title: 'passport_scan' }
+    data: { subFunnel: 'passport_scan' }
   },
   {
     path: 'visa',
     component: VisaComponent,
-    data: { title: 'visa_information' }
+    data: { subFunnel: 'visa_information' }
   }
   ,
   {
     path: 'timatic',
     component: TimaticComponent,
-    data: { title: 'stay_information' }
+    data: { subFunnel: 'stay_information' }
   }
   ,
   {
     path: 'emergency-contact',
     component: EmergencyContactComponent,
-    data: { title: 'emergency_contact' }
+    data: { subFunnel: 'emergency_contact' }
   },
   {
     path: 'usPerson/formUsPerson',
     component: UsPersonFormComponent,
-    data: { title: '' }
+    data: { subFunnel: '' }
   }
   ,
   {
     path: 'usPerson/questionUsPerson',
     component: UsPersonQuestionComponent,
-    data: { title: '' }
+    data: { subFunnel: '' }
   }
 ];
 

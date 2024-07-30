@@ -29,7 +29,6 @@ export class LanguagesModalComponent implements OnInit {
   ngOnInit(): void {
     const userPropertiesModal: KioskPropertiesGA4Int = {
       page_location: this._urlService.currentUrl || '/',
-      page_title: this._urlService.currentTitle || 'Home',
       page_referrer: this._urlService.beforeUrl,
       screen_resolution: '1280x1024',
       sub_funnel_name: 'languages'
