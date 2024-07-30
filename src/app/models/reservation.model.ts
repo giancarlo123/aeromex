@@ -76,9 +76,9 @@ export class Reservation {
   get marketNdod() {
     let marketNdOd;
     marketNdOd = this.segments.map(x=>{
-      return `${x.departureAirport}${x.arrivalAirport}`
+      return x.departureAirport < x.arrivalAirport ? `${x.departureAirport}${x.arrivalAirport}` : `${x.arrivalAirport}${x.departureAirport}`;
     });
-    return marketNdOd.sort().join('-');
+    return marketNdOd.join('-');
   }
 
   /**
