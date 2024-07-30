@@ -17,6 +17,8 @@ import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import { TimerEnum } from '@app/enums/timer.enum';
 import { CodesErrorDestination } from '@app/enums/errors.enum';
 import {messageParamsGeneric} from "@app/utils";
+import { Ga4Service } from '@app/services/ga4.service ';
+import { DestinationGA4Int } from '@app/interfaces/ga4.interface';
 
 @Component({
   standalone: true,
@@ -56,7 +58,8 @@ export class FindByDestinationComponent implements OnInit, OnDestroy {
     private _apiService: ApiService,
     private _globalService: GlobalsService,
     private _keyboardServ: AmKeyboardService,
-    private _lookUpPnrService: LookUpPnrService
+    private _lookUpPnrService: LookUpPnrService,
+    private _ga4Service: Ga4Service,
   ) { }
 
   ngOnInit(): void {
@@ -104,6 +107,12 @@ export class FindByDestinationComponent implements OnInit, OnDestroy {
     this.isSelectAirport = true;
     this.pnrValue = airport.code;
     this.selectedAirport = airport;
+    const destinationGA4Int: DestinationGA4Int = {
+      eticket: 'NA',
+      sub_funnel_name: 'destination_lookup_2',
+      destination: this.pnrValue
+    }
+    this._ga4Service.sendDestinationITAEvent(destinationGA4Int);
     setTimeout(() => {
       const firstNameCmp = document.getElementById('firstName');
       if (firstNameCmp)

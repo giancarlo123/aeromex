@@ -30,10 +30,10 @@ export class LookUpPnrService {
   showModalIrops = false;
   isCert = environment.isCert
   subFunnelNameError = {
-    'PAS': 'unsuccessful_looup_passport',
-    'DES': 'unsuccessful_looup_destination',
-    'PAA': 'unsuccessful_looup_pasboard',
-    'PNR': 'unsuccessful_looup_pnr',
+    'PAS': 'unsuccessful_lookup_passport',
+    'DES': 'unsuccessful_lookup_destination',
+    'PAA': 'unsuccessful_lookup_pasboard',
+    'PNR': 'unsuccessful_lookup_pnr',
     'SR': 'NA'
   }
 
@@ -123,7 +123,7 @@ export class LookUpPnrService {
           backGroundButton: 'search-bg',
           fontWeightTitleError: '600',
           sizeModal: 'sd'
-        }, this.subFunnelNameError[origin])
+        })
     } else if (this.isCodeErrorDestination(error?.error?.code)) {
       this._message.printErrorCard(TypesErrors.DEST_SEARCH_FAIL, error?.error);
       this._message.errorMessageDestination({ error }, this.subFunnelNameError[origin])
@@ -142,7 +142,7 @@ export class LookUpPnrService {
           backGroundButton: 'search-bg',
           fontWeightTitleError: '600',
           sizeModal: 'sd'
-        }, this.subFunnelNameError[origin])
+        })
     }
     this.saveSessionLookUpPnrFullStory(pnr, origin, 'ERROR');
   }
