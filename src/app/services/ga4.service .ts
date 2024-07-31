@@ -84,6 +84,11 @@ export class Ga4Service {
     this.sendEvent(destinationEvent)
   }
 
+  sendDestinationITAEvent(data: DestinationGA4Int) {
+    const destinationEvent = new DestinationGa4(data);
+    this.sendEvent(destinationEvent)
+  }
+
   sendKioskPropertiesEvent(data: KioskPropertiesGA4Int) {
     const userPropData = this.getDataUserProperties();
     const kioskEvent = new KioskPropertiesGa4({ ...data, ...userPropData });
@@ -107,8 +112,8 @@ export class Ga4Service {
   }
 
   getFlightDataGa4() {
-    const reservation: Reservation = this._serviceGlobal.getReservation()
-    const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()
+    const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a,b)=> a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1: 0);
+    const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
 
     const flightDataGa4: FlightDataInt = {
       outbound_departure_date: this.getOutboundDate(reservations),

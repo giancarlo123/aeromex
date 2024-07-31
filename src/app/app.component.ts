@@ -41,6 +41,7 @@ export class AppComponent implements OnInit, OnDestroy {
     private _urlService: UrlService,
     private _cloudsService: CloudsService,
     private _ga4Service: Ga4Service,
+    private activatedRoute: ActivatedRoute,
   ) {
     const idByURL = this.getKioskIDByURL();
     if (idByURL) {
@@ -89,6 +90,13 @@ export class AppComponent implements OnInit, OnDestroy {
     /*this._cloudsService.cloudLoading$.subscribe(showCloud => {
       this.showLoading = showCloud;
     });*/
+  }
+
+  private getRouteTitle(route: ActivatedRoute): string | undefined {
+    while (route.firstChild) {
+      route = route.firstChild;
+    }
+    return route.snapshot.data['title'];
   }
 
   loadLoyaltyPrograms() {
