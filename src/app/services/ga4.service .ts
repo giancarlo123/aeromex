@@ -120,8 +120,8 @@ export class Ga4Service {
   }
 
   getFlightDataGa4() {
-    const reservation: Reservation = this._serviceGlobal.getReservation()
-    const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()
+    const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a,b)=> a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1: 0);
+    const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
 
     const flightDataGa4: FlightDataInt = {
       outbound_departure_date: this.getOutboundDate(reservations),
