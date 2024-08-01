@@ -2,10 +2,10 @@
     [showShortIcon]="true"
     [showStartOver]="true"
 ></app-navbar>
-<div
-class="PrintBagTag d-flex flex-column text-center"
-appAmInactive="xxl"
->
+  <div
+    class="PrintBagTag d-flex flex-column text-center"
+    appAmInactive="xxl"
+  >
     <div class="PrintBagTag-title row w-100">
 
         <span class="fs-85px" *ngIf="printingTag">
@@ -32,7 +32,7 @@ appAmInactive="xxl"
     </div>
     <div class="PrintBagTag-descriptionBag row w-100">
         <span class="PrintBagTag-textDescription">
-            <span class="fs-45px d-flex gap-2">
+            <span class="PrintBagTag-texts fs-45px d-flex justify-content-center gap-2">
                 <b class="PrintBagTag-displayName">{{ passenger.displayName }}</b> 
                 {{'printBagTag.description' | translate: { countBag: countBag, totalBags: totalBags} }}
             </span>

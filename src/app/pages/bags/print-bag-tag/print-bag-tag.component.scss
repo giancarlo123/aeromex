@@ -1,6 +1,11 @@
 @import "variables";
+
+.PrintBagTag {
+  padding: 0 80px;
+}
+
 .PrintBagTag-title {
-    color: #FFF;
+    color: $white;
     height: 86px;
     margin-top: 59px;
 }
@@ -11,7 +16,7 @@
     margin-top: 59px;
   div {
     border-radius: 15px;
-    border: 9px solid #007cc2;
+    border: 9px solid $blue-light;
     height: 396px;
     overflow: hidden;
     position: relative;
@@ -61,7 +66,7 @@
 
 .PrintBagTag-descriptionBag {
     align-self: center;
-    color: #FFF;
+    color: $white;
     display: flex;
     margin-top: 20px;
 }
@@ -71,6 +76,10 @@
     display: flex;
     flex-direction: column;
     gap: 15px;
+}
+
+.PrintBagTag-texts {
+  width: 1080px;
 }
 
 .PrintBagTag-displayName{

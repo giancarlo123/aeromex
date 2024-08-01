@@ -494,9 +494,9 @@
     "passengerButton": {
       "check_in_complete": "Check-in Completo",
       "minor": "Menor",
-      "bag_document": "Equipaje documentado",
+      "bag_document": "Equipaje por documentar",
       "bag_document2": "maleta(s) documentada(s)",
-      "no_bag_document": "Sin equipaje documentado",
+      "no_bag_document": "Sin equipaje por documentar",
       "not_eligible": "No elegible para hacer check-in en quiosco\nPor favor acude con un agente en el mostrador",
       "premiere": "Premiere",
       "am_plus": "AM Plus",
@@ -859,6 +859,18 @@
       "fri": "Vie.",
       "sat": "Sab.",
       "sun": "Dom."
+    },
+    "selectNewFlight": {
+      "selectFlight": "Elige tu nuevo vuelo",
+      "withNoCost": "Sin Costo",
+      "selected": "Seleccionado"
+    },
+    "noFlightsAvailable": {
+      "title": "¡Oh, no! No hay vuelos disponibles para este día",
+      "selectAnother": "Por favor, selecciona otra fecha para este vuelo",
+      "departure": "Saliendo",
+      "return": "Regresar a Check-in",
+      "changeDate": "Cambiar fecha"
     },
     "reviewConfirm": {
       "checkConfirm": "Revisar y confirmar",

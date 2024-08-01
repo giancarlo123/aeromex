@@ -108,6 +108,32 @@
               "vendorChunk": true,
               "namedChunks": true
             },
+            "dev": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "4mb",
+                  "maximumError": "8mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2Mb",
+                  "maximumError": "4Mb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.dev.ts"
+                }
+              ],
+              "buildOptimizer": true,
+              "outputHashing": "all",
+              "sourceMap": true,
+              "optimization": true,
+              "vendorChunk": true,
+              "namedChunks": true
+            },
             "rc": {
               "budgets": [
                 {

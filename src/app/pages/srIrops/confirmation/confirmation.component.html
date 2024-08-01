@@ -2,7 +2,7 @@
   [showStartOver]="true"
   [showShortIcon]="true"
 ></app-navbar>
-<div class="Confirmation">
+<div class="Confirmation" appAmInactive="xl">
   <div class="Confirmation-header">
     <div class="Confirmation-image">
       <app-am-image
@@ -42,7 +42,7 @@
     <div class="Confirmation-separator"></div>
     <div class="Confirmation-boarding">
       <span class="fs-24px lh-34px fw-regular">{{ 'srIrops.confirmation.boarding' | translate }}</span>
-      <span class="fs-42px lh-52px fw-medium-x text-am-white">{{ arrivalDateTime | date:'H:mm' }}</span>
+      <span class="fs-42px lh-52px fw-medium-x text-am-white">{{ bordingTime.toDate() | date:'H:mm' }}</span>
     </div>
   </div>
   <div class="Confirmation-itinerary">
@@ -54,6 +54,7 @@
 </div>
 <app-am-footer
   (continue)="onContinue()"
+  [isDisbaleContinue]="submitContinue"
   [showContinue]="true"
   textContinue="footer.Check-in"
   [continueFullSize]="true"

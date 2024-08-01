@@ -21,8 +21,9 @@ export class BannerIropsViewComponent implements OnInit {
   }
 
   onChangeFlight() {
-    this._iropsServ.urlOrigin = 'sr-inicio';
-    this._router.navigate(['/srIrops/wrapperIrops']);
+    //this._iropsServ.urlOrigin = 'sr-inicio';
+    //this._router.navigate(['/srIrops/wrapperIrops']);
+    this._router.navigate(['/srIrops/newFlight']);
   }
 
 }
