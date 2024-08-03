@@ -118,17 +118,12 @@ export class FlightInfoComponent implements OnInit {
       this.nameImage = arrival.code; /* + '_large' */
       let foudDestination = Destinations.findDestination(arrival.code);
       this.loadImage(foudDestination);
-
-      this.flight = `${this.flightSummary.flightNumber}`
       this.showMessageGroudAndTSA()
-      this.boarding = this.flightSummary.boardingTime;
     }
+    this.flight = `${this.flightSummary.flightNumber}`
+    this.boarding = this.flightSummary.boardingTime;
     this.departureDateTime = this.flightSummary.departureDateTime;
     this.status = this.flightSummary.flightStatus.replace('_', ' ')
-
-    // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
-
-    // this.selectedTrip.segment.stops.length > 0
     setTimeout(() => {
       this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary);
       this.hasFlightStatus = this.flightStatus;
