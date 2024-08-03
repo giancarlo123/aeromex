@@ -9,3 +9,4 @@ export * from './reservation.model';
 export * from './value-clock-model.model';
 export * from './flight-summary.model'
 export * from './internationFlow.model'
+export * from './ga4/index'

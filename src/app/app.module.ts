@@ -25,6 +25,7 @@ import localeJa from '@angular/common/locales/ja';
 import localeKr from '@angular/common/locales/ko';
 import localePt from '@angular/common/locales/pt';
 import localeZh from '@angular/common/locales/zh';
+import { GoogleTagManagerModule } from 'angular-google-tag-manager';
 
 
 // Aquí registras los datos de localización para español
@@ -57,7 +58,10 @@ registerLocaleData(localeZh);
                     deps: [HttpClient]
                 }
             }
-        )
+        ),
+        GoogleTagManagerModule.forRoot({
+            id: 'GTM-5B53Z5QG',
+          })
     ],
     providers: [
       { provide: HTTP_INTERCEPTORS, useClass: ApiInterceptor, multi: true },
