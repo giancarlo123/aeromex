@@ -3,6 +3,9 @@ import { NgbActiveModal, ModalDismissReasons, NgbModal, NgbModalOptions } from '
 import {LanguagesInt} from '@interfaces/';
 import { BehaviorSubject } from 'rxjs';
 import { GlobalsService } from '@app/services/globals.service';
+import { Ga4Service } from '@app/services/ga4.service ';
+import { UrlService } from '@app/services/url.service';
+import { KioskPropertiesGA4Int } from '@app/interfaces/ga4.interface';
 
 @Component({
   selector: 'app-languages-modal',
@@ -18,11 +21,22 @@ export class LanguagesModalComponent implements OnInit {
   constructor(
     private modalService: NgbModal,
     public modal: NgbActiveModal,
-    private _globalService: GlobalsService
+    private _globalService: GlobalsService,
+    private _ga4Service: Ga4Service,
+    private _urlService: UrlService
   ) { }
 
   ngOnInit(): void {
+    const userPropertiesModal: KioskPropertiesGA4Int = {
+      page_location: this._urlService.currentUrl || '/',
+      page_referrer: this._urlService.beforeUrl,
+      screen_resolution: '1280x1024',
+      sub_funnel_name: 'languages'
+    };
+
+    this._ga4Service.sendKioskPropertiesEvent(userPropertiesModal);
   }
+
   open(content: any): void {
     this.modalService.open(content, {ariaLabelledBy: 'modal-basic-title'}).result.then((result) => {
       this.closeResult = `Closed with: ${result}`;

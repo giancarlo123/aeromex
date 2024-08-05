@@ -19,6 +19,7 @@ import {AdminService} from "@services/admin.service";
 import {PnrLookUpMapper} from "@app/mappers";
 import { Ga4Service } from '@app/services/ga4.service ';
 import { PrintEventGA4Int } from '@app/interfaces/ga4.interface';
+import { UrlService } from '@app/services/url.service';
 
 @Component({
   standalone: true,
@@ -52,6 +53,7 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   interval;
   weatherInformation:InfoWeatherInt = null;
   skyPriority: boolean = false;
+  numBoardingPassPrint: number = 0;
   //#endregion Vars
 
 
@@ -64,7 +66,8 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
     private ATBDevice: ATBPrinterDeviceService,
     private message: MessagesService,
     private _admin: AdminService,
-    private _ga4Service: Ga4Service
+    private _ga4Service: Ga4Service,
+    private urlService: UrlService,
   ) { }
 
   ngOnInit() {
@@ -95,6 +98,11 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       this.ATBDevice.load(this.dataBoardingPass.pectab);
       this.ATBDevice.print(this.dataBoardingPass.value);
       this.printBoardinPasses();
+
+      // setTimeout(() => {
+      //   this.ATBDevice.listen$.complete()
+      //   this.ATBDevice.isComplete = true;
+      // }, 4000)
       console.log("[isOK]", this.ATBDevice.isOK())
       if(this.dataBoardingPass.weatherInfo) {
         this.weatherInformation = PnrLookUpMapper.mapWeatherInfo(this.dataBoardingPass, this._globalService.getSelectedTrip())
@@ -224,15 +232,15 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   printBoardinPasses() {
     const sub = this.ATBDevice.listen().subscribe({
       next: (res) => {
+        this.numBoardingPassPrint = res.value.total;
         if (res.message === "ticketPrinted") {
-          this.boarginPassesInfo.currentNum = res.value.current;
-          /*GA4 notas para hugo
           const printEventGA4Int: PrintEventGA4Int = {
             num_boarding_pass_print: res.value.current,
-            ...this.reservation.getFlightDataGa4()
+            funnel_name: "KOS",
+            sub_funnel_name: 'printing_boardingpass'
           }
           this._ga4Service.sendPrintingBPEvent(printEventGA4Int);
-          */
+          this.boarginPassesInfo.currentNum = res.value.current;
         }
       },
       error: error => { },
@@ -244,6 +252,12 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
             this.interval = null;
           }
           setTimeout(()=> {
+            const printEventGA4Int: PrintEventGA4Int = {
+              num_boarding_pass_print: this.numBoardingPassPrint,
+              funnel_name: "KOS",
+              sub_funnel_name: 'successful_printing_boardingpass'
+            }
+            this._ga4Service.sendPrintingBPEvent(printEventGA4Int);
             this.apiLookupPNR(this.reservation.pnr);
           });
         },0 );

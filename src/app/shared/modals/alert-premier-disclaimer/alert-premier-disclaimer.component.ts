@@ -1,4 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { KioskPropertiesGA4Int } from '@app/interfaces/ga4.interface';
+import { Ga4Service } from '@app/services/ga4.service ';
+import { UrlService } from '@app/services/url.service';
 import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
@@ -19,6 +22,8 @@ export class AlertPremierDisclaimerComponent implements OnInit {
   
   constructor(
     public modal: NgbActiveModal,
+    private _urlService: UrlService,
+    private _ga4Service: Ga4Service
   ) { }
 
   ngOnInit(
@@ -28,6 +33,17 @@ export class AlertPremierDisclaimerComponent implements OnInit {
 
     this.title = `modalPremierDisclaimer.${ optionTitle }.title`;
     this.subtitle = `modalPremierDisclaimer.${ optionSubtitle }.subTitle`;
+
+    if (this.options.buyMoreBags) {
+      const userPropertiesModal: KioskPropertiesGA4Int = {
+        page_location: this._urlService.currentUrl,
+        page_referrer: this._urlService.beforeUrl,
+        screen_resolution: '1280x1024',
+        sub_funnel_name: 'modal_premierluggage'
+      };
+  
+      this._ga4Service.sendKioskPropertiesEvent(userPropertiesModal);
+    }
   }
   
   onClose() {

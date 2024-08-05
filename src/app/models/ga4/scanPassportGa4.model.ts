@@ -1,6 +1,6 @@
 import { FlightDataGa4 } from "./flightDataGa4.model";
 
-export class ScanPassportGa4 extends FlightDataGa4{
+export class ScanPassportGa4 extends FlightDataGa4 {
 
   visa_req: string;// Valor de ejemplo -> "True"
   resid_req: string; // Valor de ejemplo -> "True"
@@ -19,7 +19,7 @@ export class ScanPassportGa4 extends FlightDataGa4{
     super(data);
     this.event = 'scan_passport';
 
-    this.visa_req = data?.visa_req || 'False';
+    /* this.visa_req = data?.visa_req || 'False';
     this.resid_req = data?.resid_req || 'False';
     this.returndate_req = data?.returndate_req || 'False';
     this.addressdest_req = data?.addressdest_req || 'False';
@@ -30,7 +30,7 @@ export class ScanPassportGa4 extends FlightDataGa4{
     this.pass_ok = data?.pass_ok || 'False';
     this.visa_ok = data?.visa_ok || 'False';
     this.res_ok = data?.res_ok || 'False';
-    this.success_type = data?.success_type || 0;
+    this.success_type = data?.success_type || 0; */
   }
 
 }

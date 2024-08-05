@@ -1954,7 +1954,7 @@
     "require-from-string" "^2.0.2"
     "uri-js" "^4.2.2"
 
-"angular-google-tag-manager@^1.6.1":
+"angular-google-tag-manager@1.6.1":
   "integrity" "sha512-kaEw8WJ3GjhAJ5HpwME3vjh14BKJZJMylkBKfGxSEaqqpcbjv/p2EBba76rB5Xj5qoR1D+Ft1jipVvWW8PcbeA=="
   "resolved" "https://registry.npmjs.org/angular-google-tag-manager/-/angular-google-tag-manager-1.6.1.tgz"
   "version" "1.6.1"

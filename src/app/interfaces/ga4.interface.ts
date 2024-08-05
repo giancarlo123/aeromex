@@ -1,8 +1,8 @@
-export type Region = "CAM" | "USA" | "SUD" | "AFR" | "ASIEUR" | "CAN" | "CAR" | "ASI" | "AFR" | "OCE" | "PLA" | "LOC Y FRO";
+// export type Region = "CAM" | "USA" | "SUD" | "AFR" | "ASIEUR" | "CAN" | "CAR" | "ASI" | "AFR" | "OCE" | "PLA" | "LOC Y FRO";
 export type TripType = "OW" | "RT" | "MC";
 export type Zone = "INT" | "DOM";
 export type ErrorType = "Fatal" | "Error" | "warning";
-export type ErrorCategory = "Abort" | "Fix";
+export type ErrorCategory = "ABORT" | "FIX" | "CONTINUE";
 export type StatusCode = '500' | '400';
 
 export interface EventGA4Int{ 
@@ -23,15 +23,15 @@ export interface FlightDataInt extends EventGA4Int{
     market_ndod?: string;
     market_segment?: string;
     pnr?: string;
-    region?: Region;
-    zone: Zone;
+    region?: string;
+    zone?: Zone;
 }
 export interface PrintEventGA4Int extends FlightDataInt {
     num_boarding_pass_print?: number;
 }
 
 export interface DestinationGA4Int extends FlightDataInt {
-    eticket?: number;
+    eticket?: string;
 }
 
 export interface ScanBoardingPassGA4Int extends FlightDataInt {
@@ -56,7 +56,6 @@ export interface KioskPropertiesGA4Int extends EventGA4Int{
     storefront?: string;
     page_location?: string;
     kiosk_id?: string;
-    page_title?: string;
     page_referrer?: string;
     screen_resolution?: string;
     language?: string;

@@ -10,27 +10,33 @@ import { PaymentSuccessOverweightComponent } from './payment-success-overweight/
 const routes: Routes = [
   {
     path: 'paymentSelect',
-    component: PaymentSelectComponent
+    component: PaymentSelectComponent,
+    data: { subFunnel: 'select_payment' }
   },
   {
     path: 'editCart',
-    component: EditCartComponent
+    component: EditCartComponent,
+    data: { subFunnel: '' }
   },
   {
     path: 'payment',
-    component: PaymentComponent
+    component: PaymentComponent,
+    data: { subFunnel: 'introduce_payment' }
   },
   {
     path: 'payment-success',
-    component: PaymentSuccessComponent
+    component: PaymentSuccessComponent,
+    data: { subFunnel: 'successful_payment' }
   },
   {
     path: 'payment-success-overweight',
-    component: PaymentSuccessOverweightComponent
+    component: PaymentSuccessOverweightComponent,
+    data: { subFunnel: 'overweight_successful_payment' }
   },
   {
     path: 'payment-error',
-    component: PaymentErrorComponent
+    component: PaymentErrorComponent,
+    data: { subFunnel: 'unsuccessful_payment' }
   }
 
 ];

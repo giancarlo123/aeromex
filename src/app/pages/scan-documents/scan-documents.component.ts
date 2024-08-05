@@ -16,6 +16,9 @@ import {messageParamsGeneric, unsubscribe, validatePNR} from '@app/utils';
 import { LookUpPnrService } from '@app/services/look-up-pnr.service';
 import { AdminService } from '@app/services/admin.service';
 import { Reservation } from '@app/models';
+import { UrlService } from '@app/services/url.service';
+import { KioskPropertiesGA4Int } from '@app/interfaces/ga4.interface';
+import { Ga4Service } from '@app/services/ga4.service ';
 
 @Component({
   standalone: true,
@@ -46,13 +49,29 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     private _traslateService: TranslateService,
     private _apiService: ApiService,
     private _lookUpPnrService: LookUpPnrService,
-    private _adminService: AdminService
+    private _adminService: AdminService,
+    private _urlService: UrlService,
+    private _ga4Service: Ga4Service
   ) {
     this.typeDocument = activeRoute.snapshot.params.type;
+    
+    if (this.typeDocument === DocumentTypeScan.PASSPORT) {
+      _urlService.subFunnelName = 'passport_lookup';
+    } else {
+      _urlService.subFunnelName = 'QR_lookup';
+    }
   }
 
   ngOnInit(): void {
     this.initPage();
+    const userPropertiesModal: KioskPropertiesGA4Int = {
+      page_location: this._urlService.currentUrl,
+      page_referrer: this._urlService.beforeUrl,
+      screen_resolution: '1280x1024',
+      sub_funnel_name: this._urlService.subFunnelName
+    };
+
+    this._ga4Service.sendKioskPropertiesEvent(userPropertiesModal);
   }
 
   ngOnDestroy(): void {
@@ -84,6 +103,10 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     }
 
     if (this.typeDocument = DocumentTypeScan.PASSPORT) {
+       // DUMMY PASSPORT
+      setTimeout(() => {
+        this._passportReaderServ.readDummy();
+      }, 1000);
       const passportSub = this._passportReaderServ.listen().subscribe({
         next: (passportInfo) => { this.successReadPassport(passportInfo) },
         error: (error: ErrorInt) => {
@@ -109,6 +132,7 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
   successReadPassport(passportInfo: PassportInfoInt) {
     const firstName = passportInfo.firstName;
     const lastName = passportInfo.lastName
+
     if (!firstName || !lastName) {
       this._messages.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND });
       return;
