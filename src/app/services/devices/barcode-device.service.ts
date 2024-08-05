@@ -12,7 +12,9 @@ export class BarcodeDeviceService implements DeviceInt{
 
   device: Device;
   listen$: Subject<any> = new Subject<any>();
-  isComplete = false
+  isComplete = false;
+  timeoutId = undefined;
+
   constructor(
     private cussService: CussService,
     // private cloudServ: CloudsService
@@ -31,6 +33,10 @@ export class BarcodeDeviceService implements DeviceInt{
       this.device.disable()
       this.device.OnDeviceEvent = null;
     }
+
+    if(this.timeoutId){
+      clearTimeout(this.timeoutId)
+    }
   }
 
   enable(): void {
@@ -44,6 +50,14 @@ export class BarcodeDeviceService implements DeviceInt{
         console.error('[Error enable barcode]',error);
       }
     }
+  }
+
+  readDummy() {
+    this.timeoutId = setTimeout(() => {
+      console.log('ENTRO Dummy ScanBoarding');
+      
+      this.listen$.next('QSPJYN')
+    }, 1500);
   }
 
   listen(): Observable<any> {

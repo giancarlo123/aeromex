@@ -16,7 +16,7 @@ import { CussService } from './cuss.service';
 import { environment } from '@env/environment';
 import { ErrorInt } from '@app/interfaces';
 import { Ga4Service } from './ga4.service ';
-import { DestinationGA4Int, ScanPassportG4Int } from '@app/interfaces/ga4.interface';
+import { DestinationGA4Int, ScanBoardingPassGA4Int, ScanPassportG4Int } from '@app/interfaces/ga4.interface';
 import { UrlService } from './url.service';
 export type OriginLookUp = 'PAS' | 'DES' | 'PAA' | 'PNR' | 'SR' //PASAPORTE,DESTINO,PASE DE ABORDAR,POR PNR,
 @Injectable({
@@ -236,6 +236,13 @@ export class LookUpPnrService {
         }
 
         this._ga4Service.sendPassportScanEvent(scanPassport);
+        break;
+      case 'PAA':
+        const scanBoarding: ScanBoardingPassGA4Int = {
+          eticket: this.reservation.getEticketGa4,
+          sub_funnel_name: 'reservation_status'
+        }
+        this._ga4Service.sendScanBoardingPassEvent(scanBoarding);
         break;
       default:
         break;

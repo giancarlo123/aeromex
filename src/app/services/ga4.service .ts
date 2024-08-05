@@ -5,6 +5,7 @@ import {
   FlightDataInt,
   KioskPropertiesGA4Int,
   PrintEventGA4Int,
+  ScanBoardingPassGA4Int,
   ScanPassportG4Int,
 } from '@app/interfaces/ga4.interface'
 import {
@@ -13,6 +14,7 @@ import {
   KioskPropertiesGa4,
   PrintingBPGa4,
   Reservation,
+  ScanBoardingPassGa4,
   ScanPassportGa4,
 } from '@app/models'
 import { GoogleTagManagerService } from 'angular-google-tag-manager'
@@ -93,6 +95,12 @@ export class Ga4Service {
     const userPropData = this.getDataUserProperties();
     const kioskEvent = new KioskPropertiesGa4({ ...data, ...userPropData });
     this.sendEvent(kioskEvent);
+  }
+
+  sendScanBoardingPassEvent(data: ScanBoardingPassGA4Int) {
+    const flightDataGa4: FlightDataInt  = this.getFlightDataGa4();
+    const scanBoardingPassEvent = new ScanBoardingPassGa4({...data, ...flightDataGa4});
+    this.sendEvent(scanBoardingPassEvent);
   }
 
   getDataUserProperties() {

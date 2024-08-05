@@ -92,6 +92,8 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
   initDevice() {
     this._barcodeServ.enable();
     this._passportReaderServ.enable();
+    // DUMMY BOARDINGPASS
+    this._barcodeServ.readDummy();
     if (this.typeDocument = DocumentTypeScan.BOARDING_PASS) {
       const barcodeSub = this._barcodeServ.listen().subscribe({
         next: (pnr) => { this.successReadBarcode(pnr) },
@@ -104,9 +106,9 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
 
     if (this.typeDocument = DocumentTypeScan.PASSPORT) {
        // DUMMY PASSPORT
-      setTimeout(() => {
+      /* setTimeout(() => {
         this._passportReaderServ.readDummy();
-      }, 1000);
+      }, 1000); */
       const passportSub = this._passportReaderServ.listen().subscribe({
         next: (passportInfo) => { this.successReadPassport(passportInfo) },
         error: (error: ErrorInt) => {

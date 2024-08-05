@@ -6,7 +6,7 @@ export class ScanBoardingPassGa4 extends FlightDataGa4{
 
   constructor(data){
     super(data);
-    this.event = 'destination_lookup';
+    this.event = 'boarding_pass_print';
     this.eticket = data?.eticket || 0;
   }
 }
