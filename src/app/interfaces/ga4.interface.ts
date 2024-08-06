@@ -35,7 +35,6 @@ export interface DestinationGA4Int extends FlightDataInt {
 }
 
 export interface ScanBoardingPassGA4Int extends FlightDataInt {
-    eticket?: string;
 }
 
 export interface ScanPassportG4Int extends FlightDataInt {

@@ -239,7 +239,6 @@ export class LookUpPnrService {
         break;
       case 'PAA':
         const scanBoarding: ScanBoardingPassGA4Int = {
-          eticket: this.reservation.getEticketGa4,
           sub_funnel_name: 'reservation_status'
         }
         this._ga4Service.sendScanBoardingPassEvent(scanBoarding);
