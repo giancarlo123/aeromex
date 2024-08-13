@@ -118,6 +118,74 @@ export class CartService {
     });
   }
 
+  getItemsCart(){
+    const bagsToPay = this.getStackBagsToPay();
+    const seatsToPay = this.getStackSeatsToPay();
+    const bagsToPayCarryOn = this.getStackBagsToPayCarryOn();
+    const bagsExtraWeight = this.getStackBagsExtraWeight();
+
+    let itemsObject = {}
+     let itemsPaymentData  = [];
+    if(bagsToPay?.length > 0 ) {
+      bagsToPay.forEach(bags=> {
+        const {type,commercialName,currency} = bags;
+        itemsObject = {type: type,
+        commercialName: commercialName,
+        currency: currency,
+        quantity:bagsToPay.length,
+        item_category2:'luggage',
+        item_category3:'25kg'}
+       itemsPaymentData.push(itemsObject)
+      })
+    }
+    if( bagsExtraWeight?.length > 0) {
+      bagsExtraWeight.forEach(bagsExtraWeightItem => {
+        const {type,commercialName,currency} = bagsExtraWeightItem;
+        itemsObject = {
+          type: type,
+          commercialName: commercialName,
+          currency: currency,
+          quantity: bagsExtraWeight?.length + bagsToPayCarryOn?.length,
+          item_category2: 'overweight',
+          item_category3: commercialName?.substring(type.indexOf("OVERWEIGHT") + 1)
+        }
+       itemsPaymentData.push(itemsObject)
+      })
+
+    }
+    if( bagsToPayCarryOn?.length > 0) {
+      bagsToPayCarryOn.forEach(bagsToPayCarryOnItem => {
+        const {type,commercialName,currency} = bagsToPayCarryOnItem;
+        itemsObject = {
+          type: type,
+          commercialName: commercialName,
+          currency: currency,
+          quantity: bagsExtraWeight?.length + bagsToPayCarryOn?.length,
+          item_category2: 'overweight',
+          item_category3: commercialName?.substring(type.indexOf("OVERWEIGHT") + 1)
+        }
+       itemsPaymentData.push(itemsObject)
+      })
+
+    }
+    if(seatsToPay?.length > 0){ 
+      seatsToPay.forEach(seats=> {
+        const {type,currency} = seats;
+        itemsObject = {
+          type: type,
+          commercialName: '',
+          currency: currency,
+          quantity:seatsToPay?.length,
+          item_category2:'seat',
+          item_category3: type?.substring(type.indexOf("_") + 1)
+        }
+       itemsPaymentData.push(itemsObject)
+      })
+    }
+
+    return itemsPaymentData;
+  }
+
   getCart() {
     this.cart = { items: [], total: 0 };
     const bagsToPay = this.getStackBagsToPay();
@@ -179,7 +247,6 @@ export class CartService {
         currencyCode: this.cart?.currencyCode
       })
     }
-
     this.cart.items.map(x => this.cart.total += x.subtotal);
     return this.cart;
   }

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core'
 import {
   DestinationGA4Int,
+  EcommerceInt,
   ErrorGA4Int,
   FlightDataInt,
   KioskPropertiesGA4Int,
@@ -22,6 +23,10 @@ import { parseDateFormat } from '@app/utils'
 import { CussService } from './cuss.service'
 import { TranslateService } from '@ngx-translate/core'
 import { UrlService } from './url.service'
+import { EcommerceGa4 } from '@app/models/ga4/ecommerceGa4.model'
+import { PaymentGa4 } from '@app/models/ga4/paymentGa4.model'
+import { CartService } from './cart.service'
+import { PaymentService } from './payment.service'
 
 type typeDate = 'departure' | 'arrival'
 @Injectable({
@@ -35,7 +40,9 @@ export class Ga4Service {
     private _serviceGlobal: GlobalsService,
     private _cussService: CussService,
     private _translateService: TranslateService,
-    private _urlService: UrlService
+    private _urlService: UrlService,
+    private _cartService: CartService,
+    private _paymentServ: PaymentService
   ) {}
 
   //#region Functions Internals
@@ -95,6 +102,15 @@ export class Ga4Service {
     this.sendEvent(kioskEvent);
   }
 
+  sendPayemntEvent(subFunnelName: string) {
+     const flightDataGa4 = this.getEcommerceDataGa4(subFunnelName);
+     const itemsCart = this.getItemsCartGa4();
+     const  paymentGa4 =  new PaymentGa4({...flightDataGa4},itemsCart)
+     const kioskEvent = new EcommerceGa4('add_payment_info', {...paymentGa4.getPropertiesPayment()})
+
+     this.sendEvent(kioskEvent);
+  }
+
   getDataUserProperties() {
     const kioskId = this._cussService.KioskID;
     const storef = this._translateService.currentLang.toLowerCase();
@@ -127,12 +143,149 @@ export class Ga4Service {
       market_od: reservation.marketOd,
       market_ndod: reservation.marketNdod,
       market_segment: this.getMarketSegment(reservations),
-      region: reservation?.flightSummary?.regionKey,
+      region: '',
       pnr: reservation?.pnr,
     }
     console.log('[flightDataGa4]', flightDataGa4)
     return flightDataGa4
   }
+
+  getEcommerceDataGa4(subFunnelName: string) {
+    const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a,b)=> a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1: 0);
+    const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
+    const cart = this._cartService.getCart()
+    const paymentInfo = this._paymentServ.getPaymentInfo()
+    const stopsNumber = reservations[0]?.segments?.length - 1;
+    const cabin = reservations[0]?.flightSummary.bookingCabin;
+    const currency = cart.currencyCode;
+    const value = cart.total;
+    const bankId = paymentInfo?.cartInfo?.cardType == 'AMEX' ? 'AX' : 'MC';
+    const getCabin = this.getCabin(cabin);
+
+    const ecommerceDataGa4: EcommerceInt = {
+      adults:reservation.getNumberAdults,
+      childs: reservation.getNumberChilds,
+      infants: reservation.getNumberInfant,
+      adult_minor: reservation.getNumberAdultMinor,
+      stops_number: stopsNumber,
+      cabin: getCabin,
+      currency: currency,
+      class: reservation.getBookingClass,
+      value: value,
+      card_type: paymentInfo?.cartInfo?.cardType,
+      sub_funnel_name: subFunnelName,
+      share_brand: paymentInfo?.autInfo?.supplierId,
+      bank_id: bankId,
+      fop_type: 'Cash',
+      dtd: reservation.getDtd,
+      payment_type: 'Credit Card',
+      installments: 0,
+      outbound_departure_date: this.getOutboundDate(reservations),
+      inbound_departure_date: this.getInboundDate(reservations),
+      outbound_arrival_date: this.getOutboundDate(reservations, 'arrival'),
+      inbound_arrival_date: this.getInboundDate(reservations, 'arrival'),
+      origin: reservation?.flightSummary?.departureAirport,
+      destination: reservation?.flightSummary?.arrivalAirport,
+      zone: reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT',
+      trip_type: reservation?.getTripType,
+      market_od: reservation.marketOd,
+      market_ndod: reservation.marketNdod,
+      market_segment: this.getMarketSegment(reservations),
+      region: '',
+    }
+    
+    return ecommerceDataGa4
+  }
+
+  getItemsCartGa4(){
+    const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a,b)=> a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1: 0);
+    const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
+    const zone = reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT';
+    const cabin = reservations[0]?.flightSummary?.bookingCabin;
+    const brandedFare = reservation?.flightSummary?.fareFamily;
+    const aircraftType = reservation?.flightSummary?.segments?._collection[0]?.segment?.aircraftType;
+    const aircraftSubfleet = `AM${aircraftType}`;
+    const flightTime = this.getFlightTime(reservation?.flightSummary?.flightHours,reservation?.flightSummary?.flightMinutes)
+    const ms = this.getMS(reservations)
+    const flighTimeDep = parseDateFormat(reservation.flightSummary.departureDateTime,'YYYYMMDD hh:mm:ss')
+    const itemsCart = this._cartService.getItemsCart()
+    const itemListName = reservation?.flightSummary?.itineraryPartType.toLowerCase();
+    const itemList =  `${itemListName}|ancilliaries`
+    let itemsPaymentData  = [];
+    let itemPayment = {};
+    
+   itemsCart.forEach((element,i) => {
+    
+       itemPayment = {
+        item_name: reservation?.getItemName,
+        coupon: 'NA',
+        discount: 0,
+        item_brand:'AM',
+        item_category: 'ancilliary',
+        item_category2: element.item_category2,
+        item_category3: element.item_category3,
+        item_list_name: itemList,
+        item_affiliation: 'AM',
+        price: element.currency.total,
+        quantity: element.quantity,
+        index: i,
+        market_ndod_item: reservation.marketNdodItem,
+        market_od_item: reservation?.getItemName,
+        market_segment_item: this.getMarketSegment(reservations),
+        zone_item: zone,
+        region_item: '',
+        flight_time_dep: flighTimeDep,
+        flight_time: flightTime,
+        branded_fare: brandedFare,
+        upsell_amount: 0,
+        outbound_departure_date_item:this.getOutboundDate(reservations), 
+        inbound_departure_date_item:this.getInboundDate(reservations), 
+        fop_type_item:'Cash',
+        airport_tax: 0, 
+        aircraft_type: aircraftType, 
+        aircraft_subfleet: aircraftSubfleet, 
+        ap_item: '0 a 2', 
+        ms_item:ms, 
+        cabin_item: this.getCabin(cabin), 
+        class_item: reservation.getBookingClass, 
+       }
+     itemsPaymentData.push(itemPayment)
+   })
+    return itemsPaymentData
+  }
+
+  getCabin(fare) {
+    if(fare == 'J' || fare== 'Y'){
+      return fare
+    }else {
+      return 'NA'
+    }
+  }
+
+  getFlightTime(hours,minutes){
+    let time = ''
+    if(hours > 9) {
+      time = `${hours}:${minutes}:00`
+    }else {
+      time = `0${hours}:${minutes}:00`
+    }
+    return time;
+  }
+
+
+   getMS(reservations: Reservation[]){
+    let ms = 0;
+    if(reservations[0]?.flightItineraryType == 'ROUNDTRIP'){
+      const outDateTime = new Date(this._serviceGlobal?.pnrLookUpApi?.legs?._collection[0]?.segments?._collection[0]?.segment?.departureDateTime).getTime();
+      const backDateTime = new Date(this._serviceGlobal?.pnrLookUpApi?.legs?._collection[1]?.segments?._collection[0]?.segment?.departureDateTime).getTime();
+      const diffTime = Math.abs(backDateTime - outDateTime);
+      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+      ms = diffDays
+    }
+    return ms;
+  }
+
+  
 
   getMarketSegment(reservations: Reservation[]) {
     return reservations
