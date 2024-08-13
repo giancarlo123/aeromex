@@ -4,6 +4,7 @@ import {
   ErrorGA4Int,
   FlightDataInt,
   KioskPropertiesGA4Int,
+  PnrLookupGA4Int,
   PrintEventGA4Int,
   ScanBoardingPassGA4Int,
   ScanPassportG4Int,
@@ -12,6 +13,7 @@ import {
   DestinationGa4,
   ErrorGA4,
   KioskPropertiesGa4,
+  PnrLookUpGa4,
   PrintingBPGa4,
   Reservation,
   ScanBoardingPassGa4,
@@ -89,6 +91,12 @@ export class Ga4Service {
   sendDestinationITAEvent(data: DestinationGA4Int) {
     const destinationEvent = new DestinationGa4(data);
     this.sendEvent(destinationEvent)
+  }
+
+  sendPnrLookUpEvent(data: PnrLookupGA4Int) {
+    const flightDataGa4: FlightDataInt  = this.getFlightDataGa4();
+    const pnrLookupEvent = new PnrLookUpGa4({ ...data, ...flightDataGa4 });
+    this.sendEvent(pnrLookupEvent)
   }
 
   sendKioskPropertiesEvent(data: KioskPropertiesGA4Int) {
