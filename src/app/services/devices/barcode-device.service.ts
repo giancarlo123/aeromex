@@ -54,9 +54,7 @@ export class BarcodeDeviceService implements DeviceInt{
 
   readDummy() {
     this.timeoutId = setTimeout(() => {
-      console.log('ENTRO Dummy ScanBoarding');
-      
-      this.listen$.next('QSPJYN')
+      this.listen$.next('TWYQTC') // Agregar PNR para simular scanBoardingPass
     }, 1500);
   }
 

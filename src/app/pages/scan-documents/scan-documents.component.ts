@@ -93,7 +93,7 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     this._barcodeServ.enable();
     this._passportReaderServ.enable();
     // DUMMY BOARDINGPASS
-    this._barcodeServ.readDummy();
+    // this._barcodeServ.readDummy();
     if (this.typeDocument = DocumentTypeScan.BOARDING_PASS) {
       const barcodeSub = this._barcodeServ.listen().subscribe({
         next: (pnr) => { this.successReadBarcode(pnr) },

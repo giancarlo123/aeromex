@@ -135,7 +135,7 @@ export class Ga4Service {
       market_od: reservation.marketOd,
       market_ndod: reservation.marketNdod,
       market_segment: this.getMarketSegment(reservations),
-      region: reservation?.flightSummary?.regionKey,
+      // region: reservation?.flightSummary?.regionKey,
       pnr: reservation?.pnr,
     }
     console.log('[flightDataGa4]', flightDataGa4)
