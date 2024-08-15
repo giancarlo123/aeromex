@@ -1,15 +1,16 @@
-import { FlightSummary } from "@models/index";
-import { Passenger } from "@models/passenger.model";
+import { FlightSummary } from '@models/index'
+import { Passenger } from '@models/passenger.model'
 import {
   BookedLegInt,
   BookedTravelerCollectionInt,
   Carts,
   CorporateRecognitionInt,
   PNRLookupInt,
-  SegmentInt
-} from "@interfaces/*";
-import { Segment } from "@models/cart/segment.model";
-import { CHECKIN_STATUS } from "@app/enums";
+  SegmentInt,
+} from '@interfaces/*'
+import { Segment } from '@models/cart/segment.model'
+import { CHECKIN_STATUS } from '@app/enums'
+import { TripType } from '@app/interfaces/ga4.interface'
 
 export class Reservation {
    apiCart: any;
@@ -33,6 +34,9 @@ export class Reservation {
    showGender: boolean = false;
    ovsReservation:boolean
 
+
+
+
   constructor(data?:{pnrCode: string, cart: BookedTravelerCollectionInt, leg: BookedLegInt, kioskLocation: string}) {
     if(data){
       const {pnrCode,cart,leg,kioskLocation} = data;
@@ -49,28 +53,34 @@ export class Reservation {
     }
   }
 
-
-  getFlightDataGa4(){
-/*
-outbound_dearture_date?: string;
-    inbound_departure_date?: string;
-    outbound_arrival_date?: string;
-    inbound_arrival_date?: string;
-    origin?: string;
-    destination?: string;
-    trip_type?: TripType;
-    market_od?: string;
-    market_nod?: string;
-    market_segment?: string;
-    pnr?: string;
-    region?: Region;
-    zone: Zone;
-*/
-
-    return {
-      outbound_dearture_date : '',
-      pnr: this.pnr
+  //#region  Ga4
+  get getTripType(): TripType {
+    const tripType = {
+      ONEWAY: 'OW',
+      ROUNDTRIP: 'RT',
+      MULTICITY: 'MC'
     }
+    return tripType[this.flightItineraryType];
   }
+
+  get marketOd() {
+    let marketOd ='';
+
+    marketOd = this.segments.map(x=>{
+      return `${x.departureAirport}${x.arrivalAirport}`
+    }).join('-');
+
+    return marketOd;
+  }
+
+  get marketNdod() {
+    let marketNdOd;
+    marketNdOd = this.segments.map(x=>{
+      return `${x.departureAirport}${x.arrivalAirport}`
+    });
+    return marketNdOd.sort().join('-');
+  }
+
+  //#endregion  Ga4
 
 }

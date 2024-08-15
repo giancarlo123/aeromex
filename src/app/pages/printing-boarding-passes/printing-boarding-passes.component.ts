@@ -226,13 +226,11 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
       next: (res) => {
         if (res.message === "ticketPrinted") {
           this.boarginPassesInfo.currentNum = res.value.current;
-          /*GA4 notas para hugo
           const printEventGA4Int: PrintEventGA4Int = {
             num_boarding_pass_print: res.value.current,
-            ...this.reservation.getFlightDataGa4()
+            ...this._ga4Service.getFlightDataGa4()
           }
           this._ga4Service.sendPrintingBPEvent(printEventGA4Int);
-          */
         }
       },
       error: error => { },
