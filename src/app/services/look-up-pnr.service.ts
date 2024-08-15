@@ -6,7 +6,7 @@ import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE, PAX_TYPE } from '@app/enums';
 import { Router } from '@angular/router';
 import { MessagesService } from './messages.service';
 import { CodesError, CodesErrorDestination, CodesErrorJSON, TypesErrors } from '@app/enums/errors.enum';
-import { validateIropsFlow, showIropCancel, showIropDeleyed } from "@utils/functions/srIrops";
+import { validateIropsFlow, showIropCancel, verifyChildAlone } from "@utils/functions/srIrops";
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IropsonoElegibleModalComponent } from '@app/shared/modals/irops/IropsonoElegibleModal.component';
 import { AdminService } from './admin.service';
@@ -28,9 +28,9 @@ export class LookUpPnrService {
   selectedSegment: Segment | null = null;
   pnrLookupFailureCount = 0;
   showModalIrops = false;
+  isCert = environment.isCert
   aviableSeats: 0
   seatMap: any
-  isCert = environment.isCert
 
   constructor(
     private _globalService: GlobalsService,
@@ -212,7 +212,6 @@ export class LookUpPnrService {
   validationChildAlone(reservation: Reservation) {
     return reservation?.passengers?.length == 1 && (reservation.passengers[0].paxType === PAX_TYPE.CHILD || reservation.passengers[0].classificationPaxType === PAX_TYPE.CHILD);
   }
-
 
   showBoaringpass() {
     const cartId = this._globalService.getPNRLookup()[0].flightSummary.cartId;

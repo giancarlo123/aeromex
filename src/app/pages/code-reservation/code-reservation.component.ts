@@ -19,7 +19,7 @@ import { CommonModule } from "@angular/common";
 import { AdminService } from "@services/admin.service";
 import { LookUpPnrService, OriginLookUp } from '@app/services/look-up-pnr.service';
 import { BarcodeDeviceService, PassportReaderDeviceService } from "@services/devices";
-import { unsubscribe, validatePNR,messageParamsGeneric } from "@app/utils";
+import { unsubscribe, validatePNR } from "@app/utils";
 
 @Component({
   standalone: true,
