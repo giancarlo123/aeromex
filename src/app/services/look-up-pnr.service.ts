@@ -17,7 +17,6 @@ import { SeatsService } from "@services/seats.service";
 import { ErrorInt } from '@app/interfaces/'
 
 import { environment } from '@env/environment';
-import { ErrorInt } from '@app/interfaces';
 export type OriginLookUp = 'PAS' | 'DES' | 'PAA' | 'PNR' | 'SR' //PASAPORTE,DESTINO,PASE DE ABORDAR,POR PNR,
 @Injectable({
   providedIn: 'root'

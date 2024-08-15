@@ -73,27 +73,4 @@ outbound_dearture_date?: string;
     }
   }
 
-
-  getFlightDataGa4(){
-/*
-outbound_dearture_date?: string;
-    inbound_departure_date?: string;
-    outbound_arrival_date?: string;
-    inbound_arrival_date?: string;
-    origin?: string;
-    destination?: string;
-    trip_type?: TripType;
-    market_od?: string;
-    market_nod?: string;
-    market_segment?: string;
-    pnr?: string;
-    region?: Region;
-    zone: Zone;
-*/
-
-    return {
-      outbound_dearture_date : '',
-      pnr: this.pnr
-    }
-  }
 }
