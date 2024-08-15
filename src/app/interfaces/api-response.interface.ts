@@ -541,6 +541,7 @@ export interface SegmentInt {
     isCancelOds: boolean;
     isChangeOag: boolean;
     isChangeOds: boolean;
+    standbySeatAviables:number
 }
 
 export interface BookedSegmentInt {
@@ -599,6 +600,7 @@ export interface BookedLegInt {
     segments: Segments;
     showUpgradeList: boolean;
     standByListPaxLimit: number;
+    standbySeatAviables:number;
     standByReservation: boolean;
     upgradeReservation: boolean;
 }

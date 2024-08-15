@@ -23,6 +23,9 @@ import { ModalDisclaimerUSPersonComponent } from "@modals/modal-disclaimer-usper
 import { AdminService } from "@services/admin.service";
 import { FlightDetailModalComponent } from "@modals/flight-detail-modal/flight-detail-modal.component";
 import { FullStoryService } from '@app/services/fullStory.service';
+import { Ga4Service } from '@app/services/ga4.service ';
+import { DestinationGA4Int, KioskPropertiesGA4Int } from '@app/interfaces/ga4.interface';
+import { Reservation } from '@app/models';
 
 @Component({
   standalone: true,
@@ -61,7 +64,8 @@ export class InitialComponent implements OnInit, OnDestroy {
     private _advertising: AdvertisingService,
     private _admin: AdminService,
     //private modalService: NgbModal
-    private _fullStoryService: FullStoryService
+    private _fullStoryService: FullStoryService,
+    private _ga4Service: Ga4Service
   ) {
     /* this.langService.getTranslate('es', 'INIT', '1').subscribe( res => {
       console.log( '[Translate CMS]: ', res );
@@ -93,6 +97,7 @@ export class InitialComponent implements OnInit, OnDestroy {
     //this.changeLangServ.start();
     this.initDevice();
     this.initStory();
+    this.initGa4();
   }
 
   ngOnDestroy() {
@@ -134,7 +139,6 @@ export class InitialComponent implements OnInit, OnDestroy {
   }
 
   successReadBarcode(pnr) {
-    console.log('[Lectura de barcode]', pnr)
     if (validatePNR(pnr)) {
       this.lookupPNR(pnr);
     } else {
@@ -183,6 +187,33 @@ export class InitialComponent implements OnInit, OnDestroy {
     }
 
   }
+
+
+  initGa4() {
+    const sesionActive = this._ga4Service.getDatalayer();
+    console.log('[Ga4]',sesionActive);
+    if(sesionActive?.length == 0){
+      const listen = this._ga4Service.listen().subscribe(response => { this.listenGa4(response) })
+      this._ga4Service.initGa4();
+      this.subs.push(listen);
+    }
+  }
+
+  listenGa4(response) {
+    const { code, data } = response;
+    switch (code) {
+      case 'initGa4':
+        if (data) {
+          console.log('Se ha iniciado correctamente Ga4');
+        }
+        break;
+      case 'sendEvent':
+        console.log(`Se ha enviado el evento:`);
+        break
+    }
+  }
+
+
   //#endregion Functions internals
 
   //#region Apis
@@ -204,14 +235,12 @@ export class InitialComponent implements OnInit, OnDestroy {
 
   lookupPNR(pnr: string) {
     this._apiService.lookupPNR(pnr).subscribe({
-      next: (reservation) => {
-        this._lookUpPnrService.successLookUpPnr(reservation);
+      next: (response: Reservation[]) =>{
+        this._lookUpPnrService.successLookUpPnr(response,'PAA')
         this._barcodeServ.disable()
       },
       error: (error: ErrorInt) => {
-        this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
-          // this.router.navigate(['/home']);
-        });
+        this._lookUpPnrService.errorLookUpPnr(error,pnr,'PAA');
       },
     })
   }
@@ -263,23 +292,18 @@ export class InitialComponent implements OnInit, OnDestroy {
       }
     })
   }
-  isCodeError(code: string): code is CodesError {
-    return Object.values(CodesError).includes(code as CodesError);
-  }
+
   lookupPNRDestination() {
     const { firstName, lastName } = this._globalService.getDataPassportInfoToPnrLookUp();
     const from = this._admin.admin.Location//'MEX'
     const postData = { from, fname: firstName.toLocaleUpperCase(), lname: lastName.toLocaleUpperCase() }
     this._apiService.lookupPNRByDestination(postData).subscribe({
-      next: this._lookUpPnrService.successLookUpPnr,
+      next: (response: Reservation[]) =>{
+        this._lookUpPnrService.successLookUpPnr(response,'PAS');
+      },
       error: (error: ErrorInt) => {
-        if (this.isCodeError(error?.error?.code)) {
-          this._messages.errorMessageDestination({ error })
-        } else {
-          this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {
-            // this.router.navigate(['/home']);
-          });
-        }
+        const name = `${firstName}${lastName.substring(0,3)}`
+        this._lookUpPnrService.errorLookUpPnr(error,name,'PAS');
       },
       complete() { }
     });

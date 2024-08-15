@@ -137,6 +137,7 @@ export class Passenger {
   public apiSeats: Array<SeatPassanger> = [];
   public apiSeatsPaids: Array<SeatPassanger> = [];
   public seats: Array<SeatPassanger> = [];
+  public onPriorityCodeListOVS : boolean
   //
 
   constructor(passenger?: BookedTravelerInt) {
@@ -967,7 +968,7 @@ export class Passenger {
       this.numBagsDroppedOff20KG = passengerInfo.checkedBags20KG;
     }
     this.numCheckedInBagsPremier = 0;
-
+    this.onPriorityCodeListOVS = false
     // Paid Ancillaries
     this.paidAncillaries = this.ancillaries._collection.map(function (bag) {
       bag.weight = ''//dataStore.findCodebag20Kg(bag.rficSubcode) ? 20 : 25;//pendiente

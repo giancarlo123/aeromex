@@ -1,15 +1,16 @@
-import { FlightSummary } from "@models/index";
-import { Passenger } from "@models/passenger.model";
+import { FlightSummary } from '@models/index'
+import { Passenger } from '@models/passenger.model'
 import {
   BookedLegInt,
   BookedTravelerCollectionInt,
   Carts,
   CorporateRecognitionInt,
   PNRLookupInt,
-  SegmentInt
-} from "@interfaces/*";
-import { Segment } from "@models/cart/segment.model";
-import { CHECKIN_STATUS } from "@app/enums";
+  SegmentInt,
+} from '@interfaces/*'
+import { Segment } from '@models/cart/segment.model'
+import { CHECKIN_STATUS } from '@app/enums'
+import { TripType } from '@app/interfaces/ga4.interface'
 
 export class Reservation {
    apiCart: any;
@@ -31,6 +32,10 @@ export class Reservation {
    tsaRequired:  boolean = false;
    showNoticeGuatemala: boolean;
    showGender: boolean = false;
+   ovsReservation:boolean
+
+
+
 
   constructor(data?:{pnrCode: string, cart: BookedTravelerCollectionInt, leg: BookedLegInt, kioskLocation: string}) {
     if(data){
@@ -44,6 +49,48 @@ export class Reservation {
       this.toHavana = cart.toHavana;
       this.showNoticeGuatemala = cart.showNoticeGuatemala;
       this.checkinStatus = leg.checkinStatus;
+      this.ovsReservation = leg.ovsReservation
     }
   }
+
+  //#region  Ga4
+  get getTripType(): TripType {
+    const tripType = {
+      ONEWAY: 'OW',
+      ROUNDTRIP: 'RT',
+      MULTICITY: 'MC'
+    }
+    return tripType[this.flightItineraryType];
+  }
+
+  get marketOd() {
+    let marketOd ='';
+
+    marketOd = this.segments.map(x=>{
+      return `${x.departureAirport}${x.arrivalAirport}`
+    }).join('-');
+
+    return marketOd;
+  }
+
+  get marketNdod() {
+    let marketNdOd;
+    marketNdOd = this.segments.map(x=>{
+      return x.departureAirport < x.arrivalAirport ? `${x.departureAirport}${x.arrivalAirport}` : `${x.arrivalAirport}${x.departureAirport}`;
+    });
+    return marketNdOd.join('-');
+  }
+
+  /**
+   * @description 13 caracteres numéricos asociado a cada pasajero, si existen más de uno se concatenan con | sin espacios.
+   */
+  get getEticketGa4(){
+    return this.passengers.map(passenger=>{
+      return passenger.allTicketNumbers.map(ticket=>{
+        return ticket
+      }).join('|')
+    }).join('|');
+  }
+  //#endregion  Ga4
+
 }
