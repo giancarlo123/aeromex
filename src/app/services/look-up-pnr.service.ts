@@ -248,7 +248,7 @@ export class LookUpPnrService {
           sub_funnel_name: 'reservation_status',
         }
 
-        this._ga4Service.sendPassportScanEvent(scanPassport);
+        // this._ga4Service.sendPassportScanEvent(scanPassport);
         break;
       default:
         break;

@@ -54,7 +54,7 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     private _ga4Service: Ga4Service
   ) {
     this.typeDocument = activeRoute.snapshot.params.type;
-    
+
     if (this.typeDocument === DocumentTypeScan.PASSPORT) {
       _urlService.subFunnelName = 'passport_lookup';
     } else {
