@@ -32,13 +32,13 @@ export class LookUpPnrService {
   isCert = environment.isCert
   aviableSeats: 0
   seatMap: any
-  subFunnelNameError = {
+  /* subFunnelNameError = {
     'PAS': 'unsuccessful_lookup_passport',
     'DES': 'unsuccessful_lookup_destination',
     'PAA': 'unsuccessful_lookup_pasboard',
     'PNR': 'unsuccessful_lookup_pnr',
     'SR': 'NA'
-  }
+  } */
 
   constructor(
     private _globalService: GlobalsService,
@@ -140,7 +140,7 @@ export class LookUpPnrService {
         })
     } else if (this.isCodeErrorDestination(error?.error?.code)) {
       this._message.printErrorCard(TypesErrors.DEST_SEARCH_FAIL, error?.error);
-      this._message.errorMessageDestination({ error }, this.subFunnelNameError[origin])
+      this._message.errorMessageDestination({ error }, this._urlService.subFunnelName)// this.subFunnelNameError[origin]
     } else {
       this._message.error({
         error: error
