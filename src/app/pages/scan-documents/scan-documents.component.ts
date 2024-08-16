@@ -104,9 +104,9 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
 
     if (this.typeDocument = DocumentTypeScan.PASSPORT) {
        // DUMMY PASSPORT
-      setTimeout(() => {
+      /* setTimeout(() => {
         this._passportReaderServ.readDummy();
-      }, 1000);
+      }, 1000); */
       const passportSub = this._passportReaderServ.listen().subscribe({
         next: (passportInfo) => { this.successReadPassport(passportInfo) },
         error: (error: ErrorInt) => {
