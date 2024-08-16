@@ -102,6 +102,7 @@ export class LookUpPnrService {
         const openTrips = this.orderArray(lookUp)//.filter(x => x.checkinStatus !== CHECKIN_STATUS.CLOSED);
         tripSelected = openTrips?.reverse()[0]?.segments[0] || lookUp.reverse()[0].segments[0];
         this._globalService.setSelectedTrip(tripSelected);
+        this._globalService.setReservation(openTrips[0]);
         let valid = this.showLimiteBoardingPass()
         if (valid) {
           this._router.navigate(["/notice-boardingpass"])
