@@ -4,6 +4,12 @@
     <span> {{ 'flightInfo.Duration' | translate }} - {{  time }}</span>
 
   </div>
+  <div  *ngIf="!showDuration">
+    <!-- TODO: Falta  saber como obtener esto -->
+    <br/>
+
+  </div>
+
   <div class="d-flex justify-content-center align-items-center mb-3 mt-3" *ngIf="firstSegment">
     <div class="mx-2" *ngIf="firstSegment?.segment?.departureDateTime || firstSegment?.departureDateTime">
       <div class="fs-42px">{{ firstSegment.segment?.departureDateTime || firstSegment?.departureDateTime | date:'H:mm' }}</div>
