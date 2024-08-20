@@ -242,7 +242,7 @@ export class LookUpPnrService {
           eticket: this.reservation.getEticketGa4,
           sub_funnel_name: 'reservation_status'
         }
-        this._ga4Service.sendDestinationEvent(destinationGA4Int)
+        // this._ga4Service.sendDestinationEvent(destinationGA4Int)
         break;
       case 'PAS':
         const scanPassport: ScanPassportG4Int = {

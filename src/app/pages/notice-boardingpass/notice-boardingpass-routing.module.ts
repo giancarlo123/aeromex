@@ -5,7 +5,8 @@ import { NoticeBoardingpassComponent } from "./notice-boardingpass.component";
 const routes: Routes = [
   {
     path: '',
-    component: NoticeBoardingpassComponent
+    component: NoticeBoardingpassComponent,
+    data: { subFunnel: 'docv_reservation' }
   }
 ];
 

@@ -345,7 +345,7 @@ export class MessagesService {
       error_source: 'Kiosk',
       error_url: this._urlService.currentUrl,
       statusCode: dataError.status == 500 ? '500': '400',//error.extraInfo.extra.includes('400')? '400':'500  //cuando es un warning no llega este dato, por lo tanto que enviamos?,
-      sub_funnel_name: subFunnelName ?? this._urlService.currentTitle,
+      sub_funnel_name: subFunnelName ?? this._urlService.subFunnelName,
     }
     this._ga4Service.sendErrorEvent(errorGA4Int)
 
