@@ -14,6 +14,7 @@ import { SelectSeatComponent } from "@app/pages/seats/select-seat/select-seat.co
 import moment from "moment";
 import {PASSENGER_TYPE, SeatPassangerEstatus} from "@app/enums";
 import { SeatsService } from "@services/seats.service";
+import { Ga4Service } from '@app/services/ga4.service ';
 
 @Component({
   selector: 'app-am-seat-plane',
@@ -75,7 +76,8 @@ export class AmSeatPlaneComponent implements OnInit {
     private router: Router,
     private messages: MessagesService,
     private _seatService: SeatsService,
-    private selectSeat: SelectSeatComponent) {
+    private selectSeat: SelectSeatComponent,
+    private _ga4Service:Ga4Service) {
     const pnrLookUp = this._globalService.getPNRLookup();
     this.seatMap = this._globalService.getSeatMapSegmet();
     this.passengers = this._passengerService.getPassengerSelection();
@@ -161,8 +163,7 @@ export class AmSeatPlaneComponent implements OnInit {
 
     let dataPost = this.cartService.buildCartSeats(this.currentPassenger.id, this.reservation,statusVal);
     this.apiSeatSelect(seatName, dataPost)
-
-
+    this._ga4Service.sendAddToCartEvent('seatMap')
   }
 
   asignateClass() {

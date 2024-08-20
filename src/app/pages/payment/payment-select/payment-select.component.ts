@@ -16,6 +16,7 @@ import { AdminService } from '@app/services/admin.service';
 import { TYPE_CART_PURCHARSE } from '@app/enums/cart.enum';
 import { UrlService } from '@app/services/url.service';
 import {environment} from "@env/environment";
+import { Ga4Service } from '@app/services/ga4.service ';
 
 @Component({
   selector: 'app-payment-select',
@@ -45,7 +46,8 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
     private _passengerService: PassengerService,
     private _cartService: CartService,
     private _adminService: AdminService,
-    private _urlService: UrlService
+    private _urlService: UrlService,
+    private _ga4Service: Ga4Service,
   ) { }
 
   ngOnInit(): void {
@@ -129,14 +131,17 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
 
   sendBagsToCart() {
     this.cartPnrUpdate(this._cartService.buildCartBags());
+    this._ga4Service.sendAddToCartEvent('bagSelection')
   }
 
   sendCartExtraWeight() {
     this.cartPnrUpdate(this._cartService.buildCartExtraWeight(this.reservation));
+    this._ga4Service.sendAddToCartEvent('luggageWeighing')
   }
 
   sendCarryOnExraWeight() {
     this.cartPnrUpdate(this._cartService.buildCarryOnExraWeight(this.reservation));
+    this._ga4Service.sendAddToCartEvent('bagSelectionCarryon')
   }
 
   // sendSeatsToCart(){

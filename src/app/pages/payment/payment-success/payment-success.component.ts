@@ -296,7 +296,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
             })
             this._message.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
           } else { 
-             this._Ga4.sendPayemntEvent('introduce_payment');
+             this._Ga4.sendPaymentEvent('introduce_payment');
             const printingBP: BoardingPassResponseInt = {
               pectab: res.boardingPassPrinterInit,
               value: res.boardingPasses,

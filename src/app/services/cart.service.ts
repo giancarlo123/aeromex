@@ -83,6 +83,14 @@ export class CartService {
     return this.stackSeatsToPay;
   }
 
+   getStackRedmeed(){
+    let stackRedmeed = [];
+    this._passengerService.getPassengerSelection().map(x => {
+      stackRedmeed.push(...x.bagStack.filter(y => y.statusBag == StatusBag.REDEEMED_APPLIED))
+    });
+    return stackRedmeed;
+  }
+
   addItem(item: { type, quantity, subtotal, currencyCode }) {
     this.cart.items.push(item)
   }
@@ -169,12 +177,10 @@ export class CartService {
 
     }
     if(seatsToPay?.length > 0){ 
-      seatsToPay.forEach(seats=> {
-        const {type,currency} = seats;
+      seatsToPay.map(seat=> {
+        const {currency,type} = seat;
         itemsObject = {
-          type: type,
-          commercialName: '',
-          currency: currency,
+          currency: currency,        
           quantity:seatsToPay?.length,
           item_category2:'seat',
           item_category3: type?.substring(type.indexOf("_") + 1)
@@ -239,7 +245,6 @@ export class CartService {
       this.cart.currencyCode = seatsToPay[0]?.currency.currencyCode;
 
       seatsToPay.forEach(x => total += x?.currency?.total || 0);
-
       this.addItem({
         type: 'payment.seat',
         quantity: seatsToPay?.length,
