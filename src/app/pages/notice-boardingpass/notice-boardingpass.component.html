@@ -8,12 +8,12 @@
   </div>
   <div class="AMFlightInfo-information">
     <div class="animate__animated animate__fadeInLeft animate__faster border-AMFlightInfo-right">
-      <div class="opacity-50 fs-22px">Flight</div>
+      <!-- <div class="opacity-50 fs-22px">Flight</div> -->
       <div class="fs-42px">{{ flight }}</div>
     </div>
     <div class="inline flight-info-separator"></div>
     <div class="animate__animated animate__zoomIn animate__faster">
-      <div class="opacity-50 fs-22px">Fecha</div>
+      <!-- <div class="opacity-50 fs-22px">Fecha</div> -->
       <div class="fs-42px" *ngIf="selectedTrip?.estimatedDepartureTime">
         {{ selectedTrip?.estimatedDepartureTime | date:'longDate' }}
       </div>
@@ -55,7 +55,7 @@
   </div>-->
 
   <app-am-flight-itinerary [segments]="flightSummary.segments"
-                           [isDarkTheme]="true"
+                           [isDarkTheme]="true" [showDuration]="false"
   ></app-am-flight-itinerary>
 
   <div class="text-center aling-bp-box">
