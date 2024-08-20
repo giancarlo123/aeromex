@@ -86,7 +86,7 @@ export class Ga4Service {
 
   sendDestinationITAEvent(data: DestinationGA4Int) {
     const destinationEvent = new DestinationGa4(data);
-    this.sendEvent(destinationEvent)
+    // this.sendEvent(destinationEvent)
   }
 
   sendKioskPropertiesEvent(data: KioskPropertiesGA4Int) {
