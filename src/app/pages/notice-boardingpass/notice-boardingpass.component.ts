@@ -114,7 +114,7 @@ export class NoticeBoardingpassComponent implements OnInit{
         console.log('imprimir pase de abordar');
       },
       error: (error)=>{
-        this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {})
+        //this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {})
         console.log('[Checkin]', error);
         //imprimir pase de abordar
         console.log('imprimir pase de abordar');
@@ -156,9 +156,5 @@ export class NoticeBoardingpassComponent implements OnInit{
     if(this.imageRef){
       this.imageRef.nativeElement.src = `${ environment.cmsUrl }/${ image }`;
     }
-  }
-
-  toggleChecked(){
-
   }
 }
