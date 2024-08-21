@@ -121,6 +121,7 @@ export class NoticeBoardingpassComponent implements OnInit{
         console.log('[Checkin]', error);
         //imprimir pase de abordar
         console.log('imprimir pase de abordar');
+        this.textBoton = 'footer.finish';
       }
     });
   }
