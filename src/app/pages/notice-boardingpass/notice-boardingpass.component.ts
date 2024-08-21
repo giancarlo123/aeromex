@@ -37,6 +37,7 @@ export class NoticeBoardingpassComponent implements OnInit{
   passengerSelected: Passenger[];
   TimerEnum = TimerEnum;
   flightSummary:FlightSummary;
+  textBoton='';
 
   @ViewChild('imageRef ', {static: false}) imageRef : ElementRef;
   constructor(
@@ -52,6 +53,8 @@ export class NoticeBoardingpassComponent implements OnInit{
     private _apiService: ApiService,
     private _passengerService: PassengerService,
   ) {
+    this.textBoton = 'footer.print';
+
     // obtenemos el trip seleccionado
     // console.log(global.getSelectedTrip(), 'global.getSelectedTrip();')
     this.selectedTrip = global.getSelectedTrip();
@@ -118,6 +121,7 @@ export class NoticeBoardingpassComponent implements OnInit{
         console.log('[Checkin]', error);
         //imprimir pase de abordar
         console.log('imprimir pase de abordar');
+        this.textBoton = 'footer.finish';
       }
     });
   }
