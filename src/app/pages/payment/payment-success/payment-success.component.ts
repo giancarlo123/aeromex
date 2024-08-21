@@ -270,11 +270,12 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   //#region Apis
   pay() {
     const cart = this._cartService.getCart();
+    const currency = this._adminService?.admin?.currency;
     const subsPay = this._paymentServ
       .pay(
         this.reservation.flightSummary.cartId,
         this._paymentServ.getPaymentInfo(),
-        'MXN',
+        currency,
         this.getOperationPay(),
         this.getTypeBagExtraWeight(),
         cart.total
