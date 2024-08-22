@@ -163,7 +163,6 @@ export class AmSeatPlaneComponent implements OnInit {
 
     let dataPost = this.cartService.buildCartSeats(this.currentPassenger.id, this.reservation,statusVal);
     this.apiSeatSelect(seatName, dataPost)
-    this._ga4Service.sendAddToCartEvent('seatMap')
   }
 
   asignateClass() {
@@ -197,6 +196,7 @@ export class AmSeatPlaneComponent implements OnInit {
       "_meta": this.segmentSelected.seatMap[this.name].choice._meta,
       "code": this.segmentSelected.seatMap[this.name].code,
       "type": this.segmentSelected.seatMap[this.name].type,
+      "fareGa4": this.segmentSelected?.seatMap[this.name]?.choice?.type,
       "currency": null,
       "status": SeatPassangerEstatus.NO_ASSIGNED,
       "paidSeat": false,
@@ -237,7 +237,7 @@ export class AmSeatPlaneComponent implements OnInit {
           const nextPosition = positionCurrentPassenger + 1;
           this.isSelected = true;
           if (this.passengers.length == nextPosition) {
-            this._passengerService.setPositionCurrentPassenger(0)
+            this._passengerService.setPositionCurrentPassenger(0);
             this.router.navigate(['/seat'])
           } else {
             if (seatName != '') {
@@ -253,7 +253,11 @@ export class AmSeatPlaneComponent implements OnInit {
             this.selectSeat.loadMapInit()
             this.currentPassenger = this._passengerService.getCurrentPassenger();
 
-          }
+          } 
+          const seatGa4 = this.validateGa4Seat()
+          const seatsArrayGa4 = this.displayPassengerSelected?.seats;
+          
+          this._ga4Service.sendAddToCartEvent('seatMap',false,this.currentPassenger.frequentFlyerNumber,this.currentPassenger.frequentFlyerProgram,this.currentPassenger.corporateFrequentFlyerNumber,seatGa4,seatsArrayGa4);
         }
       },
       error: err => {
@@ -289,6 +293,19 @@ export class AmSeatPlaneComponent implements OnInit {
       buttonCopy: 'accept',
       colorFontButton: "white-font"
     }).finally(() => { });
+  }
+
+  validateGa4Seat() {
+    let seatGa4 = '';
+    const feeRequired = this.currentPassenger.seatBenefit?.feeRequired;
+    if(this.cost == 0 && !feeRequired){
+      seatGa4 = 'freeSeat'
+    } else if(this.cost == 0 && feeRequired){
+      seatGa4 = 'seatBenefit'
+    } else {
+      seatGa4 = 'seatMap'
+    }
+    return seatGa4
   }
 
   validateBenefit(){

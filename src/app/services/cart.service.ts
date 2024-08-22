@@ -83,14 +83,6 @@ export class CartService {
     return this.stackSeatsToPay;
   }
 
-   getStackRedmeed(){
-    let stackRedmeed = [];
-    this._passengerService.getPassengerSelection().map(x => {
-      stackRedmeed.push(...x.bagStack.filter(y => y.statusBag == StatusBag.REDEEMED_APPLIED))
-    });
-    return stackRedmeed;
-  }
-
   addItem(item: { type, quantity, subtotal, currencyCode }) {
     this.cart.items.push(item)
   }
@@ -134,6 +126,7 @@ export class CartService {
 
     let itemsObject = {}
      let itemsPaymentData  = [];
+
     if(bagsToPay?.length > 0 ) {
       bagsToPay.forEach(bags=> {
         const {type,commercialName,currency} = bags;
@@ -178,15 +171,70 @@ export class CartService {
     }
     if(seatsToPay?.length > 0){ 
       seatsToPay.map(seat=> {
-        const {currency,type} = seat;
+        const {currency,fareGa4} = seat;
+        // const typeSeat = cost == null ? `Seat Choice | ${code}` : fareGa4?.replace('_UPGRADE','');
+
         itemsObject = {
           currency: currency,        
           quantity:seatsToPay?.length,
           item_category2:'seat',
-          item_category3: type?.substring(type.indexOf("_") + 1)
+          item_category3: fareGa4?.replace('_UPGRADE','')
         }
        itemsPaymentData.push(itemsObject)
       })
+    }
+    return itemsPaymentData;
+  }
+
+  getAddItemsCart(addCart:string = ''){
+    let itemsObject = {}
+     let itemsPaymentData  = [];
+    const bagsToPay = this.getStackBagsToPay();
+    const bagsToPayCarryOn = this.getStackBagsToPayCarryOn();
+    const bagsExtraWeight = this.getStackBagsExtraWeight();
+
+
+    if(addCart == 'bagSelection' || addCart == 'bagsPremier') {
+      bagsToPay.forEach(bags=> {
+        const {type,commercialName,currency} = bags;
+        itemsObject = {type: type,
+        commercialName: commercialName,
+        currency: currency,
+        quantity:bagsToPay.length,
+        item_category2:'luggage',
+        item_category3:'25kg'}
+       itemsPaymentData.push(itemsObject)
+      })
+    }
+    if(addCart == 'luggageWeighing') {
+      bagsExtraWeight.forEach(bagsExtraWeightItem => {
+        const {type,commercialName,currency} = bagsExtraWeightItem;
+        itemsObject = {
+          type: type,
+          commercialName: commercialName,
+          currency: currency,
+          quantity: bagsExtraWeight?.length + bagsToPayCarryOn?.length,
+          item_category2: 'overweight',
+          item_category3: commercialName?.substring(type.indexOf("OVERWEIGHT") + 1)
+        }
+       itemsPaymentData.push(itemsObject)
+      })
+
+    }
+    if(addCart == 'bagSelectionCarryon') {
+      bagsToPayCarryOn.forEach(bagsToPayCarryOnItem => {
+        const {type,commercialName,currency} = bagsToPayCarryOnItem;
+        itemsObject = {
+          type: type,
+          commercialName: commercialName,
+          currency: currency,
+          quantity: bagsExtraWeight?.length + bagsToPayCarryOn?.length,
+          item_category2: 'overweight',
+          item_category3: commercialName?.substring(type.indexOf("OVERWEIGHT") + 1)
+        }
+       itemsPaymentData.push(itemsObject)
+      })
+
     }
 
     return itemsPaymentData;
