@@ -6,15 +6,19 @@ import {
   ErrorGA4Int,
   FlightDataInt,
   KioskPropertiesGA4Int,
+  PnrLookupGA4Int,
   PrintEventGA4Int,
+  ScanBoardingPassGA4Int,
   ScanPassportG4Int,
 } from '@app/interfaces/ga4.interface'
 import {
   DestinationGa4,
   ErrorGA4,
   KioskPropertiesGa4,
+  PnrLookUpGa4,
   PrintingBPGa4,
   Reservation,
+  ScanBoardingPassGa4,
   ScanPassportGa4,
 } from '@app/models'
 import { GoogleTagManagerService } from 'angular-google-tag-manager'
@@ -100,6 +104,12 @@ export class Ga4Service {
     this.sendEvent(destinationEvent)
   }
 
+  sendPnrLookUpEvent(data: PnrLookupGA4Int) {
+    const flightDataGa4: FlightDataInt  = this.getFlightDataGa4();
+    const pnrLookupEvent = new PnrLookUpGa4({ ...data, ...flightDataGa4 });
+    this.sendEvent(pnrLookupEvent)
+  }
+
   sendKioskPropertiesEvent(data: KioskPropertiesGA4Int) {
     const userPropData = this.getDataUserProperties();
     const kioskEvent = new KioskPropertiesGa4({ ...data, ...userPropData });
@@ -113,6 +123,12 @@ export class Ga4Service {
      const kioskEvent = new EcommerceGa4('add_payment_info', {...paymentGa4.getPropertiesPayment()})
 
      this.sendEvent(kioskEvent);
+  }
+  
+  sendScanBoardingPassEvent(data: ScanBoardingPassGA4Int) {
+    const flightDataGa4: FlightDataInt  = this.getFlightDataGa4();
+    const scanBoardingPassEvent = new ScanBoardingPassGa4({...data, ...flightDataGa4});
+    this.sendEvent(scanBoardingPassEvent);
   }
 
   sendAddToCartEvent(subFunnelName: string,redmeed: boolean = false,ffnID: string = '',ffnProgram: string = '',corpSpid:string = '',addCart:string = '',seatsArr:SeatPassanger[] = []) {
@@ -156,7 +172,7 @@ export class Ga4Service {
       market_od: reservation.marketOd,
       market_ndod: reservation.marketNdod,
       market_segment: this.getMarketSegment(reservations),
-      region: '',
+      // region: reservation?.flightSummary?.regionKey,
       pnr: reservation?.pnr,
     }
     console.log('[flightDataGa4]', flightDataGa4)

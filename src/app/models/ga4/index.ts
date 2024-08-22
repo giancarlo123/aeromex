@@ -6,3 +6,7 @@ export * from './kioskPropertiesGa4.model';
 export * from './printingBPGa4.model';
 export * from './scanPassportGa4.model';
 export * from './ecommerceItemsGa4.model';
+export * from './scanBoardingGa4.model';
+export * from './pnrLookUpGa4.model';
+export * from './viewItemListGA4.model';
+export * from './viewItemListItemGA4.model';
