@@ -144,6 +144,40 @@ export interface EcommerceAddToCartInt extends FlightDataInt{
     class_item?: string;
   }
 
+  export interface ViewItemListInt {
+    item_name?: string;
+    coupon?: string;
+    discount?: number;
+    item_brand?: string;
+    item_category?: string;
+    item_category2?: string;
+    item_category3?: string;
+    item_list_name?: string;
+    item_affiliation?: string;
+    price?: number;
+    quantity?: number;
+    index?: number;
+    market_ndod_item?: string;
+    market_od_item?: string;
+    market_segment_item?: string;
+    zone_item?: string;
+    region_item?: string;
+    flight_time_dep?: string;
+    flight_time?: string;
+    branded_fare?: string;
+    outbound_departure_date_item?: string;
+    inbound_departure_date_item?: string;
+    fop_type_item?: string;
+    airport_tax?: number;
+    aircraft_type?: string;
+    aircraft_subfleet?: string;
+    ap_item?: number;
+    ms_item?: number;
+    cabin_item?: string;
+    op_carrier?:string;
+    class_item?: string;
+  }
+
 export interface ErrorGA4Int extends EventGA4Int{
     error_message?: string;
     error_type?: ErrorType;
