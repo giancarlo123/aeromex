@@ -17,6 +17,7 @@ import { messages, messageParamsGeneric } from "@app/utils"
 import { TranslateService } from '@ngx-translate/core';
 import { AdminDataInt, ErrorInt } from '@app/interfaces';
 import { UrlService } from '@app/services/url.service';
+import { validateRestrictChild } from '@app/utils/functions/general';
 @Component({
   standalone: true,
   selector: 'app-choose-passagers',
@@ -253,6 +254,11 @@ export class ChoosePassagersComponent implements OnInit {
     if (!passenger.isEligibleToCheckin) {
       return;
     }
+
+    if(validateRestrictChild(passenger, this.reservation)){
+      return;
+    }
+
     if (passenger.checkinSelected) {
       passenger.checkinSelected = false
     } else {

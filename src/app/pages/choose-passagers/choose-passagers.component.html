@@ -44,6 +44,7 @@
         <div class="item-passenger" *ngFor="let passanger of passengerToSeleccion; let i = index">
           <am-passenger-button-select
             (selected)="validateCheck($event)" [passanger]="passanger"
+            [reservation]="reservation"
             [fareFamilyTextColor]="fareFamilyTextColor"></am-passenger-button-select>
         </div>
       </div>
