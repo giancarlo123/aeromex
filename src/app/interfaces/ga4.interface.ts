@@ -75,7 +75,6 @@ export interface EcommerceInt extends FlightDataInt{
     adults?: number;
     childs?: number;
     infants?: number;
-    adult_minor?: number;
     stops_number?: number;
     dtd?: string;
     cabin?: string;

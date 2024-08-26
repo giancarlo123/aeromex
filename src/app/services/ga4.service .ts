@@ -176,7 +176,7 @@ export class Ga4Service {
       // region: reservation?.flightSummary?.regionKey,
       pnr: reservation?.pnr,
     }
-    console.log('[flightDataGa4]', flightDataGa4)
+    // console.log('[flightDataGa4]', flightDataGa4)
     return flightDataGa4
   }
 
@@ -196,7 +196,7 @@ export class Ga4Service {
       adults:reservation.getNumberAdults,
       childs: reservation.getNumberChilds,
       infants: reservation.getNumberInfant,
-      adult_minor: reservation.getNumberAdultMinor,
+      // adult_minor: reservation.getNumberAdultMinor,
       stops_number: stopsNumber,
       cabin: getCabin,
       currency: currency,
@@ -509,18 +509,18 @@ export class Ga4Service {
   }
 
   sendViewItemListEvent(subFunnelName: string,seat: boolean,listSeapMap:any) {
-    console.log('********************************** dentroooooooooooooooooooooooooooooooooooooooo')
+    // console.log('********************************** dentroooooooooooooooooooooooooooooooooooooooo')
     const flightDataGa4 = this.getEcommerceDataGa4ViewList(subFunnelName);
-    console.log('**********************************')
-    console.log(flightDataGa4)
+    // console.log('**********************************')
+    // console.log(flightDataGa4)
     const itemsCart =   this.getItemsViewlistItems('',listSeapMap, seat) ;
-    console.log('**********************************')
-    console.log('itemsCart', itemsCart)
+    // console.log('**********************************')
+    // console.log('itemsCart', itemsCart)
     const paymentGa4 =  new ViewItemListGA4({...flightDataGa4},itemsCart)
-    console.log('**********************************')
-    console.log('paymentGa4', paymentGa4)
+    // console.log('**********************************')
+    // console.log('paymentGa4', paymentGa4)
     const kioskEvent = new EcommerceGa4('view_item_list', {...paymentGa4.getPropertiesAddCart()})
-    console.log('kioskEvent ', kioskEvent)
+    // console.log('kioskEvent ', kioskEvent)
 
     this.sendEvent(kioskEvent);
  }
@@ -533,9 +533,13 @@ export class Ga4Service {
   const cabin = reservations[0]?.flightSummary.bookingCabin;
   const bankId = paymentInfo?.cartInfo?.cardType == 'AMEX' ? 'AX' : 'MC';
   const getCabin = this.getCabin(cabin);
+  let search_filter = 'NA'
+  if(reservation.flightSummary.flightStatus =='ON_TIME'){
+    search_filter = 'Departure time'
+  }
 
   const ecommerceDataGa4: EcommerceInt = {
-    search_filter:'NA',
+    search_filter:search_filter,
     adults:reservation.getNumberAdults,
     childs: reservation.getNumberChilds,
     infants: reservation.getNumberInfant,
@@ -579,7 +583,7 @@ getItemsViewlistItems(addCart:string ='',SeatPassanger:any, seat){
   const ms = this.getMS(reservations)
   const flighTimeDep = parseDateFormat(reservation.flightSummary.departureDateTime,'YYYYMMDD hh:mm:ss')
   let itemsCart = []
-  console.log('******------------------ itemsCart --------------' , SeatPassanger)
+  // console.log('******------------------ itemsCart --------------' , SeatPassanger)
   let op_carrier = ''
   if(seat){
     itemsCart = SeatPassanger[0].sectionInfo
@@ -591,18 +595,18 @@ getItemsViewlistItems(addCart:string ='',SeatPassanger:any, seat){
 
 
   const itemListName = reservation?.flightSummary?.itineraryPartType.toLowerCase();
-  let itemList =  `${itemListName}|ancilliaries`;
+  let itemList =  `${itemListName}`;
   let itemsPaymentData  = [];
   let itemPayment = {};
 
  itemsCart.forEach((element,i) => {
   const typeSeat = this.validateIsSeat(addCart) &&  element.cost == null ? `Seat Choice | ${element.code}` : element.fareGa4?.replace('_UPGRADE','');
-  const itemCategory2 = this.validateIsSeat(addCart) ? 'seat' : element.item_category2;
+  const itemCategory2 = 'seat';
   const itemCategory3 = this.validateIsSeat(addCart) ? typeSeat : element.item_category3;
   let price = 0
   if(!seat){
     price = element.currency.total
-    itemList = '1-25kg'
+    itemList = `${itemListName}|ancilliaries`;
   }
 
      itemPayment = {
