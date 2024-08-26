@@ -101,7 +101,7 @@
             passanger.frequentFlyerNumber }}
         </p>
       </div>-->
-      <div *ngIf="!passanger.isEligibleToCheckin" class="fs-18px text-am-red text-wrap">
+      <div *ngIf="!passanger.isEligibleToCheckin || disabledChild" class="fs-18px text-am-red text-wrap">
         <p>
           {{ 'passengerSelection.passengerButton.not_eligible' | translate }}
         </p>
