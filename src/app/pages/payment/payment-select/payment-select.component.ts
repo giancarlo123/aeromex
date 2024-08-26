@@ -132,17 +132,17 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
 
   sendBagsToCart() {
     this.cartPnrUpdate(this._cartService.buildCartBags());
-    this._ga4Service.sendAddToCartEvent(this._urlService.beforeUrl.split('/').pop(),false,'','','',this._urlService.beforeUrl.split('/').pop())
+    // this._ga4Service.sendAddToCartEvent(this._urlService.beforeUrl.split('/').pop(),false,'','','',this._urlService.beforeUrl.split('/').pop())
   }
 
   sendCartExtraWeight() {
     this.cartPnrUpdate(this._cartService.buildCartExtraWeight(this.reservation));
-    this._ga4Service.sendAddToCartEvent(this._urlService.beforeUrl.split('/').pop(),false,'','','','luggageWeighing')
+    // this._ga4Service.sendAddToCartEvent(this._urlService.beforeUrl.split('/').pop(),false,'','','','luggageWeighing')
   }
 
   sendCarryOnExraWeight() {
     this.cartPnrUpdate(this._cartService.buildCarryOnExraWeight(this.reservation));
-    this._ga4Service.sendAddToCartEvent('bagSelectionCarryon',false,'','','','')
+    // this._ga4Service.sendAddToCartEvent('bagSelectionCarryon',false,'','','','')
   }
 
   // sendSeatsToCart(){

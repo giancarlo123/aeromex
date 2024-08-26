@@ -33,6 +33,7 @@ import { PaymentGa4 } from '@app/models/ga4/paymentGa4.model'
 import { CartService } from './cart.service'
 import { PaymentService } from './payment.service'
 import { AddToCartGa4 } from '@app/models/ga4/addToCart'
+import { ViewItemListGA4 } from '@app/models/ga4/viewItemListGA4.model'
 import { PassengerService } from './passenger.service'
 import { SeatPassanger } from '@app/interfaces'
 
@@ -124,7 +125,7 @@ export class Ga4Service {
 
      this.sendEvent(kioskEvent);
   }
-  
+
   sendScanBoardingPassEvent(data: ScanBoardingPassGA4Int) {
     const flightDataGa4: FlightDataInt  = this.getFlightDataGa4();
     const scanBoardingPassEvent = new ScanBoardingPassGa4({...data, ...flightDataGa4});
@@ -222,7 +223,7 @@ export class Ga4Service {
       market_segment: this.getMarketSegment(reservations),
       region: '',
     }
-    
+
     return ecommerceDataGa4
   }
 
@@ -266,7 +267,7 @@ export class Ga4Service {
       market_segment: this.getMarketSegment(reservations),
       region: '',
     }
-    
+
     return ecommerceDataGa4
   }
 
@@ -288,7 +289,7 @@ export class Ga4Service {
     let itemPayment = {};
 
    itemsCart.forEach((element,i) => {
-  
+
        itemPayment = {
         item_name: reservation?.getItemName,
         coupon: 'NA',
@@ -311,16 +312,16 @@ export class Ga4Service {
         flight_time: flightTime,
         branded_fare: brandedFare,
         upsell_amount: 0,
-        outbound_departure_date_item:this.getOutboundDate(reservations), 
-        inbound_departure_date_item:this.getInboundDate(reservations), 
+        outbound_departure_date_item:this.getOutboundDate(reservations),
+        inbound_departure_date_item:this.getInboundDate(reservations),
         fop_type_item:'Cash',
-        airport_tax: 0, 
-        aircraft_type: aircraftType, 
-        aircraft_subfleet: aircraftSubfleet, 
-        ap_item: '0 a 2', 
-        ms_item:ms, 
-        cabin_item: this.getCabin(cabin), 
-        class_item: reservation.getBookingClass, 
+        airport_tax: 0,
+        aircraft_type: aircraftType,
+        aircraft_subfleet: aircraftSubfleet,
+        ap_item: '0 a 2',
+        ms_item:ms,
+        cabin_item: this.getCabin(cabin),
+        class_item: reservation.getBookingClass,
        }
      itemsPaymentData.push(itemPayment)
    })
@@ -372,16 +373,16 @@ export class Ga4Service {
         flight_time: flightTime,
         branded_fare: brandedFare,
         upsell_amount: 0,
-        outbound_departure_date_item:this.getOutboundDate(reservations), 
-        inbound_departure_date_item:this.getInboundDate(reservations), 
+        outbound_departure_date_item:this.getOutboundDate(reservations),
+        inbound_departure_date_item:this.getInboundDate(reservations),
         fop_type_item:'Cash',
-        airport_tax: 0, 
-        aircraft_type: aircraftType, 
-        aircraft_subfleet: aircraftSubfleet, 
-        ap_item: '0 a 2', 
-        ms_item:ms, 
-        cabin_item: this.getCabin(cabin), 
-        class_item: reservation.getBookingClass, 
+        airport_tax: 0,
+        aircraft_type: aircraftType,
+        aircraft_subfleet: aircraftSubfleet,
+        ap_item: '0 a 2',
+        ms_item:ms,
+        cabin_item: this.getCabin(cabin),
+        class_item: reservation.getBookingClass,
        }
      itemsPaymentData.push(itemPayment)
    })
@@ -404,7 +405,7 @@ export class Ga4Service {
     let itemsPaymentData  = [];
     let itemPayment = {};
 
-   
+
        itemPayment = {
         item_name: reservation?.getItemName,
         coupon: 'NA',
@@ -427,19 +428,19 @@ export class Ga4Service {
         flight_time: flightTime,
         branded_fare: brandedFare,
         upsell_amount: 0,
-        outbound_departure_date_item:this.getOutboundDate(reservations), 
-        inbound_departure_date_item:this.getInboundDate(reservations), 
+        outbound_departure_date_item:this.getOutboundDate(reservations),
+        inbound_departure_date_item:this.getInboundDate(reservations),
         fop_type_item:'Cash',
-        airport_tax: 0, 
-        aircraft_type: aircraftType, 
-        aircraft_subfleet: aircraftSubfleet, 
-        ap_item: '0 a 2', 
-        ms_item:ms, 
-        cabin_item: this.getCabin(cabin), 
-        class_item: reservation.getBookingClass, 
+        airport_tax: 0,
+        aircraft_type: aircraftType,
+        aircraft_subfleet: aircraftSubfleet,
+        ap_item: '0 a 2',
+        ms_item:ms,
+        cabin_item: this.getCabin(cabin),
+        class_item: reservation.getBookingClass,
        }
      itemsPaymentData.push(itemPayment)
-   
+
     return itemsPaymentData
   }
 
@@ -482,7 +483,7 @@ export class Ga4Service {
     return ms;
   }
 
-  
+
 
   getMarketSegment(reservations: Reservation[]) {
     return reservations
@@ -506,5 +507,141 @@ export class Ga4Service {
     }
     return inboundDate ? parseDateFormat(inboundDate,'YYYYMMDD') : 'NA';
   }
+
+  sendViewItemListEvent(subFunnelName: string,seat: boolean,listSeapMap:any) {
+    console.log('********************************** dentroooooooooooooooooooooooooooooooooooooooo')
+    const flightDataGa4 = this.getEcommerceDataGa4ViewList(subFunnelName);
+    console.log('**********************************')
+    console.log(flightDataGa4)
+    const itemsCart =   this.getItemsViewlistItems('',listSeapMap, seat) ;
+    console.log('**********************************')
+    console.log('itemsCart', itemsCart)
+    const paymentGa4 =  new ViewItemListGA4({...flightDataGa4},itemsCart)
+    console.log('**********************************')
+    console.log('paymentGa4', paymentGa4)
+    const kioskEvent = new EcommerceGa4('view_item_list', {...paymentGa4.getPropertiesAddCart()})
+    console.log('kioskEvent ', kioskEvent)
+
+    this.sendEvent(kioskEvent);
+ }
+
+ getEcommerceDataGa4ViewList(subFunnelName: string) {
+  const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a,b)=> a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1: 0);
+  const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
+  const paymentInfo = this._paymentServ.getPaymentInfo()
+  const stopsNumber = reservations[0]?.segments?.length - 1;
+  const cabin = reservations[0]?.flightSummary.bookingCabin;
+  const bankId = paymentInfo?.cartInfo?.cardType == 'AMEX' ? 'AX' : 'MC';
+  const getCabin = this.getCabin(cabin);
+
+  const ecommerceDataGa4: EcommerceInt = {
+    search_filter:'NA',
+    adults:reservation.getNumberAdults,
+    childs: reservation.getNumberChilds,
+    infants: reservation.getNumberInfant,
+    stops_number: stopsNumber,
+    cabin: getCabin,
+    class: reservation.getBookingClass,
+    card_type: paymentInfo?.cartInfo?.cardType,
+    sub_funnel_name: subFunnelName,
+    share_brand: paymentInfo?.autInfo?.supplierId,
+    bank_id: bankId,
+    fop_type: 'Cash',
+    dtd: reservation.getDtd,
+    installments: 0,
+    outbound_departure_date: this.getOutboundDate(reservations),
+    inbound_departure_date: this.getInboundDate(reservations),
+    outbound_arrival_date: this.getOutboundDate(reservations, 'arrival'),
+    inbound_arrival_date: this.getInboundDate(reservations, 'arrival'),
+    origin: reservation?.flightSummary?.departureAirport,
+    destination: reservation?.flightSummary?.arrivalAirport,
+    zone: reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT',
+    trip_type: reservation?.getTripType,
+    market_od: reservation.marketOd,
+    market_ndod: reservation.marketNdod,
+    market_segment: this.getMarketSegment(reservations),
+    region: '',
+    mkt_carrier:reservation.flightSummary.operatingCarrier
+  }
+
+  return ecommerceDataGa4
+}
+
+getItemsViewlistItems(addCart:string ='',SeatPassanger:any, seat){
+  const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a,b)=> a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1: 0);
+  const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
+  const zone = reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT';
+  const cabin = reservations[0]?.flightSummary?.bookingCabin;
+  const brandedFare = reservation?.flightSummary?.fareFamily;
+  const aircraftType = reservation?.flightSummary?.segments?._collection[0]?.segment?.aircraftType;
+  const aircraftSubfleet = `AM${aircraftType}`;
+  const flightTime = this.getFlightTime(reservation?.flightSummary?.flightHours,reservation?.flightSummary?.flightMinutes)
+  const ms = this.getMS(reservations)
+  const flighTimeDep = parseDateFormat(reservation.flightSummary.departureDateTime,'YYYYMMDD hh:mm:ss')
+  let itemsCart = []
+  console.log('******------------------ itemsCart --------------' , SeatPassanger)
+  let op_carrier = ''
+  if(seat){
+    itemsCart = SeatPassanger[0].sectionInfo
+    op_carrier =  SeatPassanger[0].segment.marketingCarrier
+  }else{
+    itemsCart = SeatPassanger.extraBags
+    op_carrier =  reservation.flightSummary.operatingCarrier
+  }
+
+
+  const itemListName = reservation?.flightSummary?.itineraryPartType.toLowerCase();
+  let itemList =  `${itemListName}|ancilliaries`;
+  let itemsPaymentData  = [];
+  let itemPayment = {};
+
+ itemsCart.forEach((element,i) => {
+  const typeSeat = this.validateIsSeat(addCart) &&  element.cost == null ? `Seat Choice | ${element.code}` : element.fareGa4?.replace('_UPGRADE','');
+  const itemCategory2 = this.validateIsSeat(addCart) ? 'seat' : element.item_category2;
+  const itemCategory3 = this.validateIsSeat(addCart) ? typeSeat : element.item_category3;
+  let price = 0
+  if(!seat){
+    price = element.currency.total
+    itemList = '1-25kg'
+  }
+
+     itemPayment = {
+      item_name: reservation?.getItemName,
+      coupon: 'NA',
+      discount: 0,
+      item_brand:'AM',
+      item_category: 'ancilliary',
+      item_category2: itemCategory2 ,
+      item_category3: itemCategory3,
+      item_list_name: itemList,
+      item_affiliation: 'AM',
+      price: price,
+      quantity: 1,
+      index: i,
+      market_ndod_item: reservation?.marketNdodItem,
+      market_od_item: reservation?.getItemName,
+      market_segment_item: this.getMarketSegment(reservations),
+      zone_item: zone,
+      region_item: '',
+      flight_time_dep: flighTimeDep,
+      flight_time: flightTime,
+      branded_fare: brandedFare,
+      outbound_departure_date_item:this.getOutboundDate(reservations),
+      inbound_departure_date_item:this.getInboundDate(reservations),
+      fop_type_item:'Cash',
+      airport_tax: 0,
+      aircraft_type: aircraftType,
+      aircraft_subfleet: aircraftSubfleet,
+      ap_item: '0 a 2',
+      ms_item:ms,
+      cabin_item: this.getCabin(cabin),
+      op_carrier: op_carrier,
+      class_item: reservation.getBookingClass,
+     }
+   itemsPaymentData.push(itemPayment)
+ })
+  return itemsPaymentData
+}
+
   //#endregion Functions Public
 }

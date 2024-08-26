@@ -26,6 +26,8 @@ import { InternationFlow } from "@app/models/internationFlow.model";
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalNoticeCanadaComponent } from '@app/shared/modals/modal-canada/modal-canada.component'
 import {AdminService} from "@services/admin.service";
+import { Ga4Service } from '@app/services/ga4.service ';
+
 @Component({
   standalone: true,
   selector: 'app-flight-info',
@@ -73,6 +75,7 @@ export class FlightInfoComponent implements OnInit {
     private _passengerService: PassengerService,
     private modalService: NgbModal,
     private _admin: AdminService,
+    private _ga4Service: Ga4Service,
   ) { }
 
   ngOnInit(): void {
@@ -240,6 +243,8 @@ export class FlightInfoComponent implements OnInit {
     this.seatsServ.getSeatMap(reservation.flightSummary.cartId).subscribe({
       next: (response) => {
         this.global.setSeatMapInfo(response);
+
+        this._ga4Service.sendViewItemListEvent('seapMap',true,response)
       },
       error: (error: ErrorInt) => {
         this.messages.errorMessage({ title: error.error.code, text: error.error.msg })

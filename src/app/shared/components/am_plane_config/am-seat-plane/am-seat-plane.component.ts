@@ -253,11 +253,11 @@ export class AmSeatPlaneComponent implements OnInit {
             this.selectSeat.loadMapInit()
             this.currentPassenger = this._passengerService.getCurrentPassenger();
 
-          } 
+          }
           const seatGa4 = this.validateGa4Seat()
           const seatsArrayGa4 = this.displayPassengerSelected?.seats;
-          
-          this._ga4Service.sendAddToCartEvent('seatMap',false,this.currentPassenger.frequentFlyerNumber,this.currentPassenger.frequentFlyerProgram,this.currentPassenger.corporateFrequentFlyerNumber,seatGa4,seatsArrayGa4);
+
+          // this._ga4Service.sendAddToCartEvent('seatMap',false,this.currentPassenger.frequentFlyerNumber,this.currentPassenger.frequentFlyerProgram,this.currentPassenger.corporateFrequentFlyerNumber,seatGa4,seatsArrayGa4);
         }
       },
       error: err => {

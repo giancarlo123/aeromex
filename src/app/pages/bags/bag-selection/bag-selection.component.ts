@@ -72,6 +72,7 @@ export class BagSelectionComponent implements OnInit {
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     this.getAncillaries();
+
   }
 
   get textContinue() {
@@ -108,7 +109,7 @@ export class BagSelectionComponent implements OnInit {
 
   get hasRedeemeApplied(){
     const existsBags = this.passengerSelected.find(x => x.bagStack.find(bag => bag.statusBag == StatusBag.REDEEMED_APPLIED));
-    return existsBags ? true : false; 
+    return existsBags ? true : false;
   }
 
   get hasBagsSelected() {
@@ -217,6 +218,7 @@ export class BagSelectionComponent implements OnInit {
         this.extraBags = res.extraBags;
         const extraBags20KG = res.extraBags20KG;
         const extraWeight = res.extraWeight;
+        this._ga4Service.sendViewItemListEvent('ancillaries',false,res)
       },
       complete: () => {
       },
@@ -341,7 +343,7 @@ export class BagSelectionComponent implements OnInit {
           this._globalService.setPassenger(passenger);
           this._bags.updateSelectBagsMiddleware(passenger);
           this.updateCartInfo();
-          this._ga4Service.sendAddToCartEvent('bagSelection',true,ffnID,ffnProgram,corpSpid);
+          // this._ga4Service.sendAddToCartEvent('bagSelection',true,ffnID,ffnProgram,corpSpid);
         }
       },
       error: (error) => {

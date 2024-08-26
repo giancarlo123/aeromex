@@ -5,7 +5,7 @@ export type ErrorType = "Fatal" | "Error" | "warning";
 export type ErrorCategory = "ABORT" | "FIX" | "CONTINUE";
 export type StatusCode = '500' | '400';
 export type BankId = 'AX' | 'MC';
-export interface EventGA4Int{ 
+export interface EventGA4Int{
     event?: string;
     funnel_name?: string;
     sub_funnel_name?: string;
@@ -68,6 +68,7 @@ export interface KioskPropertiesGA4Int extends EventGA4Int{
     ecommerce: EcommerceInt;
   }
 export interface EcommerceInt extends FlightDataInt{
+  search_filter?:string;
     currency?: string;
     coupon?: string;
     fop_type?: string;
@@ -85,6 +86,7 @@ export interface EcommerceInt extends FlightDataInt{
     card_type?: string;
     share_brand?: string;
     bank_id?: BankId;
+    mkt_carrier?:string
 }
 
 export interface EcommerceAddToCartInt extends FlightDataInt{

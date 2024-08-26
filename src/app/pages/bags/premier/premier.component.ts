@@ -117,8 +117,8 @@ export class PremierComponent implements OnInit {
   reemplaceBagsPendingIncludeReedeem() {//funcion temporal para reemplazar el comportamiento de CERT, que le da prioridad a documentar maletas
     //incluidas o remedidas en caso de dejar maletas por documentar en este estado, al momento de pasar a la vista de pesaje.
     this.passengerSelected?.forEach(passenger=>{
-      let bagsPending = passenger?.bagStack.filter(bag=> 
-        (bag.statusBag == StatusBag.INCLUDE || bag.statusBag == StatusBag.REDEEMED) 
+      let bagsPending = passenger?.bagStack.filter(bag=>
+        (bag.statusBag == StatusBag.INCLUDE || bag.statusBag == StatusBag.REDEEMED)
         && (!bag.used && !bag.selected));
         let bagsRemove = passenger?.bagStack.filter(bag=> bag.statusBag == StatusBag.PAID && bag.selected)
         if(bagsPending?.length > 0 && bagsRemove?.length > 0){
