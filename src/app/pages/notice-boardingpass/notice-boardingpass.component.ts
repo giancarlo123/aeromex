@@ -60,6 +60,7 @@ export class NoticeBoardingpassComponent implements OnInit{
     this.selectedTrip = global.getSelectedTrip();
     // obtenemos lenguaje
     this.language = traslateService.currentLang;
+    console.log('this.languagethis.languagethis.language ' , this.language)
     //obtenemos los aeropuertos
     let airportsResponse: Array<AirportsInt>;
     this.airportsService.loadAirports().subscribe(
@@ -72,6 +73,7 @@ export class NoticeBoardingpassComponent implements OnInit{
         });
       },
       () => {
+
         this.airportsList = airportsResponse as Array<AirportsInt>;
         let arrival = this.airportsList.find((airport: AirportsInt) => {
           return airport.code === this.selectedTrip.arrivalAirport;
@@ -97,6 +99,7 @@ export class NoticeBoardingpassComponent implements OnInit{
     this.getPassengers(this.global.getPNRLookup());
     this.reservation = this._globalService.getReservation();
     this.flightSummary = this.reservation.flightSummary
+    this.nameImage = this.flightSummary.arrivalAirport;
     //this.getSeapMap(); obtner dela fn global
   }
   onContinue(): void {
@@ -158,6 +161,7 @@ export class NoticeBoardingpassComponent implements OnInit{
   loadImage(arrival: DestinationModel) {
     const image = arrival.secondaryImage.slice(5);
     if(this.imageRef){
+
       this.imageRef.nativeElement.src = `${ environment.cmsUrl }/${ image }`;
     }
   }

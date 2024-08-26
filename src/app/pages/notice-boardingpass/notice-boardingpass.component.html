@@ -60,7 +60,10 @@
 
   <div class="text-center aling-bp-box">
     <div class="mess-bp-box text-center text-24-regular ">
-      <div class="aling-title"><span class="white-color "> {{'boardingPasses.message' | translate}}</span> </div>
+      <div class="aling-title" [ngClass]="{ 'aling-title-usa': language == 'en-US'
+    , 'aling-title-fr': language == 'fr-FR'
+    , 'aling-title-nds': language == 'du-NL'
+    , 'aling-title-pt': language == 'pt-PT' }"><span class="white-color "> {{'boardingPasses.message' | translate}}</span> </div>
     </div>
   </div>
 
