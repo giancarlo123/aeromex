@@ -118,7 +118,7 @@ export class Reservation {
     const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)); 
     const diffHours = Math.floor((difference / ( 1000 * 60 * 60 )) % 24);
     const diffMinutes = Math.floor((difference / ( 1000 * 60 )) % 60);
-    return `${diffDays}/${diffHours}:${diffMinutes}` 
+    return `${diffDays}:${diffHours}:${diffMinutes}` 
 
 }
 
