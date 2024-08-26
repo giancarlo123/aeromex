@@ -94,7 +94,7 @@ export interface EcommerceAddToCartInt extends FlightDataInt{
     class?: string;
     payment_type?: string;
     installments?: number;
-    value?:number;
+    value?:number | string;
     card_type?: string;
     share_brand?: string;
     bank_id?: BankId;

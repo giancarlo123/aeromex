@@ -217,7 +217,7 @@ export class Ga4Service {
     const stopsNumber = reservations[0]?.segments?.length - 1;
     const cabin = reservations[0]?.flightSummary.bookingCabin;
     const currency = cart.currencyCode;
-    const value = this.validateIsSeat(addCart) ? SeatPassanger[0]?.cost : cart.items[0]?.subtotal;
+    const value = this.validateIsSeat(addCart) ? this.getValue(Number(SeatPassanger[0]?.cost))  : this.getValue(Number(cart.items[0]?.subtotal));
     const getCabin = this.getCabin(cabin);
 
 
@@ -370,6 +370,16 @@ export class Ga4Service {
      itemsPaymentData.push(itemPayment)
    })
     return itemsPaymentData
+  }
+
+  getValue(cost:number = 0){
+    let value
+    if(cost % 1 === 0){
+     value = cost.toFixed(2);
+   }else {
+    value = cost;
+   }
+  return value
   }
 
   getItemRedeemdCartGa4(){
