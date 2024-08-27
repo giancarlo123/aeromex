@@ -6,47 +6,53 @@ const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./pages/initial/initial.component').then(m => m.InitialComponent),
-
+    data: { subFunnel: 'Home' }
   },
   {
     path: 'languages',
-    loadComponent: () => import('./pages/languages/languages.component').then(m => m.LanguagesComponent)
+    loadComponent: () => import('./pages/languages/languages.component').then(m => m.LanguagesComponent),
   },
   {
     path: 'pnr-lookup',
-    loadComponent: () => import('./pages/code-reservation/code-reservation.component').then(m => m.CodeReservationComponent)
+    loadComponent: () => import('./pages/code-reservation/code-reservation.component').then(m => m.CodeReservationComponent),
+    data: { subFunnel: 'PNR_lookup' }
   },
   {
     path: 'notice-child',
-    loadChildren: () => import('./pages/notice-child/notice-child.module').then(m => m.NoticeChildModule)
+    loadChildren: () => import('./pages/notice-child/notice-child.module').then(m => m.NoticeChildModule),
   },
   {
     path: 'notice-gua',
-    loadChildren: () => import('./pages/notice-gua/notice-gua.module').then(m => m.NoticeGuaModule)
+    loadChildren: () => import('./pages/notice-gua/notice-gua.module').then(m => m.NoticeGuaModule),
   },
   {
     path: 'notice-boardingpass',
-    loadChildren: () => import('./pages/notice-boardingpass/notice-boardingpass.module').then(m => m.NoticeBoardingpassModule)
+    loadChildren: () => import('./pages/notice-boardingpass/notice-boardingpass.module').then(m => m.NoticeBoardingpassModule),
   },
   {
     path: 'find-destination',
-    loadComponent: () => import('./pages/find-by-destination/find-by-destination.component').then(m => m.FindByDestinationComponent)
+    loadComponent: () => import('./pages/find-by-destination/find-by-destination.component').then(m => m.FindByDestinationComponent),
+    data: { subFunnel: 'destination_lookup' }
   },
   {
     path: 'scan-documents/:type',
-    loadComponent: () => import('./pages/scan-documents/scan-documents.component').then(m => m.ScanDocumentsComponent)
+    loadComponent: () => import('./pages/scan-documents/scan-documents.component').then(m => m.ScanDocumentsComponent),
+    data: { subFunnel: 'scan_documents' }
   },
   {
     path: 'flight-info',
-    loadComponent: () => import('./pages/flight-info/flight-info.component').then(m => m.FlightInfoComponent)
+    loadComponent: () => import('./pages/flight-info/flight-info.component').then(m => m.FlightInfoComponent),
+    data: { subFunnel: 'reservation_status' } // TODO: docv_reservation
   },
   {
     path: 'flight-select',
-    loadComponent: () => import('./pages/flight-select/flight-select.component').then(m => m.FlightSelectComponent)
+    loadComponent: () => import('./pages/flight-select/flight-select.component').then(m => m.FlightSelectComponent),
+    data: { subFunnel: 'flight_select' }
   },
   {
     path: 'choose-passagers',
-    loadComponent: () => import('./pages/choose-passagers/choose-passagers.component').then(m => m.ChoosePassagersComponent)
+    loadComponent: () => import('./pages/choose-passagers/choose-passagers.component').then(m => m.ChoosePassagersComponent),
+    data: { subFunnel: 'passenger_selection' }
   },
   {
     path: 'gender',
@@ -73,7 +79,8 @@ const routes: Routes = [
   },
   {
     path: 'menuPassengerSelection',
-    loadComponent: () => import('./pages/menu-passenger-selection/menu-passenger-selection.component').then(m => m.MenuPassengerSelectionComponent)
+    loadComponent: () => import('./pages/menu-passenger-selection/menu-passenger-selection.component').then(m => m.MenuPassengerSelectionComponent),
+    data: { subFunnel: 'travelhub_menu' }
   },
   {
     path: 'review-bags',
@@ -82,15 +89,18 @@ const routes: Routes = [
   },
   {
     path: 'printingBoardinPasses',
-    loadComponent: () => import('./pages/printing-boarding-passes/printing-boarding-passes.component').then(m => m.PrintingBoardingPassesComponent)
+    loadComponent: () => import('./pages/printing-boarding-passes/printing-boarding-passes.component').then(m => m.PrintingBoardingPassesComponent),
+    data: { subFunnel: 'printing_boardingpass' }
   },
   {
     path: 'printingBoardinPasses2',
-    loadComponent: () => import('./pages/printing-boarding-passes2/printing-boarding-passes2.component').then(m => m.PrintingBoardingPasses2Component)
+    loadComponent: () => import('./pages/printing-boarding-passes2/printing-boarding-passes2.component').then(m => m.PrintingBoardingPasses2Component),
+    data: { subFunnel: 'printing_boardingpass' }
   },
   {
     path: 'printingBoardinPasses3',
-    loadChildren: () => import('./pages/printing-boarding-passes3/printing-boarding-passes3.module').then(m => m.PrintingBoardingPassesModule3)
+    loadChildren: () => import('./pages/printing-boarding-passes3/printing-boarding-passes3.module').then(m => m.PrintingBoardingPassesModule3),
+    data: { subFunnel: 'printing_boardingpass' }
   },
   {
     path: 'pax',
@@ -112,6 +122,10 @@ const routes: Routes = [
   {
     path: 'fullStory',
     loadComponent: () => import('./pocs/fs/fullStory.component').then(m => m.FullStoryComponent)
+  },
+  {
+    path: 'ga4',
+    loadComponent: () => import('./pocs/ga4/ga4.component').then(m => m.Ga4Component)
   },
   {
     path: '**',

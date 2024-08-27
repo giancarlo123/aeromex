@@ -28,6 +28,17 @@ export class AlertPremierDisclaimerComponent implements OnInit {
 
     this.title = `modalPremierDisclaimer.${ optionTitle }.title`;
     this.subtitle = `modalPremierDisclaimer.${ optionSubtitle }.subTitle`;
+
+    /* if (this.options.buyMoreBags) {
+      const userPropertiesModal: KioskPropertiesGA4Int = {
+        page_location: this._urlService.currentUrl,
+        page_referrer: this._urlService.beforeUrl,
+        screen_resolution: '1280x1024',
+        sub_funnel_name: 'modal_premierluggage'
+      };
+  
+      this._ga4Service.sendKioskPropertiesEvent(userPropertiesModal);
+    } */
   }
   
   onClose() {

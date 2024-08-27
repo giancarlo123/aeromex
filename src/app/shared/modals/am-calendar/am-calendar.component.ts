@@ -20,7 +20,7 @@ export class AmCalendarComponent implements OnInit {
 
   constructor(
     public modal: NgbActiveModal,
-    private _calendarService: CalendarService
+    private _calendarService: CalendarService,
   ) {
   }
 

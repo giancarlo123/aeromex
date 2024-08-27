@@ -5,7 +5,7 @@ import { GlobalsService } from './globals.service';
 import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE, PAX_TYPE } from '@app/enums';
 import { Router } from '@angular/router';
 import { MessagesService } from './messages.service';
-import { CodesError, TypesErrors } from '@app/enums/errors.enum';
+import { CodesError, CodesErrorDestination, CodesErrorJSON, TypesErrors } from '@app/enums/errors.enum';
 import { validateIropsFlow, showIropCancel, verifyChildAlone } from "@utils/functions/srIrops";
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IropsonoElegibleModalComponent } from '@app/shared/modals/irops/IropsonoElegibleModal.component';
@@ -13,7 +13,13 @@ import { AdminService } from './admin.service';
 import { IropsAfectedNoKioskComponent } from '@app/shared/modals/irops-afected-no-kiosk/irops-afected-no-kiosk.component';
 import { FullStoryService } from './fullStory.service';
 import { CussService } from './cuss.service';
-
+import { SeatsService } from "@services/seats.service";
+import { environment } from '@env/environment';
+import { ErrorInt } from '@app/interfaces';
+import { Ga4Service } from './ga4.service ';
+import { DestinationGA4Int, ScanPassportG4Int } from '@app/interfaces/ga4.interface';
+import { UrlService } from './url.service';
+export type OriginLookUp = 'PAS' | 'DES' | 'PAA' | 'PNR' | 'SR' //PASAPORTE,DESTINO,PASE DE ABORDAR,POR PNR,
 @Injectable({
   providedIn: 'root'
 })
@@ -23,6 +29,16 @@ export class LookUpPnrService {
   selectedSegment: Segment | null = null;
   pnrLookupFailureCount = 0;
   showModalIrops = false;
+  isCert = environment.isCert
+  aviableSeats: 0
+  seatMap: any
+  /* subFunnelNameError = {
+    'PAS': 'unsuccessful_lookup_passport',
+    'DES': 'unsuccessful_lookup_destination',
+    'PAA': 'unsuccessful_lookup_pasboard',
+    'PNR': 'unsuccessful_lookup_pnr',
+    'SR': 'NA'
+  } */
 
   constructor(
     private _globalService: GlobalsService,
@@ -31,14 +47,16 @@ export class LookUpPnrService {
     private modalService: NgbModal,
     private _adminService: AdminService,
     private _fullStoryService: FullStoryService,
-    private _cussService: CussService
+    private _cussService: CussService,
+    private _ga4Service: Ga4Service,
+    private _urlService: UrlService,
+    private _seatsServ: SeatsService,
   ) { }
 
-  successLookUpPnr = (lookUp: Reservation[]) => {
+  successLookUpPnr = (lookUp: Reservation[], origin: OriginLookUp) => {
     this._globalService.setPNRLookUp(lookUp);
     this.reservation = lookUp[0];
     const { flightItineraryType } = this.reservation;
-
     switch (flightItineraryType) {
       case FLIGHT_ITINERARY_TYPE.ONEWAY:
         if (showIropCancel(this.reservation) && this._adminService.admin.showIrops) {
@@ -56,8 +74,8 @@ export class LookUpPnrService {
             {
               centered: true,
               size: 'lg',
-              backdrop : 'static',
-              keyboard : false,
+              backdrop: 'static',
+              keyboard: false,
             });
         } */
         else if (validateIropsFlow(this.reservation) && this._adminService.admin.showIrops) {
@@ -68,8 +86,13 @@ export class LookUpPnrService {
           this._globalService.setReservation(this.reservation);
           let trip: any = lookUp[0].segments[0];
           this._globalService.setSelectedTrip(trip);
+          let valid = this.showLimiteBoardingPass()
+          if (valid) {
+            this._router.navigate(["/notice-boardingpass"])
+          } else {
+            this._router.navigate([this.redirectCases(this.reservation, lookUp)])
+          }
 
-          this._router.navigate([this.redirectCases(this.reservation, lookUp)])
         }
         break;
       case FLIGHT_ITINERARY_TYPE.ROUNDTRIP: case FLIGHT_ITINERARY_TYPE.MULTICITY:
@@ -79,26 +102,91 @@ export class LookUpPnrService {
         const openTrips = this.orderArray(lookUp)//.filter(x => x.checkinStatus !== CHECKIN_STATUS.CLOSED);
         tripSelected = openTrips?.reverse()[0]?.segments[0] || lookUp.reverse()[0].segments[0];
         this._globalService.setSelectedTrip(tripSelected);
-        if (openTrips?.length > 1) {
-          this._globalService.isMultiFlights = true;
-            this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
+        this._globalService.setReservation(openTrips[0]);
+        let valid = this.showLimiteBoardingPass()
+        if (valid) {
+          this._router.navigate(["/notice-boardingpass"])
         } else {
-          //this._globalService.setReservation(this.reservation);
-          this._globalService.setReservation(openTrips[0]);
-          this._router.navigate([this.redirectCases(this.reservation, lookUp)])
+          if (openTrips?.length > 1) {
+            this._globalService.isMultiFlights = true;
+            this._router.navigate(['/flight-select']);// saber que parametros envio para tomarlo como con mas de un viaje
+          } else {
+            //this._globalService.setReservation(this.reservation);
+            this._globalService.setReservation(openTrips[0]);
+            this._router.navigate([this.redirectCases(this.reservation, lookUp)])
+          }
         }
         break;
     }
+    this.sendEventGa4(origin)
+    this.saveSessionLookUpPnrFullStory(this.reservation.pnr, origin);
+  }
 
-    const name = `${this._cussService.KioskID}-${this.reservation.pnr}`
-    const user = {
-      uid: name,
-      properties: {
-        name,
-        displayName: name
-      }
+  errorLookUpPnr = (error: ErrorInt, pnr: string, origin: OriginLookUp) => {
+    if (this.isCodeError(error?.error?.code)) {
+      this._message.error({
+        error: error
+      }, error?.error?.code, CodesErrorJSON.ERROR_FROM_JSON,
+        {
+          backgroundColorModal: 'am-light',
+          showButton: true,
+          showIconImage: true,
+          urlIconImage: '../../../../../assets/images/Reload_Search.svg',
+          buttonCopy: 'errorMsj.msj.button',
+          colorFontButton: 'white-font',
+          backGroundButton: 'search-bg',
+          fontWeightTitleError: '600',
+          sizeModal: 'sd'
+        })
+    } else if (this.isCodeErrorDestination(error?.error?.code)) {
+      this._message.printErrorCard(TypesErrors.DEST_SEARCH_FAIL, error?.error);
+      this._message.errorMessageDestination({ error }, this._urlService.subFunnelName)// this.subFunnelNameError[origin]
+    } else {
+      this._message.error({
+        error: error
+      },
+        error?.error?.code, TypesErrors.RESERVATION_NOT_FOUND,
+        {
+          backgroundColorModal: 'am-light',
+          showButton: true,
+          showIconImage: true,
+          urlIconImage: '../../../../../assets/images/Reload_Search.svg',
+          buttonCopy: 'errorMsj.msj.button',
+          colorFontButton: 'white-font',
+          backGroundButton: 'search-bg',
+          fontWeightTitleError: '600',
+          sizeModal: 'sd'
+        })
     }
-    this._fullStoryService.setSession(user)
+    this.saveSessionLookUpPnrFullStory(pnr, origin, 'ERROR');
+  }
+
+  async saveSessionLookUpPnrFullStory(pnr: string, origin: OriginLookUp, error: string = '') {
+    if (!this.isCert && origin != 'SR') {
+      const sesionActive = await this._fullStoryService.getSession();
+      console.log('[FullStory-sesionActive]', sesionActive);
+      if (sesionActive) {
+        this._fullStoryService.stopCapture();
+      }
+      let name = `${this._cussService.KioskID}-${origin}-${pnr}`
+      name += error ? `-${error}` : ``;
+      const user = {
+        uid: name,
+        properties: {
+          name,
+          displayName: name
+        }
+      }
+      this._fullStoryService.setSession(user)
+    }
+  }
+
+  private isCodeError(code: string): code is CodesError {
+    return Object.values(CodesError).includes(code as CodesError);
+  }
+
+  private isCodeErrorDestination(code: string): code is CodesErrorDestination {
+    return Object.values(CodesErrorDestination).includes(code as CodesErrorDestination);
   }
 
   private redirectCases(reservation: Reservation, lookUp: any) {
@@ -118,8 +206,8 @@ export class LookUpPnrService {
         {
           centered: true,
           size: 'lg',
-          backdrop : 'static',
-          keyboard : false,
+          backdrop: 'static',
+          keyboard: false,
         });
 
       return '/pnr-lookup';
@@ -143,8 +231,33 @@ export class LookUpPnrService {
     }
     else {
       this._globalService.isMultiFlights = false;
-      return  '/flight-info';
+      return '/flight-info';
     }
+  }
+
+  private sendEventGa4(origin: OriginLookUp) {
+    switch (origin) {
+      case 'DES':
+        const destinationGA4Int: DestinationGA4Int = {
+          eticket: this.reservation.getEticketGa4,
+          sub_funnel_name: 'reservation_status'
+        }
+        // this._ga4Service.sendDestinationEvent(destinationGA4Int)
+        break;
+      case 'PAS':
+        const scanPassport: ScanPassportG4Int = {
+          sub_funnel_name: 'reservation_status',
+        }
+
+        // this._ga4Service.sendPassportScanEvent(scanPassport);
+        break;
+      default:
+        break;
+    }
+  }
+
+  validationChildAlone(reservation: Reservation) {
+    return reservation?.passengers?.length == 1 && (reservation.passengers[0].paxType === PAX_TYPE.CHILD || reservation.passengers[0].classificationPaxType === PAX_TYPE.CHILD);
   }
 
   showBoaringpass() {
@@ -178,4 +291,53 @@ export class LookUpPnrService {
     })
     return openTrips
   }
+
+  getSeapMap() {
+    const reservation = this._globalService.getReservation();
+    this._seatsServ.getSeatMap(reservation.flightSummary.cartId).subscribe({
+      next: (response) => {
+        this._globalService.setSeatMapInfo(response);
+        this.seatMap = response
+        // this.showLimiteBoardingPass()
+      },
+      error: (error: ErrorInt) => {
+        this._message.errorMessage({ title: error.error.code, text: error.error.msg })
+
+      },
+      complete() { }
+    });
+
+  }
+
+  showLimiteBoardingPass() {
+    this.aviableSeats = 0;
+    //Recuparar variables PNR
+    const reservation = this._globalService.getReservation();
+    const trip: any = this._globalService.getSelectedTrip();
+    const classAv = reservation.flightSummary.bookingCabin;
+    const seatPal = trip.standbySeatAviables
+    const statusOnClosed = this.reservation.flightSummary.checkinStatus === 'CLOSED';
+    const premier = ["J", "F", "C", "O", "D", "I", "Z"];
+    let hasCheckin = 0;
+    //valida el estatus de vuelo
+    // if(reservation.ovsReservation){
+      if (!statusOnClosed) {
+        //busca si esta dentro de la lista de premier
+        if (!premier.find(p => p === classAv)) {
+          var avisble = seatPal + this.aviableSeats;
+          if (!avisble || reservation.passengers.length > avisble) {
+            hasCheckin = reservation.passengers
+              .filter(passenger => passenger.checkinStatus || passenger.onPriorityCodeListOVS).length
+
+            if (hasCheckin === 0) {
+              return true
+
+            }
+          }
+        }
+      }
+    // }
+    return false
+  }
+
 }

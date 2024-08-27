@@ -38,10 +38,10 @@ export class AmImageComponent implements OnInit {
       }
 
       this.url = 'assets/images/lugares/'+ this.name+'_large.png';
-      this.urlDefault = 'assets/images/lugares/default.jpg';
+      this.urlDefault = 'assets/images/lugares/default_city.jpg';
       this.hasCms = true;
     } else {
-      this.urlDefault = 'assets/images/lugares/default.jpg';
+      this.urlDefault = 'assets/images/lugares/default_city.jpg';
       this.hasCms = false;
       this.hasLocal = false;
     }

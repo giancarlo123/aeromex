@@ -130,7 +130,7 @@ export class ImportantInfoComponent implements OnInit {
   }
 
   onBack() {
-    this._router.navigate(['/choose-passagers']);
+    this._router.navigate([this.hasPassengerToCheckIn?'/choose-passagers':'menuPassengerSelection']);
   }
 
 
@@ -156,7 +156,7 @@ export class ImportantInfoComponent implements OnInit {
     if (this.hasPassengerToCheckIn) {
       this._router.navigate(['/seat']);
     } else {
-      this._router.navigate(['/menuPassengerSelection']);
+      this._router.navigate(['/printingBoardinPasses']);
 
     }
   }
