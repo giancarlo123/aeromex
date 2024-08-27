@@ -18,11 +18,12 @@ export class LanguagesModalComponent implements OnInit {
   constructor(
     private modalService: NgbModal,
     public modal: NgbActiveModal,
-    private _globalService: GlobalsService
+    private _globalService: GlobalsService,
   ) { }
 
   ngOnInit(): void {
   }
+
   open(content: any): void {
     this.modalService.open(content, {ariaLabelledBy: 'modal-basic-title'}).result.then((result) => {
       this.closeResult = `Closed with: ${result}`;

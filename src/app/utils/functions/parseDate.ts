@@ -16,6 +16,11 @@ function parseDate(day: number, month: number, year: number): string {
   return sDate[0];
 }
 
+function parseDateFormat(date,format): string {
+  const pDate = moment(date).format(format);
+  return pDate;
+}
+
 function abbreviateString(string: string, maxLength: number) {
   if (string == null || maxLength == null) {
       return string;
@@ -225,4 +230,5 @@ export {
   removeAccents,
   scheduleChange,
   isNight,
+  parseDateFormat
 }

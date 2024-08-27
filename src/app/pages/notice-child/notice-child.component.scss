@@ -73,10 +73,12 @@
   border-top: 1px solid rgba($white, 0.50);
   display: flex;
   gap: 32px;
+  height: 120px;
   justify-content: space-between;
-  margin-top: 70px;
-  padding: 20px 80px;
+  padding: 0 80px;
   width: 1280px;
+  bottom: 125px;
+  position: absolute;
 
   &-section1 {
     display: flex;
@@ -126,6 +128,7 @@
     flex-basis: 38%;
     justify-content: space-between;
     position: relative;
+    margin-top: 20px;
 
     &-flight {
       color: $white;
@@ -144,6 +147,7 @@
       font-size: 32px;
       font-style: normal;
       font-weight: 500;
+      gap: 5px;
       line-height: 32px;
       margin-right: 5px;
 

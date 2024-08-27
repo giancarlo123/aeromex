@@ -5,7 +5,7 @@ import { FinderpnrModalComponent } from '@modals/finderpnr-modal/finderpnr-modal
 import { ApiService } from "@services/api.service";
 import { Router } from '@angular/router';
 import { MessagesService } from '@services/messages.service';
-import {ErrorInt, PassportInfoInt} from '@interfaces/';
+import { ErrorInt, PassportInfoInt } from '@interfaces/';
 import { GlobalsService } from '@services/globals.service';
 import { Subscription } from "rxjs";
 import PNRValdation from '@utils/validations/pnr.validation';
@@ -14,12 +14,12 @@ import { TimerEnum } from "@enums/timer.enum";
 import { Reservation } from '@app/models/reservation.model';
 import { CodesError, CodesErrorJSON, TypesErrors } from '@app/enums/errors.enum';
 import { TranslateService } from '@ngx-translate/core';
-import {SharedModule} from "@shared/shared.module";
-import {CommonModule} from "@angular/common";
-import {AdminService} from "@services/admin.service";
-import { LookUpPnrService } from '@app/services/look-up-pnr.service';
-import {BarcodeDeviceService, PassportReaderDeviceService} from "@services/devices";
-import {messageParamsGeneric, unsubscribe, validatePNR} from "@app/utils";
+import { SharedModule } from "@shared/shared.module";
+import { CommonModule } from "@angular/common";
+import { AdminService } from "@services/admin.service";
+import { LookUpPnrService, OriginLookUp } from '@app/services/look-up-pnr.service';
+import { BarcodeDeviceService, PassportReaderDeviceService } from "@services/devices";
+import { unsubscribe, validatePNR } from "@app/utils";
 
 @Component({
   standalone: true,
@@ -103,9 +103,8 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
   }
 
   successReadBarcode(pnr) {
-    console.log('[Lectura de barcode]',pnr)
     if (validatePNR(pnr)) {
-      this.apiLookupPNR(pnr);
+      this.apiLookupPNR(pnr,'PAA');
     } else {
       //this._messages.errorMessage({ typesError: TypesErrors.RESERVATION_ERROR_CODE});
     }
@@ -157,38 +156,20 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
   //#endregion Functions internals
 
   //#region Apis
-  apiLookupPNR(pnr) {
+  apiLookupPNR(pnr,origin: OriginLookUp) {
     const suscribeMember = this.apiService.lookupPNR(pnr).subscribe({
-      next: this._lookUpPnrService.successLookUpPnr,
+      next: (response: Reservation[]) => {
+        this._lookUpPnrService.successLookUpPnr(response, origin)
+      },
       error: (error: ErrorInt) => {
-        console.log('error ', error, error.error);
-
         this.loading = false;
         this.pnrLookupFailureCount++;
         if (this.pnrLookupFailureCount >= 2) {
-            this.message.printErrorCard(TypesErrors.PNR_LOOKUP_FAILURE , error?.error,pnr);
+          this.message.printErrorCard(TypesErrors.PNR_LOOKUP_FAILURE, error?.error, pnr);
         }
-        if (this.isCodeError(error?.error?.code)) {
-          this.message.error({
-            error:error
-          },error?.error?.code, CodesErrorJSON.ERROR_FROM_JSON,
-          {
-            backgroundColorModal: 'am-light',
-            showButton: true,
-            showIconImage: true,
-            urlIconImage: '../../../../../assets/images/Reload_Search.svg',
-            buttonCopy: 'errorMsj.msj.button',
-            colorFontButton: 'white-font',
-            backGroundButton:'search-bg',
-            fontWeightTitleError: '600',
-            sizeModal: 'sd'
-          })
-          //this.message.errorMessage({ typesError: TypesErrors.RESERVATION_PNR_NOT_FOUND }, this.setFocusPnr);
-        } else {
-          this.message.errorMessage({ typesError: TypesErrors.RESERVATION_NOT_FOUND }, this.setFocusPnr);
-        }
+        this._lookUpPnrService.errorLookUpPnr(error, pnr, origin)
       },
-      complete: ()=> {
+      complete: () => {
         this.loading = false;
       },
     });
@@ -198,10 +179,6 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
   //#endregion Apis
 
   //#region Events
-
-  isCodeError(code: string): code is CodesError {
-    return Object.values(CodesError).includes(code as CodesError);
-  }
 
   onFindByDestination() {
     this.router.navigate(['/find-destination'])
@@ -223,18 +200,16 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
     }
   }
   lookupPNRDestination() {
-    const {firstName, lastName} = this.global.getDataPassportInfoToPnrLookUp();
+    const { firstName, lastName } = this.global.getDataPassportInfoToPnrLookUp();
     const from = this.admin.admin.Location//'MEX'
-    const postData = { from, fname: firstName.toLocaleUpperCase(), lname:lastName.toLocaleUpperCase() }
+    const postData = { from, fname: firstName.toLocaleUpperCase(), lname: lastName.toLocaleUpperCase() }
     this.apiService.lookupPNRByDestination(postData).subscribe({
-      next: this._lookUpPnrService.successLookUpPnr,
+      next: (response: Reservation[]) => {
+        this._lookUpPnrService.successLookUpPnr(response, 'PAS')
+      },
       error: (error: ErrorInt) => {
-        if(this.isCodeError(error?.error?.code)) {
-          this.message.printErrorCard(TypesErrors.DEST_SEARCH_FAIL , error?.error);
-          this.message.errorMessageDestination({error})
-        } else {
-          this.message.error({error}, error?.error?.code,'', messageParamsGeneric)
-        }
+        const name = `${firstName}${lastName.substring(0,3)}`
+        this._lookUpPnrService.errorLookUpPnr(error, name, 'PAS');
       },
       complete() { }
     });
@@ -249,7 +224,7 @@ export class CodeReservationComponent implements OnInit, OnDestroy {
       this.loading = true;
       this.keyboardServ.destroy();
       const { pnr } = this.pnrForm.value;
-      this.apiLookupPNR(pnr);
+      this.apiLookupPNR(pnr,'PNR');
     } else {
 
     }

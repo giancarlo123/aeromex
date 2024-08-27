@@ -14,46 +14,56 @@ import { UsPersonQuestionComponent } from "./usPerson/us-person-question/us-pers
 const routes: Routes = [
   {
     path: 'contactInformation',
-    component: ContactInformationComponent
+    component: ContactInformationComponent,
+    data: { subFunnel: 'contactinformation' }
   },
   {
     path: 'destinationAddress',
-    component: DestinationAddressComponent
+    component: DestinationAddressComponent,
+    data: { subFunnel: 'destination_adress' }
   },
   {
     path: 'residence',
-    component: ResidenceComponent
+    component: ResidenceComponent,
+    data: { subFunnel: 'residence' }
   },
   {
     path: 'passport',
-    component: PassportComponent
+    component: PassportComponent,
+    data: { subFunnel: 'passport_docv' }
   },
   {
     path: 'scanPassport',
-    component: ScanpassportComponent
+    component: ScanpassportComponent,
+    data: { subFunnel: 'passport_scan' }
   },
   {
     path: 'visa',
-    component: VisaComponent
+    component: VisaComponent,
+    data: { subFunnel: 'visa_information' }
   }
   ,
   {
     path: 'timatic',
-    component: TimaticComponent
+    component: TimaticComponent,
+    data: { subFunnel: 'stay_information' }
   }
   ,
   {
     path: 'emergency-contact',
-    component: EmergencyContactComponent
+    component: EmergencyContactComponent,
+    data: { subFunnel: 'emergency_contact' }
   },
   {
     path: 'usPerson/formUsPerson',
-    component: UsPersonFormComponent
+    component: UsPersonFormComponent,
+    data: { subFunnel: '' }
   }
   ,
   {
     path: 'usPerson/questionUsPerson',
-    component: UsPersonQuestionComponent
+    component: UsPersonQuestionComponent,
+    data: { subFunnel: '' }
   }
 ];
 

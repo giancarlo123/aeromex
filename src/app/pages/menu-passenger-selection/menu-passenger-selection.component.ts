@@ -132,7 +132,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
 
     // this.ATBDevice.load(response.pectab)
     // this.ATBDevice.print(response.pectab);
-    this._router.navigate(['/printingBoardinPasses']);
+    this._router.navigate(['/information']);
   }
 
   toSeatSuccess(response){
@@ -167,7 +167,7 @@ export class MenuPassengerSelectionComponent implements OnInit {
         });
         this.submitContinue = false;
       },
-      complete: () => { 
+      complete: () => {
         this.submitContinue = false;
       },
     })

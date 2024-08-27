@@ -7,11 +7,12 @@ const routes: Routes = [
   {
     path: '',
     component: ImportantInfoComponent,
-    
+    data: { subFunnel: 'privacy_policy' }
   },
   {
     path: 'privacy-policy',
-    component: PrivacityPolicityComponent
+    component: PrivacityPolicityComponent,
+    data: { subFunnel: 'privacy_policy_info' }
   }
   
 ];
