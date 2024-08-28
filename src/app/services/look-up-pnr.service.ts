@@ -86,7 +86,7 @@ export class LookUpPnrService {
           this._globalService.setReservation(this.reservation);
           let trip: any = lookUp[0].segments[0];
           this._globalService.setSelectedTrip(trip);
-          let valid = this.showLimiteBoardingPass()
+          let valid = this.showLimiteBoardingPass(trip, false)
           if (valid) {
             this._router.navigate(["/notice-boardingpass"])
           } else {
@@ -99,11 +99,11 @@ export class LookUpPnrService {
         let tripSelected: Segment | null;
         //busqueda de reservaciones abiertas
         console.log("[lookUp]: ", lookUp)
-        const openTrips = this.orderArray(lookUp)//.filter(x => x.checkinStatus !== CHECKIN_STATUS.CLOSED);
+        const openTrips = this.orderArray(lookUp)//.filter(x => x.checkinStatus !== CHECKIN_STATUS.CLOSED || x.checkinStatus !== CHECKIN_STATUS.CLOSED_GROUND_HANDLING_BY_DL);
         tripSelected = openTrips?.reverse()[0]?.segments[0] || lookUp.reverse()[0].segments[0];
         this._globalService.setSelectedTrip(tripSelected);
         this._globalService.setReservation(openTrips[0]);
-        let valid = this.showLimiteBoardingPass()
+        let valid = this.showLimiteBoardingPass(openTrips,true)
         if (valid) {
           this._router.navigate(["/notice-boardingpass"])
         } else {
@@ -309,29 +309,29 @@ export class LookUpPnrService {
 
   }
 
-  showLimiteBoardingPass() {
-    this.aviableSeats = 0;
+  showLimiteBoardingPass(openTrips,multicity) {
+    let trip: any = this._globalService.getSelectedTrip();
+    if(multicity){
+      openTrips.filter(x => x.checkinStatus == CHECKIN_STATUS.OPEN || x.checkinStatus == CHECKIN_STATUS.BOARDING);
+      trip = openTrips[0].segments[0]
+    }
     //Recuparar variables PNR
     const reservation = this._globalService.getReservation();
-    const trip: any = this._globalService.getSelectedTrip();
+
     const classAv = reservation.flightSummary.bookingCabin;
     const seatPal = trip.standbySeatAviables
     const statusOnClosed = this.reservation.flightSummary.checkinStatus === 'CLOSED';
     const premier = ["J", "F", "C", "O", "D", "I", "Z"];
     let hasCheckin = 0;
     //valida el estatus de vuelo
-    // if(reservation.ovsReservation){
       if (!statusOnClosed) {
-        //busca si esta dentro de la lista de premier
         if (!premier.find(p => p === classAv)) {
-          var avisble = seatPal + this.aviableSeats;
+          var avisble = seatPal
           if (!avisble || reservation.passengers.length > avisble) {
             hasCheckin = reservation.passengers
               .filter(passenger => passenger.checkinStatus || passenger.onPriorityCodeListOVS).length
-
             if (hasCheckin === 0) {
               return true
-
             }
           }
         }
