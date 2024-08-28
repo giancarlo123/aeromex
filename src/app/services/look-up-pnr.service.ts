@@ -312,7 +312,7 @@ export class LookUpPnrService {
   showLimiteBoardingPass(openTrips,multicity) {
     let trip: any = this._globalService.getSelectedTrip();
     if(multicity){
-      openTrips.filter(x => x.checkinStatus == CHECKIN_STATUS.OPEN || x.checkinStatus == CHECKIN_STATUS.BOARDING);
+      openTrips = openTrips.filter(x => x.checkinStatus == CHECKIN_STATUS.OPEN || x.checkinStatus == CHECKIN_STATUS.BOARDING);
       trip = openTrips[0].segments[0]
     }
     //Recuparar variables PNR
