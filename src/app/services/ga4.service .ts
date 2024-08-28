@@ -520,7 +520,7 @@ export class Ga4Service {
     // console.log('**********************************')
     // console.log('paymentGa4', paymentGa4)
     const kioskEvent = new EcommerceGa4('view_item_list', {...paymentGa4.getPropertiesAddCart()})
-   console.log('kioskEvent +++++++++++++++++++', JSON.stringify(kioskEvent))
+  //  console.log('kioskEvent +++++++++++++++++++', JSON.stringify(kioskEvent))
 
     this.sendEvent(kioskEvent);
  }
@@ -575,7 +575,7 @@ getItemsViewlistItems(addCart:string ='',SeatPassanger:any, seat){
   const cabin = reservations[0]?.flightSummary?.bookingCabin;
   const brandedFare = reservation?.flightSummary?.fareFamily;
   const aircraftType = reservation?.flightSummary?.segments?._collection[0]?.segment?.aircraftType;
-  const aircraftSubfleet = `${aircraftType}`;
+  const aircraftSubfleet = `AM${aircraftType}`;
   const flightTime = this.getFlightTime(reservation?.flightSummary?.flightHours,reservation?.flightSummary?.flightMinutes)
   const ms = this.getMS(reservations)
   const flighTimeDep = parseDateFormat(reservation.flightSummary.departureDateTime,'YYYYMMDD hh:mm:ss')

@@ -81,7 +81,7 @@ export class SelectSeatComponent implements OnInit {
       }
     });
     this.seatMap = this.global.getSeatMapInfo()
-    console.log('++++++++++++++ ' , this.seatMap )
+    // console.log('++++++++++++++ ' , this.seatMap )
     this._ga4Service.sendViewItemListEvent('seapMap',true,this.seatMap )
     const cartId = this.global.getReservation().flightSummary.cartId;
     this.setSiteMap(cartId);
@@ -112,7 +112,7 @@ export class SelectSeatComponent implements OnInit {
     const selecttrip = this.global.getSelectedTrip();
     this.airplane = selecttrip.aircraftType;
     this.airplane = this.airplaneMap = this.seatsServ.aircraftTypeMap(this.airplane)
-    console.log("[plane]", this.airplane)
+    // console.log("[plane]", this.airplane)
     this.seatMapSections = this.sectionRow();
   }
 
