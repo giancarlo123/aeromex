@@ -313,6 +313,9 @@ export class LookUpPnrService {
     let trip: any = this._globalService.getSelectedTrip();
     if(multicity){
       openTrips = openTrips.filter(x => x.checkinStatus == CHECKIN_STATUS.OPEN || x.checkinStatus == CHECKIN_STATUS.BOARDING);
+      if(openTrips.length == 0){
+        return false
+      }
       trip = openTrips[0].segments[0]
     }
     //Recuparar variables PNR
