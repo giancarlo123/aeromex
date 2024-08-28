@@ -65,11 +65,11 @@ export class Reservation {
 
   get marketOd() {
     let marketOd ='';
-    
+
     marketOd = this.segments.map(x=>{
       return `${x.departureAirport}${x.arrivalAirport}`
     }).join('-');
-    
+
     return marketOd;
   }
 
@@ -93,7 +93,7 @@ export class Reservation {
       let birthDateTime= new Date(passengersAdultMinor.dateOfBirth).getTime();
       let difference = (currentTime - birthDateTime)
       const ageInYears = Math.floor(difference/(1000*60*60*24*365))
- 
+
          if(ageInYears > 15 && ageInYears < 18) {
           ages.push(passengersAdultMinor.dateOfBirth)
          }
@@ -115,10 +115,10 @@ export class Reservation {
     let departureDateTimeParse= new Date(departureDateTime).getTime();
     let difference = (departureDateTimeParse - currentTime)
     const diffTime = Math.abs(departureDateTimeParse - currentTime);
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)); 
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
     const diffHours = Math.floor((difference / ( 1000 * 60 * 60 )) % 24);
     const diffMinutes = Math.floor((difference / ( 1000 * 60 )) % 60);
-    return `${diffDays}/${diffHours}:${diffMinutes}` 
+    return `${diffDays}:${diffHours}:${diffMinutes}`
 
 }
 
@@ -145,5 +145,5 @@ export class Reservation {
     }).join('|');
   }
   //#endregion  Ga4
-  
+
 }

@@ -243,8 +243,6 @@ export class FlightInfoComponent implements OnInit {
     this.seatsServ.getSeatMap(reservation.flightSummary.cartId).subscribe({
       next: (response) => {
         this.global.setSeatMapInfo(response);
-
-        this._ga4Service.sendViewItemListEvent('seapMap',true,response)
       },
       error: (error: ErrorInt) => {
         this.messages.errorMessage({ title: error.error.code, text: error.error.msg })
