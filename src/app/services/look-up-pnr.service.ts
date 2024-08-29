@@ -86,7 +86,7 @@ export class LookUpPnrService {
           this._globalService.setReservation(this.reservation);
           let trip: any = lookUp[0].segments[0];
           this._globalService.setSelectedTrip(trip);
-          let valid = this.showLimiteBoardingPass(trip, false)
+          let valid = this.showLimiteBoardingPass(lookUp, true)
           if (valid) {
             this._router.navigate(["/notice-boardingpass"])
           } else {
@@ -331,7 +331,7 @@ export class LookUpPnrService {
         return false
       }
       let segment = this.orderArraySegment(openTrips[0].segments)
-      segment = segment.filter(x => x.checkinStatus  == 'OPEN');
+      segment = segment.filter(x => x.checkinStatus  == 'OPEN' && x.flightStatus == 'ON_TIME');
       trip = segment[0]
     }
     //Recuparar variables PNR
