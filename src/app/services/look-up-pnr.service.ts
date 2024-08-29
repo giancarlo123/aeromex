@@ -292,6 +292,20 @@ export class LookUpPnrService {
     return openTrips
   }
 
+
+  orderArraySegment(openTrips) {
+    openTrips.sort((a, b) => {
+      if (a.departureDateTime < b.departureDateTime) {
+        return -1;
+      }
+      if (a.departureDateTime > b.departureDateTime) {
+        return 1;
+      }
+      return 0;
+    })
+    return openTrips
+  }
+
   getSeapMap() {
     const reservation = this._globalService.getReservation();
     this._seatsServ.getSeatMap(reservation.flightSummary.cartId).subscribe({
@@ -316,7 +330,9 @@ export class LookUpPnrService {
       if(openTrips.length == 0){
         return false
       }
-      trip = openTrips[0].segments[0]
+      let segment = this.orderArraySegment(openTrips[0].segments)
+      segment = segment.filter(x => x.checkinStatus  == 'OPEN');
+      trip = segment[0]
     }
     //Recuparar variables PNR
     const reservation = this._globalService.getReservation();
