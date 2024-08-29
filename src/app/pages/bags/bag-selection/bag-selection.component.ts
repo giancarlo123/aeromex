@@ -309,9 +309,6 @@ export class BagSelectionComponent implements OnInit {
   }
 
   private bagRedeem(passenger: Passenger, cartId: string, extraAncillaries: BagAncillarieInt[], tierLevel: string, legCode: string) {
-    const ffnID = passenger?.frequentFlyerNumber;
-    const ffnProgram = passenger?.frequentFlyerProgram;
-    const corpSpid = passenger?.corporateFrequentFlyerNumber;
     this._bags.bagRedeem(passenger, cartId, extraAncillaries, tierLevel, legCode).subscribe({
       next: (res) => {
         const warning = res.warning;
@@ -341,7 +338,7 @@ export class BagSelectionComponent implements OnInit {
           this._globalService.setPassenger(passenger);
           this._bags.updateSelectBagsMiddleware(passenger);
           this.updateCartInfo();
-          this._ga4Service.sendAddToCartEvent('bagSelection',true,ffnID,ffnProgram,corpSpid);
+          this._ga4Service.sendAddToCartEvent('bagSelection',true,passenger);
         }
       },
       error: (error) => {

@@ -13,6 +13,7 @@ import {
   DestinationGa4,
   ErrorGA4,
   KioskPropertiesGa4,
+  Passenger,
   PrintingBPGa4,
   Reservation,
   ScanPassportGa4,
@@ -29,8 +30,6 @@ import { PaymentGa4 } from '@app/models/ga4/paymentGa4.model'
 import { CartService } from './cart.service'
 import { PaymentService } from './payment.service'
 import { AddToCartGa4 } from '@app/models/ga4/addToCart'
-import { PassengerService } from './passenger.service'
-import { SeatPassanger } from '@app/interfaces'
 
 type typeDate = 'departure' | 'arrival'
 @Injectable({
@@ -115,9 +114,9 @@ export class Ga4Service {
      this.sendEvent(kioskEvent);
   }
 
-  sendAddToCartEvent(subFunnelName: string,redmeed: boolean = false,ffnID: string = '',ffnProgram: string = '',corpSpid:string = '',addCart:string = '',seatsArr:SeatPassanger[] = []) {
-    const flightDataGa4 = this.getAddToCartDataGa4(subFunnelName,ffnID,ffnProgram,corpSpid,addCart,seatsArr);
-    const itemsCart =  redmeed ? this.getItemRedeemdCartGa4() : this.getItemsAddCartGa4(addCart,seatsArr);
+  sendAddToCartEvent(subFunnelName: string,redmeed: boolean = false,passenger:Passenger) {
+    const flightDataGa4 = this.getAddToCartDataGa4(subFunnelName,passenger);
+    const itemsCart =  redmeed ? this.getItemRedeemdCartGa4() : this.getItemsAddCartGa4(subFunnelName,passenger);
     const paymentGa4 =  new AddToCartGa4({...flightDataGa4},itemsCart)
     const kioskEvent = new EcommerceGa4('add_to_cart', {...paymentGa4.getPropertiesAddCart()})
 
@@ -210,16 +209,18 @@ export class Ga4Service {
     return ecommerceDataGa4
   }
 
-  getAddToCartDataGa4(subFunnelName: string, ffn:string,ffProgram:string,corpSpid: string,addCart:string ='',SeatPassanger:SeatPassanger[] = []) {
+  getAddToCartDataGa4(subFunnelName: string,passenger:Passenger) {
     const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a,b)=> a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1: 0);
     const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
     const cart = this._cartService.getCart()
     const stopsNumber = reservations[0]?.segments?.length - 1;
     const cabin = reservations[0]?.flightSummary.bookingCabin;
     const currency = cart.currencyCode;
-    const value = this.validateIsSeat(addCart) ? this.getValue(Number(SeatPassanger[0]?.cost))  : this.getValue(Number(cart.items[0]?.subtotal));
+    const value = subFunnelName == 'seatMap' ? this.getValue(Number(passenger?.seats[0]?.cost))  : this.getValue(Number(cart.items[0]?.subtotal));
     const getCabin = this.getCabin(cabin);
-
+    const ffnID = passenger?.frequentFlyerNumber;
+    const ffnProgram = passenger?.frequentFlyerProgram;
+    const corpSpid = passenger?.corporateFrequentFlyerNumber;
 
     const ecommerceDataGa4: EcommerceAddToCartInt = {
       adults:reservation.getNumberAdults,
@@ -232,8 +233,8 @@ export class Ga4Service {
       class: reservation.getBookingClass,
       value: value,
       sub_funnel_name: subFunnelName,
-      ffn_program: ffProgram,
-      ffn_id: ffn,
+      ffn_program: ffnProgram,
+      ffn_id: ffnID,
       corp_spid: corpSpid,
       fop_type: 'Cash',
       dtd: reservation.getDtd,
@@ -311,7 +312,7 @@ export class Ga4Service {
     return itemsPaymentData
   }
 
-  getItemsAddCartGa4(addCart:string ='',SeatPassanger:SeatPassanger[] = []){
+  getItemsAddCartGa4(subFunnelName:string ='',passenger:Passenger){
     const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a,b)=> a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1: 0);
     const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
     const zone = reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT';
@@ -322,17 +323,18 @@ export class Ga4Service {
     const flightTime = this.getFlightTime(reservation?.flightSummary?.flightHours,reservation?.flightSummary?.flightMinutes)
     const ms = this.getMS(reservations)
     const flighTimeDep = parseDateFormat(reservation.flightSummary.departureDateTime,'YYYYMMDD hh:mm:ss')
-    const itemsCart = this.validateIsSeat(addCart) ? SeatPassanger : this._cartService.getAddItemsCart(addCart)
+    const isSeat = subFunnelName == 'seatMap';
+    const itemsCart = isSeat ? passenger?.seats : this._cartService.getAddItemsCart(subFunnelName)
     const itemListName = reservation?.flightSummary?.itineraryPartType.toLowerCase();
     const itemList =  `${itemListName}|ancilliaries`;
     let itemsPaymentData  = [];
     let itemPayment = {};
 
    itemsCart.forEach((element,i) => {
-    const typeSeat = this.validateIsSeat(addCart) &&  element.cost == null ? `Seat Choice | ${element.code}` : element.fareGa4?.replace('_UPGRADE','');
-    const itemCategory2 = this.validateIsSeat(addCart) ? 'seat' : element.item_category2;
-    const itemCategory3 = this.validateIsSeat(addCart) ? typeSeat : element.item_category3;
-    const price = this.validateIsSeat(addCart) ? element?.cost: element?.currency?.total;
+    const typeSeat = isSeat &&  element.cost == null ? `Seat Choice | ${element.code}` : element.fareGa4?.replace('_UPGRADE','');
+    const itemCategory2 = isSeat ? 'seat' : element.item_category2;
+    const itemCategory3 = isSeat ? typeSeat : element.item_category3;
+    const price = isSeat ? element?.cost: element?.currency?.total;
 
        itemPayment = {
         item_name: reservation?.getItemName,
@@ -435,14 +437,6 @@ export class Ga4Service {
      itemsPaymentData.push(itemPayment)
    
     return itemsPaymentData
-  }
-
-  validateIsSeat(seatSring: string = '') {
-    let validate: boolean = false;
-    if(seatSring == 'seatMap' || seatSring == 'freeSeat' || seatSring == 'seatBenefit') {
-      validate = true
-    }
-    return validate
   }
 
   getCabin(fare) {
