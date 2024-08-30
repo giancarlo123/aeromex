@@ -1,4 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { KioskPropertiesGA4Int } from '@app/interfaces/ga4.interface';
+import { Ga4Service } from '@app/services/ga4.service ';
+import { UrlService } from '@app/services/url.service';
 import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
@@ -19,6 +22,8 @@ export class AlertPremierDisclaimerComponent implements OnInit {
   
   constructor(
     public modal: NgbActiveModal,
+    private _urlService: UrlService,
+    private _ga4Service: Ga4Service
   ) { }
 
   ngOnInit(
