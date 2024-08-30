@@ -17,15 +17,15 @@ interface TravelerInfo {
 }
 
 interface Collection {
-  meta: Meta
-  id: string
+  meta?: Meta
+  id?: string
   isSelectedToCheckin: boolean
-  gender: string
-  dateOfBirth: string
-  countryOfResidence: string
-  email: string
-  bookingClasses: BookingClasses
-  nameRefNumber: string
+  gender?: string
+  dateOfBirth?: string
+  countryOfResidence?: string
+  email?: string
+  bookingClasses?: BookingClasses
+  nameRefNumber?: string
   //Opcionales
   destinationAddress?: DestinationAddress
   emergencyContact?: EmergencyContact
@@ -34,8 +34,15 @@ interface Collection {
   visaInfo?:VisaInfoCapture
   timaticInfo?:TimaticInfo
   declinedEmergencyContact?:boolean
+  infant?: Infant
 }
 
+interface Infant {
+  travelDocument?: TravelDocument
+  gender?: string
+  dateOfBirth?: string
+  timaticInfo?:TimaticInfo
+}
 interface DestinationAddress {
   addressOne: string
   addressTwo: string
