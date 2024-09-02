@@ -155,7 +155,7 @@ export class Ga4Service {
       market_od: reservation.marketOd,
       market_ndod: reservation.marketNdod,
       market_segment: this.getMarketSegment(reservations),
-      region: '',
+      region: reservation?.flightSummary?.regionKey,
       pnr: reservation?.pnr,
     }
     console.log('[flightDataGa4]', flightDataGa4)
@@ -203,7 +203,7 @@ export class Ga4Service {
       market_od: reservation.marketOd,
       market_ndod: reservation.marketNdod,
       market_segment: this.getMarketSegment(reservations),
-      region: '',
+      region: reservation?.flightSummary?.regionKey,
     }
     
     return ecommerceDataGa4
@@ -249,7 +249,7 @@ export class Ga4Service {
       market_od: reservation.marketOd,
       market_ndod: reservation.marketNdod,
       market_segment: this.getMarketSegment(reservations),
-      region: '',
+      region: reservation?.flightSummary?.regionKey,
     }
     
     return ecommerceDataGa4
