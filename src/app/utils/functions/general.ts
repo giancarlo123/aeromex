@@ -7,8 +7,7 @@ function validateCkiPax(passengers: Passenger[]) {
 
 function validateRestrictChild(passenger, reservation): boolean {  
   const {isDomestic} = reservation.flightSummary;
-  const { dateOfBirth,paxType,checkinStatus} = passenger;
-  const paxChild = paxType == 'CHILD';
+  const { dateOfBirth,checkinStatus} = passenger;
   let validateChild = false;
   const today = moment()
   const birthDay = moment(dateOfBirth)
