@@ -686,3 +686,11 @@ export interface iropEligibilityInt {
   elegibilityToExchange?: boolean;
 }
 
+export interface IropsFlightStatusInt {
+  airlineCode: string;
+  flight: number;
+  departureDate: string;
+  legEntity: string;
+  fareFamily: string;
+  timeZoneId: string;
+}

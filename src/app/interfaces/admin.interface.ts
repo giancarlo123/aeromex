@@ -14,6 +14,7 @@ export interface AdminDataInt extends OptionAdmin, Partial<AdminInt>{
 }
 
 export interface AdminInt {
+  cartId?: string;
   currency: string;
   currencyCode: string;
   DEFAULT_LANGUAGE: string;

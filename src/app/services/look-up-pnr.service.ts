@@ -19,6 +19,8 @@ import { ErrorInt } from '@app/interfaces';
 import { Ga4Service } from './ga4.service ';
 import { DestinationGA4Int, ScanBoardingPassGA4Int, PnrLookupGA4Int, ScanPassportG4Int } from '@app/interfaces/ga4.interface';
 import { UrlService } from './url.service';
+import { IropsMapper } from '@app/mappers';
+import { IropsService } from './irops.service';
 export type OriginLookUp = 'PAS' | 'DES' | 'PAA' | 'PNR' | 'SR' //PASAPORTE,DESTINO,PASE DE ABORDAR,POR PNR,
 @Injectable({
   providedIn: 'root'
@@ -51,11 +53,21 @@ export class LookUpPnrService {
     private _ga4Service: Ga4Service,
     private _urlService: UrlService,
     private _seatsServ: SeatsService,
+    private _iropsService: IropsService
   ) { }
 
-  successLookUpPnr = (lookUp: Reservation[], origin: OriginLookUp) => {
+  successLookUpPnr = async (lookUp: Reservation[], origin: OriginLookUp) => {
     this._globalService.setPNRLookUp(lookUp);
     this.reservation = lookUp[0];
+
+
+    const requestMicro = IropsMapper.requestIropsMicro(lookUp);
+    this._iropsService.makeRequestIropsMicro(requestMicro).then((res)=> {
+      console.log('resp Micro ', res);
+      
+      this.constructFlight(res, lookUp);
+    });
+
     const { flightItineraryType } = this.reservation;
     switch (flightItineraryType) {
       case FLIGHT_ITINERARY_TYPE.ONEWAY:
@@ -73,7 +85,7 @@ export class LookUpPnrService {
           const modalRef = this.modalService.open(IropsAfectedNoKioskComponent,
             {
               centered: true,
-              size: 'lg',
+              size: 'lg', RDDSNU
               backdrop: 'static',
               keyboard: false,
             });
@@ -371,6 +383,27 @@ export class LookUpPnrService {
       }
     // }
     return false
+  }
+
+  constructFlight(responseFlightStatus: any[], lookUp: Reservation[]) {
+    for(let l of lookUp) {
+      for(let rf of responseFlightStatus) {
+        const findSegment = l?.flightSummary?.segments?._collection.find(s => rf.flight === s.segment.marketingFlightCode);
+
+        if (findSegment) {
+          console.log('******* findSegment ', findSegment);
+          
+          findSegment.segment.isChangeOag = rf.status === "Delayed"
+          findSegment.segment.isCancelOag = rf.status === "Cancelled"
+          findSegment.segment.flightsNewInfo = {
+            arrivalDateTime: rf.estimedArrivalTime,
+            departureDateTime: rf.estimedDepartureTime,
+            flightNumber: '',
+            status: ''
+          }
+        }
+      }
+    }
   }
 
 }

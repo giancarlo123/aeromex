@@ -9,6 +9,7 @@ export const environment = {
   urlWeb: 'https://www.aeromexico.com/',
   /* API WEB */
   urlApiWeb: 'https://www.aeromexico.com/api/',
+  apiAWS: 'https://amx-c-chkibk-pd.aeromexico.com/',
   cmsV2:  'https://www.aeromexico.com/',
   languages: {
     'es-MX': 'Español',
