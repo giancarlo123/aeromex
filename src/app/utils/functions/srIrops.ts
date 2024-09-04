@@ -132,7 +132,9 @@ function parseTime(departureDateTime, arrivalDateTime) {
 }
 
 function verifyChildAlone(passengers) {
-  return passengers?.length == 1 && (passengers[0].paxType === PAX_TYPE.CHILD || passengers[0].classificationPaxType === PAX_TYPE.CHILD);
+  const count = passengers?.length
+  const children = passengers?.filter(p => p.classificationPaxType === PAX_TYPE.CHILD).length
+  return count === children;
 }
 
 function getSegmentDepartureDate(segment) {
