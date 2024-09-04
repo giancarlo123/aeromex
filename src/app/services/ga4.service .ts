@@ -569,7 +569,6 @@ export class Ga4Service {
   }
 
   getItemsViewlistItems(addCart: string = '', SeatPassanger: any, seat) {
-    console.log(SeatPassanger, ' ****************************************')
     const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a, b) => a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1 : 0);
     const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
     const zone = reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT';
@@ -610,7 +609,7 @@ export class Ga4Service {
         price = element.currency.total
         itemCategory2 = 'luggage'
         itemList = `${itemListName}|ancilliaries`;
-        itemCategory3 = `${itemsCart.length}-25kg`;
+        itemCategory3 = `${this.validateAncillaries(i)} luggage 25kg`;
       } else {
         switch (element.code) {
           case 'AM_PLUS':
@@ -676,6 +675,36 @@ export class Ga4Service {
 
     })
     return itemsPaymentData
+  }
+
+  validateAncillaries(index){
+    let msj
+    switch (index) {
+      case 0:
+        msj = 'first'
+        break;
+        case 1:
+        msj = 'second'
+        break;
+        case 2:
+        msj = 'third'
+        break;
+        case 3:
+        msj = 'fourth'
+        break;
+        case 4:
+        msj = 'fifth'
+        break;
+        case 5:
+        msj = 'sixth'
+        break;
+        case 6:
+        msj = 'seventh'
+        break;
+
+
+    }
+    return msj
   }
 
   //#endregion Functions Public
