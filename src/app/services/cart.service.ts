@@ -132,7 +132,7 @@ export class CartService {
         itemsObject = {type: type,
         commercialName: commercialName,
         currency: currency,
-        quantity:bagsToPay.length,
+        quantity:bags.quantity,
         item_category2:'luggage',
         item_category3:'25kg'}
        itemsPaymentData.push(itemsObject)

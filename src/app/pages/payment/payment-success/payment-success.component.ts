@@ -22,7 +22,7 @@ import { MessagesService } from '@app/services/messages.service';
 import { CodesError, CodesErrorJSON, TypesErrors } from '@app/enums/errors.enum';
 import { OPERATION_PAY, TYPE_CART_PURCHARSE } from '@app/enums/cart.enum';
 import { BagsService } from '@app/services/bags.service';
-import {environment} from "@env/environment";
+import { environment } from "@env/environment";
 import { Ga4Service } from '@app/services/ga4.service ';
 
 @Component({
@@ -55,7 +55,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     private _passengerService: PassengerService,
     private _bagService: BagsService,
     private _message: MessagesService,
-    private _Ga4: Ga4Service
+    private _ga4Service: Ga4Service
   ) { }
 
   ngOnInit(): void {
@@ -113,7 +113,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     return this.getCurrentBagExtraWeight()?.type || '';
   }
 
-  updatecart(){
+  updatecart() {
     this._apiService.updateCartInfo(this.reservation, this.passengerSelected).subscribe({
       next: response => {
       }
@@ -174,7 +174,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this._router.navigate(['/payment/payment-success-overweight']);
   }
 
-  successIssueBagTagOverWeight(issuedBagTags){
+  successIssueBagTagOverWeight(issuedBagTags) {
     this.goToSuccessOverWeight(issuedBagTags);
   }
 
@@ -295,8 +295,9 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
               this._router.navigate(['/home']);
             })
             this._message.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
-          } else { 
-             this._Ga4.sendPayemntEvent('introduce_payment');
+          } else {
+            this._ga4Service.sendPayemntEvent('introduce_payment');
+            this._ga4Service.sendPurchaseEvent();
             const printingBP: BoardingPassResponseInt = {
               pectab: res.boardingPassPrinterInit,
               value: res.boardingPasses,
@@ -316,9 +317,9 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
                   }
                 }
                 else {
-                  if(this.hasChekin && (this._adminService.admin.Payment_And_Weighing_Test && environment.isCert)){
+                  if (this.hasChekin && (this._adminService.admin.Payment_And_Weighing_Test && environment.isCert)) {
                     this._router.navigate(['/printingBoardinPasses']);
-                  }else{
+                  } else {
                     this._router.navigate(['/printingBoardinPasses']);
                   }
                 }
@@ -477,7 +478,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
 
   getIssueBagTag(passenger: Passenger, bag: BagPassangerInt, cartId: string) {
     this._bagService.getissueBagTag(passenger, bag, cartId).subscribe({
-      next:(res) => this.successIssueBagTagOverWeight(res),
+      next: (res) => this.successIssueBagTagOverWeight(res),
       error: (error: ErrorInt) => {
         this._message.error({ error: error }, error?.error?.code, '', { buttonCopy: 'accept' }).finally(() => {
           this._router.navigate(['/home'])
