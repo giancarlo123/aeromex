@@ -150,16 +150,12 @@ export class IropsService {
 
   makeRequestIropsMicro(arrayReq: Observable<any>[]) {
     let arrayApis = [];
-
-    console.log('arrayReq ', arrayReq);
     
     for(let req of arrayReq) {
       arrayApis.push(
         this.getFlightStatus(req)
       );
     }
-
-    console.log('arrayApis ', arrayApis);
 
     return forkJoin(...arrayApis).toPromise();
   }
