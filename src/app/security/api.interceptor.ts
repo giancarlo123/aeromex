@@ -72,7 +72,7 @@ export class ApiInterceptor implements HttpInterceptor {
 
   addHeadersIropsMicro(req): any {
     const cartId = this._adminService.admin.cartId;
-    
+
     return req.clone({
       setHeaders: {
         'accept': 'application/json',

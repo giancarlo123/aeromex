@@ -693,4 +693,6 @@ export interface IropsFlightStatusInt {
   legEntity: string;
   fareFamily: string;
   timeZoneId: string;
+  origin?: string;
+  destination?: string;
 }

@@ -102,7 +102,9 @@ export class IropsMapper {
           flight: segment.segment.marketingFlightCode,
           departureDate: segment.segment.departureDateTime.substr(0, 10),
           fareFamily: segment.segment.fareFamily,
-          timeZoneId: segment.segment.timeZoneId
+          timeZoneId: segment.segment.timeZoneId,
+          origin: segment.segment.departureAirport,
+          destination: segment.segment.arrivalAirport,
         };
       }));
     }
