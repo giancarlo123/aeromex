@@ -21,6 +21,7 @@ import { DestinationGA4Int, ScanBoardingPassGA4Int, PnrLookupGA4Int, ScanPasspor
 import { UrlService } from './url.service';
 import { IropsMapper } from '@app/mappers';
 import { IropsService } from './irops.service';
+import { IROPS_STATUS } from '@app/enums/irops.enum';
 export type OriginLookUp = 'PAS' | 'DES' | 'PAA' | 'PNR' | 'SR' //PASAPORTE,DESTINO,PASE DE ABORDAR,POR PNR,
 @Injectable({
   providedIn: 'root'
@@ -60,13 +61,21 @@ export class LookUpPnrService {
     this._globalService.setPNRLookUp(lookUp);
     this.reservation = lookUp[0];
 
+    this._adminService.admin.cartId = this.reservation.apiCart.cartId;
 
-    const requestMicro = IropsMapper.requestIropsMicro(lookUp);
-    this._iropsService.makeRequestIropsMicro(requestMicro).then((res)=> {
-      console.log('resp Micro ', res);
+    try {
+      const requestMicro = IropsMapper.requestIropsMicro(lookUp);
       
-      this.constructFlight(res, lookUp);
-    });
+      const responseMicro = await this._iropsService.makeRequestIropsMicro(requestMicro);
+
+      if (!responseMicro || responseMicro.length === 0) {
+        throw new Error('No se recibió respuesta válida del Micro IROPS');
+      }
+
+      this.constructFlight(responseMicro, lookUp);
+    } catch (error) {
+      console.error('Error en petición Micro IROPS:', error);
+    }
 
     const { flightItineraryType } = this.reservation;
     switch (flightItineraryType) {
@@ -384,24 +393,26 @@ export class LookUpPnrService {
   }
 
   constructFlight(responseFlightStatus: any[], lookUp: Reservation[]) {
-    for(let l of lookUp) {
-      for(let rf of responseFlightStatus) {
-        const findSegment = l?.flightSummary?.segments?._collection.find(s => rf.flight === s.segment.marketingFlightCode);
+    for(let [i, reservation] of lookUp.entries()) {
+      for(let rfSegment of responseFlightStatus[0].flightStatusCollection) {
+        const findSegment = reservation?.flightSummary?.segments?._collection.find(s => parseInt(rfSegment.marketingFlightCode) === parseInt(s.segment.marketingFlightCode));
 
         if (findSegment) {
-          console.log('******* findSegment ', findSegment);
-          
-          findSegment.segment.isChangeOag = rf.status === "Delayed"
-          findSegment.segment.isCancelOag = rf.status === "Cancelled"
+          findSegment.segment.isChangeOag = rfSegment.status === IROPS_STATUS.DELAYED;
+          findSegment.segment.isCancelOag = rfSegment.status === IROPS_STATUS.CANCELLED;
           findSegment.segment.flightsNewInfo = {
-            arrivalDateTime: rf.estimedArrivalTime,
-            departureDateTime: rf.estimedDepartureTime,
-            flightNumber: '',
-            status: ''
-          }
+            arrivalDateTime: rfSegment.estimatedArrivalTime,
+            departureDateTime: rfSegment.estimatedDepartureTime,
+            flightNumber: rfSegment.marketingFlightCode,
+            status: rfSegment.status,
+          };
+
+          this.reservation.flightSummary.segments._collection[i] = findSegment;
         }
       }
     }
+
+    this._globalService.setReservation(this.reservation);
   }
 
 }

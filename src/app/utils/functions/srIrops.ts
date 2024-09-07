@@ -1,4 +1,5 @@
 import { PAX_TYPE } from "@app/enums";
+import { IROPS_STATUS } from "@app/enums/irops.enum";
 import { BookedSegmentInt } from "@app/interfaces";
 import { Reservation } from "@app/models";
 import moment from "moment";
@@ -47,12 +48,13 @@ function validateIropsFlow(pnr: any): Boolean {
 function validateIropsBanner(segments: Array<BookedSegmentInt>): boolean {
 
   return !!segments.find(seg => {
-    const {segment} = seg;
-    const {iropEligibility} = segment;
+    const { segment } = seg;
+    const { iropEligibility } = segment;
+    const { flightsNewInfo } = segment;
     let exist = false;
 
     if (iropEligibility) {
-      exist = iropEligibility?.iropAffected && iropEligibility?.elegibilityToExchange;
+      exist = iropEligibility?.iropAffected && iropEligibility?.elegibilityToExchange && flightsNewInfo?.status === IROPS_STATUS.SCHEDULED;
     }
 
     return exist;

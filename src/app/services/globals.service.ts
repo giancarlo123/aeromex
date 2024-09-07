@@ -113,7 +113,6 @@ export class GlobalsService {
     if (reservation || Object.keys(reservation).length > 0) {
       this.reservation = reservation;
       sessionStorage.setItem('reservation', JSON.stringify(reservation));
-      this._admin.admin.cartId = reservation.apiCart.cartId;
     }
   }
 
