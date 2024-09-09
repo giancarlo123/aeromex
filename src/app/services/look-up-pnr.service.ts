@@ -358,6 +358,7 @@ export class LookUpPnrService {
 
   showLimiteBoardingPass(openTrips,multicity) {
     let trip: any = this._globalService.getSelectedTrip();
+    let seatPal = trip?.standbySeatAviables || 0
     if(multicity){
       openTrips = openTrips.filter(x => x.checkinStatus == CHECKIN_STATUS.OPEN || x.checkinStatus == CHECKIN_STATUS.BOARDING);
       if(openTrips.length == 0){
@@ -366,12 +367,13 @@ export class LookUpPnrService {
       let segment = this.orderArraySegment(openTrips[0].segments)
       segment = segment.filter(x => x.checkinStatus  == 'OPEN' && x.flightStatus == 'ON_TIME');
       trip = segment[0]
+      if(trip){
+        seatPal = trip.standbySeatAviables
+      }
     }
     //Recuparar variables PNR
     const reservation = this._globalService.getReservation();
-
     const classAv = reservation.flightSummary.bookingCabin;
-    const seatPal = trip.standbySeatAviables
     const statusOnClosed = this.reservation.flightSummary.checkinStatus === 'CLOSED';
     const premier = ["J", "F", "C", "O", "D", "I", "Z"];
     let hasCheckin = 0;
