@@ -256,7 +256,6 @@ export class AmSeatPlaneComponent implements OnInit {
         }
       },
       error: err => {
-        debugger
         this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
         this.status = 2
         //this.currentPassenger.seats[this.indexSeat] = this.seatLast
