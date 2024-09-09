@@ -139,10 +139,12 @@ export class IropsService {
 
   getFlightStatus(data: any): any {
     const params = new HttpParams({ fromObject: data as any });
-    
+    this._cloudsService.showClouds();
+
     return this.http.get(`${this.urlMicro}`, { params })
       .pipe(
         map(response => {
+          this._cloudsService.hideClouds();
           return IropsMapper.mapRespIropsMicro(response);
         }), catchError(this.handlerError.bind(this))
       );
