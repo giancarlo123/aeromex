@@ -54,7 +54,6 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
     private _ga4Service: Ga4Service
   ) {
     this.typeDocument = activeRoute.snapshot.params.type;
-
     if (this.typeDocument === DocumentTypeScan.PASSPORT) {
       _urlService.subFunnelName = 'passport_lookup';
     } else {
@@ -92,6 +91,8 @@ export class ScanDocumentsComponent implements OnInit, OnDestroy {
   initDevice() {
     this._barcodeServ.enable();
     this._passportReaderServ.enable();
+    // DUMMY BOARDINGPASS
+    // this._barcodeServ.readDummy();
     if (this.typeDocument = DocumentTypeScan.BOARDING_PASS) {
       const barcodeSub = this._barcodeServ.listen().subscribe({
         next: (pnr) => { this.successReadBarcode(pnr) },

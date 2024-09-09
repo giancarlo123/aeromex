@@ -1,8 +1,8 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {Passenger} from "@app/models";
+import {Passenger, Reservation} from "@app/models";
 import {SeatMap} from "@models/seatMap.model";
 import {GlobalsService} from "@services/globals.service";
-
+import { validateRestrictChild } from '@app/utils/functions/general';
 @Component({
   selector: 'am-passenger-button-select',
   templateUrl: './ampassenger-button-select.component.html',
@@ -10,12 +10,15 @@ import {GlobalsService} from "@services/globals.service";
 })
 export class AmpassengerButtonSelectComponent implements OnInit {
   @Input() passanger: Passenger;
+  @Input() reservation: Reservation;
   @Input() fareFamilyTextColor: string;
   @Output() selected: EventEmitter<any> = new EventEmitter<any>();
   iconFareSeat: string = ''
   textFareSeatInfo: string = ''
   seatMap: Array<SeatMap> = [];
   seatCode:string;
+  disabledChild:boolean;
+
   constructor(
     private _global: GlobalsService,
   ) {
@@ -24,6 +27,7 @@ export class AmpassengerButtonSelectComponent implements OnInit {
 
   ngOnInit(): void {
     this.getSeatFare(this.passanger.seats[0]?.code)
+    this.disabledChild = validateRestrictChild(this.passanger, this.reservation)
   }
 
   onSelect(passenger: Passenger) {

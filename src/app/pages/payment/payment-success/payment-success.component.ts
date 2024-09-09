@@ -23,6 +23,7 @@ import { CodesError, CodesErrorJSON, TypesErrors } from '@app/enums/errors.enum'
 import { OPERATION_PAY, TYPE_CART_PURCHARSE } from '@app/enums/cart.enum';
 import { BagsService } from '@app/services/bags.service';
 import {environment} from "@env/environment";
+import { Ga4Service } from '@app/services/ga4.service ';
 
 @Component({
   selector: 'app-payment-success',
@@ -54,6 +55,7 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     private _passengerService: PassengerService,
     private _bagService: BagsService,
     private _message: MessagesService,
+    private _Ga4: Ga4Service
   ) { }
 
   ngOnInit(): void {
@@ -294,7 +296,8 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
               this._router.navigate(['/home']);
             })
             this._message.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
-          } else {
+          } else { 
+             this._Ga4.sendPayemntEvent('introduce_payment');
             const printingBP: BoardingPassResponseInt = {
               pectab: res.boardingPassPrinterInit,
               value: res.boardingPasses,
@@ -397,8 +400,6 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
       }
     });
   }
-
-
   validateIsToHavana() {
     let postData = [];
     this.passengerSelected.forEach(element => {
