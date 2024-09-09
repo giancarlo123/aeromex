@@ -137,6 +137,7 @@ export class Passenger {
   public apiSeats: Array<SeatPassanger> = [];
   public apiSeatsPaids: Array<SeatPassanger> = [];
   public seats: Array<SeatPassanger> = [];
+  public initSeats: Array<SeatPassanger> = [];
   public onPriorityCodeListOVS : boolean
   //
 
@@ -766,6 +767,7 @@ export class Passenger {
       }
       this.seats.push(seat);
     });
+    this.initSeats = [...this.seats];
     // for when seat upgrades are removed we need to revert back to the reservation seats
     this.apiSeats = [];
 
