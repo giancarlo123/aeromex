@@ -256,9 +256,10 @@ export class AmSeatPlaneComponent implements OnInit {
         }
       },
       error: err => {
+        debugger
         this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
         this.status = 2
-        this.currentPassenger.seats[this.indexSeat] = this.seatLast
+        //this.currentPassenger.seats[this.indexSeat] = this.seatLast
         this.getAlertWarning(err)
       },
       complete: () => {
@@ -274,15 +275,26 @@ export class AmSeatPlaneComponent implements OnInit {
       this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
       this.status = 2
       this.getAlertWarning(warning)
-
       return true
     } else {
       return false
     }
   }
 
+  setReturnSeat(){
+    this.indexSeat = this.indexSeat || 0;
+    if(this.seatLast){
+      this.currentPassenger.seats[this.indexSeat] = this.seatLast;
+    }else{
+      if(this.currentPassenger.initSeats[this.indexSeat]) // si se encuentra un asiento con estado inicial se deja ese
+      this.currentPassenger.seats[this.indexSeat] = this.currentPassenger.initSeats[this.indexSeat]//this.seatLast
+    else
+      this.currentPassenger.seats = [...this.currentPassenger.initSeats]
+    }
+  }
+
   getAlertWarning(warning){
-    this.currentPassenger.seats[this.indexSeat] = this.seatLast
+    this.setReturnSeat();
     this.messages.error({ error: warning }, warning.code, TypesErrors.SEAT_CHANGE_WARN, {
       showButton: true,
       buttonCopy: 'accept',
