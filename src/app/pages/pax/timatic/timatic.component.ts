@@ -10,6 +10,7 @@ import FormsValidation from '@app/utils/validations/forms.validation';
 import { TranslateService } from '@ngx-translate/core';
 import { GlobalsService } from '@services/globals.service';
 import { Reservation } from '@app/models/reservation.model';
+import {PAX_TYPE} from "@app/enums";
 
 @Component({
   selector: 'app-timatic',
@@ -29,6 +30,7 @@ export class TimaticComponent implements OnInit {
   public isChecked: boolean = false;
   skyPriority: boolean = false;
   reservation: Reservation;
+  pagePax = '';
   constructor(
     private _router: Router,
     private formBuilder: FormBuilder,
@@ -89,8 +91,16 @@ export class TimaticComponent implements OnInit {
   }
 
   onBack() {
-    const pagePax = this.currentPassenger.internationFlow.previousPage();
-    this._router.navigate([pagePax || '']);
+    if(this.currentPassenger.paxType == PAX_TYPE.INFANT) {
+      const infant = this.currentPassenger;
+      this.pagePax = infant?.internationFlow.previousPage();
+      if (this.pagePax == '/pax/contactInformation') {
+        this.pagePax = infant?.internationFlow.previousPage();
+      }
+    }else{
+      this.pagePax = this.currentPassenger.internationFlow.previousPage();
+    }
+    this._router.navigate([this.pagePax || '']);
   }
 
   get isDisableContinue(){
