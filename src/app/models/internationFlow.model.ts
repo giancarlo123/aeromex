@@ -52,12 +52,6 @@ export class InternationFlow {
     const pages = this.stackViewsInternational?.find(page=> page.active)
     if (pages) {
       if(this.capturePassport()){
-        const page = this.stackViewsInternational.find(page=> page.active);
-        if(page){
-          page.active = false;
-          return page.view;
-        }
-      }else{
         const currentPage = this.stackViewsInternational.find(x => x.active);
         const nextOrderPage = currentPage.order + 1
         currentPage.active = false;
@@ -65,6 +59,12 @@ export class InternationFlow {
         if (nextPage) {
           nextPage.active = true;
           nameNextPage = nextPage.view;
+        }
+      }else{
+        const page = this.stackViewsInternational.find(page=> page.active);
+        if(page){
+          page.active = false;
+          return page.view;
         }
       }
     }
@@ -85,7 +85,8 @@ export class InternationFlow {
   }
 
   capturePassport(){
-    return this.missingCheckinRequiredFields?.find(doc=> !this.mCRFFlow[0].mcrs.includes(doc));
+    return this.stackViewsInternational.find(page=> page.view.includes('/pax/passport'))
+    //return this.missingCheckinRequiredFields?.find(doc=> !this.mCRFFlow[0].mcrs.includes(doc));
   }
 
   //#endregion StackViewsInternational
