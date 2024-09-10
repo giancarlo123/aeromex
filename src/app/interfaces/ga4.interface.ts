@@ -4,7 +4,7 @@ export type Zone = "INT" | "DOM";
 export type ErrorType = "Fatal" | "Error" | "warning";
 export type ErrorCategory = "ABORT" | "FIX" | "CONTINUE";
 export type StatusCode = '500' | '400';
-
+export type BankId = 'AX' | 'MC';
 export interface EventGA4Int{ 
     event?: string;
     funnel_name?: string;
@@ -34,6 +34,13 @@ export interface DestinationGA4Int extends FlightDataInt {
     eticket?: string;
 }
 
+export interface ScanBoardingPassGA4Int extends FlightDataInt {
+}
+
+export interface PnrLookupGA4Int extends FlightDataInt {
+    eticket?: string;
+}
+
 export interface ScanPassportG4Int extends FlightDataInt {
     visa_req?: string;
     resid_req?: string;
@@ -56,6 +63,63 @@ export interface KioskPropertiesGA4Int extends EventGA4Int{
     screen_resolution?: string;
     language?: string;
 }
+
+  export interface paymentInfoGA4Int {
+    ecommerce: EcommerceInt;
+  }
+export interface EcommerceInt extends FlightDataInt{
+    currency?: string;
+    coupon?: string;
+    fop_type?: string;
+    adults?: number;
+    childs?: number;
+    infants?: number;
+    adult_minor?: number;
+    stops_number?: number;
+    dtd?: string;
+    cabin?: string;
+    class?: string;
+    payment_type?: string;
+    installments?: number;
+    value?:number;
+    card_type?: string;
+    share_brand?: string;
+    bank_id?: BankId;
+}
+
+ export interface PaymentItemInt {
+    item_name?: string;
+    coupon?: string;
+    discount?: number;
+    item_brand?: string;
+    item_category?: string;
+    item_category2?: string;
+    item_category3?: string;
+    item_list_name?: string;
+    item_affiliation?: string;
+    price?: number;
+    quantity?: number;
+    index?: number;
+    market_ndod_item?: string;
+    market_od_item?: string;
+    market_segment_item?: string;
+    zone_item?: string;
+    region_item?: string;
+    flight_time_dep?: string;
+    flight_time?: string;
+    branded_fare?: string;
+    upsell_amount?: number;
+    outbound_departure_date_item?: string;
+    inbound_departure_date_item?: string;
+    fop_type_item?: string;
+    airport_tax?: number;
+    aircraft_type?: string;
+    aircraft_subfleet?: string;
+    ap_item?: number;
+    ms_item?: number;
+    cabin_item?: string;
+    class_item?: string;
+  }
 
 export interface ErrorGA4Int extends EventGA4Int{
     error_message?: string;

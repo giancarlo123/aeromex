@@ -340,7 +340,7 @@ export class MessagesService {
     }
     const errorGA4Int: ErrorGA4Int = {
       error_message: messageError,
-      error_type: error._meta.class,
+      error_type: error._meta?.class,
       error_category: error.actionable, //"Abort"|"Fix"...
       error_code: code,
       error_desc: error.msg,//error?.extraInfo?.extra?.includes('400')? '400':'500',//cuando es un warning no llega este dato, por lo tanto que enviamos?

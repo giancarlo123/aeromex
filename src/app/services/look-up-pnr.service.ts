@@ -17,7 +17,7 @@ import { SeatsService } from "@services/seats.service";
 import { environment } from '@env/environment';
 import { ErrorInt } from '@app/interfaces';
 import { Ga4Service } from './ga4.service ';
-import { DestinationGA4Int, ScanPassportG4Int } from '@app/interfaces/ga4.interface';
+import { DestinationGA4Int, ScanBoardingPassGA4Int, PnrLookupGA4Int, ScanPassportG4Int } from '@app/interfaces/ga4.interface';
 import { UrlService } from './url.service';
 export type OriginLookUp = 'PAS' | 'DES' | 'PAA' | 'PNR' | 'SR' //PASAPORTE,DESTINO,PASE DE ABORDAR,POR PNR,
 @Injectable({
@@ -242,14 +242,26 @@ export class LookUpPnrService {
           eticket: this.reservation.getEticketGa4,
           sub_funnel_name: 'reservation_status'
         }
-        // this._ga4Service.sendDestinationEvent(destinationGA4Int)
+        this._ga4Service.sendDestinationEvent(destinationGA4Int)
         break;
       case 'PAS':
         const scanPassport: ScanPassportG4Int = {
           sub_funnel_name: 'reservation_status',
         }
-
-        // this._ga4Service.sendPassportScanEvent(scanPassport);
+        this._ga4Service.sendPassportScanEvent(scanPassport);
+        break;
+      case 'PAA':
+        const scanBoarding: ScanBoardingPassGA4Int = {
+          sub_funnel_name: 'reservation_status'
+        }
+        this._ga4Service.sendScanBoardingPassEvent(scanBoarding);
+        break;
+      case 'PNR':
+        const pnrLookupGA4Int: PnrLookupGA4Int = {
+          eticket: this.reservation.getEticketGa4,
+          sub_funnel_name: 'reservation_status'
+        }
+        this._ga4Service.sendPnrLookUpEvent(pnrLookupGA4Int)
         break;
       default:
         break;
@@ -325,6 +337,7 @@ export class LookUpPnrService {
 
   showLimiteBoardingPass(openTrips,multicity) {
     let trip: any = this._globalService.getSelectedTrip();
+    let seatPal = trip?.standbySeatAviables || 0
     if(multicity){
       openTrips = openTrips.filter(x => x.checkinStatus == CHECKIN_STATUS.OPEN || x.checkinStatus == CHECKIN_STATUS.BOARDING);
       if(openTrips.length == 0){
@@ -333,12 +346,13 @@ export class LookUpPnrService {
       let segment = this.orderArraySegment(openTrips[0].segments)
       segment = segment.filter(x => x.checkinStatus  == 'OPEN' && x.flightStatus == 'ON_TIME');
       trip = segment[0]
+      if(trip){
+        seatPal = trip.standbySeatAviables
+      }
     }
     //Recuparar variables PNR
     const reservation = this._globalService.getReservation();
-
     const classAv = reservation.flightSummary.bookingCabin;
-    const seatPal = trip.standbySeatAviables
     const statusOnClosed = this.reservation.flightSummary.checkinStatus === 'CLOSED';
     const premier = ["J", "F", "C", "O", "D", "I", "Z"];
     let hasCheckin = 0;
