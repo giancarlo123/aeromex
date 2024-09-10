@@ -33,6 +33,7 @@ export class InternationFlow {
   private generateFlow() {
     this.stackViewsInternational = [];
     let order = 1;
+
     this.mCRFFlow.forEach(flow => {
       for (let mcr of flow.mcrs) {
         const existFlow = this.missingCheckinRequiredFields.find(y => y.includes(mcr));
@@ -94,7 +95,7 @@ export class InternationFlow {
 
   getRequestCartPnrUpdate(passenger: Passenger, reservation: Reservation): PaxCartPnrUpdate {
     //"dateOfBirth": "2000-11-11",
-    let postData:PaxCartPnrUpdate 
+    let postData:PaxCartPnrUpdate
     /* Idea para tratamiento de infante*/
     let id;
     if (passenger.paxType == PAX_TYPE.INFANT) {
@@ -201,7 +202,7 @@ export class InternationFlow {
           nationality: passenger.paxInfo?.passportDocument.nationalityCode
         }
       }
-    
+
     }
 
     //phones
@@ -260,7 +261,7 @@ export class InternationFlow {
         stayDate: passenger.paxInfo.timaticInformation.stayDate,
      */
     if (passenger.paxInfo?.timaticInformation) {
-      if(passenger.paxType == PAX_TYPE.INFANT) { 
+      if(passenger.paxType == PAX_TYPE.INFANT) {
         postData.travelerInfo._collection[0].infant.timaticInfo = {
           _meta: {class: 'TimaticInfo'},
           documentType: 1,
