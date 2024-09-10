@@ -155,7 +155,9 @@ export class VisaComponent implements OnInit {
   }
 
   onBack() {
-    this._router.navigate(['/pax/emergency-contact']);
+    const pagePax = this.currentPassenger.internationFlow.previousPage();
+    this._router.navigate([pagePax || '/pax/passport']);
+    //this._router.navigate(['/pax/emergency-contact']);
   }
 
   onSubmit() {
