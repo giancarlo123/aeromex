@@ -143,7 +143,7 @@ export class ImportantInfoComponent implements OnInit {
       if (passangerList.length) {
         if (this.navigateToDocv()) {
           this._router.navigate(['/pax/scanPassport']);
-        }else if(this.navigateFlowInternational()){
+        }else if(this.navigateFlowInternational() && this.hasPassengerToCheckIn){
           this._passengerService.nextPageIntl();
         }else {
           this.navigate()
