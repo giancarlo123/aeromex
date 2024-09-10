@@ -49,14 +49,23 @@ export class InternationFlow {
   //Función que permite ir a la pagina siguiente del flujo de workFlow
   nextPage() {
     let nameNextPage = '';
-    if (this.stackViewsInternational?.length > 0) {
-      const currentPage = this.stackViewsInternational.find(x => x.active);
-      const nextOrderPage = currentPage.order + 1
-      currentPage.active = false;
-      const nextPage = this.stackViewsInternational.find(x => x.order == nextOrderPage);
-      if (nextPage) {
-        nextPage.active = true;
-        nameNextPage = nextPage.view;
+    const pages = this.stackViewsInternational?.find(page=> page.active)
+    if (pages) {
+      if(this.capturePassport()){
+        const page = this.stackViewsInternational.find(page=> page.active);
+        if(page){
+          page.active = false;
+          return page.view;
+        }
+      }else{
+        const currentPage = this.stackViewsInternational.find(x => x.active);
+        const nextOrderPage = currentPage.order + 1
+        currentPage.active = false;
+        const nextPage = this.stackViewsInternational.find(x => x.order == nextOrderPage);
+        if (nextPage) {
+          nextPage.active = true;
+          nameNextPage = nextPage.view;
+        }
       }
     }
     return nameNextPage
@@ -73,6 +82,10 @@ export class InternationFlow {
       return previousPage.view;
     }
     return ''
+  }
+
+  capturePassport(){
+    return this.missingCheckinRequiredFields?.find(doc=> !this.mCRFFlow[0].mcrs.includes(doc));
   }
 
   //#endregion StackViewsInternational

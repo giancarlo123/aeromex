@@ -94,7 +94,7 @@ export class ImportantInfoComponent implements OnInit {
   }
 
   get hasPassengerFlowInternational() {
-    let passengersSelect = this._passengerService.passengersSelections.find((selected) => selected.internationFlow.stackViewsInternational.length > 0);
+    let passengersSelect = this._passengerService.passengersSelections.find((selected) => selected.checkinSelected == true && selected.internationFlow.stackViewsInternational.length > 0);
     return passengersSelect
   }
 
