@@ -14,6 +14,7 @@ import { ApiService } from './api.service';
 export class PassengerService {
 
   passengersSelections: Passenger[];
+  nextPage = '';
 
   constructor(
     private _globalService: GlobalsService,
@@ -93,12 +94,23 @@ export class PassengerService {
 
   nextPageIntl() {
     const passenger = this.getCurrentPassengerIntl();
+
     if(passenger == undefined){
       this._router.navigate(['/seat']);
     }
-    const nextPage = passenger?.internationFlow.nextPage();
-    if (nextPage) {
-      this._router.navigate([nextPage]);
+
+    if(passenger.paxType == PAX_TYPE.INFANT){
+      const infant = passenger;
+      this.nextPage = infant?.internationFlow.nextPage();
+      if(this.nextPage == '/pax/contactInformation'){
+        this.nextPage = infant?.internationFlow.nextPage();
+      }
+    }else{
+      this.nextPage = passenger?.internationFlow.nextPage();
+    }
+
+    if (this.nextPage) {
+        this._router.navigate([this.nextPage]);
     } else {
       //Envio de datos del pasajero que va terminando el flujo
       this.updateCartPaxApi(passenger);
