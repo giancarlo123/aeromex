@@ -1,6 +1,6 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
-import {BoardingPassResponseInt, ErrorInt, InfoWeatherInt} from '@app/interfaces';
+import {BoardingPassResponseInt, ErrorInt, IncidentInt, InfoWeatherInt} from '@app/interfaces';
 import { Airports, FlightSummary, Passenger, Reservation } from '@app/models';
 import { ApiService } from '@app/services/api.service';
 import { GlobalsService } from '@app/services/globals.service';
@@ -12,7 +12,14 @@ import { ATBPrinterDeviceService } from "@services/devices";
 import { CodesError, TypesErrors } from '@app/enums/errors.enum';
 import { Subscription} from 'rxjs';
 import { MessagesService } from '@app/services/messages.service';
-import {scheduleChange, unsubscribe, messageParamsGeneric, isNight, validateLimitBag} from '@app/utils';
+import {
+  scheduleChange,
+  unsubscribe,
+  messageParamsGeneric,
+  isNight,
+  validateLimitBag,
+  messageParamsTematic
+} from '@app/utils';
 import { FARES_FAMILY } from '@app/enums';
 import {environment} from "@env/environment";
 import {AdminService} from "@services/admin.service";
@@ -181,10 +188,24 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
         }
       },
       complete: () => {
+        const reservation = this._globalService.getReservation();
+        const flightSmary = reservation?.flightSummary;
+
         this.showPrintingBoardingPasess = false;
-        setTimeout(() => {
+        if((this.boarginPassesInfo?.total < this.passengerSelected?.length) && !flightSmary.isDomestic) {
+          this.message.error({typesError: TypesErrors.GENERIC_ERROR}, '201013',
+            'PASSENGERS WITH TIMATIC STATUS NOT OK TO BOARD',
+            messageParamsTematic).finally(() => {
+              console.log("Entro redireccion a home")
+             setTimeout(() => {
+               this._router.navigate(['/home'])
+             }, 1);
+          })
+        }
+          setTimeout(() => {
             this.showFooter = true
           }, 1500);
+
       },
     });
     this.subs.push(suscribeMember);
@@ -192,6 +213,12 @@ export class PrintingBoardingPassesComponent implements OnInit,OnDestroy {
   //#endregion Apis
 
   //#region Events
+  goToHomeError() {
+    setTimeout(() => {
+      this.message.closeError();
+      this._router.navigate(['/home']);
+    }, 5000);
+  }
   onBack() {
     this._router.navigate(['/menuPassengerSelection']);
   }
