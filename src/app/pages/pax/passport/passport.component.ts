@@ -164,7 +164,7 @@ updateServer(){
             let infants:any = passengers.filter(x=> x.paxType == PAX_TYPE.INFANT);
             let infant = infants.find(x=> x.adultAssociate.id == passenger.id);
             if(infant){
-              let newStackViews = infant.internationFlow.stackViewsInternational.filter(x=> x.view.includes("/pax/visa") && x.view.includes("/pax/timatic"));
+              let newStackViews = infant.internationFlow.stackViewsInternational.filter(x=> !x.view.includes("/pax/visa") && !x.view.includes("/pax/timatic"));
               infant.internationFlow.stackViewsInternational = newStackViews;
             }
           }
