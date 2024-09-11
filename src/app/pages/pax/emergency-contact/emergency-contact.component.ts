@@ -55,7 +55,7 @@ export class EmergencyContactComponent implements OnInit {
     this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
     this.skyPriority = this._passengerService.findPaxSkyPriority;
     const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
-    if (notApplyAllPassengers) {
+    if (!notApplyAllPassengers) {
       this._passengerService.nextPageIntl()
     }
     const contactEmergency = this.currentPassenger?.paxInfo?.contactEmergency || null;
