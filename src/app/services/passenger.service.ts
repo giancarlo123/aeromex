@@ -99,16 +99,7 @@ export class PassengerService {
       this._router.navigate(['/seat']);
     }
 
-    if(passenger.paxType == PAX_TYPE.INFANT){
-      const infant = passenger;
-      this.nextPage = infant?.internationFlow.nextPage();
-      if(this.nextPage == '/pax/contactInformation'){
-        this.nextPage = infant?.internationFlow.nextPage();
-      }
-    }else{
-      this.nextPage = passenger?.internationFlow.nextPage();
-    }
-
+    this.nextPage = passenger?.internationFlow.nextPage();
     if (this.nextPage) {
         this._router.navigate([this.nextPage]);
     } else {

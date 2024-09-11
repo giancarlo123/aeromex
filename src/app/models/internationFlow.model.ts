@@ -21,16 +21,16 @@ export class InternationFlow {
   private missingCheckinRequiredFields: string[];
   public stackViewsInternational: any[];
 
-  constructor(missingCheckinRequiredFields: string[]) {
+  constructor(missingCheckinRequiredFields: string[],paxType: PAX_TYPE) {
     this.missingCheckinRequiredFields = missingCheckinRequiredFields;
     // console.log(this.missingCheckinRequiredFields,'lakslmalsdnalskdnasdkl')
-    this.generateFlow();
+    this.generateFlow(paxType);
   }
 
   //#region  StackViewsInternational
 
   //Función que permite generar la pila del workFlow de pax
-  private generateFlow() {
+  private generateFlow(paxType: PAX_TYPE) {
     this.stackViewsInternational = [];
     let order = 1;
 
@@ -38,6 +38,9 @@ export class InternationFlow {
       for (let mcr of flow.mcrs) {
         const existFlow = this.missingCheckinRequiredFields.find(y => y.includes(mcr));
         if (existFlow) {
+          if(paxType == PAX_TYPE.INFANT && ['PHONE', 'EMAIL'].includes(mcr)){
+            break;
+          }
           this.stackViewsInternational.push({ view: flow.view, order, active: order == 1 ? true : false });
           order++;
           break;
