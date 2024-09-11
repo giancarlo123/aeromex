@@ -55,7 +55,7 @@ export class EmergencyContactComponent implements OnInit {
     this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
     this.skyPriority = this._passengerService.findPaxSkyPriority;
     const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
-    if (!notApplyAllPassengers) {
+    if (notApplyAllPassengers){
       this._passengerService.nextPageIntl()
     }
     const contactEmergency = this.currentPassenger?.paxInfo?.contactEmergency || null;
@@ -150,12 +150,7 @@ export class EmergencyContactComponent implements OnInit {
   }
 
   applyPassenger(value) {
-    const passengersSelections = this._passengerService.passengersSelections;
-
-    if(passengersSelections.find(x => x.hasInfant == true)){
-      value = true;
-    }
-
+    const passengersSelections = this._passengerService.getPassengerSelection(true);
     if (value) {
       passengersSelections.forEach(element => {
         element.paxInfo.notApplyAllPassengers = value
@@ -164,16 +159,6 @@ export class EmergencyContactComponent implements OnInit {
         element.paxInfo.contactInformation = this.currentPassenger.paxInfo.contactInformation
         element.paxInfo.destinationAddress = this.currentPassenger.paxInfo.destinationAddress
         // element.internationFlow.deletemCRFFlow([2,3,4,5])
-      });
-    }else{
-      passengersSelections.forEach(element => {
-        if(element.hasInfant){
-          element.paxInfo.notApplyAllPassengers = value
-          element.paxInfo.contactEmergency = this.contactInfoForm.value
-          element.residenceInfo = this.currentPassenger.residenceInfo
-          element.paxInfo.contactInformation = this.currentPassenger.paxInfo.contactInformation
-          element.paxInfo.destinationAddress = this.currentPassenger.paxInfo.destinationAddress
-        }
       });
     }
     this.nextPagePassenger()
