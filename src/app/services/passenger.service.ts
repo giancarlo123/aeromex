@@ -116,10 +116,14 @@ export class PassengerService {
       this.updateCartPaxApi(passenger);
       const passengers = this._globalService.getPassengers();
       const positionCurrentPassenger = this.getPositionCurrentPassenger();
+      const passengerWhitCheckin = passenger?.checkinStatus;
       if (positionCurrentPassenger == passengers.length - 1) {
-        this._router.navigate(['/seat']);
+        if(passengerWhitCheckin){ //si el ultimo pasajero tenia checkin
+          this._router.navigate(['/menuPassengerSelection']);
+        }else{ //si es el ultimo pasajero seleccionado sin checkin
+          this._router.navigate(['/seat']);
+        }
       } else {
-        const passengerWhitCheckin = passenger?.checkinStatus;
         const nextPosition = positionCurrentPassenger + 1;
         this.setPositionCurrentPassenger(nextPosition);
         const nextPassenger = this.getCurrentPassengerIntl();
