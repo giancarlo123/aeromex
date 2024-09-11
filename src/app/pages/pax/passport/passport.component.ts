@@ -77,7 +77,6 @@ export class PassportComponent implements OnInit {
   this.skyPriority = this._passengerService.findPaxSkyPriority;
   this.initForm();
   this.initSubscriber();
-  this.updateServer();
 }
 
 initForm() {
@@ -155,19 +154,22 @@ updateServer(){
     this._apiService.updateCartPax(this.currentPassenger,reservation).subscribe({
       next: ((response:any)=>{
         console.log('[updateCartPaxApi]',response)
-        let passenger = response?.travelerInfo?._collection?.find(x=> x.id == this.currentPassenger.id);
-        if(passenger.timaticInfo?.status === "OK TO BOARD"){
-          let newStackViews = this.currentPassenger.internationFlow.stackViewsInternational.filter(x=> x.view !="/pax/visa" || x.view != "/pax/timatic");
-          this.currentPassenger.internationFlow.stackViewsInternational = newStackViews;
-          //buscamos al infante del pasajero seleccionados
-          let passengers = this._passengerService.getPassengerSelection();
-          let infants:any = passengers.filter(x=> x.paxType == PAX_TYPE.INFANT);
-          let infant = infants.find(x=> x.adultAssociate.id == passenger.id);
-          if(infant){
-            let newStackViews = infant.internationFlow.stackViewsInternational.filter(x=> x.view !="/pax/visa" || x.view != "/pax/timatic");
-            infant.internationFlow.stackViewsInternational = newStackViews;
+        if(this.currentPassenger.paxType == PAX_TYPE.ADULT){
+          let passenger = response?.travelerInfo?._collection?.find(x=> x.id == this.currentPassenger.id);
+          if(passenger.timaticInfo?.status === "OK TO BOARD"){
+            let newStackViews = this.currentPassenger.internationFlow.stackViewsInternational.filter(x=> !x.view.includes("/pax/visa") && !x.view.includes("/pax/timatic"));
+            this.currentPassenger.internationFlow.stackViewsInternational = newStackViews;
+            //buscamos al infante del pasajero seleccionados
+            let passengers = this._passengerService.getPassengerSelection(true);
+            let infants:any = passengers.filter(x=> x.paxType == PAX_TYPE.INFANT);
+            let infant = infants.find(x=> x.adultAssociate.id == passenger.id);
+            if(infant){
+              let newStackViews = infant.internationFlow.stackViewsInternational.filter(x=> x.view.includes("/pax/visa") && x.view.includes("/pax/timatic"));
+              infant.internationFlow.stackViewsInternational = newStackViews;
+            }
           }
         }
+        this._passengerService.nextPageIntl();
       }),
       error: (error=>{
         console.log('[error - updateCartPaxApi]',error)
@@ -206,7 +208,7 @@ onBack() {
 onSubmit() {
   if (this.passportForm.valid) {
     this.currentPassenger.paxInfo.passportDocument = this.passportForm.value;
-    this._passengerService.nextPageIntl();
+    this.updateServer();
   }
 }
 
