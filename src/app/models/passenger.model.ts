@@ -209,7 +209,7 @@ export class Passenger {
         this.getBookingClasse(passenger.bookingClasses);
         this.hasInfant = passenger.infant ? true : false;
 
-        this.internationFlow = new InternationFlow(passenger.missingCheckinRequiredFields);
+        this.internationFlow = new InternationFlow(passenger.missingCheckinRequiredFields,this.paxType);
 
       }
       // SSR Remarks

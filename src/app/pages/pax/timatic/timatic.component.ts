@@ -10,7 +10,7 @@ import FormsValidation from '@app/utils/validations/forms.validation';
 import { TranslateService } from '@ngx-translate/core';
 import { GlobalsService } from '@services/globals.service';
 import { Reservation } from '@app/models/reservation.model';
-import {PAX_TYPE} from "@app/enums";
+import { PAX_TYPE } from "@app/enums";
 
 @Component({
   selector: 'app-timatic',
@@ -39,7 +39,7 @@ export class TimaticComponent implements OnInit {
     private _passengerService: PassengerService,
     private _localeServ: TranslateService,
     private global: GlobalsService
-    ) { }
+  ) { }
 
   ngOnInit(): void {
     this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
@@ -69,11 +69,11 @@ export class TimaticComponent implements OnInit {
     return this.timaticForm.controls;
   }
 
-  toggleChecked(){
+  toggleChecked() {
     this.isChecked = !this.isChecked;
   }
 
-  getCountryByName(name){
+  getCountryByName(name) {
     const currentLang = this._localeServ.currentLang.replace("-", "_");
     const country = this._localDataServ.countries.find(
       (x) => x[currentLang] == name
@@ -85,26 +85,18 @@ export class TimaticComponent implements OnInit {
 
   //#region Events
 
-  onChangeCountry(issuingCountry){
-    const {country} = this.getCountryByName(issuingCountry);
-    this.timaticForm.patchValue({countryResidenceCode: country});
+  onChangeCountry(issuingCountry) {
+    const { country } = this.getCountryByName(issuingCountry);
+    this.timaticForm.patchValue({ countryResidenceCode: country });
   }
 
   onBack() {
-    if(this.currentPassenger.paxType == PAX_TYPE.INFANT) {
-      const infant = this.currentPassenger;
-      this.pagePax = infant?.internationFlow.previousPage();
-      if (this.pagePax == '/pax/contactInformation') {
-        this.pagePax = infant?.internationFlow.previousPage();
-      }
-    }else{
-      this.pagePax = this.currentPassenger.internationFlow.previousPage();
-    }
+    this.pagePax = this.currentPassenger.internationFlow.previousPage();
     this._router.navigate([this.pagePax || '']);
   }
 
-  get isDisableContinue(){
-    return !( this.timaticForm.valid)
+  get isDisableContinue() {
+    return !(this.timaticForm.valid)
   }
 
   onSubmit() {
@@ -116,5 +108,5 @@ export class TimaticComponent implements OnInit {
     }
   }
 
-    //#endregion Events
+  //#endregion Events
 }
