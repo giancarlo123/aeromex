@@ -55,7 +55,7 @@ export class UsPersonFormComponent implements OnInit {
     this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
     const passengersSelections = this._passengerService.passengersSelections;
     const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengersUsPerson;
-    if (notApplyAllPassengers) {
+    if (notApplyAllPassengers == false ) {
       this._passengerService.nextPageIntl()
     }
     const usPerson = this.currentPassenger?.paxInfo?.usPerson || null;

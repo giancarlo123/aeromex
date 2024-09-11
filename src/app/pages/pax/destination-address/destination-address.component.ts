@@ -31,7 +31,7 @@ export class DestinationAddressComponent implements OnInit {
     this.skyPriority = this._passengerService.findPaxSkyPriority;
     const destinationAddress = this.currentPassenger?.paxInfo?.destinationAddress || null;
     const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
-    if (!notApplyAllPassengers) {
+    if (notApplyAllPassengers == false ) {
       this._passengerService.nextPageIntl()
     }
 
