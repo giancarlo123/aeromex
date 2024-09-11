@@ -207,8 +207,10 @@ export class Passenger {
         this.getSeatBenifit(passenger.benefit);
         this.getSeatPassanger(passenger.segmentChoices)
         this.getBookingClasse(passenger.bookingClasses);
-        this.internationFlow = new InternationFlow(passenger.missingCheckinRequiredFields);
         this.hasInfant = passenger.infant ? true : false;
+
+        this.internationFlow = new InternationFlow(passenger.missingCheckinRequiredFields,this.paxType);
+
       }
       // SSR Remarks
     }

@@ -21,22 +21,26 @@ export class InternationFlow {
   private missingCheckinRequiredFields: string[];
   public stackViewsInternational: any[];
 
-  constructor(missingCheckinRequiredFields: string[]) {
+  constructor(missingCheckinRequiredFields: string[],paxType: PAX_TYPE) {
     this.missingCheckinRequiredFields = missingCheckinRequiredFields;
     // console.log(this.missingCheckinRequiredFields,'lakslmalsdnalskdnasdkl')
-    this.generateFlow();
+    this.generateFlow(paxType);
   }
 
   //#region  StackViewsInternational
 
   //Función que permite generar la pila del workFlow de pax
-  private generateFlow() {
+  private generateFlow(paxType: PAX_TYPE) {
     this.stackViewsInternational = [];
     let order = 1;
+
     this.mCRFFlow.forEach(flow => {
       for (let mcr of flow.mcrs) {
         const existFlow = this.missingCheckinRequiredFields.find(y => y.includes(mcr));
         if (existFlow) {
+          if(paxType == PAX_TYPE.INFANT && ['PHONE', 'EMAIL'].includes(mcr)){
+            break;
+          }
           this.stackViewsInternational.push({ view: flow.view, order, active: order == 1 ? true : false });
           order++;
           break;
@@ -49,14 +53,23 @@ export class InternationFlow {
   //Función que permite ir a la pagina siguiente del flujo de workFlow
   nextPage() {
     let nameNextPage = '';
-    if (this.stackViewsInternational?.length > 0) {
-      const currentPage = this.stackViewsInternational.find(x => x.active);
-      const nextOrderPage = currentPage.order + 1
-      currentPage.active = false;
-      const nextPage = this.stackViewsInternational.find(x => x.order == nextOrderPage);
-      if (nextPage) {
-        nextPage.active = true;
-        nameNextPage = nextPage.view;
+    const pages = this.stackViewsInternational?.find(page=> page.active)
+    if (pages) {
+      if(this.capturePassport()){
+        const currentPage = this.stackViewsInternational.find(x => x.active);
+        const nextOrderPage = currentPage.order + 1
+        currentPage.active = false;
+        const nextPage = this.stackViewsInternational.find(x => x.order == nextOrderPage);
+        if (nextPage) {
+          nextPage.active = true;
+          nameNextPage = nextPage.view;
+        }
+      }else{
+        const page = this.stackViewsInternational.find(page=> page.active);
+        if(page){
+          page.active = false;
+          return page.view;
+        }
       }
     }
     return nameNextPage
@@ -75,12 +88,17 @@ export class InternationFlow {
     return ''
   }
 
+  capturePassport(){
+    return this.stackViewsInternational.find(page=> page.view.includes('/pax/passport'))
+    //return this.missingCheckinRequiredFields?.find(doc=> !this.mCRFFlow[0].mcrs.includes(doc));
+  }
+
   //#endregion StackViewsInternational
 
 
   getRequestCartPnrUpdate(passenger: Passenger, reservation: Reservation): PaxCartPnrUpdate {
     //"dateOfBirth": "2000-11-11",
-    let postData:PaxCartPnrUpdate 
+    let postData:PaxCartPnrUpdate
     /* Idea para tratamiento de infante*/
     let id;
     if (passenger.paxType == PAX_TYPE.INFANT) {
@@ -187,7 +205,7 @@ export class InternationFlow {
           nationality: passenger.paxInfo?.passportDocument.nationalityCode
         }
       }
-    
+
     }
 
     //phones
@@ -246,7 +264,7 @@ export class InternationFlow {
         stayDate: passenger.paxInfo.timaticInformation.stayDate,
      */
     if (passenger.paxInfo?.timaticInformation) {
-      if(passenger.paxType == PAX_TYPE.INFANT) { 
+      if(passenger.paxType == PAX_TYPE.INFANT) {
         postData.travelerInfo._collection[0].infant.timaticInfo = {
           _meta: {class: 'TimaticInfo'},
           documentType: 1,

@@ -14,6 +14,7 @@ import { ApiService } from './api.service';
 export class PassengerService {
 
   passengersSelections: Passenger[];
+  nextPage = '';
 
   constructor(
     private _globalService: GlobalsService,
@@ -93,21 +94,27 @@ export class PassengerService {
 
   nextPageIntl() {
     const passenger = this.getCurrentPassengerIntl();
+
     if(passenger == undefined){
       this._router.navigate(['/seat']);
     }
-    const nextPage = passenger?.internationFlow.nextPage();
-    if (nextPage) {
-      this._router.navigate([nextPage]);
+
+    this.nextPage = passenger?.internationFlow.nextPage();
+    if (this.nextPage) {
+        this._router.navigate([this.nextPage]);
     } else {
       //Envio de datos del pasajero que va terminando el flujo
       this.updateCartPaxApi(passenger);
       const passengers = this._globalService.getPassengers();
       const positionCurrentPassenger = this.getPositionCurrentPassenger();
+      const passengerWhitCheckin = passenger?.checkinStatus;
       if (positionCurrentPassenger == passengers.length - 1) {
-        this._router.navigate(['/seat']);
+        if(passengerWhitCheckin){ //si el ultimo pasajero tenia checkin
+          this._router.navigate(['/menuPassengerSelection']);
+        }else{ //si es el ultimo pasajero seleccionado sin checkin
+          this._router.navigate(['/seat']);
+        }
       } else {
-        const passengerWhitCheckin = passenger?.checkinStatus;
         const nextPosition = positionCurrentPassenger + 1;
         this.setPositionCurrentPassenger(nextPosition);
         const nextPassenger = this.getCurrentPassengerIntl();

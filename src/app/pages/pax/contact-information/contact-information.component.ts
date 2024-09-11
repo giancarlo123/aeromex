@@ -30,7 +30,7 @@ export class ContactInformationComponent implements OnInit {
     this.skyPriority = this._passengerService.findPaxSkyPriority;
     this.currentPassenger = this._passengerService.getCurrentPassengerIntl();
     const notApplyAllPassengers = this.currentPassenger?.paxInfo?.notApplyAllPassengers;
-    if (notApplyAllPassengers ) {
+    if (notApplyAllPassengers) {
       this._passengerService.nextPageIntl()
     }
     const contactInformation = this.currentPassenger?.paxInfo?.contactInformation || null;
