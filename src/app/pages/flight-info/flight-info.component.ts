@@ -151,7 +151,7 @@ export class FlightInfoComponent implements OnInit {
       if (this.reservation.flightSummary.isDomestic == false) {
         if(this.reservation.flightSummary.regionKey == 'USA' || this.reservation.flightSummary.regionKey == 'CAN'){
           this.passengersList.forEach(element => {
-            if (element.timaticInfo?.status != "OK TO BOARD") {
+            if (element.timaticInfo?.status != "OK TO BOARD" && !element.checkinStatus) {
               if (element?.missingCheckinRequiredFields) {
                 element.missingCheckinRequiredFields.push('VISA_REQUIRED')
                 element.internationFlow = new InternationFlow(element.missingCheckinRequiredFields);
