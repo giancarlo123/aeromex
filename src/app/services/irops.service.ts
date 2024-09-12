@@ -1,11 +1,12 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment';
-import { Observable, map, throwError } from 'rxjs';
+import { Observable, forkJoin, map, throwError } from 'rxjs';
 import { CloudsService } from './clouds.service';
 import { catchError } from 'rxjs/operators';
 import { IropsMapper } from '@app/mappers';
 import { Moment } from 'moment';
+import { IropsFlightStatusInt } from '@app/interfaces';
 
 @Injectable({
   providedIn: 'root'
@@ -14,6 +15,7 @@ export class IropsService {
 
   urlOrigin = '';
   urlIrops = environment.urlApiWeb + 'v4/exchanges/am-exchanges-api';
+  urlMicro = environment.apiAWS + 'rb/flightstatus/flightstats';
   iropCartID: string;
   listFlights: any;
   flightSelect: any;
@@ -133,6 +135,31 @@ export class IropsService {
   handlerError(error: HttpErrorResponse) {
     this._cloudsService.hideClouds();
     return throwError(error);
+  }
+
+  getFlightStatus(data: any): any {
+    const params = new HttpParams({ fromObject: data as any });
+    this._cloudsService.showClouds();
+
+    return this.http.get(`${this.urlMicro}`, { params })
+      .pipe(
+        map(response => {
+          this._cloudsService.hideClouds();
+          return IropsMapper.mapRespIropsMicro(response);
+        }), catchError(this.handlerError.bind(this))
+      );
+  }
+
+  makeRequestIropsMicro(arrayReq: Observable<any>[]) {
+    let arrayApis = [];
+    
+    for(let req of arrayReq) {
+      arrayApis.push(
+        this.getFlightStatus(req)
+      );
+    }
+
+    return forkJoin(...arrayApis).toPromise();
   }
 
 }
