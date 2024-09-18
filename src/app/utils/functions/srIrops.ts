@@ -8,7 +8,7 @@ const SEGMENT_STATUS = ['SC', 'WK'];
 
 /* Validate Functions */
 
-/* function showIropCancel(pnr: Reservation): Boolean {
+function showIropCancel(pnr: Reservation): Boolean {
   const arrayCollection = pnr?.flightSummary?.segments?._collection;
   const filterIropEligibility = arrayCollection.filter(x => !x.segment.iropEligibility?.isEligibility);
   const isIropCancel = filterIropEligibility.some(x => (x.segment.isCancelOds || x.segment.isCancelOag) || SEGMENT_STATUS.includes(x.segment.segmentStatus))
@@ -17,7 +17,7 @@ const SEGMENT_STATUS = ['SC', 'WK'];
   return isIropCancel;
 }
 
-function showIropDeleyed(pnr: Reservation): Boolean {
+/* function showIropDeleyed(pnr: Reservation): Boolean {
   const arrayCollection = pnr?.flightSummary?.segments?._collection;
   let arrayAfects = [];
   let isIropDelay = false;
@@ -37,7 +37,7 @@ function validateIropsFlow(pnr: any): Boolean {
   let isElegible = false;
 
   arrayAfects = arrayCollection.filter(
-    (seg) => ((seg.segment.isChangeOds || seg.segment.isChangeOag || seg.segment.isCancelOds || seg.segment.isCancelOag) || SEGMENT_STATUS.includes(seg.segment.segmentStatus))
+    (seg) => ((seg.segment.isChangeOds || seg.segment.isChangeOag || seg.segment.isCancelOds || seg.segment.isCancelOag) || SEGMENT_STATUS.includes(seg.segment.segmentStatus)) && (seg.segment.iropEligibility != null)
   );
 
   isElegible = arrayAfects.length > 0 ? true : false;
@@ -166,7 +166,7 @@ function checkSegmentIsAffected(segment) {
 /* End: General Functions */
 
 export {
-  /* showIropCancel, */
+  showIropCancel,
   /* showIropDeleyed, */
   validateIropsFlow,
   validateIropsBanner,

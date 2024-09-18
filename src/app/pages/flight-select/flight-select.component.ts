@@ -12,7 +12,7 @@ import { Segment } from '@app/models/cart/segment.model';
 import { SharedModule } from "@shared/shared.module";
 import { CommonModule } from "@angular/common";
 import { TimerEnum } from '@app/enums/timer.enum';
-import { validateIropsFlow } from '@app/utils/functions/srIrops';
+import { showIropCancel, validateIropsFlow } from '@app/utils/functions/srIrops';
 import { AdminService } from '@app/services/admin.service';
 import { Airports } from '@app/models';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -112,7 +112,7 @@ export class FlightSelectComponent implements OnInit {
   }
 
   onContinue(): void {
-    /* if (showIropCancel(this.selectedFlight === 'returning' ? this.returningFlight : this.departingFlight) && this._adminService.admin.showIrops) {
+    if (showIropCancel(this.selectedFlight === 'returning' ? this.returningFlight : this.departingFlight) && this._adminService.admin.showIrops) {
       const modalRef = this.modalService.open(IropsonoElegibleModalComponent,
         {
           centered: true,
@@ -122,7 +122,7 @@ export class FlightSelectComponent implements OnInit {
         });
 
       // modalRef.result.then(this.goHome.bind(this))
-    } else if (showIropDeleyed(this.selectedFlight === 'returning' ? this.returningFlight : this.departingFlight) && this._adminService.admin.showIrops) {
+    } /* else if (showIropDeleyed(this.selectedFlight === 'returning' ? this.returningFlight : this.departingFlight) && this._adminService.admin.showIrops) {
       const modalRef = this.modalService.open(IropsAfectedNoKioskComponent,
         {
           centered: true,
@@ -131,7 +131,7 @@ export class FlightSelectComponent implements OnInit {
           keyboard : false,
         });
     } */
-    if (validateIropsFlow(this.selectedFlight === 'returning' ? this.returningFlight : this.departingFlight) && this._adminService.admin.showIrops) {
+    else if (validateIropsFlow(this.selectedFlight === 'returning' ? this.returningFlight : this.departingFlight) && this._adminService.admin.showIrops) {
       this.router.navigate(['/srIrops/iropsView']);
     } else {
       this.router.navigate(['/flight-info']);
