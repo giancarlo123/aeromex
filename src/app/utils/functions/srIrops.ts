@@ -37,7 +37,7 @@ function validateIropsFlow(pnr: any): Boolean {
   let isElegible = false;
 
   arrayAfects = arrayCollection.filter(
-    (seg) => ((seg.segment.isChangeOds || seg.segment.isChangeOag || seg.segment.isCancelOds || seg.segment.isCancelOag) || SEGMENT_STATUS.includes(seg.segment.segmentStatus)) && (seg.segment.iropEligibility != null)
+    (seg) => ((seg.segment.isChangeOds || seg.segment.isChangeOag || seg.segment.isCancelOds || seg.segment.isCancelOag) || SEGMENT_STATUS.includes(seg.segment.segmentStatus))
   );
 
   isElegible = arrayAfects.length > 0 ? true : false;
