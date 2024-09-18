@@ -140,7 +140,7 @@ export class FlightInfoComponent implements OnInit {
       this.passengersList.forEach(element => {
         if (element.isUSPerson == false) {
           element.missingCheckinRequiredFields.push('USPERSON')
-          element.internationFlow = new InternationFlow(element.missingCheckinRequiredFields);
+          element.internationFlow = new InternationFlow(element.missingCheckinRequiredFields,element.paxType);
         }
       });
       this.global.setReservation(this.reservation)
@@ -151,10 +151,10 @@ export class FlightInfoComponent implements OnInit {
       if (this.reservation.flightSummary.isDomestic == false) {
         if(this.reservation.flightSummary.regionKey == 'USA' || this.reservation.flightSummary.regionKey == 'CAN'){
           this.passengersList.forEach(element => {
-            if (element.timaticInfo?.status != "OK TO BOARD") {
+            if (element.timaticInfo?.status != "OK TO BOARD" && !element.checkinStatus) {
               if (element?.missingCheckinRequiredFields) {
                 element.missingCheckinRequiredFields.push('VISA_REQUIRED')
-                element.internationFlow = new InternationFlow(element.missingCheckinRequiredFields);
+                element.internationFlow = new InternationFlow(element.missingCheckinRequiredFields,element.paxType);
               }
             }
           });

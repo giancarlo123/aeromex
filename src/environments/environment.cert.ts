@@ -9,6 +9,7 @@ export const environment = {
   urlWeb: 'https://mad.amlab7.com/',
   /* API WEB */
   urlApiWeb: 'https://mad.amlab7.com/api/',
+  apiAWS: 'https://amx-c-chkibk-pd.aeromexico.com/',
   cmsV2:  'https://mad.amlab7.com/',
   languages: {
     'es-MX': 'Español',

@@ -330,12 +330,12 @@ export class MessagesService {
 }
    */
   sendEventErrorGa4(messageError, code, dataError, subFunnelName?) {
-    let error = dataError.error
+    let error = dataError?.error
     if (!error) {
       error = {
-        _meta: dataError._meta,
-        actionable: `${dataError.actionable[0].toUpperCase()}${dataError.actionable.substring(1).toLowerCase()}`,
-        msg: dataError.msg,
+        _meta: dataError?._meta,
+        actionable: `${dataError?.actionable[0].toUpperCase()}${dataError?.actionable.substring(1).toLowerCase()}`,
+        msg: dataError?.msg,
       }
     }
     const errorGA4Int: ErrorGA4Int = {
@@ -346,7 +346,7 @@ export class MessagesService {
       error_desc: error.msg,//error?.extraInfo?.extra?.includes('400')? '400':'500',//cuando es un warning no llega este dato, por lo tanto que enviamos?
       error_source: 'Kiosk',
       error_url: this._urlService.currentUrl,
-      statusCode: dataError.status == 500 ? '500' : '400',//error.extraInfo.extra.includes('400')? '400':'500  //cuando es un warning no llega este dato, por lo tanto que enviamos?,
+      statusCode: dataError?.status == 500 ? '500' : '400',//error.extraInfo.extra.includes('400')? '400':'500  //cuando es un warning no llega este dato, por lo tanto que enviamos?,
       sub_funnel_name: subFunnelName ?? this._urlService.subFunnelName,
     }
     this._ga4Service.sendErrorEvent(errorGA4Int)
