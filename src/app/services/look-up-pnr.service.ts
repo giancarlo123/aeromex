@@ -6,7 +6,7 @@ import { CHECKIN_STATUS, FLIGHT_ITINERARY_TYPE, PAX_TYPE } from '@app/enums';
 import { Router } from '@angular/router';
 import { MessagesService } from './messages.service';
 import { CodesError, CodesErrorDestination, CodesErrorJSON, TypesErrors } from '@app/enums/errors.enum';
-import { validateIropsFlow, showIropCancel, verifyChildAlone } from "@utils/functions/srIrops";
+import { validateIropsFlow, verifyChildAlone } from "@utils/functions/srIrops";
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { IropsonoElegibleModalComponent } from '@app/shared/modals/irops/IropsonoElegibleModal.component';
 import { AdminService } from './admin.service';
@@ -19,6 +19,9 @@ import { ErrorInt } from '@app/interfaces';
 import { Ga4Service } from './ga4.service ';
 import { DestinationGA4Int, ScanBoardingPassGA4Int, PnrLookupGA4Int, ScanPassportG4Int } from '@app/interfaces/ga4.interface';
 import { UrlService } from './url.service';
+import { IropsMapper } from '@app/mappers';
+import { IropsService } from './irops.service';
+import { IROPS_STATUS } from '@app/enums/irops.enum';
 export type OriginLookUp = 'PAS' | 'DES' | 'PAA' | 'PNR' | 'SR' //PASAPORTE,DESTINO,PASE DE ABORDAR,POR PNR,
 @Injectable({
   providedIn: 'root'
@@ -51,15 +54,33 @@ export class LookUpPnrService {
     private _ga4Service: Ga4Service,
     private _urlService: UrlService,
     private _seatsServ: SeatsService,
+    private _iropsService: IropsService
   ) { }
 
-  successLookUpPnr = (lookUp: Reservation[], origin: OriginLookUp) => {
+  successLookUpPnr = async (lookUp: Reservation[], origin: OriginLookUp) => {
     this._globalService.setPNRLookUp(lookUp);
     this.reservation = lookUp[0];
+
+    this._adminService.admin.cartId = this.reservation.apiCart.cartId;
+
+    try {
+      const requestMicro = IropsMapper.requestIropsMicro(lookUp);
+      
+      const responseMicro = await this._iropsService.makeRequestIropsMicro(requestMicro);
+
+      if (!responseMicro || responseMicro.length === 0) {
+        throw new Error('No se recibió respuesta válida del Micro IROPS');
+      }
+
+      this.constructFlight(responseMicro, lookUp);
+    } catch (error) {
+      console.error('Error en petición Micro IROPS:', error);
+    }
+
     const { flightItineraryType } = this.reservation;
     switch (flightItineraryType) {
       case FLIGHT_ITINERARY_TYPE.ONEWAY:
-        if (showIropCancel(this.reservation) && this._adminService.admin.showIrops) {
+        /* if (showIropCancel(this.reservation) && this._adminService.admin.showIrops) {
           const modalRef = this.modalService.open(IropsonoElegibleModalComponent,
             {
               centered: true,
@@ -69,16 +90,16 @@ export class LookUpPnrService {
             });
 
           modalRef.result.then(this.goHome.bind(this));
-        } /* else if (showIropDeleyed(this.reservation) && this._adminService.admin.showIrops) {
+        } else if (showIropDeleyed(this.reservation) && this._adminService.admin.showIrops) {
           const modalRef = this.modalService.open(IropsAfectedNoKioskComponent,
             {
               centered: true,
-              size: 'lg',
+              size: 'lg', RDDSNU
               backdrop: 'static',
               keyboard: false,
             });
         } */
-        else if (validateIropsFlow(this.reservation) && this._adminService.admin.showIrops) {
+        if (validateIropsFlow(this.reservation) && this._adminService.admin.showIrops) {
           this._globalService.setReservation(this.reservation);
 
           this._router.navigate(['/srIrops/iropsView']);
@@ -190,7 +211,7 @@ export class LookUpPnrService {
   }
 
   private redirectCases(reservation: Reservation, lookUp: any) {
-    if (showIropCancel(reservation) && this._adminService.admin.showIrops) {
+    /* if (showIropCancel(reservation) && this._adminService.admin.showIrops) {
       const modalRef = this.modalService.open(IropsonoElegibleModalComponent,
         {
           centered: true,
@@ -201,7 +222,7 @@ export class LookUpPnrService {
 
       return '/pnr-lookup';
     }
-    /* else if (showIropDeleyed(reservation) && this._adminService.admin.showIrops) {
+    else if (showIropDeleyed(reservation) && this._adminService.admin.showIrops) {
       const modalRef = this.modalService.open(IropsAfectedNoKioskComponent,
         {
           centered: true,
@@ -212,7 +233,7 @@ export class LookUpPnrService {
 
       return '/pnr-lookup';
     } */
-    else if (validateIropsFlow(reservation) && this._adminService.admin.showIrops) {
+    if (validateIropsFlow(reservation) && this._adminService.admin.showIrops) {
       this._globalService.setReservation(reservation);
 
       return '/srIrops/iropsView';
@@ -371,6 +392,29 @@ export class LookUpPnrService {
       }
     // }
     return false
+  }
+
+  constructFlight(responseFlightStatus: any[], lookUp: Reservation[]) {
+    for(let [i, reservation] of lookUp.entries()) {
+      for(let rfSegment of responseFlightStatus[0].flightStatusCollection) {
+        const findSegment = reservation?.flightSummary?.segments?._collection.find(s => parseInt(rfSegment.marketingFlightCode) === parseInt(s.segment.marketingFlightCode));
+
+        if (findSegment) {
+          findSegment.segment.isChangeOag = rfSegment.status === IROPS_STATUS.DELAYED;
+          findSegment.segment.isCancelOag = rfSegment.status === IROPS_STATUS.CANCELLED;
+          findSegment.segment.flightsNewInfo = {
+            arrivalDateTime: rfSegment.estimatedArrivalTime,
+            departureDateTime: rfSegment.estimatedDepartureTime,
+            flightNumber: rfSegment.marketingFlightCode,
+            status: rfSegment.status,
+          };
+
+          this.reservation.flightSummary.segments._collection[i] = findSegment;
+        }
+      }
+    }
+
+    this._globalService.setReservation(this.reservation);
   }
 
 }

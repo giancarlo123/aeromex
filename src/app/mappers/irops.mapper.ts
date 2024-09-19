@@ -86,4 +86,29 @@ export class IropsMapper {
     }
     return response
   }
+
+  static mapRespIropsMicro(res) {
+    return res;
+  }
+
+  static requestIropsMicro(lookUp) {
+    let elements = []
+    for(let reservation of lookUp) {
+      elements.push(reservation.flightSummary.segments._collection.map(segment => {
+        console.log('segment MapperIrops ', segment);
+
+        return {
+          airlineCode: segment.segment.marketingCarrier,
+          flight: segment.segment.marketingFlightCode,
+          departureDate: segment.segment.departureDateTime.substr(0, 10),
+          fareFamily: segment.segment.fareFamily,
+          timeZoneId: segment.segment.timeZoneId,
+          origin: segment.segment.departureAirport,
+          destination: segment.segment.arrivalAirport,
+        };
+      }));
+    }
+    
+    return elements.flat()
+  }
 }

@@ -9,10 +9,11 @@ import { v4 as uuidv4 } from 'uuid';
 export class ApiInterceptor implements HttpInterceptor {
 
   urlCheckin = 'checkIn';
+  baseIropsMicro = 'flightstats';
 
   constructor(
     private _adminService: AdminService,
-    private _cussService: CussService
+    private _cussService: CussService,
   ){}
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
@@ -20,7 +21,10 @@ export class ApiInterceptor implements HttpInterceptor {
     const {url} = req;
     let paramsHttp;
 
-    if(url.includes(this.urlCheckin) && this._adminService.admin){
+    if(url.includes(this.baseIropsMicro)) {
+      paramsHttp = this.addHeadersIropsMicro(req);
+      return next.handle(paramsHttp);
+    } else if(url.includes(this.urlCheckin) && this._adminService.admin){
       paramsHttp = this.addParametersCheckIn(req);
       return next.handle(paramsHttp);
     }else{
@@ -63,6 +67,20 @@ export class ApiInterceptor implements HttpInterceptor {
       .set('pos','kiosk')
       .set('kioskId', this._cussService.KioskID)
       .set('id', this._cussService.KioskID)
+    });
+  }
+
+  addHeadersIropsMicro(req): any {
+    const cartId = this._adminService.admin.cartId;
+
+    return req.clone({
+      setHeaders: {
+        'accept': 'application/json',
+        'flow': 'CHECKIN',
+        'x-transaction-id': cartId || '',
+        'channel': 'WEB',
+        'Content-type': 'application/json'
+      }
     });
   }
 
