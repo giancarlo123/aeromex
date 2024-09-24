@@ -317,16 +317,15 @@ export class Ga4Service {
     const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
 
     const dataPurchaseGa4: PurchaseGA4I = {
-      ffn_program: reservation.getffnProgramGa4,
-      ffn_id: reservation.getffnIdGa4,
-      corp_spid: reservation.getCorpIdGa4,
-      corp_id: reservation.getCorpIdGa4,
+      ffn_program: 'NA',//reservation.getffnProgramGa4,
+      ffn_id: 'NA',//reservation.getffnIdGa4,
+      corp_spid: 'NA',//reservation.getCorpIdGa4,
+      corp_id: 'NA',//reservation.getCorpIdGa4,
       transaction_id:  reservation.apiCart?.cartId || 'NA',
       tax: 0,
       airport_tax: 0,
       pnr: reservation?.pnr,
     }
-    console.log('[dataPurchaseGa4]', dataPurchaseGa4)
     return dataPurchaseGa4
   }
 
