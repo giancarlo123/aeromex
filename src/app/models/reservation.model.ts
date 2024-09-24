@@ -145,51 +145,6 @@ export class Reservation {
     }).join('|');
   }
 
-
-  /**
-  * @description Numero frecuente asociado a cada pasajero, si existen más de uno se concatenan con | sin espacios.
-  */
-  get getffnIdGa4() {
-    let ffnIds = this.passengers.map(passenger => {
-      return passenger.frequentFlyerNumber
-    }).join('|');
-    ffnIds = ffnIds.trim().endsWith("|") ? ffnIds.slice(0, 1) : ffnIds;
-    return ffnIds ? ffnIds : 'NA';
-  }
-
-  /**
-   * @description programa de pasajer frecuente asociado a cada pasajero, si existen más de uno se concatenan con | sin espacios.
-   */
-  get getffnProgramGa4() {
-    let ffnPrograms = this.passengers.map(passenger => {
-      const program = LoyaltyPrograms.findByid(passenger.frequentFlyerProgram);
-      return program?.name
-    }).join('|');
-    ffnPrograms = ffnPrograms.trim().endsWith("|") ? ffnPrograms.slice(0, 1) : ffnPrograms;
-    return ffnPrograms ? ffnPrograms : 'NA';
-  }
-
-  /**
-  * @description id del usuario con referencia a su business id, asociado a cada pasajero, si existen más de uno se concatenan con | sin espacios.
-  */
-  get getCorpSpidGa4() {
-    let corpSpid = this.passengers.map(passenger => {
-      return passenger.id //pendiente
-    }).join('|');
-    corpSpid = corpSpid.trim().endsWith("|") ? corpSpid.slice(0, 1) : corpSpid;
-    return corpSpid ? corpSpid : 'NA';
-  }
-
-  /**
-   * @description número de 9 dígitos para ingresar a cuenta corporativa asociado a cada pasajero, si existen más de uno se concatenan con | sin espacios.
-   */
-  get getCorpIdGa4() {
-    let corpId = this.passengers.map(passenger => {
-      return passenger.frequentFlyerProgramDisplayName //pendiente
-    }).join('|');
-    corpId = corpId.trim().endsWith("|") ? corpId.slice(0, 1) : corpId;
-    return corpId ? corpId : 'NA';
-  }
   //#endregion  Ga4
 
 }
