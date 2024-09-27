@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core'
 import {
   DestinationGA4Int,
+  EcommerceInt,
   ErrorGA4Int,
   FlightDataInt,
   KioskPropertiesGA4Int,
-  PrintEventGA4Int,
-  EcommerceInt,
   PnrLookupGA4Int,
+  PrintEventGA4Int,
+  PurchaseGA4I,
   ScanBoardingPassGA4Int,
   ScanPassportG4Int,
 } from '@app/interfaces/ga4.interface'
@@ -16,6 +17,7 @@ import {
   KioskPropertiesGa4,
   PnrLookUpGa4,
   PrintingBPGa4,
+  PurchaseGA4,
   Reservation,
   ScanBoardingPassGa4,
   ScanPassportGa4,
@@ -120,12 +122,21 @@ export class Ga4Service {
 
      //this.sendEvent(kioskEvent);
   }
-  
+
   sendScanBoardingPassEvent(data: ScanBoardingPassGA4Int) {
     const flightDataGa4: FlightDataInt  = this.getFlightDataGa4();
     const scanBoardingPassEvent = new ScanBoardingPassGa4({...data, ...flightDataGa4});
     this.sendEvent(scanBoardingPassEvent);
   }
+
+  sendPurchaseEvent() {
+    const ecommerceDataGa4 = this.getEcommerceDataGa4('successful_payment');
+    const purchaseDataGa4 = this.getDataPurchaseGa4();
+    const itemsCart = this.getItemsCartGa4();
+    const purchaseGa4 =  new PurchaseGA4({...ecommerceDataGa4,...purchaseDataGa4},itemsCart)
+    const kioskEvent = new EcommerceGa4('purchase',purchaseGa4)
+    this.sendEvent(kioskEvent);
+ }
 
   getDataUserProperties() {
     const kioskId = this._cussService.KioskID;
@@ -209,7 +220,7 @@ export class Ga4Service {
       market_segment: this.getMarketSegment(reservations),
       region: '',
     }
-    
+
     return ecommerceDataGa4
   }
 
@@ -229,9 +240,9 @@ export class Ga4Service {
     const itemList =  `${itemListName}|ancilliaries`
     let itemsPaymentData  = [];
     let itemPayment = {};
-    
+
    itemsCart.forEach((element,i) => {
-    
+
        itemPayment = {
         item_name: reservation?.getItemName,
         coupon: 'NA',
@@ -254,16 +265,16 @@ export class Ga4Service {
         flight_time: flightTime,
         branded_fare: brandedFare,
         upsell_amount: 0,
-        outbound_departure_date_item:this.getOutboundDate(reservations), 
-        inbound_departure_date_item:this.getInboundDate(reservations), 
+        outbound_departure_date_item:this.getOutboundDate(reservations),
+        inbound_departure_date_item:this.getInboundDate(reservations),
         fop_type_item:'Cash',
-        airport_tax: 0, 
-        aircraft_type: aircraftType, 
-        aircraft_subfleet: aircraftSubfleet, 
-        ap_item: '0 a 2', 
-        ms_item:ms, 
-        cabin_item: this.getCabin(cabin), 
-        class_item: reservation.getBookingClass, 
+        airport_tax: 0,
+        aircraft_type: aircraftType,
+        aircraft_subfleet: aircraftSubfleet,
+        ap_item: '0 a 2',
+        ms_item:ms,
+        cabin_item: this.getCabin(cabin),
+        class_item: reservation.getBookingClass,
        }
      itemsPaymentData.push(itemPayment)
    })
@@ -301,7 +312,23 @@ export class Ga4Service {
     return ms;
   }
 
-  
+  getDataPurchaseGa4(){
+    const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a,b)=> a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1: 0);
+    const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
+
+    const dataPurchaseGa4: PurchaseGA4I = {
+      ffn_program: reservation.getffnProgramGa4,
+      ffn_id: reservation.getffnIdGa4,
+      corp_spid: reservation.getCorpIdGa4,
+      corp_id: reservation.getCorpIdGa4,
+      transaction_id:  reservation.apiCart?.cartId || 'NA',
+      tax: 0,
+      airport_tax: 0,
+      pnr: reservation?.pnr,
+    }
+    console.log('[dataPurchaseGa4]', dataPurchaseGa4)
+    return dataPurchaseGa4
+  }
 
   getMarketSegment(reservations: Reservation[]) {
     return reservations

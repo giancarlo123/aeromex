@@ -132,6 +132,17 @@ export interface ErrorGA4Int extends EventGA4Int{
     statusCode?: StatusCode;
 }
 
+export interface PurchaseGA4I extends PaymentItemInt{
+    ffn_program: string;
+    ffn_id: string;
+    corp_id: string;
+    corp_spid: string;
+    transaction_id: string;
+    tax: number;
+    pnr: string;
+    airport_tax: number;
+}
+
 /*
 export interface DataGA4Int extends FlightDataInt, PrintEventGA4Int, DestinationGA4Int, ScanPassportG4Int, KioskPropertiesGA4Int, ErrorGA4Int {
     event?: string;

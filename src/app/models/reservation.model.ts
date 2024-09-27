@@ -1,4 +1,4 @@
-import { FlightSummary } from '@models/index'
+import { FlightSummary, LoyaltyPrograms } from '@models/index'
 import { Passenger } from '@models/passenger.model'
 import {
   BookedLegInt,
@@ -64,9 +64,9 @@ export class Reservation {
   }
 
   get marketOd() {
-    let marketOd ='';
+    let marketOd = '';
 
-    marketOd = this.segments.map(x=>{
+    marketOd = this.segments.map(x => {
       return `${x.departureAirport}${x.arrivalAirport}`
     }).join('-');
 
@@ -75,30 +75,30 @@ export class Reservation {
 
   get marketNdod() {
     let marketNdOd;
-    marketNdOd = this.segments.map(x=>{
+    marketNdOd = this.segments.map(x => {
       return x.departureAirport < x.arrivalAirport ? `${x.departureAirport}${x.arrivalAirport}` : `${x.arrivalAirport}${x.departureAirport}`;
     });
     return marketNdOd.join('-');
   }
 
- get getNumberAdults() {
-    return  this.passengers?.filter(adults => adults.paxType == PAX_TYPE.ADULT).length - this.getNumberAdultMinor;
+  get getNumberAdults() {
+    return this.passengers?.filter(adults => adults.paxType == PAX_TYPE.ADULT).length - this.getNumberAdultMinor;
   }
 
   get getNumberAdultMinor() {
     let ages = [];
-     this.passengers?.forEach(
+    this.passengers?.forEach(
       passengersAdultMinor => {
-      let currentTime = new Date().getTime();
-      let birthDateTime= new Date(passengersAdultMinor.dateOfBirth).getTime();
-      let difference = (currentTime - birthDateTime)
-      const ageInYears = Math.floor(difference/(1000*60*60*24*365))
- 
-         if(ageInYears > 15 && ageInYears < 18) {
+        let currentTime = new Date().getTime();
+        let birthDateTime = new Date(passengersAdultMinor.dateOfBirth).getTime();
+        let difference = (currentTime - birthDateTime)
+        const ageInYears = Math.floor(difference / (1000 * 60 * 60 * 24 * 365))
+
+        if (ageInYears > 15 && ageInYears < 18) {
           ages.push(passengersAdultMinor.dateOfBirth)
-         }
+        }
       })
-      return ages?.length
+    return ages?.length
   }
 
   get getNumberInfant() {
@@ -109,40 +109,87 @@ export class Reservation {
     return this.passengers?.filter(childs => childs.paxType == PAX_TYPE.CHILD).length;
   }
 
- get getDtd() {
+  get getDtd() {
     const departureDateTime = this.flightSummary?.departureDateTime;
     const currentTime = new Date().getTime();
-    let departureDateTimeParse= new Date(departureDateTime).getTime();
+    let departureDateTimeParse = new Date(departureDateTime).getTime();
     let difference = (departureDateTimeParse - currentTime)
     const diffTime = Math.abs(departureDateTimeParse - currentTime);
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)); 
-    const diffHours = Math.floor((difference / ( 1000 * 60 * 60 )) % 24);
-    const diffMinutes = Math.floor((difference / ( 1000 * 60 )) % 60);
-    return `${diffDays}/${diffHours}:${diffMinutes}` 
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    const diffHours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const diffMinutes = Math.floor((difference / (1000 * 60)) % 60);
+    return `${diffDays}/${diffHours}:${diffMinutes}`
 
-}
+  }
 
   get getBookingClass() {
-  return this.flightSummary?.segments?._collection[0]?.segment?.bookingClass;
-}
+    return this.flightSummary?.segments?._collection[0]?.segment?.bookingClass;
+  }
 
   get getItemName() {
-   return `${this.flightSummary.departureAirport}${this.flightSummary.arrivalAirport}`
-}
+    return `${this.flightSummary.departureAirport}${this.flightSummary.arrivalAirport}`
+  }
 
-  get marketNdodItem(){
-  return this.flightSummary.departureAirport < this.flightSummary.arrivalAirport ? `${this.flightSummary.departureAirport}${this.flightSummary.arrivalAirport}` : `${this.flightSummary.arrivalAirport}${this.flightSummary.departureAirport}`;
-}
+  get marketNdodItem() {
+    return this.flightSummary.departureAirport < this.flightSummary.arrivalAirport ? `${this.flightSummary.departureAirport}${this.flightSummary.arrivalAirport}` : `${this.flightSummary.arrivalAirport}${this.flightSummary.departureAirport}`;
+  }
 
   /**
    * @description 13 caracteres numéricos asociado a cada pasajero, si existen más de uno se concatenan con | sin espacios.
    */
-  get getEticketGa4(){
-    return this.passengers.map(passenger=>{
-      return passenger.allTicketNumbers.map(ticket=>{
+  get getEticketGa4() {
+    return this.passengers.map(passenger => {
+      return passenger.allTicketNumbers.map(ticket => {
         return ticket
       }).join('|')
     }).join('|');
   }
+
+
+  /**
+  * @description Numero frecuente asociado a cada pasajero, si existen más de uno se concatenan con | sin espacios.
+  */
+  get getffnIdGa4() {
+    let ffnIds = this.passengers.map(passenger => {
+      return passenger.frequentFlyerNumber
+    }).join('|');
+    ffnIds = ffnIds.trim().endsWith("|") ? ffnIds.slice(0, 1) : ffnIds;
+    return ffnIds ? ffnIds : 'NA';
+  }
+
+  /**
+   * @description programa de pasajer frecuente asociado a cada pasajero, si existen más de uno se concatenan con | sin espacios.
+   */
+  get getffnProgramGa4() {
+    let ffnPrograms = this.passengers.map(passenger => {
+      const program = LoyaltyPrograms.findByid(passenger.frequentFlyerProgram);
+      return program?.name
+    }).join('|');
+    ffnPrograms = ffnPrograms.trim().endsWith("|") ? ffnPrograms.slice(0, 1) : ffnPrograms;
+    return ffnPrograms ? ffnPrograms : 'NA';
+  }
+
+  /**
+  * @description id del usuario con referencia a su business id, asociado a cada pasajero, si existen más de uno se concatenan con | sin espacios.
+  */
+  get getCorpSpidGa4() {
+    let corpSpid = this.passengers.map(passenger => {
+      return passenger.id //pendiente
+    }).join('|');
+    corpSpid = corpSpid.trim().endsWith("|") ? corpSpid.slice(0, 1) : corpSpid;
+    return corpSpid ? corpSpid : 'NA';
+  }
+
+  /**
+   * @description número de 9 dígitos para ingresar a cuenta corporativa asociado a cada pasajero, si existen más de uno se concatenan con | sin espacios.
+   */
+  get getCorpIdGa4() {
+    let corpId = this.passengers.map(passenger => {
+      return passenger.frequentFlyerProgramDisplayName //pendiente
+    }).join('|');
+    corpId = corpId.trim().endsWith("|") ? corpId.slice(0, 1) : corpId;
+    return corpId ? corpId : 'NA';
+  }
   //#endregion  Ga4
+
 }
