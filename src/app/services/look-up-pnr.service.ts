@@ -65,7 +65,7 @@ export class LookUpPnrService {
 
     try {
       const requestMicro = IropsMapper.requestIropsMicro(lookUp);
-      
+
       const responseMicro = await this._iropsService.makeRequestIropsMicro(requestMicro);
 
       if (!responseMicro || responseMicro.length === 0) {

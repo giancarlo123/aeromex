@@ -92,7 +92,7 @@ function calculateTimeFlight(departureOrigin, departureNew) {
 
   let hourDiff = time.hours();
   let minutesDiff = time.minutes();
-  
+
   /* const resDate = Date.parse(departureNew) - Date.parse(departureOrigin);
 
   return msToTime(resDate); */
@@ -134,6 +134,9 @@ function parseTime(departureDateTime, arrivalDateTime) {
 }
 
 function verifyChildAlone(passengers) {
+  if(!passengers || passengers.length === 0) {
+    return false;
+  }
   const count = passengers?.length
   const children = passengers?.filter(p => p.classificationPaxType === PAX_TYPE.CHILD).length
   return count === children;
