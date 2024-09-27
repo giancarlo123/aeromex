@@ -6,13 +6,14 @@ import { Passenger, Reservation } from '@app/models';
 import { Router } from '@angular/router';
 import { GlobalsService } from '@app/services/globals.service';
 import { TranslateService } from '@ngx-translate/core';
-import { TypeBagsWeight, StatusBag, GROUP_CODE } from '@app/enums';
+import {TypeBagsWeight, StatusBag, GROUP_CODE, SeatPassangerEstatus} from '@app/enums';
 import { ApiService } from '@app/services/api.service';
 import { BagAncillarieInt, BagPassangerInt, ErrorInt } from '@app/interfaces';
 import { PassengerService } from '@app/services/passenger.service';
 import { BagsService } from '@app/services/bags.service';
 import { MessagesService } from '@app/services/messages.service';
 import { getUniqueId } from '@app/utils';
+import {AdminService} from "@services/admin.service";
 
 @Component({
   selector: 'app-premier',
@@ -29,6 +30,7 @@ export class PremierComponent implements OnInit {
   reservation: Reservation;
   showBags25Kg: boolean = false;
   totalAmountBags: number = 0;
+  submitContinue:boolean;
 
   constructor(
     private modalService: NgbModal,
@@ -38,6 +40,7 @@ export class PremierComponent implements OnInit {
     private _traslateService: TranslateService,
     private _apiService: ApiService,
     private _bags: BagsService,
+    private _admin: AdminService,
     private _messages: MessagesService,
     ) {
       this.readParameter();
@@ -117,8 +120,8 @@ export class PremierComponent implements OnInit {
   reemplaceBagsPendingIncludeReedeem() {//funcion temporal para reemplazar el comportamiento de CERT, que le da prioridad a documentar maletas
     //incluidas o remedidas en caso de dejar maletas por documentar en este estado, al momento de pasar a la vista de pesaje.
     this.passengerSelected?.forEach(passenger=>{
-      let bagsPending = passenger?.bagStack.filter(bag=> 
-        (bag.statusBag == StatusBag.INCLUDE || bag.statusBag == StatusBag.REDEEMED) 
+      let bagsPending = passenger?.bagStack.filter(bag=>
+        (bag.statusBag == StatusBag.INCLUDE || bag.statusBag == StatusBag.REDEEMED)
         && (!bag.used && !bag.selected));
         let bagsRemove = passenger?.bagStack.filter(bag=> bag.statusBag == StatusBag.PAID && bag.selected)
         if(bagsPending?.length > 0 && bagsRemove?.length > 0){
@@ -186,6 +189,26 @@ export class PremierComponent implements OnInit {
       }
     })
   }
+
+  get isDisableContinue() {
+    let disableContinue = true;
+
+    if (this._passengerService.hasPassengerToCheckIn) {
+      disableContinue = false;
+    }
+    else {
+      if (this.hasBagsSelected || this.hasSeatToPay) {
+        disableContinue = false;
+      }
+    }
+    return disableContinue;
+  }
+
+  get hasSeatToPay() {
+    let existsSeatsToPay = this.passengerSelected.find(passenger => passenger.seats.find(seat => seat.status == SeatPassangerEstatus.PENDING_PAYMENT));
+    return existsSeatsToPay ? true : false;
+  }
+
 
   updateCartInfo() {
     this._apiService.updateCartInfo(this.reservation, this.passengerSelected).subscribe({
@@ -255,6 +278,10 @@ export class PremierComponent implements OnInit {
   }
 
   onContinue() {
+    const admin = this._admin.admin;
+    if (!admin.bagTag && !admin.scale) {
+      this.submitContinue = true;
+    }else{
     if (!this.showBags25Kg) {///Primer paso del flujo de premier
       if (this.hasBags25KgPrePaid || this.hasBags20Kg) {
         this.showBags25Kg = true;
@@ -271,6 +298,7 @@ export class PremierComponent implements OnInit {
           this._router.navigate(['/review-bags/luggageWeighing']);
         }
       }
+    }
     }
   }
 
