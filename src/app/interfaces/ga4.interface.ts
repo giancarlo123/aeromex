@@ -87,6 +87,29 @@ export interface EcommerceInt extends FlightDataInt{
     bank_id?: BankId;
 }
 
+export interface EcommerceAddToCartInt extends FlightDataInt{
+    currency?: string;
+    coupon?: string;
+    fop_type?: string;
+    adults?: number;
+    childs?: number;
+    infants?: number;
+    adult_minor?: number;
+    stops_number?: number;
+    dtd?: string;
+    cabin?: string;
+    class?: string;
+    payment_type?: string;
+    installments?: number;
+    value?:number | string;
+    card_type?: string;
+    share_brand?: string;
+    bank_id?: BankId;
+    ffn_program?: string;
+    ffn_id?: string
+    corp_spid?: string
+}
+
  export interface PaymentItemInt {
     item_name?: string;
     coupon?: string;

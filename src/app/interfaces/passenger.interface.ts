@@ -24,6 +24,7 @@ export interface SeatPassanger {
   segmentCode?: string;
   cost?: string;
   paidSeat?: any;
+  fareGa4?: string;
   status?: SeatPassangerEstatus
 }
 

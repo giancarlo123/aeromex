@@ -1,10 +1,7 @@
-import { EcommerceDataGa4 } from "./ecommerceDataGa4.model";
-import { EcommerceItemsGa4 } from "./ecommerceItemsGa4.model";
+import { CurrencyGa4 } from "./currencyGa4";
 import { PaymentInfoItemGa4 } from "./PaymentInfoItem.model";
 
-export class PaymentGa4 extends EcommerceDataGa4{
-  value: string;
-  currency: string;
+export class PaymentGa4 extends CurrencyGa4{
   coupon: string;
   installments: number;
   payment_type: string;
@@ -15,8 +12,6 @@ export class PaymentGa4 extends EcommerceDataGa4{
 
   constructor(data,items){
     super(data)
-    this.value = data?.value || 0;
-    this.currency = data?.currency || 'NA';
     this.coupon = data?.coupon || 'NA';
     this.installments = data?.installments || 0;
     this.payment_type = data?.payment_type || 'NA';

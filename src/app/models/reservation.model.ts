@@ -115,10 +115,10 @@ export class Reservation {
     let departureDateTimeParse = new Date(departureDateTime).getTime();
     let difference = (departureDateTimeParse - currentTime)
     const diffTime = Math.abs(departureDateTimeParse - currentTime);
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-    const diffHours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-    const diffMinutes = Math.floor((difference / (1000 * 60)) % 60);
-    return `${diffDays}/${diffHours}:${diffMinutes}`
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)); 
+    const diffHours = Math.floor((difference / ( 1000 * 60 * 60 )) % 24);
+    const diffMinutes = Math.floor((difference / ( 1000 * 60 )) % 60);
+    return `${diffDays}:${diffHours}:${diffMinutes}` 
 
   }
 

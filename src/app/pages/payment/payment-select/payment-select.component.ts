@@ -16,6 +16,7 @@ import { AdminService } from '@app/services/admin.service';
 import { TYPE_CART_PURCHARSE } from '@app/enums/cart.enum';
 import { UrlService } from '@app/services/url.service';
 import {environment} from "@env/environment";
+import { Ga4Service } from '@app/services/ga4.service ';
 
 @Component({
   selector: 'app-payment-select',
@@ -33,7 +34,9 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
   subs: Subscription[] = [];
   typePaymentCard: string;
   previousUrl: string = null;
+  previousUrlGa4: string = null;
   skyPriority: boolean = false;
+  passenger:Passenger
   //#endregion Vars
 
   constructor(
@@ -45,7 +48,8 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
     private _passengerService: PassengerService,
     private _cartService: CartService,
     private _adminService: AdminService,
-    private _urlService: UrlService
+    private _urlService: UrlService,
+    private _ga4Service: Ga4Service,
   ) { }
 
   ngOnInit(): void {
@@ -128,11 +132,17 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
   }
 
   sendBagsToCart() {
+    const hasBagsTopay = this.cart?.items?.filter(item=> item.type == 'payment.bagsTitle')
     this.cartPnrUpdate(this._cartService.buildCartBags());
+    if(hasBagsTopay.length > 0 || this._urlService.beforeUrl.split('/').pop() == 'bagSelectionCarryon') {
+      this._ga4Service.sendAddToCartEvent(this._urlService.beforeUrl.split('/').pop(),false,this.passenger)
+    }
+    
   }
 
   sendCartExtraWeight() {
     this.cartPnrUpdate(this._cartService.buildCartExtraWeight(this.reservation));
+    this._ga4Service.sendAddToCartEvent(this._urlService.beforeUrl.split('/').pop(),false,this.passenger)
   }
 
   sendCarryOnExraWeight() {
