@@ -102,13 +102,13 @@ export class Ga4Service {
 
   sendDestinationITAEvent(data: DestinationGA4Int) {
     const destinationEvent = new DestinationGa4(data);
-    this.sendEvent(destinationEvent)
+    //this.sendEvent(destinationEvent)
   }
 
   sendPnrLookUpEvent(data: PnrLookupGA4Int) {
     const flightDataGa4: FlightDataInt  = this.getFlightDataGa4();
     const pnrLookupEvent = new PnrLookUpGa4({ ...data, ...flightDataGa4 });
-    this.sendEvent(pnrLookupEvent)
+    //this.sendEvent(pnrLookupEvent)
   }
 
   sendKioskPropertiesEvent(data: KioskPropertiesGA4Int) {
@@ -123,9 +123,9 @@ export class Ga4Service {
      const paymentGa4 =  new PaymentGa4({...flightDataGa4},itemsCart)
      const kioskEvent = new EcommerceGa4('add_payment_info', {...paymentGa4.getPropertiesPayment()})
 
-     this.sendEvent(kioskEvent);
+     //this.sendEvent(kioskEvent);
   }
-  
+
   sendScanBoardingPassEvent(data: ScanBoardingPassGA4Int) {
     const flightDataGa4: FlightDataInt  = this.getFlightDataGa4();
     const scanBoardingPassEvent = new ScanBoardingPassGa4({...data, ...flightDataGa4});
@@ -278,7 +278,7 @@ export class Ga4Service {
       market_segment: this.getMarketSegment(reservations),
       region: reservation?.flightSummary?.regionKey,
     }
-    
+
     return ecommerceDataGa4
   }
 
@@ -300,7 +300,6 @@ export class Ga4Service {
     let itemPayment = {};
 
    itemsCart.forEach((element,i) => {
-  
        itemPayment = {
         item_name: reservation?.getItemName,
         coupon: 'NA',
@@ -323,16 +322,16 @@ export class Ga4Service {
         flight_time: flightTime,
         branded_fare: brandedFare,
         upsell_amount: 0,
-        outbound_departure_date_item:this.getOutboundDate(reservations), 
-        inbound_departure_date_item:this.getInboundDate(reservations), 
+        outbound_departure_date_item:this.getOutboundDate(reservations),
+        inbound_departure_date_item:this.getInboundDate(reservations),
         fop_type_item:'Cash',
-        airport_tax: 0, 
-        aircraft_type: aircraftType, 
-        aircraft_subfleet: aircraftSubfleet, 
-        ap_item: '0 a 2', 
-        ms_item:ms, 
-        cabin_item: this.getCabin(cabin), 
-        class_item: reservation.getBookingClass, 
+        airport_tax: 0,
+        aircraft_type: aircraftType,
+        aircraft_subfleet: aircraftSubfleet,
+        ap_item: '0 a 2',
+        ms_item:ms,
+        cabin_item: this.getCabin(cabin),
+        class_item: reservation.getBookingClass,
        }
      itemsPaymentData.push(itemPayment)
    })

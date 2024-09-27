@@ -108,7 +108,7 @@ export class BagSelectionComponent implements OnInit {
 
   get hasRedeemeApplied(){
     const existsBags = this.passengerSelected.find(x => x.bagStack.find(bag => bag.statusBag == StatusBag.REDEEMED_APPLIED));
-    return existsBags ? true : false; 
+    return existsBags ? true : false;
   }
 
   get hasBagsSelected() {
@@ -267,11 +267,12 @@ export class BagSelectionComponent implements OnInit {
             })
             this._messages.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
         } else {
-          if (this.reservation.toHavana) {
-            this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
-            });
-          }
-          this.goToBoardingPassPrinter();
+          //validar pss vs pasajeros
+            if (this.reservation.toHavana) {
+              this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
+              });
+            }
+            this.goToBoardingPassPrinter();
         }
       },
       complete: () => {

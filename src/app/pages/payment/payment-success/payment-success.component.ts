@@ -146,9 +146,8 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   }
 
   successDoBagDropOff = (lookUp) => {
-    this._passengerService.updateSelectionsPassenger(lookUp);
     const url = this._globalService.hasPremierBags() ? "/review-bags/bagsPremier" : "/review-bags/bagSelection";
-    this._router.navigate([url]);
+    this.updateReservationPassengerAndCartAndRedirect(lookUp,url);
   }
 
   doExtraWeight() {
@@ -183,8 +182,8 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   }
 
   successDoExtraCarryon = (lookUp) => {
-    this._passengerService.updateSelectionsPassenger(lookUp);
-    this._router.navigate(['/review-bags/bagSelectionCarryon']);
+    const url= '/review-bags/bagSelectionCarryon';
+    this.updateReservationPassengerAndCartAndRedirect(lookUp,url);
   }
 
   doSeat() {
@@ -224,8 +223,8 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
   }
 
   successDoSeatAndBags = (lookUp) => {
-    this._passengerService.updateSelectionsPassenger(lookUp);
-    this._router.navigate(['/menuPassengerSelection']);
+    const url = '/menuPassengerSelection';
+    this.updateReservationPassengerAndCartAndRedirect(lookUp,url);
   }
 
   goToHomeError() {
@@ -267,16 +266,27 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
     this.goToHomeError();
   }
 
+  updateReservationPassengerAndCartAndRedirect(lookUp,url){
+    this._passengerService.updateSelectionsPassenger(lookUp);
+    this.reservation = this._globalService.getReservation();
+    this._apiService.updateCartInfo(this.reservation, this.passengerSelected).subscribe({
+      next: response => {
+        this._router.navigate([url]);
+      }
+    });
+  }
+
   //#endregion Functions internals
 
   //#region Apis
   pay() {
     const cart = this._cartService.getCart();
+    const currency = this._adminService?.admin?.currency;
     const subsPay = this._paymentServ
       .pay(
         this.reservation.flightSummary.cartId,
         this._paymentServ.getPaymentInfo(),
-        'MXN',
+        currency,
         this.getOperationPay(),
         this.getTypeBagExtraWeight(),
         cart.total
@@ -312,7 +322,6 @@ export class PaymentSuccessComponent implements OnInit, OnDestroy {
                 this.ATBPrinter.print(receipt);
                 if (this.hasChekin) {
                   if (this._adminService.admin.Payment_And_Weighing_Test && environment.isCert) {
-                    this.updatecart();
                     this.goToContinue();
                   }
                 }

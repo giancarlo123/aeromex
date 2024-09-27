@@ -60,6 +60,12 @@ export class BagsDropOffResultComponent implements OnInit {
     return  count;
   }
 
+  cleanBagsSelectedUsed(){ // a las maletas recien pesadas, se cambian a no seleccionadas
+    this.passengerSelected.forEach(x=> x.bagStack.forEach(bag=>{
+      if(bag.used) bag.selected = false;
+    }));
+  }
+
 
   onBack(){
     this._route.navigate(['/seat'])
@@ -69,6 +75,7 @@ export class BagsDropOffResultComponent implements OnInit {
     this.submitContinue = true;
     const flightSummary = this.flightSummary;
     if (flightSummary.fareFamily === FARES_FAMILY.BASIC){
+      this.cleanBagsSelectedUsed();
       this._route.navigate(['/review-bags/bagSelectionCarryon'])
     }else{
       this.toBoardingPasses()

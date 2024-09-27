@@ -12,7 +12,7 @@ export class Infant extends Passenger {
     super(passenger);
     if(passenger && adultAssociate){
       this.adultAssociate = adultAssociate;
-      this.internationFlow = new InternationFlow(adultAssociate.missingCheckinRequiredFields);
+      this.internationFlow = new InternationFlow(adultAssociate.missingCheckinRequiredFields,passenger.paxType);
     }
   }
 

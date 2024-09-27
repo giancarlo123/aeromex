@@ -37,6 +37,7 @@ export class NoticeBoardingpassComponent implements OnInit{
   passengerSelected: Passenger[];
   TimerEnum = TimerEnum;
   flightSummary:FlightSummary;
+  textBoton='';
 
   @ViewChild('imageRef ', {static: false}) imageRef : ElementRef;
   constructor(
@@ -52,11 +53,14 @@ export class NoticeBoardingpassComponent implements OnInit{
     private _apiService: ApiService,
     private _passengerService: PassengerService,
   ) {
+    this.textBoton = 'footer.print';
+
     // obtenemos el trip seleccionado
     // console.log(global.getSelectedTrip(), 'global.getSelectedTrip();')
     this.selectedTrip = global.getSelectedTrip();
     // obtenemos lenguaje
     this.language = traslateService.currentLang;
+    console.log('this.languagethis.languagethis.language ' , this.language)
     //obtenemos los aeropuertos
     let airportsResponse: Array<AirportsInt>;
     this.airportsService.loadAirports().subscribe(
@@ -69,6 +73,7 @@ export class NoticeBoardingpassComponent implements OnInit{
         });
       },
       () => {
+
         this.airportsList = airportsResponse as Array<AirportsInt>;
         let arrival = this.airportsList.find((airport: AirportsInt) => {
           return airport.code === this.selectedTrip.arrivalAirport;
@@ -94,6 +99,7 @@ export class NoticeBoardingpassComponent implements OnInit{
     this.getPassengers(this.global.getPNRLookup());
     this.reservation = this._globalService.getReservation();
     this.flightSummary = this.reservation.flightSummary
+    this.nameImage = this.flightSummary.arrivalAirport;
     //this.getSeapMap(); obtner dela fn global
   }
   onContinue(): void {
@@ -114,10 +120,11 @@ export class NoticeBoardingpassComponent implements OnInit{
         console.log('imprimir pase de abordar');
       },
       error: (error)=>{
-        this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {})
+        //this._messages.error({ error: (error) }, error.code, error.msg, messageParamsGeneric ).finally(() => {})
         console.log('[Checkin]', error);
         //imprimir pase de abordar
         console.log('imprimir pase de abordar');
+        this.textBoton = 'footer.finish';
       }
     });
   }
@@ -154,11 +161,8 @@ export class NoticeBoardingpassComponent implements OnInit{
   loadImage(arrival: DestinationModel) {
     const image = arrival.secondaryImage.slice(5);
     if(this.imageRef){
+
       this.imageRef.nativeElement.src = `${ environment.cmsUrl }/${ image }`;
     }
-  }
-
-  toggleChecked(){
-
   }
 }

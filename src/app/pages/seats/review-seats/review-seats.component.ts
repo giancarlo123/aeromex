@@ -70,6 +70,7 @@ export class ReviewSeatsComponent implements OnInit {
 
   ngOnInit(): void {
     this.initPage();
+    this.getSeapMap();
   }
 
 
@@ -181,8 +182,12 @@ export class ReviewSeatsComponent implements OnInit {
         }
       })
     })
-    if (response.type != null)
+    if (response?.type != undefined){
       response.type = response.type[0]
+    }else{
+      return ''
+    }
+
     response = this.asignateTypeSeat(response)
     return response
   }
@@ -216,7 +221,9 @@ export class ReviewSeatsComponent implements OnInit {
       case 'Window':
         text = 'seatReview.window'
         break;
-
+      case 'premier':
+        text = ''
+        break;
       default:
         text = 'seatReview.middle'
         break;
@@ -296,7 +303,7 @@ export class ReviewSeatsComponent implements OnInit {
 
   toBoardingPasses() {
     // this.toBoardingPassesSuccess({});
-    
+
     const postData = this._globalService.buildReprintBoardingPassInput(this.passengers);
     this._apiService.reprintBoardingPasses(postData).subscribe({
       next: this.toBoardingPassesSuccess.bind(this),
@@ -347,6 +354,23 @@ export class ReviewSeatsComponent implements OnInit {
     });
     return cost
   }
+
+  getSeapMap() {
+    const reservation = this._globalService.getReservation();
+    this.seatsServ.getSeatMap(reservation.flightSummary.cartId).subscribe({
+      next: (response) => {
+        this._globalService.setSeatMapInfo(response);
+
+      },
+      error: (error: ErrorInt) => {
+        this._messages.errorMessage({ title: error.error.code, text: error.error.msg })
+
+      },
+      complete() { }
+    });
+
+  }
+
 
 }
 

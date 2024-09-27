@@ -37,7 +37,7 @@ export class AmCalendarComponent implements OnInit {
       sub_funnel_name: 'SR_calendar_select_day'
     };
 
-    this._ga4Service.sendKioskPropertiesEvent(userPropertiesModal);
+    //this._ga4Service.sendKioskPropertiesEvent(userPropertiesModal);
 
     this.currentDay = moment();
 

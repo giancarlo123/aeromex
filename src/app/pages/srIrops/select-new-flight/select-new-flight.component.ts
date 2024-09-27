@@ -139,7 +139,7 @@ export class SelectNewFlightComponent implements OnInit {
 
       this._iropsService.setItinerary(this._iropsService?.pnrResponse, this._iropsService?.flightSelect)
         .subscribe({
-          next: (res) => { 
+          next: (res) => {
           this._iropsService.responseItinerary = res;
           this._cloudsService.hideClouds();
           this._router.navigate(['/srIrops/reviewConfirm']);
@@ -156,6 +156,6 @@ export class SelectNewFlightComponent implements OnInit {
       showButton: true,
       buttonCopy: 'errorMsj.irops.initStart',
       colorFontButton: "white-font"
-    }).finally(() => {this._router.navigate(['/srIrops/newFlight']); });
+    }).finally(() => {this._router.navigate(['/srIrops/iropsView']); });
   }
 }
