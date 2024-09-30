@@ -36,6 +36,7 @@ import { PaymentGa4 } from '@app/models/ga4/paymentGa4.model'
 import { CartService } from './cart.service'
 import { PaymentService } from './payment.service'
 import { AddToCartGa4 } from '@app/models/ga4/addToCart'
+import { PNRCollectionInt } from '@app/interfaces'
 
 type typeDate = 'departure' | 'arrival'
 @Injectable({
@@ -106,9 +107,9 @@ export class Ga4Service {
   }
 
   sendPnrLookUpEvent(data: PnrLookupGA4Int) {
-    const flightDataGa4: FlightDataInt  = this.getFlightDataGa4();
+    const flightDataGa4: FlightDataInt  = this.getFlightDataPNRGa4();
     const pnrLookupEvent = new PnrLookUpGa4({ ...data, ...flightDataGa4 });
-    //this.sendEvent(pnrLookupEvent)
+    this.sendEvent(pnrLookupEvent)
   }
 
   sendKioskPropertiesEvent(data: KioskPropertiesGA4Int) {
@@ -165,6 +166,25 @@ export class Ga4Service {
 
     return userPropertiesData;
   }
+  
+  getFlightDataPNRGa4() {
+    const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a,b)=> a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1: 0);
+    const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
+
+    const flightDataGa4: FlightDataInt = {
+      origin: reservation?.flightSummary?.departureAirport,
+      destination: this.getDestination(),// reservation?.flightSummary?.arrivalAirport,
+      zone: reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT',
+      market_od: this.getMarketOd(reservation),
+      market_ndod: this.getMarketNdod(reservation),
+      market_segment: this.getMarketSegment(reservations),
+      region: reservation?.flightSummary?.regionKey,
+      pnr: reservation?.pnr,
+    }
+    console.log('[flightDataGa4]', flightDataGa4)
+    return flightDataGa4
+  }
+
 
   getFlightDataGa4() {
     const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a,b)=> a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1: 0);
@@ -176,11 +196,11 @@ export class Ga4Service {
       outbound_arrival_date: this.getOutboundDate(reservations, 'arrival'),
       inbound_arrival_date: this.getInboundDate(reservations, 'arrival'),
       origin: reservation?.flightSummary?.departureAirport,
-      destination: reservation?.flightSummary?.arrivalAirport,
+      destination: this.getDestination(),// reservation?.flightSummary?.arrivalAirport,
       zone: reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT',
       trip_type: reservation?.getTripType,
-      market_od: reservation.marketOd,
-      market_ndod: reservation.marketNdod,
+      market_od: this.getMarketOd(reservation),
+      market_ndod: this.getMarketNdod(reservation),
       market_segment: this.getMarketSegment(reservations),
       region: reservation?.flightSummary?.regionKey,
       pnr: reservation?.pnr,
@@ -483,7 +503,6 @@ export class Ga4Service {
     return time;
   }
 
-
    getMS(reservations: Reservation[]){
     let ms = 0;
     if(reservations[0]?.flightItineraryType == 'ROUNDTRIP'){
@@ -534,6 +553,58 @@ export class Ga4Service {
       inboundDate = typeDate == 'departure' ? reservation.segments[0]?.estimatedDepartureTime : reservation.segments[0]?.estimatedArrivalTime
     }
     return inboundDate ? parseDateFormat(inboundDate,'YYYYMMDD') : 'NA';
+  }
+
+  getDestination(){
+    const pnrLookUpApi:PNRCollectionInt =  this._serviceGlobal.pnrLookUpApi;
+    const inbounds = pnrLookUpApi?.legs?._collection.filter(leg=> leg.itineraryPartType == "INBOUND");
+    const destinationLeg  = inbounds[inbounds.length - 1];
+    let destination = '';
+    if(destinationLeg){
+      const segments = destinationLeg?.segments?._collection;
+      destination = segments[segments.length - 1]?.segment?.arrivalAirport;
+    }
+    console.log('[pnrLookUpApi]',pnrLookUpApi)
+    return destination;
+  }
+
+  getMarketOd(reservation: Reservation) { // Origen y destino
+    let marketOd  = ''
+    if(reservation.getTripType != 'MC'){
+      const origen = reservation.flightSummary.departureAirport;
+      const destination = this.getDestination();
+      marketOd = `${origen}${destination}`;
+    }else{
+      const pnrLookUpApi:PNRCollectionInt =  this._serviceGlobal.pnrLookUpApi;
+      const legs = pnrLookUpApi.legs._collection;
+      marketOd = legs.map(leg=> {
+        return leg.segments._collection.map(x => {
+          return `${x.segment.departureAirport}${x.segment.arrivalAirport}`
+        })
+      }).join('-');
+    }
+    return marketOd;
+  }
+  //"market_od": "MTYMEX", ----> "market_od": "MTYMEX-MEXNRT", x.departureAirport < x.arrivalAirport ? `${x.departureAirport}${x.arrivalAirport}` : `${x.arrivalAirport}${x.departureAirport}`;
+
+  getMarketNdod(reservation: Reservation) {
+    let marketNdOd  = ''
+    if(reservation.getTripType != 'MC'){
+      const origen = reservation.flightSummary.departureAirport;
+      const destination = this.getDestination();
+      marketNdOd = origen > destination ?  `${destination}${origen}`:`${origen}${destination}`;
+    }else{
+      const pnrLookUpApi:PNRCollectionInt =  this._serviceGlobal.pnrLookUpApi;
+      const legs = pnrLookUpApi.legs._collection;
+      marketNdOd = legs.map(leg=> {
+        return leg.segments._collection.map(x => {
+          const departureAirport = x.segment.departureAirport;
+          const arrivalAirport = x.segment.arrivalAirport;
+          return departureAirport > arrivalAirport ? `${x.segment.arrivalAirport}${x.segment.departureAirport}` : `${x.segment.departureAirport}${x.segment.arrivalAirport}`
+        })
+      }).join('-');
+    }
+    return marketNdOd;
   }
   //#endregion Functions Public
 }
