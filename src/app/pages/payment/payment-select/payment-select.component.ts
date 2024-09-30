@@ -134,7 +134,7 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
   sendBagsToCart() {
     const hasBagsTopay = this.cart?.items?.filter(item=> item.type == 'payment.bagsTitle')
     this.cartPnrUpdate(this._cartService.buildCartBags());
-    if(hasBagsTopay.length > 0 || this._urlService.beforeUrl.split('/').pop() == 'bagSelectionCarryon') {
+    if(hasBagsTopay.length > 0 || this._urlService.beforeUrl.split('/').pop() == 'bagSelectionCarryon' || this._urlService.beforeUrl.split('/').pop() == 'luggageWeighingCarryOn') {
       this._ga4Service.sendAddToCartEvent(this._urlService.beforeUrl.split('/').pop(),false,this.passenger)
     }
     
@@ -147,6 +147,7 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
 
   sendCarryOnExraWeight() {
     this.cartPnrUpdate(this._cartService.buildCarryOnExraWeight(this.reservation));
+    this._ga4Service.sendAddToCartEvent(this._urlService.beforeUrl.split('/').pop(),false,this.passenger)
   }
 
   // sendSeatsToCart(){
