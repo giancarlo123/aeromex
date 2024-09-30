@@ -14,6 +14,7 @@ import { BagsService } from '@app/services/bags.service';
 import { MessagesService } from '@app/services/messages.service';
 import { getUniqueId } from '@app/utils';
 import {AdminService} from "@services/admin.service";
+import { Ga4Service } from '@app/services/ga4.service ';
 
 @Component({
   selector: 'app-premier',
@@ -42,6 +43,7 @@ export class PremierComponent implements OnInit {
     private _bags: BagsService,
     private _admin: AdminService,
     private _messages: MessagesService,
+    private _ga4Service: Ga4Service
     ) {
       this.readParameter();
     }
@@ -178,6 +180,7 @@ export class PremierComponent implements OnInit {
           this._globalService.setPassenger(passenger);
           this._bags.updateSelectBagsMiddleware(passenger);
           this.updateCartInfo();
+          this._ga4Service.sendAddToCartEvent('bagSelection',true,passenger);
         }
       },
       error: (error) => {
