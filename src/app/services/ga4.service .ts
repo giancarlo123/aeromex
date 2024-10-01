@@ -294,7 +294,7 @@ export class Ga4Service {
     const flighTimeDep = parseDateFormat(reservation.flightSummary.departureDateTime,'YYYYMMDD hh:mm:ss')
     const itemsCart = this._cartService.getItemsCart()
     const itemListName = reservation?.flightSummary?.itineraryPartType.toLowerCase();
-    const itemList =  `${itemListName}|ancilliaries`
+    const itemList =  `ancilliaries ${itemListName}`
     let itemsPaymentData  = [];
     let itemPayment = {};
 
@@ -351,12 +351,12 @@ export class Ga4Service {
     const isSeat = subFunnelName == 'seatMap';
     const itemsCart = isSeat ? passenger?.seats : this._cartService.getAddItemsCart(subFunnelName)
     const itemListName = reservation?.flightSummary?.itineraryPartType.toLowerCase();
-    const itemList =  `${itemListName}|ancilliaries`;
+    const itemList =  `ancilliaries ${itemListName}`
     let itemsPaymentData  = [];
     let itemPayment = {};
 
    itemsCart.forEach((element,i) => {
-    const typeSeat = isSeat &&  element.cost == null ? `Seat Choice | ${element.code}` : element.fareGa4?.replace('_UPGRADE','');
+    const typeSeat = isSeat &&  element.cost == null ? `Seat Choice | ${element.code}` : element.fareGa4?.replace('_UPGRADE','') + '+' + element.code;
     const itemCategory2 = isSeat ? 'seat' : element.item_category2;
     const itemCategory3 = isSeat ? typeSeat : element.item_category3;
     const price = isSeat ? element?.cost: element?.currency?.total;
@@ -421,7 +421,7 @@ export class Ga4Service {
     const ms = this.getMS(reservations)
     const flighTimeDep = parseDateFormat(reservation.flightSummary.departureDateTime,'YYYYMMDD hh:mm:ss')
     const itemListName = reservation?.flightSummary?.itineraryPartType.toLowerCase();
-    const itemList =  `${itemListName}|ancilliaries`
+    const itemList = `ancilliaries ${itemListName}`
     let itemsPaymentData  = [];
     let itemPayment = {};
 
