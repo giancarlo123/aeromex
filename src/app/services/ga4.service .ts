@@ -564,12 +564,13 @@ export class Ga4Service {
 
   getMarketOd(reservation: Reservation) { // Origen y destino
     let marketOd  = ''
+    const pnrLookUpApi:PNRCollectionInt =  this._serviceGlobal.pnrLookUpApi;
     if (reservation.getTripType != 'MC') {
-      const origen = reservation.flightSummary.departureAirport;
-      const destination = this.getDestination();
+      const segmentFirts =  pnrLookUpApi.legs?._collection[0].segments?._collection[0]?.segment;
+      const origen = segmentFirts?.departureAirport//reservation.flightSummary.departureAirport;
+      const destination = segmentFirts?.arrivalAirport//this.getDestination();
       marketOd = `${origen}${destination}`;
     } else {
-      const pnrLookUpApi:PNRCollectionInt =  this._serviceGlobal.pnrLookUpApi;
       const legs = pnrLookUpApi.legs._collection;
       marketOd = legs.map(leg=> {
         return leg.segments._collection.map(x => {
@@ -583,12 +584,13 @@ export class Ga4Service {
 
   getMarketNdod(reservation: Reservation) {
     let marketNdOd  = ''
+    const pnrLookUpApi:PNRCollectionInt =  this._serviceGlobal.pnrLookUpApi;
     if (reservation.getTripType != 'MC') {
-      const origen = reservation.flightSummary.departureAirport;
-      const destination = this.getDestination();
+      const segmentFirts =  pnrLookUpApi.legs?._collection[0].segments?._collection[0]?.segment;
+      const origen = segmentFirts?.departureAirport//reservation.flightSummary.departureAirport;
+      const destination = segmentFirts?.arrivalAirport//this.getDestination();
       marketNdOd = origen > destination ?  `${destination}${origen}`:`${origen}${destination}`;
     } else {
-      const pnrLookUpApi:PNRCollectionInt =  this._serviceGlobal.pnrLookUpApi;
       const legs = pnrLookUpApi.legs._collection;
       marketNdOd = legs.map(leg=> {
         return leg.segments._collection.map(x => {
@@ -605,9 +607,6 @@ export class Ga4Service {
     let marketSegment = '';
     const pnrLookUpApi:PNRCollectionInt =  this._serviceGlobal.pnrLookUpApi;
     const legs = pnrLookUpApi.legs._collection;
-    console.log('legs markSeg ', legs);
-    
-    
     marketSegment = legs.map((x) => {
         return x.segments._collection.map((s) => {
           const departureAirport = s.segment.departureAirport;
