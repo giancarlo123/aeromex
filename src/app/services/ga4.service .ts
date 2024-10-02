@@ -107,7 +107,7 @@ export class Ga4Service {
   }
 
   sendPnrLookUpEvent(data: PnrLookupGA4Int) {
-    const flightDataGa4: FlightDataInt  = this.getFlightDataPNRGa4();
+    const flightDataGa4 = this.getFlightDataPNRGa4();
     const pnrLookupEvent = new PnrLookUpGa4({ ...data, ...flightDataGa4 });
     this.sendEvent(pnrLookupEvent)
   }
@@ -172,8 +172,6 @@ export class Ga4Service {
     const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
 
     const flightDataGa4: FlightDataInt = {
-      origin: reservation?.flightSummary?.departureAirport,
-      destination: this.getDestination(),// reservation?.flightSummary?.arrivalAirport,
       zone: reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT',
       market_od: this.getMarketOd(reservation),
       market_ndod: this.getMarketNdod(reservation),
@@ -592,7 +590,7 @@ export class Ga4Service {
         return leg.segments._collection.map(x => {
           const departureAirport = x.segment.departureAirport;
           const arrivalAirport = x.segment.arrivalAirport;
-          return departureAirport > arrivalAirport ? `${x.segment.arrivalAirport}${x.segment.departureAirport}` : `${x.segment.departureAirport}${x.segment.arrivalAirport}`
+          return departureAirport > arrivalAirport ? `${arrivalAirport}${departureAirport}` : `${departureAirport}${arrivalAirport}`
         })
       }).join('-');
     }
@@ -610,8 +608,7 @@ export class Ga4Service {
         return x.segments._collection.map((s) => {
           const departureAirport = s.segment.departureAirport;
           const arrivalAirport = s.segment.arrivalAirport;
-          
-          return `${s.segment.departureAirport}${s.segment.arrivalAirport}`;
+          return `${departureAirport}${arrivalAirport}`;
         }).join('/');
       }).join('-');
 

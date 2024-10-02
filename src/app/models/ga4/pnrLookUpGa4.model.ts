@@ -1,6 +1,6 @@
-import { FlightDataGa4 } from "./flightDataGa4.model";
+import { FlightDataPnrGa4 } from "./flightDataPnrG4.model";
 
-export class PnrLookUpGa4 extends FlightDataGa4{
+export class PnrLookUpGa4 extends FlightDataPnrGa4{
 
   eticket: string; // Valor de ejemplo -> 139123459123
 
