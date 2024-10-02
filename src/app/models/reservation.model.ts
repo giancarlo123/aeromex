@@ -65,7 +65,6 @@ export class Reservation {
 
   get marketOd() {
     let marketOd = '';
-
     marketOd = this.segments.map(x => {
       return `${x.departureAirport}${x.arrivalAirport}`
     }).join('-');
