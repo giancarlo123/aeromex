@@ -139,7 +139,7 @@ export class Ga4Service {
     const itemsCart = this.getItemsCartGa4();
     const purchaseGa4 =  new PurchaseGA4({...ecommerceDataGa4,...purchaseDataGa4},itemsCart)
     const kioskEvent = new EcommerceGa4('purchase',purchaseGa4)
-    this.sendEvent(kioskEvent);
+    //this.sendEvent(kioskEvent);
  }
 
   sendAddToCartEvent(subFunnelName: string,redmeed: boolean = false,passenger:Passenger) {
@@ -147,7 +147,6 @@ export class Ga4Service {
     const itemsCart =  redmeed ? this.getItemRedeemdCartGa4() : this.getItemsAddCartGa4(subFunnelName,passenger);
     const paymentGa4 =  new AddToCartGa4({...flightDataGa4},itemsCart)
     const kioskEvent = new EcommerceGa4('add_to_cart', {...paymentGa4.getPropertiesAddCart()})
-
     this.sendEvent(kioskEvent);
  }
 
