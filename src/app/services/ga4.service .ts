@@ -546,7 +546,12 @@ export class Ga4Service {
 
   getDestination(){
     const pnrLookUpApi:PNRCollectionInt =  this._serviceGlobal.pnrLookUpApi;
-    const inbounds = pnrLookUpApi?.legs?._collection.filter(leg=> leg.itineraryPartType == "INBOUND");
+    let inbounds = [];
+    if(pnrLookUpApi.flightItineraryType == 'ONEWAY'){
+      inbounds = pnrLookUpApi?.legs?._collection.filter(leg=> leg.itineraryPartType == "OUTBOUND");
+    }else{
+      inbounds = pnrLookUpApi?.legs?._collection.filter(leg=> leg.itineraryPartType == "INBOUND");
+    }
     const destinationLeg  = inbounds[inbounds.length - 1];
     let destination = '';
     if(destinationLeg){
