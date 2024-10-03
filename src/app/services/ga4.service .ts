@@ -143,9 +143,9 @@ export class Ga4Service {
     //this.sendEvent(kioskEvent);
  }
 
-  sendAddToCartEvent(subFunnelName: string,redmeed: boolean = false,passenger:Passenger) {
-    const flightDataGa4 = this.getAddToCartDataGa4(subFunnelName,passenger);
-    const itemsCart =  redmeed ? this.getItemRedeemdCartGa4() : this.getItemsAddCartGa4(subFunnelName,passenger);
+  sendAddToCartEvent(subFunnelName: string,redmeed: boolean = false,passenger:Passenger,codeSeat= '') {
+    const flightDataGa4 = this.getAddToCartDataGa4(subFunnelName,passenger,codeSeat);
+    const itemsCart =  redmeed ? this.getItemRedeemdCartGa4() : this.getItemsAddCartGa4(subFunnelName,passenger,codeSeat);
     const paymentGa4 =  new AddToCartGa4({...flightDataGa4},itemsCart)
     const kioskEvent = new EcommerceGa4('add_to_cart', {...paymentGa4.getPropertiesAddCart()})
     this.sendEvent(kioskEvent);
@@ -254,14 +254,14 @@ export class Ga4Service {
     return ecommerceDataGa4
   }
 
-  getAddToCartDataGa4(subFunnelName: string,passenger:Passenger) {
+  getAddToCartDataGa4(subFunnelName: string,passenger:Passenger,codeSeat) {
     const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a,b)=> a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1: 0);
     const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
     const cart = this._cartService.getCart()
     const stopsNumber = reservations[0]?.segments?.length - 1;
     const cabin = reservations[0]?.flightSummary.bookingCabin;
     const currency = cart.currencyCode;
-    const value = subFunnelName == 'seatMap' ? this.getValue(passenger?.seats.find(obj => obj.hasOwnProperty('cost')))  : this.getValue(Number(cart.items[0]?.subtotal));
+    const value = subFunnelName == 'seatMap' ? this.getValue(passenger?.seats.find(x => x.code === codeSeat))  : this.getValue(Number(cart.items[0]?.subtotal));
     const getCabin = this.getCabin(cabin);
     const ffnID = passenger?.frequentFlyerNumber;
     const ffnProgram = passenger?.frequentFlyerProgram;
@@ -356,7 +356,7 @@ export class Ga4Service {
     return itemsPaymentData
   }
 
-  getItemsAddCartGa4(subFunnelName:string ='',passenger:Passenger){
+  getItemsAddCartGa4(subFunnelName:string ='',passenger:Passenger,codeSeat){
     const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a,b)=> a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1: 0);
     const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
     const zone = reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT';
@@ -368,18 +368,18 @@ export class Ga4Service {
     const ms = this.getMS(reservations)
     const flighTimeDep = parseDateFormat(reservation.flightSummary.departureDateTime,'YYYYMMDD hh:mm:ss')
     const isSeat = subFunnelName == 'seatMap';
-    const itemsCart = isSeat ? passenger?.seats?.filter(seat=> seat.status === SeatPassangerEstatus.PENDING_PAYMENT || seat.status === SeatPassangerEstatus.NO_ASSIGNED) : this._cartService.getAddItemsCart(subFunnelName)
+    const itemsCart = isSeat ? passenger?.seats?.filter(seat=> seat.code === codeSeat) : this._cartService.getAddItemsCart(subFunnelName)
     const itemListName = reservation?.flightSummary?.itineraryPartType.toLowerCase();
     const itemList =  `ancilliaries ${itemListName}`
     let itemsPaymentData  = [];
     let itemPayment = {};
 
    itemsCart.forEach((element,i) => {
-    const typeSeat = isSeat &&  element.cost == null ? `Tourist seat + ${element.code}` : `${element.fareGa4?.replace('_UPGRADE','')} + ${element.code}` ;
+    const typeSeat = isSeat &&  element.cost == 0 ? `Tourist seat + ${element.code}` : `${element.fareGa4?.replace('_UPGRADE','')} + ${element.code}` ;
     const itemCategory2 = isSeat ? 'seat' : element.item_category2;
     const itemCategory3 = isSeat ? typeSeat : element.item_category3;
     const price = isSeat ? element?.cost?.toFixed(2): element?.currency?.total?.toFixed(2);
-
+  
        itemPayment = {
         item_name: reservation?.getItemName,
         coupon: 'NA',

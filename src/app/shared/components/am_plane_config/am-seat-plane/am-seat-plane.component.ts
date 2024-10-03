@@ -224,6 +224,7 @@ export class AmSeatPlaneComponent implements OnInit {
   }
 
   apiSeatSelect(seatName, dataPost) {
+    
     this.apiService.updateCartInfoSeat(this._globalService.getReservation(), dataPost).subscribe({
       next: (value: any) => {
         if (!this.validateWarnings(value)) {
@@ -254,7 +255,7 @@ export class AmSeatPlaneComponent implements OnInit {
             this.currentPassenger = this._passengerService.getCurrentPassenger();
 
           } 
-          this._ga4Service.sendAddToCartEvent('seatMap',false,this.displayPassengerSelected);
+          this._ga4Service.sendAddToCartEvent('seatMap',false,this.displayPassengerSelected,this.seatDiv3.code);
         }
       },
       error: err => {
