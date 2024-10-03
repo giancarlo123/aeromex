@@ -202,7 +202,7 @@ export class CartService {
         currency: currency,
         quantity:bagsToPay.length,
         item_category2:'luggage',
-        item_category3:'25kg'}
+        item_category3:commercialName}
        itemsPaymentData.push(itemsObject)
       })
     }
