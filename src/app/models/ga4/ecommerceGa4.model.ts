@@ -5,8 +5,8 @@ export class EcommerceGa4 {
   ecommerce: EcommerceDataGa4
 
   constructor(event,data){
-    this.ecommerce = data;
     this.event = event;
+    this.ecommerce = data;
   }
 
 }

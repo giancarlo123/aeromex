@@ -36,6 +36,7 @@ import { PaymentGa4 } from '@app/models/ga4/paymentGa4.model'
 import { CartService } from './cart.service'
 import { PaymentService } from './payment.service'
 import { AddToCartGa4 } from '@app/models/ga4/addToCart'
+import { SeatPassangerEstatus } from '@app/enums'
 import { PNRCollectionInt } from '@app/interfaces'
 
 type typeDate = 'departure' | 'arrival'
@@ -260,7 +261,7 @@ export class Ga4Service {
     const stopsNumber = reservations[0]?.segments?.length - 1;
     const cabin = reservations[0]?.flightSummary.bookingCabin;
     const currency = cart.currencyCode;
-    const value = subFunnelName == 'seatMap' ? this.getValue(Number(passenger?.seats[0]?.cost))  : this.getValue(Number(cart.items[0]?.subtotal));
+    const value = subFunnelName == 'seatMap' ? this.getValue(passenger?.seats.find(obj => obj.hasOwnProperty('cost')))  : this.getValue(Number(cart.items[0]?.subtotal));
     const getCabin = this.getCabin(cabin);
     const ffnID = passenger?.frequentFlyerNumber;
     const ffnProgram = passenger?.frequentFlyerProgram;
@@ -312,7 +313,7 @@ export class Ga4Service {
     const flighTimeDep = parseDateFormat(reservation.flightSummary.departureDateTime,'YYYYMMDD hh:mm:ss')
     const itemsCart = this._cartService.getItemsCart()
     const itemListName = reservation?.flightSummary?.itineraryPartType.toLowerCase();
-    const itemList =  `${itemListName}|ancilliaries`
+    const itemList =  `ancilliaries ${itemListName}`
     let itemsPaymentData  = [];
     let itemPayment = {};
 
@@ -367,17 +368,17 @@ export class Ga4Service {
     const ms = this.getMS(reservations)
     const flighTimeDep = parseDateFormat(reservation.flightSummary.departureDateTime,'YYYYMMDD hh:mm:ss')
     const isSeat = subFunnelName == 'seatMap';
-    const itemsCart = isSeat ? passenger?.seats : this._cartService.getAddItemsCart(subFunnelName)
+    const itemsCart = isSeat ? passenger?.seats?.filter(seat=> seat.status === SeatPassangerEstatus.PENDING_PAYMENT || seat.status === SeatPassangerEstatus.NO_ASSIGNED) : this._cartService.getAddItemsCart(subFunnelName)
     const itemListName = reservation?.flightSummary?.itineraryPartType.toLowerCase();
-    const itemList =  `${itemListName}|ancilliaries`;
+    const itemList =  `ancilliaries ${itemListName}`
     let itemsPaymentData  = [];
     let itemPayment = {};
 
    itemsCart.forEach((element,i) => {
-    const typeSeat = isSeat &&  element.cost == null ? `Seat Choice | ${element.code}` : element.fareGa4?.replace('_UPGRADE','');
+    const typeSeat = isSeat &&  element.cost == null ? `Tourist seat + ${element.code}` : `${element.fareGa4?.replace('_UPGRADE','')} + ${element.code}` ;
     const itemCategory2 = isSeat ? 'seat' : element.item_category2;
     const itemCategory3 = isSeat ? typeSeat : element.item_category3;
-    const price = isSeat ? element?.cost: element?.currency?.total;
+    const price = isSeat ? element?.cost?.toFixed(2): element?.currency?.total?.toFixed(2);
 
        itemPayment = {
         item_name: reservation?.getItemName,
@@ -417,12 +418,15 @@ export class Ga4Service {
     return itemsPaymentData
   }
 
-  getValue(cost:number = 0){
+  getValue(obj){
     let value
-    if(cost % 1 === 0){
-     value = cost.toFixed(2);
+    if (obj.cost === null) {
+      obj.cost = 0;
+    }
+    if(obj.cost % 1 === 0){
+     value = obj.cost.toFixed(2);
    }else {
-    value = cost;
+    value = obj.cost;
    }
   return value
   }
@@ -439,7 +443,7 @@ export class Ga4Service {
     const ms = this.getMS(reservations)
     const flighTimeDep = parseDateFormat(reservation.flightSummary.departureDateTime,'YYYYMMDD hh:mm:ss')
     const itemListName = reservation?.flightSummary?.itineraryPartType.toLowerCase();
-    const itemList =  `${itemListName}|ancilliaries`
+    const itemList = `ancilliaries ${itemListName}`
     let itemsPaymentData  = [];
     let itemPayment = {};
 
@@ -491,23 +495,24 @@ export class Ga4Service {
   }
 
   getFlightTime(hours,minutes){
-    let time = ''
-    if(hours > 9) {
-      time = `${hours}:${minutes}:00`
-    }else {
-      time = `0${hours}:${minutes}:00`
-    }
+    const minutosFormateados = String(minutes).padStart(2, '0');
+    const horasFormateadas = String(hours).padStart(2, '0');
+    let time = `${horasFormateadas}:${minutosFormateados}:00`
+   
     return time;
   }
 
    getMS(reservations: Reservation[]){
     let ms = 0;
+        
     if(reservations[0]?.flightItineraryType == 'ROUNDTRIP'){
       const outDateTime = new Date(this._serviceGlobal?.pnrLookUpApi?.legs?._collection[0]?.segments?._collection[0]?.segment?.departureDateTime).getTime();
       const backDateTime = new Date(this._serviceGlobal?.pnrLookUpApi?.legs?._collection[1]?.segments?._collection[0]?.segment?.departureDateTime).getTime();
       const diffTime = Math.abs(backDateTime - outDateTime);
       const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
       ms = diffDays
+    }else if(  reservations[0]?.flightItineraryType == 'MULTICITY') {
+      ms= 1;
     }
     return ms;
   }
