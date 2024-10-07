@@ -17,7 +17,7 @@ export class ErrorGA4 extends EventGA4 {
     this.event = 'am_error'
     this.error_message = data?.error_message || 'NA';
     this.error_type = data?.error_type || 'Error';
-    this.error_category = data?.error_category || 'Fix';
+    this.error_category = data?.error_category || 'NA';
     this.error_code = data?.error_code || 'NA';
     this.error_desc = data?.error_desc || 'NA';
     this.error_source = data?.error_source || 'Kiosk';

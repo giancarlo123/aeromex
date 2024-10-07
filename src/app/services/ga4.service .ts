@@ -166,7 +166,7 @@ export class Ga4Service {
 
     return userPropertiesData;
   }
-  
+
   getFlightDataPNRGa4() {
     const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a,b)=> a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1: 0);
     const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
@@ -250,7 +250,7 @@ export class Ga4Service {
       market_segment: this.getMarketSegment(),
       region: reservation?.flightSummary?.regionKey,
     }
-    
+
     return ecommerceDataGa4
   }
 
@@ -375,11 +375,11 @@ export class Ga4Service {
     let itemPayment = {};
 
    itemsCart.forEach((element,i) => {
-    const typeSeat = isSeat &&  element.cost == 0 ? `Tourist seat + ${element.code}` : `${element.fareGa4?.replace('_UPGRADE','')} + ${element.code}` ;
+    const typeSeat = isSeat &&  element?.fareGa4 == 'SEAT_CHOICE' ||  element.cost == 0  ? `Tourist seat + ${element.code}` : `${element.fareGa4?.replace('_UPGRADE','')} + ${element.code}` ;
     const itemCategory2 = isSeat ? 'seat' : element.item_category2;
     const itemCategory3 = isSeat ? typeSeat : element.item_category3;
     const price = isSeat ? element?.cost?.toFixed(2): element?.currency?.total?.toFixed(2);
-  
+
        itemPayment = {
         item_name: reservation?.getItemName,
         coupon: 'NA',
@@ -402,16 +402,16 @@ export class Ga4Service {
         flight_time: flightTime,
         branded_fare: brandedFare,
         upsell_amount: 0,
-        outbound_departure_date_item:this.getOutboundDate(reservations), 
-        inbound_departure_date_item:this.getInboundDate(reservations), 
+        outbound_departure_date_item:this.getOutboundDate(reservations),
+        inbound_departure_date_item:this.getInboundDate(reservations),
         fop_type_item:'Cash',
-        airport_tax: 0, 
-        aircraft_type: aircraftType, 
-        aircraft_subfleet: aircraftSubfleet, 
-        ap_item: '0 a 2', 
-        ms_item:ms, 
-        cabin_item: this.getCabin(cabin), 
-        class_item: reservation.getBookingClass, 
+        airport_tax: 0,
+        aircraft_type: aircraftType,
+        aircraft_subfleet: aircraftSubfleet,
+        ap_item: '0 a 2',
+        ms_item:ms,
+        cabin_item: this.getCabin(cabin),
+        class_item: reservation.getBookingClass,
        }
      itemsPaymentData.push(itemPayment)
    })
@@ -447,7 +447,7 @@ export class Ga4Service {
     let itemsPaymentData  = [];
     let itemPayment = {};
 
-   
+
        itemPayment = {
         item_name: reservation?.getItemName,
         coupon: 'NA',
@@ -470,19 +470,19 @@ export class Ga4Service {
         flight_time: flightTime,
         branded_fare: brandedFare,
         upsell_amount: 0,
-        outbound_departure_date_item:this.getOutboundDate(reservations), 
-        inbound_departure_date_item:this.getInboundDate(reservations), 
+        outbound_departure_date_item:this.getOutboundDate(reservations),
+        inbound_departure_date_item:this.getInboundDate(reservations),
         fop_type_item:'Cash',
-        airport_tax: 0, 
-        aircraft_type: aircraftType, 
-        aircraft_subfleet: aircraftSubfleet, 
-        ap_item: '0 a 2', 
-        ms_item:ms, 
-        cabin_item: this.getCabin(cabin), 
-        class_item: reservation.getBookingClass, 
+        airport_tax: 0,
+        aircraft_type: aircraftType,
+        aircraft_subfleet: aircraftSubfleet,
+        ap_item: '0 a 2',
+        ms_item:ms,
+        cabin_item: this.getCabin(cabin),
+        class_item: reservation.getBookingClass,
        }
      itemsPaymentData.push(itemPayment)
-   
+
     return itemsPaymentData
   }
 
@@ -498,13 +498,13 @@ export class Ga4Service {
     const minutosFormateados = String(minutes).padStart(2, '0');
     const horasFormateadas = String(hours).padStart(2, '0');
     let time = `${horasFormateadas}:${minutosFormateados}:00`
-   
+
     return time;
   }
 
    getMS(reservations: Reservation[]){
     let ms = 0;
-        
+
     if(reservations[0]?.flightItineraryType == 'ROUNDTRIP'){
       const outDateTime = new Date(this._serviceGlobal?.pnrLookUpApi?.legs?._collection[0]?.segments?._collection[0]?.segment?.departureDateTime).getTime();
       const backDateTime = new Date(this._serviceGlobal?.pnrLookUpApi?.legs?._collection[1]?.segments?._collection[0]?.segment?.departureDateTime).getTime();

@@ -48,7 +48,7 @@
       ></app-am-flight-itinerary>
   <!-- Formato de estadística para mexicanos -->
   <div *ngIf="showGoCouter && !hasFlightStatus"
-       class="AMBannerMexicansDisclaimer d-flex flex-row justify-content-start align-items-center bg-am-darkblue py-3 px-5 text-am-white fs-22px">
+       class="AMBannerMexicansDisclaimer d-flex flex-row justify-content-start align-items-center bg-am-darkblue py-3 px-5 text-am-white fs-22px" [ngClass]="{'AMBannerMexicansDisclaimer_title':titleDest ==''}">
     <img src="../../../assets/images/infoBlue.svg" alt="info">
     <label>{{"flightInfo.labelOnlyMexican" | translate}}
     </label>
