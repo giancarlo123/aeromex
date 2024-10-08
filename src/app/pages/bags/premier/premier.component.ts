@@ -202,7 +202,7 @@ export class PremierComponent implements OnInit {
     else {
       if (this.hasBagsSelected || this.hasSeatToPay) {
         disableContinue = false;
-      }else if(this.extraBags.length > 0){
+      }else if(!this._passengerService.hasPassengerToCheckIn){
         disableContinue = false;
       }
     }
@@ -333,6 +333,7 @@ export class PremierComponent implements OnInit {
         .then((res) => {
           if (res?.buyMore) {
             this.showBags25Kg = true;
+            this._router.navigate(['/review-bags/bagSelection']);
           }else {
             if (this.hasBagsSelected) {
               this._router.navigate(['/review-bags/luggageWeighing']);
