@@ -152,7 +152,7 @@ export class IropsService {
 
   makeRequestIropsMicro(arrayReq: Observable<any>[]) {
     let arrayApis = [];
-    
+
     for(let req of arrayReq) {
       arrayApis.push(
         this.getFlightStatus(req)
