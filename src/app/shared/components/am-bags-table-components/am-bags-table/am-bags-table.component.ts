@@ -139,11 +139,9 @@ export class AmBagsTableComponent implements OnInit, OnDestroy {
     this.bags32KGPaid = [];
 
     this.passengers.forEach((passenger, index) => {
-      console.log(`pasajero ${index}`, passenger);
-
       this.bags20KGPaid.push(...passenger.bagsPrePaid(TypeBagsWeight._20KG));
       this.bags25KGPaid.push(...passenger.bagsPrePaid(TypeBagsWeight._25KG));
-      this.bags32KGPaid.push(...passenger.bagsNotUsed(TypeBagsWeight._32KG));
+      this.bags32KGPaid.push(...passenger.bagsPrePaid(TypeBagsWeight._32KG));
     });
     
     this.bags20KGPaid.forEach((bag) => bag.selected = true);
