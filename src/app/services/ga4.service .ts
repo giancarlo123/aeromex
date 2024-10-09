@@ -261,7 +261,7 @@ export class Ga4Service {
     const stopsNumber = reservations[0]?.segments?.length - 1;
     const cabin = reservations[0]?.flightSummary.bookingCabin;
     const currency = cart.currencyCode;
-    const value = subFunnelName == 'seatMap' ? this.getValue(passenger?.seats.find(x => x.code === codeSeat)) : this.getValue(Number(cart.items[0]?.subtotal));
+    const value = subFunnelName == 'seatMap' ? this.getValue(passenger?.seats.find(x => x.code === codeSeat)) : this.getValueBags(Number(cart.items[0]?.subtotal));
     const getCabin = this.getCabin(cabin);
     const ffnID = passenger?.frequentFlyerNumber;
     const ffnProgram = passenger?.frequentFlyerProgram;
@@ -419,7 +419,7 @@ export class Ga4Service {
   }
 
   getValue(obj) {
-    let value
+    let value  
     if (obj.cost === null) {
       obj.cost = 0;
     }
@@ -428,6 +428,18 @@ export class Ga4Service {
     } else {
       value = obj.cost;
     }
+    
+    return value
+  }
+
+  getValueBags(price) {
+    let value
+    if (price === null) {
+      value = 0;
+    }
+    if (price % 1 === 0) {
+      value = price.toFixed(2);
+    } 
     return value
   }
 
