@@ -92,6 +92,11 @@ export class PassengerService {
     return passagers[position];
   }
 
+  hasPassengersNoCheckIn(){
+    let passengerNoCheckIn = this.getPassengerSelection().find(x => x.checkinSelected == true && x.checkinStatus);
+    return !!passengerNoCheckIn;
+  }
+
   nextPageIntl() {
     const passenger = this.getCurrentPassengerIntl();
 
@@ -107,11 +112,10 @@ export class PassengerService {
       this.updateCartPaxApi(passenger);
       const passengers = this._globalService.getPassengers();
       const positionCurrentPassenger = this.getPositionCurrentPassenger();
-      const passengerWhitCheckin = passenger?.checkinStatus;
       if (positionCurrentPassenger == passengers.length - 1) {
-        if(passengerWhitCheckin){ //si el ultimo pasajero tenia checkin
+        if(this.hasPassengersNoCheckIn()){ //si no hay pasajeros sin check-in (no se consideran infantes)
           this._router.navigate(['/menuPassengerSelection']);
-        }else{ //si es el ultimo pasajero seleccionado sin checkin
+        }else{ //si existen pasajeros que les falta el check-in (sin considerar infantes)
           this._router.navigate(['/seat']);
         }
       } else {
@@ -120,9 +124,9 @@ export class PassengerService {
         const nextPassenger = this.getCurrentPassengerIntl();
         if (nextPassenger && !nextPassenger?.travelDocument?.passportScanned) {
           this._router.navigate(['/pax/scanPassport']);
-        } else if(passengerWhitCheckin){ //si el ultimo pasajero tenia checkin
+        } else if(this.hasPassengersNoCheckIn()){ //si no hay pasajeros sin check-in (no se consideran infantes)
             this._router.navigate(['/menuPassengerSelection']);
-        }else{ //si es el ultimo pasajero seleccionado sin checkin
+        }else{ //si existen pasajeros que les falta el check-in (sin considerar infantes)
           this._router.navigate(['/seat']);
         }
       }
