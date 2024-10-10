@@ -84,7 +84,7 @@ export class ImportantInfoComponent implements OnInit {
 
 
   get hasPassengerDocv() {
-    let passengersDocv = this._passengerService.passengersSelections.find((selected) => !selected.travelDocument?.passportScanned && !selected.checkinStatus);
+    let passengersDocv = this._passengerService.passengersSelections.find((selected) => !selected.travelDocument?.passportScanned && !selected.checkinStatus && selected.paxType != PAX_TYPE.INFANT);
     return passengersDocv
   }
 
