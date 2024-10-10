@@ -378,9 +378,9 @@ export class Ga4Service {
     const typeSeat = isSeat &&  element?.fareGa4 == 'SEAT_CHOICE' ||  element.cost == 0  ? `Tourist seat + ${element.code}` : `${element.fareGa4?.replace('_UPGRADE','')} + ${element.code}` ;
     const typeSeatPremier = isSeat && reservation?.flightSummary?.fareFamily == 'PREMIER' ? `FirstClass seat + ${element.code}` : typeSeat
     const itemCategory2 = isSeat ? 'seat' : element.item_category2;
-    const itemCategory3 = typeSeatPremier;
+    const itemCategory3 = isSeat ? typeSeatPremier :element.commercialName;
     const price = isSeat ? element?.cost?.toFixed(2): element?.currency?.total?.toFixed(2);
-
+      
        itemPayment = {
         item_name: reservation?.getItemName,
         coupon: 'NA',
