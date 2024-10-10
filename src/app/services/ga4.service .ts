@@ -593,7 +593,7 @@ export class Ga4Service {
       marketOd = legs.map(leg => {
         return leg.segments._collection.map(x => {
           return `${x.segment.departureAirport}${x.segment.arrivalAirport}`
-        })
+        }).join('-')
       }).join('-');
     }
     return marketOd;
@@ -613,7 +613,7 @@ export class Ga4Service {
           const departureAirport = x.segment.departureAirport;
           const arrivalAirport = x.segment.arrivalAirport;
           return departureAirport > arrivalAirport ? `${arrivalAirport}${departureAirport}` : `${departureAirport}${arrivalAirport}`
-        })
+        }).join('-')
       }).join('-');
     }
     return marketNdOd;
