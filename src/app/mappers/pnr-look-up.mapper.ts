@@ -4,7 +4,8 @@ import {
   BookedLegInt,
   BookedTravelerCollectionInt, DailyForecastsInt, InfoWeatherInt,
   PNRCollectionInt,
-  PNRLookupInt, WeatherDataInt
+  PNRLookupInt, WeatherDataInt,
+  ErrorInt
 } from "@app/interfaces";
 import { CartPNRUpdate } from "@app/models/cart/cart-pnr-update.model";
 import { Segment } from "@app/models/cart/segment.model";
@@ -96,6 +97,21 @@ export class PnrLookUpMapper {
       deferred.resolve(pnr);*/
 
     }
+    if (this.reservations.length === 0) {
+      throw {
+        _meta: {
+          class: "Incident"
+        },
+        code: "206003",
+        actionable: "CONTINUE",
+        msg: "code: 046 message: Record locator not found , RECORD_LOCATOR NOT FOUND",
+        uuid: "80496975-82c8-43fb-9c18-bfa111d36cd8",
+        extraInfo: {
+          extra: "HTTP code: 400",
+          debugging_stuff_here: "checkin-api-v1-7f88bcb755-lsgf2 com.am.checkin.web.v2.services.SearchReservationService.searchByAgencyRecordlocator(SearchReservationService.java:237)"
+        }
+      }
+    }
     return this.reservations;
   }
 
@@ -111,7 +127,7 @@ export class PnrLookUpMapper {
   }
   private static valideElegibility(iropEligibility) {
     if (iropEligibility) {
-      iropEligibility.isEligibility = environment.isCert && !environment.production ? 
+      iropEligibility.isEligibility = environment.isCert && !environment.production ?
       true : iropEligibility.isEligibility;
     }
     return iropEligibility;
@@ -199,3 +215,5 @@ export class PnrLookUpMapper {
 
   }
 }
+
+

@@ -1,4 +1,4 @@
-import { FlightSummary } from '@models/index'
+import { FlightSummary, LoyaltyPrograms } from '@models/index'
 import { Passenger } from '@models/passenger.model'
 import {
   BookedLegInt,
@@ -64,9 +64,8 @@ export class Reservation {
   }
 
   get marketOd() {
-    let marketOd ='';
-
-    marketOd = this.segments.map(x=>{
+    let marketOd = '';
+    marketOd = this.segments.map(x => {
       return `${x.departureAirport}${x.arrivalAirport}`
     }).join('-');
 
@@ -75,30 +74,30 @@ export class Reservation {
 
   get marketNdod() {
     let marketNdOd;
-    marketNdOd = this.segments.map(x=>{
+    marketNdOd = this.segments.map(x => {
       return x.departureAirport < x.arrivalAirport ? `${x.departureAirport}${x.arrivalAirport}` : `${x.arrivalAirport}${x.departureAirport}`;
     });
     return marketNdOd.join('-');
   }
 
- get getNumberAdults() {
-    return  this.passengers?.filter(adults => adults.paxType == PAX_TYPE.ADULT).length - this.getNumberAdultMinor;
+  get getNumberAdults() {
+    return this.passengers?.filter(adults => adults.paxType == PAX_TYPE.ADULT).length - this.getNumberAdultMinor;
   }
 
   get getNumberAdultMinor() {
     let ages = [];
-     this.passengers?.forEach(
+    this.passengers?.forEach(
       passengersAdultMinor => {
-      let currentTime = new Date().getTime();
-      let birthDateTime= new Date(passengersAdultMinor.dateOfBirth).getTime();
-      let difference = (currentTime - birthDateTime)
-      const ageInYears = Math.floor(difference/(1000*60*60*24*365))
- 
-         if(ageInYears > 15 && ageInYears < 18) {
+        let currentTime = new Date().getTime();
+        let birthDateTime = new Date(passengersAdultMinor.dateOfBirth).getTime();
+        let difference = (currentTime - birthDateTime)
+        const ageInYears = Math.floor(difference / (1000 * 60 * 60 * 24 * 365))
+
+        if (ageInYears > 15 && ageInYears < 18) {
           ages.push(passengersAdultMinor.dateOfBirth)
-         }
+        }
       })
-      return ages?.length
+    return ages?.length
   }
 
   get getNumberInfant() {
@@ -109,40 +108,44 @@ export class Reservation {
     return this.passengers?.filter(childs => childs.paxType == PAX_TYPE.CHILD).length;
   }
 
- get getDtd() {
+  get getDtd() {
     const departureDateTime = this.flightSummary?.departureDateTime;
     const currentTime = new Date().getTime();
-    let departureDateTimeParse= new Date(departureDateTime).getTime();
-    let difference = (departureDateTimeParse - currentTime)
-    const diffTime = Math.abs(departureDateTimeParse - currentTime);
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)); 
-    const diffHours = Math.floor((difference / ( 1000 * 60 * 60 )) % 24);
-    const diffMinutes = Math.floor((difference / ( 1000 * 60 )) % 60);
-    return `${diffDays}/${diffHours}:${diffMinutes}` 
-
-}
+    let departureDateTimeParse = new Date(departureDateTime).getTime();
+    const diferenciaMilisegundos = departureDateTimeParse - currentTime;
+    const totalSegundos = Math.floor(diferenciaMilisegundos / 1000);
+    const dias = Math.floor(totalSegundos / (60 * 60 * 24));
+    const horas = Math.floor((totalSegundos % (60 * 60 * 24)) / (60 * 60));
+    const minutos = Math.floor((totalSegundos % (60 * 60)) / 60);
+    const horasFormateadas = String(horas).padStart(2, '0');
+    const minutosFormateados = String(minutos).padStart(2, '0');
+    const diasFormateados = String(dias).padStart(2, '0');
+    return `${diasFormateados}/${horasFormateadas}:${minutosFormateados}`;
+  }
 
   get getBookingClass() {
-  return this.flightSummary?.segments?._collection[0]?.segment?.bookingClass;
-}
+    return this.flightSummary?.segments?._collection[0]?.segment?.bookingClass;
+  }
 
   get getItemName() {
-   return `${this.flightSummary.departureAirport}${this.flightSummary.arrivalAirport}`
-}
+    return `${this.flightSummary.departureAirport}${this.flightSummary.arrivalAirport}`
+  }
 
-  get marketNdodItem(){
-  return this.flightSummary.departureAirport < this.flightSummary.arrivalAirport ? `${this.flightSummary.departureAirport}${this.flightSummary.arrivalAirport}` : `${this.flightSummary.arrivalAirport}${this.flightSummary.departureAirport}`;
-}
+  get marketNdodItem() {
+    return this.flightSummary.departureAirport < this.flightSummary.arrivalAirport ? `${this.flightSummary.departureAirport}${this.flightSummary.arrivalAirport}` : `${this.flightSummary.arrivalAirport}${this.flightSummary.departureAirport}`;
+  }
 
   /**
    * @description 13 caracteres numéricos asociado a cada pasajero, si existen más de uno se concatenan con | sin espacios.
    */
-  get getEticketGa4(){
-    return this.passengers.map(passenger=>{
-      return passenger.allTicketNumbers.map(ticket=>{
+  get getEticketGa4() {
+    return this.passengers.map(passenger => {
+      return passenger.allTicketNumbers.map(ticket => {
         return ticket
       }).join('|')
     }).join('|');
   }
+
   //#endregion  Ga4
+
 }

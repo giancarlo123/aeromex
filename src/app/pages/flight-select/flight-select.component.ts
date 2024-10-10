@@ -12,7 +12,7 @@ import { Segment } from '@app/models/cart/segment.model';
 import { SharedModule } from "@shared/shared.module";
 import { CommonModule } from "@angular/common";
 import { TimerEnum } from '@app/enums/timer.enum';
-import { validateIropsFlow } from '@app/utils/functions/srIrops';
+import {validateIropsFlow, verifyChildAlone} from '@app/utils/functions/srIrops';
 import { AdminService } from '@app/services/admin.service';
 import { Airports } from '@app/models';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -131,10 +131,12 @@ export class FlightSelectComponent implements OnInit {
           keyboard : false,
         });
     } */
+    const reservation = this.global.getReservation()
     if (validateIropsFlow(this.selectedFlight === 'returning' ? this.returningFlight : this.departingFlight) && this._adminService.admin.showIrops) {
       this.router.navigate(['/srIrops/iropsView']);
     } else {
-      this.router.navigate(['/flight-info']);
+      const hasOnlyChild =  verifyChildAlone(reservation?.passengers);
+      this.router.navigate([hasOnlyChild? '/notice-child': '/flight-info']);
     }
   }
 

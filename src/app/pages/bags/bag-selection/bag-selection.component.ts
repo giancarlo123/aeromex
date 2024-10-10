@@ -16,6 +16,7 @@ import {getUniqueId, messageParamsGeneric} from "@app/utils";
 import { TimerEnum } from '@app/enums/timer.enum';
 import { TypesErrors } from '@app/enums/errors.enum';
 import { error } from 'console';
+import { Ga4Service } from '@app/services/ga4.service ';
 
 @Component({
   selector: 'app-bag-selection',
@@ -51,6 +52,7 @@ export class BagSelectionComponent implements OnInit {
     private _bags: BagsService,
     private _messages: MessagesService,
     private modalService: NgbModal,
+    private _ga4Service: Ga4Service
   ) { }
 
   ngOnInit() {
@@ -337,6 +339,7 @@ export class BagSelectionComponent implements OnInit {
           this._globalService.setPassenger(passenger);
           this._bags.updateSelectBagsMiddleware(passenger);
           this.updateCartInfo();
+          this._ga4Service.sendAddToCartEvent('bagSelection',true,passenger);
         }
       },
       error: (error) => {

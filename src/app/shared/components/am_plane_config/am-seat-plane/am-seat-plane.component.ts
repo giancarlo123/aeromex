@@ -14,6 +14,7 @@ import { SelectSeatComponent } from "@app/pages/seats/select-seat/select-seat.co
 import moment from "moment";
 import {PASSENGER_TYPE, SeatPassangerEstatus} from "@app/enums";
 import { SeatsService } from "@services/seats.service";
+import { Ga4Service } from '@app/services/ga4.service ';
 
 @Component({
   selector: 'app-am-seat-plane',
@@ -75,7 +76,8 @@ export class AmSeatPlaneComponent implements OnInit {
     private router: Router,
     private messages: MessagesService,
     private _seatService: SeatsService,
-    private selectSeat: SelectSeatComponent) {
+    private selectSeat: SelectSeatComponent,
+    private _ga4Service:Ga4Service) {
     const pnrLookUp = this._globalService.getPNRLookup();
     this.seatMap = this._globalService.getSeatMapSegmet();
     this.passengers = this._passengerService.getPassengerSelection();
@@ -161,8 +163,6 @@ export class AmSeatPlaneComponent implements OnInit {
 
     let dataPost = this.cartService.buildCartSeats(this.currentPassenger.id, this.reservation,statusVal);
     this.apiSeatSelect(seatName, dataPost)
-
-
   }
 
   asignateClass() {
@@ -196,6 +196,7 @@ export class AmSeatPlaneComponent implements OnInit {
       "_meta": this.segmentSelected.seatMap[this.name].choice._meta,
       "code": this.segmentSelected.seatMap[this.name].code,
       "type": this.segmentSelected.seatMap[this.name].type,
+      "fareGa4": this.segmentSelected?.seatMap[this.name]?.choice?.type,
       "currency": null,
       "status": SeatPassangerEstatus.NO_ASSIGNED,
       "paidSeat": false,
@@ -223,6 +224,7 @@ export class AmSeatPlaneComponent implements OnInit {
   }
 
   apiSeatSelect(seatName, dataPost) {
+    
     this.apiService.updateCartInfoSeat(this._globalService.getReservation(), dataPost).subscribe({
       next: (value: any) => {
         if (!this.validateWarnings(value)) {
@@ -236,7 +238,7 @@ export class AmSeatPlaneComponent implements OnInit {
           const nextPosition = positionCurrentPassenger + 1;
           this.isSelected = true;
           if (this.passengers.length == nextPosition) {
-            this._passengerService.setPositionCurrentPassenger(0)
+            this._passengerService.setPositionCurrentPassenger(0);
             this.router.navigate(['/seat'])
           } else {
             if (seatName != '') {
@@ -252,7 +254,8 @@ export class AmSeatPlaneComponent implements OnInit {
             this.selectSeat.loadMapInit()
             this.currentPassenger = this._passengerService.getCurrentPassenger();
 
-          }
+          } 
+          this._ga4Service.sendAddToCartEvent('seatMap',false,this.displayPassengerSelected,this.seatDiv3.code);
         }
       },
       error: err => {

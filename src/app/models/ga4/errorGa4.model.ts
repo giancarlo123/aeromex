@@ -14,6 +14,8 @@ export class ErrorGA4 extends EventGA4 {
 
   constructor(data){
     super(data)
+    if(data.error_category == 'undefinedundefined')
+    data.error_category = 'NA'
     this.event = 'am_error'
     this.error_message = data?.error_message || 'NA';
     this.error_type = data?.error_type || 'Error';

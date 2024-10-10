@@ -126,13 +126,14 @@ export class CartService {
 
     let itemsObject = {}
      let itemsPaymentData  = [];
+
     if(bagsToPay?.length > 0 ) {
       bagsToPay.forEach(bags=> {
         const {type,commercialName,currency} = bags;
         itemsObject = {type: type,
         commercialName: commercialName,
         currency: currency,
-        quantity:bagsToPay.length,
+        quantity:bags.quantity,
         item_category2:'luggage',
         item_category3:'25kg'}
        itemsPaymentData.push(itemsObject)
@@ -169,18 +170,72 @@ export class CartService {
 
     }
     if(seatsToPay?.length > 0){ 
-      seatsToPay.forEach(seats=> {
-        const {type,currency} = seats;
+      seatsToPay.map(seat=> {
+        const {currency,fareGa4} = seat;
+        // const typeSeat = cost == null ? `Seat Choice | ${code}` : fareGa4?.replace('_UPGRADE','');
+
         itemsObject = {
-          type: type,
-          commercialName: '',
-          currency: currency,
+          currency: currency,        
           quantity:seatsToPay?.length,
           item_category2:'seat',
-          item_category3: type?.substring(type.indexOf("_") + 1)
+          item_category3: fareGa4?.replace('_UPGRADE','')
         }
        itemsPaymentData.push(itemsObject)
       })
+    }
+    return itemsPaymentData;
+  }
+
+  getAddItemsCart(addCart:string = ''){
+    let itemsObject = {}
+     let itemsPaymentData  = [];
+    const bagsToPay = this.getStackBagsToPay();
+    const bagsToPayCarryOn = this.getStackBagsToPayCarryOn();
+    const bagsExtraWeight = this.getStackBagsExtraWeight();
+
+    if(addCart == 'bagSelection' || addCart == 'bagsPremier') {
+      bagsToPay.forEach(bags=> {
+        const {type,commercialName,currency} = bags;
+        itemsObject = {type: type,
+        commercialName: commercialName,
+        currency: currency,
+        quantity:bagsToPay.length,
+        item_category2:'luggage',
+        item_category3:commercialName}
+       itemsPaymentData.push(itemsObject)
+      })
+    }
+    if(addCart == 'luggageWeighing') {
+      bagsExtraWeight.forEach(bagsExtraWeightItem => {
+        const {type,commercialName,currency,extraWeightType} = bagsExtraWeightItem;
+        const comercialNameOvereight = this._globalService.getAncillaries().extraWeight?.filter(x=> x.type == extraWeightType)
+      
+        itemsObject = {
+          type: type,
+          commercialName: commercialName,
+          currency: currency,
+          quantity: bagsExtraWeight?.length + bagsToPayCarryOn?.length,
+          item_category2: 'overweight',
+          item_category3: commercialName == '' ? comercialNameOvereight[0]?.commercialName : commercialName?.substring(type.indexOf("OVERWEIGHT") + 1) 
+        }
+       itemsPaymentData.push(itemsObject)
+      })
+
+    }
+    if(addCart == 'bagSelectionCarryon' || addCart == 'luggageWeighingCarryOn') {
+      bagsToPayCarryOn.forEach(bagsToPayCarryOnItem => {
+        const {type,commercialName,currency} = bagsToPayCarryOnItem;
+        itemsObject = {
+          type: type,
+          commercialName: commercialName,
+          currency: currency,
+          quantity: bagsExtraWeight?.length + bagsToPayCarryOn?.length,
+          item_category2: 'overweight',
+          item_category3: commercialName?.substring(type.indexOf("OVERWEIGHT") + 1)
+        }
+       itemsPaymentData.push(itemsObject)
+      })
+
     }
 
     return itemsPaymentData;
@@ -239,7 +294,6 @@ export class CartService {
       this.cart.currencyCode = seatsToPay[0]?.currency.currencyCode;
 
       seatsToPay.forEach(x => total += x?.currency?.total || 0);
-
       this.addItem({
         type: 'payment.seat',
         quantity: seatsToPay?.length,
