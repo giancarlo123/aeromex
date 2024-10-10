@@ -569,7 +569,7 @@ export class Ga4Service {
 
   getDestination(reservation: Reservation) {
     const pnrLookUpApi: PNRCollectionInt = this._serviceGlobal.pnrLookUpApi;
-    let legs = reservation.getTripType != 'RT' ? pnrLookUpApi?.legs?._collection : pnrLookUpApi?.legs?._collection.filter(leg => leg.itineraryPartType == "OUTBOUND");
+    let legs = pnrLookUpApi?.legs?._collection;
     const position = reservation.getTripType != 'RT' ? legs.length - 1 :  0;  //para OW y MC tomamos el ultimo vuelo de salida, y para RT tomamos el primero
     const destinationLeg = legs[position]; // se toma el ultimo vuelo de salida
     let destination = '';
