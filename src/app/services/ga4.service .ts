@@ -125,7 +125,7 @@ export class Ga4Service {
     const paymentGa4 = new PaymentGa4({ ...flightDataGa4 }, itemsCart)
     const kioskEvent = new EcommerceGa4('add_payment_info', { ...paymentGa4.getPropertiesPayment() })
 
-    //this.sendEvent(kioskEvent);
+    this.sendEvent(kioskEvent);
   }
 
   sendScanBoardingPassEvent(data: ScanBoardingPassGA4Int) {
@@ -140,7 +140,7 @@ export class Ga4Service {
     const itemsCart = this.getItemsCartGa4();
     const purchaseGa4 = new PurchaseGA4({ ...ecommerceDataGa4, ...purchaseDataGa4 }, itemsCart)
     const kioskEvent = new EcommerceGa4('purchase', purchaseGa4)
-    //this.sendEvent(kioskEvent);
+    this.sendEvent(kioskEvent);
   }
 
   sendAddToCartEvent(subFunnelName: string, redmeed: boolean = false, passenger: Passenger, codeSeat = '') {
@@ -380,7 +380,7 @@ export class Ga4Service {
     const itemCategory2 = isSeat ? 'seat' : element.item_category2;
     const itemCategory3 = isSeat ? typeSeatPremier :element.commercialName;
     const price = isSeat ? element?.cost?.toFixed(2): element?.currency?.total?.toFixed(2);
-      
+
        itemPayment = {
         item_name: reservation?.getItemName,
         coupon: 'NA',
@@ -420,7 +420,7 @@ export class Ga4Service {
   }
 
   getValue(obj) {
-    let value  
+    let value
     if (obj.cost === null) {
       obj.cost = 0;
     }
@@ -429,7 +429,7 @@ export class Ga4Service {
     } else {
       value = obj.cost;
     }
-    
+
     return value
   }
 
@@ -440,7 +440,7 @@ export class Ga4Service {
     }
     if (price % 1 === 0) {
       value = price.toFixed(2);
-    } 
+    }
     return value
   }
 
