@@ -61,7 +61,7 @@ export class MessagesService {
 
   errorMessageDestination(message: {
     error?: ErrorInt
-  },subFunnelName?) {
+  }, subFunnelName?) {
 
     const modalRef = this.modalService.open(ErrorsModalDestinationComponent, {
       fullscreen: true,
@@ -75,8 +75,8 @@ export class MessagesService {
     modalRef.componentInstance.codeError = code;
     modalRef.componentInstance.uuidError = uuid;
     const messageError = this._translateService.instant('errors.pnrLookup.reservationNoFound.text');
-    const {error} = message
-    this.sendEventErrorGa4(messageError, code,error,subFunnelName)
+    const { error } = message
+    this.sendEventErrorGa4(messageError, code, error, subFunnelName)
   }
 
   errorMessage(message: { title?: string, text?: string, typesError?: TypesErrors }, callback: any = () => { }) {
@@ -111,28 +111,30 @@ export class MessagesService {
 
     const msg = message.error?.error?.msg || message.error?.msg;
     const uuid = message && message.error?.error?.uuid || message && message.error?.uuid;
-    return this.showErrorMessage({ code, uuid, subject, msg, opts }, message.error,subFunnelName);
+    return this.showErrorMessage({ code, uuid, subject, msg, opts }, message.error, subFunnelName);
   }
 
-  showErrorMessage(params: { code: string, uuid: string, subject: TypesErrors | CodesErrorJSON | string, msg, opts: OptsErrorModal },error,subFunnelName?) {
+  showErrorMessage(params: { code: string, uuid: string, subject: TypesErrors | CodesErrorJSON | string, msg, opts: OptsErrorModal }, error, subFunnelName?) {
     this.closeAll();
     const { code, uuid, subject, msg = '', opts } = params
     let titleError = '' as any;
     let messageError = '' as any;
+    let messageErrorGa4 = '' as any;
     if (subject == CodesErrorJSON.ERROR_FROM_JSON) {
       const currentLanguage = this._translateService.currentLang.replace("-", "_")
       const arrayCode = code && errors.filter(x => x.code == code)
       titleError = arrayCode && arrayCode[0][currentLanguage].title;
-      messageError = arrayCode && arrayCode[0][currentLanguage].message;
+      messageErrorGa4 = messageError = arrayCode && arrayCode[0][currentLanguage].message;
     } else if (subject === '' || subject === null) {
       titleError = 'errorMsj.generic_header';
-      messageError = msg;
+      messageErrorGa4 = messageError = msg;
     } else if (getTextError(subject) !== '') {
       titleError = getTextError(subject).title;
       messageError = getTextError(subject).text;
+      messageErrorGa4 = this._translateService.instant((messageError) as string);
     } else {
       titleError = this._translateService.instant((subject || 'errorMsj.msj.title') as string);
-      messageError = msg;
+      messageErrorGa4 = messageError = msg;
     }
 
     const modalRef = this.modalService.open(ErrorsModalComponent, {
@@ -161,7 +163,7 @@ export class MessagesService {
     this.modalRef = modalRef
 
     //Ga4
-    this.sendEventErrorGa4(messageError, code,error,subFunnelName)
+    this.sendEventErrorGa4(messageErrorGa4, code, error, subFunnelName)
     return modalRef.result;
   }
 
@@ -327,24 +329,24 @@ export class MessagesService {
     }
 }
    */
-  sendEventErrorGa4(messageError, code, dataError,subFunnelName?) {
-    let error = dataError.error
-    if(!error){
+  sendEventErrorGa4(messageError, code, dataError, subFunnelName?) {
+    let error = dataError?.error
+    if (!error) {
       error = {
-        _meta: dataError._meta,
-        actionable: `${dataError.actionable[0].toUpperCase()}${dataError.actionable.substring(1).toLowerCase()}`,
-        msg: dataError.msg,
+        _meta: dataError?._meta,
+        actionable: `${dataError?.actionable[0].toUpperCase()}${dataError?.actionable.substring(1).toLowerCase()}`,
+        msg: dataError?.msg,
       }
     }
     const errorGA4Int: ErrorGA4Int = {
       error_message: messageError,
-      error_type: error._meta.class,
+      error_type: error._meta?.class,
       error_category: error.actionable, //"Abort"|"Fix"...
-      error_code: code, 
+      error_code: code,
       error_desc: error.msg,//error?.extraInfo?.extra?.includes('400')? '400':'500',//cuando es un warning no llega este dato, por lo tanto que enviamos?
       error_source: 'Kiosk',
       error_url: this._urlService.currentUrl,
-      statusCode: dataError.status == 500 ? '500': '400',//error.extraInfo.extra.includes('400')? '400':'500  //cuando es un warning no llega este dato, por lo tanto que enviamos?,
+      statusCode: dataError?.status == 500 ? '500' : '400',//error.extraInfo.extra.includes('400')? '400':'500  //cuando es un warning no llega este dato, por lo tanto que enviamos?,
       sub_funnel_name: subFunnelName ?? this._urlService.subFunnelName,
     }
     this._ga4Service.sendErrorEvent(errorGA4Int)

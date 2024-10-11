@@ -133,7 +133,7 @@ export class CartService {
         itemsObject = {type: type,
         commercialName: commercialName,
         currency: currency,
-        quantity:bagsToPay.length,
+        quantity:bags.quantity,
         item_category2:'luggage',
         item_category3:'25kg'}
        itemsPaymentData.push(itemsObject)
@@ -193,7 +193,6 @@ export class CartService {
     const bagsToPayCarryOn = this.getStackBagsToPayCarryOn();
     const bagsExtraWeight = this.getStackBagsExtraWeight();
 
-
     if(addCart == 'bagSelection' || addCart == 'bagsPremier') {
       bagsToPay.forEach(bags=> {
         const {type,commercialName,currency} = bags;
@@ -202,26 +201,28 @@ export class CartService {
         currency: currency,
         quantity:bagsToPay.length,
         item_category2:'luggage',
-        item_category3:'25kg'}
+        item_category3:commercialName}
        itemsPaymentData.push(itemsObject)
       })
     }
     if(addCart == 'luggageWeighing') {
       bagsExtraWeight.forEach(bagsExtraWeightItem => {
-        const {type,commercialName,currency} = bagsExtraWeightItem;
+        const {type,commercialName,currency,extraWeightType} = bagsExtraWeightItem;
+        const comercialNameOvereight = this._globalService.getAncillaries().extraWeight?.filter(x=> x.type == extraWeightType)
+      
         itemsObject = {
           type: type,
           commercialName: commercialName,
           currency: currency,
           quantity: bagsExtraWeight?.length + bagsToPayCarryOn?.length,
           item_category2: 'overweight',
-          item_category3: commercialName?.substring(type.indexOf("OVERWEIGHT") + 1)
+          item_category3: commercialName == '' ? comercialNameOvereight[0]?.commercialName : commercialName?.substring(type.indexOf("OVERWEIGHT") + 1) 
         }
        itemsPaymentData.push(itemsObject)
       })
 
     }
-    if(addCart == 'bagSelectionCarryon') {
+    if(addCart == 'bagSelectionCarryon' || addCart == 'luggageWeighingCarryOn') {
       bagsToPayCarryOn.forEach(bagsToPayCarryOnItem => {
         const {type,commercialName,currency} = bagsToPayCarryOnItem;
         itemsObject = {

@@ -102,7 +102,7 @@ export interface EcommerceAddToCartInt extends FlightDataInt{
     class?: string;
     payment_type?: string;
     installments?: number;
-    value?:number;
+    value?:number | string;
     card_type?: string;
     share_brand?: string;
     bank_id?: BankId;
@@ -188,6 +188,17 @@ export interface ErrorGA4Int extends EventGA4Int{
     error_source?: string;
     error_url?: string;
     statusCode?: StatusCode;
+}
+
+export interface PurchaseGA4I extends PaymentItemInt{
+    ffn_program: string;
+    ffn_id: string;
+    corp_id: string;
+    corp_spid: string;
+    transaction_id: string;
+    tax: number;
+    pnr: string;
+    airport_tax: number;
 }
 
 /*

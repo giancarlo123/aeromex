@@ -121,17 +121,12 @@ export class FlightInfoComponent implements OnInit {
       this.nameImage = arrival.code; /* + '_large' */
       let foudDestination = Destinations.findDestination(arrival.code);
       this.loadImage(foudDestination);
-
-      this.flight = `${this.flightSummary.flightNumber}`
       this.showMessageGroudAndTSA()
-      this.boarding = this.flightSummary.boardingTime;
     }
+    this.flight = `${this.flightSummary.flightNumber}`
+    this.boarding = this.flightSummary.boardingTime;
     this.departureDateTime = this.flightSummary.departureDateTime;
     this.status = this.flightSummary.flightStatus.replace('_', ' ')
-
-    // this.selectedTrip.totalFlightTimeInMinutes = this.selectedTrip.totalFlightTimeInMinutes
-
-    // this.selectedTrip.segment.stops.length > 0
     setTimeout(() => {
       this.showGoCouter = this.validateShowBannerFrontDesk(this.reservation.passengers, this.flightSummary);
       this.hasFlightStatus = this.flightStatus;
@@ -148,7 +143,7 @@ export class FlightInfoComponent implements OnInit {
       this.passengersList.forEach(element => {
         if (element.isUSPerson == false) {
           element.missingCheckinRequiredFields.push('USPERSON')
-          element.internationFlow = new InternationFlow(element.missingCheckinRequiredFields);
+          element.internationFlow = new InternationFlow(element.missingCheckinRequiredFields,element.paxType);
         }
       });
       this.global.setReservation(this.reservation)
@@ -157,14 +152,16 @@ export class FlightInfoComponent implements OnInit {
       this.router.navigate(['/notice-gua']);
     } else {
       if (this.reservation.flightSummary.isDomestic == false) {
-        this.passengersList.forEach(element => {
-          if (element.timaticInfo?.status != "OK TO BOARD") {
-            if (element?.missingCheckinRequiredFields) {
-              element.missingCheckinRequiredFields.push('VISA_REQUIRED')
-              element.internationFlow = new InternationFlow(element.missingCheckinRequiredFields);
+        if(this.reservation.flightSummary.regionKey == 'USA' || this.reservation.flightSummary.regionKey == 'CAN'){
+          this.passengersList.forEach(element => {
+            if (element.timaticInfo?.status != "OK TO BOARD" && !element.checkinStatus) {
+              if (element?.missingCheckinRequiredFields) {
+                element.missingCheckinRequiredFields.push('VISA_REQUIRED')
+                element.internationFlow = new InternationFlow(element.missingCheckinRequiredFields,element.paxType);
+              }
             }
-          }
-        });
+          });
+        }
         this.global.setReservation(this.reservation)
         this.router.navigate(['/choose-passagers'])
       } else {

@@ -36,6 +36,7 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
   previousUrl: string = null;
   previousUrlGa4: string = null;
   skyPriority: boolean = false;
+  passenger:Passenger
   //#endregion Vars
 
   constructor(
@@ -131,18 +132,22 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
   }
 
   sendBagsToCart() {
+    const hasBagsTopay = this.cart?.items?.filter(item=> item.type == 'payment.bagsTitle')
     this.cartPnrUpdate(this._cartService.buildCartBags());
-    // this._ga4Service.sendAddToCartEvent(this._urlService.beforeUrl.split('/').pop(),false,'','','',this._urlService.beforeUrl.split('/').pop())
+    if(hasBagsTopay.length > 0 || this._urlService.beforeUrl.split('/').pop() == 'bagSelectionCarryon' || this._urlService.beforeUrl.split('/').pop() == 'luggageWeighingCarryOn') {
+      this._ga4Service.sendAddToCartEvent(this._urlService.beforeUrl.split('/').pop(),false,this.passenger)
+    }
+
   }
 
   sendCartExtraWeight() {
     this.cartPnrUpdate(this._cartService.buildCartExtraWeight(this.reservation));
-    // this._ga4Service.sendAddToCartEvent(this._urlService.beforeUrl.split('/').pop(),false,'','','','luggageWeighing')
+    this._ga4Service.sendAddToCartEvent(this._urlService.beforeUrl.split('/').pop(),false,this.passenger)
   }
 
   sendCarryOnExraWeight() {
     this.cartPnrUpdate(this._cartService.buildCarryOnExraWeight(this.reservation));
-    // this._ga4Service.sendAddToCartEvent('bagSelectionCarryon',false,'','','','')
+    this._ga4Service.sendAddToCartEvent(this._urlService.beforeUrl.split('/').pop(),false,this.passenger)
   }
 
   // sendSeatsToCart(){

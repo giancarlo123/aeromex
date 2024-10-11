@@ -72,7 +72,6 @@ export class BagSelectionComponent implements OnInit {
     this.passengerSelected = this._passengerService.getPassengerSelection();
     this.language = this._traslateService.currentLang;
     this.getAncillaries();
-
   }
 
   get textContinue() {
@@ -109,7 +108,7 @@ export class BagSelectionComponent implements OnInit {
 
   get hasRedeemeApplied(){
     const existsBags = this.passengerSelected.find(x => x.bagStack.find(bag => bag.statusBag == StatusBag.REDEEMED_APPLIED));
-    return existsBags ? true : false;
+    return !!existsBags;
   }
 
   get hasBagsSelected() {
@@ -269,11 +268,12 @@ export class BagSelectionComponent implements OnInit {
             })
             this._messages.printErrorCard(warning.code, warning, this.reservation.pnr, this.reservation);
         } else {
-          if (this.reservation.toHavana) {
-            this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
-            });
-          }
-          this.goToBoardingPassPrinter();
+          //validar pss vs pasajeros
+            if (this.reservation.toHavana) {
+              this._apiService.usperson(this.validateIsToHavana(), this.reservation.flightSummary.cartId).subscribe({
+              });
+            }
+            this.goToBoardingPassPrinter();
         }
       },
       complete: () => {
@@ -311,9 +311,6 @@ export class BagSelectionComponent implements OnInit {
   }
 
   private bagRedeem(passenger: Passenger, cartId: string, extraAncillaries: BagAncillarieInt[], tierLevel: string, legCode: string) {
-    const ffnID = passenger?.frequentFlyerNumber;
-    const ffnProgram = passenger?.frequentFlyerProgram;
-    const corpSpid = passenger?.corporateFrequentFlyerNumber;
     this._bags.bagRedeem(passenger, cartId, extraAncillaries, tierLevel, legCode).subscribe({
       next: (res) => {
         const warning = res.warning;
@@ -343,7 +340,7 @@ export class BagSelectionComponent implements OnInit {
           this._globalService.setPassenger(passenger);
           this._bags.updateSelectBagsMiddleware(passenger);
           this.updateCartInfo();
-          // this._ga4Service.sendAddToCartEvent('bagSelection',true,ffnID,ffnProgram,corpSpid);
+          this._ga4Service.sendAddToCartEvent('bagSelection',true,passenger);
         }
       },
       error: (error) => {

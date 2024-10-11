@@ -1,4 +1,5 @@
 import { PAX_TYPE } from "@app/enums";
+import { IROPS_STATUS } from "@app/enums/irops.enum";
 import { BookedSegmentInt } from "@app/interfaces";
 import { Reservation } from "@app/models";
 import moment from "moment";
@@ -7,7 +8,7 @@ const SEGMENT_STATUS = ['SC', 'WK'];
 
 /* Validate Functions */
 
-function showIropCancel(pnr: Reservation): Boolean {
+/* function showIropCancel(pnr: Reservation): Boolean {
   const arrayCollection = pnr?.flightSummary?.segments?._collection;
   const filterIropEligibility = arrayCollection.filter(x => !x.segment.iropEligibility?.isEligibility);
   const isIropCancel = filterIropEligibility.some(x => (x.segment.isCancelOds || x.segment.isCancelOag) || SEGMENT_STATUS.includes(x.segment.segmentStatus))
@@ -16,7 +17,7 @@ function showIropCancel(pnr: Reservation): Boolean {
   return isIropCancel;
 }
 
-/* function showIropDeleyed(pnr: Reservation): Boolean {
+function showIropDeleyed(pnr: Reservation): Boolean {
   const arrayCollection = pnr?.flightSummary?.segments?._collection;
   let arrayAfects = [];
   let isIropDelay = false;
@@ -36,7 +37,7 @@ function validateIropsFlow(pnr: any): Boolean {
   let isElegible = false;
 
   arrayAfects = arrayCollection.filter(
-    (seg) => ((seg.segment.isChangeOds || seg.segment.isChangeOag || seg.segment.isCancelOds || seg.segment.isCancelOag) || SEGMENT_STATUS.includes(seg.segment.segmentStatus)) && (seg.segment.iropEligibility != null)
+    (seg) => ((seg.segment.isChangeOds || seg.segment.isChangeOag || seg.segment.isCancelOds || seg.segment.isCancelOag) || SEGMENT_STATUS.includes(seg.segment.segmentStatus))
   );
 
   isElegible = arrayAfects.length > 0 ? true : false;
@@ -47,12 +48,13 @@ function validateIropsFlow(pnr: any): Boolean {
 function validateIropsBanner(segments: Array<BookedSegmentInt>): boolean {
 
   return !!segments.find(seg => {
-    const {segment} = seg;
-    const {iropEligibility} = segment;
+    const { segment } = seg;
+    const { iropEligibility } = segment;
+    const { flightsNewInfo } = segment;
     let exist = false;
 
     if (iropEligibility) {
-      exist = iropEligibility?.iropAffected && iropEligibility?.elegibilityToExchange;
+      exist = iropEligibility?.iropAffected && iropEligibility?.elegibilityToExchange && flightsNewInfo?.status === IROPS_STATUS.SCHEDULED;
     }
 
     return exist;
@@ -90,7 +92,7 @@ function calculateTimeFlight(departureOrigin, departureNew) {
 
   let hourDiff = time.hours();
   let minutesDiff = time.minutes();
-  
+
   /* const resDate = Date.parse(departureNew) - Date.parse(departureOrigin);
 
   return msToTime(resDate); */
@@ -132,7 +134,12 @@ function parseTime(departureDateTime, arrivalDateTime) {
 }
 
 function verifyChildAlone(passengers) {
-  return passengers?.length == 1 && (passengers[0].paxType === PAX_TYPE.CHILD || passengers[0].classificationPaxType === PAX_TYPE.CHILD);
+  if(!passengers || passengers.length === 0) {
+    return false;
+  }
+  const count = passengers?.length
+  const children = passengers?.filter(p => p.classificationPaxType === PAX_TYPE.CHILD).length
+  return count === children;
 }
 
 function getSegmentDepartureDate(segment) {
@@ -162,7 +169,7 @@ function checkSegmentIsAffected(segment) {
 /* End: General Functions */
 
 export {
-  showIropCancel,
+  /* showIropCancel, */
   /* showIropDeleyed, */
   validateIropsFlow,
   validateIropsBanner,

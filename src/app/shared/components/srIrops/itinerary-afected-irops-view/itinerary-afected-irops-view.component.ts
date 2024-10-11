@@ -26,7 +26,7 @@ export class ItineraryAfectedIropsViewComponent implements OnInit {
   }
 
   get changeCopyBanner() {
-    if(this.firstSegment?.iropEligibility?.isEligibility){
+    if(true) { // TODO: Siempre elegible y agregar posteriormente validación de Elegibilidad
       return 'srIrops.IropsBannerChngeYourFlight';
     } else {
       return 'srIrops.goToCounterOrCall';

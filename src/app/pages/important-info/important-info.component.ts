@@ -84,7 +84,7 @@ export class ImportantInfoComponent implements OnInit {
 
 
   get hasPassengerDocv() {
-    let passengersDocv = this._passengerService.passengersSelections.find((selected) => !selected.travelDocument?.passportScanned);
+    let passengersDocv = this._passengerService.passengersSelections.find((selected) => !selected.travelDocument?.passportScanned && !selected.checkinStatus && selected.paxType != PAX_TYPE.INFANT);
     return passengersDocv
   }
 
@@ -94,7 +94,7 @@ export class ImportantInfoComponent implements OnInit {
   }
 
   get hasPassengerFlowInternational() {
-    let passengersSelect = this._passengerService.passengersSelections.find((selected) => selected.internationFlow.stackViewsInternational.length > 0);
+    let passengersSelect = this._passengerService.passengersSelections.find((selected) => selected.checkinSelected == true && selected.internationFlow.stackViewsInternational.length > 0);
     return passengersSelect
   }
 
@@ -130,7 +130,7 @@ export class ImportantInfoComponent implements OnInit {
   }
 
   onBack() {
-    this._router.navigate(['/choose-passagers']);
+    this._router.navigate([this.hasPassengerToCheckIn?'/choose-passagers':'menuPassengerSelection']);
   }
 
 
@@ -143,7 +143,7 @@ export class ImportantInfoComponent implements OnInit {
       if (passangerList.length) {
         if (this.navigateToDocv()) {
           this._router.navigate(['/pax/scanPassport']);
-        }else if(this.navigateFlowInternational()){
+        }else if(this.navigateFlowInternational() && this.hasPassengerToCheckIn){
           this._passengerService.nextPageIntl();
         }else {
           this.navigate()
@@ -156,7 +156,7 @@ export class ImportantInfoComponent implements OnInit {
     if (this.hasPassengerToCheckIn) {
       this._router.navigate(['/seat']);
     } else {
-      this._router.navigate(['/menuPassengerSelection']);
+      this._router.navigate(['/printingBoardinPasses']);
 
     }
   }

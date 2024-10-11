@@ -224,6 +224,7 @@ export class AmSeatPlaneComponent implements OnInit {
   }
 
   apiSeatSelect(seatName, dataPost) {
+
     this.apiService.updateCartInfoSeat(this._globalService.getReservation(), dataPost).subscribe({
       next: (value: any) => {
         if (!this.validateWarnings(value)) {
@@ -254,16 +255,13 @@ export class AmSeatPlaneComponent implements OnInit {
             this.currentPassenger = this._passengerService.getCurrentPassenger();
 
           }
-          const seatGa4 = this.validateGa4Seat()
-          const seatsArrayGa4 = this.displayPassengerSelected?.seats;
-
-          // this._ga4Service.sendAddToCartEvent('seatMap',false,this.currentPassenger.frequentFlyerNumber,this.currentPassenger.frequentFlyerProgram,this.currentPassenger.corporateFrequentFlyerNumber,seatGa4,seatsArrayGa4);
+          this._ga4Service.sendAddToCartEvent('seatMap',false,this.displayPassengerSelected,this.seatDiv3.code);
         }
       },
       error: err => {
         this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
         this.status = 2
-        this.currentPassenger.seats[this.indexSeat] = this.seatLast
+        //this.currentPassenger.seats[this.indexSeat] = this.seatLast
         this.getAlertWarning(err)
       },
       complete: () => {
@@ -279,33 +277,31 @@ export class AmSeatPlaneComponent implements OnInit {
       this.segmentSelected.seatMap[this.name].status = 'UNAVAILABLE'
       this.status = 2
       this.getAlertWarning(warning)
-
       return true
     } else {
       return false
     }
   }
 
+  setReturnSeat(){
+    this.indexSeat = this.indexSeat || 0;
+    if(this.seatLast){
+      this.currentPassenger.seats[this.indexSeat] = this.seatLast;
+    }else{
+      if(this.currentPassenger.initSeats[this.indexSeat]) // si se encuentra un asiento con estado inicial se deja ese
+      this.currentPassenger.seats[this.indexSeat] = this.currentPassenger.initSeats[this.indexSeat]//this.seatLast
+    else
+      this.currentPassenger.seats = [...this.currentPassenger.initSeats]
+    }
+  }
+
   getAlertWarning(warning){
-    this.currentPassenger.seats[this.indexSeat] = this.seatLast
+    this.setReturnSeat();
     this.messages.error({ error: warning }, warning.code, TypesErrors.SEAT_CHANGE_WARN, {
       showButton: true,
       buttonCopy: 'accept',
       colorFontButton: "white-font"
     }).finally(() => { });
-  }
-
-  validateGa4Seat() {
-    let seatGa4 = '';
-    const feeRequired = this.currentPassenger.seatBenefit?.feeRequired;
-    if(this.cost == 0 && !feeRequired){
-      seatGa4 = 'freeSeat'
-    } else if(this.cost == 0 && feeRequired){
-      seatGa4 = 'seatBenefit'
-    } else {
-      seatGa4 = 'seatMap'
-    }
-    return seatGa4
   }
 
   validateBenefit(){

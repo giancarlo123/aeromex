@@ -75,11 +75,11 @@ export class AppComponent implements OnInit, OnDestroy {
       this.previousUrl = this.currentUrl;
       this.currentUrl = event.url;
       this._urlService.setPreviousUrl(this.previousUrl);
-      
+
       this.getDataForMetric().then((data: any) => {
         this._urlService.currentUrl = this.currentUrl || 'NA';
         // this._urlService.currentTitle = data?.subFunnel || 'NA';
-        
+
         if (!this.restrictionSubFunnels.includes(data?.subFunnel)) {
           this._urlService.subFunnelName = data?.subFunnel || 'NA';
           this.sendEventPropertiesGa4(data?.subFunnel);

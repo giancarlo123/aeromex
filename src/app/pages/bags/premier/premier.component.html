@@ -39,6 +39,7 @@ appAmInactive="gd"
         [hasRedeeme]="showBags25Kg && hasRedeeme"
         [setViewPremier]="showBags25Kg"
         [passengers]="passengerSelected"
+        [reservation]="reservation"
         [isPremier]="true"
         >
         </am-bags-table>
@@ -54,7 +55,7 @@ appAmInactive="gd"
   [showContinue]="true"
   [showTotal]="bagsToPay && showBags25Kg"
   [textContinue]="(!showBags25Kg && !hasBags25KgPrePaid && !hasBags20Kg) ? 'continueOrAddBags' : (!showBags25Kg && (hasBags25KgPrePaid || hasBags20Kg)) ? 'continueToBagsPrePaid' : 'continue'"
-  [isDisbaleContinue]="showBags25Kg && !hasBagsSelected"
+  [isDisbaleContinue]="isDisableContinue || submitContinue"
   [totalFooter]="totalAmountBags"
   textOnBack= "goBack"
 >

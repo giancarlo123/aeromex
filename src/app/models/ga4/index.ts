@@ -10,3 +10,4 @@ export * from './scanBoardingGa4.model';
 export * from './pnrLookUpGa4.model';
 export * from './viewItemListGA4.model';
 export * from './viewItemListItemGA4.model';
+export * from './purchaseGA4.model';

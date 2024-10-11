@@ -137,6 +137,8 @@ export class Passenger {
   public apiSeats: Array<SeatPassanger> = [];
   public apiSeatsPaids: Array<SeatPassanger> = [];
   public seats: Array<SeatPassanger> = [];
+  public initSeats: Array<SeatPassanger> = [];
+  public onPriorityCodeListOVS : boolean
   //
 
   constructor(passenger?: BookedTravelerInt) {
@@ -205,8 +207,10 @@ export class Passenger {
         this.getSeatBenifit(passenger.benefit);
         this.getSeatPassanger(passenger.segmentChoices)
         this.getBookingClasse(passenger.bookingClasses);
-        this.internationFlow = new InternationFlow(passenger.missingCheckinRequiredFields);
         this.hasInfant = passenger.infant ? true : false;
+
+        this.internationFlow = new InternationFlow(passenger.missingCheckinRequiredFields,this.paxType);
+
       }
       // SSR Remarks
     }
@@ -765,6 +769,7 @@ export class Passenger {
       }
       this.seats.push(seat);
     });
+    this.initSeats = [...this.seats];
     // for when seat upgrades are removed we need to revert back to the reservation seats
     this.apiSeats = [];
 
@@ -967,7 +972,7 @@ export class Passenger {
       this.numBagsDroppedOff20KG = passengerInfo.checkedBags20KG;
     }
     this.numCheckedInBagsPremier = 0;
-
+    this.onPriorityCodeListOVS = false
     // Paid Ancillaries
     this.paidAncillaries = this.ancillaries._collection.map(function (bag) {
       bag.weight = ''//dataStore.findCodebag20Kg(bag.rficSubcode) ? 20 : 25;//pendiente

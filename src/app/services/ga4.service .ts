@@ -8,6 +8,7 @@ import {
   KioskPropertiesGA4Int,
   PnrLookupGA4Int,
   PrintEventGA4Int,
+  PurchaseGA4I,
   ScanBoardingPassGA4Int,
   ScanPassportG4Int,
 } from '@app/interfaces/ga4.interface'
@@ -16,7 +17,9 @@ import {
   ErrorGA4,
   KioskPropertiesGa4,
   PnrLookUpGa4,
+  Passenger,
   PrintingBPGa4,
+  PurchaseGA4,
   Reservation,
   ScanBoardingPassGa4,
   ScanPassportGa4,
@@ -33,6 +36,8 @@ import { PaymentGa4 } from '@app/models/ga4/paymentGa4.model'
 import { CartService } from './cart.service'
 import { PaymentService } from './payment.service'
 import { AddToCartGa4 } from '@app/models/ga4/addToCart'
+import { SeatPassangerEstatus } from '@app/enums'
+import { PNRCollectionInt } from '@app/interfaces'
 import { ViewItemListGA4 } from '@app/models/ga4/viewItemListGA4.model'
 import { PassengerService } from './passenger.service'
 import { SeatPassanger } from '@app/interfaces'
@@ -102,11 +107,11 @@ export class Ga4Service {
 
   sendDestinationITAEvent(data: DestinationGA4Int) {
     const destinationEvent = new DestinationGa4(data);
-    this.sendEvent(destinationEvent)
+    //this.sendEvent(destinationEvent)
   }
 
   sendPnrLookUpEvent(data: PnrLookupGA4Int) {
-    const flightDataGa4: FlightDataInt = this.getFlightDataGa4();
+    const flightDataGa4 = this.getFlightDataPNRGa4();
     const pnrLookupEvent = new PnrLookUpGa4({ ...data, ...flightDataGa4 });
     this.sendEvent(pnrLookupEvent)
   }
@@ -132,12 +137,20 @@ export class Ga4Service {
     this.sendEvent(scanBoardingPassEvent);
   }
 
-  sendAddToCartEvent(subFunnelName: string, redmeed: boolean = false, ffnID: string = '', ffnProgram: string = '', corpSpid: string = '', addCart: string = '', seatsArr: SeatPassanger[] = []) {
-    const flightDataGa4 = this.getAddToCartDataGa4(subFunnelName, ffnID, ffnProgram, corpSpid, addCart, seatsArr);
-    const itemsCart = redmeed ? this.getItemRedeemdCartGa4() : this.getItemsAddCartGa4(addCart, seatsArr);
+  sendPurchaseEvent() {
+    const ecommerceDataGa4 = this.getEcommerceDataGa4('successful_payment');
+    const purchaseDataGa4 = this.getDataPurchaseGa4();
+    const itemsCart = this.getItemsCartGa4();
+    const purchaseGa4 = new PurchaseGA4({ ...ecommerceDataGa4, ...purchaseDataGa4 }, itemsCart)
+    const kioskEvent = new EcommerceGa4('purchase', purchaseGa4)
+    this.sendEvent(kioskEvent);
+  }
+
+  sendAddToCartEvent(subFunnelName: string, redmeed: boolean = false, passenger: Passenger, codeSeat = '') {
+    const flightDataGa4 = this.getAddToCartDataGa4(subFunnelName, passenger, codeSeat);
+    const itemsCart = redmeed ? this.getItemRedeemdCartGa4() : this.getItemsAddCartGa4(subFunnelName, passenger, codeSeat);
     const paymentGa4 = new AddToCartGa4({ ...flightDataGa4 }, itemsCart)
     const kioskEvent = new EcommerceGa4('add_to_cart', { ...paymentGa4.getPropertiesAddCart() })
-
     this.sendEvent(kioskEvent);
   }
 
@@ -157,6 +170,23 @@ export class Ga4Service {
     return userPropertiesData;
   }
 
+  getFlightDataPNRGa4() {
+    const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a, b) => a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1 : 0);
+    const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
+
+    const flightDataGa4: FlightDataInt = {
+      zone: reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT',
+      market_od: this.getMarketOd(reservation),
+      market_ndod: this.getMarketNdod(reservation),
+      market_segment: this.getMarketSegment(),
+      region: reservation?.flightSummary?.regionKey,
+      pnr: reservation?.pnr,
+    }
+    console.log('[flightDataGa4]', flightDataGa4)
+    return flightDataGa4
+  }
+
+
   getFlightDataGa4() {
     const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a, b) => a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1 : 0);
     const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
@@ -166,14 +196,14 @@ export class Ga4Service {
       inbound_departure_date: this.getInboundDate(reservations),
       outbound_arrival_date: this.getOutboundDate(reservations, 'arrival'),
       inbound_arrival_date: this.getInboundDate(reservations, 'arrival'),
-      origin: reservation?.flightSummary?.departureAirport,
-      destination: reservation?.flightSummary?.arrivalAirport,
+      origin: this.getOrigen(),
+      destination: this.getDestination(reservation),
       zone: reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT',
       trip_type: reservation?.getTripType,
-      market_od: reservation.marketOd,
-      market_ndod: reservation.marketNdod,
-      market_segment: this.getMarketSegment(reservations),
-      // region: reservation?.flightSummary?.regionKey,
+      market_od: this.getMarketOd(reservation),
+      market_ndod: this.getMarketNdod(reservation),
+      market_segment: this.getMarketSegment(),
+      region: reservation?.flightSummary?.regionKey,
       pnr: reservation?.pnr,
     }
     // console.log('[flightDataGa4]', flightDataGa4)
@@ -214,29 +244,31 @@ export class Ga4Service {
       inbound_departure_date: this.getInboundDate(reservations),
       outbound_arrival_date: this.getOutboundDate(reservations, 'arrival'),
       inbound_arrival_date: this.getInboundDate(reservations, 'arrival'),
-      origin: reservation?.flightSummary?.departureAirport,
-      destination: reservation?.flightSummary?.arrivalAirport,
+      origin: this.getOrigen(),
+      destination: this.getDestination(reservation),
       zone: reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT',
       trip_type: reservation?.getTripType,
-      market_od: reservation.marketOd,
-      market_ndod: reservation.marketNdod,
-      market_segment: this.getMarketSegment(reservations),
-      region: '',
+      market_od: this.getMarketOd(reservation),
+      market_ndod: this.getMarketNdod(reservation),
+      market_segment: this.getMarketSegment(),
+      region: reservation?.flightSummary?.regionKey,
     }
 
     return ecommerceDataGa4
   }
 
-  getAddToCartDataGa4(subFunnelName: string, ffn: string, ffProgram: string, corpSpid: string, addCart: string = '', SeatPassanger: SeatPassanger[] = []) {
+  getAddToCartDataGa4(subFunnelName: string, passenger: Passenger, codeSeat) {
     const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a, b) => a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1 : 0);
     const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
     const cart = this._cartService.getCart()
     const stopsNumber = reservations[0]?.segments?.length - 1;
     const cabin = reservations[0]?.flightSummary.bookingCabin;
     const currency = cart.currencyCode;
-    const value = this.validateIsSeat(addCart) ? SeatPassanger[0]?.cost : cart.items[0]?.subtotal;
+    const value = subFunnelName == 'seatMap' ? this.getValue(passenger?.seats.find(x => x.code === codeSeat)) : this.getValueBags(Number(cart.items[0]?.subtotal));
     const getCabin = this.getCabin(cabin);
-
+    const ffnID = passenger?.frequentFlyerNumber;
+    const ffnProgram = passenger?.frequentFlyerProgram;
+    const corpSpid = passenger?.corporateFrequentFlyerNumber;
 
     const ecommerceDataGa4: EcommerceAddToCartInt = {
       adults: reservation.getNumberAdults,
@@ -249,8 +281,8 @@ export class Ga4Service {
       class: reservation.getBookingClass,
       value: value,
       sub_funnel_name: subFunnelName,
-      ffn_program: ffProgram,
-      ffn_id: ffn,
+      ffn_program: ffnProgram,
+      ffn_id: ffnID,
       corp_spid: corpSpid,
       fop_type: 'Cash',
       dtd: reservation.getDtd,
@@ -258,14 +290,14 @@ export class Ga4Service {
       inbound_departure_date: this.getInboundDate(reservations),
       outbound_arrival_date: this.getOutboundDate(reservations, 'arrival'),
       inbound_arrival_date: this.getInboundDate(reservations, 'arrival'),
-      origin: reservation?.flightSummary?.departureAirport,
-      destination: reservation?.flightSummary?.arrivalAirport,
+      origin: this.getOrigen(),
+      destination: this.getDestination(reservation),
       zone: reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT',
       trip_type: reservation?.getTripType,
-      market_od: reservation.marketOd,
-      market_ndod: reservation.marketNdod,
-      market_segment: this.getMarketSegment(reservations),
-      region: '',
+      market_od: this.getMarketOd(reservation),
+      market_ndod: this.getMarketNdod(reservation),
+      market_segment: this.getMarketSegment(),
+      region: reservation?.flightSummary?.regionKey,
     }
 
     return ecommerceDataGa4
@@ -284,12 +316,11 @@ export class Ga4Service {
     const flighTimeDep = parseDateFormat(reservation.flightSummary.departureDateTime, 'YYYYMMDD hh:mm:ss')
     const itemsCart = this._cartService.getItemsCart()
     const itemListName = reservation?.flightSummary?.itineraryPartType.toLowerCase();
-    const itemList = `${itemListName}|ancilliaries`
+    const itemList = `ancilliaries ${itemListName}`
     let itemsPaymentData = [];
     let itemPayment = {};
 
     itemsCart.forEach((element, i) => {
-
       itemPayment = {
         item_name: reservation?.getItemName,
         coupon: 'NA',
@@ -305,7 +336,7 @@ export class Ga4Service {
         index: i,
         market_ndod_item: reservation?.marketNdodItem,
         market_od_item: reservation?.getItemName,
-        market_segment_item: this.getMarketSegment(reservations),
+        market_segment_item: this.getMarketSegment(),
         zone_item: zone,
         region_item: '',
         flight_time_dep: flighTimeDep,
@@ -328,7 +359,7 @@ export class Ga4Service {
     return itemsPaymentData
   }
 
-  getItemsAddCartGa4(addCart: string = '', SeatPassanger: SeatPassanger[] = []) {
+  getItemsAddCartGa4(subFunnelName: string = '', passenger: Passenger, codeSeat) {
     const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a, b) => a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1 : 0);
     const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
     const zone = reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT';
@@ -339,17 +370,19 @@ export class Ga4Service {
     const flightTime = this.getFlightTime(reservation?.flightSummary?.flightHours, reservation?.flightSummary?.flightMinutes)
     const ms = this.getMS(reservations)
     const flighTimeDep = parseDateFormat(reservation.flightSummary.departureDateTime, 'YYYYMMDD hh:mm:ss')
-    const itemsCart = this.validateIsSeat(addCart) ? SeatPassanger : this._cartService.getAddItemsCart(addCart)
+    const isSeat = subFunnelName == 'seatMap';
+    const itemsCart = isSeat ? passenger?.seats?.filter(seat => seat.code === codeSeat) : this._cartService.getAddItemsCart(subFunnelName)
     const itemListName = reservation?.flightSummary?.itineraryPartType.toLowerCase();
-    const itemList = `${itemListName}|ancilliaries`;
+    const itemList = `ancilliaries ${itemListName}`
     let itemsPaymentData = [];
     let itemPayment = {};
 
-    itemsCart.forEach((element, i) => {
-      const typeSeat = this.validateIsSeat(addCart) && element.cost == null ? `Seat Choice | ${element.code}` : element.fareGa4?.replace('_UPGRADE', '');
-      const itemCategory2 = this.validateIsSeat(addCart) ? 'seat' : element.item_category2;
-      const itemCategory3 = this.validateIsSeat(addCart) ? typeSeat : element.item_category3;
-      const price = this.validateIsSeat(addCart) ? element?.cost : element?.currency?.total;
+   itemsCart.forEach((element,i) => {
+    const typeSeat = isSeat &&  element?.fareGa4 == 'SEAT_CHOICE' ||  element.cost == 0  ? `Tourist seat + ${element.code}` : `${element.fareGa4?.replace('_UPGRADE','')} + ${element.code}` ;
+    const typeSeatPremier = isSeat && reservation?.flightSummary?.fareFamily == 'PREMIER' ? `FirstClass seat + ${element.code}` : typeSeat
+    const itemCategory2 = isSeat ? 'seat' : element.item_category2;
+    const itemCategory3 = isSeat ? typeSeatPremier :element.commercialName;
+    const price = isSeat ? element?.cost?.toFixed(2): element?.currency?.total?.toFixed(2);
 
       itemPayment = {
         item_name: reservation?.getItemName,
@@ -366,7 +399,7 @@ export class Ga4Service {
         index: i,
         market_ndod_item: reservation?.marketNdodItem,
         market_od_item: reservation?.getItemName,
-        market_segment_item: this.getMarketSegment(reservations),
+        market_segment_item: this.getMarketSegment(),
         zone_item: zone,
         region_item: '',
         flight_time_dep: flighTimeDep,
@@ -389,6 +422,31 @@ export class Ga4Service {
     return itemsPaymentData
   }
 
+  getValue(obj) {
+    let value
+    if (obj.cost === null) {
+      obj.cost = 0;
+    }
+    if (obj.cost % 1 === 0) {
+      value = obj.cost.toFixed(2);
+    } else {
+      value = obj.cost;
+    }
+
+    return value
+  }
+
+  getValueBags(price) {
+    let value
+    if (price === null) {
+      value = 0;
+    }
+    if (price % 1 === 0) {
+      value = price.toFixed(2);
+    }
+    return value
+  }
+
   getItemRedeemdCartGa4() {
     const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a, b) => a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1 : 0);
     const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
@@ -401,7 +459,7 @@ export class Ga4Service {
     const ms = this.getMS(reservations)
     const flighTimeDep = parseDateFormat(reservation.flightSummary.departureDateTime, 'YYYYMMDD hh:mm:ss')
     const itemListName = reservation?.flightSummary?.itineraryPartType.toLowerCase();
-    const itemList = `${itemListName}|ancilliaries`
+    const itemList = `ancilliaries ${itemListName}`
     let itemsPaymentData = [];
     let itemPayment = {};
 
@@ -421,7 +479,7 @@ export class Ga4Service {
       index: 1,
       market_ndod_item: reservation.marketNdodItem,
       market_od_item: reservation?.getItemName,
-      market_segment_item: this.getMarketSegment(reservations),
+      market_segment_item: this.getMarketSegment(),
       zone_item: zone,
       region_item: '',
       flight_time_dep: flighTimeDep,
@@ -461,36 +519,43 @@ export class Ga4Service {
   }
 
   getFlightTime(hours, minutes) {
-    let time = ''
-    if (hours > 9) {
-      time = `${hours}:${minutes}:00`
-    } else {
-      time = `0${hours}:${minutes}:00`
-    }
+    const minutosFormateados = String(minutes).padStart(2, '0');
+    const horasFormateadas = String(hours).padStart(2, '0');
+    let time = `${horasFormateadas}:${minutosFormateados}:00`
+
     return time;
   }
 
-
   getMS(reservations: Reservation[]) {
     let ms = 0;
+
     if (reservations[0]?.flightItineraryType == 'ROUNDTRIP') {
       const outDateTime = new Date(this._serviceGlobal?.pnrLookUpApi?.legs?._collection[0]?.segments?._collection[0]?.segment?.departureDateTime).getTime();
       const backDateTime = new Date(this._serviceGlobal?.pnrLookUpApi?.legs?._collection[1]?.segments?._collection[0]?.segment?.departureDateTime).getTime();
       const diffTime = Math.abs(backDateTime - outDateTime);
       const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
       ms = diffDays
+    } else if (reservations[0]?.flightItineraryType == 'MULTICITY') {
+      ms = 1;
     }
     return ms;
   }
 
+  getDataPurchaseGa4() {
+    const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a, b) => a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1 : 0);
+    const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
 
-
-  getMarketSegment(reservations: Reservation[]) {
-    return reservations
-      .map((x: Reservation) => {
-        return x.marketOd
-      })
-      .join('/')
+    const dataPurchaseGa4: PurchaseGA4I = {
+      ffn_program: 'NA',//reservation.getffnProgramGa4,
+      ffn_id: 'NA',//reservation.getffnIdGa4,
+      corp_spid: 'NA',//reservation.getCorpIdGa4,
+      corp_id: 'NA',//reservation.getCorpIdGa4,
+      transaction_id: reservation.apiCart?.cartId || 'NA',
+      tax: 0,
+      airport_tax: 0,
+      pnr: reservation?.pnr,
+    }
+    return dataPurchaseGa4
   }
 
   getOutboundDate(reservations: Reservation[], typeDate: typeDate = 'departure') {
@@ -506,6 +571,79 @@ export class Ga4Service {
       inboundDate = typeDate == 'departure' ? reservation.segments[0]?.estimatedDepartureTime : reservation.segments[0]?.estimatedArrivalTime
     }
     return inboundDate ? parseDateFormat(inboundDate, 'YYYYMMDD') : 'NA';
+  }
+
+  getOrigen() {
+    const pnrLookUpApi: PNRCollectionInt = this._serviceGlobal.pnrLookUpApi;
+    const segmentFirts = pnrLookUpApi.legs?._collection[0].segments?._collection[0]?.segment;
+    return segmentFirts?.departureAirport//reservation.flightSummary.departureAirport;
+  }
+
+  getDestination(reservation: Reservation) {
+    const pnrLookUpApi: PNRCollectionInt = this._serviceGlobal.pnrLookUpApi;
+    let legs = pnrLookUpApi?.legs?._collection;
+    const position = reservation.getTripType != 'RT' ? legs.length - 1 :  0;  //para OW y MC tomamos el ultimo vuelo de salida, y para RT tomamos el primero
+    const destinationLeg = legs[position]; // se toma el ultimo vuelo de salida
+    let destination = '';
+    if (destinationLeg) {
+      const segments = destinationLeg?.segments?._collection;
+      const positionSegment = reservation.getTripType != 'RT' ? segments.length - 1 :  0;  //para OW y MC tomamos el ultimo vuelo de salida, y para RT tomamos el primero
+      destination = segments[positionSegment]?.segment?.arrivalAirport;
+    }
+    return destination;
+  }
+
+  getMarketOd(reservation: Reservation) { // Origen y destino
+    let marketOd = ''
+    const pnrLookUpApi: PNRCollectionInt = this._serviceGlobal.pnrLookUpApi;
+    if (reservation.getTripType != 'MC') {
+      const origen = this.getOrigen()
+      const destination = this.getDestination(reservation);
+      marketOd = `${origen}${destination}`;
+    } else {
+      const legs = pnrLookUpApi.legs._collection;
+      marketOd = legs.map(leg => {
+        return leg.segments._collection.map(x => {
+          return `${x.segment.departureAirport}${x.segment.arrivalAirport}`
+        }).join('-')
+      }).join('-');
+    }
+    return marketOd;
+  }
+
+  getMarketNdod(reservation: Reservation) {
+    let marketNdOd = ''
+    const pnrLookUpApi: PNRCollectionInt = this._serviceGlobal.pnrLookUpApi;
+    if (reservation.getTripType != 'MC') {
+      const origen = this.getOrigen();
+      const destination = this.getDestination(reservation)
+      marketNdOd = origen > destination ? `${destination}${origen}` : `${origen}${destination}`;
+    } else {
+      const legs = pnrLookUpApi.legs._collection;
+      marketNdOd = legs.map(leg => {
+        return leg.segments._collection.map(x => {
+          const departureAirport = x.segment.departureAirport;
+          const arrivalAirport = x.segment.arrivalAirport;
+          return departureAirport > arrivalAirport ? `${arrivalAirport}${departureAirport}` : `${departureAirport}${arrivalAirport}`
+        }).join('-')
+      }).join('-');
+    }
+    return marketNdOd;
+  }
+
+  getMarketSegment() {
+    let marketSegment = '';
+    const pnrLookUpApi: PNRCollectionInt = this._serviceGlobal.pnrLookUpApi;
+    const legs = pnrLookUpApi.legs._collection;
+    marketSegment = legs.map((x) => {
+      return x.segments._collection.map((s) => {
+        const departureAirport = s.segment.departureAirport;
+        const arrivalAirport = s.segment.arrivalAirport;
+        return `${departureAirport}${arrivalAirport}`;
+      }).join('/');
+    }).join('-');
+
+    return marketSegment;
   }
 
   sendViewItemListEvent(subFunnelName: string, seat: boolean, listSeapMap: any) {
@@ -560,7 +698,7 @@ export class Ga4Service {
       trip_type: reservation?.getTripType,
       market_od: reservation.marketOd,
       market_ndod: reservation.marketNdod,
-      market_segment: this.getMarketSegment(reservations),
+      market_segment: this.getMarketSegment(),
       region: '',
       mkt_carrier: reservation.flightSummary.operatingCarrier
     }
@@ -652,7 +790,7 @@ export class Ga4Service {
           index: i,
           market_ndod_item: reservation?.marketNdodItem,
           market_od_item: reservation?.getItemName,
-          market_segment_item: this.getMarketSegment(reservations),
+          market_segment_item: this.getMarketSegment(),
           zone_item: zone,
           region_item: '',
           flight_time_dep: flighTimeDep,

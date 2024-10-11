@@ -1803,3 +1803,18 @@ export  const messageParamsGeneric: OptsErrorModal = {
   showCancelButton: false,
   cancelButtonText: ''
 }
+
+export  const messageParamsTematic: OptsErrorModal = {
+  backgroundColorModal: 'am-light',
+  showButton: false,
+  buttonCopy: 'errorMsj.continue',
+  showIconImage: false,
+  urlIconImage: '',
+  colorFontButton: 'white-font',
+  backGroundButton: 'search-bg',
+  sizeModal: 'sd',
+  fontWeightTitleError: '200',
+  image: '',
+  showCancelButton: false,
+  cancelButtonText: ''
+}

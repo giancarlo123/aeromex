@@ -1,7 +1,7 @@
 <div
   class="am-message-info-init"
   [ngClass]="{'am-message-info-init-ckeck': passanger.checkinSelected,
-        'am-message-info-init-ckeck--disable': !passanger.isEligibleToCheckin
+        'am-message-info-init-ckeck--disable': !passanger.isEligibleToCheckin || disabledChild
       }">
   <div
     *ngIf="passanger.checkinStatus"
@@ -15,13 +15,14 @@
 
   <label class="am-checkbox-wrapper">
     <input
+      [disabled]="disabledChild"
       type="checkbox"
       class="am-checkbox mx-3"
       [(ngModel)]="passanger.checkinSelected"
       name="passengers"
       (click)="onSelect(passanger)" />
     <span class="am-checkbox-icon"></span>
-    <div class="am-label w-100" [ngClass]="{ 'd-flex flex-column gap-2' : !passanger.isEligibleToCheckin }">
+    <div class="am-label w-100" [ngClass]="{ 'd-flex flex-column gap-2' : !passanger.isEligibleToCheckin || disabledChild }">
       <div >
         <div
           class="am-information-club fs-16px lh-22px fw-medium"
@@ -100,7 +101,7 @@
             passanger.frequentFlyerNumber }}
         </p>
       </div>-->
-      <div *ngIf="!passanger.isEligibleToCheckin" class="fs-18px text-am-red text-wrap">
+      <div *ngIf="!passanger.isEligibleToCheckin || disabledChild" class="fs-18px text-am-red text-wrap">
         <p>
           {{ 'passengerSelection.passengerButton.not_eligible' | translate }}
         </p>
