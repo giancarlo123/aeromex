@@ -62,7 +62,7 @@ export class FrequentFlyerComponent implements OnInit, OnDestroy {
     this._seatsServ.getSeatMap(reservation.flightSummary.cartId).subscribe({
       next: (response) => {
         this._globalService.setSeatMapInfo(response);
-        this._ga4Service.sendViewItemListEvent('seapMap',true,response)
+        this._ga4Service.sendViewItemListEvent('select_seat_map',true,response)
       },
       error: (error: ErrorInt) => {
         this._message.errorMessage({ title: error.error.code, text: error.error.msg })

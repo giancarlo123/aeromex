@@ -646,7 +646,7 @@ export class Ga4Service {
     return marketSegment;
   }
 
-  sendViewItemListEvent(subFunnelName: string, seat: boolean, listSeapMap: any) {
+   sendViewItemListEvent(subFunnelName: string, seat: boolean, listSeapMap: any) {
     // console.log('********************************** dentroooooooooooooooooooooooooooooooooooooooo')
     const flightDataGa4 = this.getEcommerceDataGa4ViewList(subFunnelName);
     // console.log('**********************************')
@@ -731,7 +731,7 @@ export class Ga4Service {
     }
 
 
-    const itemListName = reservation?.flightSummary?.itineraryPartType.toLowerCase();
+    const itemListName = `ancillaries ${reservation?.flightSummary?.itineraryPartType.toLowerCase()}`;
     let itemList = `${itemListName}`;
     let itemsPaymentData = [];
     let itemPayment = {};
@@ -754,22 +754,26 @@ export class Ga4Service {
             if (seatSegmen.amPlus > 0)
               save = true
             quantity = seatSegmen.amPlus
+            element.code = 'AM PLUS'
             break;
 
           case 'PREFERRED':
             if (seatSegmen.preferred > 0)
               save = true
             quantity = seatSegmen.preferred
+            seatSegmen.preferred = 0
             break;
           case 'EXIT_ROW':
             if (seatSegmen.exitRow > 0)
               save = true
             quantity = seatSegmen.exitRow
+            element.code = 'EXIT ROW'
             break;
           case 'COACH':
             if (seatSegmen.coach > 0)
               save = true
             quantity = seatSegmen.coach
+            element.code = 'REGULAR'
             break;
         }
         itemCategory3 = element.code
