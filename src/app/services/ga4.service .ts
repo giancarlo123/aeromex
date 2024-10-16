@@ -750,10 +750,11 @@ export class Ga4Service {
         itemCategory3 = `${this.validateAncillaries(i)} luggage 25kg`;
       } else {
         switch (element.code) {
-          case 'AM PLUS':
+          case 'AM_PLUS':
             if (seatSegmen.amPlus > 0)
               save = true
             quantity = seatSegmen.amPlus
+            element.code = 'AM PLUS'
             break;
 
           case 'PREFERRED':
@@ -762,15 +763,17 @@ export class Ga4Service {
             quantity = seatSegmen.preferred
             seatSegmen.preferred = 0
             break;
-          case 'EXIT ROW':
+          case 'EXIT_ROW':
             if (seatSegmen.exitRow > 0)
               save = true
             quantity = seatSegmen.exitRow
+            element.code = 'EXIT ROW'
             break;
-          case 'REGULAR':
+          case 'COACH':
             if (seatSegmen.coach > 0)
               save = true
             quantity = seatSegmen.coach
+            element.code = 'REGULAR'
             break;
         }
         itemCategory3 = element.code
