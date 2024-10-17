@@ -193,9 +193,9 @@ export class Ga4Service {
 
     const flightDataGa4: FlightDataInt = {
       outbound_departure_date: this.getOutboundDate(reservations),
-      inbound_departure_date: this.getInboundDate(reservations),
+      inbound_departure_date: this.getInboundDate(reservations,reservation),
       outbound_arrival_date: this.getOutboundDate(reservations, 'arrival'),
-      inbound_arrival_date: this.getInboundDate(reservations, 'arrival'),
+      inbound_arrival_date: this.getInboundDate(reservations,reservation, 'arrival'),
       origin: this.getOrigen(),
       destination: this.getDestination(reservation),
       zone: reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT',
@@ -218,7 +218,7 @@ export class Ga4Service {
     const stopsNumber = reservations[0]?.segments?.length - 1;
     const cabin = reservations[0]?.flightSummary.bookingCabin;
     const currency = cart.currencyCode;
-    const value = cart.total;
+    const value = cart.total.toFixed(2);
     const bankId = paymentInfo?.cartInfo?.cardType == 'AMEX' ? 'AX' : 'MC';
     const getCabin = this.getCabin(cabin);
 
@@ -241,9 +241,9 @@ export class Ga4Service {
       payment_type: 'Credit Card',
       installments: 0,
       outbound_departure_date: this.getOutboundDate(reservations),
-      inbound_departure_date: this.getInboundDate(reservations),
+      inbound_departure_date: this.getInboundDate(reservations,reservation),
       outbound_arrival_date: this.getOutboundDate(reservations, 'arrival'),
-      inbound_arrival_date: this.getInboundDate(reservations, 'arrival'),
+      inbound_arrival_date: this.getInboundDate(reservations,reservation, 'arrival'),
       origin: this.getOrigen(),
       destination: this.getDestination(reservation),
       zone: reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT',
@@ -287,9 +287,9 @@ export class Ga4Service {
       fop_type: 'Cash',
       dtd: reservation.getDtd,
       outbound_departure_date: this.getOutboundDate(reservations),
-      inbound_departure_date: this.getInboundDate(reservations),
+      inbound_departure_date: this.getInboundDate(reservations,reservation),
       outbound_arrival_date: this.getOutboundDate(reservations, 'arrival'),
-      inbound_arrival_date: this.getInboundDate(reservations, 'arrival'),
+      inbound_arrival_date: this.getInboundDate(reservations,reservation, 'arrival'),
       origin: this.getOrigen(),
       destination: this.getDestination(reservation),
       zone: reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT',
@@ -331,9 +331,9 @@ export class Ga4Service {
         item_category3: element.item_category3,
         item_list_name: itemList,
         item_affiliation: 'AM',
-        price: element?.currency?.total,
+        price: element?.currency?.total.toFixed(2),
         quantity: 1,
-        index: i,
+        index: i+1,
         market_ndod_item: reservation?.marketNdodItem,
         market_od_item: reservation?.getItemName,
         market_segment_item: this.getMarketSegment(),
@@ -344,7 +344,7 @@ export class Ga4Service {
         branded_fare: brandedFare,
         upsell_amount: 0,
         outbound_departure_date_item: this.getOutboundDate(reservations),
-        inbound_departure_date_item: this.getInboundDate(reservations),
+        inbound_departure_date_item: this.getInboundDate(reservations,reservation),
         fop_type_item: 'Cash',
         airport_tax: 0,
         aircraft_type: aircraftType,
@@ -407,7 +407,7 @@ export class Ga4Service {
         branded_fare: brandedFare,
         upsell_amount: 0,
         outbound_departure_date_item: this.getOutboundDate(reservations),
-        inbound_departure_date_item: this.getInboundDate(reservations),
+        inbound_departure_date_item: this.getInboundDate(reservations,reservation),
         fop_type_item: 'Cash',
         airport_tax: 0,
         aircraft_type: aircraftType,
@@ -487,7 +487,7 @@ export class Ga4Service {
       branded_fare: brandedFare,
       upsell_amount: 0,
       outbound_departure_date_item: this.getOutboundDate(reservations),
-      inbound_departure_date_item: this.getInboundDate(reservations),
+      inbound_departure_date_item: this.getInboundDate(reservations,reservation),
       fop_type_item: 'Cash',
       airport_tax: 0,
       aircraft_type: aircraftType,
@@ -559,14 +559,22 @@ export class Ga4Service {
   }
 
   getOutboundDate(reservations: Reservation[], typeDate: typeDate = 'departure') {
-    let date = typeDate == 'departure' ? reservations[0]?.segments[0]?.estimatedDepartureTime : reservations[0]?.segments[0]?.estimatedArrivalTime;
-    return date ? parseDateFormat(date, 'YYYYMMDD') : 'NA';
+    //let date = typeDate == 'departure' ? reservations[0]?.segments[0]?.estimatedDepartureTime : reservations[0]?.segments[0]?.estimatedArrivalTime;
+    //return date ? parseDateFormat(date, 'YYYYMMDD') : 'NA';
+    const pnrLookUpApi: PNRCollectionInt = this._serviceGlobal.pnrLookUpApi;
+    const legs = pnrLookUpApi.legs._collection;
+    let date = legs.map(leg => {
+      const firtsSegment = leg.segments._collection[0].segment;
+        const date_ = typeDate == 'departure' ? `${firtsSegment.estimatedDepartureTime}`: firtsSegment.estimatedArrivalTime;
+        return parseDateFormat(date_, 'YYYYMMDD')
+    }).join('|');
+    return date;
   }
 
-  getInboundDate(reservations: Reservation[], typeDate: typeDate = 'departure') {
+  getInboundDate(reservations: Reservation[],reservation : Reservation, typeDate: typeDate = 'departure') {
     let inboundDate;
     const countReservation = reservations.length;
-    if (countReservation > 1) {
+    if (countReservation > 1 && reservation.getTripType != 'MC') {
       const reservation = reservations[countReservation - 1];
       inboundDate = typeDate == 'departure' ? reservation.segments[0]?.estimatedDepartureTime : reservation.segments[0]?.estimatedArrivalTime
     }
@@ -601,11 +609,17 @@ export class Ga4Service {
       const destination = this.getDestination(reservation);
       marketOd = `${origen}${destination}`;
     } else {
-      const legs = pnrLookUpApi.legs._collection;
+      /*const legs = pnrLookUpApi.legs._collection;
       marketOd = legs.map(leg => {
         return leg.segments._collection.map(x => {
           return `${x.segment.departureAirport}${x.segment.arrivalAirport}`
         }).join('-')
+      }).join('-');*/
+      const legs = pnrLookUpApi.legs._collection;
+      marketOd = legs.map(leg => {
+        const firtsSegment = leg.segments._collection[0].segment;
+        const lastSegment = leg.segments._collection[leg.segments._collection.length - 1].segment;
+          return `${firtsSegment.departureAirport}${lastSegment.arrivalAirport}`
       }).join('-');
     }
     return marketOd;
@@ -619,13 +633,21 @@ export class Ga4Service {
       const destination = this.getDestination(reservation)
       marketNdOd = origen > destination ? `${destination}${origen}` : `${origen}${destination}`;
     } else {
-      const legs = pnrLookUpApi.legs._collection;
+      /*const legs = pnrLookUpApi.legs._collection;
       marketNdOd = legs.map(leg => {
         return leg.segments._collection.map(x => {
           const departureAirport = x.segment.departureAirport;
           const arrivalAirport = x.segment.arrivalAirport;
           return departureAirport > arrivalAirport ? `${arrivalAirport}${departureAirport}` : `${departureAirport}${arrivalAirport}`
         }).join('-')
+      }).join('-');*/
+      const legs = pnrLookUpApi.legs._collection;
+      marketNdOd = legs.map(leg => {
+        const firtsSegment = leg.segments._collection[0].segment;
+        const lastSegment = leg.segments._collection[leg.segments._collection.length - 1].segment;
+        const departureAirport = firtsSegment.departureAirport;
+        const arrivalAirport = lastSegment.arrivalAirport;
+        return departureAirport > arrivalAirport ? `${arrivalAirport}${departureAirport}` : `${departureAirport}${arrivalAirport}`
       }).join('-');
     }
     return marketNdOd;
@@ -689,9 +711,9 @@ export class Ga4Service {
       dtd: reservation.getDtd,
       installments: 0,
       outbound_departure_date: this.getOutboundDate(reservations),
-      inbound_departure_date: this.getInboundDate(reservations),
+      inbound_departure_date: this.getInboundDate(reservations,reservation),
       outbound_arrival_date: this.getOutboundDate(reservations, 'arrival'),
-      inbound_arrival_date: this.getInboundDate(reservations, 'arrival'),
+      inbound_arrival_date: this.getInboundDate(reservations,reservation ,'arrival'),
       origin: reservation?.flightSummary?.departureAirport,
       destination: reservation?.flightSummary?.arrivalAirport,
       zone: reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT',
@@ -801,7 +823,7 @@ export class Ga4Service {
           flight_time: flightTime,
           branded_fare: brandedFare,
           outbound_departure_date_item: this.getOutboundDate(reservations),
-          inbound_departure_date_item: this.getInboundDate(reservations),
+          inbound_departure_date_item: this.getInboundDate(reservations,reservation),
           fop_type_item: 'Cash',
           airport_tax: 0,
           aircraft_type: aircraftType,
