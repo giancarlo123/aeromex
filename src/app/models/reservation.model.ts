@@ -117,12 +117,12 @@ export class Reservation {
     const dias = Math.floor(totalSegundos / (60 * 60 * 24));
     const horas = Math.floor((totalSegundos % (60 * 60 * 24)) / (60 * 60));
     const minutos = Math.floor((totalSegundos % (60 * 60)) / 60);
-    const segundos = Math.floor((totalSegundos % (60 * 60)));
+    const segundos = totalSegundos % 60;
     const horasFormateadas = String(horas).padStart(2, '0');
     const minutosFormateados = String(minutos).padStart(2, '0');
     const diasFormateados = String(dias).padStart(3, '0');
-    const segundosFormat = String(dias).padStart(2, '0');
-    return `${diasFormateados}/${horasFormateadas}:${minutosFormateados}:${segundosFormat}`;
+    const segundosFormateados = String(segundos).padStart(2, '0');
+    return `${diasFormateados}/${horasFormateadas}:${minutosFormateados}:${segundosFormateados}`;
   }
 
   get getBookingClass() {
