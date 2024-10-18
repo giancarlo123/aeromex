@@ -581,7 +581,7 @@ export class Ga4Service {
   getInboundDate(reservations: Reservation[], reservation: Reservation, typeDate: typeDate = 'departure') {
     let inboundDate;
     const countReservation = reservations.length;
-    if (countReservation > 1 && reservation.getTripType != 'MC') {
+    if (reservation.getTripType != 'MC') {
       const reservation = reservations[countReservation - 1];
       inboundDate = typeDate == 'departure' ? reservation.segments[0]?.estimatedDepartureTime : reservation.segments[0]?.estimatedArrivalTime
     }
