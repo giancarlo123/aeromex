@@ -718,8 +718,8 @@ export class Ga4Service {
       destination: reservation?.flightSummary?.arrivalAirport,
       zone: reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT',
       trip_type: reservation?.getTripType,
-      market_od: reservation.marketOd,
-      market_ndod: reservation.marketNdod,
+      market_od: this.getMarketOd(reservation),
+      market_ndod: this.getMarketNdod(reservation),
       market_segment: this.getMarketSegment(),
       region: '',
       mkt_carrier: reservation.flightSummary.operatingCarrier
