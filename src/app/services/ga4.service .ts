@@ -713,7 +713,7 @@ export class Ga4Service {
       outbound_departure_date: this.getOutboundDate(reservations),
       inbound_departure_date: this.getInboundDate(reservations,reservation),
       outbound_arrival_date: this.getOutboundDate(reservations, 'arrival'),
-      inbound_arrival_date: this.getInboundDate(reservations,reservation ,'arrival'),
+      inbound_arrival_date: this.getInboundDate(reservations,reservation, 'arrival'),
       origin: reservation?.flightSummary?.departureAirport,
       destination: reservation?.flightSummary?.arrivalAirport,
       zone: reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT',
@@ -768,7 +768,7 @@ export class Ga4Service {
         save = true
         price = element.currency.total
         itemCategory2 = 'luggage'
-        itemList = `${itemListName}|ancilliaries`;
+        itemList = `${itemListName}`;
         itemCategory3 = `${this.validateAncillaries(i)} luggage 25kg`;
       } else {
         switch (element.code) {
@@ -777,6 +777,7 @@ export class Ga4Service {
               save = true
             quantity = seatSegmen.amPlus
             element.code = 'AM PLUS'
+            seatSegmen.amPlus = 0
             break;
 
           case 'PREFERRED':
@@ -789,12 +790,14 @@ export class Ga4Service {
             if (seatSegmen.exitRow > 0)
               save = true
             quantity = seatSegmen.exitRow
+            seatSegmen.exitRow = 0
             element.code = 'EXIT ROW'
             break;
           case 'COACH':
             if (seatSegmen.coach > 0)
               save = true
             quantity = seatSegmen.coach
+            seatSegmen.coach = 0
             element.code = 'REGULAR'
             break;
         }
@@ -836,8 +839,10 @@ export class Ga4Service {
         }
         itemsPaymentData.push(itemPayment)
       }
-
     })
+    itemsPaymentData.forEach((element,i) => {
+      element.index = i+1;
+    });
     return itemsPaymentData
   }
 
