@@ -572,7 +572,8 @@ export class Ga4Service {
       }).join('|');
     }else{
       const firtsSegment = legs[0].segments._collection[0].segment;
-      return parseDateFormat(firtsSegment.departureDateTime, 'YYYYMMDD');
+      const date_ = typeDate == 'departure' ? firtsSegment.departureDateTime : firtsSegment.arrivalDateTime;
+      return parseDateFormat(date_, 'YYYYMMDD');
     }
     return date;
   }
