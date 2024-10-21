@@ -677,10 +677,15 @@ export class Ga4Service {
 
   sendViewItemListEvent(subFunnelName: string, seat: boolean, listSeapMap: any) {
     // console.log('********************************** dentroooooooooooooooooooooooooooooooooooooooo')
+    let carryon = false
+    if(subFunnelName == 'ancillaries_carryon'){
+      subFunnelName = 'ancillaries'
+      carryon  = true
+    }
     const flightDataGa4 = this.getEcommerceDataGa4ViewList(subFunnelName);
     // console.log('**********************************')
     // console.log(flightDataGa4)
-    const itemsCart = this.getItemsViewlistItems('', listSeapMap, seat);
+    const itemsCart = this.getItemsViewlistItems('', listSeapMap, seat,carryon);
     // console.log('**********************************')
     // console.log('itemsCart', itemsCart)
     const paymentGa4 = new ViewItemListGA4({ ...flightDataGa4 }, itemsCart)
@@ -735,7 +740,7 @@ export class Ga4Service {
     return ecommerceDataGa4
   }
 
-  getItemsViewlistItems(addCart: string = '', SeatPassanger: any, seat) {
+  getItemsViewlistItems(addCart: string = '', SeatPassanger: any, seat,carryon) {
     const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a, b) => a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1 : 0);
     const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
     const zone = reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT';
@@ -756,6 +761,10 @@ export class Ga4Service {
       seatSegmen = SeatPassanger[0].seatSummary
     } else {
       itemsCart = SeatPassanger.extraBags
+      if(carryon){
+        itemsCart = SeatPassanger.carryOn
+      }
+
       op_carrier = reservation.flightSummary.operatingCarrier
     }
 
@@ -777,6 +786,10 @@ export class Ga4Service {
         itemCategory2 = 'luggage'
         itemList = `${itemListName}`;
         itemCategory3 = `${this.validateAncillaries(i)} luggage 25kg`;
+        if(carryon){
+          itemCategory2 = 'overweight'
+          itemCategory3 = element.commercialName
+        }
       } else {
         switch (element.code) {
           case 'AM_PLUS':

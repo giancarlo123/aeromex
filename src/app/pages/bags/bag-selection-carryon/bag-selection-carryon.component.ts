@@ -80,7 +80,7 @@ export class BagSelectionCarryonComponent implements OnInit {
     this._apiService.getAncillaries(cartId).subscribe({
       next: (res) => {
         this.extraBagsCarryon = res.carryOn;
-        this._ga4Service.sendViewItemListEvent('ancillaries',false,res)
+        this._ga4Service.sendViewItemListEvent('ancillaries_carryon',false,res)
       },
       complete: ()=>{},
       error: (error)=>{}
