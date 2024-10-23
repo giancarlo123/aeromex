@@ -155,23 +155,15 @@ export class Ga4Service {
   }
 
 
-  sendViewItemListEvent(subFunnelName: string, seat: boolean, listSeapMap: any) {
-    // console.log('********************************** dentroooooooooooooooooooooooooooooooooooooooo')
+  sendViewItemListEvent(subFunnelName: string, seat: boolean, listSeapMap: any, segment: any = null) {
     let carryon = false
     if (subFunnelName == 'select_carryon') {
       carryon = true
     }
     const flightDataGa4 = this.getEcommerceDataGa4ViewList(subFunnelName);
-    // console.log('**********************************')
-    // console.log(flightDataGa4)
-    const itemsCart = this.getItemsViewlistItems('', listSeapMap, seat, carryon);
-    // console.log('**********************************')
-    // console.log('itemsCart', itemsCart)
+    const itemsCart = this.getItemsViewlistItems('', listSeapMap, seat, carryon,segment);
     const paymentGa4 = new ViewItemListGA4({ ...flightDataGa4 }, itemsCart)
-    // console.log('**********************************')
-    // console.log('paymentGa4', paymentGa4)
     const kioskEvent = new EcommerceGa4('view_item_list', { ...paymentGa4.getPropertiesAddCart() })
-    //  console.log('kioskEvent +++++++++++++++++++', JSON.stringify(kioskEvent))
 
     this.sendEvent(kioskEvent);
   }
@@ -340,7 +332,7 @@ export class Ga4Service {
     const itemList = `ancilliaries ${itemListName}`
     let itemsPaymentData = [];
     let itemPayment = {};
-    
+
     itemsCart.forEach((element, i) => {
       itemPayment = {
         item_name: this.getItemName(element.item_category2, element, reservation),
@@ -712,7 +704,7 @@ export class Ga4Service {
     if (typeAncillarie == 'seat') {
       let segment = item.segmentCode?.split('_');
       marketSegment = segment ? `${segment[0]}${segment[1]}`: ''
-    } else { //asientos
+    } else { //maletas
       const legs = reservation.flightSummary.segments._collection;
       marketSegment = legs.map((x) => {
         const segment = x.segment;
@@ -768,7 +760,7 @@ export class Ga4Service {
     return ecommerceDataGa4
   }
 
-  getItemsViewlistItems(addCart: string = '', SeatPassanger: any, seat, carryon) {
+  getItemsViewlistItems(addCart: string = '', SeatPassanger: any, seat, carryon, segment: any = null) {
     const reservations: Reservation[] = this._serviceGlobal.getPNRLookup()?.sort((a, b) => a.flightSummary.departureDateTime < b.flightSummary.departureDateTime ? -1 : 0);
     const reservation: Reservation = this._serviceGlobal.getReservation()?.flightSummary ? this._serviceGlobal.getReservation() : reservations[0];
     const zone = reservation?.flightSummary?.isDomestic ? 'DOM' : 'INT';
@@ -819,6 +811,7 @@ export class Ga4Service {
           itemCategory3 = element.commercialName
         }
       } else {
+        element.segmentCode = segment.segmentCode;
         switch (element.code) {
           case 'AM_PLUS':
             if (seatSegmen.amPlus > 0)
