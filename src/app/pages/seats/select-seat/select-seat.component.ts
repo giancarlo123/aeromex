@@ -82,7 +82,7 @@ export class SelectSeatComponent implements OnInit {
     });
     this.seatMap = this.global.getSeatMapInfo()
     // console.log('++++++++++++++ ' , this.seatMap )
-    this._ga4Service.sendViewItemListEvent('select_seat_map',true,this.seatMap )
+    this._ga4Service.sendViewItemListEvent('select_seat_map',true,this.seatMap,this.selectedTrip )
     const cartId = this.global.getReservation().flightSummary.cartId;
     this.setSiteMap(cartId);
     this.passengers = this.passengerSelect.getPassengerSelection();
