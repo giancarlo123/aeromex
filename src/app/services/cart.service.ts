@@ -171,11 +171,12 @@ export class CartService {
     }
     if(seatsToPay?.length > 0){ 
       seatsToPay.map(seat=> {
-        const {currency,fareGa4} = seat;
+        const {currency,fareGa4,segmentCode} = seat;
         // const typeSeat = cost == null ? `Seat Choice | ${code}` : fareGa4?.replace('_UPGRADE','');
         itemsObject = {
           currency: currency,        
           quantity:seatsToPay?.length,
+          segmentCode,
           item_category2:'seat',
           item_category3: `${fareGa4?.replace('_UPGRADE','')} + ${seat.code}`
         }

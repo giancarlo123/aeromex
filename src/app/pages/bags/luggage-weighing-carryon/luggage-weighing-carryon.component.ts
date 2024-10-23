@@ -135,7 +135,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
         this.extraBags = res.extraBags;
         this.extraBags20KG = res.extraBags20KG;
         this.extraBagsCarryon = res.carryOn;
-        this._ga4Service.sendViewItemListEvent('ancillaries',false,res)
+        this._ga4Service.sendViewItemListEvent('weigh_luggage',false,res)
       },
       complete: () => { this.loading = false },
       error: (error)=>{}
