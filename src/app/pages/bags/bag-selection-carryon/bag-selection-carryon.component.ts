@@ -10,6 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 import {PassengerService} from "@services/passenger.service";
 import { MessagesService } from '@app/services/messages.service';
 import {messageParamsGeneric} from "@app/utils";
+import { Ga4Service } from '@app/services/ga4.service ';
 
 @Component({
   selector: 'app-bag-selection-carryon',
@@ -42,6 +43,7 @@ export class BagSelectionCarryonComponent implements OnInit {
      private _apiService: ApiService,
      private _passengerService: PassengerService,
      private _message: MessagesService,
+     private _ga4Service: Ga4Service
    ) { }
 
    ngOnInit(){
@@ -78,6 +80,7 @@ export class BagSelectionCarryonComponent implements OnInit {
     this._apiService.getAncillaries(cartId).subscribe({
       next: (res) => {
         this.extraBagsCarryon = res.carryOn;
+        this._ga4Service.sendViewItemListEvent('select_carryon',false,res)
       },
       complete: ()=>{},
       error: (error)=>{}

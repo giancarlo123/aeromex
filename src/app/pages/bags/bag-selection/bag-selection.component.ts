@@ -108,7 +108,7 @@ export class BagSelectionComponent implements OnInit {
 
   get hasRedeemeApplied(){
     const existsBags = this.passengerSelected.find(x => x.bagStack.find(bag => bag.statusBag == StatusBag.REDEEMED_APPLIED));
-    return existsBags ? true : false;
+    return !!existsBags;
   }
 
   get hasBagsSelected() {
@@ -217,6 +217,7 @@ export class BagSelectionComponent implements OnInit {
         this.extraBags = res.extraBags;
         const extraBags20KG = res.extraBags20KG;
         const extraWeight = res.extraWeight;
+        this._ga4Service.sendViewItemListEvent('select_luggage',false,res)
       },
       complete: () => {
       },

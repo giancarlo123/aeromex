@@ -137,7 +137,7 @@ export class PaymentSelectComponent implements OnInit, OnDestroy {
     if(hasBagsTopay.length > 0 || this._urlService.beforeUrl.split('/').pop() == 'bagSelectionCarryon' || this._urlService.beforeUrl.split('/').pop() == 'luggageWeighingCarryOn') {
       this._ga4Service.sendAddToCartEvent(this._urlService.beforeUrl.split('/').pop(),false,this.passenger)
     }
-    
+
   }
 
   sendCartExtraWeight() {

@@ -16,7 +16,7 @@ import {TypesErrors} from "@enums/errors.enum";
 import { AdminService } from '@app/services/admin.service';
 import {environment} from "@env/environment";
 import {messageParamsGeneric} from "@app/utils";
-
+import { Ga4Service } from '@app/services/ga4.service ';
 // import { error } from 'console';
 
 @Component({
@@ -76,7 +76,8 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
     private _cartService: CartService,
     private _bagService: BagsService,
     private _message: MessagesService,
-    private _admin: AdminService
+    private _admin: AdminService,
+    private _ga4Service: Ga4Service
   ) { }
 
   //#region Functions internals
@@ -134,6 +135,7 @@ export class LuggageWeighingCarryOnComponent implements OnInit, OnDestroy {
         this.extraBags = res.extraBags;
         this.extraBags20KG = res.extraBags20KG;
         this.extraBagsCarryon = res.carryOn;
+        this._ga4Service.sendViewItemListEvent('weigh_luggage',false,res)
       },
       complete: () => { this.loading = false },
       error: (error)=>{}

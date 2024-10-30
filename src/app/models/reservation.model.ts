@@ -117,10 +117,12 @@ export class Reservation {
     const dias = Math.floor(totalSegundos / (60 * 60 * 24));
     const horas = Math.floor((totalSegundos % (60 * 60 * 24)) / (60 * 60));
     const minutos = Math.floor((totalSegundos % (60 * 60)) / 60);
+    const segundos = totalSegundos % 60;
     const horasFormateadas = String(horas).padStart(2, '0');
     const minutosFormateados = String(minutos).padStart(2, '0');
-    const diasFormateados = String(dias).padStart(2, '0');
-    return `${diasFormateados}/${horasFormateadas}:${minutosFormateados}`;
+    const diasFormateados = String(dias).padStart(3, '0');
+    const segundosFormateados = String(segundos).padStart(2, '0');
+    return `${diasFormateados}/${horasFormateadas}:${minutosFormateados}:${segundosFormateados}`;
   }
 
   get getBookingClass() {
@@ -147,5 +149,27 @@ export class Reservation {
   }
 
   //#endregion  Ga4
+
+  getStringNumber(number, days) {
+    let value = ''
+    if (days) {
+      if(number == 0){
+        value = '000'
+      }
+      if (number > 10) {
+        value = `00${number}`
+      }
+      if (number > 100 && number < 9) {
+        value = `0${number}`
+      }
+    }else{
+      if (number < 10) {
+        value = `0${number}`
+      } else {
+        value = number
+      }
+    }
+    return value
+  }
 
 }

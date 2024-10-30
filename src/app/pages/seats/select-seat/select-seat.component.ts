@@ -17,6 +17,7 @@ import { Passenger } from '@app/models/passenger.model';
 import { Segment } from '@app/models/cart/segment.model';
 import { Reservation } from '@app/models';
 import { Subject, BehaviorSubject } from "rxjs";
+import { Ga4Service } from '@app/services/ga4.service ';
 
 @Component({
   selector: 'app-select-seat',
@@ -62,6 +63,7 @@ export class SelectSeatComponent implements OnInit {
     private global: GlobalsService,
     private messages: MessagesService,
     private passengerSelect: PassengerService,
+    private _ga4Service: Ga4Service
   ) {
     this.showDiv = false;
     this.navTab = false;
@@ -79,6 +81,8 @@ export class SelectSeatComponent implements OnInit {
       }
     });
     this.seatMap = this.global.getSeatMapInfo()
+    // console.log('++++++++++++++ ' , this.seatMap )
+    this._ga4Service.sendViewItemListEvent('select_seat_map',true,this.seatMap,this.selectedTrip )
     const cartId = this.global.getReservation().flightSummary.cartId;
     this.setSiteMap(cartId);
     this.passengers = this.passengerSelect.getPassengerSelection();
@@ -108,12 +112,13 @@ export class SelectSeatComponent implements OnInit {
     const selecttrip = this.global.getSelectedTrip();
     this.airplane = selecttrip.aircraftType;
     this.airplane = this.airplaneMap = this.seatsServ.aircraftTypeMap(this.airplane)
-    console.log("[plane]", this.airplane)
+    // console.log("[plane]", this.airplane)
     this.seatMapSections = this.sectionRow();
   }
 
   loadMapInit() {
     this.seatMap = this.global.getSeatMapInfo()
+
     const cartId = this.global.getReservation().flightSummary.cartId;
     this.setSiteMap(cartId);
   }

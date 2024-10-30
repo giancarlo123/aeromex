@@ -223,6 +223,7 @@ export class IropsComponent implements OnInit {
     this.seatsServ.getSeatMap(reservation.flightSummary.cartId).subscribe({
       next: (response) => {
         this._globalService.setSeatMapInfo(response);
+        this._ga4Service.sendViewItemListEvent('select_seat_map',true,response)
       },
       error: (error: ErrorInt) => {
         this.messages.errorMessage({ title: error.error.code, text: error.error.msg })
