@@ -22,6 +22,7 @@ export class PnrLookUpMapper {
   constructor() { }
 
   static pnrBuild(pnrLookUp: PNRCollectionInt,location: string) {
+    console.log("[pnrLookUp]", pnrLookUp);
     this.reservations = [];
     let reservation: Reservation;
     if (pnrLookUp) {
@@ -98,6 +99,7 @@ export class PnrLookUpMapper {
 
     }
     if (this.reservations.length === 0) {
+      throw pnrLookUp;
       throw {
         _meta: {
           class: "Incident"

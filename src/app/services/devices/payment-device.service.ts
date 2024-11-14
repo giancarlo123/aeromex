@@ -13,7 +13,7 @@ export class PaymentDeviceService implements DeviceInt{
 
   device: Device;
   listen$: BehaviorSubject<any> = new BehaviorSubject(null);
-  errorTypes: Array<string> = ['DECLINED', 'FAILURE', 'CANCEL'];
+  errorTypes: Array<string> = ['DECLINED', 'FAILURE', 'CANCEL', 'UNKNOWN'];
   isComplete = false
   constructor(private cussServ: CussService) {
     if (cussServ.getDeviceManager()){

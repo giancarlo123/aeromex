@@ -3,7 +3,7 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Observable, throwError } from 'rxjs';
 import { environment } from '@env/environment';
 import {
-  AncillariesInt, BoardingPassInt,
+  AncillariesInt, BoardingPassInt, ErrorInt,
   ExtrasBagsAncillarieInt, InfoApiInt,
   PNRLookupInt
 } from '@interfaces/';
@@ -44,10 +44,14 @@ export class ApiService {
     this._cloudsService.showClouds();
     return this.http.get<PNRLookupInt>(`${this.url}/pnr`, { params }).pipe(
       map((res) => {
-        console.log("RES LOOKUPPNR",res)
+        console.log("RES LOOKUPPNR", res)
         this._cloudsService.hideClouds();
         this._globalService.setPNRLookUpApi(res?._collection[0]);
-        return PnrLookUpMapper.pnrBuild(res?._collection[0], Location);
+        if (!res._collection) {
+          throw res as ErrorInt;
+        } else {
+          return PnrLookUpMapper.pnrBuild(res?._collection[0], Location);
+        }
       }), catchError(this.handlerError.bind(this))
     );
   }
@@ -65,7 +69,11 @@ export class ApiService {
       map((res) => {
         this._cloudsService.hideClouds();
         this._globalService.setPNRLookUpApi(res?._collection[0]);
-        return PnrLookUpMapper.pnrBuild(res?._collection[0],Location);
+        if (!res._collection) {
+          throw res as ErrorInt;
+        } else {
+          return PnrLookUpMapper.pnrBuild(res?._collection[0], Location);
+        }
       }), catchError(this.handlerError.bind(this))
     );
   }
